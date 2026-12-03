@@ -1,0 +1,224 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "wg-room-price",
+ "topic": "housing",
+ "series": "RENT WATCH",
+ "seed": 55,
+ "send_to": "friend about to move to Berlin for studies or a new job, looking for a WG room",
+ "pinned_comment": "The maths: €650 × 12 = €7,800 a year for one room. The BAföG housing allowance is €380, so it covers less than 60% of a typical Berlin WG room. What do you pay for your room?",
+ "story_poll": {
+  "q": "Your WG room costs…",
+  "a": "Under €650",
+  "b": "Over €650"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE CHEAPER AREAS",
+  "from": 1,
+  "to": 5
+ },
+ "scenes": [
+  {
+   "say": "Six hundred fifty euros. For one room. In a shared flat.",
+   "show": "€650. For one room. In a shared flat.",
+   "visual": {
+    "type": "hook",
+    "sticker": "RENT WATCH",
+    "lines": [
+     "€650",
+     "FOR ONE ROOM"
+    ],
+    "hot": [
+     "€650"
+    ],
+    "icon": "house"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "That's the typical price of a WG room in Berlin this winter semester. Wait for the cheaper areas.",
+   "show": "That's the typical (median) Berlin WG room this winter semester. Wait for the cheaper areas.",
+   "visual": {
+    "type": "number",
+    "label": "WG ROOM · BERLIN",
+    "value": "€650",
+    "count": {
+     "from": 0,
+     "to": 650,
+     "fmt": "€{:.0f}"
+    },
+    "sub": "median per month · winter 2026/27",
+    "icon": "house"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "Only Munich is worse. Berlin ties with Hamburg, way above the German average.",
+   "show": "Only Munich is worse. Berlin = Hamburg, way above the German average.",
+   "visual": {
+    "type": "bars",
+    "kicker": "WG ROOM PER MONTH",
+    "bars": [
+     {
+      "label": "MUNICH",
+      "value": 850,
+      "max": 900,
+      "prefix": "€",
+      "suffix": ""
+     },
+     {
+      "label": "BERLIN",
+      "value": 650,
+      "max": 900,
+      "prefix": "€",
+      "suffix": "",
+      "color": "red"
+     },
+     {
+      "label": "HAMBURG",
+      "value": 650,
+      "max": 900,
+      "prefix": "€",
+      "suffix": ""
+     },
+     {
+      "label": "GERMANY AVG",
+      "value": 510,
+      "max": 900,
+      "prefix": "€",
+      "suffix": ""
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "angry",
+   "move": "hop",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg"
+  },
+  {
+   "say": "Student on BAföG? The housing allowance is three hundred eighty euros. Do the maths.",
+   "show": "Student on BAföG? The housing allowance is €380. Do the maths.",
+   "visual": {
+    "type": "versus",
+    "kicker": "BAFÖG vs REALITY",
+    "left": {
+     "label": "BAFÖG HOUSING",
+     "value": "€380"
+    },
+    "right": {
+     "label": "BERLIN WG ROOM",
+     "value": "€650"
+    },
+    "change": "-€270",
+    "change_color": "red"
+   },
+   "pose": "shrug",
+   "emotion": "sad",
+   "move": "peek",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "That's seven thousand eight hundred euros a year. Just for a room.",
+   "show": "That's €7,800 a year. Just for a room.",
+   "visual": {
+    "type": "number",
+    "label": "PER YEAR",
+    "value": "€7,800",
+    "sub": "€650 × 12 months",
+    "icon": "euro"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "move": "dance",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg"
+  },
+  {
+   "say": "So where do you look? Near campuses in the south-east: Adlershof and Oberschöneweide are the cheapest per square metre.",
+   "show": "Where to look: near the south-east campuses. Adlershof and Oberschöneweide are the cheapest per m².",
+   "visual": {
+    "type": "map",
+    "kicker": "CHEAPER WITH A CAMPUS",
+    "pins": [
+     {
+      "lat": 52.431,
+      "lon": 13.53,
+      "label": "Adlershof €12.29/m²",
+      "color": "green"
+     },
+     {
+      "lat": 52.458,
+      "lon": 13.515,
+      "label": "Oberschöneweide €13.37/m²",
+      "color": "green"
+     },
+     {
+      "place": "alexanderplatz",
+      "label": "Alex"
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "star",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Berlin S-Bahn Bhf Ostkreuz (S41 1246).jpg"
+  },
+  {
+   "say": "So, what do you pay for your room? Follow Berlin in thirty!",
+   "show": "What do you pay for your room? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHAT DO YOU",
+    "line2": "PAY FOR YOUR ROOM?",
+    "bubble": "BERLIN MEDIAN · €650"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "WG-Gesucht.de / Moses Mendelssohn Institut – Wintersemester 2026/27",
+   "url": "https://www.wg-gesucht.de/presse/studentische-wohnkosten/wintersemester-2026-2027-wg-zimmer-mieten"
+  },
+  {
+   "name": "ZDFheute (dpa) – WG-Mieten in Millionenstädten",
+   "url": "https://www.zdfheute.de/politik/deutschland/mieten-wohngemeinschaften-wg-zimmer-staedte-studium-100.html"
+  },
+  {
+   "name": "dpa via Volksstimme – MLP Studentenwohnreport 2026",
+   "url": "https://www.volksstimme.de/panorama/studentisches-wohnen-in-berlin-nur-munchen-ist-teurer-4329205"
+  },
+  {
+   "name": "immowelt – Wohnung finden in Berlin als Studierende",
+   "url": "https://www.immowelt.de/ratgeber/mieten/wohnung-finden-berlin/studierende"
+  }
+ ],
+ "caption": {
+  "text": "Berlin WG room price 2026 🏠💸 €650 for one room in a shared flat: that's the median in Berlin this winter semester.\n\nOnly Munich is more expensive (€850). Hamburg is also at €650, and the German average is around €510. The BAföG housing allowance is €380, and €650 × 12 = €7,800 a year just for a room.\n\nWhere to look: near the south-east campuses. Adlershof (€12.29/m²) and Oberschöneweide (€13.37/m²) are the cheapest areas with a campus nearby (immowelt index, August 2026).\n\nWhat do you pay for your room?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "WGBerlin",
+   "BerlinRent",
+   "StudentInBerlin",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot shows that a WG room in Berlin costs a median €650 a month in winter semester 2026/27, compares it with Munich, Hamburg, the German average and the €380 BAföG housing allowance, and points to Adlershof and Oberschöneweide as cheaper areas near campuses."
+ }
+}

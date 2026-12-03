@@ -1,0 +1,229 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "deutschlandticket-price",
+ "topic": "transport",
+ "seed": 44,
+ "send_to": "flatmate or coworker who uses the BVG every day and is wondering if the Deutschlandticket still pays off",
+ "pinned_comment": "The maths: €66.80 ÷ €4 single ticket = 16.7, so from your 17th single ride in a month the Deutschlandticket wins. A 4-trip ticket goes from €12.40 to €13.20. Keeping yours or cancelling?",
+ "story_poll": {
+  "q": "Deutschlandticket at €66.80?",
+  "a": "Keeping it",
+  "b": "Cancelling"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE MAGIC NUMBER",
+  "from": 1,
+  "to": 5
+ },
+ "scenes": [
+  {
+   "say": "Your sixty-three euro Deutschlandticket is going up. Again.",
+   "show": "Your €63 Deutschlandticket is going up. Again.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN TRANSPORT",
+    "lines": [
+     "€63 → €66.80",
+     "FROM JANUARY"
+    ],
+    "hot": [
+     "€66.80"
+    ],
+    "icon": "train"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Berlin S-Bahn Bhf Ostkreuz (S41 1246).jpg"
+  },
+  {
+   "say": "From January first, it costs sixty-six euros eighty a month. And wait for the magic number that tells you if it's still worth it.",
+   "show": "From 1 January: €66.80 a month. And wait for the magic number that tells you if it's still worth it.",
+   "visual": {
+    "type": "number",
+    "label": "DEUTSCHLANDTICKET 2027",
+    "value": "€66.80",
+    "sub": "per month · from 1 January",
+    "icon": "train"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Berlin - S-Bahnhof Ostkreuz (7818295404).jpg"
+  },
+  {
+   "say": "It started at forty-nine euros in twenty twenty-three. That's about thirty-six percent more.",
+   "show": "It started at €49 in 2023. That's about +36%.",
+   "visual": {
+    "type": "bars",
+    "kicker": "PRICE PER MONTH",
+    "bars": [
+     {
+      "label": "2023",
+      "value": 49,
+      "max": 70,
+      "prefix": "€",
+      "suffix": ""
+     },
+     {
+      "label": "2025",
+      "value": 58,
+      "max": 70,
+      "prefix": "€",
+      "suffix": ""
+     },
+     {
+      "label": "2026",
+      "value": 63,
+      "max": 70,
+      "prefix": "€",
+      "suffix": ""
+     },
+     {
+      "label": "2027",
+      "value": 66.8,
+      "max": 70,
+      "prefix": "€",
+      "suffix": "",
+      "color": "red"
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "angry",
+   "move": "hop",
+   "photo": "File:EIII-U-Bahn-Zug im U-Bahnhof Berlin Biesdorf-Süd.jpg"
+  },
+  {
+   "say": "Good news: the Berlin single ticket stays at four euros.",
+   "show": "Good news: the Berlin AB single ticket stays at €4.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BERLIN AB SINGLE",
+    "title": "STAYS €4",
+    "sub": "2 hours · one direction",
+    "icon": "ticket",
+    "stamp": "="
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg"
+  },
+  {
+   "say": "But almost everything else goes up: the Vier-Fahrten-Karte, the day ticket, the Kurzstrecke.",
+   "show": "But almost everything else goes up: 4-trip ticket, day ticket, short trip.",
+   "visual": {
+    "type": "list",
+    "kicker": "FROM JANUARY",
+    "items": [
+     "4 TRIPS: €12.40 → €13.20",
+     "24 HOURS: €11.20 → €11.50",
+     "SHORT TRIP: €2.80 → €2.90"
+    ],
+    "icons": [
+     "arrow_up",
+     "arrow_up",
+     "arrow_up"
+    ]
+   },
+   "pose": "shrug",
+   "emotion": "sad",
+   "move": "peek",
+   "photo": "File:Berlin S-Bahn Bhf Ostkreuz (S41 1246).jpg"
+  },
+  {
+   "say": "So, the magic number. How many single rides a month until the Deutschlandticket pays off?",
+   "show": "The magic number: how many single rides a month until it pays off?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "Rides per month?",
+    "options": [
+     "9",
+     "17",
+     "30"
+    ],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Berlin - S-Bahnhof Ostkreuz (7818295404).jpg"
+  },
+  {
+   "say": "Seventeen. Sixty-six eighty divided by four euros. Ride more than that, and it still wins. Plus it works all over Germany.",
+   "show": "17. €66.80 ÷ €4 = 16.7. Ride more than that and it still wins. Plus: valid all over Germany.",
+   "visual": {
+    "type": "number",
+    "label": "THE MAGIC NUMBER",
+    "value": "17",
+    "count": {
+     "from": 0,
+     "to": 17,
+     "fmt": "{:.0f}"
+    },
+    "sub": "single rides a month = break-even",
+    "icon": "ticket"
+   },
+   "pose": "celebrate",
+   "emotion": "euro",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Berlin S-Bahn Bhf Ostkreuz (S41 1246).jpg"
+  },
+  {
+   "say": "So, keeping it, or cancelling? Follow Berlin in thirty!",
+   "show": "Keeping it, or cancelling? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "KEEPING IT",
+    "line2": "OR CANCELLING?",
+    "bubble": "17 RIDES = BREAK-EVEN"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Berliner Kurier – Deutschlandticket 66,80 Euro ab 2027",
+   "url": "https://www.berliner-kurier.de/article/deutschlandticket-lohnt-sich-rechner-einzelfahrschein-10532827"
+  },
+  {
+   "name": "berlin.de – VBB erhöht Ticketpreise ab 2027",
+   "url": "https://www.berlin.de/aktuelles/10659631-958090-vbb-erhoeht-ticketpreise-ab-2027-berlin-.html"
+  },
+  {
+   "name": "Berliner Zeitung – Neue Preise bei BVG und S-Bahn ab Januar 2027",
+   "url": "https://www.berliner-zeitung.de/article/10411726"
+  },
+  {
+   "name": "t-online – Deutschlandticket-Preisgeschichte",
+   "url": "https://www.t-online.de/finanzen/aktuelles/id_101063836/deutschlandticket-ist-teurer.html"
+  }
+ ],
+ "caption": {
+  "text": "Berlin Deutschlandticket price goes up again 🚇💶 From 1 January 2027 it costs €66.80 a month (now €63; it started at €49 in 2023).\n\nThe Berlin AB single ticket stays at €4. But the 4-trip ticket goes from €12.40 to €13.20, the 24-hour ticket from €11.20 to €11.50 and the short-trip ticket from €2.80 to €2.90.\n\nThe magic number: €66.80 ÷ €4 = 16.7, so from 17 single rides a month the Deutschlandticket still wins, and it works all over Germany.\n\nKeeping it or cancelling?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Deutschlandticket",
+   "BVG",
+   "ExpatsInBerlin",
+   "BerlinLife"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that the Deutschlandticket rises from €63 to €66.80 a month on 1 January 2027, that the Berlin AB single ticket stays at €4 while other fares rise, and that 17 single rides a month is the break-even point."
+ }
+}

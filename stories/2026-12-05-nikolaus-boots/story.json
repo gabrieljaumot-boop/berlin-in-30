@@ -1,0 +1,197 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "nikolaus-boots",
+ "topic": "wtf",
+ "series": "WTF GERMANY",
+ "seed": 33,
+ "send_to": "flatmate or partner, to secretly fill their boots tonight",
+ "pinned_comment": "Bonus: in some regions people put out a plate instead of a boot. And Nikolaus is not Christmas: the big presents still come on 24 December. Are you filling someone's boots tonight?",
+ "story_poll": {
+  "q": "Boots outside tonight?",
+  "a": "Obviously 🥾",
+  "b": "Wait, what?"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE FLATMATE HACK",
+  "from": 1,
+  "to": 5
+ },
+ "scenes": [
+  {
+   "say": "Tonight, Germans put their boots outside the door. On purpose.",
+   "show": "Tonight, Germans put their boots outside the door. On purpose.",
+   "visual": {
+    "type": "hook",
+    "sticker": "WTF GERMANY",
+    "lines": [
+     "PUT YOUR BOOTS",
+     "OUTSIDE",
+     "TONIGHT"
+    ],
+    "hot": [
+     "BOOTS",
+     "TONIGHT"
+    ],
+    "icon": "calendar"
+   },
+   "pose": "surprised",
+   "emotion": "laugh",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Nikolausstiefel 2.jpg"
+  },
+  {
+   "say": "Not a joke. It's Nikolaus. And wait for the flatmate hack.",
+   "show": "Not a joke. It's Nikolaus. And wait for the flatmate hack.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SATURDAY 5 DECEMBER",
+    "title": "NIKOLAUS EVE",
+    "sub": "Clean boots · outside the door",
+    "icon": "calendar"
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "slide",
+   "photo": "File:Nikolausstiefel.jpg"
+  },
+  {
+   "say": "Quick quiz. When does Nikolaus come?",
+   "show": "Quick quiz: when does Nikolaus come?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "Nikolaus comes…",
+    "options": [
+     "NIGHT 5→6 DEC",
+     "24 DEC",
+     "6 JAN"
+    ],
+    "answer": 0
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Nikolausstiefel 2.jpg"
+  },
+  {
+   "say": "The night from the fifth to the sixth. You clean your boots, put them outside on Saturday evening, and on Sunday morning they're full.",
+   "show": "The night of 5→6 Dec. Clean boots outside on Saturday evening, full on Sunday morning.",
+   "visual": {
+    "type": "list",
+    "kicker": "HOW IT WORKS",
+    "items": [
+     "SAT 5 DEC: BOOTS OUT",
+     "NIGHT: NIKOLAUS",
+     "SUN 6 DEC: FULL BOOTS"
+    ],
+    "icons": [
+     "calendar",
+     "bolt",
+     "star"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Nikolausstiefel.jpg"
+  },
+  {
+   "say": "Full of what? Sweets, nuts, apples, mandarins.",
+   "show": "Full of what? Sweets, nuts, apples, mandarins.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "star",
+    "title": "SWEETS · NUTS · FRUIT",
+    "pill": "INSIDE THE BOOT"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "dance",
+   "photo": "File:Nikolausstiefel 2.jpg"
+  },
+  {
+   "say": "Why boots? Legend says Saint Nicholas secretly threw coins down a chimney, and they landed in socks and shoes drying by the fire.",
+   "show": "Why boots? Legend: Saint Nicholas secretly threw coins down a chimney, into socks and shoes drying by the fire.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE LEGEND",
+    "title": "COINS IN THE SHOES",
+    "sub": "Saint Nicholas of Myra · 4th century",
+    "icon": "euro"
+   },
+   "pose": "point_up",
+   "emotion": "euro",
+   "move": "peek",
+   "photo": "File:Nikolausstiefel.jpg"
+  },
+  {
+   "say": "The hack: it's not just for kids. Fill your flatmate's boots tonight. Best surprise of the week.",
+   "show": "The hack: it's not just for kids. Fill your flatmate's boots tonight. Best surprise of the week.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FLATMATE HACK",
+    "title": "FILL THEIR BOOTS",
+    "sub": "Adults do it too · tonight!",
+    "icon": "heart"
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Nikolausstiefel 2.jpg"
+  },
+  {
+   "say": "So, are your boots going outside tonight? Follow Berlin in thirty!",
+   "show": "Are your boots going outside tonight? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "BOOTS OUTSIDE",
+    "line2": "TONIGHT?",
+    "bubble": "NIKOLAUS · 6 DEC"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Nikolausstiefel.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stuttgarter Zeitung – Wann stellt man den Stiefel raus?",
+   "url": "https://www.stuttgarter-zeitung.de/wissen/nikolaus-wann-stiefel-raus-mhsd-78853734.html"
+  },
+  {
+   "name": "Planet Wissen – Nikolaus",
+   "url": "https://www.planet-wissen.de/kultur/brauchtum/weihnachtsbraeuche/weihnachten-braeuche-feiertage-nikolaus-100.html"
+  },
+  {
+   "name": "web.de – Warum feiern wir Nikolaus",
+   "url": "https://web.de/magazine/wissen/geschichte/feiern-6-dezember-nikolaus-37528464"
+  },
+  {
+   "name": "t-online – Stiefel füllen (auch für Partner)",
+   "url": "https://www.t-online.de/leben/familie/feiertage/id_51581122/nikolaus-ideen-fuer-geschenke-womit-sie-die-stiefel-fuellen-koennen.html"
+  }
+ ],
+ "caption": {
+  "text": "Why Germans put their boots outside tonight 🥾🎅 Berlin and all of Germany celebrate Nikolaus on Sunday, 6 December.\n\nOn the evening of Saturday, 5 December, you clean your boots and put them outside the door. In the night Nikolaus fills them with sweets, nuts, apples and mandarins. The legend: Saint Nicholas of Myra secretly threw coins down a chimney, and they landed in socks and shoes drying by the fire.\n\nIt's not only for kids: fill your flatmate's boots tonight.\n\nAre your boots going outside?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Nikolaus",
+   "GermanTraditions",
+   "ExpatsInBerlin",
+   "ChristmasInGermany"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains the German Nikolaus tradition: clean boots are put outside the door on the evening of 5 December and are filled with sweets, nuts and fruit by the morning of 6 December."
+ }
+}

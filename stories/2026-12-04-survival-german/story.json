@@ -1,0 +1,193 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "survival-german",
+ "topic": "city",
+ "series": "SURVIVAL GERMAN",
+ "seed": 21,
+ "german": [
+  "Dit is Berlin",
+  "Berliner"
+ ],
+ "send_to": "friend or flatmate who just moved to Berlin and is learning German",
+ "pinned_comment": "Bonus: 'Allet jut?' is Berlinerisch for 'Alles gut?', how's it going. And if you ask for a pancake, say Eierkuchen. Which word did you already know?",
+ "story_poll": {
+  "q": "Did you know the Pfannkuchen one?",
+  "a": "Yes, obviously",
+  "b": "Mind blown"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE DOUGHNUT TRAP",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "Order this in Berlin and you get the wrong food. Five Berlin words.",
+   "show": "Order this in Berlin and you get the wrong food. 5 Berlin words.",
+   "visual": {
+    "type": "hook",
+    "sticker": "SURVIVAL GERMAN",
+    "lines": [
+     "SPEAK BERLIN",
+     "IN 30 SECONDS"
+    ],
+    "hot": [
+     "BERLIN"
+    ],
+    "icon": "people"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg"
+  },
+  {
+   "say": "Number five: Icke. It means I. Dit is Berlin!",
+   "show": "Number 5: Icke = I (ich). \"Dit is Berlin!\"",
+   "visual": {
+    "type": "rank",
+    "n": 5,
+    "of": 5,
+    "title": "ICKE",
+    "sub": "= ich · I"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg"
+  },
+  {
+   "say": "Number four: Dit. That's just das. Dit is jut means it's good.",
+   "show": "Number 4: Dit = das (that). \"Dit is jut\" = it's good.",
+   "visual": {
+    "type": "rank",
+    "n": 4,
+    "of": 5,
+    "title": "DIT",
+    "sub": "= das · that"
+   },
+   "pose": "point_up",
+   "emotion": "wink",
+   "move": "peek",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg"
+  },
+  {
+   "say": "Number three: Schrippe. Your bread roll. Nobody here says Brötchen.",
+   "show": "Number 3: Schrippe = bread roll (Brötchen).",
+   "visual": {
+    "type": "rank",
+    "n": 3,
+    "of": 5,
+    "title": "SCHRIPPE",
+    "sub": "= Brötchen · bread roll"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:Korb mit Brötchen.JPG"
+  },
+  {
+   "say": "Number two: Späti. The corner shop open late, your best friend at midnight.",
+   "show": "Number 2: Späti = late-night corner shop. Your best friend at midnight.",
+   "visual": {
+    "type": "rank",
+    "n": 2,
+    "of": 5,
+    "title": "SPÄTI",
+    "sub": "Late-night corner shop"
+   },
+   "pose": "explain",
+   "emotion": "heart",
+   "move": "slide",
+   "photo": "File:Spätkauf in Berlin-Kreuzberg.jpg"
+  },
+  {
+   "say": "And number one, the trap: Pfannkuchen. In Berlin, that's not a pancake. It's the jam doughnut the rest of Germany calls a Berliner.",
+   "show": "Number 1, the trap: Pfannkuchen. In Berlin it's NOT a pancake: it's the jam doughnut the rest of Germany calls a \"Berliner\".",
+   "visual": {
+    "type": "rank",
+    "n": 1,
+    "of": 5,
+    "title": "PFANNKUCHEN",
+    "sub": "= jam doughnut, not a pancake!"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "bounce",
+   "photo": "File:Berliner Pfannkuchen 3.jpg"
+  },
+  {
+   "say": "Want a real pancake? Ask for an Eierkuchen.",
+   "show": "Want a real pancake? Ask for an Eierkuchen.",
+   "visual": {
+    "type": "versus",
+    "kicker": "ORDER RIGHT",
+    "left": {
+     "label": "PANCAKE",
+     "value": "EIERKUCHEN"
+    },
+    "right": {
+     "label": "DOUGHNUT",
+     "value": "PFANNKUCHEN"
+    }
+   },
+   "pose": "shrug",
+   "emotion": "laugh",
+   "move": "hop",
+   "photo": "File:Berliner Pfannkuchen 3.jpg"
+  },
+  {
+   "say": "So, which one did you get wrong? Follow Berlin in thirty!",
+   "show": "Which one did you get wrong? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHICH ONE",
+    "line2": "DID YOU GET WRONG?",
+    "bubble": "ICKE? DIT? SCHRIPPE?"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "spin",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "berlin.de – Berliner Mundart und Sprüche",
+   "url": "https://www.berlin.de/tourismus/berlinerisch/4536545-4528094-berliner-mundart-und-sprueche.html"
+  },
+  {
+   "name": "familie.de – Berlinerisch (Pfannkuchen / Eierkuchen)",
+   "url": "https://www.familie.de/familienleben/berlinerisch-verstehen-sprechen-17-woerter-die-jeder-anfaenger-braucht--01J6HKTJ842F1S0ET5Q7CWFV00"
+  },
+  {
+   "name": "Berlin Stadtservice – Redensart (Schrippe)",
+   "url": "https://www.berlinstadtservice.de/xinh/Berlin_Redensart.html"
+  },
+  {
+   "name": "BerlinEcho – Berliner Dialekt (Icke, Dit, Jut)",
+   "url": "https://berlinecho.de/berliner-dialekt-ausdruecke/"
+  }
+ ],
+ "caption": {
+  "text": "Berlin German words you need 🐻🥨 Order a Pfannkuchen in Berlin and you won't get a pancake.\n\n5. Icke = ich (I)\n4. Dit = das (that). \"Dit is jut\" = it's good\n3. Schrippe = bread roll (Brötchen)\n2. Späti = late-night corner shop\n1. Pfannkuchen = the jam doughnut the rest of Germany calls a \"Berliner\". A real pancake is an Eierkuchen.\n\nWhich one did you get wrong?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "LearnGerman",
+   "Berlinerisch",
+   "ExpatsInBerlin",
+   "BerlinLife"
+  ],
+  "alt_text": "Animated Berlin bear mascot counts down five Berlin dialect words: Icke (I), Dit (that), Schrippe (bread roll), Späti (late-night shop) and Pfannkuchen, which in Berlin means a jam doughnut, while a pancake is called Eierkuchen."
+ }
+}

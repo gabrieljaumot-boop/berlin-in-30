@@ -1,0 +1,200 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "anmeldung",
+ "topic": "rules",
+ "series": "BUREAUCRACY HACKS",
+ "seed": 66,
+ "send_to": "friend who is moving to Berlin or just signed a new lease",
+ "pinned_comment": "Bonus: the online Anmeldung only works if you move within Germany with a German ID or an EU eID card (not with a residence permit card). Everyone else: book the Bürgeramt early. How long did you wait for your appointment?",
+ "story_poll": {
+  "q": "Your Anmeldung was…",
+  "a": "Easy",
+  "b": "A nightmare"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE LANDLORD RULE",
+  "from": 1,
+  "to": 5
+ },
+ "scenes": [
+  {
+   "say": "Moved to Berlin? You have fourteen days. Or you risk a fine of up to one thousand euros.",
+   "show": "Moved to Berlin? You have 14 days. Or risk a fine of up to €1,000.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BUREAUCRACY HACKS",
+    "lines": [
+     "14 DAYS",
+     "OR UP TO €1,000"
+    ],
+    "hot": [
+     "14 DAYS",
+     "€1,000"
+    ],
+    "icon": "alert",
+    "icon_color": "red"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Bürgeramt Hohenzollerndamm 20141003 15.jpg"
+  },
+  {
+   "say": "It's the Anmeldung, registering your address at the Bürgeramt. And wait for the rule about your landlord.",
+   "show": "It's the Anmeldung: registering your address at the Bürgeramt. And wait for the landlord rule.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ANMELDUNG",
+    "title": "REGISTER YOUR ADDRESS",
+    "sub": "Within 14 days of moving in",
+    "icon": "house"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Briesingstraße Bürgeramt.jpg"
+  },
+  {
+   "say": "Quick quiz. How much does it cost?",
+   "show": "Quick quiz: how much does it cost?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS THE PRICE",
+    "question": "The Anmeldung costs…",
+    "options": [
+     "€0",
+     "€15",
+     "€45"
+    ],
+    "answer": 0
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Bürgeramt Hohenzollerndamm 20141003 15.jpg"
+  },
+  {
+   "say": "Zero. It's free. You just need an appointment, your passport, and one form.",
+   "show": "€0. It's free. You need an appointment, your ID/passport and one form.",
+   "visual": {
+    "type": "number",
+    "label": "ANMELDUNG",
+    "value": "€0",
+    "sub": "No fee · appointment needed",
+    "icon": "ticket"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Briesingstraße Bürgeramt.jpg"
+  },
+  {
+   "say": "That form is the Wohnungsgeberbestätigung, signed by your landlord. Your rental contract does not count.",
+   "show": "The form: Wohnungsgeberbestätigung (landlord's move-in confirmation). Your rental contract does NOT count.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE KEY FORM",
+    "title": "WOHNUNGSGEBER­BESTÄTIGUNG",
+    "sub": "Contract ≠ confirmation",
+    "icon": "alert",
+    "icon_color": "red"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "peek",
+   "photo": "File:Bürgeramt Hohenzollerndamm 20141003 15.jpg"
+  },
+  {
+   "say": "No appointment in time? Keep proof that you tried. In practice, fines are usually much lower than the maximum.",
+   "show": "No appointment in time? Keep proof that you tried. In practice fines are usually far below the maximum.",
+   "visual": {
+    "type": "list",
+    "kicker": "NO APPOINTMENT?",
+    "items": [
+     "SCREENSHOT YOUR TRIES",
+     "KEEP CHECKING service.berlin.de",
+     "FINES: USUALLY FAR BELOW €1,000"
+    ],
+    "icons": [
+     "alert",
+     "calendar",
+     "euro"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:Briesingstraße Bürgeramt.jpg"
+  },
+  {
+   "say": "And the landlord rule: if your landlord won't give you that form, he risks up to one thousand euros too.",
+   "show": "The landlord rule: if your landlord won't give you the form, HE risks up to €1,000 too.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE LANDLORD RULE",
+    "title": "HE RISKS €1,000 TOO",
+    "sub": "He must confirm your move-in",
+    "icon": "house",
+    "stamp": "!"
+   },
+   "pose": "celebrate",
+   "emotion": "laugh",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Bürgeramt Hohenzollerndamm 20141003 15.jpg"
+  },
+  {
+   "say": "So, how long did you wait for your appointment? Follow Berlin in thirty!",
+   "show": "How long did you wait for your appointment? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "HOW LONG DID",
+    "line2": "YOU WAIT?",
+    "bubble": "14 DAYS · €0"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Briesingstraße Bürgeramt.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "service.berlin.de – Wohnsitz anmelden",
+   "url": "https://service.berlin.de/dienstleistung/120686/"
+  },
+  {
+   "name": "Bundesmeldegesetz § 54 (Bußgeld bis 1.000 Euro)",
+   "url": "https://www.gesetze-im-internet.de/bmg/__54.html"
+  },
+  {
+   "name": "Bußgeldkatalog – BMG (auch Wohnungsgeber)",
+   "url": "https://www.bussgeldkatalog.org/bundesmeldegesetz/"
+  },
+  {
+   "name": "Finanztip – zu spät umgemeldet",
+   "url": "https://finanztip.de/daily/wohnsitz-zu-spaet-umgemeldet-so-viel-bussgeld-droht-dir"
+  }
+ ],
+ "caption": {
+  "text": "Berlin Anmeldung: 14 days or up to €1,000 fine 📄⏰ If you move into a flat in Berlin, you must register your address (Anmeldung) within 14 days.\n\nIt's free. You need an appointment at a Bürgeramt, your ID or passport and the Wohnungsgeberbestätigung, the move-in confirmation signed by your landlord. Your rental contract does not replace it. The legal maximum fine for registering late is €1,000; in practice it's usually far lower. No appointment in time? Keep proof that you tried.\n\nAnd if your landlord refuses to give you the form, he risks up to €1,000 too.\n\nHow long did you wait for your appointment?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Anmeldung",
+   "Bürgeramt",
+   "ExpatsInBerlin",
+   "MovingToBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains the Berlin Anmeldung: register your address within 14 days, it costs nothing, you need the landlord's Wohnungsgeberbestätigung, late registration can be fined up to €1,000, and landlords who refuse the form also risk up to €1,000."
+ }
+}
