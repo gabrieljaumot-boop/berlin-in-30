@@ -1,0 +1,141 @@
+"""Build a reel from a story JSON.
+Usage:  python -m ber30.build stories/2026-12-02-bicing/story.json [--preview]
+Writes, next to the story: reel.mp4, caption.txt, preview.jpg (and work/ temp files)."""
+import json, os, sys, subprocess, time
+from .common import OFFSET, TAIL
+from . import voice, photos, music, sfx
+from .render import Renderer
+
+MAX_LEN = 60  # soft guide only: ~30 s is the target, longer is fine if the story holds attention
+
+def resolve_photos(story):
+    credits = []
+    for sc in story["scenes"]:
+        if sc.get("photo"):
+            try:
+                r = photos.get(sc["photo"])
+                sc["photo_path"] = r["path"]; sc["credit"] = r["credit"]
+                import re
+                a = re.split(r" from |\(|,| at | \d{1,2}:\d\d", r["author"])[0].strip()[:28]
+                if not re.search(r"[A-Za-zÀ-ÿ]{2}", a): a = "Wikimedia Commons user"   # font can't draw some scripts
+                if a not in [c[0] for c in credits]: credits.append((a, r["license"]))
+            except Exception as e:
+                print(f"  ! photo skipped ({sc['photo']}): {e}"); sc.pop("photo", None)
+    return credits
+
+def caption_text(story, credits):
+    c = story.get("caption", {})
+    parts = [c.get("text", "").strip()]
+    if story.get("sources"): parts.append("Source: " + ", ".join(s["name"] for s in story["sources"]))
+    if credits: parts.append("📸 Photos: " + ", ".join(f"{a} ({l})" for a, l in credits) + " via Wikimedia Commons")
+    if c.get("hashtags"): parts.append(" ".join("#" + h.lstrip("#") for h in c["hashtags"][:5]))
+    alt = c.get("alt_text")
+    out = "\n\n".join(p for p in parts if p)
+    if alt: out += "\n\n---\nALT TEXT (Advanced settings → Accessibility):\n" + alt
+    return out
+
+def series_number(path, story):
+    """Episode number for a recurring series (counts earlier stories with the same `series`)."""
+    s = story.get("series")
+    if not s: return None
+    root = os.path.dirname(os.path.dirname(os.path.abspath(path))); me = os.path.basename(os.path.dirname(os.path.abspath(path)))
+    n = 1
+    for d in sorted(os.listdir(root)):
+        if d >= me: continue
+        try:
+            if json.load(open(os.path.join(root, d, "story.json"))).get("series", "").upper() == s.upper(): n += 1
+        except Exception: pass
+    return n
+
+def extras_text(story, has_b):
+    out = []
+    if story.get("pinned_comment"): out.append("PINNED COMMENT (post it yourself right after publishing, then pin it):\n" + story["pinned_comment"])
+    sp = story.get("story_poll")
+    if sp: out.append(f"STORY RESHARE (share the reel to your Story + poll sticker):\nQ: {sp['q']}\nA: {sp['a']}  /  B: {sp['b']}")
+    out.append("COVER: in 'Edit cover' pick the first frame (also saved as cover.jpg). It is already 3:4-grid safe.")
+    if has_b: out.append("A/B HOOK: reel_B.mp4 has an alternative hook. Post it as a TRIAL REEL (non-followers only) a few hours later and compare 3-second retention in Insights.")
+    return "\n\n".join(out)
+
+BAIT = ("comment yes", "comment below", "tell us in the comments", "tag a friend", "tag someone", "tag 3", "share this", "send this to",
+        "like if", "double tap", "smash", "drop a")
+def lint(story):
+    """Engagement / format checks. Prints warnings; never blocks the build (except the hook rule)."""
+    w = []; sc = story["scenes"]
+    if not story.get("topic"): w.append("no 'topic' set (brand colour defaults to red)")
+    if not story.get("teaser"): w.append("no 'teaser' (open loop) — retention drops without it")
+    if sc[-1]["visual"]["type"] != "cta": w.append("last scene is not 'cta' (no branded ending / question)")
+    if not (6 <= len(sc) <= 9): w.append(f"{len(sc)} scenes (aim for 6-9)")
+    hk = sc[0]["visual"]
+    if len(hk.get("lines", [])) > 3: w.append("hook has more than 3 lines")
+    for l in hk.get("lines", []):
+        if len(l) > 20: w.append(f"hook line too long to read in 1 s: '{l}'")
+    first = story.get("caption", {}).get("text", "").split("\n")[0].lower()
+    if "berlin" not in first: w.append("caption first line has no 'Berlin' keyword (Instagram search)")
+    if not story.get("send_to"): w.append("no 'send_to' (who would DM this to whom?) — sends are the #1 reach signal")
+    if not story.get("pinned_comment"): w.append("no 'pinned_comment'")
+    txt = " ".join([s.get("say", "") + " " + s.get("show", "") for s in sc] + [story.get("caption", {}).get("text", "")]).lower()
+    for p in BAIT:
+        if p in txt: w.append(f"engagement bait phrase '{p}' (Instagram demotes it)")
+    for x in w: print("   ! " + x)
+    return w
+
+def main(path, preview_only=False):
+    t0 = time.time(); base = os.path.dirname(os.path.abspath(path)); work = os.path.join(base, "work"); os.makedirs(work, exist_ok=True)
+    story = json.load(open(path))
+    if story["scenes"][0]["visual"]["type"] != "hook":
+        sys.exit("ERROR: scene 1 must use the 'hook' template (frame 0 = the hook). Fix story.json and rebuild.")
+    lint(story)
+    story.setdefault("date", os.path.basename(base)[:10])
+    root_ = os.path.dirname(base)
+    story.setdefault("accent_idx", sum(1 for d in os.listdir(root_) if d < os.path.basename(base) and os.path.isdir(os.path.join(root_, d))))
+    if "cover" not in story:   # rotate cover layouts so neighbouring reels in the grid never look the same
+        from .render import Mascot
+        root = os.path.dirname(base); me = os.path.basename(base)
+        idx = sum(1 for d in os.listdir(root) if d < me and os.path.isdir(os.path.join(root, d)))
+        story["cover"] = Mascot.ORDER[idx % len(Mascot.ORDER)]
+    print("   cover layout:", story["cover"])
+    n = series_number(path, story)
+    if n: story["scenes"][0]["visual"]["sticker"] = f"{story['series'].upper()} #{n}"
+    print("1/5 photos"); credits = resolve_photos(story)
+    print("2/5 voice"); vo = os.path.join(work, "vo.wav")
+    timing = voice.synth(story["scenes"], vo, voice=story.get("voice", "am_michael"), speed=story.get("speed", 1.12), german=story.get("german", []))
+    T = timing[-1]["end"] + OFFSET + TAIL
+    print(f"   length: {T:.1f}s")
+    if T > story.get("max_len", MAX_LEN): print(f"   note: {T:.1f}s is long; fine if every scene earns its place, otherwise tighten")
+    json.dump(timing, open(os.path.join(work, "timing.json"), "w"), indent=1)
+    r = Renderer(story, timing, vo)
+    r.preview(os.path.join(base, "preview.jpg")); print("   preview:", os.path.join(base, "preview.jpg"))
+    r.frame(0.0).save(os.path.join(base, "cover.jpg"), quality=92)
+    open(os.path.join(base, "caption.txt"), "w").write(caption_text(story, credits) + "\n\n---\n" + extras_text(story, bool(story.get("hook_b"))))
+    if preview_only: return
+    if story.get("carousel", story.get("topic") in ("plans", "money", "rules")):
+        from . import carousel
+        cp = carousel.make(r, os.path.join(base, "carousel")); print(f"   carousel: {len(cp)} slides")
+    print("3/5 render"); video = r.render(os.path.join(work, "scenes"))
+    print("4/5 music + mix")
+    mp, fp, mix = os.path.join(work, "music.wav"), os.path.join(work, "fx.wav"), os.path.join(work, "mix.wav")
+    music.make(r.T, r.starts, mp, fp, seed=story.get("seed", 0))
+    sp = os.path.join(work, "sfx.wav"); sfx.make(r.T, sfx.events_for(story, r.starts, r.ends), sp)
+    d = int(OFFSET * 1000)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", vo, "-i", mp, "-i", fp, "-i", sp, "-filter_complex",
+        f"[0:a]adelay={d}|{d},apad=pad_dur=2,aformat=channel_layouts=stereo,asplit=2[vo][sc];[1:a]aformat=channel_layouts=stereo,volume=0.26[mu];"
+        "[mu][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mud];[2:a]aformat=channel_layouts=stereo,volume=0.35[fx];"
+        "[3:a]aformat=channel_layouts=stereo,volume=0.45[sf];"
+        "[vo][mud][fx][sf]amix=inputs=4:duration=shortest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9", "-t", f"{r.T:.3f}", "-ar", "48000", mix], check=True)
+    print("5/5 mux"); out = os.path.join(base, "reel.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-shortest", "-movflags", "+faststart", out], check=True)
+    if story.get("hook_b"):
+        print("B-hook variant")
+        v0 = story["scenes"][0]["visual"]; vb = dict(v0); vb.update(story["hook_b"])
+        story["scenes"][0]["visual"] = vb
+        sd = os.path.join(work, "scenes"); bd = os.path.join(work, "scenes_b"); os.makedirs(bd, exist_ok=True)
+        f0 = r.render_scene(0, bd)
+        vid_b = r.concat([f0] + [os.path.join(sd, f"scene_{i}.mp4") for i in range(1, len(r.starts))], os.path.join(bd, "video_only.mp4"))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", vid_b, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                        "-shortest", "-movflags", "+faststart", os.path.join(base, "reel_B.mp4")], check=True)
+        story["scenes"][0]["visual"] = v0
+    print(f"done in {time.time() - t0:.0f}s -> {out}")
+
+if __name__ == "__main__":
+    main(sys.argv[1], "--preview" in sys.argv)

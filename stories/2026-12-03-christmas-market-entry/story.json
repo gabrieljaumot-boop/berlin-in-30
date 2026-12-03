@@ -1,0 +1,218 @@
+{
+ "slug": "christmas-market-entry",
+ "topic": "plans",
+ "series": "TOURIST vs LOCAL",
+ "send_to": "flatmate or friend who just moved to Berlin and wants a Christmas market plan this weekend",
+ "pinned_comment": "The maths: a group of 4 pays €8 just to walk into Gendarmenmarkt in the evening. On a weekday before 2 pm, €0. Alt-Rixdorf is this weekend only: Fri 4 Dec 17–21, Sat 5 Dec 14–21, Sun 6 Dec 14–20 (U7 Karl-Marx-Straße). Which one are you doing?",
+ "story_poll": {
+  "q": "Christmas market this weekend?",
+  "a": "€2 Gendarmenmarkt",
+  "b": "€0 Alt-Rixdorf"
+ },
+ "voice": "am_michael",
+ "seed": 12,
+ "dim": 0.34,
+ "zoom": 0.17,
+ "teaser": {
+  "text": "WAIT FOR THE 3-DAY MARKET",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "Berlin's most famous Christmas market charges two euros… just to walk in.",
+   "show": "Berlin's most famous Christmas market charges €2… just to walk in.",
+   "visual": {
+    "type": "hook",
+    "sticker": "TOURIST vs LOCAL",
+    "lines": [
+     "€2 TO ENTER",
+     "A CHRISTMAS",
+     "MARKET?!"
+    ],
+    "hot": [
+     "€2"
+    ],
+    "icon": "euro",
+    "icon_color": "red"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Weihnachtszauber-Gendarmenmarkt-Berlin2016-Weihnachtsmarkt.jpg"
+  },
+  {
+   "say": "Tourists pay at night. Locals come on weekdays before two: free. And wait for the three-day market.",
+   "show": "Tourists pay at night. Locals come on weekdays before 2 pm: free. And wait for the 3-day market.",
+   "visual": {
+    "type": "versus",
+    "kicker": "GENDARMENMARKT ENTRY",
+    "left": {
+     "label": "EVENING",
+     "value": "€2"
+    },
+    "right": {
+     "label": "MON–FRI <2PM",
+     "value": "€0"
+    },
+    "change": "-100%",
+    "change_color": "green"
+   },
+   "pose": "shrug",
+   "emotion": "laugh",
+   "move": "slide",
+   "photo": "File:Weihnachtskitsch am Gendarmenmarkt.jpg"
+  },
+  {
+   "say": "Glühwein? Four to six euros a mug this year. Plus Pfand: bring the mug back, get it back.",
+   "show": "Glühwein? €4–6 a mug this year. Plus Pfand (deposit): bring the mug back, get it back.",
+   "visual": {
+    "type": "number",
+    "label": "GLÜHWEIN IN BERLIN",
+    "value": "€4–6",
+    "sub": "per mug · + Pfand (deposit) you get back",
+    "icon": "euro"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "hop",
+   "photo": "File:Gluehwein Bude (Mulled Wine Stall) - geo.hlipp.de - 31144.jpg"
+  },
+  {
+   "say": "Most markets are free anyway: Alexanderplatz, Humboldt Forum, Charlottenburg.",
+   "show": "Most markets are free anyway: Alexanderplatz, Humboldt Forum, Charlottenburg.",
+   "visual": {
+    "type": "list",
+    "kicker": "FREE TO ENTER",
+    "items": [
+     "ALEXANDERPLATZ",
+     "HUMBOLDT FORUM",
+     "CHARLOTTENBURG PALACE"
+    ],
+    "icons": [
+     "ticket",
+     "ticket",
+     "ticket"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:Weihnachtsmarkt auf dem Alexanderplatz 2018, 2.jpg"
+  },
+  {
+   "say": "But locals wait all year for one market. Guess: how long is it open?",
+   "show": "But locals wait all year for one market. Guess: how long is it open?",
+   "visual": {
+    "type": "guess",
+    "kicker": "THE LOCAL SECRET",
+    "question": "Open for…",
+    "options": [
+     "3 DAYS",
+     "3 WEEKS",
+     "6 WEEKS"
+    ],
+    "answer": 0
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Christmas market Rixdorf Berlin-Neukölln 2025-12-07 07.jpg"
+  },
+  {
+   "say": "Three days! Friday to Sunday, Alt-Rixdorf in Neukölln. Oil lamps, charity stalls, free entry.",
+   "show": "3 days! Fri–Sun, 4–6 Dec: Alt-Rixdorf, Neukölln. Oil lamps, charity stalls, free entry.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ALT-RIXDORF · 4–6 DEC",
+    "title": "3 DAYS ONLY",
+    "sub": "Oil lamps · charity stalls · free entry",
+    "icon": "sun",
+    "icon_color": "green",
+    "stamp": "€0"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Christmas market Rixdorf Berlin-Neukölln 2025-12-07 01.jpg"
+  },
+  {
+   "say": "Friday from five, the weekend from two. U7 to Karl-Marx-Straße, then walk to Richardplatz.",
+   "show": "Fri from 5 pm, Sat + Sun from 2 pm. U7 to Karl-Marx-Straße, then walk to Richardplatz.",
+   "visual": {
+    "type": "list",
+    "kicker": "WHEN TO GO",
+    "items": [
+     "FRI 4 DEC · 17–21",
+     "SAT 5 DEC · 14–21",
+     "SUN 6 DEC · 14–20"
+    ],
+    "icons": [
+     "calendar",
+     "calendar",
+     "calendar"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Christmas market Rixdorf Berlin-Neukölln 2025-12-07 07.jpg"
+  },
+  {
+   "say": "So: two euros at the gate, or zero by oil lamp? Follow Berlin in thirty!",
+   "show": "€2 at the gate, or €0 by oil lamp? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "€2 AT THE GATE",
+    "line2": "OR €0 BY OIL LAMP?",
+    "bubble": "ALT-RIXDORF · €0"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Weihnachtszauber-Gendarmenmarkt-Berlin2016-Weihnachtsmarkt.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "berlin.de – Weihnachtsmarkt am Gendarmenmarkt",
+   "url": "https://www.berlin.de/weihnachtsmarkt/3235772-3496862-weihnachtsmarkt-am-gendarmenmarkt-bebelp.html"
+  },
+  {
+   "name": "berlin.de – Alt-Rixdorfer Weihnachtsmarkt",
+   "url": "https://www.berlin.de/weihnachtsmarkt/3240343-3496862-alt-rixdorfer-weihnachtsmarkt.html"
+  },
+  {
+   "name": "berlin.de – Weihnachtsmärkte mit freiem Eintritt",
+   "url": "https://www.berlin.de/weihnachtsmarkt/eintritt-frei/"
+  },
+  {
+   "name": "berlin.de – Wintermarkt am Humboldt Forum",
+   "url": "https://www.berlin.de/en/christmas-markets/8360550-3230598-weihnachtsmarkt-am-humboldt-forum.en.html"
+  },
+  {
+   "name": "dpa via Volksstimme – Glühwein prices in Berlin",
+   "url": "https://www.volksstimme.de/panorama/so-viel-kostet-gluhwein-auf-berliner-weihnachtsmarkten-4356237"
+  }
+ ],
+ "caption": {
+  "text": "Berlin Christmas markets: €2 to enter or €0? 🎄💶 Berlin's most famous market, the WeihnachtsZauber on Gendarmenmarkt, charges €2 entry, but it's free Monday to Friday before 2 pm (not on 24–26 and 31 Dec).\n\nMost other markets are free to enter: Alexanderplatz, Humboldt Forum, Schloss Charlottenburg. Glühwein costs €4–6 a mug in Berlin this year, plus a mug deposit (Pfand) you get back.\n\nThe local favourite only exists for 3 days: Alt-Rixdorfer Weihnachtsmarkt on Richardplatz, Neukölln, this weekend. Fri 4 Dec 17–21, Sat 5 Dec 14–21, Sun 6 Dec 14–20. Oil lamps, charity stalls, free entry. U7 Karl-Marx-Straße.\n\n€2 at the gate or €0 by oil lamp?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "BerlinChristmas",
+   "Weihnachtsmarkt",
+   "FreeBerlin",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot compares the €2 evening entry to the WeihnachtsZauber Christmas market on Gendarmenmarkt with free weekday entry before 2 pm, lists free Christmas markets, and presents the free Alt-Rixdorf Christmas market on Richardplatz in Neukölln, open only 4–6 December 2026."
+ },
+ "speed": 1.2
+}

@@ -1,0 +1,304 @@
+"""Render a story to silent scene videos (one MP4 per scene) + concat."""
+import math, os, subprocess, json
+import numpy as np
+import soundfile as sf
+from PIL import Image, ImageDraw, ImageFilter
+from .common import *
+from .templates import TEMPLATES, pose_keys
+from .mascot import draw_panot
+from . import fx as emofx
+from . import brand
+
+GS, GOY = 0.92, -22   # graphics layer below the Instagram top bar (safe zone: top 220 px, bottom 340 px, right 120 px)   # graphics layer scale / y offset
+
+# ---------- backgrounds ----------
+def gradient_bg(seed=3):
+    h2 = H
+    y = np.linspace(0, 1, h2)[:, None]; x = np.linspace(0, 1, W)[None, :]
+    base = np.zeros((h2, W, 3), np.float32)
+    top = np.array([22, 28, 54]); bot = np.array([8, 10, 22])
+    base[:] = (top * (1 - y[..., None]) + bot * y[..., None])
+    for cx, cy, r, col, a in [(0.15, 0.25, 0.55, RED, 0.22), (0.9, 0.55, 0.5, YEL, 0.10), (0.3, 0.85, 0.5, RED, 0.12)]:
+        d = np.sqrt(((x - cx) * W) ** 2 + ((y - cy) * h2) ** 2) / (r * W)
+        g = np.exp(-d ** 2 * 2.2)[..., None]
+        base = base * (1 - a * g) + np.array(col) * (a * g)
+    base += np.random.default_rng(seed).normal(0, 3.0, base.shape)
+    return Image.fromarray(np.clip(base, 0, 255).astype(np.uint8))
+
+class Backgrounds:
+    def __init__(self, scenes, dim=0.5):
+        self.scenes = scenes; self.cache = {}; self.dim = dim
+    def base(self, i):
+        if i in self.cache: return self.cache[i]
+        sc = self.scenes[i]; BW, BH = int(W * 1.12), int(H * 1.12)
+        if sc.get("photo_path") and os.path.exists(sc["photo_path"]):
+            im = Image.open(sc["photo_path"]).convert("RGB")
+            k = max(BW / im.width, BH / im.height)
+            im = im.resize((int(im.width * k) + 1, int(im.height * k) + 1), Image.LANCZOS)
+            fx = sc.get("focus", 0.5)
+            x0 = int((im.width - BW) * fx); y0 = (im.height - BH) // 2
+            im = im.crop((x0, y0, x0 + BW, y0 + BH))
+            if k > 1.8: im = im.filter(ImageFilter.GaussianBlur(min(4, (k - 1.8) * 3)))   # hide upscaling
+            a = np.asarray(im).astype(np.float32)
+            yy = np.linspace(0, 1, BH)[:, None, None]
+            dark = self.dim + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.35 * np.clip((yy - 0.6) / 0.4, 0, 1)
+            a = a * (1 - dark) + np.array(NAVY, np.float32) * dark
+            im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+        else:
+            im = gradient_bg(i).resize((BW, BH))
+        self.cache[i] = im; return im
+    def at(self, i, lt, dur):
+        base = self.base(i); u = clamp(lt / max(dur, 0.1))
+        zz = getattr(self, 'zoom', 0.1); z = 1.0 + zz * (1 - u) if i % 2 == 0 else 1.0 + zz * u
+        cw, ch = base.width / z, base.height / z
+        x0 = (base.width - cw) / 2; y0 = (base.height - ch) / 2
+        return base.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+
+# ---------- captions ----------
+def caption_chunks(timing):
+    out = []
+    for seg in timing:
+        words = seg["show"].split()
+        wts = [len(w) + 2 + (5 if w[-1] in ",.?!…" else 0) for w in words]
+        tot = sum(wts); t = seg["start"] + OFFSET; dur = seg["end"] - seg["start"]
+        for w, wt in zip(words, wts):
+            d = dur * wt / tot; out.append((t, t + d, w)); t += d
+    chunks, cur = [], []
+    for item in out:
+        cur.append(item); n_chars = sum(len(x[2]) for x in cur)
+        if (item[2][-1] in ",.?!…" and (len(cur) >= 2 or n_chars > 6)) or len(cur) >= 3 or n_chars > 16:
+            chunks.append(cur); cur = []
+    if cur: chunks.append(cur)
+    return chunks
+
+def draw_caption(img, chunks, t):
+    for ch in chunks:
+        if ch[0][0] - 0.05 <= t < ch[-1][1] + 0.05 or (ch is chunks[-1] and t >= ch[0][0]):
+            f = font(MONT, 74, "Black")
+            def colw(a, b, w):
+                if a <= t < b + 0.02: return YEL
+                return GREEN if any(c.isdigit() for c in w) or "€" in w else WHITE
+            layers = [text_layer(w.upper(), font(MONT, 84 if (any(c.isdigit() for c in w) or "€" in w) else 74, "Black"), colw(a, b, w), stroke=7) for a, b, w in ch]
+            gap = 22; total = sum(l.width for l in layers) + gap * (len(layers) - 1)
+            if total > 1000:
+                k = 1000 / total; layers = [l.resize((int(l.width * k), int(l.height * k))) for l in layers]; total = 1000; gap *= k
+            pop = ease_back(prog(t, ch[0][0] - 0.05, 0.14))
+            x = W / 2 - total / 2 * pop
+            for l in layers:
+                paste(img, l, x + l.width * pop / 2, 1495, scale=pop); x += (l.width + gap) * pop
+            return
+
+# ---------- mascot ----------
+class Mascot:
+    def __init__(self, story, starts, ends, vo_path):
+        self.story, self.starts, self.ends = story, starts, ends
+        self.vo, self.sr = sf.read(vo_path)
+        if self.vo.ndim > 1: self.vo = self.vo.mean(1)
+        rng = np.random.default_rng(5); self.blinks = list(np.cumsum(rng.uniform(2.2, 4.0, 20)))
+    def mouth(self, t):
+        c = int((t - OFFSET) * self.sr); h = int(self.sr / 30)
+        if c - h < 0 or c + h >= len(self.vo): return 0.0
+        r = np.sqrt(np.mean(self.vo[c - h:c + h] ** 2)) + 1e-9
+        return clamp((20 * math.log10(r) + 36) / 18)
+    def blink(self, t):
+        for b in self.blinks:
+            if b <= t < b + 0.16: return math.sin(math.pi * (t - b) / 0.16)
+        return 0.0
+    def pose(self, t):
+        k = max(i for i, s in enumerate(self.starts) if s <= t)
+        sc = self.story["scenes"][k]; lt = t - self.starts[k]; dur = self.ends[k] - self.starts[k]
+        keys = pose_keys(sc.get("pose", "explain"), dur)
+        th = sc.get("then")
+        if th and lt >= th["at"]:
+            keys = [(0, *self._interp(pose_keys(sc.get("pose", "explain"), dur), th["at"]))] + [(a + 0.3, *r) for a, *r in pose_keys(th["pose"], max(0.5, dur - th["at"]))]
+            lt = lt - th["at"]
+        return self._interp(keys, lt)
+    @staticmethod
+    def _interp(keys, lt):
+        if lt <= keys[0][0]: return list(keys[0][1:])
+        for a, b in zip(keys, keys[1:]):
+            if a[0] <= lt <= b[0]:
+                u = (lt - a[0]) / max(1e-6, b[0] - a[0]); u = u * u * (3 - 2 * u)
+                return [a[j] + (b[j] - a[j]) * u for j in range(1, 6)]
+        return list(keys[-1][1:])
+    # frame-0 cover layouts: (panot x, size, extra rotation, y offset, hook icon x). Varies per story so the grid never repeats.
+    COVERS = {"center": (540, 250, 0, 0, 250), "left": (330, 270, 6, 0, 790), "right": (740, 270, -6, 0, 290),
+              "big": (420, 350, 4, 40, 830), "lean": (790, 330, -16, 30, 280), "peek": (540, 400, 0, 150, 840)}
+    ORDER = ["left", "big", "right", "lean", "peek", "center"]
+    COVER_ARMS = {"center": (0, 0), "left": (0, 40), "right": (-40, 0), "big": (40, -40), "lean": (-40, -70), "peek": (-40, 40)}
+    @classmethod
+    def cover_style(cls, story):
+        c = story.get("cover")
+        if c in cls.COVERS: return c
+        import zlib
+        return cls.ORDER[zlib.crc32(story.get("slug", "x").encode()) % len(cls.ORDER)]
+    EMO = {"surprised": "shock", "celebrate": "happy", "excited": "star", "worried": "worried"}
+    def draw(self, img, t):
+        la, ra, br, lx, ly = self.pose(t)
+        m = self.mouth(t)
+        k = max(i for i, s in enumerate(self.starts) if s <= t); sc = self.story["scenes"][k]
+        lt = t - self.starts[k]
+        emo = sc.get("emotion") or self.EMO.get(sc.get("pose", ""), "normal")
+        th = sc.get("then")
+        if th and lt >= th["at"]: emo = th.get("emotion") or self.EMO.get(th["pose"], "normal")
+        eyes, sweat, smile = emo, 0.0, 0.7
+        if emo == "sad": eyes, smile, br = "sad", -1, -0.6
+        if emo == "think": eyes, lx, ly = "normal", 0.7, -0.8
+        if emo == "worried": eyes, sweat, smile, br = "normal", 1.0, -1, min(br, -0.7)
+        if emo == "angry": eyes, smile, br = "normal", -1, -1.0
+        if emo == "shock": br = max(br, 1.0)
+        # signature sign-off: on the branded ending Panot always winks and salutes (same gesture every reel)
+        if k == len(self.starts) - 1 and sc["visual"]["type"] == "cta":
+            fa = sc["visual"].get("follow_at", max(1.6, (self.ends[k] - self.starts[k]) - 1.8))
+            if lt >= fa: emo = eyes = "wink"; smile = 1.0; ra = 95 + 8 * math.sin(t * 10); la = 200
+        if k == 0:
+            da, dr = self.COVER_ARMS[self.cover_style(self.story)]; la += da; ra += dr
+        # gestures driven by speech energy
+        g = 26 * m
+        la += g * math.sin(t * 6.3); ra -= g * math.sin(t * 6.3 + 1.3)
+        # entrance pop + jumps
+        squash = 0.9 * math.exp(-lt * 6) * math.cos(lt * 18) + 0.4 * m * math.sin(t * 9)
+        jump = 0.0
+        if emo in ("happy", "star", "euro", "heart", "shock") or sc.get("jump"):
+            if lt < 0.5: jump = math.sin(math.pi * lt / 0.5)
+        bounce = abs(math.sin(t * 7)) * 22 * m
+        rot = 5 * math.sin(t * 1.7) + 5 * m * math.sin(t * 8.5)
+        if emo == "worried": rot += 3 * math.sin(t * 25) * (lt < 0.6)
+        AUTO = ["shake", "hop", "dance", "spin", "peek", "slide", "bounce", "hop", "dance", "spin"]
+        move = sc.get("move") or AUTO[k % len(AUTO)]
+        # travel around the screen: each scene has its own spot, Panot hops there
+        spots = [540, 690, 330, 670, 350, 540, 690, 330, 540, 670, 340]
+        cx0, size, crot, cyo, _ = self.COVERS[self.cover_style(self.story)]
+        spots[0] = cx0
+        if k == 1 and abs(spots[1] - cx0) < 120: spots[1] = 330 if cx0 > 540 else 720
+        if k > 0: size, crot, cyo = 250, 0, 0
+        last = len(self.starts) - 1
+        if self.story["scenes"][last]["visual"]["type"] == "cta":
+            spots[last % len(spots)] = 720            # ending: Panot right of centre, logo tile lands on the left
+            if abs(spots[(last - 1) % len(spots)] - 720) < 100: spots[(last - 1) % len(spots)] = 360
+        cur = spots[k % len(spots)]; prev = spots[(k - 1) % len(spots)] if k > 0 else cur
+        u = ease_out(prog(lt, 0.0, 0.55)); hop = math.sin(math.pi * clamp(lt / 0.55)) if prev != cur else 0
+        xpos = prev + (cur - prev) * u
+        rot += 14 * hop * (1 if cur < prev else -1)
+        sway = 14 * math.sin(t * 0.9)
+        lay = draw_panot(size, mouth=m, blink=self.blink(t) if eyes == "normal" or eyes == "shock" else 0, arms=(la, ra), look=(lx, ly),
+                         brows=br, squash=squash, smile=smile, eyes=eyes, sweat=sweat, t=t)
+        ok = self.story.get("outfit")
+        if ok is None:
+            import datetime
+            try: dd = datetime.date.fromisoformat(self.story.get("date", "")[:10])
+            except Exception: dd = datetime.date.today()
+            ok = "santa" if (dd.month == 12 and dd.day <= 26) else None
+        lay = emofx.outfit(lay, ok, size)
+        ent = prog(lt, 0.0, 0.6)
+        if move == "spin": rot += 360 * ease_out(ent) * (lt < 0.6)
+        if move == "slide": xpos = (-260 if cur < 540 else 1340) + (cur - (-260 if cur < 540 else 1340)) * ease_out(prog(lt, 0, 0.45)); hop = 0
+        if move == "dance": xpos += 38 * math.sin(t * 6.5); rot += 9 * math.sin(t * 6.5); bounce += 30 * abs(math.sin(t * 6.5))
+        if move == "bounce": bounce += 45 * abs(math.sin(t * 5.2))
+        if move == "shake": xpos += 9 * math.sin(t * 55) * (lt < 0.9)
+        peek = (1 - ease_back(prog(lt, 0.0, 0.5))) * 520 if move == "peek" else 0
+        rot += crot
+        low = {"guess": 190, "list": 70, "versus": 70, "map": 70, "rank": 70}.get(sc["visual"]["type"], 0)   # dense templates: Panot steps down
+        px, py = xpos + sway * (size == 250), 1250 + cyo + 5 * math.sin(t * 3.2) - 90 * max(jump, hop * 0.8) - bounce + peek + low
+        emofx.speed_lines(img, px, py - 40, 1 if cur > prev else -1, hop)
+        paste(img, lay, px, py, rot=rot)
+        fxemo = "shrug" if (sc.get("pose") == "shrug" and emo == "normal") else emo
+        emofx.draw(img, fxemo, px, py - 230 * size / 250, lt + (0.3 if k == 0 else 0), t, size=size)
+
+# ---------- frames ----------
+class Renderer:
+    def __init__(self, story, timing, vo_path):
+        self.story, self.timing = story, timing
+        self.starts = [0.0] + [seg["start"] + OFFSET - 0.15 for seg in timing[1:]]
+        self.T = timing[-1]["end"] + OFFSET + TAIL
+        self.ends = self.starts[1:] + [self.T]
+        self.chunks = caption_chunks(timing)
+        self.bg = Backgrounds(story["scenes"], story.get("dim", 0.42)); self.bg.zoom = story.get("zoom", 0.1)
+        from .sfx import events_for
+        self.punches = [t0 for t0, n in events_for(story, self.starts, self.ends) if n in ("pop", "thud", "cash")]
+        self.mascot = Mascot(story, self.starts, self.ends, vo_path)
+        self.tcol, _ = brand.topic(story)
+        v0 = story["scenes"][0]["visual"]; v0.setdefault("_topic", story.get("topic", "news"))
+        for sc_ in story["scenes"]:
+            if sc_["visual"]["type"] in ("myth", "rank", "map"): sc_["visual"]["_hot"] = brand.hot_colour(story)
+            if sc_["visual"]["type"] == "guess": sc_["visual"]["_cd"] = sc_.get("pause", 2.0); sc_["visual"]["_hot"] = brand.hot_colour(story)
+        v0["_tcol"] = self.tcol; v0["_hot"] = brand.hot_colour(story)
+        v0.setdefault("icon_x", Mascot.COVERS[Mascot.cover_style(story)][4])
+    def header(self, img, t, i):
+        img.alpha_composite(brand.logo(64), (60, 256))
+        text(img, "BERLIN IN 30", font(MONT, 34, "Black"), 262, 290, WHITE, stroke=3, stroke_fill=NAVY)
+        cr = self.story["scenes"][i].get("credit")
+        if cr:
+            import re as _re
+            a, _, l = cr.partition(" · "); a = _re.split(r" from |\(|,| at | \d{1,2}:\d\d", a)[0].strip()[:28]
+            if not _re.search(r"[A-Za-zÀ-ÿ]{2}", a): a = "Wikimedia Commons user"
+            s = "Photo: " + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 560, "SemiBold", 18)
+            text(img, s, f, W - 150 - text_layer(s, f, WHITE).width / 2, 290, (220, 225, 235))
+        d = ImageDraw.Draw(img)
+        if not getattr(self, "_still", False): d.rounded_rectangle((60, 232, W - 60, 242), radius=5, fill=(255, 255, 255, 60))
+        if not getattr(self, "_still", False): d.rounded_rectangle((60, 232, 60 + (W - 120) * clamp(t / self.T), 242), radius=5, fill=self.tcol + (255,))
+    def frame(self, t, i=None):
+        if i is None: i = max(k for k, s in enumerate(self.starts) if s <= t)
+        s, e = self.starts[i], self.ends[i]; lt = t - s
+        img = self.bg.at(i, lt, e - s).convert("RGBA")
+        fmode = self.story.get("floor", "ends")      # "ends" (hook + ending only, default) | "all" | "none"
+        if fmode == "all" or (fmode == "ends" and i in (0, len(self.starts) - 1)): brand.draw_floor(img, self.tcol)
+        hl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); self.header(hl, t, i); img.alpha_composite(hl)
+        vis = self.story["scenes"][i]["visual"]
+        sl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
+        sl = sl.resize((int(W * GS), int(H * GS)), Image.BILINEAR)
+        tz = self.story.get("teaser"); tz_on = bool(tz and tz.get("from", 1) <= i <= tz.get("to", 99)) and not getattr(self, "_still", False)
+        img.alpha_composite(sl, (int((W - W * GS) / 2), GOY + (55 if tz_on else 0)))
+        self.mascot.draw(img, t)
+        if i == len(self.starts) - 1 and vis["type"] == "cta":
+            brand.end_stamp(img, lt, vis.get("follow_at", max(1.6, (e - s) - 1.8)), self.tcol, self.story.get("topic") in ("money", "plans"))
+        if getattr(self, "_still", False): return img.convert("RGB")
+        if tz_on:
+            pul = 1 + 0.05 * math.sin(t * 8)
+            pill(img, tz["text"].upper(), W / 2, 362, YEL, NAVY, size=34, scale=pul * ease_back(prog(t, self.starts[tz.get("from", 1)], 0.35)))
+        draw_caption(img, self.chunks, t)
+        if i > 0: brand.tile_flip(img, lt, self.tcol)
+        # camera punch-in on visual beats
+        z = 0.0
+        for p in self.punches:
+            if 0 <= t - p < 0.25: z = max(z, 0.035 * (1 - (t - p) / 0.25))
+        if z > 0.002:
+            cw, ch = W / (1 + z), H / (1 + z)
+            img = img.resize((W, H), Image.BILINEAR, box=((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2))
+        return img.convert("RGB")
+    def render_scene(self, i, outdir):
+        s, e = self.starts[i], self.ends[i]; n0, n1 = round(s * FPS), round(e * FPS)
+        tmp, fin = f"{outdir}/tmp_{i}.mp4", f"{outdir}/scene_{i}.mp4"
+        p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                              "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp], stdin=subprocess.PIPE)
+        for n in range(n0, n1): p.stdin.write(self.frame(n / FPS, i).tobytes())
+        p.stdin.close(); p.wait()
+        if p.returncode != 0: raise RuntimeError(f"ffmpeg failed on scene {i}")
+        os.replace(tmp, fin); print(f"  scene {i}: {n1 - n0} frames", flush=True)
+        return fin
+    @staticmethod
+    def concat(files, out):
+        lst = out + ".txt"
+        with open(lst, "w") as f:
+            for fn in files: f.write(f"file '{os.path.abspath(fn)}'\n")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out], check=True)
+        return out
+    def render(self, outdir):
+        os.makedirs(outdir, exist_ok=True)
+        files = [self.render_scene(i, outdir) for i in range(len(self.starts))]
+        return self.concat(files, f"{outdir}/video_only.mp4")
+    @staticmethod
+    def safe_overlay(im):
+        """Shade where Instagram's UI sits on a Reel (top bar, caption block, button rail) + 3:4 grid-crop lines."""
+        o = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
+        for box in ((0, 0, W, 220), (0, H - 340, W, H), (W - 120, 900, W, H - 340)): d.rectangle(box, fill=(255, 0, 60, 70))
+        for y in (240, 1680): d.line((0, y, W, y), fill=(0, 255, 255, 200), width=4)
+        return Image.alpha_composite(im.convert("RGBA"), o).convert("RGB")
+    def preview(self, path, times=None, safe=True):
+        times = times or [0.0] + [(s + e) / 2 + 0.5 for s, e in zip(self.starts, self.ends)]
+        ims = [(self.safe_overlay(f) if safe else f).resize((270, 480)) for f in (self.frame(min(t, self.T - 0.05)) for t in times)]
+        cols = 4; rows = (len(ims) + cols - 1) // cols
+        g = Image.new("RGB", (270 * cols, 480 * rows), "black")
+        for k, im in enumerate(ims): g.paste(im, ((k % cols) * 270, (k // cols) * 480))
+        g.save(path, quality=88); return path

@@ -1,0 +1,9 @@
+models/
+cache/
+stories/*/work/
+stories/*/reel.mp4
+__pycache__/
+*.pyc
+stories/*/reel_B.mp4
+stories/*/carousel/
+models

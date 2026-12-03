@@ -1,0 +1,109 @@
+# Berlin in 30 — daily Instagram Reel
+
+Instagram account **Berlin in 30** (owner: Skip). Daily ~30-second Reels in **English** for **young internationals in Berlin**
+(students, Erasmus, expats, remote workers, people who just moved). Presenter: **Bärli**, an animated Berlin bear (brown, red-white scarf, red sneakers).
+Voice: Kokoro `am_michael`. Goal: the best Berlin account on Instagram — videos people watch to the end, rewatch, save and send to friends.
+Sister project of BCN in 30 (same engine, same rules; only the city, mascot and pronunciation change).
+
+## Daily routine (scheduled run)
+1. **Setup**: `bash setup.sh` (Python deps, Kokoro voice model, ffmpeg). ~2 min.
+2. **Avoid repeats**: list `stories/` and read the last ~10 `story.json`. Never repeat a story or angle from the last 14 days.
+3. **Find news** (last 24–48 h, max 3 days old) with WebSearch / WebFetch. Sources, in this order:
+   - English: berlin.de (official, has English pages), The Berlin Spectator, Exberliner, The Local Germany, IamExpat, BVG / S-Bahn Berlin for transport.
+   - Local (German): rbb24, Berliner Zeitung, Berliner Morgenpost, Tagesspiegel (free articles only), tip Berlin, Mit Vergnügen, Berliner Kurier.
+   - RENT WATCH data: Berliner Mietspiegel, IBB Wohnungsmarktbericht, Amt für Statistik Berlin-Brandenburg, as covered by rbb24 / Tagesspiegel.
+   - Avoid paywalled articles (Tagesspiegel Plus, Morgenpost+). Never copy text or photos from news sites: rewrite in our own words.
+4. **Pick ONE story** using the rules below. Verify every number/date in at least one primary or second source. When sources disagree
+   (e.g. opening hour 11 vs 12), say only what all sources agree on ("before 2 pm") or use the official source.
+5. **Photos**: `python -m ber30.photos search "<query>"` → Read `cache/search_sheet.jpg`, choose 3–6. Only OK licences (CC0 / PD / CC BY / CC BY-SA).
+   Wikimedia sometimes rate-limits: run searches one at a time with `timeout 120`; if a search hangs, kill it and retry with another query.
+   ALWAYS open the actual photo and check it shows what the scene says. No logos as main subject, no copyrighted characters,
+   no recognisable private people in the foreground (crowds from behind are fine). Never the BVG logo, the Ampelmännchen brand, or the Buddy Bär designs.
+6. **Write** `stories/YYYY-MM-DD-<slug>/story.json` (schema below; copy an existing story).
+7. **Preview**: `python -m ber30.build stories/<dir>/story.json --preview` → check length and Read `preview.jpg`. Fix every `!` warning.
+8. **Render**: `python -m ber30.build stories/<dir>/story.json` → `reel.mp4`, `cover.jpg`, `caption.txt`. Grab 2–3 frames with ffmpeg and look at them.
+9. **Commit + push** the story folder (reel.mp4 is git-ignored).
+10. **Deliver**: SendUserFile `reel.mp4` + `caption.txt` (+ `carousel/` if built), then a short message **in Catalan**: headline, why it was chosen,
+    who would send it to whom, sources (links), suggested posting time, what Skip should double-check.
+
+## What to cover (priority order)
+1. Housing / rent / WG-hunting / Anmeldung · 2. Transport (U-Bahn, S-Bahn, BVG strikes, closures, Deutschlandticket) · 3. Plans & leisure
+(free/cheap things, lakes, parks, flea markets, festivals) · 4. Jobs & money (wages, prices, cost of living, taxes) · 5. Rules & fines that affect you
+(Ruhezeit, recycling/Pfand, Rundfunkbeitrag, fare dodging, e-scooters) · 6. City & weather · 7. Viral curiosities.
+- **Money-saving / free plans perform best**. On weekends prefer a "save money / plan" video.
+- **Sport only for big moments** (Union or Hertha in a huge match, a final in Berlin). Otherwise skip.
+- **Avoid**: party politics and elections (unless a measure directly affects young people — then neutral), crime/incidents, contentious labour
+  disputes (a BVG strike is covered only as "what runs / what doesn't", never who is right), anything we cannot verify. One neutral sentence per side in a debate.
+
+## Script rules — MAXIMUM ATTENTION (most important section)
+Clickbait in framing, never in facts: exaggerate the angle, never invent or distort numbers.
+
+**Scene 1 = the hook (0–3 s) — ALWAYS. The build refuses a story whose first scene is not `hook`.**
+- `hook` template: 2–3 short lines, hot words coloured (`hot`), a `sticker` topic tag, optional `icon`. Frame 0 = the cover, hook text big.
+- Hook formulas: shocking fact, contrast ("Rents froze… so why is your WG €750?"), money ("€2 vs €0: same Christmas market"), warning
+  ("Don't take the S-Bahn on Friday if…"), secret ("Berliners don't tell tourists this"), "you're doing it wrong", numbers that sound impossible.
+- Bärli reacts strongly in scene 1 (`emotion`: `shock`, `euro`, `star`), `jump`, `move: shake`.
+
+**Keep them watching**
+- Scene 2 opens a loop ("Wait for the three-day market"); story-level `"teaser": {"text","from":1,"to":<scene before the payoff>}`.
+- Best fact last, then an easy question tied to the hook + "Follow Berlin in thirty!". Ideally the last line flows back into the first.
+- One idea per scene, a new visual every 2–4 s, 6–9 scenes. Change Bärli's emotion often. `zoom` 0.14–0.18, `dim` 0.32–0.38.
+- Length: ~30 s is a guide. German names make lines longer: cut filler words, never a good fact or the payoff.
+- No engagement bait ("comment YES", "tag 3 friends", "send this to…", "share"). Genuine questions are fine.
+
+**Pronunciation (Skip's explicit choice)**: German words are pronounced in **real German** inside the English narration.
+Write them in proper German spelling in `say` (Weihnachtsmarkt, Glühwein, Pfand, Anmeldung, Bürgeramt, Kreuzberg, Neukölln, Karl-Marx-Straße…),
+never respelled in English. `ber30/german.py` detects them from `WORDS` and speaks them with espeak `de` phonemes (+ fixes: ü, -er, uvular r).
+New words → add to `WORDS` (or story `"german": ["Teufelsberg"]`); if one sounds wrong, add hand-written IPA to `OVERRIDE`.
+Line names (U7, S41) are read "U seven", "S forty-one" automatically. English hacks only for non-German things: "Berlin in thirty".
+- Numbers spelled out in `say`, digits in `show`. Mention a day of the week together with its date ("Friday, 4 December").
+- Emotions: `shock` `euro` `happy` `star` `heart` `laugh` `cool` `wink` `worried` `sad` `angry` `think`. Moves: `shake` `hop` `dance` `spin` `peek` `slide` `bounce`.
+- **Outfits**: Santa hat automatically 1–26 December. Story `"outfit"`: `santa` · `beanie` (cold) · `summer` (straw hat: lakes, heat) · `none`.
+- **Signature ending** (automatic): jingle, the logo slab slams onto the pavement, Bärli winks and salutes.
+- **Cover variety**: frame-0 layout rotates between 6 layouts; vary scene 1's emotion from the previous reel.
+
+## Bärli's character (keep it consistent)
+- A Berlin bear who has lived in the city "since before the Wall fell". Classic *Berliner Schnauze*: direct, dry, a bit grumpy, but warm and
+  protective of newcomers. Obsessed with saving money, allergic to queues and the Bürgeramt waiting list. Jokes about situations (rents, BVG delays,
+  paperwork, the weather), **never about people or groups**.
+- Recurring characters (drawn/abstract only, never real people): the €900 WG Room (villain), the Späti (best friend), the Selfie-Stick Tourist (rival).
+- Celebrate follower milestones (1k, 5k, 10k) with a short thank-you reel.
+
+## Weekly series calendar (default; news that matters always wins)
+| Day | Format | topic |
+|---|---|---|
+| Mon | Big news of the week | news / housing |
+| Tue | RENT WATCH (one Kiez's rent, official data) or BUREAUCRACY HACKS (Anmeldung, Bürgeramt, tax ID, Rundfunkbeitrag, Ausländerbehörde, Schufa) | housing / rules |
+| Wed | Useful news (BVG, S-Bahn, rules) with a `guess` quiz | transport / rules |
+| Thu | TOURIST vs LOCAL: same plan, two prices ("€2 vs €0") — Bärli vs the Selfie-Stick Tourist | money / plans |
+| Fri | SURVIVAL GERMAN: 5 useful words/phrases as a `rank` countdown, Berlinerisch surprise last ("Icke", "Schrippe", "Wat?") | city |
+| Sat | FREE BERLIN: free plans, lakes, viewpoints, free museum Sundays, day trips under €10 with the Deutschlandticket | plans |
+| Sun | BÄRLI RESPONDS (a real follower comment Skip pastes in; hook `comment`) — if none, LOCALS DON'T TELL YOU | news / city |
+Big city events get their own reel without a series: Christmas markets, Silvester, Karneval der Kulturen, Berlinale, Lange Nacht der Museen,
+Fête de la Musique, 48 Stunden Neukölln, BVG strikes, big closures. No "MYTH OR TRUE" series. Rotate series (not always FREE BERLIN).
+Other formats: WTF GERMANY, ONE STOP AWAY (day trips by S-Bahn/RE: Potsdam, Spreewald, lakes), WEEKEND IN 30.
+**December → Christmas focus** (1 Dec – 6 Jan): Weihnachtsmärkte (paid vs free, Alt-Rixdorf), Glühwein + Pfand, Nikolaus (6 Dec, boots),
+Adventskalender, shops closing on 24 Dec, Silvester (firework rules, where to watch), Berliner Pfannkuchen at New Year. Verify dates/hours every time.
+
+## Engagement playbook
+- **Sends first**: fill `"send_to"` before writing. Never ask for sends on screen.
+- **Saves**: practical facts (dates, prices, addresses, free days) → on `plans`/`money` reels the SAVE IT tile appears.
+- `"pinned_comment"` (bonus fact / maths + question), `"story_poll"` {q, a, b}, companion carousel for plans/money/rules (post it the next day).
+- `guess` quiz 2–3×/week before the payoff, `"pause": 2.0`; the next scene states the verified answer.
+- **No B version** unless Skip asks for an A/B test.
+- **Search**: "Berlin" + topic words in the hook/sticker and the caption's first line; max 5 hashtags; alt text filled.
+- **Posting time** (Berlin time): ~12:30–13:30 or ~18:00–20:00; weekday evenings are strongest.
+
+## Brand identity (automatic)
+Berlin granite-slab pavement floor (only on hook + ending by default; `"floor"`: `ends` · `all` · `none`), logo slab (grey granite + red "30") in the header,
+slab-flip transitions + "clack" sound, branded ending, and the same **8-colour wheel** as BCN in 30 (each reel takes the next colour).
+Set `"topic"` (`housing` · `transport` · `plans` · `money` · `rules` · `wtf` · `city` · `news`) in every story.
+
+## story.json schema
+Same as BCN in 30 (see an existing story), with `"german": [...]` instead of `"catalan"`, default voice `am_michael`, default speed 1.2.
+Templates: `hook`, `number`, `headline`, `question`, `bars`, `icon_text`, `list`, `myth`, `rank`, `map` (Berlin PLACES in templates.py, Spree drawn),
+`guess`, `versus`, `cta`. Icons: poop bike bolt house euro train calendar alert music sun drop plane ticket people arrow_up arrow_down (no poop icon, ever).
+
+## Notes
+- Photo credits must stay (on screen + caption). Kokoro voice is Apache-2.0. Music and SFX are synthesized.
+- Skip reviews and posts manually from his phone. Never post anything yourself.

@@ -1,0 +1,124 @@
+"""Simple flat icons drawn with PIL. Every icon: draw_<name>(size, color) -> RGBA image (size x size)."""
+import math
+from PIL import Image, ImageDraw
+
+def _canvas(s): im = Image.new("RGBA", (s, s), (0, 0, 0, 0)); return im, ImageDraw.Draw(im)
+
+def bike(s, col, t=0.0):
+    im, d = _canvas(s); c = col + (255,); w = max(4, s // 22)
+    r = s * 0.2; by = s * 0.62; bx, fx = s * 0.24, s * 0.76
+    for wx in (bx, fx):
+        d.ellipse((wx - r, by - r, wx + r, by + r), outline=c, width=w)
+        for k in range(4):
+            a = t * 6 + k * math.pi / 4
+            d.line((wx - r * .85 * math.cos(a), by - r * .85 * math.sin(a), wx + r * .85 * math.cos(a), by + r * .85 * math.sin(a)), fill=col + (140,), width=max(2, w // 3))
+    crank = (s * 0.47, by); seat = (s * 0.4, s * 0.36); head = (s * 0.66, s * 0.33)
+    d.line((bx, by, crank[0], crank[1], seat[0], seat[1], bx, by), fill=c, width=w, joint="curve")
+    d.line((crank[0], crank[1], head[0], head[1] + s * .06, seat[0], seat[1]), fill=c, width=w, joint="curve")
+    d.line((head[0], head[1] + s * .06, fx, by), fill=c, width=w)
+    d.line((head[0], head[1], head[0], head[1] + s * .06), fill=c, width=w)
+    d.line((head[0] - s * .06, head[1], head[0] + s * .07, head[1] - s * .02), fill=c, width=w)
+    d.line((seat[0] - s * .07, seat[1], seat[0] + s * .06, seat[1]), fill=c, width=w + 2)
+    return im
+
+def bolt(s, col, t=0.0):
+    im, d = _canvas(s)
+    pts = [(0.58, 0.02), (0.18, 0.56), (0.45, 0.56), (0.36, 0.98), (0.82, 0.4), (0.55, 0.4), (0.68, 0.02)]
+    d.polygon([(x * s, y * s) for x, y in pts], fill=col + (255,)); return im
+
+def house(s, col, t=0.0):
+    im, d = _canvas(s); c = col + (255,)
+    d.polygon([(s * .5, s * .1), (s * .92, s * .48), (s * .08, s * .48)], fill=c)
+    d.rectangle((s * .18, s * .46, s * .82, s * .9), fill=c)
+    d.rectangle((s * .42, s * .62, s * .58, s * .9), fill=(0, 0, 0, 0))
+    d.rectangle((s * .25, s * .55, s * .36, s * .66), fill=(0, 0, 0, 0)); d.rectangle((s * .64, s * .55, s * .75, s * .66), fill=(0, 0, 0, 0))
+    return im
+
+def euro(s, col, t=0.0):
+    im, d = _canvas(s); c = col + (255,); w = max(6, s // 9)
+    d.arc((s * .18, s * .12, s * .9, s * .88), 50, 310, fill=c, width=w)
+    d.line((s * .08, s * .42, s * .62, s * .42), fill=c, width=w // 2 + 2); d.line((s * .08, s * .58, s * .62, s * .58), fill=c, width=w // 2 + 2)
+    return im
+
+def train(s, col, t=0.0):
+    im, d = _canvas(s); c = col + (255,)
+    d.rounded_rectangle((s * .22, s * .08, s * .78, s * .78), radius=int(s * .12), fill=c)
+    d.rounded_rectangle((s * .3, s * .18, s * .7, s * .44), radius=int(s * .04), fill=(0, 0, 0, 0))
+    for x in (.35, .65): d.ellipse((s * x - s * .05, s * .56, s * x + s * .05, s * .66), fill=(0, 0, 0, 0))
+    d.line((s * .32, s * .8, s * .18, s * .95), fill=c, width=max(4, s // 18)); d.line((s * .68, s * .8, s * .82, s * .95), fill=c, width=max(4, s // 18))
+    return im
+
+def calendar(s, col, t=0.0):
+    im, d = _canvas(s); c = col + (255,); w = max(5, s // 16)
+    d.rounded_rectangle((s * .1, s * .18, s * .9, s * .9), radius=int(s * .08), outline=c, width=w)
+    d.rectangle((s * .1, s * .18, s * .9, s * .36), fill=c)
+    for x in (.3, .7): d.line((s * x, s * .08, s * x, s * .26), fill=c, width=w)
+    for i in range(3):
+        for j in range(2): d.rectangle((s * (.22 + i * .2), s * (.48 + j * .18), s * (.32 + i * .2), s * (.58 + j * .18)), fill=c)
+    return im
+
+def alert(s, col, t=0.0):
+    im, d = _canvas(s); c = col + (255,)
+    d.polygon([(s * .5, s * .06), (s * .96, s * .9), (s * .04, s * .9)], fill=c)
+    d.rectangle((s * .45, s * .32, s * .55, s * .64), fill=(0, 0, 0, 0)); d.ellipse((s * .44, s * .7, s * .56, s * .82), fill=(0, 0, 0, 0))
+    return im
+
+def music(s, col, t=0.0):
+    im, d = _canvas(s); c = col + (255,)
+    d.ellipse((s * .1, s * .62, s * .38, s * .86), fill=c); d.ellipse((s * .58, s * .52, s * .86, s * .76), fill=c)
+    d.rectangle((s * .3, s * .14, s * .38, s * .74), fill=c); d.rectangle((s * .78, s * .06, s * .86, s * .64), fill=c)
+    d.polygon([(s * .3, s * .14), (s * .86, s * .04), (s * .86, s * .18), (s * .3, s * .28)], fill=c)
+    return im
+
+def sun(s, col, t=0.0):
+    im, d = _canvas(s); c = col + (255,)
+    d.ellipse((s * .3, s * .3, s * .7, s * .7), fill=c)
+    for k in range(8):
+        a = k * math.pi / 4 + t
+        d.line((s * .5 + s * .3 * math.cos(a), s * .5 + s * .3 * math.sin(a), s * .5 + s * .46 * math.cos(a), s * .5 + s * .46 * math.sin(a)), fill=c, width=max(5, s // 14))
+    return im
+
+def drop(s, col, t=0.0):
+    im, d = _canvas(s); c = col + (255,)
+    d.polygon([(s * .5, s * .06), (s * .2, s * .58), (s * .8, s * .58)], fill=c); d.ellipse((s * .2, s * .38, s * .8, s * .94), fill=c)
+    return im
+
+def plane(s, col, t=0.0):
+    im, d = _canvas(s); c = col + (255,)
+    d.polygon([(s * .5, s * .04), (s * .58, s * .38), (s * .95, s * .58), (s * .95, s * .66), (s * .58, s * .56), (s * .56, s * .82), (s * .68, s * .92), (s * .68, s * .97),
+               (s * .5, s * .92), (s * .32, s * .97), (s * .32, s * .92), (s * .44, s * .82), (s * .42, s * .56), (s * .05, s * .66), (s * .05, s * .58), (s * .42, s * .38)], fill=c)
+    return im
+
+def ticket(s, col, t=0.0):
+    im, d = _canvas(s); c = col + (255,)
+    d.rounded_rectangle((s * .06, s * .26, s * .94, s * .74), radius=int(s * .06), fill=c)
+    for y in (.26, .74): d.ellipse((s * .6 - s * .06, s * y - s * .06, s * .6 + s * .06, s * y + s * .06), fill=(0, 0, 0, 0))
+    for k in range(5): d.rectangle((s * .595, s * (.34 + k * .07), s * .605, s * (.37 + k * .07)), fill=(0, 0, 0, 0))
+    return im
+
+def people(s, col, t=0.0):
+    im, d = _canvas(s); c = col + (255,)
+    for cx, r in ((.32, .13), (.68, .13)):
+        d.ellipse((s * (cx - r), s * .14, s * (cx + r), s * (.14 + 2 * r)), fill=c)
+        d.pieslice((s * (cx - .22), s * .48, s * (cx + .22), s * 1.2), 180, 360, fill=c)
+    return im
+
+def arrow_up(s, col, t=0.0):
+    im, d = _canvas(s); c = col + (255,)
+    d.polygon([(s * .5, s * .06), (s * .9, s * .5), (s * .64, s * .5), (s * .64, s * .94), (s * .36, s * .94), (s * .36, s * .5), (s * .1, s * .5)], fill=c); return im
+
+def arrow_down(s, col, t=0.0):
+    return arrow_up(s, col, t).rotate(180)
+
+def poop(s, col=(120, 72, 40), t=0.0):
+    im, d = _canvas(s); c = (124, 78, 44, 255); dk = (90, 55, 30, 255)
+    for (x0, y0, x1, y1) in ((.12, .62, .88, .92), (.2, .4, .8, .68), (.3, .2, .7, .46)):
+        d.ellipse((s * x0, s * y0, s * x1, s * y1), fill=c, outline=dk, width=max(3, s // 40))
+    d.polygon([(s * .5, s * .04), (s * .38, s * .26), (s * .62, s * .26)], fill=c)
+    for ex in (.4, .6):
+        d.ellipse((s * (ex - .07), s * .5, s * (ex + .07), s * .64), fill=(255, 255, 255, 255))
+        d.ellipse((s * (ex - .03), s * .54, s * (ex + .03), s * .61), fill=(20, 20, 20, 255))
+    d.arc((s * .38, s * .66, s * .62, s * .84), 20, 160, fill=(20, 20, 20, 255), width=max(3, s // 30))
+    return im
+
+ICONS = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_")}
