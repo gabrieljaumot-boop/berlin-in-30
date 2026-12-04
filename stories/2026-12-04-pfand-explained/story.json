@@ -1,0 +1,194 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "pfand-explained",
+ "topic": "money",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 76,
+ "send_to": "flatmate with a balcony full of empty bottles, or a friend who just arrived in Germany",
+ "pinned_comment": "The maths: a six-pack of cans = €1.50 back. Tip: if a reusable crate has one broken bottle, the shop may only deduct that bottle's deposit, not refuse the whole crate. How many bottles do you have at home?",
+ "story_poll": {
+  "q": "Your Pfand habit:",
+  "a": "Always return them",
+  "b": "Balcony collection 🍾"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE RECEIPT TRICK",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "Every can you throw away is twenty-five cents in the bin.",
+   "show": "Every can you throw away = 25 cents in the bin.",
+   "visual": {
+    "type": "hook",
+    "sticker": "LOCALS DON'T TELL YOU",
+    "lines": [
+     "25 CENTS",
+     "IN EVERY CAN"
+    ],
+    "hot": [
+     "25 CENTS"
+    ],
+    "icon": "euro"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Krefeld, Germany - Bottle reverse vending machine in Rewe.jpg"
+  },
+  {
+   "say": "It's Pfand, the deposit you pay on drinks. And wait for the receipt trick.",
+   "show": "It's Pfand: the deposit you pay on drinks. And wait for the receipt trick.",
+   "visual": {
+    "type": "headline",
+    "kicker": "PFAND",
+    "title": "THE DRINK DEPOSIT",
+    "sub": "You pay it · you get it back",
+    "icon": "euro"
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "slide",
+   "photo": "File:Krefeld, Germany - Bottle reverse vending machine in Rewe.jpg"
+  },
+  {
+   "say": "Plastic bottles and cans with the deposit logo: always twenty-five cents. That's Einweg, single use.",
+   "show": "Plastic bottles + cans with the deposit logo: always 25 cents. That's Einweg (single use).",
+   "visual": {
+    "type": "bars",
+    "kicker": "PFAND PER BOTTLE",
+    "bars": [
+     {
+      "label": "EINWEG",
+      "value": 25,
+      "max": 30,
+      "prefix": "",
+      "suffix": "¢",
+      "color": "red"
+     },
+     {
+      "label": "MEHRWEG",
+      "value": 15,
+      "max": 30,
+      "prefix": "",
+      "suffix": "¢"
+     },
+     {
+      "label": "BEER",
+      "value": 8,
+      "max": 30,
+      "prefix": "",
+      "suffix": "¢"
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "hop",
+   "photo": "File:Krefeld, Germany - Bottle reverse vending machine in Rewe.jpg"
+  },
+  {
+   "say": "Reusable glass, Mehrweg: usually fifteen cents. Beer bottles: just eight.",
+   "show": "Reusable (Mehrweg): usually 15 cents. Beer bottles: 8 cents.",
+   "visual": {
+    "type": "versus",
+    "kicker": "MEHRWEG",
+    "left": {
+     "label": "MOST BOTTLES",
+     "value": "15¢"
+    },
+    "right": {
+     "label": "BEER",
+     "value": "8¢"
+    }
+   },
+   "pose": "shrug",
+   "emotion": "laugh",
+   "move": "peek",
+   "photo": "File:Krefeld, Germany - Bottle reverse vending machine in Rewe.jpg"
+  },
+  {
+   "say": "Where? Single-use bottles can go back anywhere that sells the same material. Put them in the machine, get a receipt, the Pfandbon.",
+   "show": "Where? Single-use goes back anywhere that sells the same material. Machine → receipt (Pfandbon).",
+   "visual": {
+    "type": "icon_text",
+    "icon": "arrow_down",
+    "title": "MACHINE → PFANDBON",
+    "pill": "SCAN AT THE TILL"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:Krefeld, Germany - Bottle reverse vending machine in Rewe.jpg"
+  },
+  {
+   "say": "The receipt trick: a Pfandbon stays valid for three years. But usually only in the shop that printed it.",
+   "show": "The receipt trick: a Pfandbon stays valid for 3 years. But usually only in the shop that printed it.",
+   "visual": {
+    "type": "number",
+    "label": "PFANDBON VALID FOR",
+    "value": "3 YEARS",
+    "sub": "usually only in that shop",
+    "icon": "ticket"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Krefeld, Germany - Bottle reverse vending machine in Rewe.jpg"
+  },
+  {
+   "say": "So, how many Pfand bottles are on your balcony right now? Follow Berlin in thirty!",
+   "show": "How many Pfand bottles are on your balcony right now? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "HOW MANY BOTTLES",
+    "line2": "ON YOUR BALCONY?",
+    "bubble": "25¢ EACH"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Abfalleimer mit Pfandflaschen Rosengarten Wasserspielplatz Sachsenstraße (München) 02.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Bundesumweltministerium – Pfandflasche = Mehrwegflasche?",
+   "url": "https://www.bundesumweltministerium.de/themen/wasser-ressourcen-abfall/kreislaufwirtschaft/abfallarten-abfallstroeme/verpackungsabfaelle/pfandflasche-mehrwegflasche"
+  },
+  {
+   "name": "Verbraucherzentrale – Mehrweg oder Einweg",
+   "url": "https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/abfall/mehrweg-oder-einweg-unterschiede-und-regeln-beim-pfand-11504"
+  },
+  {
+   "name": "Stiftung Warentest – Mehrwegflaschen",
+   "url": "https://www.test.de/Mehrwegflaschen-Am-besten-aus-der-Region-5115935-5120349/"
+  },
+  {
+   "name": "Öko-Test – Pfand: Welche Flaschen und Dosen",
+   "url": "https://www.oekotest.de/geld-versicherungen/verwirrung-beim-einkauf-fur-welche-flaschen-und-dosen-gibt-es-pfand_12450_1.html"
+  }
+ ],
+ "caption": {
+  "text": "Pfand in Germany explained: 25 cents in every can 🍾💶 In Berlin (and all of Germany) you pay a deposit on most drinks and get it back when you return the bottle.\n\n• Einweg (single-use plastic bottles and cans with the deposit logo): always 25 cents\n• Mehrweg (reusable): usually 15 cents, beer bottles 8 cents\n\nSingle-use bottles go back anywhere that sells the same material. The machine prints a Pfandbon: it stays valid for 3 years, but usually only in the shop that printed it.\n\nHow many Pfand bottles are on your balcony right now?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Pfand",
+   "LifeInGermany",
+   "ExpatsInBerlin",
+   "MoneyTips"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains the German bottle deposit: 25 cents on single-use bottles and cans, usually 15 cents on reusable bottles and 8 cents on beer bottles, returned via machines that print a receipt valid for three years."
+ }
+}

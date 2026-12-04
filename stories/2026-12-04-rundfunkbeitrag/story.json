@@ -1,0 +1,173 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "rundfunkbeitrag",
+ "topic": "rules",
+ "series": "BUREAUCRACY HACKS",
+ "seed": 75,
+ "send_to": "new flatmate or friend who just got the first letter from the Beitragsservice",
+ "pinned_comment": "Moving out? If you're the one registered, your Beitragsnummer moves with you, and someone who stays must register the flat again. Who pays it in your WG?",
+ "story_poll": {
+  "q": "Did you know only one person pays?",
+  "a": "Yes",
+  "b": "No, I've been paying!"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE WG RULE",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "No TV? You still pay. Eighteen euros thirty-six a month.",
+   "show": "No TV? You still pay. €18.36 a month.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BUREAUCRACY HACKS",
+    "lines": [
+     "NO TV?",
+     "STILL €18.36"
+    ],
+    "hot": [
+     "€18.36"
+    ],
+    "icon": "euro",
+    "icon_color": "red"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "It's the Rundfunkbeitrag, the public broadcasting fee. And wait for the WG rule that can save you money.",
+   "show": "It's the Rundfunkbeitrag (public broadcasting fee). And wait for the WG rule that saves you money.",
+   "visual": {
+    "type": "headline",
+    "kicker": "RUNDFUNKBEITRAG",
+    "title": "€18.36 A MONTH",
+    "sub": "Per flat · TV or not",
+    "icon": "euro"
+   },
+   "pose": "explain",
+   "emotion": "angry",
+   "move": "slide",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "It's per flat, not per person. It doesn't matter how many people live there, or if you own a TV.",
+   "show": "Per flat, not per person. Doesn't matter how many live there or if you own a TV.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "house",
+    "title": "ONE FLAT = ONE FEE",
+    "pill": "TV OR NO TV"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "hop",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "You pay every three months: fifty-five euros eight at once. Pay late, and there's an eight euro fee on top.",
+   "show": "You pay every 3 months: €55.08 at once. Pay late: +€8 fee.",
+   "visual": {
+    "type": "number",
+    "label": "EVERY 3 MONTHS",
+    "value": "€55.08",
+    "sub": "late payment: + €8 fee",
+    "icon": "calendar"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "peek",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "The WG rule: only one person registers and pays. Everyone else just sends the Beitragsservice that person's Beitragsnummer.",
+   "show": "The WG rule: ONE person registers and pays. Everyone else sends the Beitragsservice that person's number (Beitragsnummer).",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE WG RULE",
+    "title": "ONE PAYS FOR ALL",
+    "sub": "Others give the Beitragsnummer",
+    "icon": "people",
+    "stamp": "€0"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "Split it between three flatmates, and it's six euros twelve each. In a student dorm, though, every room pays on its own.",
+   "show": "Split by 3 flatmates: €6.12 each. But in a student dorm, every room pays on its own.",
+   "visual": {
+    "type": "versus",
+    "kicker": "SPLIT IT",
+    "left": {
+     "label": "ALONE",
+     "value": "€18.36"
+    },
+    "right": {
+     "label": "3 FLATMATES",
+     "value": "€6.12"
+    },
+    "change": "-67%",
+    "change_color": "green"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "dance",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "So, who pays it in your flat? Follow Berlin in thirty!",
+   "show": "Who pays it in your flat? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHO PAYS IT",
+    "line2": "IN YOUR FLAT?",
+    "bubble": "ONE FLAT · ONE FEE"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Verbraucherzentrale – Rundfunkbeitrag anmelden",
+   "url": "https://www.verbraucherzentrale.de/wissen/digitale-welt/fernsehen/rundfunkbeitrag-beitragspflicht-und-meldung-5793"
+  },
+  {
+   "name": "rundfunkbeitrag.de – Infobroschüre (WG, €55.08, €8 late fee)",
+   "url": "https://www.rundfunkbeitrag.de/pxy/assets/41bcaa5b9ffd79880140db308ca6d548fb1e4600/Infobrosch%C3%BCre%20Gefl%C3%BCchtete.pdf"
+  },
+  {
+   "name": "Verbraucherzentrale NRW – Rundfunkbeitrag für Studierende",
+   "url": "https://www.verbraucherzentrale.nrw/wissen/digitale-welt/fernsehen/rundfunkbeitrag-infos-fuer-studierende-und-auszubildende-5792"
+  }
+ ],
+ "caption": {
+  "text": "Berlin Rundfunkbeitrag explained: no TV, still €18.36 📺💶 The public broadcasting fee is €18.36 a month per flat, no matter how many people live there or whether you own a TV. It's paid every 3 months (€55.08); pay late and there's an €8 fee.\n\nThe WG rule: only one person registers and pays. Flatmates just give the Beitragsservice that person's Beitragsnummer. Split by 3, it's €6.12 each. In a student dorm, each room counts as its own flat.\n\nWho pays it in your flat?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Rundfunkbeitrag",
+   "GermanBureaucracy",
+   "ExpatsInBerlin",
+   "WGBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains the Rundfunkbeitrag: €18.36 a month per flat even without a TV, paid quarterly as €55.08 with an €8 late fee, and in a shared flat only one person pays while flatmates give that person's contribution number."
+ }
+}

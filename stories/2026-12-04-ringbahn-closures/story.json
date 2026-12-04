@@ -1,0 +1,191 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "ringbahn-closures",
+ "topic": "transport",
+ "seed": 71,
+ "send_to": "flatmate or friend who takes the Ringbahn or the S46 to go out this weekend",
+ "pinned_comment": "All dates: Halensee–Westend (S41/S42) and Schöneweide–Neukölln (S46) from Fri 4 Dec 21:45 to Mon 7 Dec 1:30. Westend–Beusselstraße (S41/S42) Mon 7 to Fri 11 Dec, nightly 22:00–1:30. Which line do you take?",
+ "story_poll": {
+  "q": "Affected this weekend?",
+  "a": "Yes, ugh",
+  "b": "Not my line"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE TIME-SAVING TIP",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "Taking the Ringbahn this weekend? Read this first.",
+   "show": "Taking the Ringbahn this weekend? Read this first.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN TRANSPORT",
+    "lines": [
+     "RINGBAHN CUT",
+     "THIS WEEKEND"
+    ],
+    "hot": [
+     "CUT"
+    ],
+    "icon": "alert",
+    "icon_color": "red"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Berlin S-Bahn Bhf Westend (S41 2535).jpg"
+  },
+  {
+   "say": "From tonight, Friday the fourth, at nine forty-five, until Monday at one thirty in the morning. And wait for the tip that saves you time.",
+   "show": "From tonight, Fri 4 Dec, 21:45, until Mon 7 Dec, 1:30. And wait for the time-saving tip.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FRI 4 DEC 21:45 → MON 7 DEC 1:30",
+    "title": "TWO GAPS AT ONCE",
+    "sub": "S41 · S42 · S46",
+    "icon": "calendar"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Berlin S-Bahn Bhf Ostkreuz (S41 1246).jpg"
+  },
+  {
+   "say": "Gap one: no S41 and S42 between Halensee and Westend. Gap two: no S46 between Schöneweide and Neukölln.",
+   "show": "Gap 1: no S41/S42 Halensee ↔ Westend. Gap 2: no S46 Schöneweide ↔ Neukölln.",
+   "visual": {
+    "type": "map",
+    "kicker": "WHERE IT'S CUT",
+    "pins": [
+     {
+      "lat": 52.4964,
+      "lon": 13.2905,
+      "label": "Halensee",
+      "color": "red"
+     },
+     {
+      "lat": 52.5185,
+      "lon": 13.2843,
+      "label": "Westend",
+      "color": "red"
+     },
+     {
+      "lat": 52.4553,
+      "lon": 13.5097,
+      "label": "Schöneweide",
+      "color": "red"
+     },
+     {
+      "lat": 52.4693,
+      "lon": 13.4423,
+      "label": "Neukölln",
+      "color": "red"
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "angry",
+   "move": "hop",
+   "photo": "File:Berlin S-Bahn Bhf Westend (S41 2535).jpg"
+  },
+  {
+   "say": "There are replacement buses, the Ersatzverkehr. Plan extra time.",
+   "show": "There are replacement buses (Ersatzverkehr). Plan extra time.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "train",
+    "title": "REPLACEMENT BUSES",
+    "pill": "PLAN EXTRA TIME"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Berlin - S-Bahnhof Ostkreuz (7818295404).jpg"
+  },
+  {
+   "say": "And it's not over Monday. Westend to Beusselstraße closes every night from Monday to Friday, ten p m to one thirty.",
+   "show": "Not over on Monday: Westend ↔ Beusselstraße closed every night Mon 7 – Fri 11 Dec, 22:00–1:30.",
+   "visual": {
+    "type": "list",
+    "kicker": "NEXT WEEK",
+    "items": [
+     "WESTEND ↔ BEUSSELSTR.",
+     "MON 7 – FRI 11 DEC",
+     "22:00 – 1:30 NIGHTLY"
+    ],
+    "icons": [
+     "alert",
+     "calendar",
+     "calendar"
+    ]
+   },
+   "pose": "shrug",
+   "emotion": "sad",
+   "move": "bounce",
+   "photo": "File:Berlin S-Bahn Bhf Ostkreuz (S41 1246).jpg"
+  },
+  {
+   "say": "The tip: check if a U-Bahn goes your way. It's often faster than the replacement bus in evening traffic.",
+   "show": "The tip: check if a U-Bahn goes your way. Often faster than the replacement bus in evening traffic.",
+   "visual": {
+    "type": "headline",
+    "kicker": "LOCAL TIP",
+    "title": "TAKE THE U-BAHN",
+    "sub": "Often faster than the bus",
+    "icon": "train",
+    "stamp": "!"
+   },
+   "pose": "celebrate",
+   "emotion": "cool",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg"
+  },
+  {
+   "say": "So, does this wreck your weekend plans? Follow Berlin in thirty!",
+   "show": "Does this wreck your weekend plans? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "DOES THIS WRECK",
+    "line2": "YOUR WEEKEND?",
+    "bubble": "FRI 21:45 → MON 1:30"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Berlin S-Bahn Bhf Westend (S41 2535).jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "berlin.de (dpa) – Ringbahn interrupted several times in early December",
+   "url": "https://www.berlin.de/en/news/10790258-5559700-ringbahn-anfang-dezember-mehrfach-unterb.en.html"
+  },
+  {
+   "name": "Berliner Kurier – Ringbahn-Sperrung Dezember (S41, S42, S46)",
+   "url": "https://www.berliner-kurier.de/article/ringbahn-sperrung-dezember-s41-s42-s46-ersatzverkehr-10651087"
+  }
+ ],
+ "caption": {
+  "text": "Berlin Ringbahn closed this weekend 🚇⚠️ From Friday 4 December, 21:45, until Monday 7 December, 1:30:\n\n• No S41/S42 between Halensee and Westend\n• No S46 between Schöneweide and Neukölln\n\nReplacement buses run. And next week, Westend–Beusselstraße (S41/S42) closes every night from Monday 7 to Friday 11 December, 22:00–1:30.\n\nTip: check if a U-Bahn goes your way. It's often faster than the replacement bus in evening traffic.\n\nDoes this wreck your weekend plans?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "SBahnBerlin",
+   "Ringbahn",
+   "BerlinTransport",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot warns that the Ringbahn S41/S42 is closed between Halensee and Westend and the S46 between Schöneweide and Neukölln from 4 to 7 December 2026, with replacement buses, nightly closures Westend–Beusselstraße 7–11 December, and a tip to use the U-Bahn."
+ }
+}

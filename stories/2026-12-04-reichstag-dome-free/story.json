@@ -1,0 +1,179 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "reichstag-dome-free",
+ "topic": "money",
+ "series": "TOURIST vs LOCAL",
+ "seed": 74,
+ "send_to": "friend with visitors coming to Berlin for Christmas",
+ "pinned_comment": "Bonus: the dome has a free audio guide. Register at bundestag.de (name + date of birth) and bring an ID for the security check. Have you been up there yet?",
+ "story_poll": {
+  "q": "Your Berlin view:",
+  "a": "Fernsehturm 🗼",
+  "b": "Reichstag dome 🏛️"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE SPONTANEOUS TRICK",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "Tourists pay twenty euros for this view. Locals pay zero.",
+   "show": "Tourists pay €20 for this view. Locals pay €0.",
+   "visual": {
+    "type": "hook",
+    "sticker": "TOURIST vs LOCAL",
+    "lines": [
+     "€20 vs €0",
+     "SAME SKYLINE"
+    ],
+    "hot": [
+     "€0"
+    ],
+    "icon": "euro"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Berliner Fernsehturm November 2013.jpg"
+  },
+  {
+   "say": "The tourist goes up the Fernsehturm. Tickets start at twenty euros. Wait for the spontaneous trick.",
+   "show": "The tourist goes up the Fernsehturm. Tickets from €20. Wait for the spontaneous trick.",
+   "visual": {
+    "type": "versus",
+    "kicker": "BERLIN VIEW",
+    "left": {
+     "label": "FERNSEHTURM",
+     "value": "€20+"
+    },
+    "right": {
+     "label": "REICHSTAG DOME",
+     "value": "€0"
+    },
+    "change": "-100%",
+    "change_color": "green"
+   },
+   "pose": "shrug",
+   "emotion": "laugh",
+   "move": "slide",
+   "photo": "File:Weltzeituhr mit Fernsehturm - Alexanderplatz.jpg"
+  },
+  {
+   "say": "The local goes up the glass dome of the Reichstag. Free. Every day.",
+   "show": "The local goes up the glass dome of the Reichstag. Free. Every day.",
+   "visual": {
+    "type": "headline",
+    "kicker": "REICHSTAGSKUPPEL",
+    "title": "FREE GLASS DOME",
+    "sub": "Open daily · rooftop terrace",
+    "icon": "ticket"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "dance",
+   "photo": "File:Reichstag Dome, Berlin (Ank Kumar) 04.jpg"
+  },
+  {
+   "say": "The catch: you have to register first, online on bundestag dot de, with your name and date of birth.",
+   "show": "The catch: register first, online at bundestag.de, with name + date of birth.",
+   "visual": {
+    "type": "list",
+    "kicker": "HOW TO GO",
+    "items": [
+     "REGISTER ON BUNDESTAG.DE",
+     "NAME + DATE OF BIRTH",
+     "BRING YOUR ID"
+    ],
+    "icons": [
+     "calendar",
+     "people",
+     "alert"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "hop",
+   "photo": "File:Reichstag building Berlin view from west before sunset.jpg"
+  },
+  {
+   "say": "Bring your ID. There's a security check at the entrance.",
+   "show": "Bring your ID: there's a security check at the entrance.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "BRING YOUR ID",
+    "pill": "SECURITY CHECK"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "peek",
+   "photo": "File:Reichstag building Berlin view from west before sunset.jpg"
+  },
+  {
+   "say": "The trick: no time to book? There's a service point right next to the Reichstag where you can register on the spot, if there's space.",
+   "show": "The trick: no booking? The visitor service point next to the Reichstag registers you on the spot, if there's space.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SPONTANEOUS TRICK",
+    "title": "REGISTER ON THE SPOT",
+    "sub": "Service point next to the Reichstag",
+    "icon": "people",
+    "stamp": "€0"
+   },
+   "pose": "celebrate",
+   "emotion": "cool",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Reichstag Dome, Berlin (Ank Kumar) 04.jpg"
+  },
+  {
+   "say": "So: twenty euros up the tower, or zero under the dome? Follow Berlin in thirty!",
+   "show": "€20 up the tower, or €0 under the dome? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "€20 UP THE TOWER",
+    "line2": "OR €0 UNDER THE DOME?",
+    "bubble": "REICHSTAG · €0"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Reichstag Dome, Berlin (Ank Kumar) 04.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "bundestag.de – Kuppel und Dachterrasse",
+   "url": "https://www.bundestag.de/besuche/kuppel-dachterrasseundachgartenrestaurant/kuppel-inhalt-244990"
+  },
+  {
+   "name": "berlin.de – Reichstagskuppel ohne Anmeldung besuchen",
+   "url": "https://www.berlin.de/tourismus/insidertipps/2577126-2339440-reichstagskuppel-ohne-anmeldung-besuchen.html"
+  },
+  {
+   "name": "visitBerlin – Fernsehturm tickets (from €20)",
+   "url": "https://www.visitberlin.de/en/tickets-berlin-tv-tower-and-restaurant-sphere"
+  }
+ ],
+ "caption": {
+  "text": "Berlin view for free: Reichstag dome vs Fernsehturm 🏛️💶 Tickets for the Fernsehturm start at €20. The glass dome and rooftop terrace of the Reichstag are open daily and free.\n\nThe catch: you must register first on bundestag.de (name and date of birth) and bring an ID for the security check. No booking? The visitor service point next to the Reichstag can register you on the spot, if there's space.\n\n€20 up the tower or €0 under the dome?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "FreeBerlin",
+   "Reichstag",
+   "BerlinTips",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot compares a Fernsehturm ticket from €20 with the free Reichstag glass dome, which needs online registration on bundestag.de, an ID, or spontaneous registration at the nearby visitor service point."
+ }
+}

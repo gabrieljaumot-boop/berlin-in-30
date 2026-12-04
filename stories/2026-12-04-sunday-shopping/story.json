@@ -1,0 +1,176 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "sunday-shopping",
+ "topic": "city",
+ "seed": 72,
+ "send_to": "friend who still has to buy Christmas presents and works all week",
+ "pinned_comment": "Check your mall's hours before you go: many open 13:00–18:00 on 6 and 20 December, some until 20:00. Small shops and supermarkets decide themselves. What are you buying?",
+ "story_poll": {
+  "q": "Sunday 6 Dec:",
+  "a": "Shopping 🛍️",
+  "b": "Christmas market 🎄"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE SECOND DATE",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "In Germany, shops are closed on Sundays. Except this one.",
+   "show": "In Germany, shops are closed on Sundays. Except this one.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN THIS SUNDAY",
+    "lines": [
+     "SHOPS OPEN",
+     "ON SUNDAY?!"
+    ],
+    "hot": [
+     "SUNDAY"
+    ],
+    "icon": "calendar"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg"
+  },
+  {
+   "say": "This Sunday, the sixth of December, is a verkaufsoffener Sonntag. Wait for the second date.",
+   "show": "This Sunday, 6 December, is a \"verkaufsoffener Sonntag\" (shopping Sunday). Wait for the second date.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SUNDAY 6 DECEMBER",
+    "title": "SHOPPING SUNDAY",
+    "sub": "verkaufsoffener Sonntag",
+    "icon": "calendar"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg"
+  },
+  {
+   "say": "Many malls open from one to six p m. Some stay open until eight.",
+   "show": "Many malls open 13:00–18:00. Some until 20:00.",
+   "visual": {
+    "type": "number",
+    "label": "OPENING HOURS",
+    "value": "13–18",
+    "sub": "many malls · some until 20:00",
+    "icon": "calendar"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg"
+  },
+  {
+   "say": "Why? Berlin allows only a few shopping Sundays a year, tied to big events. This one: the Christmas markets.",
+   "show": "Why? Berlin allows only a few shopping Sundays a year, tied to events. This one: the Christmas markets.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE RULE",
+    "title": "UP TO 8 A YEAR",
+    "sub": "Only for events · this one: Christmas markets",
+    "icon": "alert"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Christmas market Rixdorf Berlin-Neukölln 2025-12-07 01.jpg"
+  },
+  {
+   "say": "Quick quiz. When is the next shopping Sunday?",
+   "show": "Quick quiz: when is the next shopping Sunday?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "Next shopping Sunday?",
+    "options": [
+     "13 DEC",
+     "20 DEC",
+     "27 DEC"
+    ],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg"
+  },
+  {
+   "say": "The twentieth of December, four days before Christmas Eve. After that, back to normal: Sundays closed.",
+   "show": "20 December, 4 days before Christmas Eve. After that: Sundays closed again.",
+   "visual": {
+    "type": "list",
+    "kicker": "SAVE THE DATES",
+    "items": [
+     "SUN 6 DEC · OPEN",
+     "SUN 13 DEC · CLOSED",
+     "SUN 20 DEC · OPEN"
+    ],
+    "icons": [
+     "calendar",
+     "alert",
+     "calendar"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "euro",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg"
+  },
+  {
+   "say": "So, shopping on Sunday, or Christmas market? Follow Berlin in thirty!",
+   "show": "Shopping on Sunday, or Christmas market? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "SUNDAY SHOPPING",
+    "line2": "OR GLÜHWEIN?",
+    "bubble": "6 + 20 DEC"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "berlin.de (dpa) – Berlin stores are allowed to open on two Sundays during Advent",
+   "url": "https://www.berlin.de/en/news/10747148-5559700-berlin-stores-are-allowed-to-open-on-two.en.html"
+  },
+  {
+   "name": "IHK Berlin – Verkaufsoffene Sonntage 2026",
+   "url": "https://www.ihk.de/berlin/service-und-beratung/recht-und-steuern/gewerberecht/ladenoeffnungszeiten-3770050"
+  },
+  {
+   "name": "berlin.de – Sunday openings in Berlin",
+   "url": "https://www.berlin.de/en/shopping/1784369-2947095-verkaufsoffene-sonntage-in-berlin.en.html"
+  }
+ ],
+ "caption": {
+  "text": "Berlin shops open this Sunday 🛍️🎄 Sunday, 6 December is a shopping Sunday (verkaufsoffener Sonntag) in Berlin.\n\nMany malls open 13:00–18:00, some until 20:00. Berlin allows only a few Sunday openings a year, tied to events: this one is for the Christmas markets. The next one is Sunday, 20 December. Sunday 13 December: closed as usual.\n\nShopping on Sunday or Christmas market?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "BerlinShopping",
+   "ChristmasInBerlin",
+   "ExpatsInBerlin",
+   "BerlinLife"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that Berlin shops may open on Sunday 6 December and Sunday 20 December 2026, with many malls open 13:00–18:00, because Berlin allows a few event-linked Sunday openings a year."
+ }
+}

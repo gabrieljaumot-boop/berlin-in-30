@@ -1,0 +1,183 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "potsdam-christmas",
+ "topic": "plans",
+ "series": "ONE STOP AWAY",
+ "seed": 73,
+ "german": [
+  "Luisenplatz",
+  "Bassinplatz"
+ ],
+ "send_to": "friend looking for a weekend plan outside Berlin, or someone with a Deutschlandticket",
+ "pinned_comment": "Plan: Potsdamer Weihnachtszauber (Luisenplatz → Brandenburger Straße → Bassinplatz), free, until 27 Dec. Bonus this weekend only: Böhmischer Weihnachtsmarkt in Babelsberg, 4–6 Dec. Have you been to Potsdam yet?",
+ "story_poll": {
+  "q": "Potsdam this weekend?",
+  "a": "Let's go 🚆",
+  "b": "Staying in Berlin"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE 1-WEEKEND MARKET",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "One train from Berlin, and you're at a Christmas market one and a half kilometres long.",
+   "show": "One train from Berlin: a Christmas market 1.5 km long.",
+   "visual": {
+    "type": "hook",
+    "sticker": "ONE STOP AWAY",
+    "lines": [
+     "1.5 KM OF",
+     "CHRISTMAS",
+     "MARKET"
+    ],
+    "hot": [
+     "1.5 KM"
+    ],
+    "icon": "train"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Potsdam, Weihnachtsmarkt, 2017 11.jpg"
+  },
+  {
+   "say": "It's Potsdam. And wait for the market that's only on this weekend.",
+   "show": "It's Potsdam. And wait for the market that's only on this weekend.",
+   "visual": {
+    "type": "headline",
+    "kicker": "DAY TRIP",
+    "title": "POTSDAM",
+    "sub": "By train from Berlin · check closures first",
+    "icon": "train"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Potsdam, Weihnachtsmarkt, 2017 09.jpg"
+  },
+  {
+   "say": "The Potsdamer Weihnachtszauber fills the whole old-town street, from Luisenplatz to Bassinplatz. Ice rink, Ferris wheel, free entry.",
+   "show": "The Potsdamer Weihnachtszauber fills the whole street from Luisenplatz to Bassinplatz. Ice rink, Ferris wheel, free entry.",
+   "visual": {
+    "type": "list",
+    "kicker": "POTSDAMER WEIHNACHTSZAUBER",
+    "items": [
+     "ICE RINK",
+     "FERRIS WHEEL",
+     "FREE ENTRY"
+    ],
+    "icons": [
+     "star",
+     "sun",
+     "ticket"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "dance",
+   "photo": "File:Potsdam, Weihnachtsmarkt, 2017 05.jpg"
+  },
+  {
+   "say": "Friday and Saturday until ten p m, Sunday until nine.",
+   "show": "Fri + Sat until 22:00, Sun until 21:00. Until 27 December.",
+   "visual": {
+    "type": "number",
+    "label": "OPEN UNTIL",
+    "value": "22:00",
+    "sub": "Fri + Sat · Sun until 21:00 · until 27 Dec",
+    "icon": "calendar"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Potsdam, Weihnachtsmarkt, 2017 09.jpg"
+  },
+  {
+   "say": "Getting there: five euros single with an A B C ticket, or zero extra with the Deutschlandticket.",
+   "show": "Getting there: €5 single (ABC ticket), or €0 extra with the Deutschlandticket.",
+   "visual": {
+    "type": "versus",
+    "kicker": "TRAIN TO POTSDAM",
+    "left": {
+     "label": "ABC SINGLE",
+     "value": "€5"
+    },
+    "right": {
+     "label": "D-TICKET",
+     "value": "€0"
+    }
+   },
+   "pose": "shrug",
+   "emotion": "euro",
+   "move": "peek",
+   "photo": "File:Potsdam, Weihnachtsmarkt, 2017 11.jpg"
+  },
+  {
+   "say": "And the bonus: the Böhmischer Weihnachtsmarkt in Babelsberg. Only two weekends a year, and this is the last one: the fourth to the sixth.",
+   "show": "Bonus: the Böhmischer Weihnachtsmarkt in Babelsberg. Only 2 weekends a year, this is the last: 4–6 December.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BABELSBERG · 4–6 DEC",
+    "title": "LAST WEEKEND",
+    "sub": "Bohemian Christmas market",
+    "icon": "star",
+    "stamp": "!"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Potsdam, Weihnachtsmarkt, 2017 05.jpg"
+  },
+  {
+   "say": "So, Potsdam this weekend, or staying in Berlin? Follow Berlin in thirty!",
+   "show": "Potsdam this weekend, or staying in Berlin? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "POTSDAM",
+    "line2": "THIS WEEKEND?",
+    "bubble": "€0 WITH D-TICKET"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Potsdam, Weihnachtsmarkt, 2017 11.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "berlin.de – Potsdam im Advent: Weihnachtsmärkte",
+   "url": "https://www.berlin.de/tourismus/brandenburg/veranstaltungen/3683006-3479097-potsdam-im-advent-weihnachtsmaerkte-musi.html"
+  },
+  {
+   "name": "Festivals in Deutschland – Potsdamer Weihnachtszauber 2026",
+   "url": "https://www.festivalsindeutschland.de/festival/potsdamer-weihnachtszauber"
+  },
+  {
+   "name": "Berliner Kurier – VBB-Preise 2026 (ABC single €5)",
+   "url": "https://www.berliner-kurier.de/article/deutschlandticket-lohnt-sich-rechner-einzelfahrschein-10532827"
+  }
+ ],
+ "caption": {
+  "text": "Potsdam Christmas market: a day trip from Berlin 🚆🎄 The Potsdamer Weihnachtszauber fills the whole old-town street from Luisenplatz to Bassinplatz, about 1.5 km: ice rink, Ferris wheel, free entry. Until 27 December; Fri + Sat 11–22, Sun 11–21.\n\nTrain: €5 single with a Berlin ABC ticket, or no extra cost with the Deutschlandticket.\n\nBonus this weekend only: the Böhmischer Weihnachtsmarkt in Babelsberg, 4–6 December, its last weekend this year.\n\nPotsdam this weekend or staying in Berlin?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Potsdam",
+   "DayTripFromBerlin",
+   "Weihnachtsmarkt",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot recommends a day trip to Potsdam's 1.5 km Christmas market, Potsdamer Weihnachtszauber, with free entry, an ice rink and a Ferris wheel, reachable for €5 or with the Deutschlandticket, plus the Bohemian Christmas market in Babelsberg on 4–6 December 2026."
+ }
+}
