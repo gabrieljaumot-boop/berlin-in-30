@@ -87,6 +87,16 @@
       "label": "Neukölln",
       "color": "red"
      }
+    ],
+    "cuts": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
     ]
    },
    "pose": "point_up",

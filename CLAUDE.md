@@ -101,8 +101,12 @@ Set `"topic"` (`housing` · `transport` · `plans` · `money` · `rules` · `wtf
 
 ## story.json schema
 Same as BCN in 30 (see an existing story), with `"german": [...]` instead of `"catalan"`, default voice `am_michael`, default speed 1.2.
-Templates: `hook`, `number`, `headline`, `question`, `bars`, `icon_text`, `list`, `myth`, `rank`, `map` (Berlin PLACES in templates.py, Spree drawn),
+Templates: `hook`, `number`, `headline`, `question`, `bars`, `icon_text`, `list`, `myth`, `rank`, `map` (detailed Berlin map from `ber30/citymap.py` + `ber30/geo/berlin.json`: real district borders, Spree/canals/lakes, parks, Ringbahn, S-Bahn stations with names when zoomed in, scale bar, locator inset, drop pins with auto-placed labels; options: `route` (line pin→pin), `cuts` [[i,j]] (red dashed closure, follows the Ringbahn when both pins are on it), `zoom` "city" or a factor; places in PLACES),
 `guess`, `versus`, `cta`. Icons: poop bike bolt house euro train calendar alert music sun drop plane ticket people arrow_up arrow_down (no poop icon, ever).
+
+## Maps (Skip's rule: always the detailed version)
+Whenever a reel has a map, use the detailed `map` template above, never a plain schematic. Use `cuts` for closures and `route` for directions,
+keep pins ≤4, check the preview frame so labels don't cover each other, and keep the © OpenStreetMap credit visible.
 
 ## Notes
 - Photo credits must stay (on screen + caption). Kokoro voice is Apache-2.0. Music and SFX are synthesized.

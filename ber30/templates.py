@@ -330,47 +330,9 @@ def _proj(pins):
     return f
 
 def bcnmap(img, lt, dur, v, t, inst):
-    """Schematic Berlin map (auto-zoomed to the pins): v: kicker, pins [{place | lat/lon, label, color}], route (bool)"""
-    d = ImageDraw.Draw(img); a = 1 if inst else ease_out(prog(lt, 0, 0.3)); pins = v.get("pins", [])
-    P = _proj(pins)
-    if v.get("kicker"): pill(img, v["kicker"].upper(), W / 2, 420, tuple(v.get("_hot", YEL)), NAVY, size=50, scale=_pop(lt, 0.0, inst))
-    box = (60, 470, 1020, 1010)
-    m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rounded_rectangle(box, radius=40, fill=255)
-    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-    ld.rectangle(box, fill=(24, 32, 62, 235))
-    spree = [(52.445, 13.575), (52.462, 13.510), (52.488, 13.470), (52.502, 13.446), (52.511, 13.420), (52.517, 13.405), (52.521, 13.395),
-             (52.522, 13.370), (52.520, 13.345), (52.522, 13.320), (52.530, 13.300), (52.535, 13.230)]
-    ld.line([P(*c) for c in spree], fill=(60, 140, 230, 230), width=26, joint="curve")
-    for pts in ([(52.5163, 13.3777), (52.5219, 13.4132), (52.5160, 13.4500)], [(52.5300, 13.3880), (52.4970, 13.3900)],
-                [(52.4970, 13.2900), (52.5050, 13.3360), (52.5096, 13.3759)], [(52.4900, 13.4250), (52.4630, 13.4450)],
-                [(52.5096, 13.3759), (52.4986, 13.4030), (52.4930, 13.4400)]):
-        ld.line([P(*p) for p in pts], fill=(255, 255, 255, 70), width=8, joint="curve")
-    al = np.array(lay); al[:, :, 3] = (np.minimum(al[:, :, 3], np.array(m)) * a).astype(np.uint8)
-    img.alpha_composite(Image.fromarray(al))
-    text(img, "SPREE", font(MONT, 26, "Black"), 900, 980, (180, 210, 245), alpha=0.6 * a)
-    placed = []; prev = None
-    for k, pn in enumerate(pins):
-        at = 0.25 + k * (dur * 0.55) / max(1, len(pins)); p = ease_back(prog(lt, at, 0.35))
-        lat, lon = PLACES.get(str(pn.get("place", "")).lower(), (pn.get("lat"), pn.get("lon")))
-        if lat is None: continue
-        x, y = P(lat, lon); x = max(110, min(970, x)); y = max(530, min(960, y))
-        col = {"purple": (150, 80, 210), "blue": (60, 120, 230), "orange": (255, 150, 40), "pink": (255, 110, 180), "teal": (20, 170, 190)}.get(pn.get("color"))
-        col = col or _col(pn, "color", "red")
-        if isinstance(col, str): col = RED
-        if v.get("route") and prev and p > 0: d.line([prev, (x, y)], fill=col + (255,), width=10)
-        if p > 0:
-            r = 24 * p; d.ellipse((x - r, y - r, x + r, y + r), fill=col + (255,), outline=WHITE, width=6)
-            if pn.get("label"):
-                lab = pn["label"].upper(); fl = font(MONT, 32, "Black"); w = text_layer(lab, fl, NAVY).width + 60; h = 60
-                best = None
-                for dx, dy in ((0, -56), (0, 56), (w / 2 + 30, 0), (-w / 2 - 30, 0), (0, -112), (0, 112)):
-                    lx = min(max(x + dx, 80 + w / 2), 1000 - w / 2); ly = y + dy
-                    rect = (lx - w / 2, ly - h / 2, lx + w / 2, ly + h / 2)
-                    if not any(rect[0] < q[2] and rect[2] > q[0] and rect[1] < q[3] and rect[3] > q[1] for q in placed): best = (lx, ly, rect); break
-                if best is None: best = (min(max(x, 80 + w / 2), 1000 - w / 2), y - 56, None)
-                if best[2]: placed.append(best[2])
-                pill(img, lab, best[0], best[1], WHITE, NAVY, size=32, scale=p)
-        prev = (x, y)
+    """Detailed Berlin map (see citymap.py): v: kicker, pins [{place | lat/lon, label, color}], route (bool), cuts [[i, j]], zoom ("city" | factor)"""
+    from . import citymap
+    citymap.draw(img, lt, dur, v, inst, PLACES, v.get("_hot"))
 
 TEMPLATES = {"myth": myth, "rank": rank, "map": bcnmap, "guess": guess, "hook": hook, "number": number, "headline": headline, "question": question, "bars": bars,
              "icon_text": icon_text, "list": listing, "versus": versus, "cta": cta}
