@@ -113,7 +113,8 @@ def bars(img, lt, dur, v, t, inst):
         d.rounded_rectangle((x0, y, x0 + bw, y + bh), radius=bh // 2, fill=(255, 255, 255, int(45 * a)))
         if f > 0: d.rounded_rectangle((x0, y, x0 + max(bh, bw * b["value"] / mx * f), y + bh), radius=bh // 2, fill=col + (255,))
         num = b["value"] * f
-        txt = (b.get("prefix", "") + (f"{num:.1f}" if isinstance(b["value"], float) and b["value"] % 1 else f"{int(round(num))}") + b.get("suffix", "%"))
+        dec = b.get("decimals", (2 if "€" in b.get("prefix", "") else 1) if isinstance(b["value"], float) and b["value"] % 1 else 0)
+        txt = b.get("prefix", "") + (f"{num:.{dec}f}" if dec else f"{int(round(num))}") + b.get("suffix", "%")
         lay = text_layer(txt, font(ANTON, 96 if n <= 2 else 80), col)
         paste(img, lay, x0 + lay.width / 2, y - 55, alpha=a)
         text(img, b["label"].upper(), font(MONT, 40 if n <= 2 else 34, "Black"), x0 + lay.width + 30 + text_layer(b["label"].upper(), font(MONT, 40 if n <= 2 else 34, "Black"), WHITE).width / 2, y - 45, WHITE, alpha=a)

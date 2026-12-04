@@ -1,0 +1,186 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "rent-check",
+ "topic": "housing",
+ "series": "RENT WATCH",
+ "seed": 81,
+ "scenes": [
+  {
+   "say": "Your neighbour pays half your rent. For the same kind of flat.",
+   "show": "Your neighbour pays half your rent. For the same kind of flat.",
+   "visual": {
+    "type": "hook",
+    "sticker": "RENT WATCH",
+    "lines": [
+     "€7.71 vs €15.84",
+     "SAME CITY"
+    ],
+    "hot": [
+     "€15.84"
+    ],
+    "icon": "house"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Box seven Friedrichshain 2019-02-17 ama fec (6).JPG"
+  },
+  {
+   "say": "Old contracts in Berlin average seven euros seventy-one per square metre. And wait for the number that proves many new rents are illegal.",
+   "show": "Old contracts average €7.71/m². And wait for the number that shows many new rents are too high.",
+   "visual": {
+    "type": "number",
+    "label": "MIETSPIEGEL 2026",
+    "value": "€7.71",
+    "sub": "average per m² · existing contracts",
+    "icon": "house"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Box seven Friedrichshain 2019-02-17 ama fec (6).JPG"
+  },
+  {
+   "say": "But if you move in today, asking rents average fifteen eighty-four. More than double.",
+   "show": "Move in today? Asking rents average €15.84/m². More than double.",
+   "visual": {
+    "type": "versus",
+    "kicker": "PER m² · BERLIN",
+    "left": {
+     "label": "OLD CONTRACT",
+     "value": "€7.71"
+    },
+    "right": {
+     "label": "NEW LISTING",
+     "value": "€15.84"
+    },
+    "change": "×2",
+    "change_color": "red"
+   },
+   "pose": "shrug",
+   "emotion": "angry",
+   "move": "hop",
+   "photo": "File:Box seven Friedrichshain 2019-02-17 ama fec (6).JPG"
+  },
+  {
+   "say": "There's a brake, the Mietpreisbremse: a new rent may be at most ten percent above the local Mietspiegel. With some exceptions.",
+   "show": "The Mietpreisbremse: a new rent may be max 10% above the local Mietspiegel. Some exceptions apply.",
+   "visual": {
+    "type": "headline",
+    "kicker": "MIETPREISBREMSE",
+    "title": "MAX +10%",
+    "sub": "above the Mietspiegel · some exceptions",
+    "icon": "alert"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "peek",
+   "photo": "File:Box seven Friedrichshain 2019-02-17 ama fec (6).JPG"
+  },
+  {
+   "say": "Quick quiz. Berlin's free rent-check office looked at hundreds of rents. How many were too high?",
+   "show": "Quick quiz: Berlin's free rent-check office checked hundreds of rents. How many were too high?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "Rents too high?",
+    "options": [
+     "20%",
+     "55%",
+     "94%"
+    ],
+    "answer": 2
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Box seven Friedrichshain 2019-02-17 ama fec (6).JPG"
+  },
+  {
+   "say": "Ninety-four percent. And the check is free: the Mietpreisprüfstelle, for every tenant in Berlin.",
+   "show": "94%. And the check is free: the Mietpreisprüfstelle, for every tenant in Berlin.",
+   "visual": {
+    "type": "number",
+    "label": "CHECKED RENTS TOO HIGH",
+    "value": "94%",
+    "count": {
+     "from": 0,
+     "to": 94,
+     "fmt": "{:.0f}%"
+    },
+    "sub": "free check · Mietpreisprüfstelle",
+    "icon": "alert"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Box seven Friedrichshain 2019-02-17 ama fec (6).JPG"
+  },
+  {
+   "visual": {
+    "type": "cta",
+    "line1": "IS YOUR RENT",
+    "line2": "TOO HIGH?",
+    "bubble": "FREE CHECK · 94%"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Box seven Friedrichshain 2019-02-17 ama fec (6).JPG",
+   "say": "So, is your rent too high? Follow Berlin in thirty!",
+   "show": "Is your rent too high? Follow Berlin in 30!"
+  }
+ ],
+ "send_to": "flatmate or friend who just signed an expensive new lease in Berlin",
+ "pinned_comment": "Of 339 rents the Mietpreisprüfstelle could fully check (Apr–Dec 2025), 320 were above the legal limit. The check is free for tenants all over Berlin. How much do you pay per m²?",
+ "story_poll": {
+  "q": "Your rent per m²:",
+  "a": "Under €15",
+  "b": "Over €15"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE 94% NUMBER",
+  "from": 1,
+  "to": 4
+ },
+ "sources": [
+  {
+   "name": "Berliner Mieterverein – Mietspiegel 2026 (€7.71/m²)",
+   "url": "https://www.berliner-mieterverein.de/?p=95332"
+  },
+  {
+   "name": "Berliner Kurier – GREIX: Angebotsmieten Q1 2026 (€15.84/m²)",
+   "url": "https://www.berliner-kurier.de/berlin/mieten-gehen-zurueck-ist-das-der-wendepunkt-in-berlins-wohnkrise-li.10031651"
+  },
+  {
+   "name": "berlin.de – Mietpreisprüfstelle Jahresbericht 2025",
+   "url": "https://www.berlin.de/sen/wohnen/_assets/siwo/20260508_mpps_jahresbericht_2025.pdf"
+  },
+  {
+   "name": "berlin.de – Mietenbegrenzungsverordnung bis 2029",
+   "url": "https://www.berlin.de/sen/sbw/_assets/service/rechtsvorschriften/bereich-wohnen/abl_2025_48_auszug.pdf"
+  }
+ ],
+ "caption": {
+  "text": "Berlin rent: old contracts vs new listings 🏠💸 The Berlin Mietspiegel 2026 average is €7.71 per m² for existing contracts. If you move in today, asking rents averaged €15.84 per m² (GREIX, Q1 2026): more than double.\n\nThe Mietpreisbremse says a new rent may be at most 10% above the local Mietspiegel (with some exceptions). Berlin's free Mietpreisprüfstelle fully checked 339 rents in 2025: 94% were above the legal limit.\n\nIs your rent too high?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "BerlinRent",
+   "Mietpreisbremse",
+   "WohnungBerlin",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot compares Berlin's 2026 Mietspiegel average of €7.71 per m² with average asking rents of €15.84 per m², explains the Mietpreisbremse limit of 10% above the Mietspiegel, and reveals that 94% of rents checked by Berlin's free Mietpreisprüfstelle were too high."
+ }
+}

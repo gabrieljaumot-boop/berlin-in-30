@@ -1,0 +1,176 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "christmas-shop-closures",
+ "topic": "city",
+ "seed": 83,
+ "scenes": [
+  {
+   "say": "Warning: at Christmas, Berlin's shops close for four days in a row.",
+   "show": "Warning: at Christmas, Berlin's shops close for 4 days in a row.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN WARNING",
+    "lines": [
+     "SHOPS CLOSED",
+     "FOR 4 DAYS"
+    ],
+    "hot": [
+     "4 DAYS"
+    ],
+    "icon": "alert",
+    "icon_color": "red"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg"
+  },
+  {
+   "say": "Here's the calendar. And wait for the trick if you forget the milk.",
+   "show": "Here's the calendar. And wait for the trick if you forget the milk.",
+   "visual": {
+    "type": "list",
+    "kicker": "CHRISTMAS 2026",
+    "items": [
+     "THU 24 · UNTIL 14:00",
+     "FRI 25 + SAT 26 · CLOSED",
+     "SUN 27 · CLOSED"
+    ],
+    "icons": [
+     "calendar",
+     "alert",
+     "alert"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg"
+  },
+  {
+   "say": "On Heiligabend, Thursday the twenty-fourth, shops may open only until two p m.",
+   "show": "Heiligabend, Thu 24 Dec: shops may open only until 14:00.",
+   "visual": {
+    "type": "number",
+    "label": "HEILIGABEND · 24 DEC",
+    "value": "14:00",
+    "sub": "latest closing time",
+    "icon": "calendar"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "hop",
+   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg"
+  },
+  {
+   "say": "Then the twenty-fifth and twenty-sixth are public holidays, and the twenty-seventh is a Sunday. Next normal shopping day: Monday the twenty-eighth.",
+   "show": "25 + 26 Dec are public holidays, 27 Dec is a Sunday. Next normal shopping day: Mon 28 Dec.",
+   "visual": {
+    "type": "headline",
+    "kicker": "NEXT SHOPPING DAY",
+    "title": "MONDAY 28 DEC",
+    "sub": "after 4 days closed",
+    "icon": "calendar"
+   },
+   "pose": "shrug",
+   "emotion": "sad",
+   "move": "peek",
+   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg"
+  },
+  {
+   "say": "Why the early close? In Germany, gifts come on the evening of the twenty-fourth. That's the Bescherung.",
+   "show": "Why? In Germany, presents are opened on the evening of 24 Dec: the Bescherung.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "sun",
+    "title": "GIFTS ON THE 24TH",
+    "pill": "BESCHERUNG"
+   },
+   "pose": "explain",
+   "emotion": "heart",
+   "move": "dance",
+   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg"
+  },
+  {
+   "say": "The trick: supermarkets inside big train stations stay open longer, even on the holidays.",
+   "show": "The trick: supermarkets inside big train stations stay open longer, even on holidays.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FORGOT SOMETHING?",
+    "title": "GO TO THE STATION",
+    "sub": "Station supermarkets open longer",
+    "icon": "train",
+    "stamp": "!"
+   },
+   "pose": "celebrate",
+   "emotion": "cool",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Berlin - S-Bahnhof Ostkreuz (7818295404).jpg"
+  },
+  {
+   "visual": {
+    "type": "cta",
+    "line1": "WHERE DO YOU SPEND",
+    "line2": "CHRISTMAS?",
+    "bubble": "SHOP BEFORE THU 14:00"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg",
+   "say": "So, Christmas in Berlin, or going home? Follow Berlin in thirty!",
+   "show": "Christmas in Berlin, or going home? Follow Berlin in 30!"
+  }
+ ],
+ "send_to": "flatmate or friend spending their first Christmas in Berlin",
+ "pinned_comment": "Save this: last normal shopping day before Christmas is Wed 23 Dec; on Thu 24 Dec shops close by 14:00; next normal day Mon 28 Dec. Station supermarkets have longer hours, but check each one. Christmas in Berlin or going home?",
+ "story_poll": {
+  "q": "Christmas 2026:",
+  "a": "Staying in Berlin",
+  "b": "Going home"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE STATION TRICK",
+  "from": 1,
+  "to": 4
+ },
+ "sources": [
+  {
+   "name": "schnelle-online – Ladenöffnung Heiligabend (Berlin bis 14 Uhr)",
+   "url": "https://www.schnelle-online.info/Ladenoeffnungszeiten/Heiligabend.html"
+  },
+  {
+   "name": "MonsterDealz – Heiligabend 2026: closed until Mon 28 Dec",
+   "url": "https://www.monsterdealz.de/magazin/verkaufsoffener-sonntag-dezember-2026"
+  },
+  {
+   "name": "Berliner Zeitung – Bahnhofs-Supermärkte an Weihnachten",
+   "url": "https://www.berliner-zeitung.de/article/shoppen-tanzen-eisbaden-neun-tipps-fuer-das-weihnachtswochenende-in-berlin-weihnachten-300482"
+  },
+  {
+   "name": "Stuttgarter Zeitung – Bescherung am 24. Dezember",
+   "url": "https://www.stuttgarter-zeitung.de/wissen/wann-darf-man-an-weihnachten-geschenke-oeffnen-rep-mhsd-78935817.html"
+  }
+ ],
+ "caption": {
+  "text": "Berlin shops closed for 4 days at Christmas ⚠️🎄 Christmas Eve (Heiligabend) is Thursday, 24 December 2026: shops may open only until 14:00. Then 25 and 26 December are public holidays and 27 December is a Sunday. Next normal shopping day: Monday, 28 December.\n\nWhy close early on the 24th? In Germany, presents are opened that evening (the Bescherung).\n\nForgot something? Supermarkets inside big train stations have longer hours, even on holidays. Check the hours of your station before you go.\n\nChristmas in Berlin or going home?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "ChristmasInBerlin",
+   "Heiligabend",
+   "ExpatsInBerlin",
+   "BerlinTips"
+  ],
+  "alt_text": "Animated Berlin bear mascot warns that Berlin shops close at 14:00 on Thursday 24 December 2026 and stay closed on 25, 26 and 27 December, reopening on Monday 28 December, and suggests supermarkets in big train stations for emergencies."
+ }
+}

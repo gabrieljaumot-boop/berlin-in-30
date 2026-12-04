@@ -1,0 +1,182 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "glass-bin-rules",
+ "topic": "rules",
+ "series": "WTF GERMANY",
+ "seed": 85,
+ "scenes": [
+  {
+   "say": "In Germany, throwing away a bottle at the wrong time can get you in trouble.",
+   "show": "In Germany, throwing away a bottle at the wrong time can get you in trouble.",
+   "visual": {
+    "type": "hook",
+    "sticker": "WTF GERMANY",
+    "lines": [
+     "DON'T RECYCLE",
+     "ON SUNDAY"
+    ],
+    "hot": [
+     "SUNDAY"
+    ],
+    "icon": "alert",
+    "icon_color": "red"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Berlin Turiner Straße lub 2026-02-07 img03 glass container.jpg"
+  },
+  {
+   "say": "It's about the Glascontainer, the glass bins on the street. Wait for the lunch-break rule.",
+   "show": "It's about the Glascontainer (street glass bins). Wait for the lunch-break rule.",
+   "visual": {
+    "type": "headline",
+    "kicker": "GLASCONTAINER",
+    "title": "QUIET HOURS",
+    "sub": "Because breaking glass is loud",
+    "icon": "alert"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Berlin Turiner Straße lub 2026-02-07 img03 glass container.jpg"
+  },
+  {
+   "say": "Quick quiz. When can you throw glass in?",
+   "show": "Quick quiz: when can you throw glass in?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "Glass bins allowed…",
+    "options": [
+     "ANYTIME",
+     "MON–SAT 7–20",
+     "SUNDAYS ONLY"
+    ],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Berlin Turiner Straße lub 2026-02-07 img03 glass container.jpg"
+  },
+  {
+   "say": "Monday to Saturday only, seven a m to eight p m. Never on Sundays or holidays.",
+   "show": "Monday to Saturday only, 7:00–20:00. Never on Sundays or public holidays.",
+   "visual": {
+    "type": "list",
+    "kicker": "WHEN",
+    "items": [
+     "MON–SAT · 7:00–20:00",
+     "SUNDAY · NO",
+     "HOLIDAYS · NO"
+    ],
+    "icons": [
+     "calendar",
+     "alert",
+     "alert"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Berlin Turiner Straße lub 2026-02-07 img03 glass container.jpg"
+  },
+  {
+   "say": "Sort by colour: white, green, brown. And no broken drinking glasses or window glass.",
+   "show": "Sort by colour: white, green, brown. No drinking glasses or window glass.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "drop",
+    "title": "WHITE · GREEN · BROWN",
+    "pill": "SORT BY COLOUR"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "peek",
+   "photo": "File:Berlin Turiner Straße lub 2026-02-07 img03 glass container.jpg"
+  },
+  {
+   "say": "And the lunch-break rule: in many Berlin buildings, from one to three p m, it's Mittagsruhe. Quiet time. Even for bottles.",
+   "show": "The lunch-break rule: many Berlin landlords ask for Mittagsruhe (quiet time) 13:00–15:00. Even for bottles.",
+   "visual": {
+    "type": "headline",
+    "kicker": "MITTAGSRUHE",
+    "title": "13:00–15:00",
+    "sub": "Quiet time · check your building",
+    "icon": "alert",
+    "stamp": "🤫"
+   },
+   "pose": "celebrate",
+   "emotion": "laugh",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Berlin Turiner Straße lub 2026-02-07 img03 glass container.jpg"
+  },
+  {
+   "visual": {
+    "type": "cta",
+    "line1": "EVER RECYCLED",
+    "line2": "ON A SUNDAY?",
+    "bubble": "MON–SAT 7–20"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Berlin Turiner Straße lub 2026-02-07 img03 glass container.jpg",
+   "say": "So, have you ever recycled on a Sunday? Follow Berlin in thirty!",
+   "show": "Ever recycled on a Sunday? Follow Berlin in 30!"
+  }
+ ],
+ "send_to": "flatmate who carries the bottle bag down every Sunday morning",
+ "pinned_comment": "Bonus: if a glass bin is full, don't leave bottles next to it. Berlin has more than 6,000 glass containers, so try the next one. Ever been told off for recycling?",
+ "story_poll": {
+  "q": "Recycled on a Sunday?",
+  "a": "Guilty 🙈",
+  "b": "Never"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE LUNCH-BREAK RULE",
+  "from": 1,
+  "to": 4
+ },
+ "sources": [
+  {
+   "name": "Umweltbundesamt – Einwurfzeiten Altglas",
+   "url": "https://www.umweltbundesamt.de/node/11657"
+  },
+  {
+   "name": "degewo – Ratgeber Müllentsorgung (Mittagsruhe 13–15 Uhr)",
+   "url": "https://www.degewo.de/fileadmin/user_upload/degewo/Service/Ratgeber/Downloads/degewo_Ratgeber_Muellentsorgung.pdf"
+  },
+  {
+   "name": "Berliner Mieterverein – Glascontainer (Farben, was nicht hinein darf)",
+   "url": "https://www.berliner-mieterverein.de/?p=23965"
+  },
+  {
+   "name": "Berliner Zeitung – mehr als 6000 Glascontainer",
+   "url": "https://www.berliner-zeitung.de/mensch-metropole/berlin-versinkt-im-altglas-warum-so-viele-container-nicht-geleert-werden-li.10030365"
+  }
+ ],
+ "caption": {
+  "text": "Berlin glass recycling rules: never on Sunday 🍾🤫 Glass bins (Glascontainer) may only be used Monday to Saturday, 7:00–20:00. Not on Sundays or public holidays, because breaking glass is loud.\n\nSort by colour: white, green, brown. Drinking glasses and window glass don't go in. And many Berlin landlords also ask for Mittagsruhe (quiet time) from 13:00 to 15:00.\n\nEver recycled on a Sunday?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "LifeInGermany",
+   "GermanRules",
+   "ExpatsInBerlin",
+   "Recycling"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains German glass recycling rules: street glass bins may only be used Monday to Saturday from 7:00 to 20:00, never on Sundays or holidays, sorted by colour, and many Berlin buildings ask for quiet time from 13:00 to 15:00."
+ }
+}

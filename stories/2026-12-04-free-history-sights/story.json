@@ -1,0 +1,189 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "free-history-sights",
+ "topic": "plans",
+ "series": "FREE BERLIN",
+ "seed": 86,
+ "scenes": [
+  {
+   "say": "Three of Berlin's most important places cost zero euros. No ticket, no booking.",
+   "show": "3 of Berlin's most important places cost €0. No ticket, no booking.",
+   "visual": {
+    "type": "hook",
+    "sticker": "FREE BERLIN",
+    "lines": [
+     "3 MUST-SEES",
+     "FOR €0"
+    ],
+    "hot": [
+     "€0"
+    ],
+    "icon": "ticket"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:East Side Gallery - Panorama.jpg"
+  },
+  {
+   "say": "Perfect for visitors at Christmas. And wait for the one that never closes.",
+   "show": "Perfect for visitors at Christmas. And wait for the one that never closes.",
+   "visual": {
+    "type": "map",
+    "kicker": "FREE · NO TICKET",
+    "pins": [
+     {
+      "lat": 52.5353,
+      "lon": 13.3903,
+      "label": "Berlin Wall Memorial",
+      "color": "green"
+     },
+     {
+      "lat": 52.5067,
+      "lon": 13.3836,
+      "label": "Topographie",
+      "color": "green"
+     },
+     {
+      "lat": 52.505,
+      "lon": 13.4397,
+      "label": "East Side Gallery",
+      "color": "green"
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:East Side Gallery - Panorama.jpg"
+  },
+  {
+   "say": "One: the Gedenkstätte Berliner Mauer on Bernauer Straße. The only spot with the full border system: wall, death strip and watchtower.",
+   "show": "1: Gedenkstätte Berliner Mauer, Bernauer Straße. Wall, death strip and watchtower, all preserved.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BERNAUER STRASSE",
+    "title": "BERLIN WALL MEMORIAL",
+    "sub": "Outdoor area daily 8–22 · free",
+    "icon": "ticket"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "hop",
+   "photo": "File:Gedenkstätte-Berliner-Mauer-Grenzanlage-mit-Wachturm-2026.jpg"
+  },
+  {
+   "say": "Two: the Topographie des Terrors. Where the Gestapo and SS headquarters stood. Free, daily from ten to eight.",
+   "show": "2: Topographie des Terrors, on the site of the former Gestapo and SS headquarters. Free, daily 10:00–20:00.",
+   "visual": {
+    "type": "headline",
+    "kicker": "KREUZBERG / MITTE",
+    "title": "TOPOGRAPHIE DES TERRORS",
+    "sub": "Daily 10–20 · free · closed 24 Dec + 1 Jan",
+    "icon": "ticket"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "peek",
+   "photo": "File:Topographie des Terrors November 2013.jpg"
+  },
+  {
+   "say": "Tip: closed on the twenty-fourth of December and on New Year's Day.",
+   "show": "Tip: closed on 24 December and 1 January.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "calendar",
+    "title": "CLOSED 24 DEC + 1 JAN",
+    "pill": "TOPOGRAPHIE"
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Topographie des Terrors November 2013.jpg"
+  },
+  {
+   "say": "And three, the one that never closes: the East Side Gallery. One point three kilometres of painted Wall, open twenty-four seven.",
+   "show": "3, the one that never closes: East Side Gallery. 1.3 km of painted Wall, open 24/7.",
+   "visual": {
+    "type": "number",
+    "label": "EAST SIDE GALLERY",
+    "value": "24/7",
+    "sub": "1,316 m of painted Wall · free",
+    "icon": "sun"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:East Side Gallery - Panorama.jpg"
+  },
+  {
+   "visual": {
+    "type": "cta",
+    "line1": "WHICH ONE",
+    "line2": "HAVE YOU SEEN?",
+    "bubble": "3 SIGHTS · €0"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:East Side Gallery - Panorama.jpg",
+   "say": "So, which one have you seen? Follow Berlin in thirty!",
+   "show": "Which one have you seen? Follow Berlin in 30!"
+  }
+ ],
+ "send_to": "friend whose family is visiting Berlin over Christmas",
+ "pinned_comment": "Route idea: start at Bernauer Straße (U8 Bernauer Str.), go to Topographie des Terrors, end at the East Side Gallery for sunset. All free. Which one is your favourite?",
+ "story_poll": {
+  "q": "Seen all 3?",
+  "a": "Yes",
+  "b": "Not yet"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE ONE THAT NEVER CLOSES",
+  "from": 1,
+  "to": 4
+ },
+ "sources": [
+  {
+   "name": "Museumsportal Berlin – Gedenkstätte Berliner Mauer (Eintritt frei)",
+   "url": "https://www.museumsportal-berlin.de/de/museen/gedenkstaette-berliner-mauer/"
+  },
+  {
+   "name": "Top10 Berlin – Gedenkstätte Berliner Mauer (Außen tgl. 8–22)",
+   "url": "https://www.top10berlin.de/de/cat/freizeit-268/deutsch-deutsche-geschichte-2203/gedenkstaette-berliner-mauer-2604"
+  },
+  {
+   "name": "Museumsportal Berlin – Topographie des Terrors (10–20, closed 24 Dec + 1 Jan)",
+   "url": "https://www.museumsportal-berlin.de/de/ausstellungen/der-historische-ort-topographie-des-terrors/"
+  },
+  {
+   "name": "Museumsportal Berlin – East Side Gallery (24/7)",
+   "url": "https://www.museumsportal-berlin.de/de/museen/east-side-gallery/"
+  },
+  {
+   "name": "visitBerlin – East Side Gallery 1,316 m",
+   "url": "https://www.visitberlin.de/de/blog/das-solltet-ihr-ueber-die-berliner-mauer-wissen"
+  }
+ ],
+ "caption": {
+  "text": "Free Berlin: 3 must-see places for €0 🧱🆓\n\n1. Gedenkstätte Berliner Mauer (Bernauer Straße): wall, death strip and watchtower preserved. Outdoor area daily 8–22, free.\n2. Topographie des Terrors: on the site of the former Gestapo and SS headquarters. Free, daily 10–20, closed 24 Dec and 1 Jan.\n3. East Side Gallery: 1,316 m of painted Wall by the Spree, open 24/7.\n\nWhich one have you seen?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "FreeBerlin",
+   "BerlinWall",
+   "BerlinTips",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot presents three free Berlin sights on a map: the Berlin Wall Memorial on Bernauer Straße, the Topographie des Terrors documentation centre, and the East Side Gallery, which is open around the clock."
+ }
+}

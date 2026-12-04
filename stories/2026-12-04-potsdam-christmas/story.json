@@ -73,7 +73,7 @@
      "FREE ENTRY"
     ],
     "icons": [
-     "star",
+     "sun",
      "sun",
      "ticket"
     ]
@@ -126,7 +126,7 @@
     "kicker": "BABELSBERG · 4–6 DEC",
     "title": "LAST WEEKEND",
     "sub": "Bohemian Christmas market",
-    "icon": "star",
+    "icon": "sun",
     "stamp": "!"
    },
    "pose": "celebrate",

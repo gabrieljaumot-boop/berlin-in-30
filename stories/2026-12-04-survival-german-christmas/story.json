@@ -1,0 +1,169 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "survival-german-christmas",
+ "topic": "city",
+ "series": "SURVIVAL GERMAN",
+ "seed": 84,
+ "scenes": [
+  {
+   "say": "Five Christmas words every German knows. Number one is literally on fire.",
+   "show": "5 Christmas words every German knows. Number 1 is literally on fire.",
+   "visual": {
+    "type": "hook",
+    "sticker": "SURVIVAL GERMAN",
+    "lines": [
+     "CHRISTMAS",
+     "GERMAN IN 30s"
+    ],
+    "hot": [
+     "CHRISTMAS"
+    ],
+    "icon": "sun"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:2013-11-20 Feuerzangenbowle 1187.jpg"
+  },
+  {
+   "say": "Number five: Adventskalender. Twenty-four little doors, one a day until Christmas Eve.",
+   "show": "Number 5: Adventskalender. 24 little doors, one a day until Christmas Eve.",
+   "visual": {
+    "type": "rank",
+    "n": 5,
+    "of": 5,
+    "title": "ADVENTSKALENDER",
+    "sub": "Advent calendar · 24 doors"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Handorf Adventskalender.jpg"
+  },
+  {
+   "say": "Number four: Plätzchen. Christmas cookies. Everyone bakes them in December.",
+   "show": "Number 4: Plätzchen = Christmas cookies.",
+   "visual": {
+    "type": "rank",
+    "n": 4,
+    "of": 5,
+    "title": "PLÄTZCHEN",
+    "sub": "Christmas cookies"
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "dance",
+   "photo": "File:Christmas cookies (2).jpg"
+  },
+  {
+   "say": "Number three: Heiligabend. Christmas Eve, the twenty-fourth. In Germany, the big night.",
+   "show": "Number 3: Heiligabend = Christmas Eve, 24 December. The big night in Germany.",
+   "visual": {
+    "type": "rank",
+    "n": 3,
+    "of": 5,
+    "title": "HEILIGABEND",
+    "sub": "Christmas Eve · 24 Dec"
+   },
+   "pose": "point_up",
+   "emotion": "wink",
+   "move": "peek",
+   "photo": "File:Handorf Adventskalender.jpg"
+  },
+  {
+   "say": "Number two: Bescherung. Opening the presents. On the evening of the twenty-fourth, not the morning of the twenty-fifth.",
+   "show": "Number 2: Bescherung = opening presents. On the evening of 24 Dec, not the morning of 25 Dec.",
+   "visual": {
+    "type": "rank",
+    "n": 2,
+    "of": 5,
+    "title": "BESCHERUNG",
+    "sub": "Presents · evening of the 24th"
+   },
+   "pose": "explain",
+   "emotion": "star",
+   "move": "slide",
+   "photo": "File:Christmas cookies (2).jpg"
+  },
+  {
+   "say": "And number one: Feuerzangenbowle. A sugarloaf soaked in rum, set on fire, dripping into hot red wine.",
+   "show": "Number 1: Feuerzangenbowle. A rum-soaked sugarloaf set on fire, dripping into hot red wine.",
+   "visual": {
+    "type": "rank",
+    "n": 1,
+    "of": 5,
+    "title": "FEUERZANGENBOWLE",
+    "sub": "Flaming rum sugar + mulled wine"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "bounce",
+   "photo": "File:2013-11-20 Feuerzangenbowle 1187.jpg"
+  },
+  {
+   "visual": {
+    "type": "cta",
+    "line1": "WHICH WORD",
+    "line2": "IS THE HARDEST?",
+    "bubble": "FEUERZANGENBOWLE 🔥"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:2013-11-20 Feuerzangenbowle 1187.jpg",
+   "say": "So, which word is the hardest to say? Follow Berlin in thirty!",
+   "show": "Which word is the hardest to say? Follow Berlin in 30!"
+  }
+ ],
+ "send_to": "friend learning German or spending Christmas with a German family",
+ "pinned_comment": "Bonus: Feuerzangenbowle is also a classic German film people watch while drinking it. Which word was new for you?",
+ "story_poll": {
+  "q": "Tried Feuerzangenbowle?",
+  "a": "Yes 🔥",
+  "b": "Not yet"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE ONE ON FIRE",
+  "from": 1,
+  "to": 4
+ },
+ "sources": [
+  {
+   "name": "Alimentarium – Die Feuerzangenbowle",
+   "url": "https://www.alimentarium.org/de/fact-sheet/die-feuerzangenbowle"
+  },
+  {
+   "name": "Wikipedia – Feuerzangenbowle",
+   "url": "https://en.wikipedia.org/wiki/Feuerzangenbowle"
+  },
+  {
+   "name": "Stuttgarter Zeitung – Bescherung am Abend des 24.",
+   "url": "https://www.stuttgarter-zeitung.de/wissen/wann-darf-man-an-weihnachten-geschenke-oeffnen-rep-mhsd-78935817.html"
+  },
+  {
+   "name": "hannover.de – Heiligabend und Bescherung",
+   "url": "https://www.hannover.de/Service/Presse-Medien/Hannover.de/Aktuelles/Gut-zu-wissen/Glossar-Feste-und-Feiertage/Warum-und-wie-Hannover-Weihnachten-feiert"
+  }
+ ],
+ "caption": {
+  "text": "German Christmas words you need in Berlin 🎄🔥\n\n5. Adventskalender = Advent calendar (24 doors)\n4. Plätzchen = Christmas cookies\n3. Heiligabend = Christmas Eve, 24 December\n2. Bescherung = opening presents, on the evening of the 24th\n1. Feuerzangenbowle = a rum-soaked sugarloaf set on fire that drips into hot red wine\n\nWhich word is the hardest to say?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "LearnGerman",
+   "GermanChristmas",
+   "ExpatsInBerlin",
+   "Feuerzangenbowle"
+  ],
+  "alt_text": "Animated Berlin bear mascot counts down five German Christmas words: Adventskalender, Plätzchen, Heiligabend, Bescherung and Feuerzangenbowle, a rum-soaked sugarloaf set on fire over mulled wine."
+ }
+}

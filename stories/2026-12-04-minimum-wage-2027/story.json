@@ -1,0 +1,195 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "minimum-wage-2027",
+ "topic": "money",
+ "seed": 82,
+ "scenes": [
+  {
+   "say": "From January, every job in Germany pays at least fourteen sixty an hour.",
+   "show": "From January, every job in Germany pays at least €14.60 an hour.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN MONEY",
+    "lines": [
+     "€14.60",
+     "AN HOUR"
+    ],
+    "hot": [
+     "€14.60"
+    ],
+    "icon": "euro"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Bäckerei & Café Liberda in Berlin-Kreuzberg (2024).jpg"
+  },
+  {
+   "say": "It's the Mindestlohn, the minimum wage. Wait for the Minijob change.",
+   "show": "It's the Mindestlohn (minimum wage). Wait for the Minijob change.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FROM 1 JANUARY 2027",
+    "title": "MINDESTLOHN",
+    "sub": "Minimum wage · all of Germany",
+    "icon": "calendar"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Spätkauf in Berlin-Kreuzberg.jpg"
+  },
+  {
+   "say": "Right now it's thirteen ninety. That's seventy cents more per hour.",
+   "show": "Right now: €13.90. That's +70 cents per hour.",
+   "visual": {
+    "type": "bars",
+    "kicker": "MINIMUM WAGE / HOUR",
+    "bars": [
+     {
+      "label": "2025",
+      "value": 12.82,
+      "max": 15,
+      "prefix": "€",
+      "suffix": ""
+     },
+     {
+      "label": "2026",
+      "value": 13.9,
+      "max": 15,
+      "prefix": "€",
+      "suffix": ""
+     },
+     {
+      "label": "2027",
+      "value": 14.6,
+      "max": 15,
+      "prefix": "€",
+      "suffix": "",
+      "color": "green"
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "star",
+   "move": "hop",
+   "photo": "File:Bäckerei & Café Liberda in Berlin-Kreuzberg (2024).jpg"
+  },
+  {
+   "say": "Full time, forty hours a week, that's about two thousand five hundred thirty-one euros a month. Before tax.",
+   "show": "Full time (40 h/week): about €2,531 a month. Before tax.",
+   "visual": {
+    "type": "number",
+    "label": "FULL TIME · GROSS",
+    "value": "€2,531",
+    "sub": "per month · 40 h/week",
+    "icon": "euro"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "peek",
+   "photo": "File:Spätkauf in Berlin-Kreuzberg.jpg"
+  },
+  {
+   "say": "That's about a hundred twenty-one euros more per month than this year.",
+   "show": "About €121 more per month than in 2026.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "arrow_up",
+    "title": "+€121 A MONTH",
+    "pill": "VS 2026 · FULL TIME"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:Bäckerei & Café Liberda in Berlin-Kreuzberg (2024).jpg"
+  },
+  {
+   "say": "And the Minijob limit rises too: from six hundred three to six hundred thirty-three euros a month.",
+   "show": "And the Minijob limit rises: from €603 to €633 a month.",
+   "visual": {
+    "type": "versus",
+    "kicker": "MINIJOB LIMIT",
+    "left": {
+     "label": "2026",
+     "value": "€603"
+    },
+    "right": {
+     "label": "2027",
+     "value": "€633"
+    },
+    "change": "+€30",
+    "change_color": "green"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Spätkauf in Berlin-Kreuzberg.jpg"
+  },
+  {
+   "visual": {
+    "type": "cta",
+    "line1": "DOES YOUR JOB",
+    "line2": "PAY €14.60?",
+    "bubble": "FROM 1 JAN 2027"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Bäckerei & Café Liberda in Berlin-Kreuzberg (2024).jpg",
+   "say": "So, does your job already pay fourteen sixty? Follow Berlin in thirty!",
+   "show": "Does your job already pay €14.60? Follow Berlin in 30!"
+  }
+ ],
+ "send_to": "friend with a student job, Minijob or café shift in Berlin",
+ "pinned_comment": "Check your January payslip: from 1 Jan 2027 the minimum is €14.60 gross per hour (it doesn't apply to under-18s without vocational training). Minijob limit: €633 a month. What do you earn per hour?",
+ "story_poll": {
+  "q": "Your hourly wage:",
+  "a": "Under €14.60",
+  "b": "Over €14.60"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE MINIJOB CHANGE",
+  "from": 1,
+  "to": 4
+ },
+ "sources": [
+  {
+   "name": "Bundesregierung – Mindestlohn FAQ",
+   "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-antworten/mindestlohn-faq-1688186"
+  },
+  {
+   "name": "DGB – Mindestlohn 2027 (€2,531/month)",
+   "url": "https://www.dgb.de/themen/++co++6ca263de-fb0e-11e9-bdcf-52540088cada"
+  },
+  {
+   "name": "inFranken – Mindestlohn 2027 (+€121/month)",
+   "url": "https://www.infranken.de/ratgeber/karriere-geld/wie-geht-es-weiter-mit-dem-mindestlohn-in-2027-art-6411018"
+  },
+  {
+   "name": "Bundesregierung – Minijob limit €633 in 2027",
+   "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-anworten/mindestlohn-steigt-2391010"
+  }
+ ],
+ "caption": {
+  "text": "Berlin & Germany minimum wage 2027: €14.60 an hour 💶 From 1 January 2027, the Mindestlohn rises from €13.90 to €14.60 gross per hour (+70 cents).\n\nFull time (40 hours a week) that's about €2,531 gross a month, roughly €121 more than in 2026. The Minijob limit rises from €603 to €633 a month.\n\nDoes your job already pay €14.60?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Mindestlohn",
+   "MinimumWage",
+   "JobsInBerlin",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that Germany's minimum wage rises from €13.90 to €14.60 an hour on 1 January 2027, about €2,531 a month full time, and that the Minijob limit rises from €603 to €633."
+ }
+}
