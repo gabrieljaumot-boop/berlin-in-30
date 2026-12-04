@@ -1,0 +1,202 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "ber-ticket-trap",
+ "topic": "transport",
+ "seed": 91,
+ "send_to": "friend flying into BER for Christmas",
+ "pinned_comment": "Maths: a €5 ABC ticket vs a €60 fine = 12 times the price. Bonus: the Deutschlandticket is valid in all zones, so with it you don't need anything extra. Did you know BER isn't in zone AB?",
+ "story_poll": {
+  "q": "Did you know BER is zone C?",
+  "a": "Yes",
+  "b": "No 😱"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE GOOD NEWS",
+  "from": 1,
+  "to": 5
+ },
+ "scenes": [
+  {
+   "say": "Landing at BER with a normal Berlin ticket? That can cost you sixty euros.",
+   "show": "Landing at BER with a normal Berlin AB ticket? That can cost you €60.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BER AIRPORT",
+    "lines": [
+     "AB TICKET",
+     "AT BER?",
+     "€60 FINE"
+    ],
+    "hot": [
+     "€60 FINE"
+    ],
+    "icon": "plane"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Berlin Brandenburg Airport Terminal 1.jpg"
+  },
+  {
+   "say": "A classic trap for new arrivals and visitors. And wait for the good news at the end.",
+   "show": "A classic trap for newcomers and visitors. Wait for the good news at the end.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FLUGHAFEN BER",
+    "title": "THE ZONE TRAP",
+    "sub": "Berlin tickets = zones A + B",
+    "icon": "alert"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Berlin Brandenburg Airport Terminal 1.jpg"
+  },
+  {
+   "say": "Berlin's tickets cover zones A and B. But the airport is outside the city, in zone C.",
+   "show": "Berlin tickets cover zones A + B. The airport is outside the city: zone C.",
+   "visual": {
+    "type": "headline",
+    "kicker": "OUTSIDE THE CITY",
+    "title": "BER = ZONE C",
+    "sub": "Not covered by an AB ticket",
+    "icon": "plane"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "hop",
+   "photo": "File:Schönefeld Bahnhof Flughafen BER – Terminal 1–2 lub 2022-12-07 img01.jpg"
+  },
+  {
+   "say": "Guess: what does a single ticket to the airport cost?",
+   "show": "Guess: what does a single ticket to the airport cost?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS THE PRICE",
+    "question": "Single ticket city → BER?",
+    "options": [
+     "€4",
+     "€5",
+     "€9"
+    ],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Schönefeld Bahnhof Flughafen BER – Terminal 1–2 lub 2022-12-07 img01.jpg"
+  },
+  {
+   "say": "Five euros. An A B C ticket. One euro more than a normal one.",
+   "show": "€5: an ABC ticket. Only €1 more than a normal AB ticket (€4).",
+   "visual": {
+    "type": "versus",
+    "kicker": "SINGLE TICKET",
+    "left": {
+     "label": "AB",
+     "value": "€4"
+    },
+    "right": {
+     "label": "ABC (BER)",
+     "value": "€5"
+    },
+    "change": "+€1",
+    "change_color": "yellow"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "dance",
+   "photo": "File:Berlin Brandenburg Airport Terminal 1.jpg"
+  },
+  {
+   "say": "Get caught with only A B? Sixty euros. That's twelve times the ticket.",
+   "show": "Caught with only AB? €60 fine. 12× the ticket.",
+   "visual": {
+    "type": "number",
+    "label": "FINE WITHOUT VALID TICKET",
+    "value": "€60",
+    "count": {
+     "from": 0,
+     "to": 60,
+     "fmt": "€{:.0f}"
+    },
+    "sub": "= 12× the €5 ticket",
+    "icon": "alert"
+   },
+   "pose": "worried",
+   "emotion": "angry",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Schönefeld Bahnhof Flughafen BER – Terminal 1–2 lub 2022-12-07 img01.jpg"
+  },
+  {
+   "say": "Good news: the Deutschlandticket covers all zones. With it, you're fine.",
+   "show": "Good news: the Deutschlandticket covers ALL zones. With it, you're fine.",
+   "visual": {
+    "type": "headline",
+    "kicker": "DEUTSCHLANDTICKET",
+    "title": "ALL ZONES OK",
+    "sub": "BER included",
+    "icon": "train",
+    "stamp": "OK"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "bounce",
+   "photo": "File:Berlin Brandenburg Airport Terminal 1.jpg"
+  },
+  {
+   "say": "So: five euros now, or sixty later? Follow Berlin in thirty!",
+   "show": "€5 now or €60 later? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "€5 TICKET",
+    "line2": "OR €60 FINE?",
+    "bubble": "BER = ZONE C"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Berlin Brandenburg Airport Terminal 1.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "BER Airport – Public transport & tickets",
+   "url": "https://ber.berlin-airport.de/en/travelling/to-and-from-ber/public-transport.html"
+  },
+  {
+   "name": "VBB – Tickets to BER (ABC)",
+   "url": "https://www.vbb.de/en/ber/"
+  },
+  {
+   "name": "berlin.de – Ticket prices",
+   "url": "https://www.berlin.de/en/public-transportation/tickets/"
+  },
+  {
+   "name": "S-Bahn Berlin – Ticket checks (€60)",
+   "url": "https://sbahn.berlin/en/tickets/ticket-check/"
+  }
+ ],
+ "caption": {
+  "text": "BER airport ticket trap: your Berlin AB ticket is NOT valid ✈️⚠️ Berlin Brandenburg Airport (BER) is in fare zone C. A single ABC ticket costs €5 (AB is €4). Caught with only AB: €60 fine.\n\nGood news: the Deutschlandticket is valid in all zones, BER included.\n\n€5 now or €60 later?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "BERairport",
+   "BVG",
+   "BerlinTips",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot warns that BER airport is in fare zone C: an ABC single ticket costs €5, an AB ticket €4, and riding without a valid ticket costs €60. The Deutschlandticket is valid."
+ }
+}

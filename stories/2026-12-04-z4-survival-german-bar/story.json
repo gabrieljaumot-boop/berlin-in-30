@@ -1,0 +1,165 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "survival-german-bar",
+ "topic": "city",
+ "series": "SURVIVAL GERMAN",
+ "seed": 94,
+ "send_to": "friend going to their first German work Christmas dinner",
+ "pinned_comment": "Bonus: in Germany you hand the tip to the waiter, you don't leave it on the table. 5–10% is normal. Which phrase do you use the most?",
+ "story_poll": {
+  "q": "How do you tip in Berlin?",
+  "a": "Stimmt so",
+  "b": "I don't 🙈"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE TIP TRICK",
+  "from": 1,
+  "to": 5
+ },
+ "scenes": [
+  {
+   "say": "Five German phrases for Christmas dinners. Number one saves you from awkward tipping.",
+   "show": "5 German phrases for Christmas dinners. Number 1 saves you from awkward tipping.",
+   "visual": {
+    "type": "hook",
+    "sticker": "SURVIVAL GERMAN",
+    "lines": [
+     "BAR GERMAN",
+     "5 PHRASES"
+    ],
+    "hot": [
+     "BAR"
+    ],
+    "icon": "euro"
+   },
+   "pose": "surprised",
+   "emotion": "laugh",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Pay the bill.jpg"
+  },
+  {
+   "say": "Number five: Prost! Cheers. And look people in the eye when you clink.",
+   "show": "Number 5: Prost! = Cheers. Look people in the eye when you clink.",
+   "visual": {
+    "type": "rank",
+    "n": 5,
+    "of": 5,
+    "title": "PROST!",
+    "sub": "Cheers · eye contact!"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Pay the bill.jpg"
+  },
+  {
+   "say": "Number four: Zahlen, bitte. The bill, please. Nobody brings it until you ask.",
+   "show": "Number 4: Zahlen, bitte = The bill, please. Nobody brings it until you ask.",
+   "visual": {
+    "type": "rank",
+    "n": 4,
+    "of": 5,
+    "title": "ZAHLEN, BITTE",
+    "sub": "The bill, please"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Pay the bill.jpg"
+  },
+  {
+   "say": "Number three: Zusammen oder getrennt? Together or separate? The waiter will ask you this.",
+   "show": "Number 3: Zusammen oder getrennt? = Together or separate? The waiter will ask.",
+   "visual": {
+    "type": "rank",
+    "n": 3,
+    "of": 5,
+    "title": "ZUSAMMEN ODER GETRENNT?",
+    "sub": "Together or separate?"
+   },
+   "pose": "shrug",
+   "emotion": "wink",
+   "move": "peek",
+   "photo": "File:Pay the bill.jpg"
+  },
+  {
+   "say": "Number two: Machen Sie fünfzehn. Make it fifteen. Say the total you want to pay, tip included.",
+   "show": "Number 2: Machen Sie 15 = Make it 15. Say the total you want to pay, tip included.",
+   "visual": {
+    "type": "rank",
+    "n": 2,
+    "of": 5,
+    "title": "MACHEN SIE 15",
+    "sub": "Make it €15 · tip included"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:Pay the bill.jpg"
+  },
+  {
+   "say": "And number one: Stimmt so. Keep the change. Hand over the money, say it, done. Five to ten percent is normal.",
+   "show": "Number 1: Stimmt so = Keep the change. Hand it over, say it, done. 5–10% is normal.",
+   "visual": {
+    "type": "rank",
+    "n": 1,
+    "of": 5,
+    "title": "STIMMT SO",
+    "sub": "Keep the change · 5–10% tip"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "jump": true,
+   "move": "bounce",
+   "photo": "File:Pay the bill.jpg"
+  },
+  {
+   "say": "So, which one will you use first? Follow Berlin in thirty!",
+   "show": "Which one will you use first? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHICH ONE",
+    "line2": "WILL YOU USE FIRST?",
+    "bubble": "STIMMT SO"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Pay the bill.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "berlin.de – Tipping in Berlin (5–10%)",
+   "url": "https://www.berlin.de/en/tourism/travel-information/1758234-2862820-tipping.en.html"
+  },
+  {
+   "name": "The Local – How much to tip in Germany",
+   "url": "https://www.thelocal.de/20240617/how-much-should-tourists-really-tip-in-germany"
+  },
+  {
+   "name": "Smarter German – Tipping in Germany (Stimmt so)",
+   "url": "https://smartergerman.com/blog/tipping-in-germany/"
+  }
+ ],
+ "caption": {
+  "text": "German phrases for bars and Christmas dinners in Berlin 🍻💶\n\n5. Prost! = Cheers (look people in the eye)\n4. Zahlen, bitte = The bill, please\n3. Zusammen oder getrennt? = Together or separate?\n2. Machen Sie 15 = Make it 15 (total incl. tip)\n1. Stimmt so = Keep the change\n\nTipping 5–10% is normal. Hand it to the waiter, don't leave it on the table.\n\nWhich one will you use first?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "LearnGerman",
+   "SurvivalGerman",
+   "ExpatsInBerlin",
+   "GermanCulture"
+  ],
+  "alt_text": "Animated Berlin bear mascot counts down five German bar phrases: Prost, Zahlen bitte, Zusammen oder getrennt, Machen Sie fünfzehn and Stimmt so, and explains that a 5 to 10 percent tip is normal."
+ }
+}

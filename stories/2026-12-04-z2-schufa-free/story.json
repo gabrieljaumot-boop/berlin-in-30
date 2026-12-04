@@ -1,0 +1,180 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "schufa-free",
+ "topic": "housing",
+ "series": "BUREAUCRACY HACKS",
+ "seed": 92,
+ "send_to": "flatmate or friend starting to look for a flat in Berlin",
+ "pinned_comment": "Tip: order the free copy before you start flat-hunting, it comes by post and takes about a week. It's free at least once a year. Have you ever checked your Schufa?",
+ "story_poll": {
+  "q": "Paid for a Schufa before?",
+  "a": "Yes 😩",
+  "b": "Never"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE FREE VERSION",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "Landlords ask for your Schufa. Many people pay thirty euros for it. You don't have to.",
+   "show": "Landlords ask for your Schufa. Many pay €30. You don't have to.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BUREAUCRACY HACKS",
+    "lines": [
+     "SCHUFA:",
+     "€29.95 OR €0?"
+    ],
+    "hot": [
+     "€0?"
+    ],
+    "icon": "house"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "The Schufa is your credit report. Many Berlin landlords want to see it. Wait for the free version.",
+   "show": "Schufa = your credit report. Many Berlin landlords want to see it. Wait for the free version.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SCHUFA",
+    "title": "YOUR CREDIT REPORT",
+    "sub": "Landlords want to see it",
+    "icon": "house"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "The Schufa sells you the BonitätsCheck: twenty-nine ninety-five, ready in minutes.",
+   "show": "Schufa sells the BonitätsCheck: €29.95, ready instantly.",
+   "visual": {
+    "type": "number",
+    "label": "BONITÄTSCHECK",
+    "value": "€29.95",
+    "sub": "paid · ready in minutes",
+    "icon": "euro"
+   },
+   "pose": "shrug",
+   "emotion": "angry",
+   "move": "hop",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "But by law, you can get a full copy of your data for free. It's called the Datenkopie.",
+   "show": "But by law (GDPR Art. 15) you get a full copy of your data FREE: the Datenkopie.",
+   "visual": {
+    "type": "headline",
+    "kicker": "DATENKOPIE",
+    "title": "FREE BY LAW",
+    "sub": "GDPR Art. 15 · meineschufa.de",
+    "icon": "ticket",
+    "stamp": "€0"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "Order it on meine schufa dot de. It comes by post, in about a week. Free at least once a year.",
+   "show": "Order on meineschufa.de. Comes by post in ~1 week. Free at least once a year.",
+   "visual": {
+    "type": "list",
+    "kicker": "HOW TO GET IT",
+    "items": [
+     "MEINESCHUFA.DE",
+     "BY POST · ~1 WEEK",
+     "FREE ≥ 1× A YEAR"
+    ],
+    "icons": [
+     "arrow_down",
+     "calendar",
+     "ticket"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "peek",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "So order it now, before you start flat-hunting, not the night before a viewing.",
+   "show": "Order it NOW, before flat-hunting. Not the night before a viewing.",
+   "visual": {
+    "type": "versus",
+    "kicker": "SAME INFO",
+    "left": {
+     "label": "BONITÄTSCHECK",
+     "value": "€29.95"
+    },
+    "right": {
+     "label": "DATENKOPIE",
+     "value": "€0"
+    },
+    "change": "-100%",
+    "change_color": "green"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "So: pay now, or wait a week for free? Follow Berlin in thirty!",
+   "show": "Pay now or wait a week for free? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "€29.95 IN MINUTES",
+    "line2": "OR €0 IN A WEEK?",
+    "bubble": "DATENKOPIE · €0"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stiftung Warentest – Schufa-Auskunft kostenlos",
+   "url": "https://www.test.de/Schufa-Auskunft-So-kommen-Sie-an-Ihre-kostenlose-Selbstauskunft-4851116-0/"
+  },
+  {
+   "name": "t-online – Kostenlose Schufa-Datenkopie",
+   "url": "https://www.t-online.de/finanzen/geld-vorsorge/id_100079846/schufa-auskunft-kostenlos-so-gehts.html"
+  },
+  {
+   "name": "meineschufa.de – Datenkopie nach Art. 15 DSGVO",
+   "url": "https://www.meineschufa.de/de/datenkopie"
+  }
+ ],
+ "caption": {
+  "text": "Schufa for your Berlin flat: don't pay €29.95 🏠💶 Landlords in Berlin often ask for your Schufa (credit report). The BonitätsCheck costs €29.95. But under GDPR Art. 15 you can order a free Datenkopie (copy of your data) on meineschufa.de. It arrives by post in about a week and is free at least once a year.\n\nOrder it before you start flat-hunting.\n\nPay now or wait a week for free?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Schufa",
+   "WohnungBerlin",
+   "GermanBureaucracy",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that the Schufa BonitätsCheck costs €29.95, while the Datenkopie under GDPR Article 15 is free and arrives by post in about a week."
+ }
+}

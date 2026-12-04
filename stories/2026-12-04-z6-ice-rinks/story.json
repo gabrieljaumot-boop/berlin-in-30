@@ -1,0 +1,195 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "ice-rinks",
+ "topic": "money",
+ "series": "TOURIST vs LOCAL",
+ "seed": 96,
+ "send_to": "friend who wants a cheap winter date idea",
+ "pinned_comment": "Bonus: skate rental in Neukölln starts at €3.50. Reduced entry is €2 (students, check what ID they accept). Neukölln is open until 14 March 2027. Which rink is your favourite?",
+ "story_poll": {
+  "q": "Ice skating this winter?",
+  "a": "Yes ⛸️",
+  "b": "I'll fall 😂"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE €2 TRICK",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "Tourists pay eleven euros for one hour on the ice. Locals pay four.",
+   "show": "Tourists pay €11 for 1 hour on the ice. Locals pay €4.",
+   "visual": {
+    "type": "hook",
+    "sticker": "TOURIST vs LOCAL",
+    "lines": [
+     "€11 vs €4",
+     "SAME ICE"
+    ],
+    "hot": [
+     "€4"
+    ],
+    "icon": "euro"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Berlin Eisbahn Lankwitz lub 2025-01-13.jpg"
+  },
+  {
+   "say": "The tourist skates at Potsdamer Platz. Eleven euros, twelve on weekends, for sixty minutes. Wait for the two euro trick.",
+   "show": "Tourist: Potsdamer Platz. €11 (€12 weekends) for 60 minutes. Wait for the €2 trick.",
+   "visual": {
+    "type": "versus",
+    "kicker": "ONE SESSION",
+    "left": {
+     "label": "POTSDAMER PLATZ",
+     "value": "€11"
+    },
+    "right": {
+     "label": "EISSTADION",
+     "value": "€4"
+    },
+    "change": "-64%",
+    "change_color": "green"
+   },
+   "pose": "shrug",
+   "emotion": "laugh",
+   "move": "slide",
+   "photo": "File:Berlin Eisbahn Lankwitz lub 2025-01-13.jpg"
+  },
+  {
+   "say": "The local goes to a public Eisstadion. Neukölln, Wilmersdorf or Hohenschönhausen. Four euros.",
+   "show": "Local: a public Eisstadion. Neukölln, Wilmersdorf or Hohenschönhausen. €4.",
+   "visual": {
+    "type": "map",
+    "kicker": "€4 ICE RINKS",
+    "pins": [
+     {
+      "lat": 52.4715,
+      "lon": 13.4236,
+      "label": "Neukölln",
+      "color": "green"
+     },
+     {
+      "lat": 52.4806,
+      "lon": 13.2995,
+      "label": "Horst-Dohm",
+      "color": "green"
+     },
+     {
+      "lat": 52.5409,
+      "lon": 13.4813,
+      "label": "Sportforum",
+      "color": "green"
+     },
+     {
+      "place": "potsdamer platz",
+      "label": "€11",
+      "color": "red"
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Berlin Eisbahn Lankwitz lub 2025-01-13.jpg"
+  },
+  {
+   "say": "The trick: reduced entry is just two euros. Students, check if you qualify.",
+   "show": "The trick: reduced entry is €2. Students: check if you qualify.",
+   "visual": {
+    "type": "number",
+    "label": "REDUCED ENTRY",
+    "value": "€2",
+    "count": {
+     "from": 11,
+     "to": 2,
+     "fmt": "€{:.0f}"
+    },
+    "sub": "public rinks · bring ID",
+    "icon": "ticket"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Berlin Eisbahn Lankwitz lub 2025-01-13.jpg"
+  },
+  {
+   "say": "No skates? Rental in Neukölln starts at three fifty. And it's open until mid-March.",
+   "show": "No skates? Rental in Neukölln from €3.50. Open until 14 March 2027.",
+   "visual": {
+    "type": "list",
+    "kicker": "EISSTADION NEUKÖLLN",
+    "items": [
+     "ODERSTRASSE 182",
+     "SKATES FROM €3.50",
+     "OPEN TILL 14 MARCH"
+    ],
+    "icons": [
+     "house",
+     "euro",
+     "calendar"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:Berlin Eisbahn Lankwitz lub 2025-01-13.jpg"
+  },
+  {
+   "say": "So: eleven euros with tourists, or four with locals? Follow Berlin in thirty!",
+   "show": "€11 with tourists or €4 with locals? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "€11 AT POTSDAMER PLATZ",
+    "line2": "OR €4 WITH LOCALS?",
+    "bubble": "EISSTADION · €4"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Berlin Eisbahn Lankwitz lub 2025-01-13.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "berlin.de – Eisstadion Neukölln (€4, season)",
+   "url": "https://www.berlin.de/special/sport-und-fitness/eisbahn/8003000-9146115-eisstadion-neukoelln.html"
+  },
+  {
+   "name": "berlinecho – 15 Eisbahnen mit Preisen",
+   "url": "https://berlinecho.de/schlittschuhlaufen-berlin/"
+  },
+  {
+   "name": "berlin.de – Ice rink Potsdamer Platz",
+   "url": "https://www.berlin.de/en/sports-leisure/ice-rinks/10000264-7794429-eisbahn-potsdamer-platz.en.html"
+  },
+  {
+   "name": "berlin.de – Eisschnelllaufhalle Sportforum (€4)",
+   "url": "https://www.berlin.de/special/sport-und-fitness/eisbahn/7817975-9146115-eisschnelllaufhalle-sportforum.html"
+  }
+ ],
+ "caption": {
+  "text": "Cheap ice skating in Berlin: €4 instead of €11 ⛸️💶 The pop-up rink at Potsdamer Platz costs €11 (€12 at weekends) for 60 minutes. The public rinks in Neukölln, Wilmersdorf (Horst-Dohm) and Hohenschönhausen (Sportforum) cost €4, reduced €2.\n\nEisstadion Neukölln, Oderstraße 182: skates from €3.50, open until 14 March 2027.\n\n€11 with tourists or €4 with locals?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "IceSkating",
+   "CheapBerlin",
+   "BerlinWinter",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot compares the €11 ice rink at Potsdamer Platz with €4 public ice rinks in Neukölln, Wilmersdorf and Hohenschönhausen, shown on a map; reduced entry is €2."
+ }
+}

@@ -1,0 +1,16 @@
+   cover layout: center
+1/5 photos
+2/5 voice
+   length: 33.5s
+   preview: /home/claude/berlin-in-30/stories/2026-12-04-z6-ice-rinks/preview.jpg
+   carousel: 6 slides
+3/5 render
+  scene 0: 133 frames
+  scene 1: 215 frames
+  scene 2: 190 frames
+  scene 3: 137 frames
+  scene 4: 163 frames
+  scene 5: 167 frames
+4/5 music + mix
+5/5 mux
+done in 216s -> /home/claude/berlin-in-30/stories/2026-12-04-z6-ice-rinks/reel.mp4

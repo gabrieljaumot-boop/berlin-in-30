@@ -13,7 +13,8 @@ Alt-Rixdorf|Rixdorf|Richardplatz|Karl-Marx-Straße|Böhmisches Dorf|Schloss Char
 U-Bahn|S-Bahn|Ringbahn|Tram|BVG|Bärli|
 Schrippe|Schrippen|Icke|Pfannkuchen|Eierkuchen|Nikolaus|Nikolaustag|Stiefel|Vier-Fahrten-Karte|Umweltkarte|Kurzstrecke|Wohnungsgeberbestätigung|Meldebestätigung|Steuer-ID|BAföG|Adlershof|Oberschöneweide|VBB|BundID|
 Halensee|Westend|Beusselstraße|Schöneweide|Babelsberg|Böhmischer Weihnachtsmarkt|Potsdamer Weihnachtszauber|Brandenburger Straße|Reichstag|Reichstagskuppel|Bundestag|Beitragsservice|Beitragsnummer|Einweg|Mehrweg|Pfandbon|Pfandautomat|Pfandflasche|Pfandflaschen|KaDeWe|verkaufsoffener Sonntag|Ladenschluss|Ersatzverkehr|
-Mietspiegel|Mietpreisprüfstelle|Mindestlohn|Minijob|Heiligabend|Weihnachtsfeiertag|Adventskalender|Plätzchen|Bescherung|Glascontainer|Altglas|Ruhezeit|Mittagsruhe|Sonntagsruhe|Topographie des Terrors|Gedenkstätte Berliner Mauer|Bernauer Straße|East Side Gallery|Mietpreisbremse
+Mietspiegel|Mietpreisprüfstelle|Mindestlohn|Minijob|Heiligabend|Weihnachtsfeiertag|Adventskalender|Plätzchen|Bescherung|Glascontainer|Altglas|Ruhezeit|Mittagsruhe|Sonntagsruhe|Topographie des Terrors|Gedenkstätte Berliner Mauer|Bernauer Straße|East Side Gallery|Mietpreisbremse|
+BER|Flughafen|BonitätsCheck|Datenkopie|Kladow|Alt-Kladow|Prost|Zahlen, bitte|Zusammen oder getrennt|Machen Sie fünfzehn|Stimmt so|Eisstadion|Hohenschönhausen|Flensburg|Horst-Dohm
 """.replace("\n", "").split("|")), key=len, reverse=True)
 WORDS = [w.strip() for w in WORDS if w.strip()]
 # Words English listeners already know in English form: keep them English unless the story asks.
@@ -21,7 +22,7 @@ KEEP_ENGLISH = {"Berliner", "Potsdam", "Brandenburg", "Tram", "Wedding"}
 
 # Hand-checked phonemes where espeak 'de' is wrong (ʏ is not in Kokoro's vocab -> y; -er -> ɐ; no h in Weihnacht).
 OVERRIDE = {
-    "Bürgeramt": "bˈyʁɡɐʔˌamt", "Rotes Rathaus": "ʁˈoːtəs ʁˈaːthaʊs", "Kurfürstendamm": "kˈuːɐfyʁstn̩dˌam",
+    "BER": "bˌeːʔeːˈɛʁ", "BonitätsCheck": "bonitˈɛːtstʃˌɛk", "Datenkopie": "dˈaːtn̩kopˌiː", "Kladow": "klˈaːdoː", "Alt-Kladow": "ˈalt klˈaːdoː", "Eisstadion": "ˈaɪsʃtˌaːdiɔn", "Flensburg": "flˈɛnsbʊʁk", "Bürgeramt": "bˈyʁɡɐʔˌamt", "Rotes Rathaus": "ʁˈoːtəs ʁˈaːthaʊs", "Kurfürstendamm": "kˈuːɐfyʁstn̩dˌam",
     "Weihnachten": "vˈaɪnaxtn", "BVG": "bˌeːfaʊɡˈeː", "U-Bahn": "ˈuːbaːn", "S-Bahn": "ˈɛsbaːn", "WG": "vˌeːɡˈeː",
     "Ku'damm": "kˈuːdam", "Alt-Rixdorf": "ˈalt ʁˈɪksdɔʁf", "Karl-Marx-Straße": "kˈaʁl mˈaʁks ʃtʁˈaːsə",
     "Bärli": "bˈɛːɐli", "BAföG": "bˈaːfœk", "VBB": "fˌaʊbeːbˈeː", "Steuer-ID": "ʃtˈɔøɐ ʔiːdˈeː", "Icke": "ˈɪkə", "Dit is Berlin": "dˈɪt ɪs bɛʁlˈiːn", "BundID": "bˈʊnt ʔiːdˈeː", "KaDeWe": "kˌaːdeːvˈeː", "Reichstag": "ʁˈaɪçstaːk", "Westend": "vˈɛstʔɛnt", "Schöneweide": "ʃˈøːnəvˌaɪdə", "Reichstagskuppel": "ʁˈaɪçstaːkskˌʊpəl", "Beitragsservice": "bˈaɪtʁaːkszɛʁvˌiːs", "Pfandbon": "pfˈantbɔŋ", "Beusselstraße": "bˈɔøsəlʃtʁˌaːsə", "Mietpreisprüfstelle": "mˈiːtpʁaɪspʁˌyːfʃtɛlə", "Ruhezeit": "ʁˈuːətsˌaɪt", "Glascontainer": "ɡlˈaːskɔntˌeːnɐ", "Minijob": "mˈɪnidʒɔp", "Kiez": "kˈiːts", "Spree": "ʃpʁˈeː", "Pfand": "pfˈant", "Gendarmenmarkt": "ʒandˈaʁmənmˌaʁkt", "Richardplatz": "ʁˈɪçaʁtplˌats",

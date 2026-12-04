@@ -1,0 +1,195 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "red-light-fine",
+ "topic": "rules",
+ "series": "WTF GERMANY",
+ "seed": 95,
+ "send_to": "friend who just moved to Berlin from a city where everyone jaywalks",
+ "pinned_comment": "Maths: pedestrian €5, cyclist €60, driver €90 for the same red light. Bonus: with children around, Germans really do expect you to wait. Do you wait or walk?",
+ "story_poll": {
+  "q": "Empty street, red light. You…",
+  "a": "Wait 🧍",
+  "b": "Walk 🚶"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE BIKE FINE",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "Empty street. No cars. Red light. In Berlin, people still wait.",
+   "show": "Empty street. No cars. Red light. In Berlin, people still wait.",
+   "visual": {
+    "type": "hook",
+    "sticker": "WTF GERMANY",
+    "lines": [
+     "NO CARS.",
+     "STILL WAITING."
+    ],
+    "hot": [
+     "STILL"
+    ],
+    "icon": "alert"
+   },
+   "pose": "surprised",
+   "emotion": "laugh",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Fußgängerampel Landau Pfalz rot.jpg",
+   "focus": 0.6
+  },
+  {
+   "say": "Cross anyway and you might get looks. But what does it actually cost? Wait for the bike fine.",
+   "show": "Cross anyway and you might get looks. But what does it cost? Wait for the bike fine.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ROTE AMPEL",
+    "title": "THE RED LIGHT RULE",
+    "sub": "Pedestrians too",
+    "icon": "alert"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Fußgängerampel Landau Pfalz rot.jpg",
+   "focus": 0.6
+  },
+  {
+   "say": "Guess: what does crossing on red cost, on foot?",
+   "show": "Guess: what does crossing on red cost, on foot?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS THE FINE",
+    "question": "Pedestrian crossing on red?",
+    "options": [
+     "€5",
+     "€50",
+     "€100"
+    ],
+    "answer": 0
+   },
+   "pause": 2.0,
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Fußgängerampel Landau Pfalz rot.jpg",
+   "focus": 0.6
+  },
+  {
+   "say": "Five euros. Ten if you cause an accident. Cheap, right?",
+   "show": "€5. €10 if you cause an accident. Cheap, right?",
+   "visual": {
+    "type": "number",
+    "label": "ON FOOT",
+    "value": "€5",
+    "count": {
+     "from": 0,
+     "to": 5,
+     "fmt": "€{:.0f}"
+    },
+    "sub": "€10 with an accident",
+    "icon": "people"
+   },
+   "pose": "shrug",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Fußgängerampel Landau Pfalz rot.jpg",
+   "focus": 0.6
+  },
+  {
+   "say": "But on a bike? Sixty euros. In a car? Ninety, plus a point in Flensburg.",
+   "show": "On a bike: €60. In a car: €90 + a point in Flensburg.",
+   "visual": {
+    "type": "list",
+    "kicker": "SAME RED LIGHT",
+    "items": [
+     "ON FOOT: €5",
+     "BIKE: €60",
+     "CAR: €90 + 1 POINT"
+    ],
+    "icons": [
+     "people",
+     "bike",
+     "alert"
+    ]
+   },
+   "pose": "worried",
+   "emotion": "shock",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Fußgängerampel Landau Pfalz rot.jpg",
+   "focus": 0.6
+  },
+  {
+   "say": "So the cyclist pays twelve times more than you. Same red light.",
+   "show": "The cyclist pays 12× more than the pedestrian. Same red light.",
+   "visual": {
+    "type": "versus",
+    "kicker": "SAME LIGHT",
+    "left": {
+     "label": "ON FOOT",
+     "value": "€5"
+    },
+    "right": {
+     "label": "BIKE",
+     "value": "€60"
+    },
+    "change": "12×",
+    "change_color": "red"
+   },
+   "pose": "explain",
+   "emotion": "angry",
+   "move": "dance",
+   "photo": "File:Fußgängerampel Landau Pfalz rot.jpg",
+   "focus": 0.6
+  },
+  {
+   "say": "So: empty street, red light. Wait or walk? Follow Berlin in thirty!",
+   "show": "Empty street, red light: wait or walk? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "EMPTY STREET, RED LIGHT:",
+    "line2": "WAIT OR WALK?",
+    "bubble": "€5 ON FOOT"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Fußgängerampel Landau Pfalz rot.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "ADAC – Rotlichtverstoß Bußgeld",
+   "url": "https://www.adac.de/verkehr/recht/bussgeld-punkte/rotlicht/"
+  },
+  {
+   "name": "bussgeldkatalog.de – Rote Ampel Fußgänger",
+   "url": "https://www.bussgeldkatalog.de/rote-ampel-fussgaenger/"
+  },
+  {
+   "name": "bussgeldkatalog.de – Rote Ampel Fahrrad",
+   "url": "https://www.bussgeldkatalog.de/rote-ampel-fahrrad/"
+  }
+ ],
+ "caption": {
+  "text": "Crossing on red in Berlin: what it really costs 🚦😳 Germans wait at red lights even on empty streets. On foot it's €5 (€10 if there's an accident). On a bike it's €60. In a car €90 plus a point in Flensburg.\n\nSame red light, 12× the price for cyclists.\n\nEmpty street, red light: wait or walk?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "WTFGermany",
+   "GermanRules",
+   "ExpatsInBerlin",
+   "BerlinLife"
+  ],
+  "alt_text": "Animated Berlin bear mascot compares red-light fines in Germany: €5 for pedestrians, €10 with an accident, €60 for cyclists and €90 plus a point for drivers."
+ }
+}

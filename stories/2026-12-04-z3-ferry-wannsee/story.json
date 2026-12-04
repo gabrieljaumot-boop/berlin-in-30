@@ -1,0 +1,193 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "ferry-wannsee",
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 93,
+ "send_to": "friend who already has a Deutschlandticket and wants a cheap weekend trip",
+ "pinned_comment": "Bonus: in Kladow, walk along the lake and come back on the next ferry, they run hourly. Winter times: weekdays roughly 6–19, Saturday 7–19, Sunday 9–19. Check the BVG app before you go. Have you done it?",
+ "story_poll": {
+  "q": "Ever taken the F10 ferry?",
+  "a": "Yes ⛴️",
+  "b": "Not yet"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE PRICE",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Kladow",
+  "Alt-Kladow",
+  "Wannsee"
+ ],
+ "scenes": [
+  {
+   "say": "A boat trip across a lake in Berlin. With the ticket you already have.",
+   "show": "A boat trip across a lake in Berlin. With the ticket you already have.",
+   "visual": {
+    "type": "hook",
+    "sticker": "LOCALS DON'T TELL YOU",
+    "lines": [
+     "A LAKE CRUISE",
+     "FOR €0 EXTRA"
+    ],
+    "hot": [
+     "€0 EXTRA"
+    ],
+    "icon": "ticket"
+   },
+   "pose": "surprised",
+   "emotion": "cool",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Berlin BVG Faehre Kladow Anlegestelle.jpg",
+   "focus": 1.0
+  },
+  {
+   "say": "It's not a tourist boat. It's a normal BVG line, the F ten. Wait for the price.",
+   "show": "Not a tourist boat: a normal public transport line, the F10. Wait for the price.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FERRY LINE F10",
+    "title": "WANNSEE → KLADOW",
+    "sub": "Public transport, all year",
+    "icon": "drop"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Berlin BVG Faehre Kladow Anlegestelle.jpg",
+   "focus": 1.0
+  },
+  {
+   "say": "From Wannsee to Alt-Kladow, across the lake. About twenty minutes, four point four kilometres.",
+   "show": "Wannsee → Alt-Kladow across the lake. ~20 minutes, 4.4 km.",
+   "visual": {
+    "type": "map",
+    "kicker": "FERRY F10",
+    "pins": [
+     {
+      "lat": 52.4209,
+      "lon": 13.1797,
+      "label": "Wannsee",
+      "color": "blue"
+     },
+     {
+      "lat": 52.4543,
+      "lon": 13.1446,
+      "label": "Alt-Kladow",
+      "color": "green"
+     }
+    ],
+    "route": true
+   },
+   "pose": "point_up",
+   "emotion": "star",
+   "move": "hop",
+   "photo": "File:Berlin BVG Faehre Kladow Anlegestelle.jpg"
+  },
+  {
+   "say": "Guess: what does it cost?",
+   "show": "Guess: what does the ferry cost?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS THE PRICE",
+    "question": "F10 ferry with an AB ticket?",
+    "options": [
+     "€0 extra",
+     "€8",
+     "€15"
+    ],
+    "answer": 0
+   },
+   "pause": 2.0,
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Berlin BVG Faehre Kladow Anlegestelle.jpg",
+   "focus": 1.0
+  },
+  {
+   "say": "Zero extra. Your A B ticket or Deutschlandticket is valid. Only the short trip ticket isn't.",
+   "show": "€0 extra: AB ticket or Deutschlandticket valid. Only the short-trip ticket (Kurzstrecke) isn't.",
+   "visual": {
+    "type": "headline",
+    "kicker": "TICKET",
+    "title": "AB TICKET WORKS",
+    "sub": "Also Deutschlandticket · not Kurzstrecke",
+    "icon": "ticket",
+    "stamp": "€0"
+   },
+   "pose": "celebrate",
+   "emotion": "euro",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Berlin BVG Faehre Kladow Anlegestelle.jpg",
+   "focus": 1.0
+  },
+  {
+   "say": "And it runs in winter too. Every hour, from morning to about seven in the evening.",
+   "show": "It runs in winter too: hourly, from morning to ~19:00.",
+   "visual": {
+    "type": "headline",
+    "kicker": "WINTER TOO",
+    "title": "EVERY HOUR",
+    "sub": "From morning until ~19:00",
+    "icon": "calendar"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:Berlin BVG Faehre Kladow Anlegestelle.jpg",
+   "focus": 1.0
+  },
+  {
+   "say": "So: lake cruise, or the same old U-Bahn? Follow Berlin in thirty!",
+   "show": "Lake cruise or the same old U-Bahn? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "LAKE CRUISE",
+    "line2": "OR SAME OLD U-BAHN?",
+    "bubble": "F10 · €0 EXTRA"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Berlin BVG Faehre Kladow Anlegestelle.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "berlin.de – Fähre F10 Wannsee–Kladow",
+   "url": "https://www.berlin.de/tourismus/dampferfahrten/faehren/1767285-1724987-faehre-f10-wannseekladow.html"
+  },
+  {
+   "name": "BVG – Fähren",
+   "url": "https://www.bvg.de/de/verbindungen/faehren"
+  },
+  {
+   "name": "Reiseland Brandenburg – Fähre F10 (times)",
+   "url": "https://www.reiseland-brandenburg.de/poi/havelland/schifffahrt/faehre-f10-wannsee-kladow/"
+  }
+ ],
+ "caption": {
+  "text": "Berlin lake ferry for €0 extra: F10 Wannsee → Kladow ⛴️ The F10 is a normal BVG line across the Wannsee, about 20 minutes and 4.4 km. Your AB ticket or Deutschlandticket is valid (not the short-trip ticket).\n\nIt runs all year, hourly, from morning to about 19:00 in winter. Check the BVG app before you go.\n\nLake cruise or the same old U-Bahn?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Wannsee",
+   "BerlinTips",
+   "Deutschlandticket",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot shows the F10 ferry from Wannsee to Alt-Kladow on a map: a 20-minute public transport ferry included in the AB ticket and Deutschlandticket, running hourly in winter."
+ }
+}
