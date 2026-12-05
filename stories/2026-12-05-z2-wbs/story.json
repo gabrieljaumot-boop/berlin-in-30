@@ -1,0 +1,183 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "wbs",
+ "topic": "housing",
+ "series": "BUREAUCRACY HACKS",
+ "seed": 102,
+ "send_to": "friend on a low salary or student job who keeps losing flat viewings",
+ "pinned_comment": "The maths (simplified, single employee): Berlin deducts €1,200 and up to 30% for tax and social insurance from your gross. Under €21,600 after that = WBS 180 → roughly €32,000 gross a year. The Bezirksamt does the exact calculation. Did you know about the WBS?",
+ "story_poll": {
+  "q": "Heard of the WBS before?",
+  "a": "Yes",
+  "b": "What's that? 😳"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE SALARY LIMIT",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "Earn less than about thirty-two thousand a year? Berlin may let you rent a social flat.",
+   "show": "Earn under ~€32k a year? Berlin may let you rent a social flat.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BUREAUCRACY HACKS",
+    "lines": [
+     "UNDER €32K?",
+     "WBS FOR YOU?"
+    ],
+    "hot": [
+     "WBS"
+    ],
+    "icon": "house"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "It's called the WBS, the Wohnberechtigungsschein. A permit for subsidised flats. Wait for the salary limit.",
+   "show": "The WBS (Wohnberechtigungsschein): a permit for subsidised social flats. Wait for the salary limit.",
+   "visual": {
+    "type": "headline",
+    "kicker": "WOHNBERECHTIGUNGSSCHEIN",
+    "title": "WBS = SOCIAL FLAT PASS",
+    "sub": "For subsidised flats",
+    "icon": "house"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "Many Berlin flat ads say: WBS required. No WBS, no application.",
+   "show": "Many Berlin flat ads say 'WBS required'. No WBS, no application.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "'WBS REQUIRED'",
+    "pill": "NO WBS = NO APPLICATION"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "hop",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "The Berlin limit for one person: twenty-one thousand six hundred a year. But that's after deductions.",
+   "show": "Berlin limit, 1 person (WBS 180): €21,600 a year, AFTER deductions.",
+   "visual": {
+    "type": "number",
+    "label": "WBS 180 · 1 PERSON",
+    "value": "€21,600",
+    "count": {
+     "from": 0,
+     "to": 21600,
+     "fmt": "€{:,.0f}"
+    },
+    "sub": "per year · after deductions",
+    "icon": "euro"
+   },
+   "pose": "point_up",
+   "emotion": "euro",
+   "move": "peek",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "Employees deduct twelve hundred euros, plus up to thirty percent. So that's roughly thirty-two thousand gross.",
+   "show": "Employees deduct €1,200 + up to 30%. So roughly €32,000 GROSS.",
+   "visual": {
+    "type": "versus",
+    "kicker": "SINGLE EMPLOYEE (APPROX.)",
+    "left": {
+     "label": "LIMIT",
+     "value": "€21.6K"
+    },
+    "right": {
+     "label": "GROSS",
+     "value": "~€32K"
+    },
+    "change": "+48%",
+    "change_color": "green"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "Singles get up to fifty square metres. Apply online. Usually valid one year.",
+   "show": "Singles: up to 50 m². Apply online. Usually valid 1 year.",
+   "visual": {
+    "type": "list",
+    "kicker": "HOW IT WORKS",
+    "items": [
+     "SINGLES: UP TO 50 M²",
+     "APPLY ONLINE",
+     "VALID ~1 YEAR"
+    ],
+    "icons": [
+     "house",
+     "arrow_down",
+     "calendar"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "So: under thirty-two k? Will you apply? Follow Berlin in thirty!",
+   "show": "Under €32k? Will you apply? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "UNDER €32K:",
+    "line2": "WILL YOU APPLY?",
+    "bubble": "WBS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Senatsverwaltung für Stadtentwicklung – Wohnberechtigungsschein (limits, deductions)",
+   "url": "https://www.berlin.de/sen/wohnen/wissen-fuer-mieter/berliner-mietratgeber/wohnberechtigungsschein/"
+  },
+  {
+   "name": "service.berlin.de – WBS beantragen",
+   "url": "https://service.berlin.de/dienstleistung/120671/"
+  },
+  {
+   "name": "WBS-Abfrage (eligibility check)",
+   "url": "https://ssl.stadtentwicklung.berlin.de/wohnen/wbs/index.shtml"
+  }
+ ],
+ "caption": {
+  "text": "WBS in Berlin: the social flat permit most internationals don't know 🏠💶 The Wohnberechtigungsschein (WBS) lets you apply for subsidised flats; many ads from big landlords say 'WBS required'.\n\nBerlin limit for one person (WBS 180): €21,600 a year after deductions. Employees deduct €1,200 plus up to 30%, so that's roughly €32,000 gross (simplified; the Bezirksamt calculates it exactly). Singles: up to 50 m². Apply online, usually valid one year. Check first with the WBS-Abfrage.\n\nUnder €32k? Will you apply?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "WBS",
+   "WohnungBerlin",
+   "GermanBureaucracy",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains the Wohnberechtigungsschein (WBS): the Berlin income limit for one person is €21,600 a year after deductions, roughly €32,000 gross for an employee; singles can get up to 50 square metres."
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "free-this-weekend",
+ "topic": "plans",
+ "series": "FREE BERLIN",
+ "seed": 101,
+ "german": [
+  "Wedding"
+ ],
+ "send_to": "flatmate asking what to do this weekend without spending money",
+ "pinned_comment": "Times: Rixdorf Sat 14–21, Sun 14–20 · silent green Sat 12–20, Sun 12–18 · Jüdisches Museum Tue–Sun 10–18 (permanent exhibition free). Which one are you doing?",
+ "story_poll": {
+  "q": "This weekend you're going to…",
+  "a": "Rixdorf 🎄",
+  "b": "silent green 🎶"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE MUSEUM",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "Three things to do in Berlin this weekend. All of them free.",
+   "show": "3 things to do in Berlin this weekend. All of them FREE.",
+   "visual": {
+    "type": "hook",
+    "sticker": "FREE BERLIN",
+    "lines": [
+     "THIS WEEKEND",
+     "€0 PLANS"
+    ],
+    "hot": [
+     "€0"
+    ],
+    "icon": "ticket"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Christmas market Rixdorf Berlin-Neukölln 2025-12-07 01.jpg"
+  },
+  {
+   "say": "One is only on this weekend. Wait for the museum at the end.",
+   "show": "One only happens this weekend. Wait for the museum at the end.",
+   "visual": {
+    "type": "map",
+    "kicker": "€0 THIS WEEKEND",
+    "time": "SAT 5 + SUN 6 DEC",
+    "pins": [
+     {
+      "lat": 52.4727,
+      "lon": 13.4427,
+      "label": "Rixdorf",
+      "color": "red"
+     },
+     {
+      "lat": 52.544,
+      "lon": 13.37,
+      "label": "silent green",
+      "color": "green"
+     },
+     {
+      "lat": 52.5021,
+      "lon": 13.3953,
+      "label": "Jüdisches Museum",
+      "color": "blue"
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Christmas market Rixdorf Berlin-Neukölln 2025-12-07 01.jpg"
+  },
+  {
+   "say": "Number one: the Alt-Rixdorf Christmas market on Richardplatz. Oil lamps, cobblestones, free entry. Only this weekend.",
+   "show": "1: Alt-Rixdorf Christmas market, Richardplatz. Oil lamps, cobblestones, free entry. ONLY this weekend.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ALT-RIXDORF · NEUKÖLLN",
+    "title": "ONLY 3 DAYS A YEAR",
+    "sub": "Sat 14–21 · Sun 14–20 · free entry",
+    "icon": "calendar",
+    "stamp": "€0"
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "hop",
+   "photo": "File:Christmas market Rixdorf Berlin-Neukölln 2025-12-07 01.jpg"
+  },
+  {
+   "say": "Number two: silent green in Wedding. An old crematorium turned culture centre. Open house, concerts, a winter market. Free.",
+   "show": "2: silent green, Wedding. An old crematorium turned culture centre. Open house, concerts, winter market. Free.",
+   "visual": {
+    "type": "list",
+    "kicker": "SILENT GREEN · WEDDING",
+    "items": [
+     "OPEN HOUSE + CONCERTS",
+     "WINTER MARKET",
+     "SAT 12–20 · SUN 12–18"
+    ],
+    "icons": [
+     "music",
+     "house",
+     "calendar"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:Christmas market Rixdorf Berlin-Neukölln 2025-12-07 01.jpg"
+  },
+  {
+   "say": "Guess: what does the permanent exhibition of the Jüdisches Museum cost?",
+   "show": "Guess: Jüdisches Museum, permanent exhibition. Price?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS THE PRICE",
+    "question": "Jewish Museum permanent exhibition?",
+    "options": [
+     "€0",
+     "€10",
+     "€16"
+    ],
+    "answer": 0
+   },
+   "pause": 2.0,
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Berlin Jüdisches Museum und der Libeskind-Bau (cropped).jpg"
+  },
+  {
+   "say": "Zero. Free for everyone, all year. Tuesday to Sunday, ten to six.",
+   "show": "€0. Free for everyone, all year. Tue–Sun, 10–18.",
+   "visual": {
+    "type": "headline",
+    "kicker": "JÜDISCHES MUSEUM · KREUZBERG",
+    "title": "FREE ALL YEAR",
+    "sub": "Permanent exhibition · Tue–Sun 10–18",
+    "icon": "ticket",
+    "stamp": "€0"
+   },
+   "pose": "celebrate",
+   "emotion": "euro",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Berlin Jüdisches Museum und der Libeskind-Bau (cropped).jpg"
+  },
+  {
+   "say": "So: market, music or museum? Follow Berlin in thirty!",
+   "show": "Market, music or museum? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "MARKET, MUSIC",
+    "line2": "OR MUSEUM?",
+    "bubble": "3 × €0"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Christmas market Rixdorf Berlin-Neukölln 2025-12-07 01.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "visitBerlin – Alt-Rixdorfer Weihnachtsmarkt 2026 (free entry)",
+   "url": "https://www.visitberlin.de/de/weihnachtsmarkt-alt-rixdorf-berlin"
+  },
+  {
+   "name": "berlin.de – Alt-Rixdorfer Weihnachtsmarkt",
+   "url": "https://www.berlin.de/weihnachtsmarkt/3240343-3496862-alt-rixdorfer-weihnachtsmarkt.html"
+  },
+  {
+   "name": "berlin.de – Open House silent green 2026",
+   "url": "https://www.berlin.de/en/events/7126672-2842498-open-house-silent-green.en.html"
+  },
+  {
+   "name": "museumsportal-berlin – Jüdisches Museum (permanent exhibition free)",
+   "url": "https://www.museumsportal-berlin.de/de/ausstellungen/das-gegenteil-von-jetzt/"
+  }
+ ],
+ "caption": {
+  "text": "Free things to do in Berlin this weekend (5–6 Dec) 🎄🎶 3 plans for €0:\n\n1. Alt-Rixdorfer Weihnachtsmarkt, Richardplatz (Neukölln): oil lamps and cobblestones, only this weekend. Sat 14–21, Sun 14–20, free entry.\n2. silent green Open House + Winterfest (Wedding): concerts, market, a former crematorium. Sat 12–20, Sun 12–18, free.\n3. Jüdisches Museum (Kreuzberg): permanent exhibition free all year, Tue–Sun 10–18.\n\nMarket, music or museum?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "FreeBerlin",
+   "BerlinWeekend",
+   "Weihnachtsmarkt",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot shows three free plans in Berlin for 5–6 December on a map: the Alt-Rixdorf Christmas market, the silent green open house in Wedding and the Jewish Museum, whose permanent exhibition is free."
+ }
+}

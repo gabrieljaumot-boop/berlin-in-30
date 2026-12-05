@@ -1,0 +1,175 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "sunset-1551",
+ "topic": "city",
+ "seed": 104,
+ "outfit": "beanie",
+ "send_to": "friend from Spain or Italy who is surprised it's dark before 4 pm",
+ "pinned_comment": "Bonus: the earliest sunset is around 12–14 December (15:51), not on the 21st. After that, evenings slowly get lighter. What time does it get dark where you're from?",
+ "story_poll": {
+  "q": "Dark at 15:51…",
+  "a": "I love it 🕯️",
+  "b": "I need sun 😩"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE GOOD NEWS",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "In Berlin, next week, the sun sets at three fifty-one in the afternoon.",
+   "show": "In Berlin, next week, the sun sets at 15:51.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN WINTER",
+    "lines": [
+     "SUNSET:",
+     "15:51"
+    ],
+    "hot": [
+     "15:51"
+    ],
+    "icon": "sun"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Reichstag building Berlin view from west before sunset.jpg"
+  },
+  {
+   "say": "Not a typo. Wait for the good news at the end.",
+   "show": "Not a typo. Wait for the good news at the end.",
+   "visual": {
+    "type": "headline",
+    "kicker": "12–14 DECEMBER",
+    "title": "EARLIEST SUNSET",
+    "sub": "Berlin · 15:51",
+    "icon": "sun"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Reichstag building Berlin view from west before sunset.jpg"
+  },
+  {
+   "say": "On the shortest day, twenty-one December, you get seven hours and thirty-eight minutes of daylight.",
+   "show": "Shortest day, 21 December: 7 h 38 min of daylight.",
+   "visual": {
+    "type": "number",
+    "label": "DAYLIGHT ON 21 DEC",
+    "value": "7h 38m",
+    "sub": "sunrise 08:15 · sunset 15:53",
+    "icon": "sun"
+   },
+   "pose": "worried",
+   "emotion": "sad",
+   "move": "hop",
+   "photo": "File:Berliner Fernsehturm November 2013.jpg"
+  },
+  {
+   "say": "In June? Sixteen hours and forty-nine. More than double.",
+   "show": "In June: 16 h 49 min. More than double.",
+   "visual": {
+    "type": "bars",
+    "kicker": "HOURS OF DAYLIGHT",
+    "title": "DECEMBER vs JUNE",
+    "icon": "sun",
+    "bars": [
+     {
+      "label": "21 DEC",
+      "value": 7.6,
+      "suffix": " h",
+      "decimals": 1
+     },
+     {
+      "label": "21 JUNE",
+      "value": 16.8,
+      "suffix": " h",
+      "decimals": 1,
+      "color": "yellow"
+     }
+    ]
+   },
+   "pose": "shrug",
+   "emotion": "angry",
+   "move": "peek",
+   "photo": "File:Reichstag building Berlin view from west before sunset.jpg"
+  },
+  {
+   "say": "Fun fact: the earliest sunset is not on the shortest day. It's around the twelfth to fourteenth of December.",
+   "show": "Fun fact: the earliest sunset isn't on the shortest day. It's around 12–14 December.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FUN FACT",
+    "title": "NOT ON THE 21ST",
+    "sub": "Earliest sunset: 12–14 Dec · 15:51",
+    "icon": "calendar"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "dance",
+   "photo": "File:Berliner Fernsehturm November 2013.jpg"
+  },
+  {
+   "say": "The good news: from the twenty-second of December, the days get longer again. By New Year's Eve, sunset is at four.",
+   "show": "Good news: from 22 December the days get longer. 31 December: sunset at 16:01.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FROM 22 DEC",
+    "title": "DAYS GET LONGER",
+    "sub": "31 Dec: sunset 16:01",
+    "icon": "arrow_up"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Reichstag building Berlin view from west before sunset.jpg"
+  },
+  {
+   "say": "So: dark at three fifty-one. Cosy or cruel? Follow Berlin in thirty!",
+   "show": "Dark at 15:51: cosy or cruel? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "DARK AT 15:51:",
+    "line2": "COSY OR CRUEL?",
+    "bubble": "15:51"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Reichstag building Berlin view from west before sunset.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "timeanddate – Sunrise/sunset Berlin, December 2026",
+   "url": "https://www.timeanddate.com/sun/germany/berlin?month=12&year=2026"
+  },
+  {
+   "name": "berlin.de – Kurzfilmtag on 21 December, the shortest day",
+   "url": "https://www.berlin.de/events/jahresuebersicht/dezember/"
+  }
+ ],
+ "caption": {
+  "text": "Sunset in Berlin at 15:51 ☀️🕯️ Around 12–14 December Berlin has its earliest sunset of the year. On the shortest day, 21 December, you get 7 h 38 min of daylight (sunrise 08:15, sunset 15:53), less than half of June's 16 h 49 min.\n\nGood news: from 22 December the days get longer again; on 31 December the sun sets at 16:01.\n\nDark at 15:51: cosy or cruel?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "BerlinWinter",
+   "BerlinLife",
+   "Sunset",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that the sun sets at 15:51 in Berlin in mid-December; 21 December has 7 hours 38 minutes of daylight compared with 16 hours 49 minutes in June."
+ }
+}

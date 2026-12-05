@@ -61,12 +61,12 @@ def caption_chunks(timing):
         words = seg["show"].split()
         wts = [len(w) + 2 + (5 if w[-1] in ",.?!…" else 0) for w in words]
         tot = sum(wts); t = seg["start"] + OFFSET; dur = seg["end"] - seg["start"]
-        for w, wt in zip(words, wts):
-            d = dur * wt / tot; out.append((t, t + d, w)); t += d
+        for k, (w, wt) in enumerate(zip(words, wts)):
+            d = dur * wt / tot; out.append((t, t + d, w, k == len(words) - 1)); t += d
     chunks, cur = [], []
-    for item in out:
-        cur.append(item); n_chars = sum(len(x[2]) for x in cur)
-        if (item[2][-1] in ",.?!…" and (len(cur) >= 2 or n_chars > 6)) or len(cur) >= 3 or n_chars > 16:
+    for item in out:                      # never let a caption chunk span two scenes (no quiz spoilers)
+        cur.append(item[:3]); n_chars = sum(len(x[2]) for x in cur)
+        if item[3] or (item[2][-1] in ",.?!…" and (len(cur) >= 2 or n_chars > 6)) or len(cur) >= 3 or n_chars > 16:
             chunks.append(cur); cur = []
     if cur: chunks.append(cur)
     return chunks

@@ -144,7 +144,10 @@ def _dashes(d, pts, col, width, dash=22, gap=16):
             if acc >= (dash if on else gap): acc = 0; on = not on
 
 def draw(img, lt, dur, v, inst, places, hot=None):
-    pins = v.get("pins", []); vw = view(pins, places, v.get("zoom")); P = proj(vw)
+    pins = v.get("pins", []); vw = view(pins, places, v.get("zoom"))
+    if v.get("time"):                       # leave room for the time banner: shrink a bit and push the pins down
+        vw = (vw[0] + (75 / (vw[2] * 0.86)) / KY, vw[1], vw[2] * 0.86)
+    P = proj(vw)
     a = 1 if inst else ease_out(prog(lt, 0, 0.35))
     if v.get("kicker"):
         sc = 1 if inst else ease_back(prog(lt, 0.0, 0.35))
@@ -176,6 +179,40 @@ def draw(img, lt, dur, v, inst, places, hot=None):
         else:
             col = PIN_COLS.get(pins[i].get("color", "red"), (230, 50, 50))
             d.line(pts, fill=(10, 14, 30, 255), width=18, joint="curve"); d.line(pts, fill=col + (255,), width=11, joint="curve")
+    # zone halos: pins with "zone": <radius km> get a pulsing translucent area with a dashed rim (drawn under the pins)
+    for k, (pn, q) in enumerate(zip(pins, xy)):
+        if q is None or not pn.get("zone"): continue
+        at = 0.25 + k * (dur * 0.45) / max(1, len(pins)); p = 1 if inst else ease_out(prog(lt, at, 0.5))
+        if p <= 0: continue
+        col = PIN_COLS.get(pn.get("color", "red"), (230, 50, 50)); R = max(58, pn["zone"] * vw[2]) * p
+        pulse = 0 if inst else 0.12 * math.sin((lt - at) * 4.0)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+        Rp = R * (1 + pulse * 0.25)
+        ld.ellipse((q[0] - Rp - 22, q[1] - Rp - 22, q[0] + Rp + 22, q[1] + Rp + 22), fill=col + (int(70 * p),))
+        ld.ellipse((q[0] - R, q[1] - R, q[0] + R, q[1] + R), fill=col + (int(150 * p),))
+        lay = lay.filter(ImageFilter.GaussianBlur(3)); img.alpha_composite(lay)
+        rim = [(q[0] + R * math.cos(t / 60 * 2 * math.pi), q[1] + R * math.sin(t / 60 * 2 * math.pi)) for t in range(61)]
+        _dashes(d, rim, (255, 255, 255, int(235 * p)), 4, dash=14, gap=10)
+    # time banner (top-left of the panel) and footnote (bottom centre)
+    tb_rect = None
+    if v.get("time"):
+        p = 1 if inst else ease_back(prog(lt, 0.15, 0.4))
+        if p > 0:
+            ft = font(MONT, 34, "Black"); tl = text_layer(v["time"].upper(), ft, WHITE)
+            nl = text_layer(v["note"], font(MONT, 20, "Bold"), (205, 214, 240)) if v.get("note") else None
+            bw_ = max(tl.width, nl.width if nl else 0) + 104; bh_ = 74 + (nl.height + 8 if nl else 0); bx_, by_ = BOX[0] + 22, BOX[1] + 22
+            lay = Image.new("RGBA", (bw_, bh_), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+            ld.rounded_rectangle((0, 0, bw_ - 1, bh_ - 1), radius=30, fill=(14, 18, 40, 240), outline=tuple(hot or YEL) + (255,), width=4)
+            cx_, cy_, r_ = 40, 37, 21
+            ld.ellipse((cx_ - r_, cy_ - r_, cx_ + r_, cy_ + r_), fill=tuple(hot or YEL) + (255,))
+            ld.line([(cx_, cy_), (cx_, cy_ - 13)], fill=NAVY + (255,), width=5)
+            ld.line([(cx_, cy_), (cx_ + 10, cy_ + 6)], fill=NAVY + (255,), width=5)
+            lay.alpha_composite(tl, (76, int((74 - tl.height) / 2)))
+            if nl: lay.alpha_composite(nl, (76, 68))
+            if p < 1:
+                lay = lay.resize((max(1, int(bw_ * p)), max(1, int(bh_ * p))))
+            img.alpha_composite(lay, (int(bx_ + (bw_ - lay.width) / 2), int(by_ + (bh_ - lay.height) / 2)))
+            tb_rect = (bx_ - 6, by_ - 6, bx_ + bw_ + 6, by_ + bh_ + 6)
     # pins: positions first (so labels avoid every pin), then markers, then labels with leader lines
     pos = []
     for k, (pn, q) in enumerate(zip(pins, xy)):
@@ -183,6 +220,8 @@ def draw(img, lt, dur, v, inst, places, hot=None):
         x, y = q; pos.append((max(BOX[0] + 30, min(BOX[2] - 30, x)), max(BOX[1] + 70, min(BOX[3] - 20, y))))
     placed = [(x - 26, y - 62, x + 26, y + 4) for x, y in (q for q in pos if q)]
     placed.append((BOX[2] - 190, BOX[1], BOX[2], BOX[1] + 140))           # locator inset
+    if tb_rect: placed.append(tb_rect)
+    halos = [(q[0] - R, q[1] - R, q[0] + R, q[1] + R) for pn, q in zip(pins, pos) if q and pn.get("zone") for R in [max(58, pn["zone"] * vw[2]) + 6]]
     placed.append((BOX[0], BOX[3] - 80, BOX[0] + 220, BOX[3]))            # scale bar
     if vw[2] > 70:                                                           # station names for context when zoomed in
         fs = font(MONT, 21, "Bold"); cx0, cy0 = (BOX[0] + BOX[2]) / 2, (BOX[1] + BOX[3]) / 2
@@ -195,7 +234,7 @@ def draw(img, lt, dur, v, inst, places, hot=None):
             tl = text_layer("S " + n, fs, (230, 236, 255)); tx, ty = sx + 12, sy - tl.height / 2
             if tx + tl.width > BOX[2] - 20: tx = sx - 12 - tl.width
             rect = (tx - 4, ty - 4, tx + tl.width + 4, ty + tl.height + 4)
-            if any(rect[0] < o[2] and rect[2] > o[0] and rect[1] < o[3] and rect[3] > o[1] for o in placed + st_rects): continue
+            if any(rect[0] < o[2] and rect[2] > o[0] and rect[1] < o[3] and rect[3] > o[1] for o in placed + st_rects + halos): continue
             st_rects.append(rect); tl.putalpha(tl.getchannel("A").point(lambda q: int(q * 0.8 * a)))
             img.alpha_composite(tl, (int(tx), int(ty)))
     labels = []

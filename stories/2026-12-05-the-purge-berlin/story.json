@@ -1,0 +1,228 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "the-purge-berlin",
+ "topic": "city",
+ "seed": 97,
+ "send_to": "friend celebrating their first Silvester in Berlin",
+ "pinned_comment": "Last year's no-firework zones ran from 31 Dec 18:00 to 1 Jan 06:00. The 2026/27 list isn't out yet: last year the police published it on 23 December. Where are you spending Silvester?",
+ "story_poll": {
+  "q": "Silvester in Berlin: you…",
+  "a": "Party outside 🎆",
+  "b": "Hide at home 🏠"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE MAP",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "The Purge, Berlin edition. The city's most dangerous night.",
+   "show": "The Purge: Berlin edition. Berlin's most dangerous night of the year.",
+   "visual": {
+    "type": "hook",
+    "sticker": "NEW YEAR'S EVE BERLIN",
+    "lines": [
+     "THE PURGE:",
+     "BERLIN",
+     "EDITION"
+    ],
+    "hot": [
+     "THE PURGE:"
+    ],
+    "icon": "alert"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "Silvester. New Year's Eve. Wait for the map of where to avoid.",
+   "show": "Silvester, New Year's Eve. Wait for the map of where to avoid.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SILVESTER · 31 DEC",
+    "title": "NOT A MOVIE",
+    "sub": "Fireworks legal for adults 18+",
+    "icon": "bolt"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "Last year: over four hundred twenty arrests. In one night.",
+   "show": "Last year: 420+ arrests. In one night.",
+   "visual": {
+    "type": "number",
+    "label": "ARRESTS IN ONE NIGHT",
+    "value": "420+",
+    "count": {
+     "from": 0,
+     "to": 420,
+     "fmt": "{:.0f}+"
+    },
+    "sub": "Silvester 2025/26 · Berlin",
+    "icon": "alert"
+   },
+   "pose": "worried",
+   "emotion": "angry",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "Thirty officers injured. Eighteen hundred thirty fire brigade calls overnight.",
+   "show": "30 officers injured. 1,830 fire brigade calls overnight.",
+   "visual": {
+    "type": "list",
+    "kicker": "SILVESTER 2025/26",
+    "items": [
+     "3,200 POLICE ON DUTY",
+     "30 OFFICERS INJURED",
+     "1,830 FIRE CALLS 19–06 H"
+    ],
+    "icons": [
+     "people",
+     "alert",
+     "bolt"
+    ]
+   },
+   "pose": "shrug",
+   "emotion": "shock",
+   "move": "hop",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "The hotspots become no-firework zones: Alexanderplatz, Admiralbrücke, Sonnenallee and the Steinmetzkiez. Six pm to six am.",
+   "show": "No-firework zones: Alexanderplatz, Admiralbrücke, Sonnenallee, Steinmetzkiez. 18:00 → 06:00.",
+   "visual": {
+    "type": "map",
+    "kicker": "NO-FIREWORK ZONES",
+    "time": "31 DEC 18:00 → 1 JAN 06:00",
+    "note": "Zones of 2025/26 · new list before Silvester",
+    "pins": [
+     {
+      "place": "alexanderplatz",
+      "label": "Alexanderplatz",
+      "color": "red",
+      "zone": 0.35
+     },
+     {
+      "lat": 52.4955,
+      "lon": 13.4158,
+      "label": "Admiralbrücke",
+      "color": "red",
+      "zone": 0.25
+     },
+     {
+      "lat": 52.4842,
+      "lon": 13.4378,
+      "label": "Sonnenallee",
+      "color": "red",
+      "zone": 0.45
+     },
+     {
+      "lat": 52.4967,
+      "lon": 13.3602,
+      "label": "Steinmetzkiez",
+      "color": "red",
+      "zone": 0.35
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "Party at the Brandenburger Tor? No knives, and no fireworks of your own.",
+   "show": "Party at the Brandenburger Tor? No knives, no fireworks of your own.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BRANDENBURGER TOR",
+    "title": "NO KNIVES · NO OWN FIREWORKS",
+    "sub": "Weapons ban zone around the party",
+    "icon": "people"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
+  },
+  {
+   "say": "This year's exact streets come out just before Silvester. Last year: the twenty-third of December.",
+   "show": "This year's exact streets come out just before Silvester. Last year: 23 December.",
+   "visual": {
+    "type": "headline",
+    "kicker": "2026/27 ZONES",
+    "title": "COMING SOON",
+    "sub": "Last year published on 23 December",
+    "icon": "calendar"
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "So: party in the Purge, or watch from a window? Follow Berlin in thirty!",
+   "show": "Party in the middle of the Purge, or watch from a window? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "PARTY IN THE PURGE",
+    "line2": "OR WATCH FROM A WINDOW?",
+    "bubble": "18:00 → 06:00"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:New Year Berlin.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Senatsverwaltung für Inneres – Jahreswechsel 2025/26 (Bilanz)",
+   "url": "https://www.berlin.de/sen/inneres/presse/pressemitteilungen/2026/pressemitteilung.1629620.php"
+  },
+  {
+   "name": "Polizei Berlin – Pyrotechnikverbotsbereiche 2025/26",
+   "url": "https://www.berlin.de/polizei/polizeimeldungen/2025/pressemitteilung.1628885.php"
+  },
+  {
+   "name": "Polizei Berlin – Bilanz Jahreswechsel 2025/26",
+   "url": "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1629630.php"
+  },
+  {
+   "name": "Tagesspiegel – Verbotszonen Silvester 2025/26",
+   "url": "https://www.tagesspiegel.de/berlin/silvester-202526-in-berlin-in-diesen-zonen-sind-boller-messer-und-andere-waffen-verboten-15076978.html"
+  },
+  {
+   "name": "Berliner Kurier – Silvester 2026: zones not yet set",
+   "url": "https://www.berliner-kurier.de/article/silvester-2026-berlin-boellerverbot-verbotszonen-10637193"
+  }
+ ],
+ "caption": {
+  "text": "The Purge: Berlin edition 🎆⚠️ New Year's Eve (Silvester) in Berlin, the city's wildest night. Last year: 420+ arrests, 3,200 police on duty, 30 officers injured and 1,830 fire brigade calls between 19:00 and 06:00.\n\nPolice no-firework zones (2025/26): Alexanderplatz, Sonnenallee (Neukölln), Steinmetzkiez (Schöneberg), Admiralbrücke (Kreuzberg), from 31 Dec 18:00 to 1 Jan 06:00. No fireworks, no knives or weapons, sparklers OK. Weapons ban around the Brandenburger Tor party too.\n\nThe 2026/27 zones aren't published yet (last year: 23 December).\n\nParty in the Purge or watch from a window?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Silvester",
+   "NewYearsEve",
+   "BerlinTips",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot presents Silvester in Berlin as 'The Purge: Berlin edition', with last year's figures and a map of the police no-firework zones at Alexanderplatz, Sonnenallee, Steinmetzkiez and Admiralbrücke, valid from 31 December 18:00 to 1 January 06:00."
+ }
+}

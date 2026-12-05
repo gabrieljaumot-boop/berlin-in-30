@@ -1,0 +1,180 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "tax-refund-2022",
+ "topic": "money",
+ "seed": 103,
+ "german": [
+  "Elster"
+ ],
+ "send_to": "friend who worked in Germany in 2022 and never did a tax return",
+ "pinned_comment": "Important: it must ARRIVE at the Finanzamt by 31 December, so don't wait until the last day. Only for voluntary returns (if you weren't obliged to file). Did you do yours?",
+ "story_poll": {
+  "q": "Did you file for 2022?",
+  "a": "Yes ✅",
+  "b": "Oops 😬"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE AVERAGE REFUND",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "Worked in Germany in twenty twenty-two? You have twenty-six days to get money back.",
+   "show": "Worked in Germany in 2022? You have 26 days to get money back.",
+   "visual": {
+    "type": "hook",
+    "sticker": "DEADLINE 31 DEC",
+    "lines": [
+     "2022 TAXES:",
+     "LAST CHANCE"
+    ],
+    "hot": [
+     "LAST CHANCE"
+    ],
+    "icon": "calendar"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Mehringdamm finanzamt kreuzberg.JPG"
+  },
+  {
+   "say": "If you weren't obliged to file, you can do a voluntary tax return. Wait for the average refund.",
+   "show": "Not obliged to file? You can do a voluntary tax return. Wait for the average refund.",
+   "visual": {
+    "type": "headline",
+    "kicker": "STEUERERKLÄRUNG",
+    "title": "4 YEARS BACK",
+    "sub": "Voluntary tax return",
+    "icon": "euro"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Mehringdamm finanzamt kreuzberg.JPG"
+  },
+  {
+   "say": "But only four years back. For twenty twenty-two, it must arrive at the Finanzamt by thirty-one December.",
+   "show": "Only 4 years back. For 2022, it must ARRIVE at the Finanzamt by 31 December 2026.",
+   "visual": {
+    "type": "number",
+    "label": "2022 RETURN DEADLINE",
+    "value": "31.12.",
+    "sub": "must arrive at the Finanzamt",
+    "icon": "calendar"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "hop",
+   "photo": "File:Mehringdamm finanzamt kreuzberg.JPG"
+  },
+  {
+   "say": "Guess: what was the average refund for twenty twenty-two?",
+   "show": "Guess: average refund for 2022?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS THE REFUND",
+    "question": "Average tax refund, 2022?",
+    "options": [
+     "€240",
+     "€640",
+     "€1,240"
+    ],
+    "answer": 2
+   },
+   "pause": 2.0,
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Mehringdamm finanzamt kreuzberg.JPG"
+  },
+  {
+   "say": "Twelve hundred forty euros on average. And thirteen million of fifteen million people got money back.",
+   "show": "€1,240 on average. 13.2 of 15.2 million filers got money back.",
+   "visual": {
+    "type": "number",
+    "label": "AVERAGE REFUND 2022",
+    "value": "€1,240",
+    "count": {
+     "from": 0,
+     "to": 1240,
+     "fmt": "€{:,.0f}"
+    },
+    "sub": "13.2 of 15.2 million got a refund",
+    "icon": "euro"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Mehringdamm finanzamt kreuzberg.JPG"
+  },
+  {
+   "say": "You can file online for free with Elster, the tax office's own portal.",
+   "show": "File online for free with ELSTER, the tax office's own portal.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "arrow_down",
+    "title": "ELSTER = FREE",
+    "pill": "OFFICIAL ONLINE PORTAL"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:Mehringdamm finanzamt kreuzberg.JPG"
+  },
+  {
+   "say": "So: twelve hundred euros back, or leave it to the state? Follow Berlin in thirty!",
+   "show": "€1,240 back or leave it to the state? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "€1,240 BACK",
+    "line2": "OR LEAVE IT?",
+    "bubble": "DEADLINE 31.12."
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Mehringdamm finanzamt kreuzberg.JPG"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Destatis – Steuererklärung: average refund €1,240 (2022)",
+   "url": "https://www.destatis.de/DE/Themen/Staat/Steuern/Lohnsteuer-Einkommensteuer/im-fokus-steuererklaerung.html"
+  },
+  {
+   "name": "Finanzamt NRW – Abgabefristen (2022 by 31.12.2026)",
+   "url": "https://www.finanzamt.nrw.de/steuerinfos/weitere-themen/steuererklaerung/abgabepflichten-und-fristen"
+  },
+  {
+   "name": "Finanzamt Baden-Württemberg – Für welche Jahre noch?",
+   "url": "https://finanzamt-bw.fv-bwl.de/,Lde/Startseite/Service/Fuer%2Bwelche%2BJahre%2Bkann%2Bich%2Bnoch%2Beine%2BEinkommensteuererklaerung%2Babgeben_"
+  },
+  {
+   "name": "service.berlin.de – Antragsveranlagung",
+   "url": "https://service.berlin.de/dienstleistung/325685/"
+  }
+ ],
+ "caption": {
+  "text": "Berlin & Germany tax return 2022: last chance until 31 December 💶⏳ If you weren't obliged to file, you can submit a voluntary return (Antragsveranlagung) up to 4 years back. For 2022 it must arrive at the Finanzamt by 31 December 2026.\n\nFor 2022, 13.2 of 15.2 million filers got a refund, €1,240 on average (Destatis). You can file online for free with ELSTER.\n\n€1,240 back or leave it to the state?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Steuererklärung",
+   "GermanTaxes",
+   "MoneyTips",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot warns that voluntary German tax returns for 2022 must reach the tax office by 31 December 2026; the average refund for 2022 was €1,240, and ELSTER is free."
+ }
+}

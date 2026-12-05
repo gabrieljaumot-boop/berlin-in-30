@@ -1,0 +1,200 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "stadtbahn-reopens",
+ "topic": "transport",
+ "seed": 105,
+ "send_to": "friend who takes the train to Hamburg or Brandenburg for Christmas",
+ "pinned_comment": "Heads-up for next year: from 11 June to 2 September 2027 there are NO S-Bahn trains between Friedrichstraße and Tiergarten. Where are you going for Christmas?",
+ "story_poll": {
+  "q": "Christmas trip by train?",
+  "a": "Yes 🚆",
+  "b": "Staying in Berlin"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE 2027 WARNING",
+  "from": 1,
+  "to": 5
+ },
+ "scenes": [
+  {
+   "say": "Six months without regional trains through central Berlin. On thirteen December, it's over.",
+   "show": "6 months without regional trains through central Berlin. On 13 December, it's over.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN TRAINS",
+    "lines": [
+     "6 MONTHS SHUT.",
+     "BACK 13 DEC"
+    ],
+    "hot": [
+     "13 DEC"
+    ],
+    "icon": "train"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Hauptbahnhof Berlin Panorama Aussenansicht 2007.jpg",
+   "focus": 0.4
+  },
+  {
+   "say": "The Stadtbahn was closed to regional and long-distance trains since June. Wait for the twenty twenty-seven warning.",
+   "show": "The Stadtbahn was closed to regional + long-distance trains since June. Wait for the 2027 warning.",
+   "visual": {
+    "type": "map",
+    "kicker": "STADTBAHN REOPENS",
+    "time": "SUN 13 DEC 2026",
+    "pins": [
+     {
+      "place": "charlottenburg",
+      "lat": 52.505,
+      "lon": 13.3049,
+      "label": "Charlottenburg",
+      "color": "green"
+     },
+     {
+      "lat": 52.5251,
+      "lon": 13.3694,
+      "label": "Hauptbahnhof",
+      "color": "green"
+     },
+     {
+      "lat": 52.5202,
+      "lon": 13.387,
+      "label": "Friedrichstraße",
+      "color": "green"
+     },
+     {
+      "lat": 52.5103,
+      "lon": 13.4345,
+      "label": "Ostbahnhof",
+      "color": "green"
+     }
+    ],
+    "route": true
+   },
+   "pose": "point_up",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Hauptbahnhof Berlin Panorama Aussenansicht 2007.jpg",
+   "focus": 0.4
+  },
+  {
+   "say": "From Sunday thirteen December, trains run again between Charlottenburg and Ostbahnhof, via Hauptbahnhof and Friedrichstraße.",
+   "show": "From Sunday 13 Dec: trains again Charlottenburg ↔ Ostbahnhof, via Hauptbahnhof + Friedrichstraße.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FAHRPLANWECHSEL",
+    "title": "REGIO + ICE BACK",
+    "sub": "Charlottenburg ↔ Ostbahnhof",
+    "icon": "train",
+    "stamp": "13.12."
+   },
+   "pose": "celebrate",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Hauptbahnhof Berlin Panorama Aussenansicht 2007.jpg",
+   "focus": 0.4
+  },
+  {
+   "say": "Bonus: Berlin to Hamburg goes back to every thirty minutes.",
+   "show": "Bonus: Berlin ↔ Hamburg every 30 minutes again.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BERLIN ↔ HAMBURG",
+    "title": "EVERY 30 MIN AGAIN",
+    "sub": "1 h 45 – 2 h · from 13 Dec",
+    "icon": "train"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "dance",
+   "photo": "File:Hauptbahnhof Berlin Panorama Aussenansicht 2007.jpg",
+   "focus": 0.4
+  },
+  {
+   "say": "And from nineteen December, two direct trains a day to Vienna again.",
+   "show": "From 19 December: 2 direct trains a day to Vienna again.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FROM 19 DEC",
+    "title": "DIRECT TO VIENNA",
+    "sub": "2 trains a day again",
+    "icon": "train"
+   },
+   "pose": "point_up",
+   "emotion": "heart",
+   "move": "peek",
+   "photo": "File:Hauptbahnhof Berlin Panorama Aussenansicht 2007.jpg",
+   "focus": 0.4
+  },
+  {
+   "say": "But next summer it flips: from eleven June to two September twenty twenty-seven, no S-Bahn between Friedrichstraße and Tiergarten.",
+   "show": "But next summer it flips: 11 June – 2 Sept 2027, NO S-Bahn between Friedrichstraße and Tiergarten.",
+   "visual": {
+    "type": "headline",
+    "kicker": "2027 WARNING",
+    "title": "NO S-BAHN IN SUMMER",
+    "sub": "Friedrichstraße ↔ Tiergarten · 11.6.–2.9.",
+    "icon": "alert"
+   },
+   "pose": "worried",
+   "emotion": "angry",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Berlin S-Bahn Bhf Ostkreuz (S41 1246).jpg"
+  },
+  {
+   "say": "So: Christmas by train, or staying in Berlin? Follow Berlin in thirty!",
+   "show": "Christmas by train or staying in Berlin? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "CHRISTMAS BY TRAIN",
+    "line2": "OR STAYING IN BERLIN?",
+    "bubble": "BACK 13.12."
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Hauptbahnhof Berlin Panorama Aussenansicht 2007.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "VBB – Sperrung der Berliner Stadtbahn 2026",
+   "url": "https://www.vbb.de/news/stadtbahn2026/"
+  },
+  {
+   "name": "VBB – Fahrplanwechsel 13 December 2026",
+   "url": "https://www.vbb.de/news/umfangreiche-aenderungen-im-regional-und-s-bahn-verkehr/"
+  },
+  {
+   "name": "Deutsche Bahn – Fahrplan 2027 (Hamburg every 30 min, Vienna from 19 Dec)",
+   "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-berlin-de/aktuell/presseinformationen/Fahrplan-2027-stabile-Preise-neue-Sprinter-mehr-europaeische-Verbindungen--14065460"
+  },
+  {
+   "name": "dpa via Volksstimme – Stadtbahn back on 13 Dec; S-Bahn closure 2027",
+   "url": "https://www.volksstimme.de/panorama/bauarbeiten-auf-berliner-stadtbahn-auf-den-letzten-metern-4358539"
+  }
+ ],
+ "caption": {
+  "text": "Berlin Stadtbahn reopens for regional and long-distance trains on 13 December 🚆 Since June no regional or ICE trains ran between Charlottenburg and Ostbahnhof. From Sunday 13 December (timetable change) they're back, via Hauptbahnhof and Friedrichstraße.\n\nAlso: Berlin–Hamburg every 30 minutes again, and from 19 December two direct trains a day to Vienna.\n\nHeads-up: 11 June – 2 September 2027 there will be no S-Bahn between Friedrichstraße and Tiergarten.\n\nChristmas by train or staying in Berlin?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "SBahnBerlin",
+   "DeutscheBahn",
+   "BerlinTransport",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot shows on a map that regional and long-distance trains return to the Berlin Stadtbahn between Charlottenburg and Ostbahnhof on 13 December 2026, plus Hamburg every 30 minutes and direct trains to Vienna."
+ }
+}
