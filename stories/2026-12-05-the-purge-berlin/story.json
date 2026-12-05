@@ -16,7 +16,7 @@
  "teaser": {
   "text": "WAIT FOR THE MAP",
   "from": 1,
-  "to": 3
+  "to": 4
  },
  "scenes": [
   {
@@ -78,6 +78,23 @@
    "photo": "File:New Year Berlin.jpg"
   },
   {
+   "say": "Silvester twenty twenty-two: on Sonnenallee in Neukölln, a coach was set on fire. It burned out completely.",
+   "show": "Silvester 2022/23, Sonnenallee (Neukölln): a coach set on fire. Burned out completely.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SONNENALLEE · 1 JAN 2023",
+    "title": "BURNED OUT",
+    "sub": "Coach set on fire with fireworks",
+    "icon": "alert"
+   },
+   "pose": "worried",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Berlin - Sonnenallee 330 - New Year's Day 2023 (1).jpg",
+   "focus": 0.45
+  },
+  {
    "say": "Thirty officers injured. Eighteen hundred thirty fire brigade calls overnight.",
    "show": "30 officers injured. 1,830 fire brigade calls overnight.",
    "visual": {
@@ -97,7 +114,8 @@
    "pose": "shrug",
    "emotion": "shock",
    "move": "hop",
-   "photo": "File:New Year Berlin.jpg"
+   "photo": "File:Berlin - Sonnenallee 330 - New Year's Day 2023 (1).jpg",
+   "focus": 0.45
   },
   {
    "say": "The hotspots become no-firework zones: Alexanderplatz, Admiralbrücke, Sonnenallee and the Steinmetzkiez. Six pm to six am.",
@@ -198,6 +216,10 @@
    "url": "https://www.berlin.de/sen/inneres/presse/pressemitteilungen/2026/pressemitteilung.1629620.php"
   },
   {
+   "name": "Polizei Berlin – Silvester 2022/23: coach burned out on Sonnenallee",
+   "url": "https://www.berlin.de/polizei/polizeimeldungen/2023/pressemitteilung.1279521.php"
+  },
+  {
    "name": "Polizei Berlin – Pyrotechnikverbotsbereiche 2025/26",
    "url": "https://www.berlin.de/polizei/polizeimeldungen/2025/pressemitteilung.1628885.php"
   },
@@ -215,7 +237,7 @@
   }
  ],
  "caption": {
-  "text": "The Purge: Berlin edition 🎆⚠️ New Year's Eve (Silvester) in Berlin, the city's wildest night. Last year: 420+ arrests, 3,200 police on duty, 30 officers injured and 1,830 fire brigade calls between 19:00 and 06:00.\n\nPolice no-firework zones (2025/26): Alexanderplatz, Sonnenallee (Neukölln), Steinmetzkiez (Schöneberg), Admiralbrücke (Kreuzberg), from 31 Dec 18:00 to 1 Jan 06:00. No fireworks, no knives or weapons, sparklers OK. Weapons ban around the Brandenburger Tor party too.\n\nThe 2026/27 zones aren't published yet (last year: 23 December).\n\nParty in the Purge or watch from a window?\n\nFollow @berlinin30 for daily Berlin news.",
+  "text": "The Purge: Berlin edition 🎆⚠️ New Year's Eve (Silvester) in Berlin, the city's wildest night. Last year: 420+ arrests, 3,200 police on duty, 30 officers injured and 1,830 fire brigade calls between 19:00 and 06:00. On New Year's night 2022/23 a coach was set on fire on Sonnenallee and burned out completely.\n\nPolice no-firework zones (2025/26): Alexanderplatz, Sonnenallee (Neukölln), Steinmetzkiez (Schöneberg), Admiralbrücke (Kreuzberg), from 31 Dec 18:00 to 1 Jan 06:00. No fireworks, no knives or weapons, sparklers OK. Weapons ban around the Brandenburger Tor party too.\n\nThe 2026/27 zones aren't published yet (last year: 23 December).\n\nParty in the Purge or watch from a window?\n\nFollow @berlinin30 for daily Berlin news.",
   "hashtags": [
    "Berlin",
    "Silvester",

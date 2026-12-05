@@ -1,17 +1,18 @@
    cover layout: left
 1/5 photos
 2/5 voice
-   length: 38.6s
+   length: 45.1s
    preview: /home/claude/berlin-in-30/stories/2026-12-05-the-purge-berlin/preview.jpg
 3/5 render
   scene 0: 112 frames
   scene 1: 113 frames
   scene 2: 96 frames
-  scene 3: 138 frames
-  scene 4: 252 frames
-  scene 5: 135 frames
-  scene 6: 167 frames
-  scene 7: 144 frames
+  scene 3: 194 frames
+  scene 4: 138 frames
+  scene 5: 253 frames
+  scene 6: 134 frames
+  scene 7: 167 frames
+  scene 8: 145 frames
 4/5 music + mix
 5/5 mux
-done in 231s -> /home/claude/berlin-in-30/stories/2026-12-05-the-purge-berlin/reel.mp4
+done in 265s -> /home/claude/berlin-in-30/stories/2026-12-05-the-purge-berlin/reel.mp4
