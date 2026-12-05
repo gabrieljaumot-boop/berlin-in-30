@@ -1,0 +1,182 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "kaution-rules",
+ "topic": "housing",
+ "seed": 111,
+ "send_to": "friend signing their first Berlin rental contract",
+ "pinned_comment": "Example: cold rent €830, warm rent €990 → max deposit €2,490 (3 × €830), payable as 3 × €830. Has a landlord ever asked you for more?",
+ "story_poll": {
+  "q": "Ever paid more than 3 months' deposit?",
+  "a": "Yes 😤",
+  "b": "No"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE INSTALMENT TRICK",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "Landlord wants four months' rent as a deposit? In Germany, that's not allowed.",
+   "show": "Landlord wants 4 months' rent as deposit? In Germany, that's not allowed.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FLAT DEPOSIT",
+    "lines": [
+     "4 MONTHS",
+     "DEPOSIT?",
+     "NOT ALLOWED"
+    ],
+    "hot": [
+     "NOT ALLOWED"
+    ],
+    "icon": "house"
+   },
+   "pose": "surprised",
+   "emotion": "angry",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Box seven Friedrichshain 2019-02-17 ama fec (6).JPG"
+  },
+  {
+   "say": "The Kaution, the deposit, has a legal maximum. Wait for the instalment trick.",
+   "show": "The Kaution (deposit) has a legal maximum. Wait for the instalment trick.",
+   "visual": {
+    "type": "headline",
+    "kicker": "KAUTION · § 551 BGB",
+    "title": "THERE'S A LIMIT",
+    "sub": "Set by German law",
+    "icon": "alert"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "Maximum: three months of cold rent. Without heating and service costs.",
+   "show": "Max: 3 × the COLD rent (Kaltmiete). No heating or service costs included.",
+   "visual": {
+    "type": "headline",
+    "kicker": "MAXIMUM",
+    "title": "3 × KALTMIETE",
+    "sub": "Not the warm rent",
+    "icon": "euro"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Box seven Friedrichshain 2019-02-17 ama fec (6).JPG"
+  },
+  {
+   "say": "Guess: cold rent eight hundred thirty, warm rent nine hundred ninety. What's the max deposit?",
+   "show": "Guess: cold rent €830, warm rent €990. Max deposit?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS THE MAX",
+    "question": "Cold €830 · warm €990?",
+    "options": [
+     "€2,490",
+     "€2,970",
+     "€3,320"
+    ],
+    "answer": 0
+   },
+   "pause": 2.0,
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "Twenty-four ninety. Three times the cold rent. Anything above that, you don't have to pay.",
+   "show": "€2,490 = 3 × €830. Anything above that, you don't have to pay.",
+   "visual": {
+    "type": "number",
+    "label": "MAX DEPOSIT",
+    "value": "€2,490",
+    "count": {
+     "from": 0,
+     "to": 2490,
+     "fmt": "€{:,.0f}"
+    },
+    "sub": "3 × €830 cold rent",
+    "icon": "euro"
+   },
+   "pose": "celebrate",
+   "emotion": "euro",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Box seven Friedrichshain 2019-02-17 ama fec (6).JPG"
+  },
+  {
+   "say": "And the trick: you can pay it in three monthly instalments. The first one when the lease starts.",
+   "show": "The trick: you can pay it in 3 monthly instalments. The 1st when the lease starts.",
+   "visual": {
+    "type": "list",
+    "kicker": "YOUR RIGHTS",
+    "items": [
+     "3 MONTHLY INSTALMENTS",
+     "KEPT IN A SEPARATE ACCOUNT",
+     "BACK + INTEREST AFTER"
+    ],
+    "icons": [
+     "calendar",
+     "house",
+     "euro"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "star",
+   "move": "dance",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "So: four months' deposit. Pay, or say no? Follow Berlin in thirty!",
+   "show": "4 months' deposit: pay or say no? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "4 MONTHS DEPOSIT:",
+    "line2": "PAY OR SAY NO?",
+    "bubble": "MAX 3 × COLD"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Box seven Friedrichshain 2019-02-17 ama fec (6).JPG"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Berliner Mieterverein – Info 7: Mietkaution",
+   "url": "https://www.berliner-mieterverein.de/recht/infoblaetter/fl007/"
+  },
+  {
+   "name": "Berliner Mieterverein – 10 Mieterfragen zur Kaution (3 instalments, trust account)",
+   "url": "https://www.berliner-mieterverein.de/?p=24697"
+  },
+  {
+   "name": "Berliner Zeitung – Mietkaution: 4 Dinge (example €830/€990)",
+   "url": "https://www.berliner-zeitung.de/news/mietkaution-diese-vier-dinge-sollten-sie-wissen-li.2233740"
+  }
+ ],
+ "caption": {
+  "text": "Berlin flat deposit (Kaution): the legal maximum 🏠💶 By German law (§ 551 BGB) the deposit can be at most 3 months of COLD rent (Kaltmiete), without heating and service costs. Example: cold €830, warm €990 → max €2,490.\n\nYou can pay it in 3 monthly instalments (the first when the lease starts). The landlord must keep it separate from their own money and pay it back with interest.\n\n4 months' deposit: pay or say no?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "WohnungBerlin",
+   "Mietkaution",
+   "BerlinRent",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that a German rental deposit is capped at three months of cold rent, for example €2,490 for €830 cold rent, and can be paid in three monthly instalments."
+ }
+}

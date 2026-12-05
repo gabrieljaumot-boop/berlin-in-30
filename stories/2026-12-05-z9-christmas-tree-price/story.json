@@ -1,0 +1,207 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "christmas-tree-price",
+ "topic": "money",
+ "seed": 114,
+ "send_to": "flatmate who wants a real Christmas tree for the WG",
+ "pinned_comment": "Maths: 2 m × €33 = €66 at the top end. A 2 m Blaufichte at €17–22/m = €34–44. Small 1–1.5 m trees are trending. Real tree or no tree?",
+ "story_poll": {
+  "q": "Real tree this year?",
+  "a": "Yes 🎄",
+  "b": "No, too expensive"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE CHEAPER TREE",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "A Christmas tree in Germany is sold by the metre. And this year, every metre costs more.",
+   "show": "A Christmas tree in Germany is sold by the metre. And this year every metre costs more.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CHRISTMAS",
+    "lines": [
+     "XMAS TREE:",
+     "PRICED",
+     "PER METRE"
+    ],
+    "hot": [
+     "PER METRE"
+    ],
+    "icon": "euro"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Nordmanntanne in Weihnachtsbaumplantage.JPG"
+  },
+  {
+   "say": "The favourite is the Nordmanntanne, almost eighty percent of the market. Wait for the cheaper tree.",
+   "show": "The favourite: the Nordmanntanne (Nordmann fir), ~80% of the market. Wait for the cheaper tree.",
+   "visual": {
+    "type": "headline",
+    "kicker": "NORDMANNTANNE",
+    "title": "GERMANY'S FAVOURITE",
+    "sub": "~80% market share",
+    "icon": "sun"
+   },
+   "pose": "explain",
+   "emotion": "heart",
+   "move": "slide",
+   "photo": "File:Nordmanntanne in Weihnachtsbaumplantage.JPG"
+  },
+  {
+   "say": "This year: twenty-five to thirty-three euros per metre. Last year it was twenty-three to thirty.",
+   "show": "2026: €25–33 per metre. Last year: €23–30.",
+   "visual": {
+    "type": "versus",
+    "kicker": "NORDMANN · PER METRE",
+    "left": {
+     "label": "2025",
+     "value": "€23–30"
+    },
+    "right": {
+     "label": "2026",
+     "value": "€25–33"
+    },
+    "change": "UP TO +€3",
+    "change_color": "red"
+   },
+   "pose": "worried",
+   "emotion": "angry",
+   "move": "hop",
+   "photo": "File:Weihnachtsmarkt auf dem Alexanderplatz 2018 (2).jpg"
+  },
+  {
+   "say": "Guess: what can a two-metre Nordmanntanne cost?",
+   "show": "Guess: a 2-metre Nordmann fir can cost up to…?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS THE PRICE",
+    "question": "2 m Nordmann fir, up to?",
+    "options": [
+     "€46",
+     "€66",
+     "€96"
+    ],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Nordmanntanne in Weihnachtsbaumplantage.JPG"
+  },
+  {
+   "say": "Up to sixty-six euros. Ten years ago, a metre cost eighteen to twenty-three.",
+   "show": "Up to €66. Ten years ago a metre cost €18–23.",
+   "visual": {
+    "type": "number",
+    "label": "2 M NORDMANN · UP TO",
+    "value": "€66",
+    "count": {
+     "from": 0,
+     "to": 66,
+     "fmt": "€{:.0f}"
+    },
+    "sub": "10 years ago: €18–23 per metre",
+    "icon": "euro"
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Nordmanntanne in Weihnachtsbaumplantage.JPG"
+  },
+  {
+   "say": "The cheaper tree: a Blaufichte, seventeen to twenty-two a metre. Or a Rotfichte, fourteen to nineteen. They lose needles faster.",
+   "show": "Cheaper: Blaufichte (blue spruce) €17–22/m, Rotfichte (spruce) €14–19/m. They lose needles faster.",
+   "visual": {
+    "type": "bars",
+    "kicker": "PER METRE · 2026 (MAX)",
+    "title": "WHICH TREE?",
+    "icon": "euro",
+    "bars": [
+     {
+      "label": "NORDMANN",
+      "value": 33,
+      "prefix": "€",
+      "suffix": "",
+      "color": "red"
+     },
+     {
+      "label": "BLAUFICHTE",
+      "value": 22,
+      "prefix": "€",
+      "suffix": ""
+     },
+     {
+      "label": "ROTFICHTE",
+      "value": 19,
+      "prefix": "€",
+      "suffix": "",
+      "color": "green"
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:Weihnachtsmarkt auf dem Alexanderplatz 2018 (2).jpg"
+  },
+  {
+   "say": "So: sixty-six euro Nordmann, or a cheaper spruce? Follow Berlin in thirty!",
+   "show": "€66 Nordmann or a cheaper spruce? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "€66 NORDMANN",
+    "line2": "OR €38 SPRUCE?",
+    "bubble": "PRICED PER METRE"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Nordmanntanne in Weihnachtsbaumplantage.JPG"
+  }
+ ],
+ "sources": [
+  {
+   "name": "ZDFheute – Weihnachtsbäume: Nordmann €25–33/m (Verband natürlicher Weihnachtsbaum)",
+   "url": "https://www.zdfheute.de/wirtschaft/weihnachtsbaum-tannenbaum-preise-hitze-trockenheit-100.html"
+  },
+  {
+   "name": "Berliner Kurier – 2 m Nordmanntanne bis 66 Euro",
+   "url": "https://www.berliner-kurier.de/article/weihnachtsbaum-preise-nordmanntanne-kostet-66-euro-10529363"
+  },
+  {
+   "name": "ms-aktuell – Preise 2026: Blaufichte €17–22, Rotfichte €14–19, ~80% Nordmann",
+   "url": "https://ms-aktuell.de/finanzen/weihnachtsbaum-preise-11-10-2026/"
+  },
+  {
+   "name": "dpa via Volksstimme – 10 years ago €18–23/m",
+   "url": "https://www.volksstimme.de/panorama/tanne-oder-fichte-was-den-weihnachtsbaum-ausmacht-4351591"
+  }
+ ],
+ "caption": {
+  "text": "Christmas tree prices in Berlin & Germany 2026 🎄💶 Trees are sold by the metre. The Nordmann fir (~80% of the market) costs €25–33 per metre this year (2025: €23–30), so a 2 m tree can cost up to €66. Ten years ago: €18–23 per metre.\n\nCheaper: blue spruce (Blaufichte) €17–22/m, Norway spruce (Rotfichte) €14–19/m, but they lose needles faster.\n\n€66 Nordmann or a cheaper spruce?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Weihnachtsbaum",
+   "BerlinChristmas",
+   "MoneyTips",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot compares Christmas tree prices per metre in 2026: Nordmann fir €25 to €33, so up to €66 for two metres, blue spruce €17 to €22 and Norway spruce €14 to €19."
+ }
+}

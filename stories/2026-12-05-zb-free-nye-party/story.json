@@ -1,0 +1,189 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "free-nye-party",
+ "topic": "plans",
+ "series": "FREE BERLIN",
+ "seed": 116,
+ "send_to": "friend visiting Berlin for New Year's Eve on a budget",
+ "pinned_comment": "Tickets: berlin.de says from mid-December. Last year all 25,000 free tickets were booked online. Entry 2026: from 20:00. Going?",
+ "story_poll": {
+  "q": "NYE at the Brandenburger Tor?",
+  "a": "Yes 🎉",
+  "b": "Too crowded"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE CATCH",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "New Year's Eve at the Brandenburger Tor. DJs, fireworks, zero euros. But there's a catch.",
+   "show": "New Year's Eve at the Brandenburger Tor. DJs, fireworks, €0. But there's a catch.",
+   "visual": {
+    "type": "hook",
+    "sticker": "FREE BERLIN",
+    "lines": [
+     "NYE PARTY",
+     "FOR €0"
+    ],
+    "hot": [
+     "€0"
+    ],
+    "icon": "music"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
+  },
+  {
+   "say": "It's called Yeah twenty-seven, the city's official party. Wait for the catch.",
+   "show": "'Yeah 27': the city's official New Year's party. Wait for the catch.",
+   "visual": {
+    "type": "map",
+    "kicker": "YEAH 27 · NYE PARTY",
+    "time": "31 DEC · ENTRY FROM 20:00",
+    "pins": [
+     {
+      "lat": 52.5163,
+      "lon": 13.3777,
+      "label": "Brandenburger Tor",
+      "color": "green",
+      "zone": 0.25
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
+  },
+  {
+   "say": "On the Platz des 18. März and the Straße des 17. Juni. Entry from eight pm.",
+   "show": "On Platz des 18. März + Straße des 17. Juni. Entry from 20:00.",
+   "visual": {
+    "type": "headline",
+    "kicker": "31 DECEMBER 2026",
+    "title": "ENTRY FROM 20:00",
+    "sub": "Platz des 18. März · Straße des 17. Juni",
+    "icon": "calendar"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
+  },
+  {
+   "say": "Guess: how many free tickets were there last year?",
+   "show": "Guess: how many free tickets last year?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "Free tickets for NYE 2025/26?",
+    "options": [
+     "5,000",
+     "25,000",
+     "100,000"
+    ],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
+  },
+  {
+   "say": "Twenty-five thousand. And here's the catch: no ticket, no entry. People without one watched from behind the fences.",
+   "show": "25,000. The catch: no ticket, no entry. People without one watched from behind the fences.",
+   "visual": {
+    "type": "number",
+    "label": "FREE TICKETS 2025/26",
+    "value": "25,000",
+    "count": {
+     "from": 0,
+     "to": 25000,
+     "fmt": "{:,.0f}"
+    },
+    "sub": "no ticket = no entry",
+    "icon": "ticket"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "Tickets for this year come out in mid-December. And no private fireworks or glass bottles inside.",
+   "show": "This year's tickets: from mid-December. No private fireworks or glass bottles inside.",
+   "visual": {
+    "type": "list",
+    "kicker": "SAVE THIS",
+    "items": [
+     "TICKETS: MID-DECEMBER",
+     "FREE · ONLINE",
+     "NO FIREWORKS / GLASS"
+    ],
+    "icons": [
+     "calendar",
+     "ticket",
+     "alert"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "dance",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
+  },
+  {
+   "say": "So: free party at the Tor, or your own Kiez? Follow Berlin in thirty!",
+   "show": "Free party at the Tor or your own Kiez? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "FREE PARTY AT THE TOR",
+    "line2": "OR YOUR KIEZ?",
+    "bubble": "YEAH 27 · €0"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "berlin.de – Silvesterparty am Brandenburger Tor 2026 ('Yeah 27', entry from 20:00, tickets from mid-December)",
+   "url": "https://www.berlin.de/en/events/3303144-2842498-new-years-eve-party-brandenburg-gate.html"
+  },
+  {
+   "name": "dpa via Nordkurier – 25,000 free tickets, no private fireworks or glass (2025/26)",
+   "url": "https://www.nordkurier.de/panorama/grosser-andrang-bei-party-am-brandenburger-tor-in-berlin-4232345"
+  },
+  {
+   "name": "Tagesspiegel – Yeah26: 22:00–01:00, tickets booked online",
+   "url": "https://www.tagesspiegel.de/berlin/jahreswechsel-am-brandenburger-tor-wegner-hofft-auf-neue-silvesterparty-tradition-15089091.html"
+  }
+ ],
+ "caption": {
+  "text": "Free New Year's Eve party at the Brandenburger Tor, Berlin 🎉🎆 'Yeah 27' is the city's official NYE party on Platz des 18. März and Straße des 17. Juni. Entry is free but you need a ticket; tickets come out in mid-December. Entry from 20:00 on 31 December.\n\nLast year 25,000 free tickets were given out, and people without a ticket watched from behind the fences. No private fireworks or glass bottles.\n\nFree party at the Tor or your own Kiez?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Silvester",
+   "FreeBerlin",
+   "NewYearsEve",
+   "BrandenburgerTor"
+  ],
+  "alt_text": "Animated Berlin bear mascot presents the free New Year's Eve party Yeah 27 at the Brandenburg Gate on a map: free tickets from mid-December, entry from 20:00, last year 25,000 tickets, no private fireworks."
+ }
+}

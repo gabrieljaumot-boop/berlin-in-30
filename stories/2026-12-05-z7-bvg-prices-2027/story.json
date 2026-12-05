@@ -1,0 +1,197 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "bvg-prices-2027",
+ "topic": "transport",
+ "seed": 112,
+ "send_to": "flatmate who buys single tickets or 4-trip tickets",
+ "pinned_comment": "Tip: the 4-trip ticket goes from €12.40 to €13.20 on 1 January, so buy it before New Year if you use it. Do you still buy single tickets?",
+ "story_poll": {
+  "q": "How do you ride the BVG?",
+  "a": "Deutschlandticket",
+  "b": "Single tickets"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE ONE THAT DOESN'T",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "On the first of January, BVG tickets go up. Except one.",
+   "show": "On 1 January, BVG and S-Bahn tickets go up. Except ONE.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN TICKETS 2027",
+    "lines": [
+     "PRICES UP",
+     "1 JANUARY"
+    ],
+    "hot": [
+     "UP"
+    ],
+    "icon": "ticket"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg"
+  },
+  {
+   "say": "On average, fares rise three point seven percent. Wait for the one that doesn't.",
+   "show": "On average +3.7%. Wait for the one that doesn't.",
+   "visual": {
+    "type": "number",
+    "label": "AVERAGE FARE RISE",
+    "value": "+3.7%",
+    "sub": "VBB · from 1 Jan 2027",
+    "icon": "arrow_up"
+   },
+   "pose": "worried",
+   "emotion": "angry",
+   "move": "slide",
+   "photo": "File:EIII-U-Bahn-Zug im U-Bahnhof Berlin Biesdorf-Süd.jpg"
+  },
+  {
+   "say": "Guess: which ticket keeps its price?",
+   "show": "Guess: which ticket keeps its price?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "Which price stays the same?",
+    "options": [
+     "Short trip",
+     "AB single",
+     "4-trip ticket"
+    ],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg"
+  },
+  {
+   "say": "The A B single ticket. It stays at four euros.",
+   "show": "The AB single ticket: stays at €4.",
+   "visual": {
+    "type": "headline",
+    "kicker": "EINZELFAHRSCHEIN AB",
+    "title": "STILL €4",
+    "sub": "No change in 2027",
+    "icon": "ticket",
+    "stamp": "€4"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Berlin S-Bahn Bhf Ostkreuz (S41 1246).jpg"
+  },
+  {
+   "say": "Everything else goes up. The short trip, the A B C single, the four-trip ticket and the bike ticket.",
+   "show": "Up: short trip €2.90, ABC €5.20, 4-trip €13.20, bike AB €2.80.",
+   "visual": {
+    "type": "bars",
+    "kicker": "FROM 1 JAN 2027",
+    "title": "NEW PRICES",
+    "icon": "euro",
+    "bars": [
+     {
+      "label": "SHORT TRIP",
+      "value": 2.9,
+      "prefix": "€",
+      "suffix": ""
+     },
+     {
+      "label": "ABC SINGLE",
+      "value": 5.2,
+      "prefix": "€",
+      "suffix": ""
+     },
+     {
+      "label": "4-TRIP AB",
+      "value": 13.2,
+      "prefix": "€",
+      "suffix": "",
+      "color": "red"
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "dance",
+   "photo": "File:EIII-U-Bahn-Zug im U-Bahnhof Berlin Biesdorf-Süd.jpg"
+  },
+  {
+   "say": "The four-trip ticket jumps from twelve forty to thirteen twenty. Buy it before New Year.",
+   "show": "4-trip ticket: €12.40 → €13.20. Buy it before New Year.",
+   "visual": {
+    "type": "versus",
+    "kicker": "4-TRIP TICKET AB",
+    "left": {
+     "label": "2026",
+     "value": "€12.40"
+    },
+    "right": {
+     "label": "2027",
+     "value": "€13.20"
+    },
+    "change": "+€0.80",
+    "change_color": "red"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg"
+  },
+  {
+   "say": "So: four euro singles, or the Deutschlandticket? Follow Berlin in thirty!",
+   "show": "€4 singles or the Deutschlandticket? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "€4 SINGLE",
+    "line2": "OR DEUTSCHLANDTICKET?",
+    "bubble": "AB STAYS €4"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "VBB – Neue Fahrpreise zum 1. Januar 2027",
+   "url": "https://www.vbb.de/news/neue-fahrpreise-im-vbb-zum-1-januar-2027/"
+  },
+  {
+   "name": "berlin.de – VBB erhöht Ticketpreise ab 2027: AB bleibt bei 4 Euro",
+   "url": "https://www.berlin.de/aktuelles/10659631-958090-vbb-erhoeht-ticketpreise-ab-2027-berlin-.html"
+  },
+  {
+   "name": "Berliner Zeitung – Neue Preise ab Januar 2027 (bike €2.80)",
+   "url": "https://www.berliner-zeitung.de/article/10411726"
+  }
+ ],
+ "caption": {
+  "text": "BVG & S-Bahn Berlin ticket prices 2027: what changes on 1 January 🚇💶 Fares rise by 3.72% on average. The AB single ticket stays at €4.\n\nGoing up: short trip €2.80 → €2.90, ABC single €5 → €5.20, 4-trip ticket AB €12.40 → €13.20, bike single AB €2.70 → €2.80.\n\nTip: buy your 4-trip tickets before New Year.\n\n€4 singles or the Deutschlandticket?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "BVG",
+   "SBahnBerlin",
+   "BerlinTransport",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains the new Berlin public transport prices from 1 January 2027: the AB single stays at €4, while the short trip, ABC single, 4-trip ticket and bike ticket get more expensive."
+ }
+}

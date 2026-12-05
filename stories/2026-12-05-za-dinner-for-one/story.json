@@ -1,0 +1,176 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "dinner-for-one",
+ "topic": "city",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 115,
+ "send_to": "British or international friend spending New Year's Eve with Germans",
+ "pinned_comment": "Times on 31 Dec 2026: NDR 16:20 · WDR 17:35 · NDR 17:50 (colour) · Das Erste 18:10 · hr 19:10 · NDR 19:40. Will you watch it?",
+ "story_poll": {
+  "q": "Seen Dinner for One?",
+  "a": "Every year 🍷",
+  "b": "What is it?"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE WEIRDEST PART",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "Every New Year's Eve, millions of Germans watch the same old British comedy sketch.",
+   "show": "Every New Year's Eve, millions of Germans watch the same old British sketch.",
+   "visual": {
+    "type": "hook",
+    "sticker": "GERMAN NEW YEAR'S EVE",
+    "lines": [
+     "SAME SKETCH",
+     "EVERY YEAR"
+    ],
+    "hot": [
+     "EVERY YEAR"
+    ],
+    "icon": "music"
+   },
+   "pose": "surprised",
+   "emotion": "laugh",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Berliner Fernsehturm November 2013.jpg"
+  },
+  {
+   "say": "It's called Dinner for One. Black and white, recorded in nineteen sixty-three. Wait for the weirdest part.",
+   "show": "It's called Dinner for One. Black and white, recorded in 1963. Wait for the weirdest part.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SINCE 1963",
+    "title": "DINNER FOR ONE",
+    "sub": "In English, black and white",
+    "icon": "calendar"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Berliner Fernsehturm November 2013.jpg"
+  },
+  {
+   "say": "A butler serves a ninety-year-old lady's birthday dinner and drinks for all her missing guests.",
+   "show": "A butler serves a 90-year-old lady's birthday dinner and drinks for all her missing guests.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE PLOT",
+    "title": "1 BUTLER · 4 GUESTS",
+    "sub": "He drinks for all of them",
+    "icon": "people"
+   },
+   "pose": "shrug",
+   "emotion": "laugh",
+   "move": "hop",
+   "photo": "File:Berliner Fernsehturm November 2013.jpg"
+  },
+  {
+   "say": "This year it's on again and again. NDR, WDR, Das Erste, from four twenty in the afternoon.",
+   "show": "31 Dec 2026: NDR 16:20, WDR 17:35, Das Erste 18:10, NDR 19:40… and more.",
+   "visual": {
+    "type": "list",
+    "kicker": "31 DEC 2026",
+    "items": [
+     "NDR · 16:20",
+     "DAS ERSTE · 18:10",
+     "NDR · 19:40"
+    ],
+    "icons": [
+     "calendar",
+     "calendar",
+     "calendar"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "happy",
+   "move": "peek",
+   "photo": "File:Berliner Fernsehturm November 2013.jpg"
+  },
+  {
+   "say": "It's said to be the most repeated show on German TV. And the weirdest part? In Britain, almost nobody knows it.",
+   "show": "It's called the most repeated show on German TV. And the weirdest part? In the UK, almost nobody knows it.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE WEIRDEST PART",
+    "title": "UNKNOWN IN THE UK",
+    "sub": "British actors, German tradition",
+    "icon": "alert"
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Berliner Fernsehturm November 2013.jpg"
+  },
+  {
+   "say": "So Germans quote the line: the same procedure as every year. In English.",
+   "show": "Germans quote it: 'The same procedure as every year!' In English.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE LINE EVERYONE KNOWS",
+    "title": "SAME PROCEDURE…",
+    "sub": "…as every year",
+    "icon": "music"
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "dance",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "So: will you watch it this year? Same procedure as every year? Follow Berlin in thirty!",
+   "show": "Will you watch it? Same procedure as every year? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "SAME PROCEDURE",
+    "line2": "AS EVERY YEAR?",
+    "bubble": "31 DEC · 18:10"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Berliner Fernsehturm November 2013.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stuttgarter Zeitung – Dinner for One 2026: Sendetermine",
+   "url": "https://www.stuttgarter-zeitung.de/unterhaltung/dinner-for-one-2026-sendetermine-79712880.html"
+  },
+  {
+   "name": "joyn – Dinner for One: alle Sendetermine 2026",
+   "url": "https://www.joyn.de/bts/themen/ard/dinner-for-one-im-free-tv-alle-sendetermine-auf-einen-blick-1789"
+  },
+  {
+   "name": "inside-digital – most repeated show; unknown in the UK",
+   "url": "https://www.inside-digital.de/ratgeber/dinner-for-one-tv-sendetermine-stream-2025"
+  },
+  {
+   "name": "netzwelt – recorded by NDR in 1963",
+   "url": "https://www.netzwelt.de/tv-show/211830-dinner-for-one-so-seht-silvester-klassiker-tv-stream-sendetermine.html"
+  }
+ ],
+ "caption": {
+  "text": "Dinner for One: the New Year's Eve TV tradition in Berlin & all of Germany 🍷📺 Every Silvester, Germans watch a black-and-white British sketch recorded in 1963: a butler serves a 90-year-old lady's birthday dinner and drinks for all her missing guests. It's called the most repeated show on German TV, yet in the UK almost nobody knows it.\n\n31 Dec 2026: NDR 16:20, WDR 17:35, NDR 17:50 (colour), Das Erste 18:10, hr 19:10, NDR 19:40.\n\nSame procedure as every year?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Silvester",
+   "DinnerForOne",
+   "GermanCulture",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains the German New Year's Eve tradition of watching the 1963 British sketch Dinner for One, with the 2026 TV times."
+ }
+}

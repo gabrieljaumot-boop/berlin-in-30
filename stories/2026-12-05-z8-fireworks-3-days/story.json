@@ -1,0 +1,176 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "fireworks-3-days",
+ "topic": "rules",
+ "series": "WTF GERMANY",
+ "seed": 113,
+ "send_to": "friend from abroad celebrating Silvester in Berlin who wants to buy fireworks",
+ "pinned_comment": "This year that's Tuesday 29 to Thursday 31 December. Sparklers and party poppers (category F1) are sold all year from age 12. Are you buying any?",
+ "story_poll": {
+  "q": "Buying fireworks this year?",
+  "a": "Yes 🎆",
+  "b": "No way"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE ONLINE TRICK",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "In Germany you can only buy fireworks three days a year.",
+   "show": "In Germany you can only buy fireworks 3 days a year.",
+   "visual": {
+    "type": "hook",
+    "sticker": "WTF GERMANY",
+    "lines": [
+     "FIREWORKS:",
+     "3 DAYS",
+     "A YEAR"
+    ],
+    "hot": [
+     "3 DAYS"
+    ],
+    "icon": "bolt"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "Rockets, firecrackers, batteries: only on the last three shopping days of the year. Wait for the online trick.",
+   "show": "Rockets, firecrackers, batteries: only the last 3 shopping days of the year. Wait for the online trick.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FEUERWERK · CATEGORY F2",
+    "title": "29 · 30 · 31 DEC",
+    "sub": "Tue–Thu this year",
+    "icon": "calendar"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "Only for adults, eighteen plus. Not even with a note from your parents.",
+   "show": "Only 18+. Not even with a signed note from your parents.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "people",
+    "title": "18+ ONLY",
+    "pill": "NO EXCEPTIONS"
+   },
+   "pose": "point_up",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "Small stuff like Wunderkerzen, sparklers, is sold all year, from age twelve.",
+   "show": "Small stuff like sparklers (Wunderkerzen) is sold all year, from age 12.",
+   "visual": {
+    "type": "versus",
+    "kicker": "WHO CAN BUY",
+    "left": {
+     "label": "SPARKLERS",
+     "value": "12+"
+    },
+    "right": {
+     "label": "ROCKETS",
+     "value": "18+"
+    },
+    "change": "ALL YEAR vs 3 DAYS",
+    "change_color": "yellow"
+   },
+   "pose": "shrug",
+   "emotion": "happy",
+   "move": "peek",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "The online trick? There isn't one. Online shops can only deliver from twenty-nine December too.",
+   "show": "The online trick? There isn't one. Online shops can't deliver before 29 December either.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ORDERED ONLINE?",
+    "title": "ALSO FROM 29 DEC",
+    "sub": "No early delivery",
+    "icon": "alert"
+   },
+   "pose": "worried",
+   "emotion": "laugh",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "And lighting them? Only on the thirty-first and the first. Many districts allow firecrackers only from six pm to seven am.",
+   "show": "Lighting them: only 31 Dec + 1 Jan. Many districts: firecrackers only 18:00–07:00.",
+   "visual": {
+    "type": "headline",
+    "kicker": "WHEN TO LIGHT",
+    "title": "31 DEC + 1 JAN",
+    "sub": "Many districts: firecrackers 18:00–07:00",
+    "icon": "bolt"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:New Year Berlin.jpg"
+  },
+  {
+   "say": "So: three days to buy. Rockets, or nothing? Follow Berlin in thirty!",
+   "show": "3 days to buy: rockets or nothing? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "3 DAYS TO BUY:",
+    "line2": "ROCKETS OR NOTHING?",
+    "bubble": "29–31 DEC"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:New Year Berlin.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Berliner Zeitung – Verkauf von Feuerwerk: 18+, online delivery only from 29 Dec",
+   "url": "https://www.berliner-zeitung.de/article/verkauf-von-feuerwerk-startet-diese-raketen-und-boeller-sind-erlaubt-10011830"
+  },
+  {
+   "name": "Senatsverwaltung Arbeit – FAQ Silvesterfeuerwerk Berlin",
+   "url": "https://www.berlin.de/sen/arbeit/beschaeftigung/arbeitsschutz/service/fragen-und-antworten-zum-thema-silvester-in-berlin-1148486.php"
+  },
+  {
+   "name": "Senatsverwaltung Arbeit – Verkauf: no sale under 18 even with permission",
+   "url": "https://www.berlin.de/sen/arbeit/beschaeftigung/arbeitsschutz/service/verkauf-von-silvesterfeuerwerk-informationen-fuer-einzelhaendler-1149129.php"
+  },
+  {
+   "name": "Bezirksamt Neukölln – Feuerwerk 18:00–07:00",
+   "url": "https://www.berlin.de/ba-neukoelln/politik-und-verwaltung/aemter/ordnungsamt/artikel.1396296.php"
+  }
+ ],
+ "caption": {
+  "text": "Buying fireworks in Berlin/Germany: only 3 days a year 🎆🤯 Rockets, firecrackers and batteries (category F2) can only be sold on the last three shopping days of the year: this year Tue 29 to Thu 31 December. Only to adults 18+, no exceptions. Online shops can't deliver earlier either.\n\nSparklers and party poppers (F1) are sold all year from age 12. Lighting F2: only 31 Dec and 1 Jan; many Berlin districts allow firecrackers only 18:00–07:00.\n\n3 days to buy: rockets or nothing?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Silvester",
+   "WTFGermany",
+   "GermanRules",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that in Germany F2 fireworks can only be sold on 29, 30 and 31 December to adults over 18, while sparklers are sold all year from age 12."
+ }
+}
