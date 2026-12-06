@@ -1,0 +1,181 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "gluehwein-prices",
+ "topic": "money",
+ "series": "TOURIST vs LOCAL",
+ "seed": 121,
+ "send_to": "friend planning a Christmas market night out",
+ "pinned_comment": "All prices from a dpa survey of the market organisers (red Glühwein, per mug, without deposit): RAW-Gelände €4 · Spandau from €4.50 · Gendarmenmarkt, Alexanderplatz, Potsdamer Platz, Charlottenburg €5 · Gedächtniskirche €5–6 · Nollendorfplatz €5.70. Which market is yours?",
+ "story_poll": {
+  "q": "Glühwein tonight?",
+  "a": "Always 🍷",
+  "b": "Too pricey"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE HIDDEN EXTRA",
+  "from": 1,
+  "to": 4
+ },
+ "scenes": [
+  {
+   "say": "One mug of Glühwein: five seventy here. Four euros there. Same Berlin.",
+   "show": "One mug of Glühwein: €5.70 here, €4 there. Same Berlin.",
+   "visual": {
+    "type": "hook",
+    "sticker": "TOURIST vs LOCAL",
+    "lines": [
+     "€5.70 vs €4",
+     "SAME GLÜHWEIN"
+    ],
+    "hot": [
+     "€4"
+    ],
+    "icon": "euro"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "move": "shake",
+   "photo": "File:Gluehwein Bude (Mulled Wine Stall) - geo.hlipp.de - 31144.jpg",
+   "jump": true
+  },
+  {
+   "say": "The priciest red one: five seventy at the Christmas Avenue, Nollendorfplatz. The cheapest: four euros at the RAW-Gelände. Wait for the hidden extra.",
+   "show": "Priciest red: €5.70 at Christmas Avenue, Nollendorfplatz. Cheapest: €4 at RAW-Gelände. Wait for the hidden extra.",
+   "visual": {
+    "type": "versus",
+    "kicker": "ONE MUG, RED",
+    "left": {
+     "label": "NOLLENDORFPLATZ",
+     "value": "€5.70"
+    },
+    "right": {
+     "label": "RAW-GELÄNDE",
+     "value": "€4"
+    },
+    "change": "-30%",
+    "change_color": "green"
+   },
+   "pose": "shrug",
+   "emotion": "laugh",
+   "move": "slide",
+   "photo": "File:Gluehwein Bude (Mulled Wine Stall) - geo.hlipp.de - 31144.jpg"
+  },
+  {
+   "say": "Quick guess: red Glühwein at the Gendarmenmarkt?",
+   "show": "Guess: red Glühwein at the Gendarmenmarkt?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS THE PRICE",
+    "question": "Red Glühwein at Gendarmenmarkt?",
+    "options": [
+     "€4",
+     "€5",
+     "€6"
+    ],
+    "answer": 1
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Christmas market Rixdorf Berlin-Neukölln 2025-12-07 07.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "Five euros. Same as Alexanderplatz and Potsdamer Platz. Spandau starts at four fifty.",
+   "show": "€5. Same as Alexanderplatz and Potsdamer Platz. Spandau from €4.50.",
+   "visual": {
+    "type": "map",
+    "kicker": "GLÜHWEIN PRICES 2026",
+    "pins": [
+     {
+      "lat": 52.5075,
+      "lon": 13.4535,
+      "label": "RAW €4",
+      "color": "green"
+     },
+     {
+      "place": "alexanderplatz",
+      "label": "Alex €5",
+      "color": "yellow"
+     },
+     {
+      "place": "gendarmenmarkt",
+      "label": "Gendarmenmarkt €5",
+      "color": "yellow"
+     },
+     {
+      "lat": 52.4995,
+      "lon": 13.3539,
+      "label": "Nollendorfpl. €5.70",
+      "color": "red"
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "hop"
+  },
+  {
+   "say": "The hidden extra: most stalls add a deposit for the mug. You get it back when you return it. Or keep the mug as your souvenir.",
+   "show": "The hidden extra: most stalls add a deposit (Pfand) for the mug. Return it to get it back… or keep the mug.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE HIDDEN EXTRA",
+    "title": "+ MUG DEPOSIT",
+    "sub": "Pfand · you get it back",
+    "icon": "euro"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "dance",
+   "photo": "File:Gluehwein Bude (Mulled Wine Stall) - geo.hlipp.de - 31144.jpg"
+  },
+  {
+   "say": "So: five seventy, or four euros with the locals? Follow Berlin in thirty!",
+   "show": "€5.70 or €4 with locals? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "€5.70 OR €4?",
+    "line2": "WHERE DO YOU DRINK IT?",
+    "bubble": "RAW · €4"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Gluehwein Bude (Mulled Wine Stall) - geo.hlipp.de - 31144.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Cheapest Glühwein in Berlin 2026: €4 vs €5.70 🍷💶\n\nRed Glühwein per mug (dpa survey of the organisers): RAW-Gelände €4 · Spandau from €4.50 · Gendarmenmarkt, Alexanderplatz, Potsdamer Platz €5 · Gedächtniskirche €5–6 · Christmas Avenue Nollendorfplatz €5.70.\n\nMost stalls add a mug deposit (Pfand) on top. You get it back when you return the mug.\n\n€5.70 or €4: where do you drink yours?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Gluehwein",
+   "BerlinChristmasMarket",
+   "CheapBerlin",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot compares Glühwein prices at Berlin Christmas markets in 2026, from €4 at RAW-Gelände to €5.70 at Nollendorfplatz, shown on a map, and explains the mug deposit."
+ },
+ "sources": [
+  {
+   "name": "dpa via Volksstimme – So viel kostet Glühwein auf Berliner Weihnachtsmärkten (14.11.2026)",
+   "url": "https://www.volksstimme.de/panorama/so-viel-kostet-gluhwein-auf-berliner-weihnachtsmarkten-4356237"
+  },
+  {
+   "name": "ms-aktuell – Glühweinpreise 2026 (RAW €4)",
+   "url": "https://ms-aktuell.de/?p=189118"
+  },
+  {
+   "name": "monsterdealz – Glühwein-Preise 2026 (Tassenpfand)",
+   "url": "https://www.monsterdealz.de/magazin/gluehwein-preis"
+  }
+ ]
+}

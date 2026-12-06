@@ -1,0 +1,190 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "student-work-140-days",
+ "topic": "rules",
+ "series": "BUREAUCRACY HACKS",
+ "seed": 123,
+ "send_to": "non-EU friend starting a master's in Berlin and looking for a side job",
+ "pinned_comment": "Days count per calendar year (they reset on 1 January), holidays and sick days don't count, compulsory internships don't count, and freelancing needs the Ausländerbehörde's OK. Always check what your residence permit says. Full days or half days for you?",
+ "story_poll": {
+  "q": "Working while studying?",
+  "a": "Yes 💼",
+  "b": "Not yet"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE 4-HOUR TRICK",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "Non-EU student in Germany? You can only work one hundred forty days a year.",
+   "show": "Non-EU student in Germany? You can only work 140 days a year.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BUREAUCRACY HACKS",
+    "lines": [
+     "140 DAYS",
+     "THAT'S ALL"
+    ],
+    "hot": [
+     "140 DAYS"
+    ],
+    "icon": "alert"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Frontansicht des Hauptgebäudes der Humboldt-Universität in Berlin.jpg",
+   "jump": true
+  },
+  {
+   "say": "The rule: one hundred forty full days, or two hundred eighty half days, per year. EU students have no day limit. Wait for the four hour trick.",
+   "show": "The rule: 140 full days or 280 half days a year. EU students: no day limit. Wait for the 4-hour trick.",
+   "visual": {
+    "type": "headline",
+    "kicker": "NON-EU STUDENTS",
+    "title": "140 FULL DAYS",
+    "sub": "or 280 half days · EU: no day limit",
+    "icon": "calendar"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Frontansicht des Hauptgebäudes der Humboldt-Universität in Berlin.jpg"
+  },
+  {
+   "say": "Quick guess: how long can a half day be?",
+   "show": "Guess: how long can a 'half day' be?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "A 'half day' is up to…",
+    "options": [
+     "4 hours",
+     "5 hours",
+     "6 hours"
+    ],
+    "answer": 0
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Frontansicht des Hauptgebäudes der Humboldt-Universität in Berlin.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "Four hours. Work shifts of four hours or less, and you get two hundred eighty work days instead of one hundred forty.",
+   "show": "Up to 4 hours. Keep shifts at 4 h or less and you get 280 work days instead of 140.",
+   "visual": {
+    "type": "number",
+    "label": "HALF DAY",
+    "value": "4 H",
+    "count": {
+     "from": 8,
+     "to": 4,
+     "fmt": "{:,.0f}"
+    },
+    "sub": "= 280 days instead of 140",
+    "icon": "bolt"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "spin",
+   "photo": "File:Frontansicht des Hauptgebäudes der Humboldt-Universität in Berlin.jpg",
+   "jump": true
+  },
+  {
+   "say": "Or use the other option: up to twenty hours a week during lectures, and full-time in the semester break.",
+   "show": "Other option: up to 20 hours a week during lectures, full-time in the semester break.",
+   "visual": {
+    "type": "headline",
+    "kicker": "OR",
+    "title": "20 H A WEEK",
+    "sub": "full-time in semester breaks",
+    "icon": "calendar"
+   },
+   "pose": "point_up",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Frontansicht des Hauptgebäudes der Humboldt-Universität in Berlin.jpg"
+  },
+  {
+   "say": "Good to know: the days reset every first of January. Compulsory internships don't count. Freelancing needs the Ausländerbehörde's OK.",
+   "show": "Days reset on 1 January. Compulsory internships don't count. Freelancing needs the Ausländerbehörde's OK.",
+   "visual": {
+    "type": "list",
+    "kicker": "GOOD TO KNOW",
+    "items": [
+     "RESETS 1 JANUARY",
+     "INTERNSHIPS DON'T COUNT",
+     "FREELANCE: ASK FIRST"
+    ],
+    "icons": [
+     "calendar",
+     "ticket",
+     "alert"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:Frontansicht des Hauptgebäudes der Humboldt-Universität in Berlin.jpg"
+  },
+  {
+   "say": "So: one hundred forty full days, or two hundred eighty half days? Follow Berlin in thirty!",
+   "show": "140 full days or 280 half days? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "140 FULL DAYS",
+    "line2": "OR 280 HALF DAYS?",
+    "bubble": "4 H = HALF DAY"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Frontansicht des Hauptgebäudes der Humboldt-Universität in Berlin.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Working as a non-EU student in Berlin and Germany: the 140-day rule 💼📅\n\nStudents from outside the EU can work 140 full days or 280 half days per year without extra approval. A half day is up to 4 hours. Alternative: up to 20 hours a week during lectures, unlimited in the semester break.\n\nDays reset on 1 January, compulsory internships don't count, freelancing needs permission from the Ausländerbehörde. EU students work like Germans. Always check your residence permit.\n\nFull days or half days for you?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "StudyInGermany",
+   "InternationalStudents",
+   "StudentJob",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that non-EU students in Germany can work 140 full or 280 half days a year, that a half day is up to four hours, the 20-hours-a-week alternative, and that days reset on 1 January."
+ },
+ "sources": [
+  {
+   "name": "Make it in Germany – Arbeiten im Studium (140/280 days, 20 h/week)",
+   "url": "https://www.make-it-in-germany.com/de/studium-ausbildung/studieren-in-deutschland/arbeit"
+  },
+  {
+   "name": "Make it in Germany – Studierende (half day = up to 4 h)",
+   "url": "https://www.make-it-in-germany.com/de/unternehmen/einreise/arbeitsmarktzulassung/studierende/print"
+  },
+  {
+   "name": "DAAD – Der Nebenjob",
+   "url": "https://www.daad.de/de/in-deutschland-studieren/arbeit-karriere/nebenjobs/"
+  },
+  {
+   "name": "BTU – Arbeiten neben dem Studium (internships don't count)",
+   "url": "https://www.b-tu.de/international/fuer-internationale-studierende/hilfe-beratung-rund-ums-studium/arbeiten-neben-dem-studium"
+  },
+  {
+   "name": "Stadt München – calendar year, holidays not counted",
+   "url": "https://stadt.muenchen.de/infos/studium-arbeiten-aufenthaltsrecht.html?lang=en"
+  }
+ ]
+}

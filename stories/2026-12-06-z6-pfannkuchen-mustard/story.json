@@ -1,0 +1,168 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "pfannkuchen-mustard",
+ "topic": "wtf",
+ "seed": 126,
+ "send_to": "friend who'll be at a German New Year's Eve party",
+ "pinned_comment": "In old Berlin bakeries, saying 'Berliner' outs you as a newcomer. And if you want an actual pancake in Berlin, ask for Eierkuchen. Would you risk the box?",
+ "story_poll": {
+  "q": "Risk the mustard box?",
+  "a": "Yes 😈",
+  "b": "Never 🙅"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE MUSTARD",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Pfannkuchen",
+  "Senf"
+ ],
+ "scenes": [
+  {
+   "say": "In Berlin, never ask for a Berliner. Locals call it something else. And one of them hides a nasty surprise.",
+   "show": "In Berlin, never ask for a 'Berliner'. Locals call it something else. And one hides a nasty surprise.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN NEW YEAR'S EVE",
+    "lines": [
+     "DON'T ORDER",
+     "A BERLINER"
+    ],
+    "hot": [
+     "BERLINER"
+    ],
+    "icon": "alert"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "shake",
+   "photo": "File:Berliner Pfannkuchen 3.jpg",
+   "jump": true
+  },
+  {
+   "say": "Here it's a Pfannkuchen. Everywhere else in Germany, Pfannkuchen means pancake. Wait for the mustard.",
+   "show": "Here it's a Pfannkuchen. Everywhere else in Germany, Pfannkuchen = pancake. Wait for the mustard.",
+   "visual": {
+    "type": "headline",
+    "kicker": "IN BERLIN",
+    "title": "PFANNKUCHEN",
+    "sub": "elsewhere = pancake",
+    "icon": "house"
+   },
+   "pose": "explain",
+   "emotion": "laugh",
+   "move": "slide",
+   "photo": "File:Berliner Pfannkuchen 3.jpg",
+   "focus": 0.3
+  },
+  {
+   "say": "Bavaria says Krapfen. Hesse says Kreppel. The north and west say Berliner.",
+   "show": "Bavaria: Krapfen. Hesse: Kreppel. North and west: Berliner.",
+   "visual": {
+    "type": "list",
+    "kicker": "ONE DOUGHNUT, 4 NAMES",
+    "items": [
+     "BERLIN: PFANNKUCHEN",
+     "BAVARIA: KRAPFEN",
+     "HESSE: KREPPEL",
+     "NORTH & WEST: BERLINER"
+    ],
+    "icons": [
+     "house",
+     "arrow_down",
+     "arrow_down",
+     "arrow_up"
+    ]
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "hop",
+   "photo": "File:Berliner Pfannkuchen 3.jpg"
+  },
+  {
+   "say": "Germans buy over three hundred fifty million a year. New Year's Eve is peak season. Quick guess: what's hidden in one of them?",
+   "show": "Over 350 million sold a year in Germany. Peak: New Year's Eve. Guess what's hidden in one…",
+   "visual": {
+    "type": "guess",
+    "kicker": "SILVESTER BOX",
+    "question": "What hides in one Pfannkuchen?",
+    "options": [
+     "Mustard",
+     "A coin",
+     "Chili"
+    ],
+    "answer": 0
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Berliner Pfannkuchen 3.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "Mustard! As a joke, one Pfannkuchen in the box is filled with Senf instead of jam. Nobody knows which one.",
+   "show": "Mustard! As a prank, one in the box is filled with Senf instead of jam. Nobody knows which one.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE PRANK",
+    "title": "1 × MUSTARD",
+    "sub": "hidden among the jam ones",
+    "icon": "alert"
+   },
+   "pose": "worried",
+   "emotion": "shock",
+   "move": "dance",
+   "photo": "File:Berliner Pfannkuchen 3.jpg",
+   "jump": true
+  },
+  {
+   "say": "So, would you risk the box? Follow Berlin in thirty!",
+   "show": "Would you risk the box? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "WOULD YOU",
+    "line2": "RISK THE BOX?",
+    "bubble": "PFANNKUCHEN!"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Berliner Pfannkuchen 3.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Berlin New Year's Eve tradition: Pfannkuchen (and one is filled with mustard) 🍩😈\n\nIn Berlin the jam doughnut is a Pfannkuchen, not a Berliner. Bavaria: Krapfen. Hesse: Kreppel. North and west: Berliner. Germans buy over 350 million a year, and New Year's Eve is peak season.\n\nThe prank: one in the box is filled with mustard (Senf) instead of jam.\n\nWould you risk the box?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Pfannkuchen",
+   "Silvester",
+   "GermanFood",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that in Berlin the jam doughnut is called Pfannkuchen, lists its names in other German regions, and reveals the New Year's Eve prank of filling one with mustard."
+ },
+ "sources": [
+  {
+   "name": "Berliner Zeitung / dpa – Berliner Pfannkuchen als Silvester-Hit (names, 350 million)",
+   "url": "https://www.berliner-zeitung.de/article/susser-klassiker-berliner-pfannkuchen-als-silvester-hit-2172502"
+  },
+  {
+   "name": "Berliner Zeitung – Die besten Silvester-Pfannkuchen Berlins",
+   "url": "https://www.berliner-zeitung.de/article/301706"
+  },
+  {
+   "name": "Stuttgarter Zeitung – Warum isst man Berliner zu Silvester? (mustard prank)",
+   "url": "https://www.stuttgarter-zeitung.de/inhalt.berliner-silvester-mhsd.c15fdd45-32cc-4904-ad30-64c65cab218f.html"
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "yellow-orange-bins",
+ "topic": "rules",
+ "series": "WTF GERMANY",
+ "seed": 124,
+ "send_to": "new flatmate who keeps asking which bin is which",
+ "pinned_comment": "Bonus: glass containers are split by colour (white, brown, green), and blue glass goes in green. Only bottles and jars, no light bulbs, no ceramics. Which bin confuses you most?",
+ "story_poll": {
+  "q": "Yellow or orange bin?",
+  "a": "Same bin?! 🤯",
+  "b": "I knew it"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE MIRROR TRAP",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "In Berlin, the yellow bin and the orange bin are the same bin.",
+   "show": "In Berlin, the yellow bin and the orange bin are the same bin.",
+   "visual": {
+    "type": "hook",
+    "sticker": "WTF GERMANY",
+    "lines": [
+     "YELLOW = ORANGE",
+     "SAME BIN"
+    ],
+    "hot": [
+     "SAME BIN"
+    ],
+    "icon": "alert"
+   },
+   "pose": "surprised",
+   "emotion": "laugh",
+   "move": "shake",
+   "photo": "File:Berlin Turiner Straße lub 2026-02-07 img03 glass container.jpg",
+   "jump": true
+  },
+  {
+   "say": "Both are the Wertstofftonne: plastic, metal and cartons. Two companies once had two bins, and they merged in twenty thirteen. Wait for the mirror trap.",
+   "show": "Both are the Wertstofftonne: plastic, metal, cartons. Two companies' bins merged in 2013. Wait for the mirror trap.",
+   "visual": {
+    "type": "headline",
+    "kicker": "WERTSTOFFTONNE",
+    "title": "PLASTIC · METAL",
+    "sub": "yellow or orange · merged in 2013",
+    "icon": "arrow_down"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Berlin Turiner Straße lub 2026-02-07 img03 glass container.jpg"
+  },
+  {
+   "say": "The rest is simple. Blue for paper. Brown for food. Grey for everything else.",
+   "show": "Blue: paper. Brown: food scraps. Grey: everything else.",
+   "visual": {
+    "type": "list",
+    "kicker": "BERLIN BINS",
+    "items": [
+     "BLUE: PAPER",
+     "BROWN: FOOD",
+     "GREY: THE REST",
+     "YELLOW/ORANGE: PLASTIC"
+    ],
+    "icons": [
+     "arrow_down",
+     "drop",
+     "house",
+     "bolt"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Berlin Turiner Straße lub 2026-02-07 img03 glass container.jpg"
+  },
+  {
+   "say": "Now the trap. A broken mirror goes where?",
+   "show": "The trap: a broken mirror goes where?",
+   "visual": {
+    "type": "guess",
+    "kicker": "WHICH BIN?",
+    "question": "A broken mirror goes in…",
+    "options": [
+     "Glass container",
+     "Yellow bin",
+     "Grey bin"
+    ],
+    "answer": 2
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Berlin Turiner Straße lub 2026-02-07 img03 glass container.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "The grey bin! Mirrors, window glass and broken plates are not allowed in the glass container. Only bottles and jars, sorted by colour.",
+   "show": "The grey bin! Mirrors, window glass and plates can't go in the glass container. Only bottles and jars, by colour.",
+   "visual": {
+    "type": "headline",
+    "kicker": "GLASS CONTAINER",
+    "title": "BOTTLES + JARS ONLY",
+    "sub": "mirrors & plates → grey bin",
+    "icon": "alert"
+   },
+   "pose": "worried",
+   "emotion": "shock",
+   "move": "dance",
+   "photo": "File:Berlin Turiner Straße lub 2026-02-07 img03 glass container.jpg",
+   "jump": true
+  },
+  {
+   "say": "So: did you know yellow and orange are the same? Follow Berlin in thirty!",
+   "show": "Did you know yellow and orange are the same? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "YELLOW = ORANGE",
+    "line2": "DID YOU KNOW?",
+    "bubble": "SAME BIN"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Berlin Turiner Straße lub 2026-02-07 img03 glass container.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Berlin bins explained: yellow and orange are the SAME bin 🗑️🤯\n\nThe Wertstofftonne is yellow or orange in Berlin, and both take the same: plastic, metal and composite packaging. Blue = paper, brown = food scraps, grey = everything else.\n\nTrap: mirrors, window glass and broken plates go in the grey bin, not the glass container. Glass containers only take bottles and jars, sorted by colour.\n\nDid you know yellow and orange are the same?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Recycling",
+   "GermanRules",
+   "LivingInBerlin",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that Berlin's yellow and orange recycling bins are the same bin, lists the blue, brown and grey bins, and shows that broken mirrors go in the grey bin, not the glass container."
+ },
+ "sources": [
+  {
+   "name": "berlin.de (Senate) – Wertstofftonne yellow or orange; mirror glass in grey bin",
+   "url": "https://www.berlin.de/sen/uvk/umwelt/kreislaufwirtschaft/projekte/bioabfaelle/biotonne-in-wohnanlagen/was-kommt-in-die-biotonne/"
+  },
+  {
+   "name": "berlin.de Mitte – Richtig trennen (bin colours)",
+   "url": "https://www.berlin.de/mitte-macht-sauber/fit-in-sachen-muell/"
+  },
+  {
+   "name": "Berliner Mieterverein – Gelb und Orange (merger in 2013)",
+   "url": "https://www.berliner-mieterverein.de/magazin/online/mm0113/011306b/"
+  }
+ ]
+}

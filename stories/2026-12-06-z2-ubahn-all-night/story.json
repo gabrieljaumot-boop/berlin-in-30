@@ -1,0 +1,182 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "ubahn-all-night",
+ "topic": "transport",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 122,
+ "send_to": "friend who always pays for a taxi home after a party",
+ "pinned_comment": "Night service runs Fri→Sat, Sat→Sun and the night before every public holiday, every 15 minutes on most lines (U3 only to Nollendorfplatz). This year: 24→25 Dec, 25→26 Dec and New Year's Eve too. Check bvg.de before Silvester. Which line takes you home?",
+ "story_poll": {
+  "q": "How do you get home at 4am?",
+  "a": "U-Bahn 🚇",
+  "b": "Taxi 🚕"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE CHRISTMAS BONUS",
+  "from": 1,
+  "to": 5
+ },
+ "scenes": [
+  {
+   "say": "At four in the morning, Berlin's U-Bahn is still running. Every fifteen minutes.",
+   "show": "At 4 am, Berlin's U-Bahn is still running. Every 15 minutes.",
+   "visual": {
+    "type": "hook",
+    "sticker": "LOCALS DON'T TELL YOU",
+    "lines": [
+     "U-BAHN",
+     "ALL NIGHT"
+    ],
+    "hot": [
+     "ALL NIGHT"
+    ],
+    "icon": "train"
+   },
+   "pose": "surprised",
+   "emotion": "cool",
+   "move": "shake",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg",
+   "jump": true
+  },
+  {
+   "say": "Friday to Saturday and Saturday to Sunday, the U-Bahn never stops. No taxi needed. And wait for the Christmas bonus.",
+   "show": "Fri→Sat and Sat→Sun nights, the U-Bahn never stops. No taxi needed. Wait for the Christmas bonus.",
+   "visual": {
+    "type": "headline",
+    "kicker": "WEEKEND NIGHTS",
+    "title": "FRI→SAT · SAT→SUN",
+    "sub": "No taxi needed",
+    "icon": "train"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg"
+  },
+  {
+   "say": "At night, trains come every fifteen minutes on most lines.",
+   "show": "At night, trains come every 15 minutes on most lines.",
+   "visual": {
+    "type": "number",
+    "label": "NIGHT TRAINS",
+    "value": "15 MIN",
+    "count": {
+     "from": 60,
+     "to": 15,
+     "fmt": "{:,.0f}"
+    },
+    "sub": "most U-Bahn lines",
+    "icon": "train"
+   },
+   "pose": "point_up",
+   "emotion": "star",
+   "move": "hop",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg"
+  },
+  {
+   "say": "Quick guess: which line gets shorter at night?",
+   "show": "Guess: which line gets shorter at night?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Which line gets shorter at night?",
+    "options": [
+     "U1",
+     "U3",
+     "U8"
+    ],
+    "answer": 1
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "The U3! At night it only goes to Nollendorfplatz. And Monday to Thursday, the U-Bahn stops around one. Then night buses take over.",
+   "show": "The U3: at night only to Nollendorfplatz. Mon–Thu the U-Bahn stops around 1 am, then night buses take over.",
+   "visual": {
+    "type": "headline",
+    "kicker": "MON–THU NIGHTS",
+    "title": "NIGHT BUSES",
+    "sub": "U-Bahn ends ~1:00 · N lines take over",
+    "icon": "alert"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "dance",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg"
+  },
+  {
+   "say": "The Christmas bonus: it also runs all night before every public holiday. Christmas Eve into Christmas Day, Boxing Day night, and New Year's Eve.",
+   "show": "Bonus: it also runs all night before every public holiday. 24→25 Dec, 25→26 Dec and New Year's Eve.",
+   "visual": {
+    "type": "list",
+    "kicker": "ALSO ALL NIGHT",
+    "items": [
+     "24 → 25 DEC",
+     "25 → 26 DEC",
+     "31 DEC → 1 JAN"
+    ],
+    "icons": [
+     "calendar",
+     "calendar",
+     "calendar"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "bounce",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg",
+   "jump": true
+  },
+  {
+   "say": "So at four in the morning: taxi, or U-Bahn? Follow Berlin in thirty!",
+   "show": "4 am: taxi or U-Bahn? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "4 AM:",
+    "line2": "TAXI OR U-BAHN?",
+    "bubble": "EVERY 15 MIN"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Berlin U-Bahn runs all night at weekends 🚇🌙\n\nFri→Sat, Sat→Sun and the night before every public holiday, most U-Bahn lines run through the night every 15 minutes (U3 only to Nollendorfplatz). Mon–Thu the U-Bahn stops around 1 am and night buses take over.\n\nThis year also: 24→25 Dec, 25→26 Dec and New Year's Eve (check BVG for Silvester changes).\n\n4 am: taxi or U-Bahn?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "BVG",
+   "UBahn",
+   "BerlinNightlife",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that Berlin's U-Bahn runs all night every 15 minutes on Friday and Saturday nights and before public holidays, that the U3 only goes to Nollendorfplatz at night, and that night buses run Monday to Thursday."
+ },
+ "sources": [
+  {
+   "name": "BVG – U1 timetable (night service every 15 min Fri/Sat, Sat/Sun, before holidays)",
+   "url": "https://www.bvg.de/dam/jcr:b3d1c899-a9b7-4cc1-afda-feec20aba5b0/U1%20Fahrplan%20ab%2031.08.2026.pdf"
+  },
+  {
+   "name": "berlin.de – U-Bahn in Berlin (24 h at weekends)",
+   "url": "https://www.berlin.de/tourismus/infos/nahverkehr/1742343-1721041-ubahn.html"
+  },
+  {
+   "name": "BVG – U3 mal hoch (U3 at night only to Nollendorfplatz)",
+   "url": "https://www.bvg.de/de/unternehmen/medienportal/pressemitteilungen/u3-mal-hoch"
+  }
+ ]
+}

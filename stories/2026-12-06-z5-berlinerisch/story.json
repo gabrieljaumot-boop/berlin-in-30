@@ -1,0 +1,178 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "berlinerisch",
+ "topic": "city",
+ "series": "SURVIVAL GERMAN",
+ "seed": 125,
+ "send_to": "friend who just moved to Berlin and only knows textbook German",
+ "pinned_comment": "Bonus: 'Dit is Berlin' = 'That's Berlin' (what locals say when something absurd happens). Which word did you hear first?",
+ "story_poll": {
+  "q": "Heard Berlinerisch yet?",
+  "a": "Icke 😎",
+  "b": "Wat?"
+ },
+ "teaser": {
+  "text": "WAIT FOR NUMBER ONE",
+  "from": 1,
+  "to": 5
+ },
+ "german": [
+  "Icke",
+  "Dit",
+  "Keule",
+  "Stulle",
+  "Schrippe",
+  "Kiez",
+  "JWD",
+  "janz weit draußen",
+  "Brötchen",
+  "Na, alte Keule",
+  "wat"
+ ],
+ "scenes": [
+  {
+   "say": "Your German teacher never taught you these. Five Berlin words. Number one is where your flat probably is.",
+   "show": "Your German teacher never taught you these. 5 Berlin words. Number 1 is where your flat probably is.",
+   "visual": {
+    "type": "hook",
+    "sticker": "SURVIVAL GERMAN",
+    "lines": [
+     "BERLIN SLANG",
+     "5 WORDS"
+    ],
+    "hot": [
+     "SLANG"
+    ],
+    "icon": "people"
+   },
+   "pose": "surprised",
+   "emotion": "heart",
+   "move": "shake",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg",
+   "jump": true
+  },
+  {
+   "say": "Number five: Kiez. Your neighbourhood. Everyone has one, and everyone thinks theirs is the best.",
+   "show": "Number 5: Kiez = your neighbourhood. Everyone thinks theirs is the best.",
+   "visual": {
+    "type": "rank",
+    "n": 5,
+    "of": 5,
+    "title": "KIEZ",
+    "sub": "your neighbourhood"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg"
+  },
+  {
+   "say": "Number four: Schrippe. In the rest of Germany it's a Brötchen. In Berlin, ask for a Schrippe.",
+   "show": "Number 4: Schrippe = bread roll (Brötchen everywhere else).",
+   "visual": {
+    "type": "rank",
+    "n": 4,
+    "of": 5,
+    "title": "SCHRIPPE",
+    "sub": "bread roll"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Korb mit Brötchen.JPG"
+  },
+  {
+   "say": "Number three: Keule. Mate, buddy. Na, alte Keule? Hey, old buddy!",
+   "show": "Number 3: Keule = mate, buddy. 'Na, alte Keule?' = Hey, old buddy!",
+   "visual": {
+    "type": "rank",
+    "n": 3,
+    "of": 5,
+    "title": "KEULE",
+    "sub": "mate · buddy"
+   },
+   "pose": "celebrate",
+   "emotion": "laugh",
+   "move": "peek",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg"
+  },
+  {
+   "say": "Number two: Icke, dit, wat. That's I, that, what, the Berlin way.",
+   "show": "Number 2: Icke, dit, wat = ich, das, was (I, that, what).",
+   "visual": {
+    "type": "rank",
+    "n": 2,
+    "of": 5,
+    "title": "ICKE · DIT · WAT",
+    "sub": "= ich · das · was"
+   },
+   "pose": "shrug",
+   "emotion": "wink",
+   "move": "dance",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg"
+  },
+  {
+   "say": "And number one: JWD. Janz weit draußen. Really, really far out. Exactly where the cheap flats are.",
+   "show": "Number 1: JWD = janz weit draußen = really far out. Exactly where the cheap flats are.",
+   "visual": {
+    "type": "rank",
+    "n": 1,
+    "of": 5,
+    "title": "JWD",
+    "sub": "janz weit draußen · really far out"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg",
+   "jump": true
+  },
+  {
+   "say": "So, is your flat in the Kiez, or JWD? Follow Berlin in thirty!",
+   "show": "Is your flat in the Kiez or JWD? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "YOUR FLAT:",
+    "line2": "KIEZ OR JWD?",
+    "bubble": "ICKE!"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Berlin slang (Berlinerisch) your German course won't teach you 🐻🗣️\n\n5. Kiez = your neighbourhood\n4. Schrippe = bread roll (Brötchen)\n3. Keule = mate, buddy\n2. Icke, dit, wat = ich, das, was\n1. JWD = janz weit draußen = really far out\n\nIs your flat in the Kiez or JWD?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Berlinerisch",
+   "LearnGerman",
+   "SurvivalGerman",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot counts down five Berlin dialect words: Kiez, Schrippe, Keule, Icke dit wat, and JWD, which means really far out."
+ },
+ "sources": [
+  {
+   "name": "Wikipedia – Berlin German (icke, det/dit, wat)",
+   "url": "https://en.wikipedia.org/wiki/Berlin_German"
+  },
+  {
+   "name": "berlinecho – Berliner Dialekt (Icke, Dit, Keule, Stulle, Kiez)",
+   "url": "https://berlinecho.de/berliner-dialekt-ausdruecke/"
+  },
+  {
+   "name": "Berlin Walk – Berlin slang (Schrippe, JWD)",
+   "url": "https://www.berlinwalk.com/post/berlin-slang-10-words-you-ll-only-hear-in-this-city"
+  }
+ ]
+}
