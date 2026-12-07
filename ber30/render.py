@@ -259,8 +259,13 @@ class Renderer:
             s = "Photo: " + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 560, "SemiBold", 18)
             text(img, s, f, W - 150 - text_layer(s, f, WHITE).width / 2, 290, (220, 225, 235))
         d = ImageDraw.Draw(img)
-        if not getattr(self, "_still", False): d.rounded_rectangle((60, 232, W - 60, 242), radius=5, fill=(255, 255, 255, 60))
-        if not getattr(self, "_still", False): d.rounded_rectangle((60, 232, 60 + (W - 120) * clamp(t / self.T), 242), radius=5, fill=self.tcol + (255,))
+        if not getattr(self, "_still", False):                   # story-style segmented progress: one segment per scene
+            x0, x1, gap = 60, W - 60, 8; L = x1 - x0
+            for k, (a_, b_) in enumerate(zip(self.starts, self.ends)):
+                sx0 = x0 + L * a_ / self.T + (gap / 2 if k else 0); sx1 = x0 + L * b_ / self.T - (gap / 2 if k < len(self.starts) - 1 else 0)
+                d.rounded_rectangle((sx0, 232, sx1, 242), radius=5, fill=(255, 255, 255, 70))
+                f_ = clamp((t - a_) / max(0.01, b_ - a_))
+                if f_ > 0: d.rounded_rectangle((sx0, 232, max(sx0 + 10, sx0 + (sx1 - sx0) * f_), 242), radius=5, fill=self.tcol + (255,))
     def frame(self, t, i=None):
         if i is None: i = max(k for k, s in enumerate(self.starts) if s <= t)
         s, e = self.starts[i], self.ends[i]; lt = t - s

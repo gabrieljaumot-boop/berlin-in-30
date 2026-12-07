@@ -6,7 +6,7 @@ import json, os, re, sys, time, subprocess, urllib.parse
 from .common import CACHE, ROOT
 LIB = os.path.join(ROOT, "assets", "photos")     # photos used in published reels, committed so any session can rebuild them
 
-UA = "BerlinIn30NewsReel/0.2 (personal Instagram news project)"
+UA = "BerlinIn30Bot/1.0 (Instagram news reels; Python/curl) bot"
 API = "https://commons.wikimedia.org/w/api.php"
 OK = re.compile(r"^(CC0|Public domain|PD|CC BY(-SA)? \d\.\d|CC BY(-SA)?( \d\.\d)?|Copyrighted free use|Attribution)", re.I)
 BAD = re.compile(r"NC|ND|fair use|non-free", re.I)
