@@ -47,7 +47,8 @@
    "emotion": "angry",
    "jump": true,
    "move": "shake",
-   "photo": "File:S-Bahn at Hauptbahnhof Berlin.JPG"
+   "photo": "File:S-Bahn at Hauptbahnhof Berlin.JPG",
+   "video": "File:Berlin Hauptbahnhof S3.webm"
   },
   {
    "say": "New timetable on Sunday, thirteen December. And wait for the good news.",
@@ -137,7 +138,8 @@
    "pose": "explain",
    "emotion": "cool",
    "move": "dance",
-   "photo": "File:Berliner S-Bahn S3 480 Berlin Warschauer Straße 11 25.jpg"
+   "photo": "File:Berliner S-Bahn S3 480 Berlin Warschauer Straße 11 25.jpg",
+   "video": "File:Berlin U2 Viadukt zwischen Landwehrkanal und Gleisdreieck.webm"
   },
   {
    "say": "The good news: the extra S1 now runs on to Nordbahnhof.",
@@ -154,7 +156,8 @@
    "emotion": "happy",
    "jump": true,
    "move": "spin",
-   "photo": "File:Berlin S-Bahn Bhf Nordbahnhof (S01 0633).jpg"
+   "photo": "File:Berlin S-Bahn Bhf Nordbahnhof (S01 0633).jpg",
+   "video": "File:Berlin Hauptbahnhof S15 Inbetriebnahme 01.webm"
   },
   {
    "say": "S1 or S5: which do you squeeze into? Follow Berlin in thirty!",
