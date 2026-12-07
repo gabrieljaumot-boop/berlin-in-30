@@ -25,6 +25,28 @@ def gradient_bg(seed=3):
     base += np.random.default_rng(seed).normal(0, 3.0, base.shape)
     return Image.fromarray(np.clip(base, 0, 255).astype(np.uint8))
 
+class VideoClip:
+    """Real B-roll behind a scene: frames streamed from ffmpeg (sequential during render, seek for single frames)."""
+    def __init__(self, path, w, h, start=0.0, speed=1.0, fx=0.5):
+        self.path, self.w, self.h, self.start, self.speed, self.fx = path, w, h, start, speed, fx
+        self.p = None; self.n = -1
+    def _open(self, t):
+        if self.p: self.p.kill()
+        vf = (f"setpts={1 / self.speed:.4f}*PTS,fps={FPS},scale={self.w}:{self.h}:force_original_aspect_ratio=increase,"
+              f"crop={self.w}:{self.h}:(iw-{self.w})*{self.fx}:(ih-{self.h})/2")
+        self.p = subprocess.Popen(["ffmpeg", "-loglevel", "quiet", "-stream_loop", "-1", "-ss", f"{self.start + t * self.speed:.3f}",
+                                   "-i", self.path, "-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.n = round(t * FPS) - 1
+    def frame(self, lt):
+        n = round(lt * FPS)
+        if self.p is None or n <= self.n or n > self.n + FPS: self._open(lt)
+        sz = self.w * self.h * 3; buf = None
+        while self.n < n:
+            buf = self.p.stdout.read(sz); self.n += 1
+            if len(buf) < sz: self._open(lt); buf = self.p.stdout.read(sz); self.n = n; break
+        if buf is None: self._open(lt); buf = self.p.stdout.read(sz); self.n = n
+        return np.frombuffer(buf, np.uint8).reshape(self.h, self.w, 3)
+
 class Backgrounds:
     def __init__(self, scenes, dim=0.5):
         self.scenes = scenes; self.cache = {}; self.dim = dim
@@ -53,7 +75,19 @@ class Backgrounds:
         k = ("p", i)
         if k not in self.cache: self.cache[k] = Image.open(self.scenes[i]["photo_path"]).convert("RGB")
         return self.cache[k]
+    def video(self, i, lt):
+        sc = self.scenes[i]; k = ("v", i)
+        if k not in self.cache:
+            self.cache[k] = VideoClip(sc["video_path"], W, H, sc.get("video_start", 0.0), sc.get("video_speed", 0.75), sc.get("focus", 0.5))
+            yy = np.linspace(0, 1, H)[:, None, None]
+            self.cache[("vd", i)] = (self.dim + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.35 * np.clip((yy - 0.6) / 0.4, 0, 1)).astype(np.float32)
+        a = self.cache[k].frame(lt).astype(np.float32); dark = self.cache[("vd", i)]
+        a = a * (1 - dark) + np.array(NAVY, np.float32) * dark
+        return Image.fromarray(a.astype(np.uint8))
     def at(self, i, lt, dur):
+        sc = self.scenes[i]
+        if sc.get("video_path") and os.path.exists(sc["video_path"]) and not sc.get("_card") and sc["visual"]["type"] != "map":
+            return self.video(i, lt)
         base = self.base(i); u = clamp(lt / max(dur, 0.1))
         zz = getattr(self, 'zoom', 0.1); z = 1.0 + zz * (1 - u) if i % 2 == 0 else 1.0 + zz * u
         cw, ch = base.width / z, base.height / z
@@ -227,7 +261,7 @@ class Renderer:
         self.bg.accent = brand.topic(story)[0]; self.bg.floor_scenes = self.floor_scenes
         CARD_OK = {"headline": lambda v: not v.get("stamp"), "number": lambda v: not v.get("after"), "icon_text": lambda v: not v.get("progress")}
         for k_, sc_ in enumerate(story["scenes"]):
-            ok_ = sc_.get("photo_path") and k_ > 0 and sc_["visual"]["type"] in CARD_OK and CARD_OK[sc_["visual"]["type"]](sc_["visual"])
+            ok_ = sc_.get("photo_path") and not sc_.get("video_path") and k_ > 0 and sc_["visual"]["type"] in CARD_OK and CARD_OK[sc_["visual"]["type"]](sc_["visual"])
             sc_["_card"] = bool(ok_ and sc_.get("card", story.get("cards", True)))
         from .sfx import events_for
         self.punches = [t0 for t0, n in events_for(story, self.starts, self.ends) if n in ("pop", "thud", "cash")]
@@ -251,12 +285,13 @@ class Renderer:
             if dark: tl = text_layer(tag, font(MONT, 20, "Black"), NAVY)
             dd.rounded_rectangle((141, 292, 141 + tl.width + 18, 292 + tl.height + 6), radius=(tl.height + 6) // 2, fill=tuple(self.tcol) + (255,))
             img.alpha_composite(tl, (150, 295))
-        cr = self.story["scenes"][i].get("credit")
+        sc_ = self.story["scenes"][i]
+        cr = sc_.get("vcredit") if sc_.get("video_path") and not sc_.get("_card") and sc_["visual"]["type"] != "map" else sc_.get("credit")
         if cr:
             import re as _re
             a, _, l = cr.partition(" · "); a = _re.split(r" from |\(|,| at | \d{1,2}:\d\d", a)[0].strip()[:28]
             if not _re.search(r"[A-Za-zÀ-ÿ]{2}", a): a = "Wikimedia Commons user"
-            s = "Photo: " + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 560, "SemiBold", 18)
+            s = ("Video: " if cr is sc_.get("vcredit") else "Photo: ") + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 560, "SemiBold", 18)
             text(img, s, f, W - 150 - text_layer(s, f, WHITE).width / 2, 290, (220, 225, 235))
         d = ImageDraw.Draw(img)
         if not getattr(self, "_still", False):                   # story-style segmented progress: one segment per scene

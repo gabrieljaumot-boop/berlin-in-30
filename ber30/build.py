@@ -11,6 +11,11 @@ MAX_LEN = 60  # soft guide only: ~30 s is the target, longer is fine if the stor
 def resolve_photos(story):
     credits = []
     for sc in story["scenes"]:
+        if sc.get("video"):
+            try:
+                v = photos.get_video(sc["video"]); sc["video_path"] = v["path"]; sc["vcredit"] = v["credit"]
+                if v["author"] not in [c[0] for c in credits]: credits.append((v["author"], v["license"]))
+            except Exception as e: print(f"  ! video skipped ({sc['video']}): {e}")
         if sc.get("photo"):
             try:
                 r = photos.get(sc["photo"])

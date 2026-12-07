@@ -1,0 +1,24 @@
+# evergreen library (top 4 free photos each go straight into assets/photos/)
++ Tempelhofer Feld
++ Berlin Weihnachtsmarkt Gendarmenmarkt
++ Berlin Spätkauf
++ Berlin U-Bahn train platform
++ Berlin Bürgeramt
++ Mauerpark Flohmarkt
++ Berlin Wannsee beach
++ Schlachtensee
++ Berlin Kreuzberg street
++ Neukölln Karl-Marx-Straße
++ Berlin Altbau facade
++ Berlin Fernsehturm Alexanderplatz
++ Oberbaumbrücke
++ East Side Gallery
++ Berlin Pfandflaschen
++ Berlin Tiergarten
++ Museumsinsel Berlin
++ Berlin snow winter street
+# video B-roll searches (contact sheet of still frames)
+video: Berlin S-Bahn
+video: Berlin U-Bahn
+video: Berlin street
+video: Berlin Alexanderplatz

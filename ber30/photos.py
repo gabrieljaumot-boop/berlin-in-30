@@ -40,11 +40,54 @@ def _info(pages):
                     "date": _clean(m.get("DateTimeOriginal", {}).get("value", ""))[:10], "index": p.get("index", 0)})
     return sorted(res, key=lambda r: r["index"])
 
-def search(query, n=24, width=600):
-    q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrsearch": query,
+def search(query, n=24, width=600, kind="image"):
+    """kind="video": Commons video clips (webm/ogv); thumb is a still frame for the contact sheet."""
+    gs = query + (" filetype:video" if kind == "video" else "")
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrsearch": gs,
                                 "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": width})
     d = json.loads(_get(f"{API}?{q}"))
-    return [r for r in _info(d.get("query", {}).get("pages", {})) if r["title"].lower().endswith((".jpg", ".jpeg", ".png"))]
+    ext = (".webm", ".ogv", ".mpg", ".mpeg") if kind == "video" else (".jpg", ".jpeg", ".png")
+    return [r for r in _info(d.get("query", {}).get("pages", {})) if r["title"].lower().endswith(ext)]
+
+VLIB = os.path.join(ROOT, "assets", "videos")       # B-roll clips (H.264, no audio, <= 12 s), committed like the photos
+
+def get_video(title, max_s=12):
+    """Download a Commons video (a <=720p derivative), trim to max_s, re-encode small. Returns dict with path + credit."""
+    safe = re.sub(r"[^A-Za-z0-9._-]", "_", title)[:120]
+    meta_p = os.path.join(VLIB, safe + ".json"); vid_p = os.path.join(VLIB, safe + ".mp4")
+    if os.path.exists(meta_p) and os.path.exists(vid_p):
+        r = json.load(open(meta_p)); r["path"] = vid_p; return r
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": title, "prop": "videoinfo",
+                                "viprop": "url|size|extmetadata|derivatives"})
+    pages = json.loads(_get(f"{API}?{q}"))["query"]["pages"]
+    p = next(iter(pages.values()))
+    if "videoinfo" not in p: raise RuntimeError(f"Not a video on Commons: {title}")
+    vi = p["videoinfo"][0]; m = vi.get("extmetadata", {}); lic = m.get("LicenseShortName", {}).get("value", "")
+    if not (OK.match(lic) and not BAD.search(lic)): raise RuntimeError(f"Licence not allowed for {title}: {lic}")
+    ders = [x for x in vi.get("derivatives", []) if x.get("height") and x["height"] <= 1080 and "video" in x.get("type", "")]
+    ders.sort(key=lambda x: (-(x["height"] <= 720), -x["height"]))
+    src = ders[0]["src"] if ders else vi["url"]
+    os.makedirs(VLIB, exist_ok=True); tmp = vid_p + ".src"
+    r = subprocess.run(["curl", "-s", "-L", "-m", "300", "-A", UA, "-o", tmp, src]); 
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-t", str(max_s), "-an", "-vf", "scale=-2:'min(1080,ih)'",
+                    "-c:v", "libx264", "-crf", "26", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", vid_p], check=True)
+    os.remove(tmp)
+    author = re.split(r" from |\(|,", _clean(m.get("Artist", {}).get("value", ""))[:40] or "Unknown")[0].strip()[:28]
+    r = {"title": title, "author": author, "license": lic, "credit": f"{author} · {lic}", "page": vi.get("descriptionurl"), "path": vid_p}
+    json.dump(r, open(meta_p, "w"), indent=1, ensure_ascii=False)
+    return r
+
+def find(words):
+    """Search the committed photo + video library (titles and the queries that fetched them)."""
+    import glob
+    ws = [w.lower() for w in words.split()]; out = []
+    for mp in glob.glob(os.path.join(LIB, "*.json")) + glob.glob(os.path.join(VLIB, "*.json")):
+        try: r = json.load(open(mp))
+        except Exception: continue
+        hay = (r.get("title", "") + " " + r.get("query", "")).lower()
+        sc = sum(w in hay for w in ws)
+        if sc: out.append((sc, r["title"], r.get("license", ""), "video" if mp.startswith(VLIB) else "photo"))
+    return sorted(out, key=lambda x: -x[0])
 
 def get(title, width=1920):
     """Download a Commons file (resized) to the cache. Returns dict with path + credit."""
@@ -109,6 +152,9 @@ def sync(root=ROOT):
         except Exception: continue
         for sc in st.get("scenes", []):
             if sc.get("photo") and sc["photo"] not in titles: titles.append(sc["photo"])
+            if sc.get("video"):
+                try: get_video(sc["video"]); print("video", sc["video"])
+                except Exception as e: print("FAILED video", sc["video"], e)
     for t in titles:
         safe = re.sub(r"[^A-Za-z0-9._-]", "_", t)[:120]
         if os.path.exists(os.path.join(LIB, safe + ".jpg")): continue
@@ -118,8 +164,17 @@ def sync(root=ROOT):
         name = os.path.splitext(os.path.basename(rq))[0]; out = os.path.join(root, "assets", "photo-search", name); os.makedirs(out, exist_ok=True)
         queries = [q.strip() for q in open(rq) if q.strip() and not q.startswith("#")]
         for k, q in enumerate(queries):
+            if q.startswith("+"):                        # "+ query": add the top 4 free photos straight to the library
+                try:
+                    for r0 in [r for r in search(q[1:].strip(), 12) if r["ok"] and (r["w"] or 0) >= 1200][:4]:
+                        r1 = get(r0["title"], 1600); mp = os.path.join(LIB, re.sub(r"[^A-Za-z0-9._-]", "_", r0["title"])[:120] + ".json")
+                        if os.path.exists(mp): d_ = json.load(open(mp)); d_["query"] = q[1:].strip(); json.dump(d_, open(mp, "w"), indent=1, ensure_ascii=False)
+                    print("library", q)
+                except Exception as e: print("FAILED library", q, e)
+                continue
+            kind = "video" if q.lower().startswith("video:") else "image"; q = q.split(":", 1)[1].strip() if kind == "video" else q
             try:
-                res = [r for r in search(q, 16) if r["ok"]][:12]
+                res = [r for r in search(q, 16, kind=kind) if r["ok"]][:12]
                 json.dump({"query": q, "results": res}, open(os.path.join(out, f"results_{k}.json"), "w"), indent=1, ensure_ascii=False)
                 contact_sheet(res, os.path.join(out, f"sheet_{k}.jpg")); print("searched", q, len(res))
             except Exception as e: print("FAILED search", q, e)
@@ -128,6 +183,9 @@ def sync(root=ROOT):
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "sync": sync(); sys.exit(0)
+    if cmd == "find":
+        for sc, t, lic, kind in find(" ".join(sys.argv[2:]))[:30]: print(f"{kind:5s} {lic[:14]:14s} {t}")
+        sys.exit(0)
     if cmd == "search":
         n = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 24
         res = search(sys.argv[2], n)

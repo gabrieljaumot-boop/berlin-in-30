@@ -21,6 +21,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow numpy
+      - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - run: python -m ber30.photos sync 2>&1 | tee bot.log; grep -E 'FAILED|unreachable' bot.log | head -20 | sed 's/^/::warning::/' || true
       - name: Commit photos
         run: |
