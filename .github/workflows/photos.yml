@@ -26,7 +26,7 @@ jobs:
         run: |
           git config user.name "berlin-in-30 photo bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A assets/photos assets/photo-search photo-requests || true
+          git add -A assets/photos assets/photo-search photo-requests ber30/geo/berlin.json || true
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
-          git commit -m "photos: sync from Wikimedia Commons"
+          git commit -m "photo bot: photos from Wikimedia Commons / map data from OpenStreetMap"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

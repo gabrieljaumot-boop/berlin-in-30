@@ -98,6 +98,11 @@ def sync(root=ROOT):
        per query (sheet_<k>.jpg) + results_<k>.json (titles, licences, authors), then the request file is removed.
     Cloud sessions push requests / story.json, wait for the bot commit, `git pull`, and build with real photos."""
     import glob
+    flag = os.path.join(root, "photo-requests", "GEO_UPDATE")
+    if os.path.exists(flag):                      # map data refresh rides along with the photo bot
+        try:
+            from . import geo_update; geo_update.main(); os.remove(flag)
+        except Exception as e: print("FAILED geo update", e)
     titles = []
     for sp in sorted(glob.glob(os.path.join(root, "stories", "*", "story.json"))):
         try: st = json.load(open(sp))
