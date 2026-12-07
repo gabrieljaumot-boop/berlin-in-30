@@ -51,9 +51,13 @@ def kind(tags):
     return "lakes" if tags.get("natural") == "water" else "green"
 
 def main():
-    r = subprocess.run(["curl", "-s", "-m", "400", "-A", "BerlinIn30-map/1.0", "--data-urlencode", "data=" + Q,
-                        "https://overpass-api.de/api/interpreter"], capture_output=True)
-    d = json.loads(r.stdout)
+    d = None
+    for url in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+                "https://overpass.private.coffee/api/interpreter", "https://overpass-api.de/api/interpreter"):
+        r = subprocess.run(["curl", "-s", "-m", "400", "-A", "BerlinIn30-map/1.0", "--data-urlencode", "data=" + Q, url], capture_output=True)
+        try: d = json.loads(r.stdout); break
+        except ValueError: print("overpass failed at", url, r.stdout[:200]); import time; time.sleep(20)
+    if d is None: raise RuntimeError("all Overpass endpoints failed")
     out = {"green": [], "lakes": []}
     for el in d["elements"]:
         t = el.get("tags", {})
