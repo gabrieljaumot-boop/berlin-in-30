@@ -146,6 +146,14 @@ Known gap: parks and lakes in `geo/berlin.json` are coarse (Wannsee/Müggelsee a
   3. Open the downloaded images (Read `assets/photos/<file>.jpg`) and check each shows exactly what its scene says.
   Where Wikimedia is reachable (a laptop), `python -m ber30.photos search/get` works directly and also fills `assets/photos/`.
 - If the bot cannot deliver, tell Gabriel which scenes lack photos instead of delivering a photo-less reel as final.
+- **Photo library first**: `python -m ber30.photos find "tempelhof feld"` searches `assets/photos/` (128+ Berlin photos) and `assets/videos/`;
+  if it has a fitting photo, use its title and skip the bot round-trip. Grow it with request lines starting with `+ ` (`+ Mauerpark Flohmarkt`):
+  the bot puts the top 4 free photos (>=1200 px) straight into the library.
+- **Video B-roll** (moving trains, streets, snow): request lines `video: Berlin S-Bahn` give a contact sheet of still frames from Commons clips.
+  Put `"video": "File:....webm"` on a scene: the bot downloads a <=720p derivative, trims it to 12 s, stores H.264 in `assets/videos/`;
+  the scene plays it behind everything at 0.75x (`"video_speed"`, `"video_start"` seconds, `"focus"` for the crop). A video scene shows no
+  photo card and the header credit reads "Video: ...". Keep `"photo"` on the scene too (fallback + map/card scenes). Best on the hook
+  (motion stops the scroll) and 1–2 more scenes; check the clip shows what the scene says.
 
 ## Rules Skip added (7 Dec 2026)
 - **Respect cultures**: describe food and traditions for what they are; never reduce them to a comparison (a Chilean completo is NOT "a hot dog").
