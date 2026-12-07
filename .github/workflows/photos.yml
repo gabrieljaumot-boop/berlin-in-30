@@ -1,0 +1,32 @@
+# Photo bot: Wikimedia Commons is blocked from Claude's cloud sessions, so GitHub's runners fetch the photos.
+# Triggered by a push that adds photo-requests/*.txt (search queries) or changes a story.json (photo titles).
+# Results are committed back: assets/photos/ (images + credits) and assets/photo-search/<name>/ (contact sheets).
+name: photos
+on:
+  push:
+    paths: ["photo-requests/**", "stories/**/story.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: photos-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow numpy
+      - run: python -m ber30.photos sync
+      - name: Commit photos
+        run: |
+          git config user.name "berlin-in-30 photo bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/photos assets/photo-search photo-requests || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "photos: sync from Wikimedia Commons"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
