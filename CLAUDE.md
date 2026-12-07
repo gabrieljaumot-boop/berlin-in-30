@@ -115,6 +115,17 @@ Options: `route` (white-cased line pin to pin), `cuts` [[i,j]] (red dashed closu
 Keep pins <=4, check a full-size frame of the map scene (labels must not cover pins), keep the "© OpenStreetMap · VBB" credit visible.
 Known gap: parks and lakes in `geo/berlin.json` are coarse (Wannsee/Müggelsee are rough shapes): replace with an OSM extract when available.
 
+## Rules Skip added (7 Dec 2026)
+- **Respect cultures**: describe food and traditions for what they are; never reduce them to a comparison (a Chilean completo is NOT "a hot dog").
+- **Food series BEST OF BERLIN** (top N restaurants of one cuisine): country flags in the first seconds (`flag_*` icon + hook `flags`), honest count
+  (if a city has only 3 places, say so), addresses and prices verified, the ranking is "ours" (say it in the pinned comment).
+- **Deliver each reel as soon as it is rendered** (SendUserFile), don't wait for a batch.
+- **Avoid repeats across ALL stories of the last 14 days, including ones made earlier the same day** (slang words, places, angles).
+- **Publishing via Metricool** (only when Skip asks for a given reel): brand blogId 8652200, Instagram berlinin30, Europe/Berlin. The video needs a
+  public URL: commit it to `media/` (force-add) or a public media repo, use the raw.githubusercontent URL, then createScheduledPost (REEL,
+  caption = top part of caption.txt, videoThumbnailUrl = cover.jpg, mediaAltText, firstCommentText = pinned comment, isAiGenerated true).
+  Skip still pins the comment and does the Story poll himself.
+
 ## Notes
 - Photo credits must stay (on screen + caption). Kokoro voice is Apache-2.0. Music and SFX are synthesized.
 - Skip reviews and posts manually from his phone. Never post anything yourself.
