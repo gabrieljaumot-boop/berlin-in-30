@@ -1,0 +1,221 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "best-chilean",
+ "topic": "city",
+ "series": "BEST OF BERLIN",
+ "seed": 137,
+ "send_to": "Chilean or Latin American friend who misses empanadas from home",
+ "pinned_comment": "The ranking is ours, based on reviews and how Chilean it tastes. Addresses: La Picá de Deli Mel, Freienwalder Str. 14a · La Tía Rica, Knesebeckstr. 92 · La Picá, Boxhagener Str. 48 · El Chilenito, Bergmannstr. 102. Check opening hours before you go. Did we miss one?",
+ "story_poll": {
+  "q": "Empanada or completo?",
+  "a": "Empanada 🥟",
+  "b": "Completo 🌭"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE eBAY SHACK",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Bergmannstraße",
+  "Boxhagener Straße",
+  "Knesebeckstraße",
+  "Freienwalder Straße",
+  "Stasi"
+ ],
+ "scenes": [
+  {
+   "say": "Berlin has thousands of restaurants. Only four are Chilean. We ranked them.",
+   "show": "Berlin has thousands of restaurants. Only 4 Chilean ones. We ranked them all.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BEST OF BERLIN",
+    "lines": [
+     "ONLY 4",
+     "CHILEAN SPOTS"
+    ],
+    "hot": [
+     "ONLY 4"
+    ],
+    "icon": "house"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Empanadas De pino.JPG",
+   "jump": true
+  },
+  {
+   "say": "Number one is a shack from eBay, next to a former Stasi prison. Wait for it.",
+   "show": "Number 1 is a tiny shack, bought on eBay, next to a former Stasi prison. Wait for it.",
+   "visual": {
+    "type": "headline",
+    "kicker": "TOP 4 CHILEAN",
+    "title": "RANKED",
+    "sub": "#1 is a shack from eBay",
+    "icon": "alert"
+   },
+   "pose": "explain",
+   "emotion": "laugh",
+   "move": "slide",
+   "photo": "File:Empanadas De pino.JPG"
+  },
+  {
+   "say": "Number four: El Chilenito, in a Kreuzberg backyard. Get the completo: a hot dog with avocado and tomato.",
+   "show": "#4: El Chilenito, in a backyard on Bergmannstraße, Kreuzberg. Get the completo: hot dog + avocado + tomato.",
+   "visual": {
+    "type": "rank",
+    "n": 4,
+    "of": 4,
+    "title": "EL CHILENITO",
+    "sub": "Kreuzberg · completo from €6"
+   },
+   "pose": "point_up",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Completo italiano.jpg"
+  },
+  {
+   "say": "Number three: La Picá on Boxhagener Straße. Empanadas and pastel de choclo.",
+   "show": "#3: La Picá, Boxhagener Straße, Friedrichshain. Empanadas, pastel de choclo, Chilean burgers.",
+   "visual": {
+    "type": "rank",
+    "n": 3,
+    "of": 4,
+    "title": "LA PICÁ",
+    "sub": "Friedrichshain · empanadas"
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "peek",
+   "photo": "File:Empanada de pino.jpg"
+  },
+  {
+   "say": "Number two: La Tía Rica, Charlottenburg. Sit down, Chilean wine, pastel de choclo.",
+   "show": "#2: La Tía Rica, Charlottenburg. The sit-down one: Chilean wine, seafood, pastel de choclo.",
+   "visual": {
+    "type": "rank",
+    "n": 2,
+    "of": 4,
+    "title": "LA TÍA RICA",
+    "sub": "Charlottenburg · wine + pastel de choclo"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:Pastel de choclo.jpg"
+  },
+  {
+   "say": "Number one: La Picá de Deli Mel. A shack in Hohenschönhausen, by the Stasi prison memorial. Grandma's recipes.",
+   "show": "#1: La Picá de Deli Mel. A shack in Hohenschönhausen, by the Stasi prison memorial. Grandma's recipes.",
+   "visual": {
+    "type": "rank",
+    "n": 1,
+    "of": 4,
+    "title": "LA PICÁ DE DELI MEL",
+    "sub": "Hohenschönhausen · the original"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:Empanadas De pino.JPG",
+   "jump": true
+  },
+  {
+   "say": "All four on the map.",
+   "show": "All 4 on the map.",
+   "visual": {
+    "type": "map",
+    "kicker": "CHILEAN BERLIN",
+    "pins": [
+     {
+      "lat": 52.5418,
+      "lon": 13.501,
+      "label": "#1 Deli Mel",
+      "color": "green"
+     },
+     {
+      "lat": 52.5117,
+      "lon": 13.3227,
+      "label": "#2 La Tía Rica",
+      "color": "yellow"
+     },
+     {
+      "lat": 52.5125,
+      "lon": 13.4655,
+      "label": "#3 La Picá",
+      "color": "yellow"
+     },
+     {
+      "lat": 52.4889,
+      "lon": 13.39,
+      "label": "#4 El Chilenito",
+      "color": "red"
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "happy",
+   "move": "hop"
+  },
+  {
+   "say": "So, empanada or completo? Follow Berlin in thirty!",
+   "show": "Empanada or completo? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "EMPANADA",
+    "line2": "OR COMPLETO?",
+    "bubble": "ONLY 4 IN BERLIN"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Empanadas De pino.JPG",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "The best Chilean restaurants in Berlin: there are only 4 🇨🇱🥟\n\n1. La Picá de Deli Mel, Freienwalder Str. 14a (Hohenschönhausen): a tiny shack next to the Stasi prison memorial, grandma's recipes, top empanadas\n2. La Tía Rica, Knesebeckstr. 92 (Charlottenburg): sit-down, Chilean wine, seafood, pastel de choclo\n3. La Picá, Boxhagener Str. 48 (Friedrichshain): empanadas, pastel de choclo, Chilean burgers\n4. El Chilenito, Bergmannstr. 102 (Kreuzberg): in a backyard, completos (Chilean hot dogs)\n\nOur ranking. Check opening hours before you go.\n\nEmpanada or completo?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "ChileanFood",
+   "Empanadas",
+   "BerlinFood",
+   "LatinosEnBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot ranks the four Chilean restaurants in Berlin: El Chilenito in Kreuzberg, La Picá in Friedrichshain, La Tía Rica in Charlottenburg and La Picá de Deli Mel in Hohenschönhausen, shown on a map."
+ },
+ "sources": [
+  {
+   "name": "The Berliner – La Picá de Deli Mel (eBay shack, Stasi prison memorial, grandma's recipes)",
+   "url": "https://www.the-berliner.com/berlin/la-pica-de-deli-mel/"
+  },
+  {
+   "name": "La Picá – locations (Freienwalder Str. 14a, Boxhagener Str. 48)",
+   "url": "https://www.lapica.net/"
+  },
+  {
+   "name": "La tía rica – Chilean cuisine and wines, Knesebeckstr. 92",
+   "url": "https://www.latiarica.de/english"
+  },
+  {
+   "name": "La tía rica – menu (pastel de choclo)",
+   "url": "https://www.latiarica.de/deutsch/menu/unser-menu"
+  },
+  {
+   "name": "Meininger – El Chilenito, Bergmannstraße, in a backyard",
+   "url": "https://www.meininger.de/gastronomie/konzepte/5-lateinamerikanische-foodkonzepte-aus-berlin"
+  },
+  {
+   "name": "speisekarte.de – El Chilenito menu (completos €6)",
+   "url": "https://www.speisekarte.de/berlin/restaurant/el_chilenito1/speisekarte"
+  }
+ ]
+}
