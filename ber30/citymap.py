@@ -19,7 +19,7 @@ BOX = (44, 470, 1036, 1250)                     # map panel on the 1080x1920 can
 RAIL_X, RAIL_Y = 948, 900                       # Instagram button rail: keep pins/labels left of this below RAIL_Y
 _GEO = None; _TR = None; _CACHE = {}
 OUTSIDE, LAND_A, LAND_B = (17, 22, 44), (34, 43, 82), (30, 39, 76)
-BORDER, SHORE, WATER, PARK = (88, 104, 160), (120, 185, 255), (56, 128, 222), (36, 104, 78)
+BORDER, SHORE, WATER, PARK = (88, 104, 160), (96, 150, 230), (46, 104, 196), (36, 104, 78)
 SBAHN, RING = (0, 141, 79), (0, 170, 90)
 PIN_COLS = {"red": (230, 50, 50), "green": (40, 180, 90), "blue": (60, 120, 230), "orange": (255, 150, 40), "yellow": (255, 200, 40),
             "purple": (150, 80, 210), "pink": (255, 110, 180), "teal": (20, 170, 190)}
@@ -41,9 +41,51 @@ def ease_in_out(x): x = clamp(x); return x * x * (3 - 2 * x)
 
 def _hex(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
+def _norm(n):
+    n = n.lower().replace("straße", "str.").replace("strasse", "str.").replace("s+u ", "").replace("s ", "", 1 if n.lower().startswith("s ") else 0)
+    return re.sub(r"\s*\(.*?\)", "", n).replace("bhf", "").strip()
+
+def station(name):
+    """(lat, lon) of an S/U station by name ("Warschauer Straße", "Zehlendorf", "S Nordbahnhof"), else (None, None)."""
+    k = _norm(name)
+    for n, la, lo, m in transit()["stations"]:
+        if _norm(n) == k: return la, lo
+    for n, la, lo, m in transit()["stations"]:
+        if _norm(n).startswith(k) or k.startswith(_norm(n)): return la, lo
+    return None, None
+
 def _latlon(p, places):
     if p.get("lat") is not None: return p["lat"], p["lon"]
-    return places.get(str(p.get("place", "")).lower(), (None, None))
+    if p.get("station"): return station(p["station"])
+    q = places.get(str(p.get("place", "")).lower())
+    return q if q else station(str(p.get("place", ""))) if p.get("place") else (None, None)
+
+# Official S-Bahn Berlin line colours (U lines carry their colour in transit.json)
+S_COLS = {"S1": "#DA6BA2", "S2": "#007734", "S25": "#007734", "S26": "#007734", "S3": "#0066AD", "S41": "#AD5937", "S42": "#CB6418",
+          "S45": "#CD9C53", "S46": "#CD9C53", "S47": "#CD9C53", "S5": "#EB7405", "S7": "#816DA6", "S75": "#816DA6", "S8": "#66AA22",
+          "S85": "#66AA22", "S9": "#992746"}
+def line_colour(name):
+    name = name.upper()
+    if name in S_COLS: return _hex(S_COLS[name])
+    ln = transit()["lines"].get(name)
+    return _hex(ln["color"]) if ln else (230, 50, 50)
+
+def segment(line, a, b):
+    """lat/lon polyline of `line` between stations a and b (names or (lat, lon)), following the real track."""
+    A = station(a) if isinstance(a, str) else tuple(a); B = station(b) if isinstance(b, str) else tuple(b)
+    if A[0] is None or B[0] is None: return []
+    ln = transit()["lines"].get(line.upper())
+    km = lambda p, q: math.hypot((p[0] - q[0]) * KY, (p[1] - q[1]) * KX)
+    best = None
+    for shp in (ln or {}).get("shapes", []):
+        da = [km(A, c) for c in shp]; db = [km(B, c) for c in shp]
+        i, j = int(np.argmin(da)), int(np.argmin(db)); err = da[i] + db[j]
+        if best is None or err < best[0]: best = (err, shp, i, j)
+    if best is None or best[0] > 1.2:
+        print(f"   ! map: no {line} track between {a} and {b}; drawing a straight line"); return [A, B]
+    _, shp, i, j = best
+    pts = shp[i:j + 1] if i <= j else shp[j:i + 1][::-1]
+    return [A] + [tuple(c) for c in pts] + [B]
 
 def _inner():
     x0, y0, x1, y1 = BOX
@@ -83,12 +125,13 @@ def _in(x, y, w, h, m=0): return -m <= x <= w + m and -m <= y <= h + m
 def _fade(im, a):
     im = im.copy(); im.putalpha(im.getchannel("A").point(lambda q: int(q * a))); return im
 
-def basemap(vw, transit_on=True, f=1.0):
-    """Panel image for view vw, enlarged f times (same centre): w*f x h*f pixels at f*s px/km."""
-    key = tuple(round(x, 5) for x in vw) + (transit_on, round(f, 4))
+def basemap(vw, transit_on=True, f=1.0, focus=False):
+    """Panel image for view vw, enlarged f times (same centre): w*f x h*f pixels at f*s px/km.
+    focus=True dims the network so highlighted lines pop."""
+    key = tuple(round(x, 5) for x in vw) + (transit_on, round(f, 4), focus)
     if key in _CACHE: return _CACHE[key]
     g = geo(); cl, co, s = vw; s = s * f; vw = (cl, co, s); P0 = proj(vw)
-    S = 2
+    S = 2 if f < 1.6 else 1
     w0, h0 = BOX[2] - BOX[0], BOX[3] - BOX[1]; w, h = int(round(w0 * f)), int(round(h0 * f))
     cxp, cyp = (BOX[0] + BOX[2]) / 2, (BOX[1] + BOX[3]) / 2 + 10
     P = lambda lat, lon: (P0(lat, lon)[0] - cxp + w0 / 2 + BOX[0] + (w - w0) / 2, P0(lat, lon)[1] - cyp + h0 / 2 + 10 + BOX[1] + (h - h0) / 2)
@@ -99,7 +142,10 @@ def basemap(vw, transit_on=True, f=1.0):
     for k in range(-h * S, w * S, 26 * S): d.line((k, 0, k + h * S, h * S), fill=(255, 255, 255, 7), width=2 * S)
     for i, dist in enumerate(g["districts"]):
         for r in dist["rings"]: d.polygon([Q(*c) for c in r], fill=(LAND_A if i % 2 else LAND_B) + (255,))
-    for gr in g["green"]: d.polygon([Q(*c) for c in gr], fill=PARK + (255,))
+    gl = Image.new("RGBA", im.size, (0, 0, 0, 0)); gld = ImageDraw.Draw(gl)      # parks: soft edges hide the coarse outlines
+    for gr in g["green"]: gld.polygon([Q(*c) for c in gr], fill=PARK + (235,))
+    im.alpha_composite(gl.filter(ImageFilter.GaussianBlur(5 * S)))
+    d = ImageDraw.Draw(im)
     # water: shore halo, then fill
     for lk in g["lakes"]:
         d.polygon([Q(*c) for c in lk], fill=SHORE + (255,));
@@ -113,7 +159,7 @@ def basemap(vw, transit_on=True, f=1.0):
         big = (rv["name"] or "").startswith(("Spree", "river", "Havel"))
         wd = max(3.0, min(20.0, (0.11 if big else 0.045) * s)) * S
         ld.line([Q(*c) for c in rv["line"]], fill=WATER + (255,), width=int(wd), joint="curve")
-    im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(0.6 * S)))
+    im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(max(0.6 * S, s * S * 0.02))))
     d = ImageDraw.Draw(im)
     for dist in g["districts"]:
         for r in dist["rings"]:
@@ -133,11 +179,11 @@ def basemap(vw, transit_on=True, f=1.0):
         for name, ln in sorted(tr["lines"].items()):
             if name.startswith("U"):
                 for shp in ln["shapes"]: sd.line([Q(*c) for c in shp], fill=_hex(ln["color"]) + (255,), width=int(lw * S), joint="curve")
-        im.alpha_composite(_fade(sh, 0.62 if s < 40 else 0.8))
+        im.alpha_composite(_fade(sh, (0.62 if s < 40 else 0.8) * (0.6 if focus else 1)))
     d = ImageDraw.Draw(im)
     ring = [Q(*c) for c in g["ring"]] + [Q(*g["ring"][0])]           # Ringbahn on top: the city's mental map
     d.line(ring, fill=(8, 11, 26, 255), width=int((lw + 5) * S), joint="curve")
-    d.line(ring, fill=RING + (255,), width=int((lw + 1.5) * S), joint="curve")
+    d.line(ring, fill=RING + ((110,) if focus else (255,)), width=int((lw + 1.5) * S), joint="curve")
     if transit_on and s > 38:                                        # stations
         r0 = (2.6 if s < 70 else 3.6) * S
         for n, la, lo, m in tr["stations"]:
@@ -243,26 +289,84 @@ def _draw_pin(img, x, yy, col, p, num, hot):
     paste(img, lay, x, yy - r * 1.55, scale=p)
     return r
 
+FLY = 0.85                                       # seconds of the fly-in from the city overview
+
+def _lerp_view(a, b, u):
+    return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] * (b[2] / a[2]) ** u)
+
+def _crop(big, vs, f, vnow):
+    """Panel-sized crop of the big basemap (rendered for view vs at f x) showing view vnow."""
+    w0, h0 = BOX[2] - BOX[0], BOX[3] - BOX[1]; Wb, Hb = big.size
+    sb = vs[2] * f; r = sb / vnow[2]
+    xb = Wb / 2 + (vnow[1] - vs[1]) * KX * sb; yb = Hb / 2 + 10 - (vnow[0] - vs[0]) * KY * sb
+    box = (xb - w0 / 2 * r, yb - (h0 / 2 + 10) * r, xb + w0 / 2 * r, yb + (h0 / 2 - 10) * r)
+    if box[0] >= 0 and box[1] >= 0 and box[2] <= Wb and box[3] <= Hb:
+        return big.resize((w0, h0), Image.BICUBIC, box=box)
+    out = Image.new("RGBA", (w0, h0), OUTSIDE + (255,))
+    out.alpha_composite(big.crop(tuple(int(round(q)) for q in box)).resize((w0, h0), Image.BICUBIC)); return out
+
+def _place_labels(items, taken, anchors):
+    """items: (label, x, y, head_r) anchors; returns [(label, lx, ly)] next to their own marker, never nearer another marker."""
+    out = []
+    for k, (lab, x, y, hr) in enumerate(items):
+        f = font(MONT, 30, "Black"); lw = text_layer(lab, f, NAVY).width + 60; lh = 58; g = hr + 14
+        cands = [(g + lw / 2, 0), (-g - lw / 2, 0), (0, -g - lh / 2), (0, g + lh / 2),
+                 (g + lw / 2 - 20, -g - 10), (-g - lw / 2 + 20, -g - 10), (g + lw / 2 - 20, g + 10), (-g - lw / 2 + 20, g + 10)]
+        best = None
+        for dx, dy in cands:
+            lx = min(max(x + dx, BOX[0] + 16 + lw / 2), BOX[2] - 16 - lw / 2); ly = min(max(y + dy, BOX[1] + 36), BOX[3] - 36)
+            if ly > RAIL_Y - lh: lx = min(lx, RAIL_X - 14 - lw / 2)
+            rect = (lx - lw / 2 - 4, ly - lh / 2 - 4, lx + lw / 2 + 4, ly + lh / 2 + 4)
+            own = math.hypot(lx - x, ly - y)
+            amb = sum(600 for j, (ax, ay) in enumerate(anchors) if j != k and math.hypot(lx - ax, ly - ay) < own * 0.9)
+            cover = sum(400 for j, (ax, ay) in enumerate(anchors) if rect[0] - 8 < ax < rect[2] + 8 and rect[1] - 8 < ay < rect[3] + 8)
+            cost = _overlap(rect, taken) * 4 + amb + cover + own * 0.4
+            if best is None or cost < best[0]: best = (cost, lx, ly, rect)
+        _, lx, ly, rect = best; taken.append(rect); out.append((lab, lx, ly))
+    return out
+
+def _line_badge(name, col, size=34):
+    """Line bullet in the S/U-Bahn style: rounded pill in the line colour, white number."""
+    tl = text_layer(name, font(MONT, size, "Black"), WHITE)
+    w, h = tl.width + 30, tl.height + 14
+    lay = Image.new("RGBA", (w + 8, h + 8), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle((0, 0, w + 7, h + 7), radius=(h + 8) // 2, fill=(255, 255, 255, 255))
+    d.rounded_rectangle((4, 4, w + 3, h + 3), radius=h // 2, fill=col + (255,))
+    lay.alpha_composite(tl, (int(4 + (w - tl.width) / 2), int(4 + (h - tl.height) / 2)))
+    return lay
+
 def draw(img, lt, dur, v, inst, places, hot=None):
-    pins = v.get("pins", []); vw = view(pins, places, v.get("zoom"))
+    pins = v.get("pins", [])
+    hl = v.get("highlight") or v.get("lines") or []
+    segs = [segment(h["line"], h["from"], h["to"]) for h in hl]
+    extra = [{"lat": q[0], "lon": q[1]} for sg in segs for q in sg[::3] + sg[-1:]]
+    vw = view(pins + extra, places, v.get("zoom"))
     if v.get("time"):
         vw = (vw[0] + (60 / (vw[2] * 0.9)) / KY, vw[1], vw[2] * 0.9)
-    tr_on = v.get("transit", True)
+    tr_on = v.get("transit", True); focus = bool(hl)
     a = 1 if inst else ease_out(prog(lt, 0, 0.35))
     if v.get("kicker"):
         sc = 1 if inst else ease_back(prog(lt, 0.0, 0.35))
         pill(img, v["kicker"].upper(), W / 2, 430, tuple(hot or YEL), NAVY, size=50, scale=sc)
-    # slow push-in: basemap rendered at the final zoom, cropped/scaled per frame
-    z1 = 1 + PUSH; z = 1 + PUSH * (1 if inst else ease_in_out(prog(lt, 0, max(1.0, dur))))
-    big = basemap(vw, tr_on, z1)                                  # whole start view, at the final zoom's resolution
-    w, h = BOX[2] - BOX[0], BOX[3] - BOX[1]; Wb, Hb = big.size
-    cw, ch = Wb / z, Hb / z
-    base = big.resize((w, h), Image.BICUBIC, box=((Wb - cw) / 2, (Hb - ch) / 2, (Wb + cw) / 2, (Hb + ch) / 2))
-    vnow = (vw[0], vw[1], vw[2] * z); P = proj(vnow)
+    # camera: optional fly-in from the whole city, then a slow push-in
+    fly = v.get("fly", True) and not inst and v.get("zoom") != "city"
+    vend = (vw[0], vw[1], vw[2] * (1 + PUSH))
+    vcity = view([], places, "city")
+    if fly and vcity[2] < vw[2] / 1.25:
+        vs = (vcity[0], vcity[1], max(vcity[2], vend[2] / 3.2)); fly_t = min(FLY, dur * 0.3)
+    else:
+        vs, fly_t, fly = vw, 0.0, False
+    f = vend[2] / vs[2]
+    big = basemap(vs, tr_on, f, focus)
+    if fly and lt < fly_t: vnow = _lerp_view(vs, vw, ease_in_out(lt / fly_t))
+    else: vnow = _lerp_view(vw, vend, 1 if inst else ease_in_out(prog(lt, fly_t, max(1.0, dur - fly_t))))
+    lt2 = lt - fly_t                                              # overlay clock: pins/lines start after the fly-in
+    P = proj(vnow)
+    w, h = BOX[2] - BOX[0], BOX[3] - BOX[1]
+    base = _crop(big, vs, f, vnow)
     m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), radius=40, fill=255)
     base = base.copy(); base.putalpha(Image.fromarray(np.minimum(np.array(base.getchannel("A")), np.array(m))))
     bd = ImageDraw.Draw(base)
-    # scale bar + credits (fixed, not zoomed)
     km = _nice_km(vnow[2]); L = km * vnow[2]; bx, by = 30, h - 42
     bd.rounded_rectangle((bx - 12, by - 40, bx + max(L, 90) + 14, by + 20), radius=14, fill=(8, 11, 26, 170))
     bd.rectangle((bx, by, bx + L, by + 8), fill=(255, 255, 255, 235)); bd.rectangle((bx, by, bx + L / 2, by + 8), fill=(30, 30, 40, 235))
@@ -276,23 +380,21 @@ def draw(img, lt, dur, v, inst, places, hot=None):
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((BOX[0] + 6, BOX[1] + 16, BOX[2] + 6, BOX[3] + 16), radius=40, fill=(0, 0, 0, int(130 * a)))
     img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
     img.alpha_composite(base, (BOX[0], BOX[1]))
+    if lt2 < 0: return                                            # flying: clean map only
     d = ImageDraw.Draw(img)
     ll = [_latlon(p, places) for p in pins]
     xy = [P(*q) if q[0] is not None else None for q in ll]
-    placed = []                                                   # rectangles labels must avoid
-    # locator inset (emptiest corner) when zoomed in
-    if vnow[2] > 22:
-        (ix, iy), isz = _corner_inset(vnow, [q for q in xy if q], bool(v.get("time")))
-        ins = _inset(vnow, isz, vnow[2]); img.alpha_composite(_fade(ins, a), (int(ix), int(iy)))
+    placed = []
+    if vnow[2] > 22 and (BOX[2] - BOX[0]) / vnow[2] < 24:            # locator only when zoomed into part of the city
+        (ix, iy), isz = _corner_inset(vnow, [q for q in xy if q] + [P(*sg[len(sg) // 2]) for sg in segs if sg], bool(v.get("time")))
+        ins = _inset(vnow, isz, vnow[2]); img.alpha_composite(_fade(ins, a * (1 if inst else ease_out(prog(lt2, 0, 0.3)))), (int(ix), int(iy)))
         placed.append((ix - 6, iy - 6, ix + isz[0] + 6, iy + isz[1] + 6))
-    placed.append((BOX[0], BOX[3] - 90, BOX[0] + 240, BOX[3]))       # scale bar
-    placed.append((RAIL_X, RAIL_Y, W, H))                           # Instagram button rail
-    # U-line badges along their lines (zoomed in, transit on)
+    placed.append((BOX[0], BOX[3] - 90, BOX[0] + 240, BOX[3]))
+    placed.append((RAIL_X, RAIL_Y, W, H))
     tr = transit()
-    pin_rects = []
-    for q in xy:
-        if q: pin_rects.append((q[0] - 40, q[1] - 80, q[0] + 40, q[1] + 8))
-    if tr_on and vnow[2] > 30 and a > 0.5:
+    pin_rects = [(q[0] - 40, q[1] - 80, q[0] + 40, q[1] + 8) for q in xy if q]
+    seg_rects = [(x - 26, y - 26, x + 26, y + 26) for sg in segs for x, y in (P(*q) for q in sg[::2])]
+    if tr_on and vnow[2] > 30 and a > 0.5 and v.get("badges", not focus):
         fb = font(MONT, 22, "Black"); cxm, cym = (BOX[0] + BOX[2]) / 2, (BOX[1] + BOX[3]) / 2; badges = []
         for name, ln in sorted(tr["lines"].items()):
             if not name.startswith("U"): continue
@@ -302,8 +404,8 @@ def draw(img, lt, dur, v, inst, places, hot=None):
                     x, y = P(*c)
                     if not (BOX[0] + 60 < x < BOX[2] - 60 and BOX[1] + 60 < y < BOX[3] - 100): continue
                     r = (x - 30, y - 18, x + 30, y + 18)
-                    if _hit(r, placed + pin_rects + badges): continue
-                    sc_ = math.hypot(x - cxm, y - cym) * 0.3 + 0
+                    if _hit(r, placed + pin_rects + badges + seg_rects): continue
+                    sc_ = math.hypot(x - cxm, y - cym) * 0.3
                     if best is None or sc_ < best[0]: best = (sc_, x, y, r)
             if best:
                 _, x, y, r = best; badges.append(r)
@@ -311,12 +413,52 @@ def draw(img, lt, dur, v, inst, places, hot=None):
                 d.rounded_rectangle(r, radius=9, fill=col + (255,), outline=(255, 255, 255, 255), width=2)
                 img.alpha_composite(tl, (int(x - tl.width / 2), int(y - tl.height / 2) - 1))
         placed += badges
-    # routes and cuts
+    # ---- highlighted lines: real track, line colour, drawn on, with a train running along it
+    stops = []                                                    # (label, lat, lon, colour) station markers at segment ends
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow); top = Image.new("RGBA", img.size, (0, 0, 0, 0)); td = ImageDraw.Draw(top)
+    trains = []
+    for n, (hh, sg) in enumerate(zip(hl, segs)):
+        if len(sg) < 2: continue
+        col = line_colour(hh["line"]); at = 0.1 + 0.55 * n
+        fr = 1 if inst else ease_in_out(prog(lt2, at, 0.9))
+        if fr <= 0: continue
+        pts = _partial([P(*q) for q in sg], fr)
+        if len(pts) < 2: continue
+        gd.line(pts, fill=col + (150,), width=44, joint="curve")
+        td.line(pts, fill=(8, 11, 26, 255), width=26, joint="curve"); td.line(pts, fill=(255, 255, 255, 255), width=20, joint="curve")
+        td.line(pts, fill=col + (255,), width=13, joint="curve")
+        if hh.get("cut"): _dashes(td, pts, (255, 255, 255, 255), 4)
+        for q in (sg[0], sg[-1]): stops.append((hh.get("labels", True), q, col, hh))
+        if fr >= 1 and not inst and hh.get("train", True):
+            u = ((lt2 - at - 0.9) / 2.6) % 1.0; full = [P(*q) for q in sg]
+            trains.append((_partial(full, u)[-1], _partial(full, max(0, u - 0.08)), col))
+        if fr >= 1:
+            mid = [P(*q) for q in sg][len(sg) // 2]
+            trains.append(("badge", mid, hh["line"].upper(), col, ease_back(prog(lt2, at + 0.9, 0.3)) if not inst else 1))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(10))); img.alpha_composite(top)
+    d = ImageDraw.Draw(img)
+    for tt in trains:                                             # moving train dot with a short trail
+        if tt[0] == "badge": continue
+        (x, y), trail, col = tt
+        if len(trail) > 1:
+            n_ = len(trail)
+            for k in range(1, n_): d.line([trail[k - 1], trail[k]], fill=(255, 255, 255, int(200 * k / n_)), width=8)
+        d.ellipse((x - 15, y - 15, x + 15, y + 15), fill=(255, 255, 255, 255), outline=col + (255,), width=6)
+    for k, (lab_on, q, col, hh) in enumerate(stops):              # station markers at both ends
+        x, y = P(*q); p = 1 if inst else ease_back(prog(lt2, 0.1 + 0.55 * (k // 2) + 0.9 * (k % 2), 0.3))
+        if p <= 0: continue
+        r = 17 * p; d.ellipse((x - r - 4, y - r - 4, x + r + 4, y + r + 4), fill=(8, 11, 26, 255))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, 255)); d.ellipse((x - r * 0.45, y - r * 0.45, x + r * 0.45, y + r * 0.45), fill=col + (255,))
+    for tt in trains:
+        if tt[0] != "badge": continue
+        _, (x, y), name, col, p = tt
+        if p > 0: paste(img, _line_badge(name, col), x, y, scale=p)
+    # ---- route / cut lines between pins (unchanged API)
     lines = [("route", k, k + 1) for k in range(len(pins) - 1)] if v.get("route") else []
     lines += [("cut", i, j) for i, j in v.get("cuts", [])]
     for n, (kind, i, j) in enumerate(lines):
         if xy[i] is None or xy[j] is None: continue
-        fr = 1 if inst else ease_out(prog(lt, 0.45 + 0.25 * n, 0.8))
+        fr = 1 if inst else ease_out(prog(lt2, 0.45 + 0.25 * n, 0.8))
         if fr <= 0: continue
         path = _ring_path(ll[i], ll[j], vnow) if kind == "cut" or v.get("along_ring") else None
         pts = [P(*q) for q in path] if path else [xy[i], xy[j]]
@@ -334,11 +476,11 @@ def draw(img, lt, dur, v, inst, places, hot=None):
     halos = []
     for k, (pn, q) in enumerate(zip(pins, xy)):
         if q is None or not pn.get("zone"): continue
-        at = 0.25 + k * (dur * 0.45) / max(1, len(pins)); p = 1 if inst else ease_out(prog(lt, at, 0.5))
+        at = 0.25 + k * (dur * 0.45) / max(1, len(pins)); p = 1 if inst else ease_out(prog(lt2, at, 0.5))
         col = PIN_COLS.get(pn.get("color", "red"), (230, 50, 50)); R = max(58, pn["zone"] * vnow[2])
         halos.append((q[0] - R - 6, q[1] - R - 6, q[0] + R + 6, q[1] + R + 6))
         if p <= 0: continue
-        R *= p; pulse = 0 if inst else 0.12 * math.sin((lt - at) * 4.0)
+        R *= p; pulse = 0 if inst else 0.12 * math.sin((lt2 - at) * 4.0)
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay); Rp = R * (1 + pulse * 0.25)
         ld.ellipse((q[0] - Rp - 22, q[1] - Rp - 22, q[0] + Rp + 22, q[1] + Rp + 22), fill=col + (int(70 * p),))
         ld.ellipse((q[0] - R, q[1] - R, q[0] + R, q[1] + R), fill=col + (int(150 * p),))
@@ -347,7 +489,7 @@ def draw(img, lt, dur, v, inst, places, hot=None):
         _dashes(d, rim, (255, 255, 255, int(235 * p)), 4, dash=14, gap=10)
     # time banner
     if v.get("time"):
-        p = 1 if inst else ease_back(prog(lt, 0.15, 0.4))
+        p = 1 if inst else ease_back(prog(lt2, 0.15, 0.4))
         if p > 0:
             ft = font(MONT, 34, "Black"); tl = text_layer(v["time"].upper(), ft, WHITE)
             nl = text_layer(v["note"], font(MONT, 20, "Bold"), (205, 214, 240)) if v.get("note") else None
@@ -362,32 +504,36 @@ def draw(img, lt, dur, v, inst, places, hot=None):
             if p < 1: lay = lay.resize((max(1, int(bw_ * p)), max(1, int(bh_ * p))))
             img.alpha_composite(lay, (int(bx_ + (bw_ - lay.width) / 2), int(by_ + (bh_ - lay.height) / 2)))
             placed.append((bx_ - 6, by_ - 6, bx_ + bw_ + 6, by_ + bh_ + 6))
-    # pins: clamp inside, then station names for context, then markers and labels
+    # pins: clamp inside
     pos = []
     for q in xy:
         if q is None: pos.append(None); continue
         x, y = q; xm = BOX[2] - 40 if y < RAIL_Y else RAIL_X - 40
         pos.append((max(BOX[0] + 40, min(xm, x)), max(BOX[1] + 80, min(BOX[3] - 30, y))))
-    pin_rects = [(x - 42, y - 104, x + 42, y + 10) for x, y in (q for q in pos if q)]
-    # place every label first (stable across frames), then animate
     numbers = v.get("numbers", any(_pin_number(p) for p in pins))
-    lab_slots = []; taken = placed + pin_rects + halos
+    # labels: pins (anchored on the pin head) + station stops, placed together so none is ambiguous
+    items, kinds = [], []
     for k, (pn, q) in enumerate(zip(pins, pos)):
-        if q is None or not pn.get("label"): lab_slots.append(None); continue
-        x, y = q; lab = pn["label"].upper()
+        if q is None or not pn.get("label"): continue
+        lab = pn["label"].upper()
         if numbers and _pin_number(pn): lab = re.sub(r"^\s*#\d+\s*", "", lab) or lab
-        lw = text_layer(lab, font(MONT, 32, "Black"), NAVY).width + 60; lh = 60
-        best = None
-        for dx, dy in ((0, -122), (lw / 2 + 48, -48), (-lw / 2 - 48, -48), (0, 50), (lw / 2 + 40, -125), (-lw / 2 - 40, -125),
-                       (0, -190), (0, 120), (lw / 2 + 40, 40), (-lw / 2 - 40, 40)):
-            lx = min(max(x + dx, BOX[0] + 22 + lw / 2), BOX[2] - 22 - lw / 2); ly = min(max(y + dy, BOX[1] + 42), BOX[3] - 42)
-            if ly > RAIL_Y - lh: lx = min(lx, RAIL_X - 14 - lw / 2)
-            rect = (lx - lw / 2 - 6, ly - lh / 2 - 6, lx + lw / 2 + 6, ly + lh / 2 + 6)
-            cost = _overlap(rect, taken) * 10 + math.hypot(lx - x, ly - (y - 40)) * 0.5
-            if best is None or cost < best[0]: best = (cost, lx, ly, rect)
-            if _overlap(rect, taken) == 0: break
-        _, lx, ly, rect = best; taken.append(rect); lab_slots.append((lab, lx, ly))
-    # district names (muted, spaced caps) where nothing else sits
+        items.append((lab, q[0], q[1] - 46, 34)); kinds.append(("pin", k))
+    seen = set()
+    for k, (lab_on, q, col, hh) in enumerate(stops):
+        if lab_on is False: continue
+        nm = (hh["from"] if k % 2 == 0 else hh["to"]); nm = nm if isinstance(nm, str) else ""
+        if isinstance(lab_on, list): nm = lab_on[k % 2]
+        if not nm or nm.upper() in seen: continue
+        seen.add(nm.upper()); x, y = P(*q); items.append((nm.upper(), x, y, 21)); kinds.append(("stop", k))
+    anchors = [(x, y) for _, x, y, _ in items]
+    head_rects = [(x - hr - 4, y - hr - 4, x + hr + 4, y + hr + 4) for _, x, y, hr in items]
+    labs = _place_labels(items, placed + halos + head_rects + seg_rects[::3], anchors)
+    def lab_p(kind, k):
+        if inst: return 1
+        if kind == "pin": return prog(lt2, 0.25 + k * (dur * 0.45) / max(1, len(pins)) + 0.12, 0.3)
+        return prog(lt2, 0.1 + 0.55 * (k // 2) + 0.9 * (k % 2) + 0.1, 0.3)
+    # district names (muted) where nothing else sits
+    taken = placed + halos + head_rects + [(lx - 160, ly - 30, lx + 160, ly + 30) for _, lx, ly in labs] + seg_rects
     fl = font(MONT, 24 if vnow[2] < 40 else 28, "Black")
     for dist in geo()["districts"]:
         x, y = P(*dist["c"]); nm = dist["name"].upper()
@@ -398,52 +544,23 @@ def draw(img, lt, dur, v, inst, places, hot=None):
         if vnow[2] < 15 or r[0] < BOX[0] + 20 or r[2] > BOX[2] - 20 or r[1] < BOX[1] + 20 or r[3] > BOX[3] - 80: continue
         if _hit(r, taken): continue
         taken.append(r); img.alpha_composite(_fade(tl, 0.36 * a), (int(r[0] + 8), int(r[1] + 8)))
-    if tr_on and vnow[2] > 60:
-        fs = font(MONT, 20, "Bold"); cx0, cy0 = (BOX[0] + BOX[2]) / 2, (BOX[1] + BOX[3]) / 2
-        near_pin = lambda sx, sy: min([math.hypot(sx - px, sy - py) for px, py in (q for q in pos if q)] or [9e9])
-        cand = sorted(tr["stations"], key=lambda st: near_pin(*P(st[1], st[2])))[:14]
-        st_rects = []
-        for n, la, lo, md in cand:
-            sx, sy = P(la, lo)
-            if not (BOX[0] + 30 < sx < BOX[2] - 30 and BOX[1] + 30 < sy < BOX[3] - 30): continue
-            nm = n.replace("str.", "str.").split(" (")[0]
-            tl = text_layer(nm, fs, (232, 238, 255))
-            for tx, ty in ((sx + 11, sy - tl.height / 2), (sx - 11 - tl.width, sy - tl.height / 2), (sx - tl.width / 2, sy + 9), (sx - tl.width / 2, sy - 9 - tl.height)):
-                rect = (tx - 5, ty - 3, tx + tl.width + 5, ty + tl.height + 3)
-                if rect[0] < BOX[0] + 14 or rect[2] > BOX[2] - 14: continue
-                if _hit(rect, taken + st_rects): continue
-                st_rects.append(rect)
-                d.rounded_rectangle(rect, radius=8, fill=(8, 11, 26, int(150 * a)))
-                img.alpha_composite(_fade(tl, 0.92 * a), (int(tx), int(ty))); break
-            if len(st_rects) >= 6: break
-    # leader lines (under the markers)
-    for k, (pn, q) in enumerate(zip(pins, pos)):
-        if q is None or lab_slots[k] is None: continue
-        at = 0.25 + k * (dur * 0.45) / max(1, len(pins)); p = 1 if inst else prog(lt, at, 0.35)
-        if p <= 0.3: continue
-        sc = 1 if inst else min(1, (p - 0.3) / 0.7); _, lx, ly = lab_slots[k]; x, y = q
-        if math.hypot(lx - x, ly - (y - 62)) > 95:
-            d.line([(x, y - 30), (lx, ly)], fill=(10, 14, 30, int(200 * sc)), width=8)
-            d.line([(x, y - 30), (lx, ly)], fill=(255, 255, 255, int(230 * sc)), width=4)
-    # markers + labels
+    # markers
     for k, (pn, q) in enumerate(zip(pins, pos)):
         if q is None: continue
-        at = 0.25 + k * (dur * 0.45) / max(1, len(pins)); p = 1 if inst else prog(lt, at, 0.35)
+        at = 0.25 + k * (dur * 0.45) / max(1, len(pins)); p = 1 if inst else prog(lt2, at, 0.35)
         if p <= 0: continue
         x, y = q; col = PIN_COLS.get(pn.get("color", "red"), (230, 50, 50))
-        if not inst and p < 1:                                     # landing ripple
+        if not inst and p < 1:
             rr = 18 + 50 * p; d.ellipse((x - rr, y - rr * 0.4, x + rr, y + rr * 0.4), outline=col + (int(200 * (1 - p)),), width=4)
         d.ellipse((x - 15, y - 6, x + 15, y + 6), fill=(0, 0, 0, int(110 * min(1, p * 2))))
         drop = (1 - ease_back(p)) * 80
         _draw_pin(img, x, y - drop, col, min(1, 0.4 + p), _pin_number(pn) if numbers else None, hot)
-    for k, (pn, q) in enumerate(zip(pins, pos)):
-        if q is None or lab_slots[k] is None: continue
-        at = 0.25 + k * (dur * 0.45) / max(1, len(pins)); p = 1 if inst else prog(lt, at, 0.35)
-        if p <= 0.3: continue
-        sc = 1 if inst else min(1, (p - 0.3) / 0.7)
-        lab, lx, ly = lab_slots[k]; x, y = q
-        col = PIN_COLS.get(pn.get("color", "red"), (230, 50, 50))
-        pill(img, lab, lx, ly, WHITE, NAVY, size=32, scale=ease_back(sc))
-        # colour tab on the pill's left edge so labels match their pins
-        lw = text_layer(lab, fit_font(lab, MONT, 32, 960 - 68, "Black", 28), NAVY).width + 68
-        if sc >= 1: d.rounded_rectangle((lx - lw / 2 + 10, ly - 14, lx - lw / 2 + 20, ly + 14), radius=5, fill=col + (255,))
+    # labels last: a short white leader when the label sits away from its marker
+    for (lab, lx, ly), (kind, k), (_, ax, ay, hr) in zip(labs, kinds, items):
+        p = lab_p(kind, k)
+        if p <= 0: continue
+        col = PIN_COLS.get(pins[k].get("color", "red"), (230, 50, 50)) if kind == "pin" else stops[k][2]
+        pill(img, lab, lx, ly, WHITE, NAVY, size=30, scale=ease_back(p))
+        if p >= 1:
+            lw = text_layer(lab, fit_font(lab, MONT, 30, 960 - 68, "Black", 28), NAVY).width + 68
+            d.rounded_rectangle((lx - lw / 2 + 10, ly - 13, lx - lw / 2 + 19, ly + 13), radius=5, fill=col + (255,))

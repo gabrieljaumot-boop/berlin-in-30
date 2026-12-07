@@ -1,7 +1,7 @@
 """Berlin in 30 visual identity: Berlin granite pavement floor, topic colours, logo tile, tile-flip transition."""
 import math, functools
 import numpy as np
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageDraw, ImageOps, ImageFilter
 from .common import *
 from .pavement_tex import tile_texture
 from . import icons
@@ -12,6 +12,8 @@ TOPICS = {   # colour, icon
     "money": ((232, 156, 30), "euro"), "rules": ((60, 120, 230), "alert"), "wtf": ((150, 80, 210), "bolt"),
     "city": ((20, 170, 190), "sun"), "news": ((222, 64, 56), "bolt"),
 }
+TOPIC_LABEL = {"housing": "Housing", "transport": "Transport", "plans": "Plans", "money": "Money", "rules": "Rules",
+               "wtf": "WTF Germany", "city": "City", "news": "News"}
 # rotating accents so consecutive reels don't all look red
 NEWS_ROT = [(222, 64, 56), (20, 170, 190), (150, 80, 210), (60, 120, 230), (232, 120, 30), (40, 175, 105)]
 HOT_ROT = [(255, 214, 10), (90, 225, 255), (130, 240, 120), (255, 120, 190), (255, 175, 50)]
@@ -92,6 +94,7 @@ def end_stamp(img, lt, t_at, tint, save=False):
     sq = 1 + 0.18 * math.exp(-max(0, p - 0.25) * 12) * (p > 0.25)
     paste(img, logo(170), 230, y, scale=drop * sq, rot=-8)
     paste(img, text_layer("BERLIN IN 30", font(ANTON, 60), WHITE, stroke=6, stroke_fill=NAVY), 230, y + 135, alpha=ease_out(prog(p, 0.3, 0.3)))
+    paste(img, text_layer("@berlinin30", font(MONT, 34, "Black"), tuple(tint), stroke=4, stroke_fill=NAVY), 230, y + 188, alpha=ease_out(prog(p, 0.45, 0.3)))
     if save:
         s2 = ease_back(prog(p, 0.45, 0.35))
         st = tile(150, tint).copy(); paste(st, text_layer("SAVE IT", font(ANTON, 44), WHITE, stroke=5, stroke_fill=NAVY), st.width / 2, st.height / 2)
@@ -111,3 +114,101 @@ def tile_flip(img, lt, tint, dur=0.36):
             t = tile(ts - 8, col)
             t = t.resize((max(2, int(t.width * w / ts)), t.height))
             img.alpha_composite(t, (int(c * ts + (ts - t.width) / 2), int(r * ts - 20 + (ts - t.height) / 2)))
+
+# ---------- Berlin skyline (procedural silhouette: Funkturm, Siegessäule, Brandenburger Tor, Fernsehturm,
+# Rotes Rathaus, Oberbaumbrücke, Plattenbau blocks and the obligatory construction crane) ----------
+SKY_H = 520
+def _skyline_shapes(rng):
+    """List of polygons / ellipses (kind, pts) in a 1080 x SKY_H box, baseline at y = SKY_H."""
+    B = SKY_H; S = []
+    poly = lambda *pts: S.append(("p", list(pts)))
+    rect = lambda x0, y0, x1, y1: poly((x0, y0), (x1, y0), (x1, y1), (x0, y1))
+    # background blocks (Altbau roofs + Plattenbau) across the whole width
+    x = -10
+    while x < 1090:
+        w = rng.integers(46, 110); h = rng.integers(70, 190)
+        if rng.random() < 0.5: poly((x, B), (x, B - h), (x + w * 0.5, B - h - rng.integers(10, 34)), (x + w, B - h), (x + w, B))   # gable
+        else: rect(x, B - h, x + w, B)
+        x += w - 4
+    # Funkturm (lattice radio tower)
+    poly((58, B), (84, B - 300), (92, B - 300), (118, B)); rect(76, B - 320, 100, B - 300); rect(86, B - 380, 90, B - 320)
+    # Siegessäule (column + gilded figure)
+    rect(170, B - 40, 230, B); rect(186, B - 250, 214, B - 40); rect(180, B - 262, 220, B - 250)
+    poly((192, B - 262), (200, B - 300), (208, B - 262)); poly((188, B - 286), (200, B - 296), (214, B - 280))
+    # Brandenburger Tor
+    rect(292, B - 196, 508, B - 172); rect(300, B - 172, 500, B - 160)
+    for k in range(6): rect(306 + k * 36, B - 160, 322 + k * 36, B)
+    poly((350, B - 196), (400, B - 236), (450, B - 196)); rect(378, B - 262, 422, B - 228)
+    # Fernsehturm (the icon: tallest)
+    poly((586, B), (596, B - 330), (604, B - 330), (614, B)); S.append(("e", (568, B - 392, 632, B - 328)))
+    rect(588, B - 404, 612, B - 388); rect(597, B - 500, 603, B - 404); rect(592, B - 352, 608, B - 330)
+    # Rotes Rathaus tower
+    rect(690, B - 160, 800, B); rect(722, B - 270, 768, B - 160); rect(728, B - 300, 762, B - 270); poly((734, B - 300), (745, B - 330), (756, B - 300))
+    # Oberbaumbrücke: two towers + deck with arches
+    rect(830, B - 92, 1080, B - 70)
+    for tx in (880, 960):
+        rect(tx, B - 210, tx + 36, B - 70); poly((tx - 4, B - 210), (tx + 18, B - 262), (tx + 40, B - 210))
+    # crane (Berlin is never finished)
+    rect(1006, B - 360, 1014, B); rect(940, B - 364, 1076, B - 356); poly((1010, B - 364), (1010, B - 392), (1022, B - 364))
+    return S
+
+@functools.lru_cache(maxsize=16)
+def skyline(accent=(255, 210, 63), seed=30):
+    """RGBA silhouette, 1080 x SKY_H: dark city with an accent rim light, a few lit windows and a fade to the bottom."""
+    rng = np.random.default_rng(seed); shapes = _skyline_shapes(rng)
+    def mask(dy=0, grow=0):
+        m = Image.new("L", (W, SKY_H + 40), 0); d = ImageDraw.Draw(m)
+        for kind, pts in shapes:
+            if kind == "p": d.polygon([(x, y + dy) for x, y in pts], fill=255, outline=255, width=grow or 1)
+            else: x0, y0, x1, y1 = pts; d.ellipse((x0 - grow, y0 + dy - grow, x1 + grow, y1 + dy + grow), fill=255)
+        return m
+    body = mask(); rim = mask(grow=5)
+    out = Image.new("RGBA", body.size, (0, 0, 0, 0))
+    glow = Image.new("RGBA", body.size, tuple(accent) + (0,)); glow.putalpha(rim.filter(ImageFilter.GaussianBlur(10)).point(lambda q: int(q * 0.55)))
+    out.alpha_composite(glow)
+    edge = Image.new("RGBA", body.size, tuple(accent) + (0,)); edge.putalpha(rim.point(lambda q: int(q * 0.9))); out.alpha_composite(edge)
+    dark = Image.new("RGBA", body.size, (9, 12, 28, 0)); dark.putalpha(body); out.alpha_composite(dark)
+    d = ImageDraw.Draw(out); b = np.asarray(body)
+    for _ in range(140):                                          # warm windows
+        x, y = int(rng.integers(10, W - 10)), int(rng.integers(SKY_H - 180, SKY_H - 20))
+        if b[y, x] and b[y - 8, x] and b[y + 8, x] and rng.random() < 0.55:
+            d.rectangle((x, y, x + 6, y + 9), fill=(255, 214, 120, int(rng.integers(90, 200))))
+    # Fernsehturm beacon + sphere highlight
+    d.ellipse((596, SKY_H - 506, 604, SKY_H - 498), fill=(255, 60, 60, 255))
+    fade = np.clip((np.arange(out.height) - (SKY_H - 60)) / 80, 0, 1)
+    a = np.asarray(out.getchannel("A")).astype(np.float32) * (1 - fade[:, None])
+    out.putalpha(Image.fromarray(a.astype(np.uint8))); return out
+
+@functools.lru_cache(maxsize=32)
+def brand_bg(i, accent, BW, BH, sky=True):
+    """Background for scenes without a photo: night-navy gradient, a soft glow in the reel's colour,
+    faint granite-slab grid and the Berlin skyline along the bottom."""
+    y = np.linspace(0, 1, BH)[:, None, None]; x = np.linspace(0, 1, BW)[None, :, None]
+    top, bot = np.array([26, 32, 64], np.float32), np.array([7, 9, 20], np.float32)
+    a = top * (1 - y) + bot * y + np.zeros((BH, BW, 3), np.float32)
+    acc = np.array(accent, np.float32)
+    cx = 0.18 if i % 2 == 0 else 0.82
+    g = np.exp(-(((x - cx) * BW) ** 2 + ((y - 0.16) * BH) ** 2) / (2 * (0.42 * BW) ** 2))
+    a = a * (1 - 0.30 * g) + acc * 0.30 * g
+    g2 = np.exp(-(((x - (1 - cx)) * BW) ** 2 + ((y - 0.78) * BH) ** 2) / (2 * (0.35 * BW) ** 2))
+    a = a * (1 - 0.12 * g2) + np.array([230, 52, 45], np.float32) * 0.12 * g2
+    a += np.random.default_rng(i).normal(0, 2.6, a.shape)
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+    gl = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(gl); step = 150   # granite slab grid (Berlin sidewalk), very faint
+    for gx in range(0, BW, step): d.line((gx, 0, gx, BH), fill=(255, 255, 255, 9), width=2)
+    for gy in range(0, BH, step): d.line((0, gy, BW, gy), fill=(255, 255, 255, 9), width=2)
+    im.alpha_composite(gl)
+    if sky: sk = skyline(tuple(accent)); im.alpha_composite(sk, (int((BW - W) / 2), int(BH * 0.86 - SKY_H)))
+    return im.convert("RGB")
+
+def teaser(img, s, cx, cy, hot, t, scale=1.0):
+    """Open-loop teaser: a dark glass pill with a pulsing 'play-forward' marker, quieter than the scene's own kicker."""
+    f = font(MONT, 30, "Black"); tl = text_layer(s, f, WHITE)
+    w, h = tl.width + 104, tl.height + 26
+    lay = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius=h // 2, fill=(10, 14, 32, 215), outline=tuple(hot) + (255,), width=3)
+    r = 15 * (1 + 0.12 * math.sin(t * 7)); cx0, cy0 = 38, h / 2
+    d.ellipse((cx0 - r, cy0 - r, cx0 + r, cy0 + r), fill=tuple(hot) + (255,))
+    d.polygon([(cx0 - 5, cy0 - 8), (cx0 - 5, cy0 + 8), (cx0 + 8, cy0)], fill=NAVY + (255,))
+    lay.alpha_composite(tl, (66, 13))
+    paste(img, lay, cx, cy, scale=scale)

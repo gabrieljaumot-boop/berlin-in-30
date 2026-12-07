@@ -45,7 +45,8 @@ class Backgrounds:
             a = a * (1 - dark) + np.array(NAVY, np.float32) * dark
             im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
         else:
-            im = gradient_bg(i).resize((BW, BH))
+            acc = getattr(self, "accent", None)
+            im = brand.brand_bg(i, tuple(acc), BW, BH, i not in getattr(self, "floor_scenes", ())) if acc else gradient_bg(i).resize((BW, BH))
         self.cache[i] = im; return im
     def at(self, i, lt, dur):
         base = self.base(i); u = clamp(lt / max(dur, 0.1))
@@ -215,6 +216,9 @@ class Renderer:
         self.ends = self.starts[1:] + [self.T]
         self.chunks = caption_chunks(timing)
         self.bg = Backgrounds(story["scenes"], story.get("dim", 0.42)); self.bg.zoom = story.get("zoom", 0.1)
+        n_ = len(story["scenes"]); fm = story.get("floor", "ends")
+        self.floor_scenes = set(range(n_)) if fm == "all" else {0, n_ - 1} if fm == "ends" else set()
+        self.bg.accent = brand.topic(story)[0]; self.bg.floor_scenes = self.floor_scenes
         from .sfx import events_for
         self.punches = [t0 for t0, n in events_for(story, self.starts, self.ends) if n in ("pop", "thud", "cash")]
         self.mascot = Mascot(story, self.starts, self.ends, vo_path)
@@ -226,8 +230,17 @@ class Renderer:
         v0["_tcol"] = self.tcol; v0["_hot"] = brand.hot_colour(story)
         v0.setdefault("icon_x", Mascot.COVERS[Mascot.cover_style(story)][4])
     def header(self, img, t, i):
-        img.alpha_composite(brand.logo(64), (60, 256))
-        text(img, "BERLIN IN 30", font(MONT, 34, "Black"), 262, 290, WHITE, stroke=3, stroke_fill=NAVY)
+        img.alpha_composite(brand.logo(68), (58, 252))
+        img.alpha_composite(text_layer("BERLIN IN 30", font(MONT, 34, "Black"), WHITE, stroke=3, stroke_fill=NAVY), (140, 252))
+        tag = getattr(self, "_tag", None)
+        if tag is None:
+            tag = self._tag = (self.story.get("series") or brand.TOPIC_LABEL.get(self.story.get("topic", "news"), "NEWS")).upper()
+        if i > 0:                                                     # series / topic tag (the hook has its own sticker)
+            tl = text_layer(tag, font(MONT, 20, "Black"), WHITE); dd = ImageDraw.Draw(img)
+            dark = 0.299 * self.tcol[0] + 0.587 * self.tcol[1] + 0.114 * self.tcol[2] > 165
+            if dark: tl = text_layer(tag, font(MONT, 20, "Black"), NAVY)
+            dd.rounded_rectangle((141, 292, 141 + tl.width + 18, 292 + tl.height + 6), radius=(tl.height + 6) // 2, fill=tuple(self.tcol) + (255,))
+            img.alpha_composite(tl, (150, 295))
         cr = self.story["scenes"][i].get("credit")
         if cr:
             import re as _re
@@ -243,7 +256,10 @@ class Renderer:
         s, e = self.starts[i], self.ends[i]; lt = t - s
         img = self.bg.at(i, lt, e - s).convert("RGBA")
         fmode = self.story.get("floor", "ends")      # "ends" (hook + ending only, default) | "all" | "none"
-        if fmode == "all" or (fmode == "ends" and i in (0, len(self.starts) - 1)): brand.draw_floor(img, self.tcol)
+        if i in self.floor_scenes:
+            if not self.story["scenes"][i].get("photo_path"):      # the city stands on the pavement horizon
+                img.alpha_composite(brand.skyline(tuple(self.tcol)), (0, 1330 - brand.SKY_H))
+            brand.draw_floor(img, self.tcol)
         hl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); self.header(hl, t, i); img.alpha_composite(hl)
         vis = self.story["scenes"][i]["visual"]
         sl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -256,8 +272,7 @@ class Renderer:
             brand.end_stamp(img, lt, vis.get("follow_at", max(1.6, (e - s) - 1.8)), self.tcol, self.story.get("topic") in ("money", "plans"))
         if getattr(self, "_still", False): return img.convert("RGB")
         if tz_on:
-            pul = 1 + 0.05 * math.sin(t * 8)
-            pill(img, tz["text"].upper(), W / 2, 362, YEL, NAVY, size=34, scale=pul * ease_back(prog(t, self.starts[tz.get("from", 1)], 0.35)))
+            brand.teaser(img, tz["text"].upper(), W / 2, 362, brand.hot_colour(self.story), t, ease_back(prog(t, self.starts[tz.get("from", 1)], 0.35)))
         draw_caption(img, self.chunks, t)
         if i > 0: brand.tile_flip(img, lt, self.tcol)
         # camera punch-in on visual beats

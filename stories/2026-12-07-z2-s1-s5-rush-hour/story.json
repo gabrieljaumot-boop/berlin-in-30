@@ -68,30 +68,16 @@
    "visual": {
     "type": "map",
     "kicker": "WHERE IT HITS",
-    "pins": [
+    "highlight": [
      {
-      "lat": 52.431,
-      "lon": 13.2587,
-      "label": "#1 S1 Zehlendorf",
-      "color": "red"
+      "line": "S1",
+      "from": "Zehlendorf",
+      "to": "Potsdamer Platz"
      },
      {
-      "lat": 52.5096,
-      "lon": 13.3762,
-      "label": "#2 S1 Potsdamer Platz",
-      "color": "red"
-     },
-     {
-      "lat": 52.5051,
-      "lon": 13.449,
-      "label": "#3 S5 Warschauer Str.",
-      "color": "red"
-     },
-     {
-      "lat": 52.5043,
-      "lon": 13.6126,
-      "label": "#4 S5 Mahlsdorf",
-      "color": "red"
+      "line": "S5",
+      "from": "Warschauer Straße",
+      "to": "Mahlsdorf"
      }
     ]
    },

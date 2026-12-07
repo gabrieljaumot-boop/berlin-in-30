@@ -3,19 +3,26 @@ CLI:  python -m ber30.photos search "Gendarmenmarkt Berlin" [--n 24]   -> list +
       python -m ber30.photos get "File:Example.jpg"
 Only licences that allow commercial reuse are accepted (CC0, PD, CC BY, CC BY-SA)."""
 import json, os, re, sys, time, subprocess, urllib.parse
-from .common import CACHE
+from .common import CACHE, ROOT
+LIB = os.path.join(ROOT, "assets", "photos")     # photos used in published reels, committed so any session can rebuild them
 
 UA = "BerlinIn30NewsReel/0.2 (personal Instagram news project)"
 API = "https://commons.wikimedia.org/w/api.php"
 OK = re.compile(r"^(CC0|Public domain|PD|CC BY(-SA)? \d\.\d|CC BY(-SA)?( \d\.\d)?|Copyrighted free use|Attribution)", re.I)
 BAD = re.compile(r"NC|ND|fair use|non-free", re.I)
 
+_BLOCKED = False
 def _get(url, tries=5):
+    """Fetch with back-off on rate limits; fail fast (once per run) when the network cannot reach Wikimedia at all."""
+    global _BLOCKED
+    if _BLOCKED: raise RuntimeError("Wikimedia unreachable from this machine (skipping photos)")
     for k in range(tries):
-        r = subprocess.run(["curl", "-s", "-m", "40", "-A", UA, url], capture_output=True)
-        out = r.stdout
+        r = subprocess.run(["curl", "-s", "-m", "40", "-A", UA, "-w", "\n%{http_code}", url], capture_output=True)
+        out, _, code = r.stdout.rpartition(b"\n")
         if out[:1] in (b"{", b"[") or (out[:3] == b"\xff\xd8\xff"):
             return out
+        if r.returncode in (5, 6, 7, 35, 56) or code in (b"000", b"403", b"407"):   # DNS / proxy refusal: no point retrying
+            _BLOCKED = True; raise RuntimeError(f"Wikimedia unreachable from this machine (curl {r.returncode}, HTTP {code.decode()})")
         time.sleep(15 * (k + 1))            # rate limited -> back off
     raise RuntimeError(f"Wikimedia request failed: {url[:120]}")
 
@@ -43,9 +50,12 @@ def get(title, width=1920):
     """Download a Commons file (resized) to the cache. Returns dict with path + credit."""
     os.makedirs(os.path.join(CACHE, "photos"), exist_ok=True)
     safe = re.sub(r"[^A-Za-z0-9._-]", "_", title)[:120]
+    # committed library first (assets/photos/, survives fresh cloud sessions where Wikimedia may be blocked), then the local cache
+    for d in (LIB, os.path.join(CACHE, "photos")):
+        meta_p = os.path.join(d, safe + ".json"); img_p = os.path.join(d, safe + ".jpg")
+        if os.path.exists(meta_p) and os.path.exists(img_p):
+            r = json.load(open(meta_p)); r["path"] = img_p; return r
     meta_p = os.path.join(CACHE, "photos", safe + ".json"); img_p = os.path.join(CACHE, "photos", safe + ".jpg")
-    if os.path.exists(meta_p) and os.path.exists(img_p):
-        return json.load(open(meta_p))
     q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": title, "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": width})
     info = _info(json.loads(_get(f"{API}?{q}"))["query"]["pages"])
     if not info: raise RuntimeError(f"Not found on Commons: {title}")
@@ -56,6 +66,10 @@ def get(title, width=1920):
     r["author"] = re.split(r" from |\(|,", r["author"])[0].strip()[:28]
     r["path"] = img_p; r["credit"] = f"{r['author']} · {r['license']}"
     json.dump(r, open(meta_p, "w"), indent=1, ensure_ascii=False)
+    try:                                    # keep a copy in the committed library (free licences, credit stored alongside)
+        import shutil; os.makedirs(LIB, exist_ok=True)
+        shutil.copy(img_p, os.path.join(LIB, safe + ".jpg")); json.dump(r, open(os.path.join(LIB, safe + ".json"), "w"), indent=1, ensure_ascii=False)
+    except OSError: pass
     time.sleep(1.5)
     return r
 

@@ -17,11 +17,15 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
    (e.g. opening hour 11 vs 12), say only what all sources agree on ("before 2 pm") or use the official source.
 5. **Photos**: `python -m ber30.photos search "<query>"` → Read `cache/search_sheet.jpg`, choose 3–6. Only OK licences (CC0 / PD / CC BY / CC BY-SA).
    Wikimedia sometimes rate-limits: run searches one at a time with `timeout 120`; if a search hangs, kill it and retry with another query.
+   Every photo fetched is also copied to `assets/photos/` (image + credit JSON): **commit that folder** so later sessions can rebuild the reel even
+   where Wikimedia is blocked (cloud sessions: the network proxy refuses Wikimedia; the build now detects this in one try and continues without photos).
+   Without a photo a scene gets the branded night background with the Berlin skyline, which is fine; photos are still better for places and food.
    ALWAYS open the actual photo and check it shows what the scene says. No logos as main subject, no copyrighted characters,
    no recognisable private people in the foreground (crowds from behind are fine). Never the BVG logo, the Ampelmännchen brand, or the Buddy Bär designs.
 6. **Write** `stories/YYYY-MM-DD-<slug>/story.json` (schema below; copy an existing story).
 7. **Preview**: `python -m ber30.build stories/<dir>/story.json --preview` → check length and Read `preview.jpg`. Fix every `!` warning.
 8. **Render**: `python -m ber30.build stories/<dir>/story.json` → `reel.mp4`, `cover.jpg`, `caption.txt`. Grab 2–3 frames with ffmpeg and look at them.
+   Fast check of single full-size frames without re-rendering: `python -m ber30.frames stories/<dir>/story.json --scene 2 5` (or times in seconds; `--safe`).
 9. **Commit + push** the story folder (reel.mp4 is git-ignored).
 10. **Deliver**: SendUserFile `reel.mp4` + `caption.txt` (+ `carousel/` if built), then a short message **in Catalan**: headline, why it was chosen,
     who would send it to whom, sources (links), suggested posting time, what Skip should double-check.
@@ -97,6 +101,10 @@ Adventskalender, shops closing on 24 Dec, Silvester (firework rules, where to wa
 ## Brand identity (automatic)
 Berlin granite-slab pavement floor (only on hook + ending by default; `"floor"`: `ends` · `all` · `none`), logo slab (grey granite + red "30") in the header,
 slab-flip transitions + "clack" sound, branded ending, and the same **8-colour wheel** as BCN in 30 (each reel takes the next colour).
+Since 7 Dec 2026: header = logo slab + "BERLIN IN 30" + a tag pill in the reel colour (series name, else the topic); scenes without a photo get a
+night-navy background with a glow in the reel colour and a **Berlin skyline silhouette** (Funkturm, Siegessäule, Brandenburger Tor, Fernsehturm,
+Rotes Rathaus, Oberbaumbrücke, a crane) rim-lit in the reel colour; on hook + ending the skyline stands on the pavement horizon. The teaser is a
+dark glass pill with a play marker (quieter than the scene kicker). The ending shows the handle **@berlinin30** under the logo.
 Set `"topic"` (`housing` · `transport` · `plans` · `money` · `rules` · `wtf` · `city` · `news`) in every story.
 
 ## story.json schema
@@ -113,6 +121,15 @@ VBB open data CC BY 4.0), stations + names near the pins when zoomed in, distric
 Options: `route` (white-cased line pin to pin), `cuts` [[i,j]] (red dashed closure, follows the Ringbahn), `zone` (km halo per pin), `time` + `note`
 (banner), `zoom` "city" or a factor, `transit: false` to hide the network. Bärli shrinks and steps down on map scenes so the map gets the room.
 Keep pins <=4, check a full-size frame of the map scene (labels must not cover pins), keep the "© OpenStreetMap · VBB" credit visible.
+**Map v3 (7 Dec 2026)**:
+- `"highlight": [{"line": "S1", "from": "Zehlendorf", "to": "Potsdamer Platz"}]` draws the REAL track of that line between two stations
+  in the official line colour (S1 pink, S5 orange, U-lines their own colours), drawn on with a glow, a line bullet ("S1") at the middle,
+  station markers + name labels at both ends and a train running along it. Optional per line: `"cut": true` (dashed = closed),
+  `"labels": false` or `["Alt name A", "Alt name B"]`, `"train": false`. Use it for every transport story instead of bare pins.
+- Pins can name a station instead of coordinates: `{"station": "Warschauer Straße", "label": "..."}` (also `place` falls back to stations).
+- Camera flies in from the whole city (~0.85 s) before pins/lines appear; `"fly": false` to switch off.
+- With `highlight`, the rest of the network is dimmed and U-badges hidden (`"badges": true` to force them).
+- Labels sit right next to their own marker and never closer to another marker (no more ambiguous labels).
 Known gap: parks and lakes in `geo/berlin.json` are coarse (Wannsee/Müggelsee are rough shapes): replace with an OSM extract when available.
 
 ## Rules Skip added (7 Dec 2026)
