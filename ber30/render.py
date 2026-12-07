@@ -279,7 +279,7 @@ class Renderer:
         sc = self.story["scenes"][i]; vis = sc["visual"]
         sl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         if sc.get("_card"):                                        # real photo as a framed card where the icon would be
-            vis = dict(vis); vis.pop("icon", None)
+            vis = dict(vis); vis.pop("icon", None); vis["_card"] = True
             TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
             brand.photo_card(sl, self.bg.photo(i), W / 2, 1135 if vis["type"] == "number" else 1105, lt, e - s, rot=(-3 if i % 2 else 3), inst=(i == 0))
         else:

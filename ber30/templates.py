@@ -128,12 +128,12 @@ def icon_text(img, lt, dur, v, t, inst):
         size = 150
         while size > 90 and len(wrap(s, font(ANTON, size), 980)) > 2: size -= 15
         lines = wrap(s, font(ANTON, size), 980)[:3]
-        y0 = 830 - (len(lines) - 1) * size * 0.45
+        y0 = (600 if v.get("_card") else 830) - (len(lines) - 1) * size * 0.45   # photo card below: lift the title
         for k, ln in enumerate(lines):
             text(img, ln, fit_font(ln, ANTON, size, 980), W / 2, y0 + k * size * 0.95, WHITE, scale=_pop(lt, 0.35 + 0.1 * k, inst, 0.4))
         y_end = y0 + (len(lines) - 1) * size * 0.95 + size * 0.55
     if v.get("pill"):
-        pill(img, v["pill"].upper(), W / 2, max(990, y_end + 70), _col(v, "pill_color", "yellow"), NAVY if v.get("pill_color", "yellow") in ("yellow", "white") else WHITE, size=52, scale=_pop(lt, 0.8, inst))
+        pill(img, v["pill"].upper(), W / 2, (y_end + 60) if v.get("_card") else max(990, y_end + 70), _col(v, "pill_color", "yellow"), NAVY if v.get("pill_color", "yellow") in ("yellow", "white") else WHITE, size=52, scale=_pop(lt, 0.8, inst))
     if v.get("progress"):
         a = ease_out(prog(lt, 1.0, 0.3)); fill = ease_out(prog(lt, 1.1, 1.8))
         if a > 0:
