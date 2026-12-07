@@ -86,7 +86,7 @@
    "pose": "point_up",
    "emotion": "think",
    "move": "hop",
-   "photo": "File:Berlin S-Bahn Bhf Warschauer Straße (S07 1044).jpg"
+   "photo": "File:S-Bahn Berlin Warschauer Straße 03.JPG"
   },
   {
    "say": "Until now, every five minutes. Guess: how many trains per hour now?",
@@ -173,7 +173,7 @@
     "emotion": "laugh"
    },
    "move": "hop",
-   "photo": "File:S-Bahn Berlin Warschauer Straße 03.JPG"
+   "photo": "File:Berlin S-Bahn Bhf Warschauer Straße (S07 1044).jpg"
   }
  ],
  "sources": [
