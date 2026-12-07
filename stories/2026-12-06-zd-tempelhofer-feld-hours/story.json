@@ -1,0 +1,162 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "tempelhofer-feld-hours",
+ "topic": "city",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 133,
+ "send_to": "friend who wants a sunset walk on the old airport field",
+ "pinned_comment": "Opening hours: Dec & Jan 7:30–17:00 · Feb & Nov 7–18 · March 6–19 · Apr & Sep 6–20:30 · May & Aug 6–21:30 · June & July 6–22:30 · Oct 7–19. Free entry. Sunrise or sunset walk?",
+ "story_poll": {
+  "q": "Tempelhofer Feld in winter?",
+  "a": "Love it 🛫",
+  "b": "Summer only"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE WAY OUT",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "Berlin's biggest park has gates. And right now they lock at five p.m.",
+   "show": "Berlin's biggest park has gates. And right now they lock at 5 pm.",
+   "visual": {
+    "type": "hook",
+    "sticker": "LOCALS DON'T TELL YOU",
+    "lines": [
+     "IT LOCKS",
+     "AT 5 PM"
+    ],
+    "hot": [
+     "5 PM"
+    ],
+    "icon": "alert"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Tempelhofer Feld in june 2019 08.jpg",
+   "jump": true
+  },
+  {
+   "say": "Tempelhofer Feld, the old airport. In December and January, it's open from seven thirty to five. Wait for the way out.",
+   "show": "Tempelhofer Feld, the old airport. December & January: open 7:30 to 17:00. Wait for the way out.",
+   "visual": {
+    "type": "headline",
+    "kicker": "TEMPELHOFER FELD",
+    "title": "7:30 – 17:00",
+    "sub": "December & January",
+    "icon": "calendar"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Tempelhofer Feld in june 2019 08.jpg"
+  },
+  {
+   "say": "Quick guess: in June, when does it close?",
+   "show": "Guess: in June, when does it close?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Closing time in June?",
+    "options": [
+     "20:00",
+     "21:30",
+     "22:30"
+    ],
+    "answer": 2
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Tempelhofer Feld in june 2019 02.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "Ten thirty at night! The hours follow the sun, from five p.m. in winter to ten thirty in summer.",
+   "show": "22:30! The hours follow the sun: 17:00 in winter, 22:30 in summer.",
+   "visual": {
+    "type": "list",
+    "kicker": "CLOSING TIME",
+    "items": [
+     "DEC–JAN: 17:00",
+     "MARCH: 19:00",
+     "JUNE–JULY: 22:30"
+    ],
+    "icons": [
+     "calendar",
+     "calendar",
+     "sun"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Tempelhofer Feld in june 2019 02.jpg"
+  },
+  {
+   "say": "Stuck inside after closing? Don't panic. You can still leave through the turnstiles at the main entrances.",
+   "show": "Stuck inside after closing? Don't panic: leave through the turnstiles at the main entrances.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE WAY OUT",
+    "title": "TURNSTILES",
+    "sub": "at the main entrances",
+    "icon": "arrow_up"
+   },
+   "pose": "celebrate",
+   "emotion": "cool",
+   "move": "spin",
+   "photo": "File:Tempelhofer Feld in june 2019 08.jpg",
+   "jump": true
+  },
+  {
+   "say": "So, sunrise walk, or sunset walk? Follow Berlin in thirty!",
+   "show": "Sunrise or sunset walk? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "TEMPELHOFER FELD:",
+    "line2": "SUNRISE OR SUNSET?",
+    "bubble": "GATES: 17:00"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Tempelhofer Feld in june 2019 08.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Tempelhofer Feld Berlin opening hours: it locks at 17:00 in winter 🛫🔒\n\nDecember & January: 7:30–17:00. The hours follow the daylight: in June and July it's open until 22:30. Entry is free.\n\nStill inside after closing? You can leave through the turnstiles at the main entrances.\n\nSunrise or sunset walk?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "TempelhoferFeld",
+   "BerlinParks",
+   "BerlinWinter",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that Tempelhofer Feld in Berlin is open 7:30 to 17:00 in December and January and until 22:30 in summer, and that you can leave through the turnstiles after closing."
+ },
+ "sources": [
+  {
+   "name": "berlin.de – Tempelhofer Feld opening hours by month",
+   "url": "https://www.berlin.de/tourismus/parks-und-gaerten/3561883-1740419-tempelhofer-feld.html"
+  },
+  {
+   "name": "visitBerlin – Tempelhofer Feld (exit through turnstiles after closing)",
+   "url": "https://www.visitberlin.de/de/node/1666739"
+  },
+  {
+   "name": "berlin.de – Beteiligungsmodell Tempelhofer Feld (Dec & Jan 07:30–17:00)",
+   "url": "https://www.berlin.de/sen/uvk/service/newsletter/tempelhofer-feld/newsletter.1622174.php"
+  }
+ ]
+}

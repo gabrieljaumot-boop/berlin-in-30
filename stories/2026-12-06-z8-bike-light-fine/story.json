@@ -1,0 +1,168 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "bike-light-fine",
+ "topic": "rules",
+ "seed": 128,
+ "send_to": "friend who cycles home in the dark without lights",
+ "pinned_comment": "Clip-on battery LED lights are allowed (no dynamo needed), as long as they're attached to the bike while you ride. A front light and a red rear light. Do yours work?",
+ "story_poll": {
+  "q": "Your bike lights?",
+  "a": "Working 💡",
+  "b": "Ehm… 🙈"
+ },
+ "teaser": {
+  "text": "WAIT FOR MADRID",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "It's dark before four now. Cycling without lights in Berlin costs you twenty euros.",
+   "show": "It's dark before 4 pm now. Cycling without lights in Berlin costs €20.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN BIKE RULES",
+    "lines": [
+     "NO BIKE LIGHT?",
+     "€20"
+    ],
+    "hot": [
+     "€20"
+    ],
+    "icon": "bike"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "move": "shake",
+   "photo": "File:Kurfürstendamm Berlin-Charlottenburg with Christmas illumination at night 2025-12-12 15.jpg",
+   "jump": true
+  },
+  {
+   "say": "Twenty euros without lights. Twenty-five if you put someone in danger. Thirty-five after an accident. Wait for Madrid.",
+   "show": "€20 without lights. €25 if you endanger someone. €35 after an accident. Wait for Madrid.",
+   "visual": {
+    "type": "list",
+    "kicker": "NO LIGHTS · GERMANY",
+    "items": [
+     "NO LIGHTS: €20",
+     "+ DANGER: €25",
+     "+ ACCIDENT: €35"
+    ],
+    "icons": [
+     "bike",
+     "alert",
+     "alert"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Kurfürstendamm Berlin-Charlottenburg with Christmas illumination at night 2025-12-12 15.jpg"
+  },
+  {
+   "say": "Battery clip-on lights are fine. But they must be on the bike while you ride, not in your bag.",
+   "show": "Battery clip-on lights are fine. But they must be on the bike while you ride, not in your bag.",
+   "visual": {
+    "type": "headline",
+    "kicker": "GOOD TO KNOW",
+    "title": "CLIP-ON LEDS OK",
+    "sub": "attached while you ride",
+    "icon": "bolt"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "hop",
+   "photo": "File:Kurfürstendamm Berlin-Charlottenburg with Christmas illumination at night 2025-12-12 15.jpg"
+  },
+  {
+   "say": "Quick guess: riding without lights in Madrid?",
+   "show": "Guess: riding without lights in Madrid?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS THE FINE",
+    "question": "No bike lights in Madrid?",
+    "options": [
+     "€20",
+     "€90",
+     "€200"
+    ],
+    "answer": 2
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "Two hundred euros! Same in Brussels. Berlin's twenty suddenly looks cheap. A set of lights costs less.",
+   "show": "€200! Same in Brussels. Berlin's €20 suddenly looks cheap.",
+   "visual": {
+    "type": "versus",
+    "kicker": "NO BIKE LIGHTS",
+    "left": {
+     "label": "MADRID",
+     "value": "€200"
+    },
+    "right": {
+     "label": "BERLIN",
+     "value": "€20"
+    },
+    "change": "10×",
+    "change_color": "red"
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "move": "spin",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg",
+   "jump": true
+  },
+  {
+   "say": "So, are your lights working tonight? Follow Berlin in thirty!",
+   "show": "Are your lights working tonight? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "YOUR BIKE LIGHTS:",
+    "line2": "WORKING TONIGHT?",
+    "bubble": "€20 SAVED"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Cycling in Berlin without lights: €20 fine 🚲💡\n\nNo lights or broken lights: €20. With danger to others: €25. With an accident: €35. In Madrid and Brussels it's €200.\n\nBattery clip-on LED lights are allowed, but they must be attached to the bike while you ride.\n\nAre your lights working tonight?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Cycling",
+   "BikeBerlin",
+   "GermanRules",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that cycling without lights in Germany costs €20, €25 with danger and €35 with an accident, that clip-on lights are allowed if attached, and compares it with a €200 fine in Madrid."
+ },
+ "sources": [
+  {
+   "name": "ADAC – Fahrradbeleuchtung (€20/€25/€35, attached while riding)",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/zweirad/fahrrad-ebike-pedelec/kauf-ausruestung/fahrradbeleuchtung/"
+  },
+  {
+   "name": "bussgeldkatalog.de – Fahrradbeleuchtung 2026",
+   "url": "https://www.bussgeldkatalog.de/fahrradbeleuchtung/"
+  },
+  {
+   "name": "biallo – Strafen für Radfahrer in Europa (Madrid, Brussels €200)",
+   "url": "https://www.biallo.de/verbraucherschutz/news/bussgeldfallen-fahrradfahrer-europa/"
+  }
+ ]
+}

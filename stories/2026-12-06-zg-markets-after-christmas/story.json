@@ -1,0 +1,169 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "markets-after-christmas",
+ "topic": "plans",
+ "seed": 136,
+ "send_to": "friend whose family visits Berlin between Christmas and New Year",
+ "pinned_comment": "Open after Christmas (2026/27): Rotes Rathaus and the Wintermarkt on the Schlossplatz until 3 Jan · Weihnachten im Tierpark until 9 Jan · Christmas Garden until 10 Jan. Holiday hours differ, check before you go. Which one is yours?",
+ "story_poll": {
+  "q": "Glühwein after Christmas?",
+  "a": "Of course 🍷",
+  "b": "I'm done"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE LAST ONE",
+  "from": 1,
+  "to": 2
+ },
+ "scenes": [
+  {
+   "say": "Christmas is over? Not in Berlin. Some Christmas markets stay open into January.",
+   "show": "Christmas is over? Not in Berlin. Some Christmas markets stay open into January.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CHRISTMAS",
+    "lines": [
+     "CHRISTMAS OVER?",
+     "NOT HERE"
+    ],
+    "hot": [
+     "NOT HERE"
+    ],
+    "icon": "calendar"
+   },
+   "pose": "surprised",
+   "emotion": "heart",
+   "move": "shake",
+   "photo": "File:Weihnachtsmarkt auf dem Alexanderplatz 2018, 2.jpg",
+   "jump": true
+  },
+  {
+   "say": "Lots of markets close before the twenty-fourth. But these keep going. Wait for the last one.",
+   "show": "Lots of markets close before the 24th. But these keep going. Wait for the last one.",
+   "visual": {
+    "type": "headline",
+    "kicker": "AFTER 24 DECEMBER",
+    "title": "STILL OPEN",
+    "sub": "into January 2027",
+    "icon": "star"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Weihnachtsmarkt auf dem Alexanderplatz 2018, 2.jpg"
+  },
+  {
+   "say": "The market at the Rotes Rathaus and the Wintermarkt on the Schlossplatz: both open until the third of January.",
+   "show": "Rotes Rathaus market and the Wintermarkt on the Schlossplatz: both open until 3 January.",
+   "visual": {
+    "type": "list",
+    "kicker": "UNTIL 3 JANUARY",
+    "items": [
+     "ROTES RATHAUS",
+     "SCHLOSSPLATZ WINTERMARKT"
+    ],
+    "icons": [
+     "calendar",
+     "calendar"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Weihnachtsmarkt auf dem Alexanderplatz 2018, 2.jpg"
+  },
+  {
+   "say": "Weihnachten im Tierpark runs until the ninth. And the last one standing: the Christmas Garden, until the tenth of January.",
+   "show": "Tierpark: until 9 January. Last one standing: the Christmas Garden, until 10 January.",
+   "visual": {
+    "type": "map",
+    "kicker": "OPEN INTO JANUARY",
+    "pins": [
+     {
+      "place": "rotes rathaus",
+      "label": "Rotes Rathaus · 3 Jan",
+      "color": "green"
+     },
+     {
+      "lat": 52.4986,
+      "lon": 13.526,
+      "label": "Tierpark · 9 Jan",
+      "color": "yellow"
+     },
+     {
+      "lat": 52.4553,
+      "lon": 13.3027,
+      "label": "Christmas Garden · 10 Jan",
+      "color": "red"
+     }
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "jump": true
+  },
+  {
+   "say": "One tip: holiday opening hours change, and some close on Christmas Eve. Check before you go.",
+   "show": "Tip: holiday hours change, some close on Christmas Eve. Check before you go.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BEFORE YOU GO",
+    "title": "CHECK THE HOURS",
+    "sub": "24, 25, 26 & 31 Dec differ",
+    "icon": "alert"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "dance",
+   "photo": "File:Weihnachtsmarkt auf dem Alexanderplatz 2018, 2.jpg"
+  },
+  {
+   "say": "So, Glühwein after Christmas, or are you done? Follow Berlin in thirty!",
+   "show": "Glühwein after Christmas, or done? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "GLÜHWEIN AFTER",
+    "line2": "CHRISTMAS?",
+    "bubble": "OPEN TILL 10 JAN"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Weihnachtsmarkt auf dem Alexanderplatz 2018, 2.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Berlin Christmas markets open after Christmas 2026 🎄📅\n\nRotes Rathaus Christmas market: until 3 January 2027\nWintermarkt on the Schlossplatz: until 3 January 2027\nWeihnachten im Tierpark: until 9 January 2027\nChristmas Garden (Botanischer Garten): until 10 January 2027\n\nHoliday opening hours differ, check before you go.\n\nGlühwein after Christmas, or are you done?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "BerlinChristmasMarket",
+   "Weihnachtsmarkt",
+   "BerlinChristmas",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot lists Berlin Christmas markets open after Christmas 2026: Rotes Rathaus and the Schlossplatz Wintermarkt until 3 January, Tierpark until 9 January and the Christmas Garden until 10 January, shown on a map."
+ },
+ "sources": [
+  {
+   "name": "berlin.de – Christmas Market at Berlin City Hall (23 Nov 2026 – 3 Jan 2027)",
+   "url": "https://www.berlin.de/en/events/christmas/"
+  },
+  {
+   "name": "berlin.de – Zwischen den Jahren: Wintermarkt Schlossplatz (until 3 Jan 2027)",
+   "url": "https://www.berlin.de/weihnachtsmarkt/zwischen-den-jahren/"
+  },
+  {
+   "name": "berlin.de – Weihnachten im Tierpark (until 9 Jan 2027) · Christmas Garden (until 10 Jan 2027)",
+   "url": "https://www.berlin.de/weihnachten/"
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "doener-price",
+ "topic": "money",
+ "seed": 134,
+ "send_to": "friend who still thinks a Döner costs €4",
+ "pinned_comment": "The maths: Germany-wide the average went from €4.85 (2021) to €7.11 (2025), +47% (YouGov). Delivery prices on Lieferando are usually higher than at the counter. What's the cheapest Döner in your Kiez?",
+ "story_poll": {
+  "q": "Your Döner limit?",
+  "a": "Max €7 🥙",
+  "b": "I'd pay €10"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE PRICE WAR",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "In twenty ten, a Döner in Berlin cost two eighty on average. Now? About eight.",
+   "show": "2010: a Döner in Berlin cost €2.80 on average. Now? About €8.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN DÖNER INDEX",
+    "lines": [
+     "€2.80 → €8",
+     "SAME DÖNER"
+    ],
+    "hot": [
+     "€8"
+    ],
+    "icon": "euro"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "move": "shake",
+   "photo": "File:A Berlin style Döner with a glass of beer on side.jpg",
+   "jump": true
+  },
+  {
+   "say": "Across Germany, the average Döner jumped forty-seven percent in four years. Wait for the price war.",
+   "show": "Across Germany, the average Döner jumped 47% in 4 years. Wait for the price war.",
+   "visual": {
+    "type": "list",
+    "kicker": "AVERAGE DÖNER",
+    "items": [
+     "BERLIN 2010: €2.80",
+     "GERMANY 2021: €4.85",
+     "GERMANY 2025: €7.11"
+    ],
+    "icons": [
+     "euro",
+     "euro",
+     "arrow_up"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:A Berlin style Döner with a glass of beer on side.jpg"
+  },
+  {
+   "say": "On Lieferando, the average Berlin Döner was eight euros three last year. Premium places ask twelve or more.",
+   "show": "On Lieferando, the average Berlin Döner was €8.03 last year. Premium places ask €12+.",
+   "visual": {
+    "type": "number",
+    "label": "BERLIN · LIEFERANDO 2025",
+    "value": "€8.03",
+    "count": {
+     "from": 3,
+     "to": 8,
+     "fmt": "€{:.0f}"
+    },
+    "sub": "premium: €12+",
+    "icon": "euro"
+   },
+   "pose": "point_up",
+   "emotion": "shock",
+   "move": "hop",
+   "photo": "File:A Berlin style Döner with a glass of beer on side.jpg"
+  },
+  {
+   "say": "But there's a price war. Quick guess: how cheap did some Döner get in Neukölln?",
+   "show": "But there's a price war. Guess: how cheap did some Döner get in Neukölln?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS THE PRICE",
+    "question": "Cheapest Döner in the price war?",
+    "options": [
+     "€3",
+     "€5.50",
+     "€7"
+    ],
+    "answer": 0
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:A Berlin style Döner with a glass of beer on side.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "Three euros! A price war in Neukölln brought some Döner back down to three to five euros.",
+   "show": "€3! A price war in Neukölln brought some Döner back to €3–5.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE PRICE WAR",
+    "title": "€3–5 AGAIN",
+    "sub": "some Imbiss in Neukölln",
+    "icon": "arrow_down"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "spin",
+   "photo": "File:A Berlin style Döner with a glass of beer on side.jpg",
+   "jump": true
+  },
+  {
+   "say": "So, what's the most you'd pay for a Döner? Follow Berlin in thirty!",
+   "show": "Most you'd pay for a Döner? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "YOUR DÖNER LIMIT:",
+    "line2": "€5, €8 OR €12?",
+    "bubble": "€2.80 IN 2010"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:A Berlin style Döner with a glass of beer on side.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Berlin Döner prices: €2.80 in 2010, about €8 now 🥙💶\n\nGermany-wide, the average Döner rose from €4.85 (2021) to €7.11 (2025), +47% (YouGov). On Lieferando the average Berlin Döner was €8.03 in 2025, up from €7.06. Premium places ask €12 or more.\n\nThe twist: a price war in Neukölln brought some Döner back to €3–5.\n\nWhat's the most you'd pay?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Doener",
+   "CostOfLiving",
+   "BerlinFood",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot shows how the Döner price rose from €2.80 in Berlin in 2010 to €7.11 on average in Germany in 2025 and €8.03 on Lieferando in Berlin, and mentions a price war in Neukölln with Döner at €3 to €5."
+ },
+ "sources": [
+  {
+   "name": "Berliner Zeitung – Preiskrieg in Neukölln (€3–5; 2010 average €2.80)",
+   "url": "https://berliner-zeitung.de/article/preiskrieg-in-neukoelln-wird-doener-endlich-wieder-billiger-10028318"
+  },
+  {
+   "name": "Berliner Zeitung / YouGov – €7.11 in 2025, +47% vs €4.85",
+   "url": "https://www.berliner-zeitung.de/article/preiskampf-in-der-hauptstadt-wird-der-doener-wieder-billiger-10023170"
+  },
+  {
+   "name": "tageskarte / Lieferando Döner-Index – Berlin €7.06 → €8.03",
+   "url": "https://www.tageskarte.io/gastronomie/detail/wo-es-die-guenstigsten-doener-gibt.html"
+  },
+  {
+   "name": "joyn/newstime – premium Döner €12+",
+   "url": "https://newstime.joyn.de/themen/panorama/trotz-hoher-preise-doener-bleibt-bei-kunden-beliebt-84895"
+  }
+ ]
+}

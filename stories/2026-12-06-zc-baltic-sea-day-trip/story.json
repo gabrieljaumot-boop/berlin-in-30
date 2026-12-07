@@ -1,0 +1,160 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "baltic-sea-day-trip",
+ "topic": "plans",
+ "series": "ONE STOP AWAY",
+ "seed": 132,
+ "send_to": "friend with a Deutschlandticket who misses the sea",
+ "pinned_comment": "Tip: in winter the sun sets around 16:00 up north too, so take an early train. Check the DB app for engineering works before you go. Sea or city this weekend?",
+ "story_poll": {
+  "q": "Baltic Sea in winter?",
+  "a": "Yes, let's go 🌊",
+  "b": "Too cold 🥶"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE LIGHTHOUSE",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "From Berlin to the beach for zero euros extra. If you already have a Deutschlandticket.",
+   "show": "Berlin to the beach for €0 extra. If you already have a Deutschlandticket.",
+   "visual": {
+    "type": "hook",
+    "sticker": "ONE STOP AWAY",
+    "lines": [
+     "BERLIN → BEACH",
+     "€0 EXTRA"
+    ],
+    "hot": [
+     "€0 EXTRA"
+    ],
+    "icon": "train"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "shake",
+   "photo": "File:Warnemünde, Leuchtturm vom Strand aus gesehen.jpg",
+   "jump": true
+  },
+  {
+   "say": "Take the RE5 from Berlin Hauptbahnhof to Rostock. Then the local S-Bahn to Warnemünde. Wait for the lighthouse.",
+   "show": "RE5 from Berlin Hauptbahnhof to Rostock. Then the local S-Bahn to Warnemünde. Wait for the lighthouse.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE ROUTE",
+    "title": "RE5 → ROSTOCK",
+    "sub": "then S-Bahn to Warnemünde",
+    "icon": "train"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Warnemünde, Leuchtturm vom Strand aus gesehen.jpg"
+  },
+  {
+   "say": "Quick guess: how long is the RE5 from Berlin to Rostock?",
+   "show": "Guess: how long is the RE5 from Berlin to Rostock?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Berlin → Rostock by RE5?",
+    "options": [
+     "~1.5 h",
+     "~2.5 h",
+     "~4.5 h"
+    ],
+    "answer": 1
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Leuchtturm Warnemünde vom Strand aus gesehen.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "About two and a half hours, no change. Both trains are local, so your Deutschlandticket covers everything.",
+   "show": "About 2.5 hours, no change. Both trains are local, so your Deutschlandticket covers it all.",
+   "visual": {
+    "type": "number",
+    "label": "BERLIN → ROSTOCK",
+    "value": "~2.5 H",
+    "count": {
+     "from": 5,
+     "to": 2,
+     "fmt": "{:,.0f}"
+    },
+    "sub": "regional train · Deutschlandticket OK",
+    "icon": "ticket"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Warnemünde, Leuchtturm vom Strand aus gesehen.jpg"
+  },
+  {
+   "say": "Then: a wide sandy beach, the old lighthouse and the Teepott, right by the station. The sea in winter, almost empty.",
+   "show": "Then: a wide sandy beach, the old lighthouse and the Teepott, near the station. Winter sea, almost empty.",
+   "visual": {
+    "type": "headline",
+    "kicker": "WARNEMÜNDE",
+    "title": "BEACH + LIGHTHOUSE",
+    "sub": "near the station",
+    "icon": "sun"
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "dance",
+   "photo": "File:Leuchtturm Warnemünde vom Strand aus gesehen.jpg",
+   "jump": true
+  },
+  {
+   "say": "So, Berlin this weekend, or the sea? Follow Berlin in thirty!",
+   "show": "Berlin or the sea this weekend? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "THIS WEEKEND:",
+    "line2": "BERLIN OR THE SEA?",
+    "bubble": "€0 EXTRA"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Warnemünde, Leuchtturm vom Strand aus gesehen.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Day trip from Berlin to the Baltic Sea with the Deutschlandticket 🌊🚆\n\nRE5 from Berlin Hauptbahnhof to Rostock (about 2.5 hours, no change), then the local S-Bahn to Warnemünde. Both are regional trains, so the Deutschlandticket covers the whole trip.\n\nWide sandy beach, old lighthouse and the Teepott, near the station.\n\nCheck the DB app for engineering works and go early: it gets dark around 16:00.\n\nBerlin or the sea this weekend?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Deutschlandticket",
+   "DayTrip",
+   "Warnemuende",
+   "BalticSea"
+  ],
+  "alt_text": "Animated Berlin bear mascot shows a day trip from Berlin to Warnemünde on the Baltic Sea: RE5 to Rostock in about 2.5 hours, then the S-Bahn, all covered by the Deutschlandticket, with the lighthouse and beach."
+ },
+ "sources": [
+  {
+   "name": "wetter.com – Mit dem 63-Euro-Ticket unterwegs (RE5 Berlin–Rostock ~2.5 h)",
+   "url": "https://ch.wetter.com/magazin/mit-dem-63-euro-ticket-unterwegs-diese-reiseziele-erreichst-du-von-berlin-hamburg-und-muenchen_aid_69b138b817021fabb50dda6d.html"
+  },
+  {
+   "name": "tip Berlin – Berlin → Ostsee mit dem Zug",
+   "url": "https://www.tip-berlin.de/ausfluege/berlin-ostsee-wege-strecken-zuege-entfernung-dauer/"
+  },
+  {
+   "name": "inside digital – Deutschlandticket an die Ostsee (Warnemünde beach near the station)",
+   "url": "https://www.inside-digital.de/ratgeber/deutschlandticket-ausflugsziele-in-norddeutschland/amp"
+  }
+ ]
+}

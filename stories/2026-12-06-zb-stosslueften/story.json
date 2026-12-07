@@ -1,0 +1,160 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "stosslueften",
+ "topic": "wtf",
+ "series": "WTF GERMANY",
+ "seed": 131,
+ "send_to": "flatmate who keeps the window tilted all day in winter",
+ "pinned_comment": "Bonus: a four-person home puts 6 to 12 litres of water into the air every day (cooking, showers, breathing). That's why Germans air so obsessively. Tilt or Stoßlüften?",
+ "story_poll": {
+  "q": "Your window in winter?",
+  "a": "Stoßlüften 💨",
+  "b": "Tilted all day"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE HEATING RULE",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "Minus five outside, and Germans open every window wide. On purpose.",
+   "show": "-5°C outside, and Germans open every window wide. On purpose.",
+   "visual": {
+    "type": "hook",
+    "sticker": "WTF GERMANY",
+    "lines": [
+     "WINDOWS OPEN",
+     "IN WINTER?!"
+    ],
+    "hot": [
+     "IN WINTER"
+    ],
+    "icon": "alert"
+   },
+   "pose": "surprised",
+   "emotion": "laugh",
+   "move": "shake",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg",
+   "jump": true
+  },
+  {
+   "say": "It's called Stoßlüften: windows fully open, a few minutes, several times a day. Wait for the heating rule.",
+   "show": "It's called Stoßlüften: windows fully open, a few minutes, several times a day. Wait for the heating rule.",
+   "visual": {
+    "type": "headline",
+    "kicker": "GERMAN HABIT",
+    "title": "STOSSLÜFTEN",
+    "sub": "wide open · short · often",
+    "icon": "arrow_up"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "Quick guess: in winter, how long should the windows stay open?",
+   "show": "Guess: in winter, how long should the windows stay open?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Winter airing: how long?",
+    "options": [
+     "3–5 min",
+     "30 min",
+     "2 hours"
+    ],
+    "answer": 0
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "Three to five minutes is enough when it's cold. Do it three or four times a day. A tilted window all day? Not enough, and it cools the walls.",
+   "show": "3–5 minutes is enough when it's cold, 3–4 times a day. A tilted window all day? Not enough.",
+   "visual": {
+    "type": "number",
+    "label": "WINTER AIRING",
+    "value": "3–5 MIN",
+    "count": {
+     "from": 30,
+     "to": 5,
+     "fmt": "{:,.0f}"
+    },
+    "sub": "3–4 times a day",
+    "icon": "bolt"
+   },
+   "pose": "point_up",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "The heating rule: turn the heating off while the windows are open. Why all this? Damp air means mould, and landlords notice.",
+   "show": "Heating rule: turn the heating off while the windows are open. Why? Damp air = mould.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE HEATING RULE",
+    "title": "HEATING OFF",
+    "sub": "while the windows are open",
+    "icon": "drop"
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "move": "spin",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg",
+   "jump": true
+  },
+  {
+   "say": "So, tilted all day, or Stoßlüften like a German? Follow Berlin in thirty!",
+   "show": "Tilted all day or Stoßlüften? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "TILTED ALL DAY",
+    "line2": "OR STOSSLÜFTEN?",
+    "bubble": "3–5 MIN"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Kastanienallee 77 (Berlin-Prenzlauer Berg).jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Why Germans in Berlin open the windows in winter: Stoßlüften explained 🪟❄️\n\nStoßlüften = windows fully open for a short time, several times a day. In cold weather 3–5 minutes is enough, 3–4 times a day. A window tilted all day doesn't exchange enough air. Turn the heating off while airing.\n\nWhy? Damp indoor air can cause mould.\n\nTilted all day or Stoßlüften?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "GermanCulture",
+   "Stosslueften",
+   "LivingInGermany",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains the German habit of Stoßlüften: opening windows wide for 3 to 5 minutes, 3 to 4 times a day in winter, turning the heating off while airing, to prevent mould."
+ },
+ "sources": [
+  {
+   "name": "Verbraucherzentrale – Heizen und Lüften (3–5 min in winter, 3–4 times a day)",
+   "url": "https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/heizen-und-lueften-so-gehts-richtig-10426"
+  },
+  {
+   "name": "Öko-Test – Richtig lüften im Winter (tilted not enough, 6–12 L/day, heating off)",
+   "url": "https://www.oekotest.de/bauen-wohnen/Richtig-lueften-im-Winter-So-vermeiden-Sie-Schimmel_11709_1.html"
+  },
+  {
+   "name": "ZDFheute – Richtig lüften",
+   "url": "https://www.zdfheute.de/ratgeber/richtig-lueften-raumklima-luftfeuchtigkeit-schimmel-heizung-100.html"
+  }
+ ]
+}

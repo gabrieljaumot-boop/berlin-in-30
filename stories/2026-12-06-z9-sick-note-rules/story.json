@@ -1,0 +1,179 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "sick-note-rules",
+ "topic": "rules",
+ "series": "BUREAUCRACY HACKS",
+ "seed": 129,
+ "send_to": "colleague who just started their first job in Germany and has the flu",
+ "pinned_comment": "Phone sick notes are only for mild illnesses and if the practice already knows you, for up to 5 calendar days. Your contract can say you need a note from day 1. Did you know you can get one by phone?",
+ "story_poll": {
+  "q": "Ever got a sick note by phone?",
+  "a": "Yes 📞",
+  "b": "Didn't know!"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE PHONE TRICK",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "Got the flu in Germany? You might not even need to leave your bed for a sick note.",
+   "show": "Got the flu in Germany? You might not even need to leave your bed for a sick note.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BUREAUCRACY HACKS",
+    "lines": [
+     "SICK?",
+     "STAY IN BED"
+    ],
+    "hot": [
+     "STAY IN BED"
+    ],
+    "icon": "alert"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "Rule one: tell your employer you're sick right away, before work if you can. Wait for the phone trick.",
+   "show": "Rule 1: tell your employer right away, before work if you can. Wait for the phone trick.",
+   "visual": {
+    "type": "headline",
+    "kicker": "RULE 1",
+    "title": "TELL WORK FIRST",
+    "sub": "right away · before your shift",
+    "icon": "alert"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide"
+  },
+  {
+   "say": "Quick guess: by law, from which day do you need a doctor's note?",
+   "show": "Guess: by law, from which day do you need a doctor's note?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Doctor's note needed by law from…",
+    "options": [
+     "Day 1",
+     "Day 2",
+     "Day 4"
+    ],
+    "answer": 2
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "pause": 2.0
+  },
+  {
+   "say": "Day four. But your employer can ask for it from day one. Check your contract.",
+   "show": "Day 4. But your employer can ask for it from day 1. Check your contract.",
+   "visual": {
+    "type": "number",
+    "label": "NOTE NEEDED FROM",
+    "value": "DAY 4",
+    "count": {
+     "from": 1,
+     "to": 4,
+     "fmt": "{:,.0f}"
+    },
+    "sub": "or day 1, if your employer asks",
+    "icon": "calendar"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "hop"
+  },
+  {
+   "say": "The phone trick: if your practice knows you and it's mild, the doctor can sign you off by phone for up to five days.",
+   "show": "Phone trick: if your practice knows you and it's mild, the doctor can sign you off by phone for up to 5 days.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BY PHONE",
+    "title": "UP TO 5 DAYS",
+    "sub": "mild illness · practice knows you",
+    "icon": "bolt"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "spin",
+   "jump": true
+  },
+  {
+   "say": "And no paper to send: with public insurance, your employer gets the note electronically. The government wants to end phone notes, but it's not law yet.",
+   "show": "No paper to send: with public insurance, your employer gets it electronically. The government plans to end phone notes, but it's not law yet.",
+   "visual": {
+    "type": "list",
+    "kicker": "GOOD TO KNOW",
+    "items": [
+     "NO PAPER TO SEND",
+     "EMPLOYER GETS IT ONLINE",
+     "PHONE NOTES: STILL OK"
+    ],
+    "icons": [
+     "arrow_up",
+     "bolt",
+     "calendar"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance"
+  },
+  {
+   "say": "So, phone call, or waiting room? Follow Berlin in thirty!",
+   "show": "Phone call or waiting room? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "SICK NOTE:",
+    "line2": "PHONE OR WAITING ROOM?",
+    "bubble": "UP TO 5 DAYS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Sick in Berlin? Germany's sick note rules explained 🤒📞\n\n1. Tell your employer right away.\n2. By law you need a doctor's note from day 4, but your employer can ask for it from day 1.\n3. Mild illness and your practice knows you? The doctor can sign you off by phone for up to 5 days.\n4. With public health insurance there's no paper to send: your employer gets it electronically.\n\nThe federal government plans to end phone sick notes, but it is not law yet.\n\nPhone call or waiting room?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "WorkingInGermany",
+   "ExpatsInBerlin",
+   "GermanBureaucracy",
+   "SickNote"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains German sick note rules: tell your employer right away, a doctor's note is needed from day 4 or from day 1 if the employer asks, phone sick notes for up to five days for mild illness, and no paper to send."
+ },
+ "sources": [
+  {
+   "name": "Stuttgarter Zeitung – Telefonische Krankschreibung bleibt vorerst (bis zu 5 Tage)",
+   "url": "https://www.stuttgarter-zeitung.de/wirtschaft/neue-regeln-fuer-krankmeldung-wann-wird-die-telefonische-krankschreibung-abgeschafft-79396606.html"
+  },
+  {
+   "name": "stellenmarkt.de – Attest ab Tag 4, Arbeitgeber darf ab Tag 1 verlangen",
+   "url": "https://www.stellenmarkt.de/karrieremagazin/krankmeldung-erschwert-worauf-du-als-arbeitnehmer-jetzt-achten-musst"
+  },
+  {
+   "name": "ingenieur.de – Krankmeldung 2026 (§ 5 EFZG: unverzüglich)",
+   "url": "https://www.ingenieur.de/karriere/arbeitsrecht/krankmeldung-darauf-muessen-sie-ab-jetzt-unbedingt-achten/"
+  },
+  {
+   "name": "Volksstimme/dpa – Arbeitgeber ruft eAU ab",
+   "url": "https://www.volksstimme.de/leben/job-und-bildung/krankschreibung-ab-tag-eins-muss-ich-sofort-zum-arzt-4279243"
+  }
+ ]
+}

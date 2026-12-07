@@ -10,9 +10,9 @@
  "send_to": "friend who just moved to Berlin and only knows textbook German",
  "pinned_comment": "Bonus: 'Dit is Berlin' = 'That's Berlin' (what locals say when something absurd happens). Which word did you hear first?",
  "story_poll": {
-  "q": "Heard Berlinerisch yet?",
-  "a": "Icke 😎",
-  "b": "Wat?"
+  "q": "Met the Berliner Schnauze yet?",
+  "a": "Every day 😅",
+  "b": "Not yet"
  },
  "teaser": {
   "text": "WAIT FOR NUMBER ONE",
@@ -20,17 +20,13 @@
   "to": 5
  },
  "german": [
-  "Icke",
-  "Dit",
   "Keule",
   "Stulle",
-  "Schrippe",
   "Kiez",
   "JWD",
   "janz weit draußen",
-  "Brötchen",
   "Na, alte Keule",
-  "wat"
+  "Berliner Schnauze"
  ],
  "scenes": [
   {
@@ -70,19 +66,19 @@
    "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg"
   },
   {
-   "say": "Number four: Schrippe. In the rest of Germany it's a Brötchen. In Berlin, ask for a Schrippe.",
-   "show": "Number 4: Schrippe = bread roll (Brötchen everywhere else).",
+   "say": "Number four: Stulle. A slice of bread with something on it. Your lunch, Berlin style.",
+   "show": "Number 4: Stulle = a slice of bread with something on it. Lunch, Berlin style.",
    "visual": {
     "type": "rank",
     "n": 4,
     "of": 5,
-    "title": "SCHRIPPE",
-    "sub": "bread roll"
+    "title": "STULLE",
+    "sub": "slice of bread · sandwich"
    },
    "pose": "point_up",
    "emotion": "think",
    "move": "slide",
-   "photo": "File:Korb mit Brötchen.JPG"
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg"
   },
   {
    "say": "Number three: Keule. Mate, buddy. Na, alte Keule? Hey, old buddy!",
@@ -100,14 +96,14 @@
    "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 08.jpg"
   },
   {
-   "say": "Number two: Icke, dit, wat. That's I, that, what, the Berlin way.",
-   "show": "Number 2: Icke, dit, wat = ich, das, was (I, that, what).",
+   "say": "Number two: Berliner Schnauze. Berlin's blunt, dry way of talking. It sounds rude, but it's usually friendly.",
+   "show": "Number 2: Berliner Schnauze = Berlin's blunt, dry way of talking. Sounds rude, usually friendly.",
    "visual": {
     "type": "rank",
     "n": 2,
     "of": 5,
-    "title": "ICKE · DIT · WAT",
-    "sub": "= ich · das · was"
+    "title": "BERLINER SCHNAUZE",
+    "sub": "blunt Berlin talk · means no harm"
    },
    "pose": "shrug",
    "emotion": "wink",
@@ -137,7 +133,7 @@
     "type": "cta",
     "line1": "YOUR FLAT:",
     "line2": "KIEZ OR JWD?",
-    "bubble": "ICKE!"
+    "bubble": "JWD!"
    },
    "pose": "point_down",
    "emotion": "wink",
@@ -151,7 +147,7 @@
   }
  ],
  "caption": {
-  "text": "Berlin slang (Berlinerisch) your German course won't teach you 🐻🗣️\n\n5. Kiez = your neighbourhood\n4. Schrippe = bread roll (Brötchen)\n3. Keule = mate, buddy\n2. Icke, dit, wat = ich, das, was\n1. JWD = janz weit draußen = really far out\n\nIs your flat in the Kiez or JWD?\n\nFollow @berlinin30 for daily Berlin news.",
+  "text": "Berlin slang (Berlinerisch) your German course won't teach you 🐻🗣️\n\n5. Kiez = your neighbourhood\n4. Stulle = a slice of bread with something on it\n3. Keule = mate, buddy\n2. Berliner Schnauze = Berlin's blunt, dry way of talking\n1. JWD = janz weit draußen = really far out\n\nIs your flat in the Kiez or JWD?\n\nFollow @berlinin30 for daily Berlin news.",
   "hashtags": [
    "Berlin",
    "Berlinerisch",
@@ -159,7 +155,7 @@
    "SurvivalGerman",
    "ExpatsInBerlin"
   ],
-  "alt_text": "Animated Berlin bear mascot counts down five Berlin dialect words: Kiez, Schrippe, Keule, Icke dit wat, and JWD, which means really far out."
+  "alt_text": "Animated Berlin bear mascot counts down five Berlin dialect words: Kiez, Stulle, Keule, Berliner Schnauze, and JWD, which means really far out."
  },
  "sources": [
   {

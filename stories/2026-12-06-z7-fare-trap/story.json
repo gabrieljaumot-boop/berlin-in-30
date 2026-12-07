@@ -1,0 +1,185 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "fare-trap",
+ "topic": "rules",
+ "seed": 127,
+ "send_to": "flatmate who always buys the ticket in the app once the train has left",
+ "pinned_comment": "Good to know: the €60 isn't a court fine, it's a contract penalty under the VBB fare rules, payable within 14 days. If you think it's unfair (e.g. the machine was broken), you can object in writing. Do you buy your ticket before or after boarding?",
+ "story_poll": {
+  "q": "Ever been checked by Kontrolleure?",
+  "a": "Yes 😬",
+  "b": "Never"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE APP TRAP",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "Paid four euros for your ticket. Still got a sixty euro penalty. Here's how.",
+   "show": "Paid €4 for your ticket. Still got a €60 penalty. Here's how.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN TICKET WARNING",
+    "lines": [
+     "€4 TICKET",
+     "€60 PENALTY"
+    ],
+    "hot": [
+     "€60"
+    ],
+    "icon": "ticket"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg",
+   "jump": true
+  },
+  {
+   "say": "No valid ticket at a check means sixty euros, to pay within fourteen days. Wait for the app trap.",
+   "show": "No valid ticket at a check = €60, to pay within 14 days. Wait for the app trap.",
+   "visual": {
+    "type": "headline",
+    "kicker": "TICKET CHECK",
+    "title": "€60 · 14 DAYS",
+    "sub": "no valid ticket",
+    "icon": "euro"
+   },
+   "pose": "explain",
+   "emotion": "angry",
+   "move": "slide",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg"
+  },
+  {
+   "say": "Trap one: a paper ticket you didn't validate when you started your trip counts as no ticket.",
+   "show": "Trap 1: a paper ticket not validated when you start your trip = no ticket.",
+   "visual": {
+    "type": "headline",
+    "kicker": "TRAP 1",
+    "title": "VALIDATE IT",
+    "sub": "unstamped paper ticket = €60",
+    "icon": "alert"
+   },
+   "pose": "point_up",
+   "emotion": "worried",
+   "move": "hop",
+   "photo": "File:EIII-U-Bahn-Zug im U-Bahnhof Berlin Biesdorf-Süd.jpg"
+  },
+  {
+   "say": "Trap two. You buy the ticket in the app when the inspectors get on. Is it valid?",
+   "show": "Trap 2: you buy the ticket in the app when the inspectors get on. Valid?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "App ticket bought as inspectors board?",
+    "options": [
+     "Valid at once",
+     "Not valid yet",
+     "Half price"
+    ],
+    "answer": 1
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:EIII-U-Bahn-Zug im U-Bahnhof Berlin Biesdorf-Süd.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "Not yet! An app ticket only becomes valid about a minute after you pay. Buy it before you get on.",
+   "show": "Not yet! An app ticket only becomes valid about a minute after you pay. Buy it before you board.",
+   "visual": {
+    "type": "number",
+    "label": "APP TICKET VALID AFTER",
+    "value": "~1 MIN",
+    "count": {
+     "from": 0,
+     "to": 1,
+     "fmt": "{:,.0f}"
+    },
+    "sub": "buy before you board",
+    "icon": "bolt"
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "move": "spin",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg",
+   "jump": true
+  },
+  {
+   "say": "And forgot your personal subscription card? Show it to the BVG later, and you pay only a small fee, not sixty.",
+   "show": "Forgot your personal subscription card? Show it to the BVG later: small fee, not €60.",
+   "visual": {
+    "type": "list",
+    "kicker": "FORGOT YOUR CARD?",
+    "items": [
+     "PERSONAL SUBSCRIPTION",
+     "SHOW IT LATER",
+     "SMALL FEE, NOT €60"
+    ],
+    "icons": [
+     "ticket",
+     "calendar",
+     "euro"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg"
+  },
+  {
+   "say": "So: do you buy your ticket before, or after you get on? Follow Berlin in thirty!",
+   "show": "Before or after you get on? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "APP TICKET:",
+    "line2": "BEFORE OR AFTER?",
+    "bubble": "BUY BEFORE!"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Berlin U-Bahnhof Görlitzer Bahnhof 04.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Berlin BVG ticket traps: €4 ticket, €60 penalty 🚇⚠️\n\nNo valid ticket at a check = €60 (erhöhtes Beförderungsentgelt), payable within 14 days.\nTrap 1: a paper ticket you didn't validate at the start of your trip counts as no ticket.\nTrap 2: an app ticket only becomes valid about a minute after you pay. Buy it before you board.\nForgot your personal subscription card? Show it later and you only pay a small fee.\n\nDo you buy your ticket before or after you get on?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "BVG",
+   "UBahn",
+   "PublicTransport",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains the €60 penalty for riding without a valid ticket in Berlin, warns that unvalidated paper tickets and app tickets bought at the last second don't count, and that a forgotten personal subscription card can be shown later for a small fee."
+ },
+ "sources": [
+  {
+   "name": "S-Bahn Berlin – Ticket control (€60 within 14 days, validate immediately)",
+   "url": "https://sbahn.berlin/en/tickets/the-vbb-fare-explained/ticket-control/"
+  },
+  {
+   "name": "Berliner Kurier – BVG-App: 60-Sekunden-Falle (18.08.2026)",
+   "url": "https://www.berliner-kurier.de/berlin/bvg-app-60-sekunden-falle-ticket-bezahlt-trotzdem-strafe-li.10299200"
+  },
+  {
+   "name": "Verbraucherzentrale – Unfreiwillige Schwarzfahrer (forgotten subscription: small fee)",
+   "url": "https://www.verbraucherzentrale.de/wissen/reise-mobilitaet/unterwegs-sein/unfreiwillige-schwarzfahrer-auch-mit-falschem-ticket-kanns-teuer-werden-10421"
+  },
+  {
+   "name": "BVG – Fahren ohne Fahrausweis",
+   "url": "https://www.bvg.de/de/abos-und-tickets/ticketkontrolle"
+  }
+ ]
+}

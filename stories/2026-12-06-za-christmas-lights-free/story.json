@@ -1,0 +1,182 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "christmas-lights-free",
+ "topic": "money",
+ "series": "TOURIST vs LOCAL",
+ "seed": 130,
+ "send_to": "partner or date looking for a cheap Christmas evening plan",
+ "pinned_comment": "Christmas Garden (Botanischer Garten): from €16.90 for adults, until 10 January 2027. Ku'damm and Tauentzienstraße lights: free, until 6 January 2027. Walk from Halensee to the KaDeWe. Lights or Garden?",
+ "story_poll": {
+  "q": "Christmas lights walk?",
+  "a": "Ku'damm, free ✨",
+  "b": "Christmas Garden 🎟️"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE FREE ROUTE",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "Tourists pay sixteen ninety to walk under Christmas lights. Locals pay zero.",
+   "show": "Tourists pay €16.90 to walk under Christmas lights. Locals pay €0.",
+   "visual": {
+    "type": "hook",
+    "sticker": "TOURIST vs LOCAL",
+    "lines": [
+     "€16.90 vs €0",
+     "SAME LIGHTS"
+    ],
+    "hot": [
+     "€0"
+    ],
+    "icon": "euro"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "move": "shake",
+   "photo": "File:Kurfürstendamm Berlin-Charlottenburg with Christmas illumination at night 2025-12-12 15.jpg",
+   "jump": true
+  },
+  {
+   "say": "The tourist books the Christmas Garden in the Botanischer Garten. The local walks the Kurfürstendamm. Wait for the free route.",
+   "show": "Tourist: Christmas Garden in the Botanischer Garten. Local: the Kurfürstendamm. Wait for the free route.",
+   "visual": {
+    "type": "versus",
+    "kicker": "CHRISTMAS LIGHTS",
+    "left": {
+     "label": "CHRISTMAS GARDEN",
+     "value": "€16.90"
+    },
+    "right": {
+     "label": "KU'DAMM",
+     "value": "€0"
+    },
+    "change": "-100%",
+    "change_color": "green"
+   },
+   "pose": "shrug",
+   "emotion": "laugh",
+   "move": "slide",
+   "photo": "File:Kurfürstendamm Berlin-Charlottenburg with Christmas illumination at night 2025-12-12 15.jpg"
+  },
+  {
+   "say": "Quick guess: until when are the Kurfürstendamm lights on?",
+   "show": "Guess: until when are the Ku'damm lights on?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Ku'damm lights on until…",
+    "options": [
+     "24 Dec",
+     "31 Dec",
+     "6 Jan"
+    ],
+    "answer": 2
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Kurfürstendamm Berlin-Charlottenburg with Christmas illumination at night 2025-12-12 15.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "Until the sixth of January! The free route: Kurfürstendamm and Tauentzienstraße. Walk from Halensee to the KaDeWe.",
+   "show": "Until 6 January! Free route: Kurfürstendamm + Tauentzienstraße. Walk from Halensee to the KaDeWe.",
+   "visual": {
+    "type": "map",
+    "kicker": "FREE LIGHTS WALK",
+    "pins": [
+     {
+      "lat": 52.4978,
+      "lon": 13.29,
+      "label": "Halensee",
+      "color": "green"
+     },
+     {
+      "lat": 52.5015,
+      "lon": 13.3411,
+      "label": "KaDeWe",
+      "color": "green"
+     },
+     {
+      "lat": 52.4553,
+      "lon": 13.3027,
+      "label": "Christmas Garden €16.90",
+      "color": "red"
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "hop"
+  },
+  {
+   "say": "Organisers call it one of the longest Christmas light streets in Europe. Bring a Glühwein, and it's still cheaper.",
+   "show": "Organisers call it one of Europe's longest Christmas light streets. Add a Glühwein: still cheaper.",
+   "visual": {
+    "type": "headline",
+    "kicker": "KU'DAMM LIGHTS",
+    "title": "FREE TILL 6 JAN",
+    "sub": "Halensee → KaDeWe",
+    "icon": "star"
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "dance",
+   "photo": "File:Kurfürstendamm Berlin-Charlottenburg with Christmas illumination at night 2025-12-12 15.jpg",
+   "jump": true
+  },
+  {
+   "say": "So, sixteen ninety, or zero with the locals? Follow Berlin in thirty!",
+   "show": "€16.90 or €0 with locals? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "€16.90 OR €0?",
+    "line2": "WHERE DO YOU WALK?",
+    "bubble": "KU'DAMM · €0"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Kurfürstendamm Berlin-Charlottenburg with Christmas illumination at night 2025-12-12 15.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Free Christmas lights in Berlin vs €16.90 ✨💶\n\nChristmas Garden in the Botanischer Garten: tickets from €16.90 (adults), until 10 January 2027.\nKurfürstendamm and Tauentzienstraße Christmas lights: free, until 6 January 2027. Walk from Halensee to the KaDeWe.\n\n€16.90 or €0 with the locals?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "ChristmasLights",
+   "Kudamm",
+   "FreeBerlin",
+   "BerlinChristmas"
+  ],
+  "alt_text": "Animated Berlin bear mascot compares the Christmas Garden in Berlin's Botanical Garden, from €16.90, with the free Christmas lights on Kurfürstendamm and Tauentzienstraße, shown on a map from Halensee to the KaDeWe."
+ },
+ "sources": [
+  {
+   "name": "visitBerlin – Christmas Garden Berlin 2026 tickets (from €16.90)",
+   "url": "https://www.visitberlin.de/en/link-teaser/christmas-garden"
+  },
+  {
+   "name": "berlin.de – Christmas Lights on Kurfürstendamm (24 Nov 2026 – 6 Jan 2027, free)",
+   "url": "https://www.berlin.de/en/events/christmas/"
+  },
+  {
+   "name": "berlin.de – Weihnachtsspaziergang Halensee → KaDeWe",
+   "url": "https://www.berlin.de/tourismus/touren/6382715-956960-weihnachtsspaziergaenge-durch-berlin-mit.html"
+  },
+  {
+   "name": "BERLINboxx – Kurfürstendamm, one of Europe's longest light displays",
+   "url": "https://berlinboxx.de/assets/pdf/nachrichten/city-west-im-glanz-der-kurfuerstendamm-strahlt-berlin-in-die-weihnachtszeit.pdf"
+  }
+ ]
+}

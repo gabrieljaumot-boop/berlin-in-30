@@ -1,0 +1,170 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "moving-out-notice",
+ "topic": "housing",
+ "series": "BUREAUCRACY HACKS",
+ "seed": 135,
+ "send_to": "friend who's about to move out and wants to cancel the lease by email",
+ "pinned_comment": "Example: your signed letter arrives by the 3rd working day of January → the lease ends on 31 March. One day late → 30 April. Keep proof it arrived (registered letter or a witness). Have you ever cancelled by email?",
+ "story_poll": {
+  "q": "Moving out soon?",
+  "a": "Yes 📦",
+  "b": "Staying put"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE EMAIL TRAP",
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "Moving out of your Berlin flat? Cancel it the wrong way and you keep paying rent.",
+   "show": "Moving out of your Berlin flat? Cancel it the wrong way and you keep paying rent.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BUREAUCRACY HACKS",
+    "lines": [
+     "MOVING OUT?",
+     "3 MONTHS"
+    ],
+    "hot": [
+     "3 MONTHS"
+    ],
+    "icon": "house"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg",
+   "jump": true
+  },
+  {
+   "say": "As a tenant, your notice period is three months. No matter how long you've lived there. Wait for the email trap.",
+   "show": "As a tenant, your notice period is 3 months, no matter how long you've lived there. Wait for the email trap.",
+   "visual": {
+    "type": "headline",
+    "kicker": "TENANT NOTICE",
+    "title": "3 MONTHS",
+    "sub": "however long you've lived there",
+    "icon": "calendar"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "Quick guess: can you cancel your lease by email?",
+   "show": "Guess: can you cancel your lease by email?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Cancel your lease by email?",
+    "options": [
+     "Yes",
+     "No",
+     "If the landlord replies"
+    ],
+    "answer": 1
+   },
+   "pose": "shrug",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "No! Email, fax or WhatsApp don't count, even if the landlord replies. It has to be a letter with your own signature. Everyone on the contract signs.",
+   "show": "No! Email, fax, WhatsApp don't count, even if the landlord replies. Signed letter only. Everyone on the contract signs.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE EMAIL TRAP",
+    "title": "SIGNED LETTER ONLY",
+    "sub": "email · WhatsApp = invalid",
+    "icon": "alert"
+   },
+   "pose": "worried",
+   "emotion": "angry",
+   "move": "hop",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg",
+   "jump": true
+  },
+  {
+   "say": "The timing trick: the letter must arrive by the third working day of a month. Then that month counts. Arrives by the third of January? You're out on the thirty-first of March.",
+   "show": "Timing trick: the letter must arrive by the 3rd working day of a month. Then that month counts. Early January → out on 31 March.",
+   "visual": {
+    "type": "list",
+    "kicker": "THE TIMING TRICK",
+    "items": [
+     "ARRIVES BY 3RD WORKING DAY",
+     "EARLY JANUARY → 31 MARCH",
+     "KEEP PROOF IT ARRIVED"
+    ],
+    "icons": [
+     "calendar",
+     "house",
+     "ticket"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "dance",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg"
+  },
+  {
+   "say": "So, did you know email doesn't count? Follow Berlin in thirty!",
+   "show": "Did you know email doesn't count? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "CANCEL BY EMAIL?",
+    "line2": "DOESN'T COUNT!",
+    "bubble": "SIGNED LETTER"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Prenzlauer Allee 25 (Berlin-Prenzlauer Berg).jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Moving out in Berlin: how to cancel your rental contract 📦🏠\n\nTenants have a 3-month notice period, no matter how long they've lived in the flat. The notice must be a letter with your handwritten signature (all tenants on the contract sign). Email, fax or WhatsApp are not valid, even if the landlord replies.\n\nTiming: if the letter arrives by the 3rd working day of a month, that month counts. Arrives early January → the lease ends on 31 March. Keep proof it arrived.\n\nDid you know email doesn't count?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFlat",
+   "RentingInGermany",
+   "GermanBureaucracy",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains how to cancel a rental contract in Germany: three months' notice for tenants, a signed letter only (no email or WhatsApp), and the letter must arrive by the third working day of the month."
+ },
+ "sources": [
+  {
+   "name": "§ 573c BGB – Fristen der ordentlichen Kündigung (3rd working day)",
+   "url": "https://www.gesetze-im-internet.de/bgb/__573c.html"
+  },
+  {
+   "name": "§ 568 BGB – Kündigung bedarf der schriftlichen Form",
+   "url": "https://www.gesetze-im-internet.de/bgb/__568.html"
+  },
+  {
+   "name": "ImmoScout24 – Kündigungsfristen (3 months, email/fax invalid)",
+   "url": "https://www.immobilienscout24.de/wissen/mieten/kuendigungsfristen.html"
+  },
+  {
+   "name": "anwaltonline – email/WhatsApp invalid even if landlord replies",
+   "url": "https://www.anwaltonline.com/mietrecht/tipps/2190/newsletter/abonnieren"
+  },
+  {
+   "name": "Stadt München – all parties must sign",
+   "url": "https://stadt.muenchen.de/dam/Home/Stadtverwaltung/Sozialreferat/wohnungsamt/Mietberatung/LHM-Infoblatt-Ordentliche-Kuendigung.pdf"
+  }
+ ]
+}
