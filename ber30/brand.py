@@ -212,3 +212,29 @@ def teaser(img, s, cx, cy, hot, t, scale=1.0):
     d.polygon([(cx0 - 5, cy0 - 8), (cx0 - 5, cy0 + 8), (cx0 + 8, cy0)], fill=NAVY + (255,))
     lay.alpha_composite(tl, (66, 13))
     paste(img, lay, cx, cy, scale=scale)
+
+_CARD = {}
+def _card_img(photo, cw, ch):
+    k_ = (id(photo), cw, ch)
+    if k_ not in _CARD:
+        k = max(cw * 1.12 / photo.width, ch * 1.12 / photo.height)
+        _CARD[k_] = photo.resize((int(photo.width * k) + 1, int(photo.height * k) + 1), Image.LANCZOS)
+    return _CARD[k_]
+
+def photo_card(img, photo, cx, cy, lt, dur, rot=3, inst=False, cw=620, ch=360):
+    """The scene's real photo, sharp, in a white-framed card with a soft shadow; slow zoom inside, pops in."""
+    big = _card_img(photo, cw, ch); u = clamp(lt / max(dur, 0.1)); z = 1.0 + 0.10 * u
+    sw, sh = big.width / (1.12 * z), big.height / (1.12 * z)            # source window keeps the card's aspect
+    sw, sh = (sw, sw * ch / cw) if sw * ch / cw <= big.height else (sh * cw / ch, sh)
+    x0 = (big.width - sw) / 2 + (big.width - sw) * 0.3 * (u - 0.5); y0 = (big.height - sh) / 2
+    pic = big.resize((cw, ch), Image.BICUBIC, box=(x0, y0, x0 + sw, y0 + sh)).convert("RGBA")
+    m = Image.new("L", (cw, ch), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, cw - 1, ch - 1), radius=22, fill=255); pic.putalpha(m)
+    b = 12; card = Image.new("RGBA", (cw + 2 * b, ch + 2 * b), (0, 0, 0, 0))
+    ImageDraw.Draw(card).rounded_rectangle((0, 0, cw + 2 * b - 1, ch + 2 * b - 1), radius=30, fill=(255, 255, 255, 255))
+    card.alpha_composite(pic, (b, b))
+    sh_ = Image.new("RGBA", (card.width + 80, card.height + 80), (0, 0, 0, 0))
+    ImageDraw.Draw(sh_).rounded_rectangle((40, 52, card.width + 40, card.height + 52), radius=34, fill=(0, 0, 0, 150))
+    sh_ = sh_.filter(ImageFilter.GaussianBlur(18))
+    p = 1 if inst else ease_back(prog(lt, 0.35, 0.45))
+    if p <= 0.01: return
+    paste(img, sh_, cx, cy + 10, scale=p, rot=rot); paste(img, card, cx, cy, scale=p, rot=rot)

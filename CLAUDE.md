@@ -132,6 +132,21 @@ Keep pins <=4, check a full-size frame of the map scene (labels must not cover p
 - Labels sit right next to their own marker and never closer to another marker (no more ambiguous labels).
 Known gap: parks and lakes in `geo/berlin.json` are coarse (Wannsee/Müggelsee are rough shapes): replace with an OSM extract when available.
 
+## Real images in every reel (Gabriel's rule, 7 Dec 2026 — not optional)
+- **Every scene of every reel has a real photo** (`"photo"` on every scene, map scenes included: it sits blurred behind the map).
+  The branded skyline background is only an emergency fallback; a reel without real images is not finished and must not be delivered as final.
+- On headline / number / icon_text scenes the photo is also shown sharp as a framed **photo card** in front of a blurred copy
+  (automatic; `"card": false` on a scene or story-level `"cards": false` to switch off). Pick photos that read at card size: one clear subject.
+- **Cloud sessions cannot reach Wikimedia.** Route: the **photo bot** (`.github/workflows/photos.yml`, GitHub Actions):
+  1. Searching: write `photo-requests/<date>-<slug>.txt` (one Commons search query per line), commit + push. The bot answers within ~2–4 min with
+     `assets/photo-search/<date>-<slug>/sheet_<k>.jpg` (numbered contact sheet per query) + `results_<k>.json` (exact titles, licences, authors).
+     `git pull`, Read the sheets, pick titles (only `ok: true` licences).
+  2. Downloading: put the chosen `"photo": "File:..."` titles in story.json, commit + push. The bot downloads every story photo into
+     `assets/photos/` (image + credit JSON). `git pull`, then build: `photos.get()` reads `assets/photos/` first.
+  3. Open the downloaded images (Read `assets/photos/<file>.jpg`) and check each shows exactly what its scene says.
+  Where Wikimedia is reachable (a laptop), `python -m ber30.photos search/get` works directly and also fills `assets/photos/`.
+- If the bot cannot deliver, tell Gabriel which scenes lack photos instead of delivering a photo-less reel as final.
+
 ## Rules Skip added (7 Dec 2026)
 - **Respect cultures**: describe food and traditions for what they are; never reduce them to a comparison (a Chilean completo is NOT "a hot dog").
 - **Food series BEST OF BERLIN** (top N restaurants of one cuisine): country flags in the first seconds (`flag_*` icon + hook `flags`), honest count

@@ -39,6 +39,7 @@ class Backgrounds:
             x0 = int((im.width - BW) * fx); y0 = (im.height - BH) // 2
             im = im.crop((x0, y0, x0 + BW, y0 + BH))
             if k > 1.8: im = im.filter(ImageFilter.GaussianBlur(min(4, (k - 1.8) * 3)))   # hide upscaling
+            if sc.get("_card"): im = im.filter(ImageFilter.GaussianBlur(14))      # the sharp copy is on the card in front
             a = np.asarray(im).astype(np.float32)
             yy = np.linspace(0, 1, BH)[:, None, None]
             dark = self.dim + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.35 * np.clip((yy - 0.6) / 0.4, 0, 1)
@@ -48,6 +49,10 @@ class Backgrounds:
             acc = getattr(self, "accent", None)
             im = brand.brand_bg(i, tuple(acc), BW, BH, i not in getattr(self, "floor_scenes", ())) if acc else gradient_bg(i).resize((BW, BH))
         self.cache[i] = im; return im
+    def photo(self, i):
+        k = ("p", i)
+        if k not in self.cache: self.cache[k] = Image.open(self.scenes[i]["photo_path"]).convert("RGB")
+        return self.cache[k]
     def at(self, i, lt, dur):
         base = self.base(i); u = clamp(lt / max(dur, 0.1))
         zz = getattr(self, 'zoom', 0.1); z = 1.0 + zz * (1 - u) if i % 2 == 0 else 1.0 + zz * u
@@ -173,7 +178,7 @@ class Mascot:
         spots[0] = cx0
         if k == 1 and abs(spots[1] - cx0) < 120: spots[1] = 330 if cx0 > 540 else 720
         if k > 0: size, crot, cyo = 250, 0, 0
-        if k > 0 and sc["visual"]["type"] == "map": size = 205              # map scenes: smaller Bärli, the map gets the room
+        if k > 0 and (sc["visual"]["type"] == "map" or sc.get("_card")): size = 205   # map / photo-card scenes: smaller Bärli, the picture gets the room
         last = len(self.starts) - 1
         if self.story["scenes"][last]["visual"]["type"] == "cta":
             spots[last % len(spots)] = 720            # ending: Panot right of centre, logo tile lands on the left
@@ -200,7 +205,8 @@ class Mascot:
         if move == "shake": xpos += 9 * math.sin(t * 55) * (lt < 0.9)
         peek = (1 - ease_back(prog(lt, 0.0, 0.5))) * 520 if move == "peek" else 0
         rot += crot
-        low = {"guess": 190, "list": 120, "versus": 70, "map": 200, "rank": 70, "bars": 180}.get(sc["visual"]["type"], 0)   # dense templates: Panot steps down
+        low = {"guess": 190, "list": 120, "versus": 70, "map": 200, "rank": 70, "bars": 180}.get(sc["visual"]["type"], 0)
+        if sc.get("_card"): low = 200   # dense templates: Panot steps down
         px, py = xpos + sway * (size == 250), 1250 + cyo + 5 * math.sin(t * 3.2) - 90 * max(jump, hop * 0.8) - bounce + peek + low
         emofx.speed_lines(img, px, py - 40, 1 if cur > prev else -1, hop)
         paste(img, lay, px, py, rot=rot)
@@ -219,6 +225,10 @@ class Renderer:
         n_ = len(story["scenes"]); fm = story.get("floor", "ends")
         self.floor_scenes = set(range(n_)) if fm == "all" else {0, n_ - 1} if fm == "ends" else set()
         self.bg.accent = brand.topic(story)[0]; self.bg.floor_scenes = self.floor_scenes
+        CARD_OK = {"headline": lambda v: not v.get("stamp"), "number": lambda v: not v.get("after"), "icon_text": lambda v: not v.get("progress")}
+        for k_, sc_ in enumerate(story["scenes"]):
+            ok_ = sc_.get("photo_path") and k_ > 0 and sc_["visual"]["type"] in CARD_OK and CARD_OK[sc_["visual"]["type"]](sc_["visual"])
+            sc_["_card"] = bool(ok_ and sc_.get("card", story.get("cards", True)))
         from .sfx import events_for
         self.punches = [t0 for t0, n in events_for(story, self.starts, self.ends) if n in ("pop", "thud", "cash")]
         self.mascot = Mascot(story, self.starts, self.ends, vo_path)
@@ -261,9 +271,14 @@ class Renderer:
                 img.alpha_composite(brand.skyline(tuple(self.tcol)), (0, 1330 - brand.SKY_H))
             brand.draw_floor(img, self.tcol)
         hl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); self.header(hl, t, i); img.alpha_composite(hl)
-        vis = self.story["scenes"][i]["visual"]
+        sc = self.story["scenes"][i]; vis = sc["visual"]
         sl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
+        if sc.get("_card"):                                        # real photo as a framed card where the icon would be
+            vis = dict(vis); vis.pop("icon", None)
+            TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
+            brand.photo_card(sl, self.bg.photo(i), W / 2, 1135 if vis["type"] == "number" else 1105, lt, e - s, rot=(-3 if i % 2 else 3), inst=(i == 0))
+        else:
+            TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
         sl = sl.resize((int(W * GS), int(H * GS)), Image.BILINEAR)
         tz = self.story.get("teaser"); tz_on = bool(tz and tz.get("from", 1) <= i <= tz.get("to", 99)) and not getattr(self, "_still", False)
         img.alpha_composite(sl, (int((W - W * GS) / 2), GOY + (55 if tz_on else 0)))

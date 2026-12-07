@@ -84,13 +84,45 @@ def contact_sheet(results, out):
             im = Image.open(io.BytesIO(_get(r["thumb"]))).convert("RGB"); im.thumbnail((tw, tw))
             g.paste(im, ((k % cols) * tw, (k // cols) * (tw + 40)))
         except Exception: pass
+        d.rectangle(((k % cols) * tw, (k // cols) * (tw + 40), (k % cols) * tw + 34, (k // cols) * (tw + 40) + 22), fill="black")
+        d.text(((k % cols) * tw + 4, (k // cols) * (tw + 40) + 4), str(k), fill="yellow")
         d.text(((k % cols) * tw + 4, (k // cols) * (tw + 40) + tw + 2), f"{k}: {'OK' if r['ok'] else 'NO'} {r['license'][:14]}", fill="white")
         d.text(((k % cols) * tw + 4, (k // cols) * (tw + 40) + tw + 18), r["title"][5:45], fill=(180, 180, 180))
         time.sleep(0.4)
     g.save(out, quality=85); return out
 
+def sync(root=ROOT):
+    """Run where Wikimedia is reachable (GitHub Actions: .github/workflows/photos.yml, or any laptop):
+    1) every `photo` named in stories/*/story.json is downloaded into assets/photos/ (image + credit JSON);
+    2) every photo-requests/<name>.txt (one search query per line) becomes assets/photo-search/<name>/ with a contact sheet
+       per query (sheet_<k>.jpg) + results_<k>.json (titles, licences, authors), then the request file is removed.
+    Cloud sessions push requests / story.json, wait for the bot commit, `git pull`, and build with real photos."""
+    import glob
+    titles = []
+    for sp in sorted(glob.glob(os.path.join(root, "stories", "*", "story.json"))):
+        try: st = json.load(open(sp))
+        except Exception: continue
+        for sc in st.get("scenes", []):
+            if sc.get("photo") and sc["photo"] not in titles: titles.append(sc["photo"])
+    for t in titles:
+        safe = re.sub(r"[^A-Za-z0-9._-]", "_", t)[:120]
+        if os.path.exists(os.path.join(LIB, safe + ".jpg")): continue
+        try: r = get(t); print("got", t, "·", r["credit"])
+        except Exception as e: print("FAILED", t, e)
+    for rq in sorted(glob.glob(os.path.join(root, "photo-requests", "*.txt"))):
+        name = os.path.splitext(os.path.basename(rq))[0]; out = os.path.join(root, "assets", "photo-search", name); os.makedirs(out, exist_ok=True)
+        queries = [q.strip() for q in open(rq) if q.strip() and not q.startswith("#")]
+        for k, q in enumerate(queries):
+            try:
+                res = [r for r in search(q, 16) if r["ok"]][:12]
+                json.dump({"query": q, "results": res}, open(os.path.join(out, f"results_{k}.json"), "w"), indent=1, ensure_ascii=False)
+                contact_sheet(res, os.path.join(out, f"sheet_{k}.jpg")); print("searched", q, len(res))
+            except Exception as e: print("FAILED search", q, e)
+        os.remove(rq)
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
+    if cmd == "sync": sync(); sys.exit(0)
     if cmd == "search":
         n = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 24
         res = search(sys.argv[2], n)

@@ -76,6 +76,8 @@ def lint(story):
     txt = " ".join([s.get("say", "") + " " + s.get("show", "") for s in sc] + [story.get("caption", {}).get("text", "")]).lower()
     for p in BAIT:
         if p in txt: w.append(f"engagement bait phrase '{p}' (Instagram demotes it)")
+    nop = [str(k + 1) for k, s_ in enumerate(sc) if not s_.get("photo")]
+    if nop: w.append(f"scene(s) {', '.join(nop)} without a real photo (Gabriel's rule: every scene of every reel has a real image)")
     for x in w: print("   ! " + x)
     return w
 
@@ -97,6 +99,8 @@ def main(path, preview_only=False):
     n = series_number(path, story)
     if n: story["scenes"][0]["visual"]["sticker"] = f"{story['series'].upper()} #{n}"
     print("1/5 photos"); credits = resolve_photos(story)
+    miss = [str(k + 1) for k, s_ in enumerate(story["scenes"]) if not s_.get("photo_path")]
+    if miss: print(f"   ! NO REAL PHOTO in scene(s) {', '.join(miss)}: get them via the photo bot (photo-requests/) before delivering")
     print("2/5 voice"); vo = os.path.join(work, "vo.wav")
     timing = voice.synth(story["scenes"], vo, voice=story.get("voice", "am_michael"), speed=story.get("speed", 1.12), german=story.get("german", []))
     T = timing[-1]["end"] + OFFSET + TAIL
