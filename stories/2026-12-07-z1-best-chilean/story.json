@@ -12,7 +12,7 @@
  "story_poll": {
   "q": "Empanada or completo?",
   "a": "Empanada 🥟",
-  "b": "Completo 🌭"
+  "b": "Completo 🇨🇱"
  },
  "teaser": {
   "text": "WAIT FOR THE eBAY SHACK",
@@ -40,7 +40,16 @@
     "hot": [
      "ONLY 4"
     ],
-    "icon": "house"
+    "icon": "flag_cl",
+    "icon_x": 300,
+    "flags": [
+     [
+      900,
+      860,
+      200,
+      8
+     ]
+    ]
    },
    "pose": "surprised",
    "emotion": "shock",
@@ -56,7 +65,7 @@
     "kicker": "TOP 4 CHILEAN",
     "title": "RANKED",
     "sub": "#1 is a shack from eBay",
-    "icon": "alert"
+    "icon": "flag_cl"
    },
    "pose": "explain",
    "emotion": "laugh",
@@ -64,8 +73,8 @@
    "photo": "File:Empanadas De pino.JPG"
   },
   {
-   "say": "Number four: El Chilenito, in a Kreuzberg backyard. Get the completo: a hot dog with avocado and tomato.",
-   "show": "#4: El Chilenito, in a backyard on Bergmannstraße, Kreuzberg. Get the completo: hot dog + avocado + tomato.",
+   "say": "Number four: El Chilenito, in a Kreuzberg backyard. Get the completo, loaded with avocado, tomato and mayo.",
+   "show": "#4: El Chilenito, in a backyard on Bergmannstraße, Kreuzberg. Get the completo: avocado + tomato + mayo.",
    "visual": {
     "type": "rank",
     "n": 4,
@@ -168,7 +177,21 @@
     "type": "cta",
     "line1": "EMPANADA",
     "line2": "OR COMPLETO?",
-    "bubble": "ONLY 4 IN BERLIN"
+    "bubble": "ONLY 4 IN BERLIN",
+    "flags": [
+     [
+      200,
+      1180,
+      170,
+      -10
+     ],
+     [
+      880,
+      1180,
+      170,
+      10
+     ]
+    ]
    },
    "pose": "point_down",
    "emotion": "wink",
@@ -182,7 +205,7 @@
   }
  ],
  "caption": {
-  "text": "The best Chilean restaurants in Berlin: there are only 4 🇨🇱🥟\n\n1. La Picá de Deli Mel, Freienwalder Str. 14a (Hohenschönhausen): a tiny shack next to the Stasi prison memorial, grandma's recipes, top empanadas\n2. La Tía Rica, Knesebeckstr. 92 (Charlottenburg): sit-down, Chilean wine, seafood, pastel de choclo\n3. La Picá, Boxhagener Str. 48 (Friedrichshain): empanadas, pastel de choclo, Chilean burgers\n4. El Chilenito, Bergmannstr. 102 (Kreuzberg): in a backyard, completos (Chilean hot dogs)\n\nOur ranking. Check opening hours before you go.\n\nEmpanada or completo?\n\nFollow @berlinin30 for daily Berlin news.",
+  "text": "The best Chilean restaurants in Berlin: there are only 4 🇨🇱🥟\n\n1. La Picá de Deli Mel, Freienwalder Str. 14a (Hohenschönhausen): a tiny shack next to the Stasi prison memorial, grandma's recipes, top empanadas\n2. La Tía Rica, Knesebeckstr. 92 (Charlottenburg): sit-down, Chilean wine, seafood, pastel de choclo\n3. La Picá, Boxhagener Str. 48 (Friedrichshain): empanadas, pastel de choclo, Chilean burgers\n4. El Chilenito, Bergmannstr. 102 (Kreuzberg): in a backyard, completos with avocado, tomato and mayo\n\nOur ranking. Check opening hours before you go.\n\nEmpanada or completo?\n\nFollow @berlinin30 for daily Berlin news.",
   "hashtags": [
    "Berlin",
    "ChileanFood",

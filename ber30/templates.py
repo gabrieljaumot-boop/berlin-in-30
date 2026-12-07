@@ -190,6 +190,8 @@ def cta(img, lt, dur, v, t, inst):
         text(img, "↓", font(MONT, 120, "Black"), W / 2, 1150 + 18 * math.sin(lt * 7), YEL, alpha=ease_out(prog(lt, 1.4, 0.3)))
     if lt >= fa:
         pill(img, "FOLLOW  BERLIN IN 30", W / 2, 950, RED, WHITE, size=56, scale=ease_back(prog(lt, fa, 0.4)))
+    for k, (fx, fy, fs, fr) in enumerate(v.get("flags") or []):
+        paste(img, icons.ICONS[v.get("flag_icon", "flag_cl")](fs, None, t + k * 0.4), fx, fy, scale=_pop(lt, 0.3 + 0.1 * k, inst), rot=fr + 4 * math.sin(lt * 3 + k))
 
 def hook(img, lt, dur, v, t, inst):
     """Clickbait title card. v: lines [str], hot [words to colour], icon, sticker (small tag above), color"""
@@ -236,6 +238,9 @@ def hook(img, lt, dur, v, t, inst):
     if v.get("icon"):
         sc_ = (1.0 if inst else ease_back(prog(lt, 0.3, 0.35))) * (1 + 0.06 * math.sin(lt * 9))
         paste(img, icons.ICONS[v["icon"]](300, _col(v, "icon_color", "yellow"), t), v.get("icon_x", 250), y + 170, scale=sc_, rot=10 * math.sin(lt * 4))
+    for k, (fx, fy, fs, fr) in enumerate(v.get("flags") or []):
+        sc_ = (1.0 if inst else ease_back(prog(lt, 0.2 + 0.1 * k, 0.35))) * (1 + 0.04 * math.sin(lt * 7 + k))
+        paste(img, icons.ICONS[v.get("flag_icon", "flag_cl")](fs, None, t + k * 0.4), fx, fy, scale=sc_, rot=fr + 4 * math.sin(lt * 3 + k))
 
 def guess(img, lt, dur, v, t, inst):
     """Quiz: v: kicker, question, options [2-3], answer (index). The scene needs "pause": ~2.0 so the

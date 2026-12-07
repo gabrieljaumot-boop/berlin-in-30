@@ -172,6 +172,7 @@ class Mascot:
         spots[0] = cx0
         if k == 1 and abs(spots[1] - cx0) < 120: spots[1] = 330 if cx0 > 540 else 720
         if k > 0: size, crot, cyo = 250, 0, 0
+        if k > 0 and sc["visual"]["type"] == "map": size = 205              # map scenes: smaller Bärli, the map gets the room
         last = len(self.starts) - 1
         if self.story["scenes"][last]["visual"]["type"] == "cta":
             spots[last % len(spots)] = 720            # ending: Panot right of centre, logo tile lands on the left
@@ -198,7 +199,7 @@ class Mascot:
         if move == "shake": xpos += 9 * math.sin(t * 55) * (lt < 0.9)
         peek = (1 - ease_back(prog(lt, 0.0, 0.5))) * 520 if move == "peek" else 0
         rot += crot
-        low = {"guess": 190, "list": 120, "versus": 70, "map": 70, "rank": 70, "bars": 180}.get(sc["visual"]["type"], 0)   # dense templates: Panot steps down
+        low = {"guess": 190, "list": 120, "versus": 70, "map": 200, "rank": 70, "bars": 180}.get(sc["visual"]["type"], 0)   # dense templates: Panot steps down
         px, py = xpos + sway * (size == 250), 1250 + cyo + 5 * math.sin(t * 3.2) - 90 * max(jump, hop * 0.8) - bounce + peek + low
         emofx.speed_lines(img, px, py - 40, 1 if cur > prev else -1, hop)
         paste(img, lay, px, py, rot=rot)

@@ -121,4 +121,19 @@ def poop(s, col=(120, 72, 40), t=0.0):
     d.arc((s * .38, s * .66, s * .62, s * .84), 20, 160, fill=(20, 20, 20, 255), width=max(3, s // 30))
     return im
 
+def flag_cl(s, col=None, t=0.0):
+    """Chilean flag (full colour, waving). Ignores col."""
+    w, h = int(s * 0.92), int(s * 0.61)
+    fl = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(fl)
+    d.rectangle((0, 0, w, h // 2), fill=(255, 255, 255, 255)); d.rectangle((0, h // 2, w, h), fill=(213, 43, 30, 255))
+    d.rectangle((0, 0, h // 2, h // 2), fill=(0, 57, 166, 255))
+    cx, cy, R = h / 4, h / 4, h * 0.13
+    d.polygon([(cx + (R if k % 2 == 0 else R * 0.38) * math.sin(k * math.pi / 5), cy - (R if k % 2 == 0 else R * 0.38) * math.cos(k * math.pi / 5)) for k in range(10)], fill=(255, 255, 255, 255))
+    d.rectangle((0, 0, w - 1, h - 1), outline=(0, 0, 0, 90), width=max(2, s // 90))
+    im, _ = _canvas(s); amp = s * 0.035
+    for x in range(w):
+        dy = amp * math.sin(x / w * 2 * math.pi * 1.2 - t * 7) * (x / w)
+        im.alpha_composite(fl.crop((x, 0, x + 1, h)), (int((s - w) / 2) + x, int((s - h) / 2 + dy)))
+    return im
+
 ICONS = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_")}

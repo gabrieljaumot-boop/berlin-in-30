@@ -102,11 +102,18 @@ Set `"topic"` (`housing` · `transport` · `plans` · `money` · `rules` · `wtf
 ## story.json schema
 Same as BCN in 30 (see an existing story), with `"german": [...]` instead of `"catalan"`, default voice `am_michael`, default speed 1.2.
 Templates: `hook`, `number`, `headline`, `question`, `bars`, `icon_text`, `list`, `myth`, `rank`, `map` (detailed Berlin map from `ber30/citymap.py` + `ber30/geo/berlin.json`: real district borders, Spree/canals/lakes, parks, Ringbahn, S-Bahn stations with names when zoomed in, scale bar, locator inset, drop pins with auto-placed labels; options: `route` (line pin→pin), `cuts` [[i,j]] (red dashed closure, follows the Ringbahn when both pins are on it), `zoom` "city" or a factor; places in PLACES),
-`guess`, `versus`, `cta`. Icons: poop bike bolt house euro train calendar alert music sun drop plane ticket people arrow_up arrow_down (no poop icon, ever).
+`guess`, `versus`, `cta`. Icons: poop bike bolt house euro train calendar alert music sun drop plane ticket people arrow_up arrow_down flag_cl (no poop icon, ever).
+`hook` and `cta` also take `"flags": [[x, y, size, rot], ...]` for extra waving flags (`flag_icon`, default `flag_cl`).
 
 ## Maps (Skip's rule: always the detailed version)
-Whenever a reel has a map, use the detailed `map` template above, never a plain schematic. Use `cuts` for closures and `route` for directions,
-keep pins ≤4, check the preview frame so labels don't cover each other, and keep the © OpenStreetMap credit visible.
+Whenever a reel has a map, use the detailed `map` template (`ber30/citymap.py`, v2), never a plain schematic. It draws: districts, water, parks,
+the **real S-Bahn + U-Bahn network** (U lines in their line colours with U-badges, S-Bahn green, Ringbahn emphasised; `ber30/geo/transit.json`,
+VBB open data CC BY 4.0), stations + names near the pins when zoomed in, district names where free, scale bar, locator inset in the emptiest corner,
+**numbered pins** (auto when labels start with "#1 ..."; or `"n"` per pin) with smart label placement + leader lines, and a slow push-in.
+Options: `route` (white-cased line pin to pin), `cuts` [[i,j]] (red dashed closure, follows the Ringbahn), `zone` (km halo per pin), `time` + `note`
+(banner), `zoom` "city" or a factor, `transit: false` to hide the network. Bärli shrinks and steps down on map scenes so the map gets the room.
+Keep pins <=4, check a full-size frame of the map scene (labels must not cover pins), keep the "© OpenStreetMap · VBB" credit visible.
+Known gap: parks and lakes in `geo/berlin.json` are coarse (Wannsee/Müggelsee are rough shapes): replace with an OSM extract when available.
 
 ## Notes
 - Photo credits must stay (on screen + caption). Kokoro voice is Apache-2.0. Music and SFX are synthesized.
