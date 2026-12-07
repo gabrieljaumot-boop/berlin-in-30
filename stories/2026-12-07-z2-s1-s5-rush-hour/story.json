@@ -46,7 +46,8 @@
    "pose": "surprised",
    "emotion": "angry",
    "jump": true,
-   "move": "shake"
+   "move": "shake",
+   "photo": "File:S-Bahn at Hauptbahnhof Berlin.JPG"
   },
   {
    "say": "New timetable on Sunday, thirteen December. And wait for the good news.",
@@ -60,7 +61,8 @@
    },
    "pose": "explain",
    "emotion": "worried",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Berlin Friedrichstraße station S3 20230729 02.jpg"
   },
   {
    "say": "S1: Zehlendorf to Potsdamer Platz. S5: Mahlsdorf to Warschauer Straße.",
@@ -83,7 +85,8 @@
    },
    "pose": "point_up",
    "emotion": "think",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Berlin S-Bahn Bhf Warschauer Straße (S07 1044).jpg"
   },
   {
    "say": "Until now, every five minutes. Guess: how many trains per hour now?",
@@ -102,7 +105,8 @@
    "pause": 2.0,
    "pose": "neutral",
    "emotion": "think",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:Berlin- Bahnhof Westkreuz- Richtung Nord- S-Bahn Berlin DBAG-Baureihe 481 10.8.2009.jpg"
   },
   {
    "say": "Nine, not twelve. Five, five, then a ten-minute gap.",
@@ -117,7 +121,8 @@
    },
    "pose": "shrug",
    "emotion": "sad",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:S-Bahnhof Berlin Zehlendorf 6.jpg"
   },
   {
    "say": "Why? Older trains are in the workshop being refurbished.",
@@ -131,7 +136,8 @@
    },
    "pose": "explain",
    "emotion": "cool",
-   "move": "dance"
+   "move": "dance",
+   "photo": "File:Berliner S-Bahn S3 480 Berlin Warschauer Straße 11 25.jpg"
   },
   {
    "say": "The good news: the extra S1 now runs on to Nordbahnhof.",
@@ -147,7 +153,8 @@
    "pose": "celebrate",
    "emotion": "happy",
    "jump": true,
-   "move": "spin"
+   "move": "spin",
+   "photo": "File:Berlin S-Bahn Bhf Nordbahnhof (S01 0633).jpg"
   },
   {
    "say": "S1 or S5: which do you squeeze into? Follow Berlin in thirty!",
@@ -165,7 +172,8 @@
     "pose": "celebrate",
     "emotion": "laugh"
    },
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:S-Bahn Berlin Warschauer Straße 03.JPG"
   }
  ],
  "sources": [
