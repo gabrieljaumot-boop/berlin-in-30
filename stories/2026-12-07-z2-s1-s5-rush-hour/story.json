@@ -1,0 +1,206 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "s1-s5-rush-hour",
+ "topic": "transport",
+ "seed": 138,
+ "send_to": "flatmate or colleague who commutes on the S1 (Zehlendorf side) or the S5 (Mahlsdorf / Lichtenberg side) every morning",
+ "pinned_comment": "Our maths: every 5 minutes = 12 trains an hour; a 5/5/10 pattern = 9 an hour in rush hour (weekdays). It only affects S1 Zehlendorf–Potsdamer Platz and S5 Mahlsdorf–Warschauer Straße, because older trains are being refurbished. Which line do you squeeze into every morning?",
+ "story_poll": {
+  "q": "Do you ride the S1 or S5 at rush hour?",
+  "a": "Every day",
+  "b": "Never"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE GOOD NEWS",
+  "from": 1,
+  "to": 6
+ },
+ "german": [
+  "Potsdamer Platz",
+  "Mahlsdorf",
+  "Warschauer Straße",
+  "Nordbahnhof",
+  "Brandenburger Tor"
+ ],
+ "scenes": [
+  {
+   "say": "S1 or S5 to work? From Sunday, fewer trains in rush hour.",
+   "show": "S1 or S5 to work? From Sunday: fewer trains in rush hour.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN S-BAHN",
+    "lines": [
+     "S1 + S5",
+     "FEWER TRAINS",
+     "FROM SUNDAY"
+    ],
+    "hot": [
+     "FEWER TRAINS"
+    ],
+    "icon": "train",
+    "icon_color": "red"
+   },
+   "pose": "surprised",
+   "emotion": "angry",
+   "jump": true,
+   "move": "shake"
+  },
+  {
+   "say": "New timetable on Sunday, thirteen December. And wait for the good news.",
+   "show": "New timetable on Sunday 13 December. Wait for the good news.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SUN 13 DEC",
+    "title": "NEW TIMETABLE",
+    "sub": "Weekdays · rush hour",
+    "icon": "calendar"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide"
+  },
+  {
+   "say": "S1: Zehlendorf to Potsdamer Platz. S5: Mahlsdorf to Warschauer Straße.",
+   "show": "S1: Zehlendorf ↔ Potsdamer Platz. S5: Mahlsdorf ↔ Warschauer Straße.",
+   "visual": {
+    "type": "map",
+    "kicker": "WHERE IT HITS",
+    "pins": [
+     {
+      "lat": 52.431,
+      "lon": 13.2587,
+      "label": "#1 S1 Zehlendorf",
+      "color": "red"
+     },
+     {
+      "lat": 52.5096,
+      "lon": 13.3762,
+      "label": "#2 S1 Potsdamer Platz",
+      "color": "red"
+     },
+     {
+      "lat": 52.5051,
+      "lon": 13.449,
+      "label": "#3 S5 Warschauer Str.",
+      "color": "red"
+     },
+     {
+      "lat": 52.5043,
+      "lon": 13.6126,
+      "label": "#4 S5 Mahlsdorf",
+      "color": "red"
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "hop"
+  },
+  {
+   "say": "Until now, every five minutes. Guess: how many trains per hour now?",
+   "show": "Until now: every 5 minutes. Guess: how many trains per hour now?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "Rush-hour trains per hour from Sunday…",
+    "options": [
+     "12",
+     "9",
+     "6"
+    ],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce"
+  },
+  {
+   "say": "Nine, not twelve. Five, five, then a ten-minute gap.",
+   "show": "9, not 12. 5, 5, then a 10-minute gap.",
+   "visual": {
+    "type": "number",
+    "label": "TRAINS PER HOUR",
+    "value": "9",
+    "sub": "Was 12 · now 5/5/10 min",
+    "icon": "arrow_down",
+    "icon_color": "red"
+   },
+   "pose": "shrug",
+   "emotion": "sad",
+   "move": "peek"
+  },
+  {
+   "say": "Why? Older trains are in the workshop being refurbished.",
+   "show": "Why? Older trains are being refurbished, so fewer are available.",
+   "visual": {
+    "type": "headline",
+    "kicker": "WHY?",
+    "title": "OLD TRAINS IN THE WORKSHOP",
+    "sub": "Being refurbished · fewer available",
+    "icon": "train"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance"
+  },
+  {
+   "say": "The good news: the extra S1 now runs on to Nordbahnhof.",
+   "show": "Good news: the extra S1 now continues past Potsdamer Platz to Nordbahnhof.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE GOOD NEWS",
+    "title": "S1 TO NORDBAHNHOF",
+    "sub": "Via Brandenburger Tor + Friedrichstraße",
+    "icon": "arrow_up",
+    "stamp": "+"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "jump": true,
+   "move": "spin"
+  },
+  {
+   "say": "S1 or S5: which do you squeeze into? Follow Berlin in thirty!",
+   "show": "S1 or S5: which do you squeeze into? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "S1 OR S5:",
+    "line2": "WHICH IS YOURS?",
+    "bubble": "FROM SUN 13 DEC"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop"
+  }
+ ],
+ "sources": [
+  {
+   "name": "S-Bahn Berlin – Ab 13. Dezember gilt der neue Fahrplan (1 Dec 2026)",
+   "url": "https://sbahn.berlin/aktuelles/artikel/ab-13-dezember-gilt-der-neue-fahrplan/"
+  },
+  {
+   "name": "VBB – Umfangreiche Änderungen im Regional- und S-Bahnverkehr zum Fahrplanwechsel am 13. Dezember 2026",
+   "url": "https://www.vbb.de/news/umfangreiche-aenderungen-im-regional-und-s-bahn-verkehr/"
+  }
+ ],
+ "caption": {
+  "text": "Berlin S-Bahn: fewer S1 and S5 trains in rush hour from Sunday 🚆\n\nFrom the new timetable on Sunday 13 December, on weekdays in rush hour:\n\n• S1 Zehlendorf – Potsdamer Platz: every 5 min becomes 5/5/10 min\n• S5 Mahlsdorf – Warschauer Straße: every 5 min becomes 5/5/10 min\n\nThat's 9 trains an hour instead of 12 (our maths). The reason: older trains are being refurbished, so fewer are available.\n\nThe good news: the extra S1 now continues past Potsdamer Platz to Nordbahnhof, via Brandenburger Tor and Friedrichstraße.\n\nS1 or S5: which one do you squeeze into every morning?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "SBahnBerlin",
+   "BerlinTransport",
+   "Fahrplanwechsel",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that from Sunday 13 December 2026 the S1 between Zehlendorf and Potsdamer Platz and the S5 between Mahlsdorf and Warschauer Straße run in a 5/5/10-minute pattern in weekday rush hour instead of every 5 minutes, because older trains are being refurbished, and that the extra S1 now continues to Nordbahnhof."
+ }
+}
