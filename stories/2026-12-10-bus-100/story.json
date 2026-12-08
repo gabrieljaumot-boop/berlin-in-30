@@ -33,8 +33,8 @@
  ],
  "scenes": [
   {
-   "say": "Tourists pay twenty-six euros for this view. Locals pay four.",
-   "show": "Tourists pay €26 for this view. Locals pay €4.",
+   "say": "Tourists pay twenty-six euros. Locals pay four.",
+   "show": "Tourists pay €26. Locals pay €4.",
    "visual": {
     "type": "hook",
     "sticker": "BERLIN SIGHTSEEING",
@@ -115,13 +115,9 @@
     "items": [
      "GEDÄCHTNISKIRCHE",
      "SIEGESSÄULE",
-     "REICHSTAG",
-     "BERLINER DOM",
      "FERNSEHTURM"
     ],
     "icons": [
-     "star",
-     "star",
      "star",
      "star",
      "star"

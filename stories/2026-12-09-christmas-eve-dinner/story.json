@@ -46,14 +46,14 @@
     "icon_color": "red"
    },
    "pose": "surprised",
-   "emotion": "shock",
+   "emotion": "star",
    "jump": true,
    "move": "shake",
    "photo": "File:Kartoffelsalat mit Wiener Würstchen.JPG",
    "video": "File:Bubble candle.webm"
   },
   {
-   "say": "Germany's favourite Christmas dinner costs about seven euros. For four. Wait for the mayo war.",
+   "say": "Germany's favourite Christmas dinner: seven euros, for four. Wait for the mayo war.",
    "show": "Germany's favourite Christmas dinner: about €7 for four people. Wait for the mayo war.",
    "visual": {
     "type": "headline",
@@ -68,7 +68,7 @@
    "photo": "File:Frankfurter wuerstchen.jpg"
   },
   {
-   "say": "Guess the dish.",
+   "say": "Quick guess: Germany's number one Christmas dish?",
    "show": "Guess Germany's number 1 Christmas dish.",
    "visual": {
     "type": "guess",
@@ -121,7 +121,7 @@
     "change_color": "green"
    },
    "pose": "shrug",
-   "emotion": "euro",
+   "emotion": "wink",
    "move": "peek",
    "photo": "File:Kartoffelsalat with mayonnaise.jpg"
   },

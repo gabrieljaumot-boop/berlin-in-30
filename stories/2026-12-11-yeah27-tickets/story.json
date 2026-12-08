@@ -28,7 +28,7 @@
  ],
  "scenes": [
   {
-   "say": "Free New Year's party at the Brandenburger Tor? Set an alarm.",
+   "say": "Free New Year's party at the Tor? Set an alarm.",
    "show": "Free New Year's Eve party at the Brandenburger Tor? Set an alarm.",
    "visual": {
     "type": "hook",
@@ -36,10 +36,10 @@
     "lines": [
      "FREE NYE PARTY",
      "SET AN",
-     "ALARM ⏰"
+     "ALARM"
     ],
     "hot": [
-     "ALARM ⏰"
+     "ALARM"
     ],
     "icon": "calendar",
     "icon_color": "red"
@@ -118,7 +118,7 @@
    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg"
   },
   {
-   "say": "On the night: bring photo ID, or you don't get in.",
+   "say": "And bring photo ID on the night. No ID, no entry.",
    "show": "On the night: bring a valid photo ID along with your ticket.",
    "visual": {
     "type": "headline",
@@ -134,7 +134,7 @@
    "photo": "File:Brandenburger Tor (Nacht).jpg"
   },
   {
-   "say": "Doors at eight p.m. Fireworks at midnight, music until one. No own fireworks.",
+   "say": "Doors at eight p.m. Fireworks at midnight. No own fireworks.",
    "show": "Doors 20:00 · DJs from 21:00 · fireworks at midnight · music until 1:00. No own fireworks.",
    "visual": {
     "type": "list",
