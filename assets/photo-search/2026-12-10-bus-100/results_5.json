@@ -1,0 +1,41 @@
+{
+ "query": "Hop-on hop-off bus Berlin",
+ "results": [
+  {
+   "title": "File:BigBusBerlin Hop on Hop off - Güleryüz Panora (2024).jpg",
+   "author": "JoachimKohler-HB",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 4000,
+   "h": 2667,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/BigBusBerlin_Hop_on_Hop_off_-_G%C3%BClery%C3%BCz_Panora_%282024%29.jpg/960px-BigBusBerlin_Hop_on_Hop_off_-_G%C3%BClery%C3%BCz_Panora_%282024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:BigBusBerlin_Hop_on_Hop_off_-_G%C3%BClery%C3%BCz_Panora_(2024).jpg",
+   "date": "2024-12-17",
+   "index": 1
+  },
+  {
+   "title": "File:Hamburg 20260815 Elbphilharmonie Ausblick 16.jpg",
+   "author": "NutzerAusBerlin",
+   "license": "CC0",
+   "ok": true,
+   "w": 4000,
+   "h": 3000,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Hamburg_20260815_Elbphilharmonie_Ausblick_16.jpg/960px-Hamburg_20260815_Elbphilharmonie_Ausblick_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_Elbphilharmonie_Ausblick_16.jpg",
+   "date": "2026-08-15",
+   "index": 2
+  },
+  {
+   "title": "File:CSB Güleryüz Panora, Oranienburger Straße, 2024 (01).jpg",
+   "author": "Bahnfrend",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 3483,
+   "h": 1959,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/CSB_G%C3%BClery%C3%BCz_Panora%2C_Oranienburger_Stra%C3%9Fe%2C_2024_%2801%29.jpg/960px-CSB_G%C3%BClery%C3%BCz_Panora%2C_Oranienburger_Stra%C3%9Fe%2C_2024_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CSB_G%C3%BClery%C3%BCz_Panora,_Oranienburger_Stra%C3%9Fe,_2024_(01).jpg",
+   "date": "2024-08-03",
+   "index": 3
+  }
+ ]
+}
