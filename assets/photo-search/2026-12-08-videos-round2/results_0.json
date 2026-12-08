@@ -1,0 +1,41 @@
+{
+ "query": "Feuerwerk Berlin",
+ "results": [
+  {
+   "title": "File:2022-2023 Silvester Berlin 02.webm",
+   "author": "Lukas Beck",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 1080,
+   "h": 1920,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/2022-2023_Silvester_Berlin_02.webm/960px-2022-2023_Silvester_Berlin_02.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+   "page": "https://commons.wikimedia.org/wiki/File:2022-2023_Silvester_Berlin_02.webm",
+   "date": "2023-01-01",
+   "index": 1
+  },
+  {
+   "title": "File:2022-2023 Silvester Berlin 01.webm",
+   "author": "Lukas Beck",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 1080,
+   "h": 1920,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/2022-2023_Silvester_Berlin_01.webm/960px-2022-2023_Silvester_Berlin_01.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+   "page": "https://commons.wikimedia.org/wiki/File:2022-2023_Silvester_Berlin_01.webm",
+   "date": "2023-01-01",
+   "index": 2
+  },
+  {
+   "title": "File:Fireworks.webm",
+   "author": "This video is a work by Wikipedia and Wi",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 3840,
+   "h": 2160,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Fireworks.webm/960px-Fireworks.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+   "page": "https://commons.wikimedia.org/wiki/File:Fireworks.webm",
+   "date": "2018-10-13",
+   "index": 3
+  }
+ ]
+}
