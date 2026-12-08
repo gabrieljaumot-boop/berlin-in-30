@@ -1,0 +1,29 @@
+{
+ "query": "DB Regio Berlin Regional-Express",
+ "results": [
+  {
+   "title": "File:112 189 Berlin Hbf(8040037251).jpg",
+   "author": "Hugh Llewelyn",
+   "license": "CC BY-SA 2.0",
+   "ok": true,
+   "w": 3872,
+   "h": 2592,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/112_189_Berlin_Hbf%288040037251%29.jpg/960px-112_189_Berlin_Hbf%288040037251%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:112_189_Berlin_Hbf(8040037251).jpg",
+   "date": "2012-08-31",
+   "index": 1
+  },
+  {
+   "title": "File:E-Lok 182 021-6 mit dem RE nach Frankfurt-Oder.jpg",
+   "author": "JoachimKohler-HB",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 4000,
+   "h": 2500,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/E-Lok_182_021-6_mit_dem_RE_nach_Frankfurt-Oder.jpg/960px-E-Lok_182_021-6_mit_dem_RE_nach_Frankfurt-Oder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:E-Lok_182_021-6_mit_dem_RE_nach_Frankfurt-Oder.jpg",
+   "date": "2018-10-07",
+   "index": 3
+  }
+ ]
+}
