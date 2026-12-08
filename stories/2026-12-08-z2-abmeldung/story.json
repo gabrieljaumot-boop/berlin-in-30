@@ -1,0 +1,192 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "outfit": "santa",
+ "slug": "abmeldung",
+ "topic": "rules",
+ "series": "BUREAUCRACY HACKS",
+ "seed": 612,
+ "send_to": "friend or flatmate who is leaving Berlin for good at the end of the year (going home, moving abroad after Erasmus or a job)",
+ "pinned_comment": "Who must do the Abmeldung: only people who leave their main flat and move abroad (or don't take another flat in Germany). Moving within Germany? Just register at the new address. Window: from 7 days before moving out to 14 days after. Free. Online needs a BundID account + an eID-enabled ID card or EU citizen card with PIN, the AusweisApp and an NFC phone; the eAT residence permit card doesn't work. By post: form + ID copy to the Bürgeramt of your district (1–2 weeks). Leaving or staying?",
+ "story_poll": {
+  "q": "Leaving Berlin this winter?",
+  "a": "Staying 🐻",
+  "b": "Leaving ✈️"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE NO-QUEUE WAY",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Bürgeramt",
+  "Abmeldung",
+  "BundID",
+  "AusweisApp"
+ ],
+ "scenes": [
+  {
+   "say": "Leaving Berlin for good? You can skip the Bürgeramt.",
+   "show": "Leaving Berlin for good? You can skip the Bürgeramt.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN ABMELDUNG",
+    "lines": [
+     "LEAVING BERLIN?",
+     "SKIP THE",
+     "BÜRGERAMT"
+    ],
+    "hot": [
+     "SKIP THE"
+    ],
+    "icon": "plane",
+    "icon_color": "blue"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Berlin Brandenburg Airport at night.jpg",
+   "video": "File:Flughafen BER 20260623 Abflug Embraer 190 Helvetic Airways.webm"
+  },
+  {
+   "say": "Moving abroad? You must do the Abmeldung. Wait for the no-queue way.",
+   "show": "Moving abroad? You must deregister (Abmeldung). Wait for the no-queue way.",
+   "visual": {
+    "type": "headline",
+    "kicker": "MOVING ABROAD",
+    "title": "ABMELDUNG IS A MUST",
+    "sub": "Moving within Germany? Just register at the new address",
+    "icon": "alert"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Moving-boxes.jpg"
+  },
+  {
+   "say": "Guess: when are you allowed to do it?",
+   "show": "Guess: when are you allowed to do it?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "You can deregister…",
+    "options": [
+     "Only after you leave",
+     "7 days before to 14 after",
+     "Any time"
+    ],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Berlin Bürgeramt Tegel lub 2025-03-02.jpg"
+  },
+  {
+   "say": "From seven days before you move out, to fourteen days after. And it's free.",
+   "show": "From 7 days before you move out, to 14 days after. And it's free.",
+   "visual": {
+    "type": "number",
+    "label": "DEADLINE AFTER MOVING OUT",
+    "value": "14 DAYS",
+    "sub": "Possible from 7 days before · free",
+    "icon": "calendar"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Umzugskarton.jpg"
+  },
+  {
+   "say": "The no-queue way: online, with your ID card and your phone.",
+   "show": "The no-queue way: online, with your ID card, its PIN and your phone.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE NO-QUEUE WAY",
+    "title": "DO IT ONLINE",
+    "sub": "BundID · eID card + PIN · NFC phone",
+    "icon": "arrow_up"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Plasma Mobile on Xiaomi POCO X3 NFC.jpg"
+  },
+  {
+   "say": "The catch: a residence permit card doesn't work online.",
+   "show": "The catch: the residence permit card (eAT) doesn't work online. eID card or EU citizen card only.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE CATCH",
+    "title": "NO RESIDENCE PERMIT CARD",
+    "sub": "Online: eID card or EU citizen card only",
+    "icon": "alert",
+    "icon_color": "red"
+   },
+   "pose": "shrug",
+   "emotion": "sad",
+   "move": "peek",
+   "photo": "File:Personalausweis Deutschland 2010 Sicherheitsmerkmale 003.JPG"
+  },
+  {
+   "say": "Plan B: post the form with a copy of your ID. One to two weeks.",
+   "show": "Plan B: post the form with a copy of your ID to your district's Bürgeramt. 1–2 weeks.",
+   "visual": {
+    "type": "headline",
+    "kicker": "PLAN B",
+    "title": "SEND IT BY POST",
+    "sub": "Form + ID copy · 1–2 weeks",
+    "icon": "ticket"
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "dance",
+   "photo": "File:BRIEFKASTEN DER DEUTSCHEN POST in BREITHÜLEN.JPG"
+  },
+  {
+   "say": "Staying or leaving? Follow Berlin in thirty!",
+   "show": "Staying or leaving Berlin? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "STAYING OR",
+    "line2": "LEAVING?",
+    "bubble": "ABMELDUNG · FREE"
+   },
+   "pose": "point_down",
+   "emotion": "laugh",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "heart"
+   },
+   "move": "hop",
+   "photo": "File:Berlin brandenburg airport terminal 1 - 2.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "service.berlin.de – Wohnsitz abmelden (only when moving abroad; 7 days before to 14 days after; free; online with BundID + eID, not with eAT; by post 1–2 weeks; in person)",
+   "url": "https://service.berlin.de/dienstleistung/356639/"
+  },
+  {
+   "name": "All About Berlin – What's new in December 2026 (online Abmeldung now possible with an eID)",
+   "url": "https://allaboutberlin.com/newsletter/december-2026"
+  }
+ ],
+ "caption": {
+  "text": "Leaving Berlin for good? Do your Abmeldung without the Bürgeramt ✈️📄\n\nMoving abroad (or not taking another flat in Germany)? You must deregister your address. Moving within Germany? Just register at the new address instead.\n\n• When: from 7 days before you move out, until 14 days after\n• Cost: free\n• Online: BundID account + eID-enabled ID card or EU citizen card with PIN, the AusweisApp and an NFC phone. The residence permit card (eAT) doesn't work.\n• Plan B: send the form with a copy of your ID to the Bürgeramt of your district (1–2 weeks)\n• Or book an appointment in person\n\nStaying or leaving Berlin?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Abmeldung",
+   "GermanBureaucracy",
+   "ExpatsInBerlin",
+   "LeavingGermany"
+  ],
+  "alt_text": "Animated Berlin bear mascot in a Santa hat explains that people leaving Berlin to move abroad must deregister their address (Abmeldung) between 7 days before and 14 days after moving out, for free, either online with a BundID account and an eID-enabled ID card or EU citizen card (not the residence permit card), by post with a copy of their ID, or in person."
+ }
+}
