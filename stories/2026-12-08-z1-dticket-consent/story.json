@@ -18,7 +18,7 @@
  "teaser": {
   "text": "WAIT FOR THE 2-MINUTE FIX",
   "from": 1,
-  "to": 5
+  "to": 4
  },
  "german": [
   "Deutschlandticket",
@@ -126,8 +126,7 @@
     "kicker": "THE 2-MINUTE FIX",
     "title": "TAP REACTIVATE",
     "sub": "DB Navigator · Aboportal · until 31 Dec",
-    "icon": "arrow_up",
-    "stamp": "+"
+    "icon": "arrow_up"
    },
    "pose": "celebrate",
    "emotion": "happy",
