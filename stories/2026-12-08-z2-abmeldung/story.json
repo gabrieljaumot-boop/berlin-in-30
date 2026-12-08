@@ -41,11 +41,10 @@
     "hot": [
      "SKIP THE"
     ],
-    "icon": "plane",
-    "icon_color": "blue"
+    "icon": "plane"
    },
    "pose": "surprised",
-   "emotion": "shock",
+   "emotion": "star",
    "jump": true,
    "move": "shake",
    "photo": "File:Berlin Brandenburg Airport at night.jpg",
