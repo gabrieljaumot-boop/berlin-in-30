@@ -155,6 +155,18 @@ Known gap: parks and lakes in `geo/berlin.json` are coarse (Wannsee/Müggelsee a
   photo card and the header credit reads "Video: ...". Keep `"photo"` on the scene too (fallback + map/card scenes). Best on the hook
   (motion stops the scroll) and 1–2 more scenes; check the clip shows what the scene says.
 
+## Quality over quantity (Gabriel, 8 Dec 2026 — standing priority)
+Fewer, better reels. Time goes into polish, not volume. A reel is delivered only when:
+- `python -m ber30.qa stories/<dir>/story.json` (also printed at the end of every build) says **ready: score >= 85, no BLOCKER**.
+  It checks hook length, pace (words/s, scene length), repeated layouts/emotions, digits in `say`, weekday without date, German words missing
+  from `WORDS`, photo freshness (not used in the last 14 days, no duplicates), photo sharpness, `where` labels, video hook, packaging.
+- You watched every scene at full size (`ber30.frames --scene ...`): nothing covers a label, pin, card or caption; every photo/clip shows
+  exactly what its scene and its `where` label say.
+- **Brand look (automatic)**: every photo and video gets the "Berlin Night" grade (navy shadows, warm street-light highlights, a bit more
+  contrast/colour), a soft vignette and fine moving film grain, so every reel looks like the same channel. `"grade": false` only for a reason.
+- **`"where": "Tempelhofer Feld · Neukölln"`** on a scene: polaroid-style caption with a red map pin under its photo card (Place · Kiez).
+  Put it on every card scene. On card scenes Bärli steps to the side and down so card + label stay clear.
+
 ## Rules Skip added (7 Dec 2026)
 - **Respect cultures**: describe food and traditions for what they are; never reduce them to a comparison (a Chilean completo is NOT "a hot dog").
 - **Food series BEST OF BERLIN** (top N restaurants of one cuisine): country flags in the first seconds (`flag_*` icon + hook `flags`), honest count

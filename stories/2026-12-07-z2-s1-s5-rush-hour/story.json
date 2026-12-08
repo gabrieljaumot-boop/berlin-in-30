@@ -63,7 +63,8 @@
    "pose": "explain",
    "emotion": "worried",
    "move": "slide",
-   "photo": "File:Berlin Friedrichstraße station S3 20230729 02.jpg"
+   "photo": "File:Berlin Friedrichstraße station S3 20230729 02.jpg",
+   "where": "Friedrichstraße · Mitte"
   },
   {
    "say": "S1: Zehlendorf to Potsdamer Platz. S5: Mahlsdorf to Warschauer Straße.",
@@ -105,7 +106,7 @@
    },
    "pause": 2.0,
    "pose": "neutral",
-   "emotion": "think",
+   "emotion": "worried",
    "move": "bounce",
    "photo": "File:Berlin- Bahnhof Westkreuz- Richtung Nord- S-Bahn Berlin DBAG-Baureihe 481 10.8.2009.jpg"
   },
@@ -123,7 +124,8 @@
    "pose": "shrug",
    "emotion": "sad",
    "move": "peek",
-   "photo": "File:S-Bahnhof Berlin Zehlendorf 6.jpg"
+   "photo": "File:S-Bahnhof Berlin Zehlendorf 6.jpg",
+   "where": "S-Bahnhof Zehlendorf"
   },
   {
    "say": "Why? Older trains are in the workshop being refurbished.",
@@ -138,7 +140,8 @@
    "pose": "explain",
    "emotion": "cool",
    "move": "dance",
-   "photo": "File:Berliner S-Bahn S3 480 Berlin Warschauer Straße 11 25.jpg"
+   "photo": "File:Berliner S-Bahn S3 480 Berlin Warschauer Straße 11 25.jpg",
+   "where": "Warschauer Straße · Friedrichshain"
   },
   {
    "say": "The good news: the extra S1 now runs on to Nordbahnhof.",

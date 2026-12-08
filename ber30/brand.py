@@ -221,20 +221,62 @@ def _card_img(photo, cw, ch):
         _CARD[k_] = photo.resize((int(photo.width * k) + 1, int(photo.height * k) + 1), Image.LANCZOS)
     return _CARD[k_]
 
-def photo_card(img, photo, cx, cy, lt, dur, rot=3, inst=False, cw=620, ch=360):
-    """The scene's real photo, sharp, in a white-framed card with a soft shadow; slow zoom inside, pops in."""
+def photo_card(img, photo, cx, cy, lt, dur, rot=3, inst=False, cw=620, ch=360, label=None):
+    """The scene's real photo, sharp, in a white-framed card with a soft shadow; slow zoom inside, pops in.
+    label: polaroid-style caption under the photo with a red map pin ("Tempelhofer Feld · Neukölln")."""
     big = _card_img(photo, cw, ch); u = clamp(lt / max(dur, 0.1)); z = 1.0 + 0.10 * u
     sw, sh = big.width / (1.12 * z), big.height / (1.12 * z)            # source window keeps the card's aspect
     sw, sh = (sw, sw * ch / cw) if sw * ch / cw <= big.height else (sh * cw / ch, sh)
     x0 = (big.width - sw) / 2 + (big.width - sw) * 0.3 * (u - 0.5); y0 = (big.height - sh) / 2
     pic = big.resize((cw, ch), Image.BICUBIC, box=(x0, y0, x0 + sw, y0 + sh)).convert("RGBA")
     m = Image.new("L", (cw, ch), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, cw - 1, ch - 1), radius=22, fill=255); pic.putalpha(m)
-    b = 12; card = Image.new("RGBA", (cw + 2 * b, ch + 2 * b), (0, 0, 0, 0))
-    ImageDraw.Draw(card).rounded_rectangle((0, 0, cw + 2 * b - 1, ch + 2 * b - 1), radius=30, fill=(255, 255, 255, 255))
+    b = 12; lb = 58 if label else 0
+    card = Image.new("RGBA", (cw + 2 * b, ch + 2 * b + lb), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
+    cd.rounded_rectangle((0, 0, cw + 2 * b - 1, ch + 2 * b + lb - 1), radius=30, fill=(255, 255, 255, 255))
     card.alpha_composite(pic, (b, b))
+    if label:
+        f = font(MONT, 30, "ExtraBold"); fs = 30
+        while cd.textlength(label, font=f) > cw - 70 and fs > 18: fs -= 1; f = font(MONT, fs, "ExtraBold")
+        tw = cd.textlength(label, font=f); x = (card.width - tw - 34) / 2; y = ch + b + 8 + (lb - 8) / 2
+        cd.ellipse((x, y - 12, x + 22, y + 10), fill=(225, 38, 45, 255)); cd.polygon([(x + 3, y + 4), (x + 19, y + 4), (x + 11, y + 20)], fill=(225, 38, 45, 255))
+        cd.ellipse((x + 7, y - 6, x + 15, y + 2), fill=(255, 255, 255, 255))
+        cd.text((x + 34, y), label, font=f, fill=NAVY + (255,), anchor="lm")
+        cy -= lb / 2
     sh_ = Image.new("RGBA", (card.width + 80, card.height + 80), (0, 0, 0, 0))
     ImageDraw.Draw(sh_).rounded_rectangle((40, 52, card.width + 40, card.height + 52), radius=34, fill=(0, 0, 0, 150))
     sh_ = sh_.filter(ImageFilter.GaussianBlur(18))
     p = 1 if inst else ease_back(prog(lt, 0.35, 0.45))
     if p <= 0.01: return
     paste(img, sh_, cx, cy + 10, scale=p, rot=rot); paste(img, card, cx, cy, scale=p, rot=rot)
+
+# ---------- brand colour grade: "Berlin Night" (same look on every photo + video) ----------
+_SH = np.array([16, 30, 66], np.float32)     # shadows lean navy (the brand background colour)
+_HI = np.array([255, 212, 168], np.float32)  # highlights lean warm street-light amber
+def grade(a, strength=1.25):
+    """a: float32 HxWx3 in 0..255 -> graded float32. Gentle contrast, a bit more colour, navy shadows, amber highlights."""
+    x = a / 255.0
+    L = (0.299 * x[..., 0] + 0.587 * x[..., 1] + 0.114 * x[..., 2])[..., None]
+    x = L + (x - L) * (1 + 0.14 * strength)                         # saturation
+    x = 0.5 + (x - 0.5) * (1 + 0.10 * strength)                     # contrast
+    ws = (1 - L) ** 2 * 0.22 * strength; wh = L ** 2 * 0.10 * strength
+    x = x * (1 - ws - wh) + (_SH / 255) * ws + (_HI / 255) * wh     # split tone
+    return np.clip(x * 255, 0, 255)
+
+def grade_img(im, strength=1.0):
+    return Image.fromarray(grade(np.asarray(im.convert("RGB")).astype(np.float32), strength).astype(np.uint8))
+
+_GRAIN = None
+def grain(img_rgb, n, amp=5.0):
+    """Fine film grain on the background (moves every frame). img_rgb: PIL RGB, returns PIL RGB."""
+    global _GRAIN
+    w, h = img_rgb.size
+    if _GRAIN is None or _GRAIN[0].shape != (h, w):
+        rng = np.random.default_rng(30)
+        _GRAIN = [rng.normal(0, 1, (h, w)).astype(np.float32) for _ in range(4)]
+    a = np.asarray(img_rgb).astype(np.float32) + amp * _GRAIN[n % 4][..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+def vignette(h, w, k=0.16):
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    r = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2) / 1.414
+    return (k * np.clip((r - 0.45) / 0.55, 0, 1) ** 1.6)[..., None]

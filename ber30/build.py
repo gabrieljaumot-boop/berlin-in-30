@@ -145,6 +145,7 @@ def main(path, preview_only=False):
                         "-shortest", "-movflags", "+faststart", os.path.join(base, "reel_B.mp4")], check=True)
         story["scenes"][0]["visual"] = v0
     print(f"done in {time.time() - t0:.0f}s -> {out}")
+    from . import qa; qa.report(path)
 
 if __name__ == "__main__":
     main(sys.argv[1], "--preview" in sys.argv)

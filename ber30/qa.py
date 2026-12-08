@@ -1,0 +1,134 @@
+"""Quality gate for a reel (Gabriel, 8 Dec 2026: quality over quantity).
+
+    python -m ber30.qa stories/<dir>/story.json        # after a build (uses work/timing.json if present)
+
+Prints a scored report: BLOCKERS (fix before delivering), WARNINGS (fix unless there's a reason), and a 0-100 score.
+A reel is ready to deliver at >= 85 with no blockers. build.py runs it automatically at the end.
+"""
+import glob, json, os, re, sys, datetime
+from PIL import Image
+from .common import ROOT
+
+WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+BAIT = ["comment yes", "tag 3", "tag three", "tag a friend", "send this to", "share this", "smash", "like if", "drop a"]
+DE_CHARS = re.compile(r"[äöüÄÖÜß]|straße|platz\b|bahnhof|markt\b|amt\b", re.I)
+
+def _photo_meta(title):
+    safe = re.sub(r"[^A-Za-z0-9._-]", "_", title)[:120]
+    for ext in (".jpg", ".jpeg", ".png", ".JPG", ".PNG"):
+        p = os.path.join(ROOT, "assets", "photos", safe + ext)
+        if os.path.exists(p): return p
+    hits = glob.glob(os.path.join(ROOT, "assets", "photos", safe + ".*"))
+    hits = [h for h in hits if not h.endswith(".json")]
+    return hits[0] if hits else None
+
+def recent_photos(story_path, days=14):
+    base = os.path.dirname(os.path.abspath(story_path)); me = os.path.basename(base)
+    try: d0 = datetime.date.fromisoformat(me[:10])
+    except ValueError: d0 = datetime.date.today()
+    used = {}
+    for p in glob.glob(os.path.join(os.path.dirname(base), "*", "story.json")):
+        name = os.path.basename(os.path.dirname(p))
+        if name == me: continue
+        try: d = datetime.date.fromisoformat(name[:10])
+        except ValueError: continue
+        if 0 <= (d0 - d).days <= days:
+            try: st = json.load(open(p))
+            except Exception: continue
+            for sc in st.get("scenes", []):
+                for k in ("photo", "video"):
+                    if sc.get(k): used.setdefault(sc[k], name)
+    return used
+
+def check(story_path):
+    st = json.load(open(story_path)); sc = st["scenes"]; B, Wn, G = [], [], []   # blockers, warnings, good
+    work = os.path.join(os.path.dirname(os.path.abspath(story_path)), "work", "timing.json")
+    timing = json.load(open(work)) if os.path.exists(work) else None
+    try:
+        from .german import WORDS
+    except Exception: WORDS = []
+    known = {t.lower() for w in list(WORDS) + st.get("german", []) for t in re.split(r"[\s-]+", w) if t}
+
+    # ---- structure
+    if sc[0]["visual"]["type"] != "hook": B.append("scene 1 is not a hook")
+    if sc[-1]["visual"]["type"] != "cta": B.append("last scene is not the cta ending")
+    if not 6 <= len(sc) <= 9: Wn.append(f"{len(sc)} scenes (6-9 keeps a new visual every 2-4 s)")
+    hk = sc[0]["visual"]; hw = sum(len(l.split()) for l in hk.get("lines", []))
+    if hw > 9: Wn.append(f"hook has {hw} words: under 9 reads in the first second")
+    if not st.get("teaser"): Wn.append("no teaser (open loop)")
+    if "?" not in sc[-1].get("say", ""): Wn.append("ending has no question tied to the hook")
+    emos = [s.get("emotion") for s in sc]
+    for k in range(1, len(sc)):
+        if emos[k] and emos[k] == emos[k - 1]: Wn.append(f"scenes {k}+{k + 1}: same Bärli emotion '{emos[k]}' twice in a row")
+    types = [s["visual"]["type"] for s in sc]
+    for k in range(2, len(sc)):
+        if types[k] == types[k - 1] == types[k - 2]: Wn.append(f"scenes {k - 1}-{k + 1}: three '{types[k]}' layouts in a row look repetitive")
+
+    # ---- timing / pace
+    if timing:
+        T = timing[-1]["end"]
+        if T > 38: Wn.append(f"voice runs {T:.1f}s: tighten to ~30-35 s")
+        for k, seg in enumerate(timing):
+            d = seg["end"] - seg["start"]; words = len(sc[k].get("say", "").split())
+            if d > 5.2 and sc[k]["visual"]["type"] not in ("map", "guess"): Wn.append(f"scene {k + 1} lasts {d:.1f}s on one visual: split it or add motion")
+            if d > 0 and words / d > 3.9: Wn.append(f"scene {k + 1} speaks {words / d:.1f} words/s: too fast to follow")
+        if timing[0]["end"] - timing[0]["start"] > 3.4: Wn.append("hook line takes over 3.4 s to say")
+
+    # ---- script rules
+    for k, s in enumerate(sc):
+        say = s.get("say", "")
+        if re.search(r"\d", re.sub(r"\b[SU]\d{1,2}\b", "", say)): Wn.append(f"scene {k + 1}: digits in 'say' (spell numbers out)")
+        low = say.lower()
+        for wd in WEEKDAYS:
+            if wd in low and not re.search(wd + r",? (the )?\w+ (january|february|march|april|may|june|july|august|september|october|november|december)", low):
+                Wn.append(f"scene {k + 1}: '{wd.title()}' without its date")
+        for w in re.findall(r"[A-Za-zÄÖÜäöüß-]{4,}", say):
+            if DE_CHARS.search(w) and w.lower() not in known and not any(w.lower().startswith(x) for x in known if len(x) > 5):
+                Wn.append(f"scene {k + 1}: German word '{w}' not in german.WORDS: add it so it's pronounced in real German"); break
+    txt = " ".join(s.get("say", "") + " " + s.get("show", "") for s in sc).lower() + " " + st.get("caption", {}).get("text", "").lower()
+    for p in BAIT:
+        if p in txt: B.append(f"engagement bait: '{p}'")
+
+    # ---- images (Gabriel's rule + freshness + sharpness)
+    used = recent_photos(story_path); seen = set()
+    for k, s in enumerate(sc):
+        ph = s.get("photo")
+        if not ph: B.append(f"scene {k + 1} has no real photo"); continue
+        if ph in seen: Wn.append(f"scene {k + 1}: same photo as an earlier scene")
+        seen.add(ph)
+        if ph in used: Wn.append(f"scene {k + 1}: photo already used in {used[ph]} (last 14 days)")
+        p = _photo_meta(ph)
+        if not p: Wn.append(f"scene {k + 1}: photo not in assets/photos yet (bot must download it)")
+        else:
+            w, h = Image.open(p).size
+            if min(w, h) < 700: Wn.append(f"scene {k + 1}: photo only {w}x{h}: will look soft full-screen")
+        if s["visual"]["type"] in ("headline", "number", "icon_text") and k > 0 and not s.get("video") and not s.get("where"):
+            Wn.append(f"scene {k + 1}: photo card without a 'where' label (📍 place · Kiez)")
+    if not sc[0].get("video"): Wn.append("hook has no video: motion in the first second stops the scroll better than a still")
+    else: G.append("video hook")
+    nv = sum(1 for s in sc if s.get("video"))
+    if nv: G.append(f"{nv} video scene(s)")
+
+    # ---- packaging (sends, saves, search)
+    cap = st.get("caption", {})
+    if not st.get("send_to"): Wn.append("no send_to")
+    if not st.get("pinned_comment"): Wn.append("no pinned_comment")
+    if not st.get("story_poll"): Wn.append("no story_poll")
+    if "berlin" not in cap.get("text", "").split("\n")[0].lower(): Wn.append("caption line 1 lacks 'Berlin' (search)")
+    if len(cap.get("hashtags", [])) > 5: Wn.append("more than 5 hashtags")
+    if not cap.get("alt_text"): Wn.append("no alt_text")
+    if not st.get("sources"): B.append("no sources listed")
+
+    score = max(0, 100 - 15 * len(B) - 3 * len(Wn))
+    return score, B, Wn, G
+
+def report(story_path):
+    score, B, Wn, G = check(story_path)
+    print(f"QUALITY {score}/100 " + ("✔ ready" if score >= 85 and not B else "✘ not ready"))
+    for x in B: print("   BLOCKER " + x)
+    for x in Wn: print("   ! " + x)
+    if G: print("   + " + ", ".join(G))
+    return score, B
+
+if __name__ == "__main__":
+    report(sys.argv[1])

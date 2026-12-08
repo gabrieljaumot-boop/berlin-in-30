@@ -49,7 +49,7 @@ class VideoClip:
 
 class Backgrounds:
     def __init__(self, scenes, dim=0.5):
-        self.scenes = scenes; self.cache = {}; self.dim = dim
+        self.scenes = scenes; self.cache = {}; self.dim = dim; self.graded = True
     def base(self, i):
         if i in self.cache: return self.cache[i]
         sc = self.scenes[i]; BW, BH = int(W * 1.12), int(H * 1.12)
@@ -63,8 +63,9 @@ class Backgrounds:
             if k > 1.8: im = im.filter(ImageFilter.GaussianBlur(min(4, (k - 1.8) * 3)))   # hide upscaling
             if sc.get("_card"): im = im.filter(ImageFilter.GaussianBlur(14))      # the sharp copy is on the card in front
             a = np.asarray(im).astype(np.float32)
+            if self.graded: a = brand.grade(a)
             yy = np.linspace(0, 1, BH)[:, None, None]
-            dark = self.dim + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.35 * np.clip((yy - 0.6) / 0.4, 0, 1)
+            dark = self.dim + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.35 * np.clip((yy - 0.6) / 0.4, 0, 1) + brand.vignette(BH, BW)
             a = a * (1 - dark) + np.array(NAVY, np.float32) * dark
             im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
         else:
@@ -73,15 +74,18 @@ class Backgrounds:
         self.cache[i] = im; return im
     def photo(self, i):
         k = ("p", i)
-        if k not in self.cache: self.cache[k] = Image.open(self.scenes[i]["photo_path"]).convert("RGB")
+        if k not in self.cache:
+            im = Image.open(self.scenes[i]["photo_path"]).convert("RGB")
+            self.cache[k] = brand.grade_img(im, 0.6) if self.graded else im
         return self.cache[k]
     def video(self, i, lt):
         sc = self.scenes[i]; k = ("v", i)
         if k not in self.cache:
             self.cache[k] = VideoClip(sc["video_path"], W, H, sc.get("video_start", 0.0), sc.get("video_speed", 0.75), sc.get("focus", 0.5))
             yy = np.linspace(0, 1, H)[:, None, None]
-            self.cache[("vd", i)] = (self.dim + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.35 * np.clip((yy - 0.6) / 0.4, 0, 1)).astype(np.float32)
+            self.cache[("vd", i)] = (self.dim + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.35 * np.clip((yy - 0.6) / 0.4, 0, 1) + brand.vignette(H, W)).astype(np.float32)
         a = self.cache[k].frame(lt).astype(np.float32); dark = self.cache[("vd", i)]
+        if self.graded: a = brand.grade(a)
         a = a * (1 - dark) + np.array(NAVY, np.float32) * dark
         return Image.fromarray(a.astype(np.uint8))
     def at(self, i, lt, dur):
@@ -217,6 +221,8 @@ class Mascot:
         if self.story["scenes"][last]["visual"]["type"] == "cta":
             spots[last % len(spots)] = 720            # ending: Panot right of centre, logo tile lands on the left
             if abs(spots[(last - 1) % len(spots)] - 720) < 100: spots[(last - 1) % len(spots)] = 360
+        for j, sj in enumerate(self.story["scenes"]):          # photo-card scenes: Bärli steps to the side so the card + its label stay clear
+            if j > 0 and sj.get("_card"): spots[j % len(spots)] = 905 if j % 2 == 0 else 175
         cur = spots[k % len(spots)]; prev = spots[(k - 1) % len(spots)] if k > 0 else cur
         u = ease_out(prog(lt, 0.0, 0.55)); hop = math.sin(math.pi * clamp(lt / 0.55)) if prev != cur else 0
         xpos = prev + (cur - prev) * u
@@ -240,7 +246,7 @@ class Mascot:
         peek = (1 - ease_back(prog(lt, 0.0, 0.5))) * 520 if move == "peek" else 0
         rot += crot
         low = {"guess": 190, "list": 120, "versus": 70, "map": 200, "rank": 70, "bars": 180}.get(sc["visual"]["type"], 0)
-        if sc.get("_card"): low = 200   # dense templates: Panot steps down
+        if sc.get("_card"): low = 240 if sc.get("where") else 200   # photo card (+ label): Panot steps down + aside
         px, py = xpos + sway * (size == 250), 1250 + cyo + 5 * math.sin(t * 3.2) - 90 * max(jump, hop * 0.8) - bounce + peek + low
         emofx.speed_lines(img, px, py - 40, 1 if cur > prev else -1, hop)
         paste(img, lay, px, py, rot=rot)
@@ -255,7 +261,7 @@ class Renderer:
         self.T = timing[-1]["end"] + OFFSET + TAIL
         self.ends = self.starts[1:] + [self.T]
         self.chunks = caption_chunks(timing)
-        self.bg = Backgrounds(story["scenes"], story.get("dim", 0.42)); self.bg.zoom = story.get("zoom", 0.1)
+        self.bg = Backgrounds(story["scenes"], story.get("dim", 0.42)); self.bg.zoom = story.get("zoom", 0.1); self.bg.graded = story.get("grade", True)
         n_ = len(story["scenes"]); fm = story.get("floor", "ends")
         self.floor_scenes = set(range(n_)) if fm == "all" else {0, n_ - 1} if fm == "ends" else set()
         self.bg.accent = brand.topic(story)[0]; self.bg.floor_scenes = self.floor_scenes
@@ -304,7 +310,9 @@ class Renderer:
     def frame(self, t, i=None):
         if i is None: i = max(k for k, s in enumerate(self.starts) if s <= t)
         s, e = self.starts[i], self.ends[i]; lt = t - s
-        img = self.bg.at(i, lt, e - s).convert("RGBA")
+        bgi = self.bg.at(i, lt, e - s)
+        if self.story["scenes"][i].get("photo_path") or self.story["scenes"][i].get("video_path"): bgi = brand.grain(bgi, round(t * FPS))
+        img = bgi.convert("RGBA")
         fmode = self.story.get("floor", "ends")      # "ends" (hook + ending only, default) | "all" | "none"
         if i in self.floor_scenes:
             if not self.story["scenes"][i].get("photo_path"):      # the city stands on the pavement horizon
@@ -316,7 +324,7 @@ class Renderer:
         if sc.get("_card"):                                        # real photo as a framed card where the icon would be
             vis = dict(vis); vis.pop("icon", None); vis["_card"] = True
             TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
-            brand.photo_card(sl, self.bg.photo(i), W / 2, 1135 if vis["type"] == "number" else 1105, lt, e - s, rot=(-3 if i % 2 else 3), inst=(i == 0))
+            brand.photo_card(sl, self.bg.photo(i), W / 2, 1190 if vis["type"] == "number" else 1105, lt, e - s, rot=(-3 if i % 2 else 3), inst=(i == 0), label=sc.get("where"))
         else:
             TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
         sl = sl.resize((int(W * GS), int(H * GS)), Image.BILINEAR)
