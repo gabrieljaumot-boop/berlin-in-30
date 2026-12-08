@@ -1,0 +1,200 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "dticket-consent",
+ "topic": "transport",
+ "series": "BUREAUCRACY HACKS",
+ "seed": 208,
+ "outfit": "beanie",
+ "send_to": "flatmate or friend who has a Deutschlandticket subscription from Deutsche Bahn and ignores emails from DB",
+ "pinned_comment": "Who it hits: Deutschlandticket subscriptions bought from Deutsche Bahn (DB Navigator / Aboportal) before 15 October 2026. DB asked for consent to the new €66.80 price by 30 November; without it, the subscription ends on 31 December. Reactivate until 31 December. Bought from another seller? Check its own rules. Active or cancelled: what does your app say?",
+ "story_poll": {
+  "q": "Checked your Deutschlandticket status?",
+  "a": "Active ✅",
+  "b": "Checking now 😬"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE 2-MINUTE FIX",
+  "from": 1,
+  "to": 5
+ },
+ "german": [
+  "Deutschlandticket",
+  "Aboportal",
+  "Deutsche Bahn"
+ ],
+ "scenes": [
+  {
+   "say": "Your Deutschlandticket might die on New Year's Day.",
+   "show": "Your Deutschlandticket might die on 1 January.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN TRANSPORT",
+    "lines": [
+     "YOUR TICKET",
+     "MAY END",
+     "ON 31 DEC"
+    ],
+    "hot": [
+     "MAY END"
+    ],
+    "icon": "ticket",
+    "icon_color": "red"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:D-Ticket des VBN Vorderseite.jpg"
+  },
+  {
+   "say": "Bought from Deutsche Bahn? In November, they asked you to agree to the new price. Wait for the two-minute fix.",
+   "show": "Bought from Deutsche Bahn? In November, DB asked you to agree to the new price. Wait for the 2-minute fix.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE DB EMAIL",
+    "title": "DID YOU CLICK AGREE?",
+    "sub": "New price €66.80 · from 1 January",
+    "icon": "alert"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:E-Lok 182 021-6 mit dem RE nach Frankfurt-Oder.jpg",
+   "where": "Hauptbahnhof · Mitte"
+  },
+  {
+   "say": "Deadline: Monday, thirty November. For tickets ordered before fifteen October.",
+   "show": "Deadline: Monday 30 November. For tickets ordered before 15 October.",
+   "visual": {
+    "type": "number",
+    "label": "CONSENT DEADLINE",
+    "value": "30 NOV",
+    "sub": "Ordered before 15 October",
+    "icon": "calendar"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "hop",
+   "photo": "File:112 189 Berlin Hbf(8040037251).jpg",
+   "where": "Hauptbahnhof · Mitte"
+  },
+  {
+   "say": "Missed it? Guess what happens on January first.",
+   "show": "Missed it? Guess what happens on 1 January.",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "No click by 30 November…",
+    "options": [
+     "Price stays €63",
+     "Ticket ends",
+     "Nothing"
+    ],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "worried",
+   "move": "bounce",
+   "photo": "File:Alexanderplatz Berlin Regional+S-Bahnhof.jpg"
+  },
+  {
+   "say": "No click? It ends on thirty-one December. Caught without a ticket: sixty euros.",
+   "show": "No click? It ends on 31 December. Caught without a ticket: at least €60.",
+   "visual": {
+    "type": "number",
+    "label": "NO CLICK = NO TICKET",
+    "value": "€60",
+    "sub": "Ticket check from 1 January",
+    "icon": "euro",
+    "icon_color": "red"
+   },
+   "pose": "shrug",
+   "emotion": "angry",
+   "move": "peek",
+   "photo": "File:S-Bahnsteig Bahnhof Berlin-Alexanderplatz 2023.jpg",
+   "where": "Alexanderplatz · Mitte"
+  },
+  {
+   "say": "The fix: tap reactivate in DB Navigator. Until thirty-one December.",
+   "show": "The fix: DB Navigator or Aboportal → \"Reactivate subscription\". Until 31 December.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE 2-MINUTE FIX",
+    "title": "TAP REACTIVATE",
+    "sub": "DB Navigator · Aboportal · until 31 Dec",
+    "icon": "arrow_up",
+    "stamp": "+"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "jump": true,
+   "move": "spin",
+   "photo": "File:Berlin S-Bahn Bhf Charlottenburg (S07 2097).jpg",
+   "where": "S-Bahnhof Charlottenburg"
+  },
+  {
+   "say": "Bought it elsewhere? Check that app.",
+   "show": "Bought it elsewhere? Check that app: each seller has its own rules.",
+   "visual": {
+    "type": "headline",
+    "kicker": "NOT FROM DB?",
+    "title": "CHECK YOUR APP",
+    "sub": "Each seller has its own rules",
+    "icon": "ticket"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:Berlin 20261015 Bahnhof Alexanderplatz.jpg",
+   "where": "Bahnhof Alexanderplatz · Mitte"
+  },
+  {
+   "say": "Active or cancelled? Follow Berlin in thirty!",
+   "show": "Active or cancelled: what does your app say? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "ACTIVE OR",
+    "line2": "CANCELLED?",
+    "bubble": "FIX IT BY 31 DEC"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Alexanderplatz Blaue Stunde.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Deutsche Bahn – What happens if I don't agree to the Deutschland-Ticket price change? (cancellation 31 Dec 2026, reactivate until 31 Dec)",
+   "url": "https://int.bahn.de/en/faq/deutschlandticket-agree-not"
+  },
+  {
+   "name": "gegen-hartz.de – Deutschlandticket kostet bald 66,80 Euro: wer jetzt zustimmen muss (DB Regio, ordered before 15 Oct, consent by 30 Nov)",
+   "url": "https://www.gegen-hartz.de/news/deutschlandticket-kostet-bald-6680-euro-wer-dem-neuen-preis-jetzt-zustimmen-muss"
+  },
+  {
+   "name": "Verbraucherschutzforum Berlin – Zustimmungsfrist verpasst: jetzt handeln (1 Dec 2026)",
+   "url": "https://verbraucherschutzforum.berlin/2026-12-01/deutschlandticket-wird-2027-erneut-teurer-wer-die-zustimmungsfrist-verpasst-hat-muss-jetzt-handeln-451053/"
+  }
+ ],
+ "caption": {
+  "text": "Berlin Deutschlandticket warning: your subscription may end on 31 December 🎫⚠️\n\nBought your Deutschlandticket from Deutsche Bahn (DB Navigator / Aboportal) before 15 October? DB asked you to agree to the new €66.80 price by Monday 30 November. No click = DB ends your subscription on 31 December, and from 1 January a ticket check without a valid ticket costs at least €60.\n\nThe 2-minute fix: DB Navigator or Aboportal → \"Reactivate subscription\". Possible until 31 December. Status \"cancellation initiated\" means you still have to do it.\n\nBought it from another seller? Check that app: each seller has its own rules.\n\nActive or cancelled: what does your app say?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Deutschlandticket",
+   "BerlinTransport",
+   "GermanBureaucracy",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot in a beanie explains that Deutschlandticket subscriptions bought from Deutsche Bahn before 15 October 2026 end on 31 December if the customer did not agree to the new €66.80 price by 30 November, that riding without a ticket costs at least €60, and that the subscription can be reactivated in DB Navigator or the Aboportal until 31 December."
+ }
+}
