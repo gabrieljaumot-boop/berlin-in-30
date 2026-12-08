@@ -17,11 +17,33 @@ TOPIC_LABEL = {"housing": "Housing", "transport": "Transport", "plans": "Plans",
 # rotating accents so consecutive reels don't all look red
 NEWS_ROT = [(222, 64, 56), (20, 170, 190), (150, 80, 210), (60, 120, 230), (232, 120, 30), (40, 175, 105)]
 HOT_ROT = [(255, 214, 10), (90, 225, 255), (130, 240, 120), (255, 120, 190), (255, 175, 50)]
-# 8-colour wheel: every new reel gets the next colour (sticker, badge, progress bar, transition tiles)
+# legacy 8-colour wheel (rotation replaced by fixed series colours on 8 Dec 2026; kept for reference)
 WHEEL = [(222, 64, 56), (255, 140, 30), (255, 214, 10), (40, 175, 105), (20, 170, 190), (60, 120, 230), (150, 80, 210), (240, 90, 160)]
+# Fixed colour per series (Gabriel, 8 Dec 2026): the profile grid reads by colour ("the green ones are free plans").
+SERIES_COL = {
+    "RENT WATCH": (222, 64, 56),            # red
+    "BUREAUCRACY HACKS": (60, 120, 230),    # blue
+    "TOURIST VS LOCAL": (255, 140, 30),     # orange
+    "SURVIVAL GERMAN": (255, 214, 10),      # yellow
+    "FREE BERLIN": (40, 175, 105),          # green
+    "ONE STOP AWAY": (40, 175, 105),        # green (plans family)
+    "WEEKEND IN 30": (40, 175, 105),        # green (plans family)
+    "LOCALS DON'T TELL YOU": (150, 80, 210),  # purple
+    "BÄRLI RESPONDS": (150, 80, 210),       # purple (same Sunday slot)
+    "WTF GERMANY": (240, 90, 160),          # pink
+    "BEST OF BERLIN": (20, 170, 190),       # teal
+}
+# one-off reels (no series) take their topic's colour; transport news = cyan so it never looks like a series
+TOPIC_COL = {"housing": (222, 64, 56), "transport": (20, 170, 190), "plans": (40, 175, 105), "money": (255, 140, 30),
+             "rules": (60, 120, 230), "wtf": (240, 90, 160), "city": (150, 80, 210), "news": (222, 64, 56)}
+def accent(story):
+    if story.get("colour"): return tuple(story["colour"])
+    s = (story.get("series") or "").upper().replace("Ä", "Ä")
+    if s in SERIES_COL: return SERIES_COL[s]
+    return TOPIC_COL.get(story.get("topic", "news"), TOPIC_COL["news"])
 def topic(story):
     _, ic = TOPICS.get(story.get("topic", "news"), TOPICS["news"])
-    return WHEEL[story.get("accent_idx", 0) % len(WHEEL)], ic
+    return accent(story), ic
 def _hue_close(a, b):
     import colorsys
     ha = colorsys.rgb_to_hsv(*[x / 255 for x in a])[0]; hb = colorsys.rgb_to_hsv(*[x / 255 for x in b])[0]
@@ -266,7 +288,7 @@ def grade_img(im, strength=1.0):
     return Image.fromarray(grade(np.asarray(im.convert("RGB")).astype(np.float32), strength).astype(np.uint8))
 
 _GRAIN = None
-def grain(img_rgb, n, amp=5.0):
+def grain(img_rgb, n, amp=3.5):
     """Fine film grain on the background (moves every frame). img_rgb: PIL RGB, returns PIL RGB."""
     global _GRAIN
     w, h = img_rgb.size

@@ -100,7 +100,11 @@ Adventskalender, shops closing on 24 Dec, Silvester (firework rules, where to wa
 
 ## Brand identity (automatic)
 Berlin granite-slab pavement floor (only on hook + ending by default; `"floor"`: `ends` · `all` · `none`), logo slab (grey granite + red "30") in the header,
-slab-flip transitions + "clack" sound, branded ending, and the same **8-colour wheel** as BCN in 30 (each reel takes the next colour).
+slab-flip transitions + "clack" sound, branded ending, and a **fixed colour per series** (Gabriel, 8 Dec 2026, replaces the rotating 8-colour wheel; `brand.SERIES_COL`):
+RENT WATCH red · BUREAUCRACY HACKS blue · TOURIST vs LOCAL orange · SURVIVAL GERMAN yellow · FREE BERLIN / ONE STOP AWAY / WEEKEND IN 30 green ·
+LOCALS DON'T TELL YOU / BÄRLI RESPONDS purple · WTF GERMANY pink · BEST OF BERLIN teal. Reels without a series take their topic colour
+(transport cyan, housing red, plans green, money orange, rules blue, wtf pink, city purple). New series → add a colour to `SERIES_COL`.
+`"colour": [r, g, b]` overrides. Output: `reel.mp4` capped ~9 Mbps (~40 MB) + `reel_preview.mp4` (720p, ~4 MB): always attach the preview.
 Since 7 Dec 2026: header = logo slab + "BERLIN IN 30" + a tag pill in the reel colour (series name, else the topic); scenes without a photo get a
 night-navy background with a glow in the reel colour and a **Berlin skyline silhouette** (Funkturm, Siegessäule, Brandenburger Tor, Fernsehturm,
 Rotes Rathaus, Oberbaumbrücke, a crane) rim-lit in the reel colour; on hook + ending the skyline stands on the pavement horizon. The teaser is a

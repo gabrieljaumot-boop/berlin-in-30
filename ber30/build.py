@@ -132,8 +132,14 @@ def main(path, preview_only=False):
         "[3:a]aformat=channel_layouts=stereo,volume=0.45[sf];"
         "[vo][mud][fx][sf]amix=inputs=4:duration=shortest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9", "-t", f"{r.T:.3f}", "-ar", "48000", mix], check=True)
     print("5/5 mux"); out = os.path.join(base, "reel.mp4")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-                    "-shortest", "-movflags", "+faststart", out], check=True)
+    # final encode: Instagram-friendly size (grain does not compress, so cap the bitrate: ~9 Mbps -> ~40 MB for 35 s)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-i", mix, "-map", "0:v", "-map", "1:a",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
+    # small preview for review on a phone (Gabriel can't open big files): 720p, ~4 MB
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-vf", "scale=720:-2", "-c:v", "libx264", "-crf", "28", "-preset", "veryfast",
+                    "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", os.path.join(base, "reel_preview.mp4")], check=True)
+    print(f"   reel.mp4 {os.path.getsize(out) / 1e6:.0f} MB · reel_preview.mp4 {os.path.getsize(os.path.join(base, 'reel_preview.mp4')) / 1e6:.1f} MB")
     if story.get("hook_b"):
         print("B-hook variant")
         v0 = story["scenes"][0]["visual"]; vb = dict(v0); vb.update(story["hook_b"])
