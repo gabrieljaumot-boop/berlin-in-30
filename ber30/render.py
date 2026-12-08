@@ -324,7 +324,7 @@ class Renderer:
         if sc.get("_card"):                                        # real photo as a framed card where the icon would be
             vis = dict(vis); vis.pop("icon", None); vis["_card"] = True
             TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
-            brand.photo_card(sl, self.bg.photo(i), W / 2, 1190 if vis["type"] == "number" else 1105, lt, e - s, rot=(-3 if i % 2 else 3), inst=(i == 0), label=sc.get("where"))
+            brand.photo_card(sl, self.bg.photo(i), W / 2, 1190 if vis["type"] == "number" else 1105, lt, e - s, rot=(-3 if i % 2 else 3), inst=(i == 0), label=(sc.get("where") if self.story.get("where_labels") else None))
         else:
             TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
         sl = sl.resize((int(W * GS), int(H * GS)), Image.BILINEAR)

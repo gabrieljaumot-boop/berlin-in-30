@@ -168,8 +168,9 @@ Fewer, better reels. Time goes into polish, not volume. A reel is delivered only
   exactly what its scene and its `where` label say.
 - **Brand look (automatic)**: every photo and video gets the "Berlin Night" grade (navy shadows, warm street-light highlights, a bit more
   contrast/colour), a soft vignette and fine moving film grain, so every reel looks like the same channel. `"grade": false` only for a reason.
-- **`"where": "Tempelhofer Feld · Neukölln"`** on a scene: polaroid-style caption with a red map pin under its photo card (Place · Kiez).
-  Put it on every card scene. On card scenes Bärli steps to the side and down so card + label stay clear.
+- **No location labels on photos (Gabriel, 8 Dec 2026)**: a wrong place label (a photo captioned "Hauptbahnhof" that wasn't) is worse than none,
+  so `"where"` labels are OFF by default and the QA no longer asks for them. Only with story-level `"where_labels": true` AND a photo whose
+  Commons title/description proves the place. On card scenes Bärli steps to the side and down so the card stays clear.
 
 ## Rules Skip added (7 Dec 2026)
 - **Respect cultures**: describe food and traditions for what they are; never reduce them to a comparison (a Chilean completo is NOT "a hot dog").

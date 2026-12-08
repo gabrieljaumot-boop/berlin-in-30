@@ -102,8 +102,7 @@ def check(story_path):
         else:
             w, h = Image.open(p).size
             if min(w, h) < 700: Wn.append(f"scene {k + 1}: photo only {w}x{h}: will look soft full-screen")
-        if s["visual"]["type"] in ("headline", "number", "icon_text") and k > 0 and not s.get("video") and not s.get("where"):
-            Wn.append(f"scene {k + 1}: photo card without a 'where' label (📍 place · Kiez)")
+        # 'where' labels are off by default (Gabriel, 8 Dec 2026: a wrong place label is worse than none)
     if not sc[0].get("video"): Wn.append("hook has no video: motion in the first second stops the scroll better than a still")
     else: G.append("video hook")
     nv = sum(1 for s in sc if s.get("video"))
