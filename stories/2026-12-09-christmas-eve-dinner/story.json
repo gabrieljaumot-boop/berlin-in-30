@@ -1,0 +1,207 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "outfit": "santa",
+ "slug": "christmas-eve-dinner",
+ "topic": "wtf",
+ "series": "WTF GERMANY",
+ "seed": 309,
+ "send_to": "friend or partner who is spending Christmas Eve with a German family or German flatmates for the first time",
+ "pinned_comment": "The numbers: YouGov (Nov 2024, 2,097 adults who celebrate Christmas): potato salad with sausages 32%, roast goose 23%, roast duck 21%, raclette 19%; raclette is at 30% among 25–34-year-olds. Cost for four people in 2025 (Institut der deutschen Wirtschaft, Rewe prices): €7.10 with mayo, €5.93 with vinegar and oil. Mayo or vinegar in yours?",
+ "story_poll": {
+  "q": "Potato salad: mayo or vinegar?",
+  "a": "Mayo 🥚",
+  "b": "Vinegar + oil 🫒"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE MAYO WAR",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Kartoffelsalat",
+  "Würstchen",
+  "Heiligabend",
+  "Bescherung",
+  "Gänsebraten"
+ ],
+ "scenes": [
+  {
+   "say": "Christmas Eve with a German family? Don't expect turkey.",
+   "show": "Christmas Eve with a German family? Don't expect turkey.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CHRISTMAS",
+    "lines": [
+     "NO TURKEY",
+     "ON GERMAN",
+     "CHRISTMAS EVE?"
+    ],
+    "hot": [
+     "NO TURKEY"
+    ],
+    "icon": "alert",
+    "icon_color": "red"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Kartoffelsalat mit Wiener Würstchen.JPG",
+   "video": "File:Bubble candle.webm"
+  },
+  {
+   "say": "Germany's favourite Christmas dinner costs about seven euros. For four. Wait for the mayo war.",
+   "show": "Germany's favourite Christmas dinner: about €7 for four people. Wait for the mayo war.",
+   "visual": {
+    "type": "headline",
+    "kicker": "HEILIGABEND · 24 DEC",
+    "title": "DINNER FOR 4: €7",
+    "sub": "Germany's no. 1 Christmas dish",
+    "icon": "euro"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "slide",
+   "photo": "File:Frankfurter wuerstchen.jpg"
+  },
+  {
+   "say": "Guess the dish.",
+   "show": "Guess Germany's number 1 Christmas dish.",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "Germany's no. 1 Christmas dish…",
+    "options": [
+     "Roast goose",
+     "Potato salad + sausages",
+     "Turkey"
+    ],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Christmas-goose-(Weihnachtsgans) 1.jpg"
+  },
+  {
+   "say": "Kartoffelsalat mit Würstchen! Thirty-two percent eat it. Goose: twenty-three.",
+   "show": "Kartoffelsalat mit Würstchen: potato salad with sausages. 32% eat it at Christmas. Goose: 23%.",
+   "visual": {
+    "type": "number",
+    "label": "POTATO SALAD + SAUSAGES",
+    "value": "32%",
+    "sub": "Goose 23% · duck 21% · raclette 19%",
+    "icon": "star"
+   },
+   "pose": "celebrate",
+   "emotion": "laugh",
+   "jump": true,
+   "move": "hop",
+   "photo": "File:Potato Salad (4807909627).jpg"
+  },
+  {
+   "say": "The mayo war. With mayo: seven euros ten. Vinegar and oil: five ninety-three.",
+   "show": "The mayo war. With mayo: €7.10 for four. Vinegar and oil: €5.93.",
+   "visual": {
+    "type": "versus",
+    "kicker": "DINNER FOR 4 · 2025",
+    "left": {
+     "label": "WITH MAYO",
+     "value": "€7.10"
+    },
+    "right": {
+     "label": "VINEGAR + OIL",
+     "value": "€5.93"
+    },
+    "change": "UNDER €2 EACH",
+    "change_color": "green"
+   },
+   "pose": "shrug",
+   "emotion": "euro",
+   "move": "peek",
+   "photo": "File:Kartoffelsalat with mayonnaise.jpg"
+  },
+  {
+   "say": "Why so simple? Presents come that evening. Less cooking, more Bescherung.",
+   "show": "Why so simple? Presents are opened that evening: less cooking, more Bescherung.",
+   "visual": {
+    "type": "headline",
+    "kicker": "WHY SO SIMPLE?",
+    "title": "MORE TIME FOR PRESENTS",
+    "sub": "Bescherung · evening of 24 December",
+    "icon": "star"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:Tannenbaum Geschenke und der Mond 2007 by-RaBoe.jpg"
+  },
+  {
+   "say": "Twenty-five to thirty-four? Thirty percent go for raclette.",
+   "show": "Aged 25–34? 30% go for raclette.",
+   "visual": {
+    "type": "number",
+    "label": "AGED 25–34",
+    "value": "30%",
+    "sub": "choose raclette",
+    "icon": "people"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "spin",
+   "photo": "File:2018-01-11-Raclette Lokal K-1449.jpg"
+  },
+  {
+   "say": "Mayo or vinegar? Follow Berlin in thirty!",
+   "show": "Mayo or vinegar: how do you make yours? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "MAYO OR",
+    "line2": "VINEGAR?",
+    "bubble": "DINNER ON 24 DEC"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:Warm kipfler potato salad.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "YouGov – Die Lieblingsgerichte der Deutschen zu Weihnachten (15–18 Nov 2024, 2,097 adults: potato salad with sausages 32%, goose 23%, duck 21%, raclette 19%; raclette 30% among 25–34)",
+   "url": "https://yougov.com/de-de/artikel/51178-die-lieblingsgerichte-und-lieblingslebensmittel-der-deutschen-zu-weihnachten"
+  },
+  {
+   "name": "Tagesspiegel / IW – Kartoffelsalat mit Würstchen etwas günstiger als 2024 (four people: €7.10 with mayo, €5.93 vinegar and oil, 22 Dec 2025)",
+   "url": "https://www.tagesspiegel.de/wirtschaft/beliebtes-festessen-kartoffelsalat-mit-wurstchen-etwas-gunstiger-als-2024-15073665.html"
+  },
+  {
+   "name": "LSJonline – Warum Kartoffelsalat mit Würstchen an der Spitze steht (simple meal, more time for the Bescherung)",
+   "url": "https://www.lsjonline.de/post/weihnachtsessen-in-deutschland-warum-kartoffelsalat-mit-w%C3%BCrstchen-nach-wie-vor-an-der-spitze-steht"
+  },
+  {
+   "name": "Civey for Lebensmittelverband – Das essen die Deutschen an Heiligabend (potato salad with sausages first on Christmas Eve)",
+   "url": "https://prozesstechnik.industrie.de/news-food/das-essen-die-deutschen-an-heiligabend-und-weihnachten/"
+  }
+ ],
+ "caption": {
+  "text": "Berlin & Germany's favourite Christmas dinner costs €7 (and it's not turkey) 🥔🌭🎄\n\nIn a YouGov survey of Germans who celebrate Christmas, the no. 1 dish was Kartoffelsalat mit Würstchen: potato salad with sausages (32%). Roast goose 23%, duck 21%, raclette 19%. Among 25–34-year-olds, 30% go for raclette.\n\nThe classic Christmas Eve (Heiligabend) dinner for four cost about €7.10 with mayo in 2025, or €5.93 with vinegar and oil (IW, Rewe prices).\n\nWhy so simple? In Germany presents are opened on the evening of 24 December (the Bescherung), so less time in the kitchen.\n\nMayo or vinegar: how do you make yours?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "GermanChristmas",
+   "WTFGermany",
+   "GermanFood",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot in a Santa hat explains that Germany's favourite Christmas dish is potato salad with sausages (32% in a YouGov survey, ahead of goose at 23%), that dinner for four costs about €7.10 with mayo or €5.93 with vinegar and oil, that presents are opened on the evening of 24 December, and that 30% of 25–34-year-olds choose raclette."
+ }
+}

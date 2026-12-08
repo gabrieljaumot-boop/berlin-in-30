@@ -1,0 +1,209 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "outfit": "santa",
+ "slug": "yeah27-tickets",
+ "topic": "plans",
+ "series": "FREE BERLIN",
+ "seed": 511,
+ "send_to": "friend or flatmate who wants to celebrate New Year's Eve at the Brandenburger Tor and has no plan yet",
+ "pinned_comment": "Yeah 27! at the Brandenburger Tor (Kulturprojekte Berlin): free tickets from Tuesday 15 December, 10:00, on the official site via Ticketmaster. Max 2 tickets per booking, each ticket carries a visitor's name, bring photo ID. 31 Dec: doors 20:00, DJs from 21:00, fireworks at midnight, closing set until 1:00. No own fireworks; knife and weapons ban around the Tor. Who's your +1?",
+ "story_poll": {
+  "q": "New Year's Eve at the Tor?",
+  "a": "Alarm set ⏰",
+  "b": "Watching on TV 📺"
+ },
+ "teaser": {
+  "text": "WAIT FOR WHAT TO BRING",
+  "from": 1,
+  "to": 5
+ },
+ "german": [
+  "Brandenburger Tor",
+  "Straße des 17. Juni",
+  "Silvester",
+  "Kulturprojekte"
+ ],
+ "scenes": [
+  {
+   "say": "Free New Year's party at the Brandenburger Tor? Set an alarm.",
+   "show": "Free New Year's Eve party at the Brandenburger Tor? Set an alarm.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN NEW YEAR'S EVE",
+    "lines": [
+     "FREE NYE PARTY",
+     "SET AN",
+     "ALARM ⏰"
+    ],
+    "hot": [
+     "ALARM ⏰"
+    ],
+    "icon": "calendar",
+    "icon_color": "red"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 29.jpg"
+  },
+  {
+   "say": "It's free, but only with a ticket. Wait for what you must bring.",
+   "show": "Entry is free, but only with a ticket. Wait for what you must bring.",
+   "visual": {
+    "type": "headline",
+    "kicker": "YEAH 27! · 31 DEC",
+    "title": "FREE, TICKET ONLY",
+    "sub": "Brandenburger Tor · Straße des 17. Juni",
+    "icon": "ticket"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Brandenburger Tor nachts.jpg"
+  },
+  {
+   "say": "Tickets drop on Tuesday, fifteen December, at ten in the morning.",
+   "show": "Free tickets drop on Tuesday 15 December at 10:00.",
+   "visual": {
+    "type": "number",
+    "label": "TUE 15 DEC",
+    "value": "10:00",
+    "sub": "Free tickets · official site via Ticketmaster",
+    "icon": "alert",
+    "icon_color": "red"
+   },
+   "pose": "point_up",
+   "emotion": "shock",
+   "jump": true,
+   "move": "hop",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 10.jpg"
+  },
+  {
+   "say": "Guess: how many tickets per booking?",
+   "show": "Guess: how many tickets can you book at once?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "Tickets per booking…",
+    "options": [
+     "2",
+     "6",
+     "Unlimited"
+    ],
+    "answer": 0
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:1538 Vorbereitung digitales Silvester vor dem Brandenburger Tor.jpg"
+  },
+  {
+   "say": "Two. And every ticket carries a name. So pick your plus one now.",
+   "show": "Max 2 per booking, and every ticket carries a visitor's name. Pick your +1 now.",
+   "visual": {
+    "type": "headline",
+    "kicker": "MAX 2 PER BOOKING",
+    "title": "A NAME ON EVERY TICKET",
+    "sub": "Personalised tickets",
+    "icon": "people"
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "peek",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg"
+  },
+  {
+   "say": "On the night: bring photo ID, or you don't get in.",
+   "show": "On the night: bring a valid photo ID along with your ticket.",
+   "visual": {
+    "type": "headline",
+    "kicker": "DON'T FORGET",
+    "title": "BRING PHOTO ID",
+    "sub": "Ticket + ID at the entrance",
+    "icon": "alert",
+    "icon_color": "red"
+   },
+   "pose": "shrug",
+   "emotion": "angry",
+   "move": "shake",
+   "photo": "File:Brandenburger Tor (Nacht).jpg"
+  },
+  {
+   "say": "Doors at eight p.m. Fireworks at midnight, music until one. No own fireworks.",
+   "show": "Doors 20:00 · DJs from 21:00 · fireworks at midnight · music until 1:00. No own fireworks.",
+   "visual": {
+    "type": "list",
+    "kicker": "31 DECEMBER",
+    "items": [
+     "DOORS 20:00",
+     "DJs FROM 21:00",
+     "FIREWORKS 00:00",
+     "MUSIC UNTIL 1:00"
+    ],
+    "icons": [
+     "calendar",
+     "music",
+     "star",
+     "music"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 08.jpg"
+  },
+  {
+   "say": "Alarm set for Tuesday, fifteen December? Follow Berlin in thirty!",
+   "show": "Alarm set for Tuesday 15 December, 10:00? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "ALARM SET?",
+    "line2": "TUE 15 DEC · 10:00",
+    "bubble": "FREE · MAX 2 TICKETS"
+   },
+   "pose": "point_down",
+   "emotion": "laugh",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "star"
+   },
+   "move": "hop",
+   "photo": "File:Brandenburger Tor, bei Nacht - panoramio.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Kulturprojekte Berlin – Yeah 27 tickets (15 Dec, 10:00, via Ticketmaster; max 2 per booking; personalised; photo ID; doors 20:00, start 21:00)",
+   "url": "https://kulturprojekte.berlin/en/yeah-27-tickets/"
+  },
+  {
+   "name": "Kulturprojekte Berlin – Yeah 27! Silvester am Brandenburger Tor (fireworks at midnight, closing set until 1:00)",
+   "url": "https://kulturprojekte.berlin/projekte/yeah-27/"
+  },
+  {
+   "name": "visitBerlin press release – Berlin kicks off its 2027 Year of Culture with 'Yeah 27!' (24 Nov 2026: free ticket from 10:00 on 15 December; Straße des 17. Juni dance floor)",
+   "url": "https://about.visitberlin.de/en/press/press-releases/berlin-kicks-its-2027-year-culture-yeah-27"
+  },
+  {
+   "name": "reisedepeschen – Silvester in Berlin 2026 (no own fireworks on the grounds; knife and weapons ban)",
+   "url": "https://www.reisedepeschen.de/silvester-berlin/"
+  }
+ ],
+ "caption": {
+  "text": "Berlin's free New Year's Eve party at the Brandenburger Tor: tickets drop Tuesday 15 December at 10:00 🎆⏰\n\n\"Yeah 27!\" is free, but you need a ticket. They come out on Tuesday 15 December at 10:00 on the official Kulturprojekte Berlin site, via Ticketmaster.\n\n• Max 2 tickets per booking\n• Each ticket carries a visitor's name\n• Bring photo ID on the night\n\n31 December: doors 20:00, DJs from 21:00, fireworks at midnight, music until 1:00. No own fireworks; knife and weapons ban around the Tor.\n\nAlarm set for Tuesday?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "Silvester",
+   "NewYearsEve",
+   "FreeBerlin",
+   "BrandenburgerTor"
+  ],
+  "alt_text": "Animated Berlin bear mascot in a Santa hat explains that free tickets for the Yeah 27! New Year's Eve party at the Brandenburger Tor are released on Tuesday 15 December 2026 at 10:00 via Ticketmaster, with a maximum of two personalised tickets per booking and photo ID required; doors open at 20:00, fireworks at midnight and music until 1:00."
+ }
+}

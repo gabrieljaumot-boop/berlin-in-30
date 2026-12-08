@@ -1,0 +1,235 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "outfit": "santa",
+ "slug": "bus-100",
+ "topic": "money",
+ "series": "TOURIST vs LOCAL",
+ "seed": 410,
+ "send_to": "friend or family member who is visiting Berlin over Christmas and is about to book a hop-on hop-off bus tour",
+ "pinned_comment": "Prices checked 8 Dec 2026: hop-on hop-off bus tours from €26.25 (24 h, with audio guide, visitBerlin). BVG Bus 100: Zoologischer Garten ↔ Alexanderplatz, about 30 min, AB single ticket €4 = 120 minutes in one direction, interruptions allowed (no return trip on the same ticket). Want a full day? The AB 24-hour ticket is cheaper than one tour. Deutschlandticket: valid, nothing extra. No audio guide on the 100: Bärli is your guide. Bus 100 or Bus 300 first?",
+ "story_poll": {
+  "q": "Ever done the Bus 100 tour?",
+  "a": "Yes, best €4 🚌",
+  "b": "Not yet 👀"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE €0 VERSION",
+  "from": 1,
+  "to": 6
+ },
+ "german": [
+  "Zoologischer Garten",
+  "Siegessäule",
+  "Alexanderplatz",
+  "Gedächtniskirche",
+  "Brandenburger Tor",
+  "Unter den Linden",
+  "Berliner Dom",
+  "Fernsehturm",
+  "Philharmonie"
+ ],
+ "scenes": [
+  {
+   "say": "Tourists pay twenty-six euros for this view. Locals pay four.",
+   "show": "Tourists pay €26 for this view. Locals pay €4.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN SIGHTSEEING",
+    "lines": [
+     "€26 VS €4",
+     "SAME",
+     "SIGHTS"
+    ],
+    "hot": [
+     "€4"
+    ],
+    "icon": "euro",
+    "icon_color": "green"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:BVG Linie 100.jpg"
+  },
+  {
+   "say": "Hop-on hop-off tour bus: from twenty-six twenty-five. Wait for the zero-euro version.",
+   "show": "Hop-on hop-off tour bus: from €26.25 for 24 hours. Wait for the €0 version.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE TOURIST WAY",
+    "title": "TOUR BUS: €26.25",
+    "sub": "24 hours · audio guide",
+    "icon": "ticket"
+   },
+   "pose": "shrug",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:BigBusBerlin Hop on Hop off - Güleryüz Panora (2024).jpg"
+  },
+  {
+   "say": "The local way: Bus one hundred. Zoo to Alexanderplatz, about thirty minutes.",
+   "show": "The local way: Bus 100. Zoologischer Garten → Alexanderplatz, about 30 minutes.",
+   "visual": {
+    "type": "map",
+    "kicker": "BUS 100",
+    "pins": [
+     {
+      "lat": 52.5072,
+      "lon": 13.3326,
+      "label": "#1 Zoo"
+     },
+     {
+      "lat": 52.5145,
+      "lon": 13.3501,
+      "label": "#2 Siegessäule"
+     },
+     {
+      "lat": 52.5163,
+      "lon": 13.3777,
+      "label": "#3 Brandenburger Tor"
+     },
+     {
+      "lat": 52.5219,
+      "lon": 13.4132,
+      "label": "#4 Alexanderplatz"
+     }
+    ],
+    "route": true,
+    "transit": false
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Berlin-Stadtrundfahrt Bus 100.jpg"
+  },
+  {
+   "say": "Gedächtniskirche, Siegessäule, Reichstag, Unter den Linden, Berliner Dom, Fernsehturm.",
+   "show": "Gedächtniskirche, Siegessäule, Reichstag, Unter den Linden, Berliner Dom, Fernsehturm.",
+   "visual": {
+    "type": "list",
+    "kicker": "FROM THE WINDOW",
+    "items": [
+     "GEDÄCHTNISKIRCHE",
+     "SIEGESSÄULE",
+     "REICHSTAG",
+     "BERLINER DOM",
+     "FERNSEHTURM"
+    ],
+    "icons": [
+     "star",
+     "star",
+     "star",
+     "star",
+     "star"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "star",
+   "move": "dance",
+   "photo": "File:View of the Brandenburg Gate from Victory Column. Berlin, Germany.jpg"
+  },
+  {
+   "say": "One AB ticket: four euros. Hop off and on for two hours, one direction.",
+   "show": "One AB single: €4. Hop off and on for 120 minutes, in one direction.",
+   "visual": {
+    "type": "number",
+    "label": "AB SINGLE TICKET",
+    "value": "€4",
+    "sub": "120 min · one direction · hop off",
+    "icon": "ticket"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "peek",
+   "photo": "File:BVG 100 bus second deck 1.JPG"
+  },
+  {
+   "say": "Bonus: Bus three hundred runs on to the East Side Gallery.",
+   "show": "Bonus: Bus 300 runs from the Philharmonie to the East Side Gallery and Warschauer Straße.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BONUS ROUTE",
+    "title": "BUS 300",
+    "sub": "Philharmonie → East Side Gallery",
+    "icon": "arrow_up"
+   },
+   "pose": "point_up",
+   "emotion": "wink",
+   "move": "spin",
+   "photo": "File:BVG Bus 300.jpg"
+  },
+  {
+   "say": "Got a Deutschlandticket? The whole tour costs you nothing extra.",
+   "show": "Got a Deutschlandticket? The whole tour costs you nothing extra.",
+   "visual": {
+    "type": "number",
+    "label": "WITH DEUTSCHLANDTICKET",
+    "value": "€0",
+    "sub": "Bus 100 + Bus 300 included",
+    "icon": "euro",
+    "icon_color": "green"
+   },
+   "pose": "celebrate",
+   "emotion": "laugh",
+   "jump": true,
+   "move": "bounce",
+   "photo": "File:Berliner Dom, Nacht, 160316, ako.jpg"
+  },
+  {
+   "say": "Twenty-six or four? Follow Berlin in thirty!",
+   "show": "€26 or €4: which bus are you taking? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "€26 OR €4:",
+    "line2": "WHICH BUS?",
+    "bubble": "BUS 100 · ZOO ↔ ALEX"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   },
+   "move": "hop",
+   "photo": "File:BVG Alexander Dennis Enviro 500.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "BVG – Sightseeing with bus lines 100 and 300 (Zoo ↔ Alexanderplatz ~30 min; Philharmonie ↔ Warschauer Straße; AB ticket)",
+   "url": "https://www.bvg.de/en/tourists/sightseeing"
+  },
+  {
+   "name": "BVG – Tickets for tourists (single ticket 120 min, one direction, changes and interruptions permitted)",
+   "url": "https://bvg.de/en/tourists/tickets"
+  },
+  {
+   "name": "BVG – Single ticket AB €4.00",
+   "url": "https://bvg.de/en/subscriptions-and-tickets/all-tickets/single-tickets/single-ticket"
+  },
+  {
+   "name": "visitBerlin – Hop-on hop-off tour with Big Bus Berlin (from €26.25, 24 h, audio guide)",
+   "url": "https://www.visitberlin.de/de/tickets/hop-hop-stadtrundfahrt-mit-big-bus-berlin"
+  },
+  {
+   "name": "visitBerlin – Mit dem 100er Bus durch Berlin (sights; Bus 300 to the East Side Gallery)",
+   "url": "https://www.visitberlin.de/de/mit-dem-100er-bus-durch-berlin"
+  }
+ ],
+ "caption": {
+  "text": "Berlin sightseeing: €26 tour bus vs €4 city bus 🚌💶\n\nHop-on hop-off tour buses start at €26.25 for 24 hours (with audio guide).\n\nThe local way: BVG Bus 100 from Zoologischer Garten to Alexanderplatz, about 30 minutes, past the Gedächtniskirche, Siegessäule, Reichstag, Brandenburger Tor, Unter den Linden, Berliner Dom and Fernsehturm.\n\nOne AB single ticket = €4, valid 120 minutes in one direction, and you can hop off and get back on. Bonus: Bus 300 runs from the Philharmonie to the East Side Gallery. With a Deutschlandticket it's €0 extra.\n\n€26 or €4: which bus are you taking?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "BerlinSightseeing",
+   "TouristVsLocal",
+   "BVG",
+   "CheapBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot in a Santa hat compares a €26.25 hop-on hop-off tour bus with BVG Bus 100 from Zoologischer Garten to Alexanderplatz, which passes the Gedächtniskirche, Siegessäule, Reichstag, Berliner Dom and Fernsehturm for a €4 AB single ticket valid 120 minutes in one direction, adds Bus 300 to the East Side Gallery, and notes that the Deutschlandticket covers both."
+ }
+}
