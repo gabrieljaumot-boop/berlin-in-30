@@ -1,6 +1,6 @@
 {
  "voice": "am_michael",
- "speed": 1.2,
+ "speed": 1.15,
  "dim": 0.34,
  "zoom": 0.16,
  "slug": "snow-days",
@@ -16,7 +16,7 @@
  "teaser": {
   "text": "WAIT FOR WHITE CHRISTMAS",
   "from": 1,
-  "to": 5
+  "to": 4
  },
  "german": [
   "Teufelsberg",
@@ -25,22 +25,19 @@
  ],
  "scenes": [
   {
-   "say": "It's snowing in Berlin! But how rare is this?",
-   "show": "It's snowing in Berlin! But how rare is this?",
+   "say": "Look outside. It's snowing in Berlin!",
+   "show": "Look outside. It's snowing in Berlin!",
    "visual": {
     "type": "hook",
     "sticker": "BERLIN SNOW",
     "lines": [
-     "IT'S SNOWING",
-     "HOW RARE",
-     "IS THIS?"
+     "LOOK OUTSIDE",
+     "IT'S SNOWING"
     ],
     "hot": [
-     "SNOWING",
-     "RARE"
+     "SNOWING"
     ],
-    "icon": "calendar",
-    "icon_color": "yellow"
+    "icon": "calendar"
    },
    "pose": "celebrate",
    "emotion": "star",
@@ -50,61 +47,51 @@
    "photo": "File:Kahlstraße Berlin-Wilmersdorf with snow at night 2025-01-05 01.jpg"
   },
   {
-   "say": "Today: snow and sleet showers, three to five degrees. More on Saturday, twelve December.",
-   "show": "Today: snow and sleet showers, 3 to 5°C. More snow showers on Saturday 12 December.",
+   "say": "Snow showers today, more on Saturday. Enjoy it: Berlin only gets about fifteen snow days a year.",
+   "show": "Snow showers today, more on Saturday. Enjoy it: Berlin only gets about 15 snow days a year.",
    "visual": {
     "type": "headline",
-    "kicker": "FRI 11 DEC",
-    "title": "SNOW SHOWERS",
-    "sub": "3 to 5°C · more on Saturday",
-    "icon": "drop"
+    "kicker": "ENJOY IT",
+    "title": "~15 SNOW DAYS A YEAR"
    },
    "pose": "explain",
    "emotion": "happy",
    "move": "slide",
+   "video": "File:Berlin Karow lub 2025-01-10 Snowfall.webm",
    "photo": "File:Dresdener Bahn S-Bahn south of Südkreuz with snow 2021-02-08 01.jpg"
   },
   {
-   "say": "Berlin gets about fifteen snow days a year now. It used to be forty.",
-   "show": "Berlin now gets about 15 snow days a year. Until the 1950s: about 40.",
+   "say": "Back in the fifties? Around forty. Lucky them.",
+   "show": "Back in the 1950s? Around 40. Lucky them.",
    "visual": {
-    "type": "versus",
-    "kicker": "SNOW DAYS A YEAR",
-    "left": {
-     "label": "UNTIL 1950s",
-     "value": "~40"
-    },
-    "right": {
-     "label": "NOW",
-     "value": "~15"
-    },
-    "change": "-60%",
-    "change_color": "red"
+    "type": "headline",
+    "kicker": "BACK IN THE 1950s",
+    "title": "AROUND 40"
    },
    "pose": "shrug",
    "emotion": "sad",
    "move": "peek",
+   "card": false,
    "photo": "File:Bundesarchiv Bild 183-G0104-0040-001, Berlin, Friedrichshain, Rodelbahn, Winter.jpg"
   },
   {
-   "say": "But last winter? Thirty days of snow. The most since twenty twelve.",
-   "show": "But last winter surprised us: 30 days of snow cover, the most since 2012.",
+   "say": "But last winter, we got lucky: thirty days of snow.",
+   "show": "But last winter we got lucky: 30 days of snow.",
    "visual": {
     "type": "number",
     "label": "LAST WINTER",
-    "value": "30 DAYS",
-    "sub": "Snowiest winter since 2012",
-    "icon": "calendar"
+    "value": "30 DAYS"
    },
    "pose": "surprised",
    "emotion": "shock",
    "jump": true,
    "move": "hop",
+   "video": "File:Berlin Spinolastraße lub 2023-12-23.webm",
    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
   },
   {
-   "say": "Guess: when was Berlin's last white Christmas?",
-   "show": "Guess: when was Berlin's last white Christmas?",
+   "say": "Quick one: when was Berlin's last white Christmas?",
+   "show": "Quick one: when was Berlin's last white Christmas?",
    "visual": {
     "type": "guess",
     "kicker": "GUESS",
@@ -123,22 +110,20 @@
    "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 02.jpg"
   },
   {
-   "say": "Twenty ten! The odds now? About seven percent.",
-   "show": "2010! Chance of snow on all three Christmas days: about 7%.",
+   "say": "Twenty ten! So don't wait for Christmas. Enjoy it today.",
+   "show": "2010! So don't wait for Christmas. Enjoy it today.",
    "visual": {
-    "type": "number",
-    "label": "WHITE CHRISTMAS ODDS",
-    "value": "~7%",
-    "sub": "Last one: 2010 · DWD 1991-2020",
-    "icon": "alert"
+    "type": "headline",
+    "kicker": "LAST WHITE CHRISTMAS",
+    "title": "2010"
    },
    "pose": "shrug",
-   "emotion": "worried",
+   "emotion": "wink",
    "move": "shake",
    "photo": "File:2012-12-14 Weihnachtsschmuck Berlin 02.jpg"
   },
   {
-   "say": "So if it sticks, grab a sled: Teufelsberg, Insulaner, Viktoriapark.",
+   "say": "And if it sticks? Grab a sled. Teufelsberg, Insulaner, Viktoriapark.",
    "show": "If it sticks, grab a sled: Teufelsberg, Insulaner, Viktoriapark.",
    "visual": {
     "type": "list",
@@ -160,13 +145,13 @@
    "photo": "File:Teufelsberg with snow 2021-01-31 08.jpg"
   },
   {
-   "say": "Snowman or sofa today? Follow Berlin in thirty!",
-   "show": "Snowman or sofa today? Follow Berlin in 30!",
+   "say": "So: snowman, or sofa? Follow Berlin in thirty!",
+   "show": "So: snowman or sofa? Follow Berlin in 30!",
    "visual": {
     "type": "cta",
     "line1": "SNOWMAN OR SOFA?",
-    "line2": "~15 SNOW DAYS A YEAR",
-    "bubble": "ENJOY IT"
+    "line2": "ENJOY THE SNOW",
+    "bubble": "SEE YOU OUTSIDE"
    },
    "pose": "point_down",
    "emotion": "laugh",
@@ -176,6 +161,7 @@
     "emotion": "heart"
    },
    "move": "hop",
+   "video": "File:Berlin Teichberg lub 2025-01-11 Schnee.webm",
    "photo": "File:2012-12-23 Weihnachtsschmuck Berlin 01.jpg"
   }
  ],
