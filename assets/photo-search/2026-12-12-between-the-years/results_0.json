@@ -1,0 +1,65 @@
+{
+ "query": "Silvester Feuerwerk Berlin",
+ "results": [
+  {
+   "title": "File:Bundesarchiv Bild 183-S1228-0010, Berlin, Silvester, Feuerwerk.jpg",
+   "author": "Hubert Link",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 800,
+   "h": 592,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Bundesarchiv_Bild_183-S1228-0010%2C_Berlin%2C_Silvester%2C_Feuerwerk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-S1228-0010,_Berlin,_Silvester,_Feuerwerk.jpg",
+   "date": "28 Decembe",
+   "index": 1
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-1988-0101-014, Berlin, Neujahrsfest, Feuerwerk.jpg",
+   "author": "Koard, Peter",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 800,
+   "h": 574,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/94/Bundesarchiv_Bild_183-1988-0101-014%2C_Berlin%2C_Neujahrsfest%2C_Feuerwerk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1988-0101-014,_Berlin,_Neujahrsfest,_Feuerwerk.jpg",
+   "date": "1 January ",
+   "index": 4
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-1984-1220-021, Berlin, Neujahrsfest, Feuerwerk.jpg",
+   "author": "Zimmermann, Peter",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 783,
+   "h": 539,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/30/Bundesarchiv_Bild_183-1984-1220-021%2C_Berlin%2C_Neujahrsfest%2C_Feuerwerk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1984-1220-021,_Berlin,_Neujahrsfest,_Feuerwerk.jpg",
+   "date": "20 Decembe",
+   "index": 5
+  },
+  {
+   "title": "File:New Year Berlin.jpg",
+   "author": "Marcel Berkmann",
+   "license": "CC BY-SA 2.0",
+   "ok": true,
+   "w": 1536,
+   "h": 1024,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/New_Year_Berlin.jpg/960px-New_Year_Berlin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:New_Year_Berlin.jpg",
+   "date": "2011-01-01",
+   "index": 6
+  },
+  {
+   "title": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg",
+   "author": "Leonhard Lenz",
+   "license": "CC0",
+   "ok": true,
+   "w": 8368,
+   "h": 5584,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/ZDF_new_year_TV_show_Brandenburg_gate_for_2021_firework_from_Unter_den_Linden_20.jpg/960px-ZDF_new_year_TV_show_Brandenburg_gate_for_2021_firework_from_Unter_den_Linden_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ZDF_new_year_TV_show_Brandenburg_gate_for_2021_firework_from_Unter_den_Linden_20.jpg",
+   "date": "2020-12-31",
+   "index": 7
+  }
+ ]
+}
