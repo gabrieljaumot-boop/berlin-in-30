@@ -16,7 +16,7 @@
  "teaser": {
   "text": "WAIT FOR THE FINE",
   "from": 1,
-  "to": 7
+  "to": 6
  },
  "german": [
   "Mietvertrag",
@@ -115,7 +115,7 @@
    "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 07.jpg"
   },
   {
-   "say": "Banned! Sand or grit only. Splitt, not Streusalz.",
+   "say": "Banned! Only sand or grit. No Streusalz.",
    "show": "Banned! On sidewalks: sand or grit (Splitt) only, no road salt.",
    "visual": {
     "type": "headline",
