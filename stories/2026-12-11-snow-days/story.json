@@ -47,11 +47,11 @@
    "jump": true,
    "move": "dance",
    "video": "File:Landschaftsschutzgebiet Volkspark Rehberge lub 2026-01-03 snowing.webm",
-   "photo": "File:Wiesbadener Straße Berlin-Wilmersdorf with snow at night 2025-01-05 02.jpg"
+   "photo": "File:Kahlstraße Berlin-Wilmersdorf with snow at night 2025-01-05 01.jpg"
   },
   {
-   "say": "Today: snow and sleet showers, three to five degrees. More on Saturday.",
-   "show": "Today: snow and sleet showers, 3 to 5°C. More snow showers on Saturday.",
+   "say": "Today: snow and sleet showers, three to five degrees. More on Saturday, twelve December.",
+   "show": "Today: snow and sleet showers, 3 to 5°C. More snow showers on Saturday 12 December.",
    "visual": {
     "type": "headline",
     "kicker": "FRI 11 DEC",
@@ -62,10 +62,10 @@
    "pose": "explain",
    "emotion": "happy",
    "move": "slide",
-   "photo": "File:Kurfürstendamm Berlin with snow at night 2025-01-05 07.jpg"
+   "photo": "File:Dresdener Bahn S-Bahn south of Südkreuz with snow 2021-02-08 01.jpg"
   },
   {
-   "say": "Berlin now gets about fifteen snow days a year. Until the nineteen-fifties? About forty.",
+   "say": "Berlin gets about fifteen snow days a year now. It used to be forty.",
    "show": "Berlin now gets about 15 snow days a year. Until the 1950s: about 40.",
    "visual": {
     "type": "versus",
@@ -100,7 +100,7 @@
    "emotion": "shock",
    "jump": true,
    "move": "hop",
-   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 03.jpg"
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
   },
   {
    "say": "Guess: when was Berlin's last white Christmas?",
@@ -120,7 +120,7 @@
    "pose": "neutral",
    "emotion": "think",
    "move": "bounce",
-   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 07.jpg"
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 02.jpg"
   },
   {
    "say": "Twenty ten! The odds now? About seven percent.",
@@ -176,7 +176,7 @@
     "emotion": "heart"
    },
    "move": "hop",
-   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 04.jpg"
+   "photo": "File:2012-12-23 Weihnachtsschmuck Berlin 01.jpg"
   }
  ],
  "sources": [
