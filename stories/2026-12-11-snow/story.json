@@ -1,0 +1,183 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "snow",
+ "topic": "rules",
+ "seed": 1211,
+ "send_to": "flatmate or friend who just moved to Berlin and is seeing their first Berlin snow",
+ "pinned_comment": "Berlin winter rules (Straßenreinigungsgesetz): the property owner must clear and grit the sidewalk, at least 1 m wide (1.5 m on busier streets). Snow or ice after 20:00? Done by 7:00 Mon-Sat, 9:00 on Sundays and holidays. Salt and de-icers are banned on sidewalks: sand or grit only. BSR clears bus stops. Fines up to €10,000. Tenants only shovel if their lease says so. Is your sidewalk cleared today?",
+ "story_poll": {
+  "q": "Your sidewalk today?",
+  "a": "Cleared and gritted",
+  "b": "Ice rink"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE FINE",
+  "from": 1,
+  "to": 7
+ },
+ "german": [
+  "Mietvertrag",
+  "Splitt",
+  "Streusalz",
+  "BSR"
+ ],
+ "scenes": [
+  {
+   "say": "It's snowing in Berlin. So who has to shovel this?",
+   "show": "It's snowing in Berlin. So who has to shovel this?",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN SNOW",
+    "lines": ["IT'S SNOWING", "WHO SHOVELS", "THIS?"],
+    "hot": ["SNOWING", "SHOVELS"],
+    "icon": "alert",
+    "icon_color": "red"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "video": "File:Landschaftsschutzgebiet Volkspark Rehberge lub 2026-01-03 snowing.webm",
+   "photo": "File:Wiesbadener Straße Berlin-Wilmersdorf with snow at night 2025-01-05 02.jpg"
+  },
+  {
+   "say": "Friday, eleven December: snow and sleet showers, three to five degrees. Tonight it freezes.",
+   "show": "Friday 11 December: snow and sleet showers, 3 to 5°C. Tonight 0 to -2°C: icy.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FRI 11 DEC",
+    "title": "SNOW, THEN ICE",
+    "sub": "3 to 5°C today · tonight 0 to -2°C",
+    "icon": "drop"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Kurfürstendamm Berlin with snow at night 2025-01-05 07.jpg"
+  },
+  {
+   "say": "The sidewalk? Not the city. The building's owner clears it. The BSR only does bus stops.",
+   "show": "The sidewalk isn't the city's job: the building's owner must clear it. BSR only clears bus stops.",
+   "visual": {
+    "type": "headline",
+    "kicker": "NOT THE CITY",
+    "title": "THE OWNER CLEARS",
+    "sub": "BSR only does bus stops",
+    "icon": "house"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "peek",
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 06.jpg"
+  },
+  {
+   "say": "Renting? You only shovel if your Mietvertrag says so.",
+   "show": "Renting? You only shovel if your lease (Mietvertrag) says so.",
+   "visual": {
+    "type": "headline",
+    "kicker": "RENTING?",
+    "title": "CHECK YOUR LEASE",
+    "sub": "Only if your Mietvertrag says so",
+    "icon": "house"
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "bounce",
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 01.jpg"
+  },
+  {
+   "say": "Guess: can you throw salt on the sidewalk?",
+   "show": "Guess: is salt allowed on Berlin sidewalks?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "Salt on the sidewalk…",
+    "options": ["Allowed", "Banned"],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 07.jpg"
+  },
+  {
+   "say": "Banned! Sand or grit only. Splitt, not Streusalz.",
+   "show": "Banned! On sidewalks: sand or grit (Splitt) only, no road salt.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SALT IS BANNED",
+    "title": "SAND OR GRIT ONLY",
+    "sub": "Splitt, not Streusalz",
+    "icon": "alert",
+    "icon_color": "red"
+   },
+   "pose": "shrug",
+   "emotion": "angry",
+   "move": "shake",
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 03.jpg"
+  },
+  {
+   "say": "Snow after eight p.m.? Cleared by seven a.m. On Sundays, nine.",
+   "show": "Snow after 20:00? Cleared by 7:00 (Sundays and holidays: 9:00).",
+   "visual": {
+    "type": "number",
+    "label": "SNOW AFTER 20:00?",
+    "value": "7:00",
+    "sub": "Cleared by then · Sundays 9:00",
+    "icon": "calendar"
+   },
+   "pose": "point_up",
+   "emotion": "star",
+   "move": "hop",
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 05.jpg"
+  },
+  {
+   "say": "Skip it, and the owner risks a fine of up to ten thousand euros.",
+   "show": "Skip it, and the owner risks a fine of up to €10,000.",
+   "visual": {
+    "type": "number",
+    "label": "FINE UP TO",
+    "value": "€10,000",
+    "sub": "Uncleared or salted sidewalk",
+    "icon": "euro",
+    "icon_color": "red"
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Forckenbeckstraße Berlin-Schmargendorf with snow at night 2025-01-05 01.jpg"
+  },
+  {
+   "say": "So, is your sidewalk cleared yet? Follow Berlin in thirty!",
+   "show": "So, is your sidewalk cleared yet? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "CLEARED YET?",
+    "line2": "OWNER · 7:00 · NO SALT",
+    "bubble": "FINE UP TO €10,000"
+   },
+   "pose": "point_down",
+   "emotion": "laugh",
+   "then": {"at": 2.0, "pose": "celebrate", "emotion": "happy"},
+   "move": "hop",
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 04.jpg"
+  }
+ ],
+ "sources": [
+  {"name": "Senatsverwaltung Berlin – Winterdienst flyer (owners clear sidewalks, 1–1.5 m, after 20:00 by 7:00 / Sun 9:00, salt ban, BSR clears bus stops, fines up to €10,000)", "url": "https://www.berlin.de/sen/uvk/_assets/umwelt/sauberes-berlin/winterdienst/flyer_winterdienst.pdf"},
+  {"name": "Bezirksamt Treptow-Köpenick – Winterdienst auf Gehwegen (§ 3 StrReinG, no salt, sand or grit only)", "url": "https://www.berlin.de/ba-treptow-koepenick/aktuelles/pressemitteilungen/2026/pressemitteilung.1631430.php"},
+  {"name": "Berliner Kurier – tenants only clear snow if the lease transfers the duty", "url": "https://www.berliner-kurier.de/article/schnee-und-eis-auf-gehwegen-dann-muessen-auch-mieter-raeumen-2288640"},
+  {"name": "dpa / Berliner Abendblatt – DWD forecast for Friday 11 Dec (rain and snow showers, 3–5 °C, frost and ice risk)", "url": "https://berliner-abendblatt.de/berlin-news/nach-regen-drohen-frost-und-glaette-in-berlin-und-brandenburg-id357669"},
+  {"name": "nachrichten-heute (dts) – Berlin weather 11.12.2026 (tonight 0 to -2 °C, slippery)", "url": "https://www.nachrichten-heute.net/1805192-wetterbericht-fuer-berlin-und-brandenburg-11-12-2026.html"}
+ ],
+ "caption": {
+  "text": "Snow in Berlin today ❄️ So who has to shovel the sidewalk?\n\nFriday 11 December: snow and sleet showers, 3 to 5°C, and tonight 0 to -2°C, so wet streets freeze. Careful out there.\n\nBerlin's winter rules:\n• The building's owner clears and grits the sidewalk, not the city (BSR only does bus stops)\n• Renting? You only shovel if your Mietvertrag says so\n• Snow after 20:00 → cleared by 7:00 (Sundays and holidays 9:00)\n• Salt is banned on sidewalks: sand or grit (Splitt) only\n• Fines up to €10,000\n\nIs your sidewalk cleared yet?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": ["Berlin", "BerlinSnow", "Schnee", "BerlinWinter", "BerlinLife"],
+  "alt_text": "Animated Berlin bear mascot in a Santa hat, over snowy Berlin streets, explains Berlin's sidewalk snow rules on a snowy Friday 11 December 2026: property owners must clear and grit sidewalks, tenants only if their lease says so, snow after 8 pm must be cleared by 7 am (9 am on Sundays), road salt is banned on sidewalks in favour of sand or grit, and fines can reach 10,000 euros."
+ }
+}
