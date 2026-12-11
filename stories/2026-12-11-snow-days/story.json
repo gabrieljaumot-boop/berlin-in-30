@@ -16,7 +16,7 @@
  "teaser": {
   "text": "WAIT FOR WHITE CHRISTMAS",
   "from": 1,
-  "to": 4
+  "to": 5
  },
  "german": [
   "Teufelsberg",
@@ -47,17 +47,30 @@
    "photo": "File:Kahlstraße Berlin-Wilmersdorf with snow at night 2025-01-05 01.jpg"
   },
   {
-   "say": "Snow showers today, more on Saturday. Enjoy it: Berlin only gets about fifteen snow days a year.",
-   "show": "Snow showers today, more on Saturday. Enjoy it: Berlin only gets about 15 snow days a year.",
+   "say": "Snow showers today, and more on Saturday, twelve December.",
+   "show": "Snow showers today, and more on Saturday 12 December.",
    "visual": {
     "type": "headline",
-    "kicker": "ENJOY IT",
-    "title": "~15 SNOW DAYS A YEAR"
+    "kicker": "FRI 11 DEC",
+    "title": "SNOW SHOWERS"
    },
    "pose": "explain",
    "emotion": "happy",
    "move": "slide",
-   "video": "File:Berlin Karow lub 2025-01-10 Snowfall.webm",
+   "video": "File:Berlin Spinolastraße lub 2023-12-23.webm",
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 08.jpg"
+  },
+  {
+   "say": "Enjoy it: Berlin only gets about fifteen snow days a year.",
+   "show": "Enjoy it: Berlin only gets about 15 snow days a year.",
+   "visual": {
+    "type": "number",
+    "label": "SNOW DAYS A YEAR",
+    "value": "~15"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "peek",
    "photo": "File:Dresdener Bahn S-Bahn south of Südkreuz with snow 2021-02-08 01.jpg"
   },
   {
@@ -71,7 +84,6 @@
    "pose": "shrug",
    "emotion": "sad",
    "move": "peek",
-   "card": false,
    "photo": "File:Bundesarchiv Bild 183-G0104-0040-001, Berlin, Friedrichshain, Rodelbahn, Winter.jpg"
   },
   {
@@ -86,7 +98,7 @@
    "emotion": "shock",
    "jump": true,
    "move": "hop",
-   "video": "File:Berlin Spinolastraße lub 2023-12-23.webm",
+   "video": "File:Berlin Karow lub 2025-01-10 Snowfall.webm",
    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
   },
   {
