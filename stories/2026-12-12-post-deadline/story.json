@@ -1,0 +1,157 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "post-deadline",
+ "topic": "rules",
+ "seed": 1412,
+ "send_to": "flatmate or friend from abroad who still has to send Christmas presents home to family",
+ "pinned_comment": "Deutsche Post / DHL recommended hand-in dates for Christmas 2026: parcels to most European countries by Mon 14 Dec; to neighbouring countries (e.g. Poland, Czechia, Austria, Switzerland, France, Benelux, Denmark) by Thu 17 Dec; outside Europe the standard deadline was 26 Nov, DHL Express by Fri 18 Dec. Inside Germany: parcels and cards by Mon 21 Dec. Letters to Europe were due 9 Dec. Postage bought online for international parcels: up to €3 cheaper and 1-2 days more time. Recommendations, not guarantees. Where are your presents going?",
+ "story_poll": {
+  "q": "Christmas presents for home?",
+  "a": "Already sent",
+  "b": "Panic mode"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE CHEAPER TRICK",
+  "from": 1,
+  "to": 4
+ },
+ "german": ["Deutsche Post", "Packstation"],
+ "scenes": [
+  {
+   "say": "Sending Christmas presents home? Your deadline might be Monday.",
+   "show": "Sending Christmas presents home? Your deadline might be Monday.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CHRISTMAS POST",
+    "lines": ["GIFTS FOR HOME?", "DEADLINE IS", "MONDAY"],
+    "hot": ["MONDAY"],
+    "icon": "alert",
+    "icon_color": "red"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "shake",
+   "video": "File:Weihnachtsbaum Spieluhr.webm",
+   "photo": "File:Christmas gifts or presents.jpg"
+  },
+  {
+   "say": "Parcels to most of Europe: hand them in by Monday, fourteen December. Wait for the cheaper trick.",
+   "show": "Parcels to most of Europe: hand in by Monday 14 December. Wait for the cheaper trick.",
+   "visual": {
+    "type": "headline",
+    "kicker": "DEUTSCHE POST · DHL",
+    "title": "EUROPE: MON 14 DEC",
+    "sub": "Standard parcels · recommended date",
+    "icon": "calendar"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Packstation Holzmarktstraße, Berlin (20251129-DSC 0030).jpg"
+  },
+  {
+   "say": "Quick guess: last day for a parcel to Poland or France?",
+   "show": "Guess: last day for a parcel to Poland or France?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Neighbouring countries…",
+    "options": ["Mon 14 Dec", "Thu 17 Dec", "Mon 21 Dec"],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:A Christmas tree with gifts underneath.jpg"
+  },
+  {
+   "say": "Thursday, seventeen December! Neighbouring countries get three extra days.",
+   "show": "Thursday 17 December! Neighbouring countries get 3 extra days.",
+   "visual": {
+    "type": "number",
+    "label": "NEIGHBOURING COUNTRIES",
+    "value": "THU 17",
+    "sub": "Poland, Czechia, Austria, France…"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:DHL-Packstation 229 in B.-Wedding.jpg"
+  },
+  {
+   "say": "Outside Europe? Standard parcels were due in November. Express until Friday, eighteen December.",
+   "show": "Outside Europe? Standard parcels were due in November. Express: until Friday 18 December.",
+   "visual": {
+    "type": "headline",
+    "kicker": "OUTSIDE EUROPE",
+    "title": "EXPRESS: FRI 18 DEC",
+    "sub": "Standard deadline was 26 Nov",
+    "icon": "plane"
+   },
+   "pose": "shrug",
+   "emotion": "sad",
+   "move": "peek",
+   "photo": "File:Parcel Locker in Berlin on 2026-05-24.jpg"
+  },
+  {
+   "say": "The trick: buy the postage online. Up to three euros cheaper, and one or two days more time.",
+   "show": "The trick: buy postage online. Up to €3 cheaper, and 1-2 days more time.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE CHEAPER TRICK",
+    "title": "PAY POSTAGE ONLINE",
+    "sub": "Up to €3 less · 1-2 days later",
+    "icon": "euro"
+   },
+   "pose": "point_up",
+   "emotion": "euro",
+   "jump": true,
+   "move": "dance",
+   "photo": "File:Post24-7-Paketbox.jpg"
+  },
+  {
+   "say": "Inside Germany, you're relaxed: parcels and cards by Monday, twenty-one December.",
+   "show": "Inside Germany: parcels and cards by Monday 21 December.",
+   "visual": {
+    "type": "headline",
+    "kicker": "INSIDE GERMANY",
+    "title": "MON 21 DEC",
+    "sub": "Parcels, letters and cards",
+    "icon": "house"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:Berlin Briefkasten 4047.jpg"
+  },
+  {
+   "say": "So, where are your presents going? Follow Berlin in thirty!",
+   "show": "Where are your presents going? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHERE ARE YOUR",
+    "line2": "PRESENTS GOING?",
+    "bubble": "EUROPE · MON 14"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Illuminated Christmas presents at Kamppi shopping centre.jpg",
+   "then": {"at": 2.0, "pose": "celebrate", "emotion": "heart"}
+  }
+ ],
+ "caption": {
+  "text": "Sending Christmas presents home from Berlin? 🎁 Check your deadline.\n\nDeutsche Post / DHL recommended hand-in dates:\n• Most of Europe: Monday 14 December\n• Neighbouring countries (Poland, Czechia, Austria, France…): Thursday 17 December\n• Outside Europe: standard was 26 November, DHL Express until Friday 18 December\n• Inside Germany: Monday 21 December\n\nTip: buy the postage online, up to €3 cheaper and 1-2 days more time. Recommended dates, not guarantees.\n\nWhere are your presents going?\n\nFollow @berlinin30 for daily Berlin tips.",
+  "hashtags": ["Berlin", "Christmas", "DeutschePost", "ExpatLife", "BerlinTips"],
+  "alt_text": "Animated Berlin bear mascot explains Deutsche Post and DHL Christmas 2026 deadlines for parcels from Berlin: Europe 14 December, neighbouring countries 17 December, outside Europe Express 18 December, Germany 21 December, plus the tip to buy postage online."
+ },
+ "sources": [
+  {"name": "Deutsche Post – Weihnachtspost 2026, Einlieferungsschluss (official)", "url": "https://www.deutschepost.de/de/w/weihnachtspost.html"},
+  {"name": "mobiFlip – Deutsche Post und DHL: alle Versandfristen für Weihnachten 2026", "url": "https://www.mobiflip.de/deutsche-post-und-dhl-alle-versandfristen-fuer-weihnachten-2026/"}
+ ]
+}
