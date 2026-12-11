@@ -19,16 +19,28 @@
   "from": 1,
   "to": 5
  },
- "german": ["Fernsehturm", "Humboldthain", "Gesundbrunnen", "Humboldt Forum", "Flakturm"],
+ "german": [
+  "Fernsehturm",
+  "Humboldthain",
+  "Gesundbrunnen",
+  "Humboldt Forum",
+  "Flakturm"
+ ],
  "scenes": [
   {
-   "say": "Tourists pay twenty euros for this view. Locals pay zero.",
-   "show": "Tourists pay €20 for this view. Locals pay €0.",
+   "say": "Twenty euros for this view? Locals pay zero.",
+   "show": "€20 for this view? Locals pay €0.",
    "visual": {
     "type": "hook",
     "sticker": "TOURIST vs LOCAL",
-    "lines": ["€20 vs €0", "BERLIN FROM", "ABOVE"],
-    "hot": ["€0"],
+    "lines": [
+     "€20 vs €0",
+     "BERLIN FROM",
+     "ABOVE"
+    ],
+    "hot": [
+     "€0"
+    ],
     "icon": "euro"
    },
    "pose": "surprised",
@@ -39,13 +51,19 @@
    "photo": "File:Berlin Mitte June 2023 01.jpg"
   },
   {
-   "say": "The tourist queues for the Fernsehturm. The local climbs an old bunker. Wait for the five euro middle.",
-   "show": "Tourist: the Fernsehturm. Local: an old bunker. Wait for the €5 middle option.",
+   "say": "Tourists queue for the Fernsehturm. Locals climb a bunker.",
+   "show": "Tourists: the Fernsehturm. Locals: an old bunker.",
    "visual": {
     "type": "versus",
     "kicker": "BERLIN VIEWS",
-    "left": {"label": "FERNSEHTURM", "value": "€20"},
-    "right": {"label": "FLAK TOWER", "value": "€0"},
+    "left": {
+     "label": "FERNSEHTURM",
+     "value": "€20"
+    },
+    "right": {
+     "label": "FLAK TOWER",
+     "value": "€0"
+    },
     "change": "-100%",
     "change_color": "green"
    },
@@ -66,16 +84,20 @@
    "pose": "point_up",
    "emotion": "worried",
    "move": "peek",
-   "photo": "File:Berliner Fernsehturm November 2013.jpg"
+   "photo": "File:Berliner Fernsehturm June 2023 01.jpg"
   },
   {
-   "say": "Quick guess: what's under the free view?",
+   "say": "So, guess. What's under the free view?",
    "show": "Guess: what's under the free viewpoint?",
    "visual": {
     "type": "guess",
     "kicker": "QUICK QUIZ",
     "question": "The free view sits on…",
-    "options": ["A shopping mall", "A war bunker", "A brewery"],
+    "options": [
+     "A shopping mall",
+     "A war bunker",
+     "A brewery"
+    ],
     "answer": 1
    },
    "pause": 2.0,
@@ -85,8 +107,8 @@
    "photo": "File:Flakturm Volkspark Humboldthain Juli 2021 5.jpg"
   },
   {
-   "say": "A Second World War flak tower, in Volkspark Humboldthain. Stairs to the top. Free, no ticket.",
-   "show": "A WWII flak tower in Volkspark Humboldthain. Stairs to the top. Free, no ticket.",
+   "say": "A Second World War flak tower in Humboldthain. Free, no ticket.",
+   "show": "A WWII flak tower in Volkspark Humboldthain. Free, no ticket.",
    "visual": {
     "type": "headline",
     "kicker": "VOLKSPARK HUMBOLDTHAIN",
@@ -107,9 +129,24 @@
     "type": "map",
     "kicker": "HOW TO GET THERE",
     "pins": [
-     {"lat": 52.5455, "lon": 13.3843, "label": "Flak tower €0", "color": "green"},
-     {"lat": 52.5208, "lon": 13.4094, "label": "Fernsehturm €20", "color": "red"},
-     {"lat": 52.5175, "lon": 13.4020, "label": "Humboldt Forum €5", "color": "orange"}
+     {
+      "lat": 52.5455,
+      "lon": 13.3843,
+      "label": "Flak tower €0",
+      "color": "green"
+     },
+     {
+      "lat": 52.5208,
+      "lon": 13.4094,
+      "label": "Fernsehturm €20",
+      "color": "red"
+     },
+     {
+      "lat": 52.5175,
+      "lon": 13.402,
+      "label": "Humboldt Forum €5",
+      "color": "orange"
+     }
     ]
    },
    "pose": "explain",
@@ -118,13 +155,13 @@
    "photo": "File:Auf Dem Flakturm Im Berliner Humboldthain (157786817).jpeg"
   },
   {
-   "say": "The middle option: the Humboldt Forum roof. Five euros, with the Fernsehturm in view. Closed on Tuesdays.",
-   "show": "Middle option: Humboldt Forum roof terrace. €5, Fernsehturm in view. Closed Tuesdays.",
+   "say": "The middle option: the Humboldt Forum roof. Five euros, Fernsehturm in view.",
+   "show": "Middle option: Humboldt Forum roof terrace. €5, Fernsehturm in view.",
    "visual": {
     "type": "headline",
     "kicker": "THE €5 MIDDLE",
     "title": "HUMBOLDT FORUM ROOF",
-    "sub": "€5 · €2.50 reduced · book a slot",
+    "sub": "€5 · closed Tue · book a slot",
     "icon": "ticket"
    },
    "pose": "explain",
@@ -145,19 +182,44 @@
    "emotion": "heart",
    "move": "hop",
    "photo": "File:Flakturm Volkspark Humboldthain Juli 2021 2.jpg",
-   "then": {"at": 2.0, "pose": "celebrate", "emotion": "laugh"}
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
   }
  ],
  "caption": {
   "text": "Berlin from above: €20 vs €5 vs €0 🏙️\n\nFernsehturm observation deck (203 m): tickets from €20.\nHumboldt Forum roof terrace (about 30 m): €5 (€2.50 reduced), closed Tuesdays, book a time slot.\nFlak tower platform in Volkspark Humboldthain: free, no ticket. S-Bahn Humboldthain or S+U Gesundbrunnen. Best at sunset.\n\n€20, €5 or €0: which view is yours?\n\nFollow @berlinin30 for daily Berlin tips.",
-  "hashtags": ["Berlin", "Fernsehturm", "BerlinView", "FreeBerlin", "BerlinTips"],
+  "hashtags": [
+   "Berlin",
+   "Fernsehturm",
+   "BerlinView",
+   "FreeBerlin",
+   "BerlinTips"
+  ],
   "alt_text": "Animated Berlin bear mascot compares the Berlin TV tower observation deck at €20 with the €5 Humboldt Forum roof terrace and the free viewing platform on the flak tower in Volkspark Humboldthain, with a map of all three."
  },
  "sources": [
-  {"name": "Berliner Fernsehturm – official tickets (standard ticket from €20)", "url": "https://tv-turm.de/es/entradas"},
-  {"name": "visitBerlin – TV tower deck at 203 m", "url": "https://www.visitberlin.de/en/tickets-berlin-tv-tower-and-restaurant-sphere"},
-  {"name": "berlin.de – Humboldt Forum rooftop terrace (€5 / €2.50, closed Tue, 10:30-18:30)", "url": "https://www.berlin.de/en/tickets/miscellaneous/rooftop-terrace-at-the-humboldt-forum-a-panoramic-view-of-berlin-with-new-perspectives/2026-10-26-n-a-bb452fa2-9faf-4367-ba73-32fe5ec4f924/"},
-  {"name": "top10berlin – Flakturm Humboldthain platform, free", "url": "https://www.top10berlin.de/de/cat/freizeit-268/orte-fuer-einen-tollen-ausblick-1818/flakturm-humboldthain-1661"},
-  {"name": "berlin.de – Volkspark Humboldthain", "url": "https://www.berlin.de/tourismus/parks-und-gaerten/3560788-1740419-volkspark-humboldthain.html"}
+  {
+   "name": "Berliner Fernsehturm – official tickets (standard ticket from €20)",
+   "url": "https://tv-turm.de/es/entradas"
+  },
+  {
+   "name": "visitBerlin – TV tower deck at 203 m",
+   "url": "https://www.visitberlin.de/en/tickets-berlin-tv-tower-and-restaurant-sphere"
+  },
+  {
+   "name": "berlin.de – Humboldt Forum rooftop terrace (€5 / €2.50, closed Tue, 10:30-18:30)",
+   "url": "https://www.berlin.de/en/tickets/miscellaneous/rooftop-terrace-at-the-humboldt-forum-a-panoramic-view-of-berlin-with-new-perspectives/2026-10-26-n-a-bb452fa2-9faf-4367-ba73-32fe5ec4f924/"
+  },
+  {
+   "name": "top10berlin – Flakturm Humboldthain platform, free",
+   "url": "https://www.top10berlin.de/de/cat/freizeit-268/orte-fuer-einen-tollen-ausblick-1818/flakturm-humboldthain-1661"
+  },
+  {
+   "name": "berlin.de – Volkspark Humboldthain",
+   "url": "https://www.berlin.de/tourismus/parks-und-gaerten/3560788-1740419-volkspark-humboldthain.html"
+  }
  ]
 }
