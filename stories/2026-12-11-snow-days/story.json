@@ -1,0 +1,219 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "snow-days",
+ "topic": "city",
+ "seed": 1212,
+ "send_to": "friend who just moved to Berlin and is seeing their first Berlin snow",
+ "pinned_comment": "Berlin snow in numbers: about 15 snow days a year now (days with at least 1 cm lying), down from about 40 until the mid-20th century (rbb meteorologist Henning Rust). Last winter was the snowiest since 2012: 30 days with closed snow cover. Last white Christmas: 2010; the DWD chance of snow on all three Christmas days is about 7% (1991-2020). Sledding hills if it sticks: Teufelsberg, Insulaner, Viktoriapark, Volkspark Prenzlauer Berg. Snowman or sofa?",
+ "story_poll": {
+  "q": "White Christmas this year?",
+  "a": "Yes, finally",
+  "b": "No chance"
+ },
+ "teaser": {
+  "text": "WAIT FOR WHITE CHRISTMAS",
+  "from": 1,
+  "to": 5
+ },
+ "german": [
+  "Teufelsberg",
+  "Insulaner",
+  "Viktoriapark"
+ ],
+ "scenes": [
+  {
+   "say": "It's snowing in Berlin! But how rare is this?",
+   "show": "It's snowing in Berlin! But how rare is this?",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN SNOW",
+    "lines": [
+     "IT'S SNOWING",
+     "HOW RARE",
+     "IS THIS?"
+    ],
+    "hot": [
+     "SNOWING",
+     "RARE"
+    ],
+    "icon": "calendar",
+    "icon_color": "yellow"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "jump": true,
+   "move": "dance",
+   "video": "File:Landschaftsschutzgebiet Volkspark Rehberge lub 2026-01-03 snowing.webm",
+   "photo": "File:Wiesbadener Straße Berlin-Wilmersdorf with snow at night 2025-01-05 02.jpg"
+  },
+  {
+   "say": "Today: snow and sleet showers, three to five degrees. More on Saturday.",
+   "show": "Today: snow and sleet showers, 3 to 5°C. More snow showers on Saturday.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FRI 11 DEC",
+    "title": "SNOW SHOWERS",
+    "sub": "3 to 5°C · more on Saturday",
+    "icon": "drop"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Kurfürstendamm Berlin with snow at night 2025-01-05 07.jpg"
+  },
+  {
+   "say": "Berlin now gets about fifteen snow days a year. Until the nineteen-fifties? About forty.",
+   "show": "Berlin now gets about 15 snow days a year. Until the 1950s: about 40.",
+   "visual": {
+    "type": "versus",
+    "kicker": "SNOW DAYS A YEAR",
+    "left": {
+     "label": "UNTIL 1950s",
+     "value": "~40"
+    },
+    "right": {
+     "label": "NOW",
+     "value": "~15"
+    },
+    "change": "-60%",
+    "change_color": "red"
+   },
+   "pose": "shrug",
+   "emotion": "sad",
+   "move": "peek",
+   "photo": "File:Bundesarchiv Bild 183-G0104-0040-001, Berlin, Friedrichshain, Rodelbahn, Winter.jpg"
+  },
+  {
+   "say": "But last winter? Thirty days of snow. The most since twenty twelve.",
+   "show": "But last winter surprised us: 30 days of snow cover, the most since 2012.",
+   "visual": {
+    "type": "number",
+    "label": "LAST WINTER",
+    "value": "30 DAYS",
+    "sub": "Snowiest winter since 2012",
+    "icon": "calendar"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "jump": true,
+   "move": "hop",
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 03.jpg"
+  },
+  {
+   "say": "Guess: when was Berlin's last white Christmas?",
+   "show": "Guess: when was Berlin's last white Christmas?",
+   "visual": {
+    "type": "guess",
+    "kicker": "GUESS",
+    "question": "Last white Christmas…",
+    "options": [
+     "2010",
+     "2017",
+     "2023"
+    ],
+    "answer": 0
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 07.jpg"
+  },
+  {
+   "say": "Twenty ten! The odds now? About seven percent.",
+   "show": "2010! Chance of snow on all three Christmas days: about 7%.",
+   "visual": {
+    "type": "number",
+    "label": "WHITE CHRISTMAS ODDS",
+    "value": "~7%",
+    "sub": "Last one: 2010 · DWD 1991-2020",
+    "icon": "alert"
+   },
+   "pose": "shrug",
+   "emotion": "worried",
+   "move": "shake",
+   "photo": "File:2012-12-14 Weihnachtsschmuck Berlin 02.jpg"
+  },
+  {
+   "say": "So if it sticks, grab a sled: Teufelsberg, Insulaner, Viktoriapark.",
+   "show": "If it sticks, grab a sled: Teufelsberg, Insulaner, Viktoriapark.",
+   "visual": {
+    "type": "list",
+    "kicker": "SLEDDING HILLS",
+    "items": [
+     "TEUFELSBERG",
+     "INSULANER",
+     "VIKTORIAPARK"
+    ],
+    "icons": [
+     "arrow_down",
+     "arrow_down",
+     "arrow_down"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:Teufelsberg with snow 2021-01-31 08.jpg"
+  },
+  {
+   "say": "Snowman or sofa today? Follow Berlin in thirty!",
+   "show": "Snowman or sofa today? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "SNOWMAN OR SOFA?",
+    "line2": "~15 SNOW DAYS A YEAR",
+    "bubble": "ENJOY IT"
+   },
+   "pose": "point_down",
+   "emotion": "laugh",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "heart"
+   },
+   "move": "hop",
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 04.jpg"
+  }
+ ],
+ "sources": [
+  {
+   "name": "rbb24 / Sportschau – meteorologist Henning Rust: about 15 snow days a year now (≥1 cm lying), about 40 until the mid-20th century (Dec 2025)",
+   "url": "https://www.sportschau.de/regional/rbb/rbb-meteorologe-kaum-hoffnung-fuer-schneetage-in-berlin-in-30-jahren-100.html"
+  },
+  {
+   "name": "Berliner Zeitung – 30 days of snow cover last winter, snowiest since 2012; last white Christmas 2010 (4 Nov 2026)",
+   "url": "https://www.berliner-zeitung.de/article/30-tage-schnee-im-letzten-winter-und-jetzt-wann-berlin-in-diesem-jahr-zum-ersten-mal-weiss-wird-10564952"
+  },
+  {
+   "name": "Berliner Kurier – white Christmas 2026: last one 2010, DWD chance for Berlin 6.7% (1991-2020) (1 Dec 2026)",
+   "url": "https://www.berliner-kurier.de/article/weisse-weihnachten-2026-polarwirbel-erhoeht-schnee-chance-10653148"
+  },
+  {
+   "name": "dpa / Berliner Abendblatt – DWD forecast Friday 11 Dec: rain and snow showers, 3-5 °C",
+   "url": "https://berliner-abendblatt.de/berlin-news/nach-regen-drohen-frost-und-glaette-in-berlin-und-brandenburg-id357669"
+  },
+  {
+   "name": "nachrichten-heute (dts) – Berlin weather 11.12.2026: Saturday sleet or snow showers",
+   "url": "https://www.nachrichten-heute.net/1805192-wetterbericht-fuer-berlin-und-brandenburg-11-12-2026.html"
+  },
+  {
+   "name": "visitBerlin – winter sports: sledding at Teufelsberg, Insulaner, Viktoriapark",
+   "url": "https://www.visitberlin.de/de/wintersport-berlin"
+  }
+ ],
+ "caption": {
+  "text": "It's snowing in Berlin ❄️ Enjoy it: it's rarer than you think.\n\nToday (Friday 11 December): snow and sleet showers, 3 to 5°C, with more snow showers on Saturday.\n\nBerlin snow in numbers:\n• About 15 snow days a year now (days with snow on the ground), down from about 40 until the 1950s\n• Last winter was the snowiest since 2012: 30 days of snow cover\n• Last white Christmas: 2010. Chance now: about 7%\n\nIf it sticks, grab a sled: Teufelsberg, Insulaner, Viktoriapark.\n\nSnowman or sofa today?\n\nFollow @berlinin30 for daily Berlin news.",
+  "hashtags": [
+   "Berlin",
+   "BerlinSnow",
+   "Schnee",
+   "BerlinWinter",
+   "WhiteChristmas"
+  ],
+  "alt_text": "Animated Berlin bear mascot in a Santa hat, over snowy Berlin streets and a snowy park, celebrates the snow in Berlin on Friday 11 December 2026: Berlin now gets about 15 snow days a year, down from about 40 until the 1950s; last winter had 30 days of snow cover, the most since 2012; the last white Christmas was in 2010 and the chance is now about 7 percent; sledding hills include Teufelsberg, Insulaner and Viktoriapark."
+ }
+}
