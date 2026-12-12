@@ -1,0 +1,155 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "futurium-free",
+ "topic": "plans",
+ "series": "FREE BERLIN",
+ "seed": 1612,
+ "send_to": "flatmate or friend stuck at home on a cold, grey Berlin weekend",
+ "pinned_comment": "Futurium, Alexanderufer 2 (next to Hauptbahnhof): free entry, more than 5,000 m² on three floors: exhibition, Forum and a hands-on Lab (build a city in the Future Mobility Simulator). Open Mon, Wed, Fri-Sun 10:00-18:00, Thu until 20:00, closed Tuesdays. Christmas: closed 24 and 31 December, open 25 December 13:00-18:00 and 26 December 10:00-18:00; 1 January 13:00-18:00. Sofa or future?",
+ "story_poll": {
+  "q": "Free museum this weekend?",
+  "a": "I'm going",
+  "b": "Sofa wins"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE CHRISTMAS HOURS",
+  "from": 1,
+  "to": 5
+ },
+ "german": ["Futurium", "Hauptbahnhof", "Alexanderufer"],
+ "scenes": [
+  {
+   "say": "Cold weekend? This Berlin museum costs zero.",
+   "show": "Cold weekend? This Berlin museum costs €0.",
+   "visual": {
+    "type": "hook",
+    "sticker": "FREE BERLIN",
+    "lines": ["COLD OUTSIDE?", "THIS MUSEUM", "IS FREE"],
+    "hot": ["FREE"],
+    "icon": "euro"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "jump": true,
+   "move": "shake",
+   "photo": "File:Futurium Berlin bei Nacht IMG 20191012 231437 .jpg"
+  },
+  {
+   "say": "It's the Futurium, next to the Hauptbahnhof. Wait for the Christmas hours.",
+   "show": "It's the Futurium, next to Hauptbahnhof. Wait for the Christmas hours.",
+   "visual": {
+    "type": "headline",
+    "kicker": "HOUSE OF THE FUTURE",
+    "title": "FUTURIUM",
+    "sub": "Alexanderufer 2 · by Hauptbahnhof",
+    "icon": "house"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Mitte Kapelle-Ufer Futurium-001.jpg"
+  },
+  {
+   "say": "Over five thousand square metres, on three floors. All free.",
+   "show": "Over 5,000 m² on three floors. All free.",
+   "visual": {
+    "type": "number",
+    "label": "SQUARE METRES · FREE",
+    "value": "5,000+",
+    "sub": "Three floors"
+   },
+   "pose": "point_up",
+   "emotion": "shock",
+   "move": "peek",
+   "photo": "File:Le Futurium, la maison du futur (Berlin) (37330334106).jpg"
+  },
+  {
+   "say": "Inside: big ideas about our future. Humans, nature and technology.",
+   "show": "Inside: exhibitions on humans, nature and technology.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE EXHIBITION",
+    "title": "HUMANS · NATURE · TECH",
+    "icon": "bolt"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Knowledge graph installation at the Futurium Berlin 22.jpg"
+  },
+  {
+   "say": "Quick guess: what can you build in the Lab?",
+   "show": "Guess: what can you build in the Futurium Lab?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "In the Lab you can build…",
+    "options": ["A robot dog", "A whole city", "A rocket"],
+    "answer": 1
+   },
+   "pause": 2.0,
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Futurium 22-02-2021.jpg"
+  },
+  {
+   "say": "A whole city! With building blocks, in the mobility simulator.",
+   "show": "A whole city! With building blocks, in the Future Mobility Simulator.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE LAB",
+    "title": "BUILD A CITY",
+    "sub": "Future Mobility Simulator",
+    "icon": "train"
+   },
+   "pose": "celebrate",
+   "emotion": "laugh",
+   "jump": true,
+   "move": "dance",
+   "photo": "File:Futurium (36879760053).jpg"
+  },
+  {
+   "say": "Closed on Tuesdays. At Christmas, closed on the twenty-fourth and thirty-first. Open on Christmas Day.",
+   "show": "Closed Tuesdays. Christmas: closed 24 + 31 Dec, open 25 + 26 Dec.",
+   "visual": {
+    "type": "list",
+    "kicker": "OPENING HOURS",
+    "items": ["THU UNTIL 20:00", "CLOSED TUESDAYS", "24 + 31 DEC CLOSED", "25 + 26 DEC OPEN"],
+    "icons": ["calendar", "alert", "alert", "calendar"]
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "slide",
+   "photo": "File:Mitte Kapelle-Ufer Futurium-004.jpg"
+  },
+  {
+   "say": "So: sofa, or the future? Follow Berlin in thirty!",
+   "show": "Sofa or the future? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "SOFA OR",
+    "line2": "THE FUTURE?",
+    "bubble": "FUTURIUM · €0"
+   },
+   "pose": "point_down",
+   "emotion": "heart",
+   "move": "hop",
+   "photo": "File:Mitte Kapelle-Ufer Futurium-003.jpg",
+   "then": {"at": 2.0, "pose": "celebrate", "emotion": "laugh"}
+  }
+ ],
+ "caption": {
+  "text": "Free Berlin museum for a cold weekend 🚀 The Futurium costs €0.\n\nNext to Hauptbahnhof (Alexanderufer 2): more than 5,000 m² on three floors, exhibitions on humans, nature and technology, plus a hands-on Lab where you build a city.\n\nOpen 10:00-18:00, Thursdays until 20:00, closed Tuesdays.\nChristmas: closed 24 and 31 December, open 25 December (13:00-18:00) and 26 December.\n\nSofa or the future?\n\nFollow @berlinin30 for free Berlin plans.",
+  "hashtags": ["Berlin", "FreeBerlin", "Futurium", "BerlinMuseum", "BerlinTips"],
+  "alt_text": "Animated Berlin bear mascot presents the Futurium next to Berlin Hauptbahnhof: a free museum about the future with over 5,000 square metres on three floors, a hands-on Lab, and its opening hours including Christmas."
+ },
+ "sources": [
+  {"name": "Museumsportal Berlin – Futurium (free entry, hours, 5,000 m², Lab)", "url": "https://www.museumsportal-berlin.de/en/museums/futurium/"},
+  {"name": "berlin.de – museum holiday opening hours 2026 (Futurium 24-26 and 31 Dec)", "url": "https://www.berlin.de/museum/4661673-2926344-special-opening-hours-holidays.html"},
+  {"name": "Tagesspiegel – free winter tips (Futurium free, Thu until 20:00)", "url": "https://www.tagesspiegel.de/berlin/kostenlos-durch-die-kalte-jahreszeit-zehn-tipps-fur-den-berliner-winter-15214391.html"}
+ ]
+}
