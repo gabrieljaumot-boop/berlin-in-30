@@ -19,7 +19,12 @@
   "from": 1,
   "to": 2
  },
- "german": ["Weihnachtssingen", "Alte Försterei", "Köpenick", "Unioner"],
+ "german": [
+  "Weihnachtssingen",
+  "Alte Försterei",
+  "Köpenick",
+  "Unioner"
+ ],
  "scenes": [
   {
    "say": "Twenty-eight thousand people in a stadium. And no football.",
@@ -27,15 +32,21 @@
    "visual": {
     "type": "hook",
     "sticker": "BERLIN CHRISTMAS",
-    "lines": ["28,500 FANS", "NO FOOTBALL", "JUST CAROLS"],
-    "hot": ["CAROLS"],
+    "lines": [
+     "28,500 FANS",
+     "NO FOOTBALL",
+     "JUST CAROLS"
+    ],
+    "hot": [
+     "CAROLS"
+    ],
     "icon": "music"
    },
    "pose": "surprised",
    "emotion": "shock",
    "jump": true,
    "move": "shake",
-   "photo": "File:Stadion An der Alten Försterei, Weihnachtssingen 2019 steht.jpeg"
+   "photo": "File:Berlin alte försterei.jpg"
   },
   {
    "say": "It's the Weihnachtssingen at Union Berlin's stadium in Köpenick. Wait for how it started.",
@@ -49,7 +60,7 @@
    "pose": "explain",
    "emotion": "happy",
    "move": "slide",
-   "photo": "File:Berlin alte försterei.jpg"
+   "photo": "File:Stadion an der Alten Försterei in Berlin.jpg"
   },
   {
    "say": "Quick guess: how many fans came the very first time?",
@@ -58,7 +69,11 @@
     "type": "guess",
     "kicker": "QUICK QUIZ",
     "question": "First Weihnachtssingen…",
-    "options": ["89 fans", "2,000 fans", "10,000 fans"],
+    "options": [
+     "89 fans",
+     "2,000 fans",
+     "10,000 fans"
+    ],
     "answer": 0
    },
    "pause": 2.0,
@@ -68,7 +83,7 @@
    "photo": "File:Eingang Stadion Alte Försterei-2.jpg"
   },
   {
-   "say": "Eighty-nine! In two thousand three, after a bad half season, a few fans met in the stadium to sing.",
+   "say": "Eighty-nine! In two thousand three, after a bad season, a few fans met to sing.",
    "show": "89! In 2003, after a bad half season, a few fans met in the stadium to sing.",
    "visual": {
     "type": "number",
@@ -86,8 +101,14 @@
    "visual": {
     "type": "versus",
     "kicker": "UNION WEIHNACHTSSINGEN",
-    "left": {"label": "2003", "value": "89"},
-    "right": {"label": "2025", "value": "28,500"},
+    "left": {
+     "label": "2003",
+     "value": "89"
+    },
+    "right": {
+     "label": "2025",
+     "value": "28,500"
+    },
     "change": "x320",
     "change_color": "green"
    },
@@ -95,7 +116,7 @@
    "emotion": "star",
    "jump": true,
    "move": "dance",
-   "photo": "File:Stadion an der Alten Försterei in Berlin.jpg"
+   "photo": "File:Clp 20101223 Alte Försterei Weihnachtssingen.jpg"
   },
   {
    "say": "Floodlights off, thousands of candles, carols, and the Christmas story.",
@@ -108,10 +129,10 @@
    "pose": "explain",
    "emotion": "heart",
    "move": "slide",
-   "photo": "File:Clp 20101223 Alte Försterei Weihnachtssingen.jpg"
+   "photo": "File:Stadion An der Alten Försterei, Weihnachtssingen 2019 steht.jpeg"
   },
   {
-   "say": "This year: Wednesday, twenty-three December. Tickets from seven fifty, by lottery for club members.",
+   "say": "This year: twenty-three December. Tickets from seven fifty, by lottery for members.",
    "show": "This year: Wednesday 23 December. Tickets from €7.50, by lottery for club members.",
    "visual": {
     "type": "number",
@@ -138,17 +159,36 @@
    "emotion": "cool",
    "move": "hop",
    "photo": "File:Eingang Stadion Alte Försterei-1.jpg",
-   "then": {"at": 2.0, "pose": "celebrate", "emotion": "laugh"}
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
   }
  ],
  "caption": {
   "text": "Berlin's most moving Christmas tradition happens in a football stadium 🎶🕯️\n\nThe Weihnachtssingen at 1. FC Union Berlin (Stadion An der Alten Försterei, Köpenick) started in 2003 with 89 fans. On 23 December 2025: 28,500 people, floodlights off, thousands of candles, carols and the Christmas story.\n\n2026: Wednesday 23 December. Tickets from €7.50, by lottery for club members.\n\nCarols in a stadium: would you go?\n\nFollow @berlinin30 for the Berlin locals know.",
-  "hashtags": ["Berlin", "UnionBerlin", "Weihnachtssingen", "BerlinChristmas", "Köpenick"],
+  "hashtags": [
+   "Berlin",
+   "UnionBerlin",
+   "Weihnachtssingen",
+   "BerlinChristmas",
+   "Köpenick"
+  ],
   "alt_text": "Animated Berlin bear mascot tells the story of the Christmas carol singing at Union Berlin's Stadion An der Alten Försterei: 89 fans in 2003, 28,500 people in 2025, candles and carols, next edition 23 December 2026."
  },
  "sources": [
-  {"name": "1. FC Union Berlin – Christmas singing 2025: 28,500, thousands of candles", "url": "https://www.fc-union-berlin.de/en/news/christmas-singing-at-the-old-foresters-lodge-6VgFj3"},
-  {"name": "berlin.de – Weihnachtssingen 2026: 23 Dec, from €7.50, lottery, started 2003 with 89 fans", "url": "https://www.berlin.de/events/4241751-2229501-weihnachtssingen-union-berlin.html"},
-  {"name": "Berliner Kurier – 22nd edition, 2003 start with 89 people", "url": "https://www.berliner-kurier.de/article/fast-30000-fans-des-1-fc-union-singen-die-krise-weg-2284295"}
+  {
+   "name": "1. FC Union Berlin – Christmas singing 2025: 28,500, thousands of candles",
+   "url": "https://www.fc-union-berlin.de/en/news/christmas-singing-at-the-old-foresters-lodge-6VgFj3"
+  },
+  {
+   "name": "berlin.de – Weihnachtssingen 2026: 23 Dec, from €7.50, lottery, started 2003 with 89 fans",
+   "url": "https://www.berlin.de/events/4241751-2229501-weihnachtssingen-union-berlin.html"
+  },
+  {
+   "name": "Berliner Kurier – 22nd edition, 2003 start with 89 people",
+   "url": "https://www.berliner-kurier.de/article/fast-30000-fans-des-1-fc-union-singen-die-krise-weg-2284295"
+  }
  ]
 }
