@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       max-parallel: 1          # one at a time: later engines reuse the Bärli reference voice designed by qwen-design
       matrix:
-        engine: [kokoro, qwen-design, qwen, chatterbox-turbo, chatterbox]
+        engine: [kokoro, gemini, qwen-design, qwen, chatterbox-turbo, chatterbox]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,13 +34,18 @@ jobs:
         run: |
           case "${{ matrix.engine }}" in
             kokoro) bash setup.sh ;;
+            gemini) pip install -q soundfile scipy numpy pillow ;;
             qwen*) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
                    pip install -q qwen-tts soundfile scipy pillow numpy ;;
             chatterbox*) pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
                    pip install -q chatterbox-tts soundfile scipy pillow ;;
           esac
       - name: Render
-        run: for f in voicelab/*.json; do python -m ber30.voicelab "$f" --engine ${{ matrix.engine }}; done 2>&1 | tee lab.log
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ matrix.engine }}" = gemini ] && [ -z "$GEMINI_API_KEY" ]; then echo "::warning::no GEMINI_API_KEY secret: gemini skipped"; touch lab.log; exit 0; fi
+          for f in voicelab/*.json; do python -m ber30.voicelab "$f" --engine ${{ matrix.engine }}; done 2>&1 | tee lab.log
       - name: Commit
         run: |
           grep -E '::warning::' lab.log | head -20 || true

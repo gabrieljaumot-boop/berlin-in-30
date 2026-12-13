@@ -108,7 +108,37 @@ def eng_chatterbox(v, scenes, german):
         out.append((wav.squeeze(0).cpu().numpy().astype(np.float32), m.sr))
     return out
 
-ENGINES = {"kokoro": eng_kokoro, "qwen": eng_qwen, "qwen-design": eng_qwen_design,
+def gemini_tts(text, voice="Puck", style="", model="gemini-3.8-flash-tts", key=None):
+    """One Gemini TTS call (Interactions API) -> (audio float32, sr). Needs GEMINI_API_KEY."""
+    import base64, io, urllib.request
+    key = key or os.environ["GEMINI_API_KEY"]
+    item = {"type": "text", "text": text}
+    if style: item["annotations"] = [{"type": "speech_metadata", "style": style}]
+    body = {"model": model, "input": [{"type": "user_input", "content": [item]}], "response_format": {"type": "audio"},
+            "generation_config": {"speech_config": [{"voice": voice}]}}
+    for attempt in range(5):
+        try:
+            req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions", json.dumps(body).encode(),
+                                         {"Content-Type": "application/json", "x-goog-api-key": key})
+            r = json.load(urllib.request.urlopen(req, timeout=120)); break
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode()[:300]
+            if e.code in (429, 500, 503) and attempt < 4: print("   retry", e.code, msg[:120]); time.sleep(15 * (attempt + 1)); continue
+            raise RuntimeError(f"Gemini {e.code}: {msg}")
+    data = [c["data"] for st in r.get("steps", []) for c in st.get("content", []) if c.get("type") == "audio"]
+    if not data and "output_audio" in r: data = [r["output_audio"]["data"]]
+    a, sr = sf.read(io.BytesIO(base64.b64decode(data[-1])), dtype="float32")
+    return a, sr
+
+def eng_gemini(v, scenes, german):
+    """Google Gemini TTS: 30 voices, natural-language style, inline tags like <short pause>, <laugh>. Native German words."""
+    out = []
+    for s in scenes:
+        out.append(gemini_tts(s.get("say_tts", say_text(s)), v.get("voice", "Puck"), s.get("style", v.get("style", "")), v.get("model", "gemini-3.8-flash-tts")))
+        time.sleep(v.get("sleep", 1))
+    return out
+
+ENGINES = {"gemini": eng_gemini, "kokoro": eng_kokoro, "qwen": eng_qwen, "qwen-design": eng_qwen_design,
            "chatterbox-turbo": eng_chatterbox, "chatterbox": eng_chatterbox}
 
 
