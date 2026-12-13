@@ -1,0 +1,58 @@
+{
+ "variant": {
+  "id": "51-gemini-lite-achird-whole",
+  "engine": "gemini",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "Achird",
+  "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
+ },
+ "synth_seconds": 6.3,
+ "length": 37.42,
+ "timing": [
+  {
+   "start": 0.0,
+   "end": 3.3970416666666665,
+   "show": "Berlin's 10 best Christmas markets. Some close soon!"
+  },
+  {
+   "start": 3.5970416666666667,
+   "end": 8.687333333333333,
+   "show": "10 to 6: Dom\u00e4ne Dahlem, medieval RAW, Spandau, Lucia, Alexanderplatz."
+  },
+  {
+   "start": 8.887333333333334,
+   "end": 13.341666666666669,
+   "show": "Number 5: Breitscheidplatz. 100+ stalls under a sky of lights."
+  },
+  {
+   "start": 13.541666666666668,
+   "end": 16.580708333333334,
+   "show": "Number 4: Humboldt Forum. Gl\u00fchwein in front of a palace, until 3 January."
+  },
+  {
+   "start": 16.780708333333337,
+   "end": 20.509375000000002,
+   "show": "Number 3: Rotes Rathaus. Ice rink around the Neptunbrunnen + Ferris wheel."
+  },
+  {
+   "start": 20.709375000000005,
+   "end": 22.244416666666673,
+   "show": "Guess: number 1 is free, and it's in front of\u2026"
+  },
+  {
+   "start": 24.244416666666673,
+   "end": 28.59420833333334,
+   "show": "Number 2: Gendarmenmarkt. \u20ac2, but free Mon\u2013Fri 11:00\u201314:00."
+  },
+  {
+   "start": 28.79420833333334,
+   "end": 33.237750000000005,
+   "show": "Number 1: Schloss Charlottenburg. A palace lit up, free entry. Until 27 December."
+  },
+  {
+   "start": 33.43775000000001,
+   "end": 37.41754166666667,
+   "show": "Which one is yours? Follow Berlin in 30!"
+  }
+ ]
+}

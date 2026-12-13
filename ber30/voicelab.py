@@ -130,11 +130,52 @@ def gemini_tts(text, voice="Puck", style="", model="gemini-3.8-flash-tts", key=N
     a, sr = sf.read(io.BytesIO(base64.b64decode(data[-1])), dtype="float32")
     return a, sr
 
+def split_on_pauses(a, sr, texts):
+    """Cut one continuous take into len(texts) clips at the pauses that best match where each text should end
+    (by word count). Dynamic programming over silent gaps; returns clips or raises if the take has too few pauses."""
+    n = len(texts)
+    if n == 1: return [a]
+    hop = int(sr * 0.01); fr = np.abs(a[: len(a) // hop * hop]).reshape(-1, hop).max(1)
+    quiet = fr < max(fr.max() * 0.02, 1e-3)
+    gaps, i = [], 0                                     # (start, end) in frames of silent runs >= 0.18 s
+    while i < len(quiet):
+        if quiet[i]:
+            j = i
+            while j < len(quiet) and quiet[j]: j += 1
+            if j - i >= 18 and i > 0 and j < len(quiet): gaps.append((i, j))
+            i = j
+        else: i += 1
+    if len(gaps) < n - 1: raise RuntimeError(f"take has {len(gaps)} pauses, needs {n - 1}")
+    words = np.array([max(len(t.split()), 1) for t in texts], float); cum = np.cumsum(words)[:-1] / words.sum()
+    speech = np.where(~quiet)[0]; t0, t1 = speech[0], speech[-1]
+    exp = t0 + cum * (t1 - t0); mid = np.array([(g0 + g1) / 2 for g0, g1 in gaps]); ln = np.array([g1 - g0 for g0, g1 in gaps], float)
+    sig = (t1 - t0) * 0.08
+    cost = lambda k, g: ((mid[g] - exp[k]) / sig) ** 2 - 2.0 * np.log(ln[g] / 18)
+    G = len(gaps); INF = 1e18
+    D = np.full((n - 1, G), INF); B = np.zeros((n - 1, G), int)
+    for g in range(G): D[0, g] = cost(0, g)
+    for k in range(1, n - 1):
+        best, arg = INF, -1
+        for g in range(G):
+            if g > 0 and D[k - 1, g - 1] < best: best, arg = D[k - 1, g - 1], g - 1
+            if arg >= 0: D[k, g] = best + cost(k, g); B[k, g] = arg
+    g = int(np.argmin(D[n - 2])); pick = [g]
+    for k in range(n - 2, 0, -1): g = B[k, g]; pick.append(g)
+    cuts = [int(mid[g] * hop) for g in reversed(pick)]
+    return [a[x:y] for x, y in zip([0] + cuts, cuts + [len(a)])]
+
 def eng_gemini(v, scenes, german):
-    """Google Gemini TTS: 30 voices, natural-language style, inline tags like <short pause>, <laugh>. Native German words."""
+    """Google Gemini TTS: 30 voices, natural-language style, inline tags like <short pause>, <laugh>. Native German words.
+    whole=True (default): the whole script in ONE request (continuous, natural flow; 1 request per reel, the free tier
+    allows ~10 a day) with <long pause> between scenes, then cut back into scenes at those pauses."""
+    texts = [s.get("say_tts", say_text(s)) for s in scenes]
+    model = v.get("model", "gemini-3.8-flash-tts")
+    if v.get("whole", True) and len(scenes) > 1:
+        a, sr = gemini_tts(" <long pause> ".join(texts), v.get("voice", "Puck"), v.get("style", ""), model)
+        return [(c, sr) for c in split_on_pauses(a, sr, texts)]
     out = []
-    for s in scenes:
-        out.append(gemini_tts(s.get("say_tts", say_text(s)), v.get("voice", "Puck"), s.get("style", v.get("style", "")), v.get("model", "gemini-3.8-flash-tts")))
+    for s, t in zip(scenes, texts):
+        out.append(gemini_tts(t, v.get("voice", "Puck"), s.get("style", v.get("style", "")), model))
         time.sleep(v.get("sleep", 1))
     return out
 

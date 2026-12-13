@@ -1,0 +1,57 @@
+{
+ "variant": {
+  "id": "40-gemini-puck",
+  "engine": "gemini",
+  "voice": "Puck",
+  "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
+ },
+ "synth_seconds": 86.9,
+ "length": 37.97,
+ "timing": [
+  {
+   "start": 0.0,
+   "end": 3.0,
+   "show": "Berlin's 10 best Christmas markets. Some close soon!"
+  },
+  {
+   "start": 3.2,
+   "end": 7.87,
+   "show": "10 to 6: Dom\u00e4ne Dahlem, medieval RAW, Spandau, Lucia, Alexanderplatz."
+  },
+  {
+   "start": 8.07,
+   "end": 12.557833333333335,
+   "show": "Number 5: Breitscheidplatz. 100+ stalls under a sky of lights."
+  },
+  {
+   "start": 12.757833333333334,
+   "end": 16.267833333333336,
+   "show": "Number 4: Humboldt Forum. Gl\u00fchwein in front of a palace, until 3 January."
+  },
+  {
+   "start": 16.467833333333335,
+   "end": 20.137833333333333,
+   "show": "Number 3: Rotes Rathaus. Ice rink around the Neptunbrunnen + Ferris wheel."
+  },
+  {
+   "start": 20.337833333333336,
+   "end": 22.897833333333335,
+   "show": "Guess: number 1 is free, and it's in front of\u2026"
+  },
+  {
+   "start": 24.897833333333338,
+   "end": 29.547833333333337,
+   "show": "Number 2: Gendarmenmarkt. \u20ac2, but free Mon\u2013Fri 11:00\u201314:00."
+  },
+  {
+   "start": 29.74783333333334,
+   "end": 35.37783333333334,
+   "show": "Number 1: Schloss Charlottenburg. A palace lit up, free entry. Until 27 December."
+  },
+  {
+   "start": 35.57783333333334,
+   "end": 37.96783333333334,
+   "show": "Which one is yours? Follow Berlin in 30!"
+  }
+ ]
+}

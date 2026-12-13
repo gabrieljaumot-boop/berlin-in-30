@@ -79,36 +79,56 @@
    "id": "40-gemini-puck",
    "engine": "gemini",
    "voice": "Puck",
-   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
+   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice.",
+   "whole": false
   },
   {
    "id": "41-gemini-fenrir",
    "engine": "gemini",
    "voice": "Fenrir",
+   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice.",
+   "whole": false
+  },
+  {
+   "id": "50-gemini-lite-puck-whole",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "Puck",
    "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
   },
   {
-   "id": "42-gemini-achird",
+   "id": "51-gemini-lite-achird-whole",
    "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
    "voice": "Achird",
    "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
   },
   {
-   "id": "43-gemini-zubenelgenubi",
+   "id": "52-gemini-lite-zubenelgenubi-whole",
    "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
    "voice": "Zubenelgenubi",
    "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
   },
   {
-   "id": "44-gemini-sadachbia",
+   "id": "53-gemini-lite-sadachbia-whole",
    "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
    "voice": "Sadachbia",
    "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
   },
   {
-   "id": "45-gemini-algenib",
+   "id": "54-gemini-lite-algenib-whole",
    "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
    "voice": "Algenib",
+   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
+  },
+  {
+   "id": "55-gemini-lite-fenrir-whole",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "Fenrir",
    "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
   }
  ]
