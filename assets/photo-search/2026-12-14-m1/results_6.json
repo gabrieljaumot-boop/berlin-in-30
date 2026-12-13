@@ -1,0 +1,29 @@
+{
+ "query": "Winterwelt Potsdamer Platz",
+ "results": [
+  {
+   "title": "File:Christian Hanke.jpg",
+   "author": "Assenmacher",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 325,
+   "h": 326,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/75/Christian_Hanke.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Christian_Hanke.jpg",
+   "date": "2011-11-05",
+   "index": 1
+  },
+  {
+   "title": "File:Norbert Schramm.jpg",
+   "author": "Assenmacher",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 364,
+   "h": 680,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/db/Norbert_Schramm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Norbert_Schramm.jpg",
+   "date": "2011-11-05",
+   "index": 2
+  }
+ ]
+}

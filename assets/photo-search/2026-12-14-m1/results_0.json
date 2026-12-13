@@ -1,0 +1,53 @@
+{
+ "query": "Weihnachtsmarkt Gendarmenmarkt",
+ "results": [
+  {
+   "title": "File:Weihnachtszauber-Gendarmenmarkt-Berlin2016-Weihnachtsmarkt.jpg",
+   "author": "Andreas Trojak",
+   "license": "CC BY 2.0",
+   "ok": true,
+   "w": 5184,
+   "h": 3456,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Weihnachtszauber-Gendarmenmarkt-Berlin2016-Weihnachtsmarkt.jpg/960px-Weihnachtszauber-Gendarmenmarkt-Berlin2016-Weihnachtsmarkt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Weihnachtszauber-Gendarmenmarkt-Berlin2016-Weihnachtsmarkt.jpg",
+   "date": "2016-11-29",
+   "index": 1
+  },
+  {
+   "title": "File:Weihnachtskitsch am Gendarmenmarkt.jpg",
+   "author": "O.Gaudig",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 4525,
+   "h": 3337,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Weihnachtskitsch_am_Gendarmenmarkt.jpg/960px-Weihnachtskitsch_am_Gendarmenmarkt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Weihnachtskitsch_am_Gendarmenmarkt.jpg",
+   "date": "2025-11-26",
+   "index": 2
+  },
+  {
+   "title": "File:B-weihn-markt.jpg",
+   "author": "Bgabel",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 1117,
+   "h": 612,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/B-weihn-markt.jpg/960px-B-weihn-markt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:B-weihn-markt.jpg",
+   "date": "10.12.11",
+   "index": 3
+  },
+  {
+   "title": "File:August Wilhelm Ammon - 6d6fa04003.jpg",
+   "author": "August Wilhelm Ammon",
+   "license": "Public domain",
+   "ok": true,
+   "w": 750,
+   "h": 1023,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b0/August_Wilhelm_Ammon_-_6d6fa04003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:August_Wilhelm_Ammon_-_6d6fa04003.jpg",
+   "date": "",
+   "index": 4
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "query": "Cottbus Weihnachtsmarkt",
+ "results": [
+  {
+   "title": "File:Cottbus - Weihnachtsmarkt.jpg",
+   "author": "Stefan Fussan",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 1200,
+   "h": 784,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Cottbus_-_Weihnachtsmarkt.jpg/960px-Cottbus_-_Weihnachtsmarkt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cottbus_-_Weihnachtsmarkt.jpg",
+   "date": "2009-12",
+   "index": 1
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-43437-0002, Berlin, vom Zoll beschlagnahmte Lebensmittel.jpg",
+   "author": "Horst Sturm",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 800,
+   "h": 527,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Bundesarchiv_Bild_183-43437-0002%2C_Berlin%2C_vom_Zoll_beschlagnahmte_Lebensmittel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-43437-0002,_Berlin,_vom_Zoll_beschlagnahmte_Lebensmittel.jpg",
+   "date": "20 Decembe",
+   "index": 2
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-43137-0001, Berlin, vom Zoll beschlagnahmte Lebensmittel.jpg",
+   "author": "Horst Sturm",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 612,
+   "h": 800,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/72/Bundesarchiv_Bild_183-43137-0001%2C_Berlin%2C_vom_Zoll_beschlagnahmte_Lebensmittel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-43137-0001,_Berlin,_vom_Zoll_beschlagnahmte_Lebensmittel.jpg",
+   "date": "20 Decembe",
+   "index": 3
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "query": "Berliner Dom Kuppel innen",
+ "results": [
+  {
+   "title": "File:Berlin Dom Innen Kuppel.JPG",
+   "author": "Zairon",
+   "license": "CC0",
+   "ok": true,
+   "w": 2048,
+   "h": 1536,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Berlin_Dom_Innen_Kuppel.JPG/960px-Berlin_Dom_Innen_Kuppel.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin_Dom_Innen_Kuppel.JPG",
+   "date": "2010-08-22",
+   "index": 1
+  },
+  {
+   "title": "File:Bundesarchiv Bild 102-00760, Berlin, Dom.jpg",
+   "author": "Unknown authorUnknown author",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 800,
+   "h": 574,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Bundesarchiv_Bild_102-00760%2C_Berlin%2C_Dom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00760,_Berlin,_Dom.jpg",
+   "date": "1923date Q",
+   "index": 3
+  }
+ ]
+}

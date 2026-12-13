@@ -1,0 +1,41 @@
+{
+ "query": "Berliner Dom",
+ "results": [
+  {
+   "title": "File:Berlin Cathedral with bells ringing.webm",
+   "author": "Morn",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 1280,
+   "h": 720,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Berlin_Cathedral_with_bells_ringing.webm/960px-Berlin_Cathedral_with_bells_ringing.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin_Cathedral_with_bells_ringing.webm",
+   "date": "2016-04-27",
+   "index": 1
+  },
+  {
+   "title": "File:View from Humboldt-Box.webm",
+   "author": "Morn",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 1280,
+   "h": 720,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/View_from_Humboldt-Box.webm/960px-View_from_Humboldt-Box.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+   "page": "https://commons.wikimedia.org/wiki/File:View_from_Humboldt-Box.webm",
+   "date": "2016-04-24",
+   "index": 2
+  },
+  {
+   "title": "File:Sing-Aka.webm",
+   "author": "Lear 21",
+   "license": "CC BY 3.0",
+   "ok": true,
+   "w": 1916,
+   "h": 1008,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Sing-Aka.webm/960px-Sing-Aka.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+   "page": "https://commons.wikimedia.org/wiki/File:Sing-Aka.webm",
+   "date": "2024-10-03",
+   "index": 3
+  }
+ ]
+}

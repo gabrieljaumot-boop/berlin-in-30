@@ -1,0 +1,53 @@
+{
+ "query": "Berliner Dom Innenraum",
+ "results": [
+  {
+   "title": "File:Altar Berliner Dom 2.JPG",
+   "author": "Bärwinkel,Klaus",
+   "license": "CC BY 3.0",
+   "ok": true,
+   "w": 4103,
+   "h": 3077,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Altar_Berliner_Dom_2.JPG/960px-Altar_Berliner_Dom_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Altar_Berliner_Dom_2.JPG",
+   "date": "2014-09-18",
+   "index": 1
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-20532-0002, Berlin, Dom, Innenraum.jpg",
+   "author": "Weiß",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 540,
+   "h": 800,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Bundesarchiv_Bild_183-20532-0002%2C_Berlin%2C_Dom%2C_Innenraum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-20532-0002,_Berlin,_Dom,_Innenraum.jpg",
+   "date": "25 July 19",
+   "index": 2
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-1985-0913-304, Berlin, Französische Friedrichstadtkirche, Innenraum.jpg",
+   "author": "Peter Heinz Junge",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 710,
+   "h": 800,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Bundesarchiv_Bild_183-1985-0913-304%2C_Berlin%2C_Franz%C3%B6sische_Friedrichstadtkirche%2C_Innenraum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1985-0913-304,_Berlin,_Franz%C3%B6sische_Friedrichstadtkirche,_Innenraum.jpg",
+   "date": "18 Septemb",
+   "index": 3
+  },
+  {
+   "title": "File:Berlin Domkirche Innenansicht 1705 (GP Busch n E von Göthe).jpg",
+   "author": "G. P. Busch nach einem Entwurf von Eosan",
+   "license": "Public domain",
+   "ok": true,
+   "w": 1272,
+   "h": 1920,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Berlin_Domkirche_Innenansicht_1705_%28GP_Busch_n_E_von_G%C3%B6the%29.jpg/960px-Berlin_Domkirche_Innenansicht_1705_%28GP_Busch_n_E_von_G%C3%B6the%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin_Domkirche_Innenansicht_1705_(GP_Busch_n_E_von_G%C3%B6the).jpg",
+   "date": "1705",
+   "index": 4
+  }
+ ]
+}
