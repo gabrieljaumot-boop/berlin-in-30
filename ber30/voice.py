@@ -43,3 +43,84 @@ def assemble(clips, scenes, out_wav, pause=0.2):
     sf.write(raw, np.concatenate(parts), sr)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", MASTER, "-ar", "48000", "-ac", "1", out_wav], check=True)
     return timing
+
+
+# ---------------------------------------------------------------- other engines (Qwen3-TTS, Chatterbox, Gemini)
+# story.json: "tts": {"engine": "qwen-design", "ref": "assets/voice/barli.wav", ...}  (see ber30/voicelab.py for engines)
+# Heavy engines can't run in cloud sessions (Hugging Face is blocked): the voice bot (.github/workflows/voice.yml)
+# renders each scene into stories/<dir>/voice/ on push; the build reuses those clips while the scene's text is unchanged.
+import hashlib
+
+def clip_key(tts, scene):
+    keep = {k: scene.get(k) for k in ("say", "say_tts", "style", "instruct") if scene.get(k)}
+    return hashlib.sha1(json.dumps([tts, keep], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]
+
+def clip_paths(story_dir, story):
+    tts = story["tts"]
+    return [os.path.join(story_dir, "voice", f"scene_{i}_{clip_key(tts, s)}.flac") for i, s in enumerate(story["scenes"])]
+
+def render_missing(story_dir, story, scenes_idx=None):
+    """Render the clips that are missing (where the engine can run: the voice bot, or here for Gemini with a key)."""
+    from . import voicelab
+    paths = clip_paths(story_dir, story); tts = dict(story["tts"])
+    todo = [i for i, p in enumerate(paths) if not os.path.exists(p)] if scenes_idx is None else scenes_idx
+    if not todo: return []
+    tts.setdefault("id", os.path.basename(story_dir))
+    clips = voicelab.ENGINES[tts["engine"]](tts, [story["scenes"][i] for i in todo], story.get("german", []))
+    os.makedirs(os.path.join(story_dir, "voice"), exist_ok=True)
+    keep = set(paths)
+    for f in os.listdir(os.path.join(story_dir, "voice")):          # drop clips of old texts
+        if f.startswith("scene_") and os.path.join(story_dir, "voice", f) not in keep: os.remove(os.path.join(story_dir, "voice", f))
+    for i, (a, sr) in zip(todo, clips): sf.write(paths[i], a, sr)
+    return todo
+
+def narrate(story, story_dir, out_wav):
+    """The build's entry point: Kokoro locally, or the cached clips of another engine."""
+    scenes, pause = story["scenes"], story.get("pause", 0.2)
+    tts = story.get("tts")
+    if not tts or tts.get("engine") == "kokoro":
+        tts = tts or {}
+        return synth(scenes, out_wav, voice=tts.get("voice", story.get("voice", "am_michael")),
+                     speed=tts.get("speed", story.get("speed", 1.12)), pause=pause, german=story.get("german", []))
+    paths = clip_paths(story_dir, story)
+    missing = [i for i, p in enumerate(paths) if not os.path.exists(p)]
+    if missing and tts["engine"] == "gemini" and os.environ.get("GEMINI_API_KEY"):
+        render_missing(story_dir, story); missing = []
+    if missing:
+        raise SystemExit(f"   ! voice ({tts['engine']}) not rendered yet for scene(s) {', '.join(str(i + 1) for i in missing)}: "
+                         "commit + push story.json, the voice bot renders it (~5-15 min), then git pull and build again")
+    return assemble([sf.read(p, dtype="float32") for p in paths], scenes, out_wav, pause)
+
+
+def bot(days=4):
+    """Voice bot (GitHub Actions): render missing clips for recent stories that use a non-Kokoro engine."""
+    import datetime, glob
+    from .common import ROOT
+    cutoff = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+    for p in sorted(glob.glob(os.path.join(ROOT, "stories", "*", "story.json"))):
+        d = os.path.dirname(p)
+        if os.path.basename(d)[:10] < cutoff: continue
+        story = json.load(open(p)); tts = story.get("tts")
+        if not tts or tts.get("engine") == "kokoro": continue
+        try:
+            done = render_missing(d, story)
+            if done: print(f"voice: {os.path.basename(d)} scenes {[i + 1 for i in done]} ({tts['engine']})", flush=True)
+        except Exception as e:
+            import traceback; traceback.print_exc(); print(f"::warning::voice failed for {os.path.basename(d)}: {e}")
+
+def engines_needed(days=4):
+    """Engines the bot must install for the pending stories (printed for the workflow)."""
+    import datetime, glob
+    from .common import ROOT
+    cutoff = (datetime.date.today() - datetime.timedelta(days=days)).isoformat(); need = set()
+    for p in sorted(glob.glob(os.path.join(ROOT, "stories", "*", "story.json"))):
+        d = os.path.dirname(p)
+        if os.path.basename(d)[:10] < cutoff: continue
+        story = json.load(open(p)); tts = story.get("tts")
+        if tts and tts.get("engine") != "kokoro" and any(not os.path.exists(x) for x in clip_paths(d, story)): need.add(tts["engine"])
+    return sorted(need)
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["bot"]: bot()
+    elif sys.argv[1:] == ["needed"]: print(" ".join(engines_needed()))
