@@ -7,7 +7,7 @@
   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
  },
  "synth_seconds": 6.2,
- "length": 35.29,
+ "length": 35.51,
  "timing": [
   {
    "start": 0.0,
@@ -16,42 +16,42 @@
   },
   {
    "start": 4.099875,
-   "end": 4.905208333333333,
+   "end": 8.628166666666667,
    "show": "10 to 6: Dom\u00e4ne Dahlem, medieval RAW, Spandau, Lucia, Alexanderplatz."
   },
   {
-   "start": 5.105208333333334,
-   "end": 9.317416666666666,
+   "start": 8.828166666666668,
+   "end": 12.772458333333335,
    "show": "Number 5: Breitscheidplatz. 100+ stalls under a sky of lights."
   },
   {
-   "start": 9.517416666666668,
-   "end": 12.613916666666668,
+   "start": 12.972458333333336,
+   "end": 16.346208333333337,
    "show": "Number 4: Humboldt Forum. Gl\u00fchwein in front of a palace, until 3 January."
   },
   {
-   "start": 12.813916666666668,
-   "end": 16.18766666666667,
+   "start": 16.546208333333336,
+   "end": 19.996250000000003,
    "show": "Number 3: Rotes Rathaus. Ice rink around the Neptunbrunnen + Ferris wheel."
   },
   {
-   "start": 16.387666666666668,
-   "end": 19.837708333333335,
+   "start": 20.196250000000003,
+   "end": 21.56854166666667,
    "show": "Guess: number 1 is free, and it's in front of\u2026"
   },
   {
-   "start": 21.837708333333335,
-   "end": 27.751541666666668,
+   "start": 23.56854166666667,
+   "end": 27.977958333333333,
    "show": "Number 2: Gendarmenmarkt. \u20ac2, but free Mon\u2013Fri 11:00\u201314:00."
   },
   {
-   "start": 27.95154166666667,
-   "end": 32.90058333333334,
+   "start": 28.177958333333336,
+   "end": 33.127,
    "show": "Number 1: Schloss Charlottenburg. A palace lit up, free entry. Until 27 December."
   },
   {
-   "start": 33.10058333333334,
-   "end": 35.285000000000004,
+   "start": 33.327000000000005,
+   "end": 35.51141666666667,
    "show": "Which one is yours? Follow Berlin in 30!"
   }
  ]

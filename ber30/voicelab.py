@@ -164,6 +164,43 @@ def split_on_pauses(a, sr, texts):
     cuts = [int(mid[g] * hop) for g in reversed(pick)]
     return [a[x:y] for x, y in zip([0] + cuts, cuts + [len(a)])]
 
+def _gaps(a, sr, min_s=0.12):
+    hop = int(sr * 0.01); fr = np.abs(a[: len(a) // hop * hop]).reshape(-1, hop).max(1)
+    quiet = fr < max(fr.max() * 0.02, 1e-3); out, i = [], 0
+    while i < len(quiet):
+        if quiet[i]:
+            j = i
+            while j < len(quiet) and quiet[j]: j += 1
+            if j - i >= min_s * 100 and i > 0 and j < len(quiet): out.append(((i + j) / 2 * hop, (j - i) * hop))
+            i = j
+        else: i += 1
+    return out                                               # [(mid sample, length samples)]
+
+def align_split(a, sr, scenes, german):
+    """Cut one continuous take into scenes: render the same script with Kokoro (known scene boundaries), align the two
+    takes with DTW on MFCCs, map each boundary across, snap it to the nearest pause. No speech recogniser needed."""
+    import librosa
+    ref = eng_kokoro({"voice": "am_michael", "speed": 1.1}, scenes, german)
+    R, bounds, t = [], [], 0
+    for i, (c, csr) in enumerate(ref):
+        c = librosa.resample(np.asarray(c, np.float32), orig_sr=csr, target_sr=16000)
+        idx = np.where(np.abs(c) > 0.008)[0]; c = c[idx[0]:idx[-1] + 1] if len(idx) else c
+        R.append(c); t += len(c)
+        if i < len(ref) - 1: R.append(np.zeros(4800, np.float32)); bounds.append(t + 2400); t += 4800
+    r = np.concatenate(R); y = librosa.resample(np.asarray(a, np.float32), orig_sr=sr, target_sr=16000)
+    def feat(x):
+        m = librosa.feature.mfcc(y=x, sr=16000, n_mfcc=20, hop_length=160, n_fft=512)[1:]
+        return (m - m.mean(1, keepdims=True)) / (m.std(1, keepdims=True) + 1e-6)
+    _, wp = librosa.sequence.dtw(X=feat(r), Y=feat(y), metric="cosine")
+    wp = wp[::-1]
+    gaps = _gaps(a, sr); cuts = []
+    for b in bounds:
+        fb = b // 160; ty = wp[wp[:, 0] == fb, 1]
+        tt = (ty.mean() if len(ty) else wp[np.argmin(np.abs(wp[:, 0] - fb)), 1]) * 160 / 16000 * sr
+        near = [(abs(m - tt) - 0.5 * ln, m) for m, ln in gaps if abs(m - tt) < 0.6 * sr and (not cuts or m > cuts[-1])]
+        cuts.append(int(min(near)[1]) if near else int(tt))
+    return [a[x:y_] for x, y_ in zip([0] + cuts, cuts + [len(a)])]
+
 def eng_gemini(v, scenes, german):
     """Google Gemini TTS: 30 voices, natural-language style, inline tags like <short pause>, <laugh>. Native German words.
     whole=True (default): the whole script in ONE request (continuous, natural flow; 1 request per reel, the free tier
@@ -172,7 +209,9 @@ def eng_gemini(v, scenes, german):
     model = v.get("model", "gemini-3.8-flash-tts")
     if v.get("whole", True) and len(scenes) > 1:
         a, sr = gemini_tts(" <long pause> ".join(texts), v.get("voice", "Puck"), v.get("style", ""), model)
-        return [(c, sr) for c in split_on_pauses(a, sr, texts)]
+        if v.get("keep_take", True):
+            os.makedirs(os.path.join(OUT, "_takes"), exist_ok=True); sf.write(os.path.join(OUT, "_takes", v["id"] + ".flac"), a, sr)
+        return [(c, sr) for c in align_split(a, sr, scenes, german)]
     out = []
     for s, t in zip(scenes, texts):
         out.append(gemini_tts(t, v.get("voice", "Puck"), s.get("style", v.get("style", "")), model))

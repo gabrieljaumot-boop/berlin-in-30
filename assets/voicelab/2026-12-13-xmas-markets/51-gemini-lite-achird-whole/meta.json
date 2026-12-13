@@ -7,7 +7,7 @@
   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
  },
  "synth_seconds": 6.3,
- "length": 37.42,
+ "length": 37.48,
  "timing": [
   {
    "start": 0.0,
@@ -46,12 +46,12 @@
   },
   {
    "start": 28.79420833333334,
-   "end": 33.237750000000005,
+   "end": 34.927916666666675,
    "show": "Number 1: Schloss Charlottenburg. A palace lit up, free entry. Until 27 December."
   },
   {
-   "start": 33.43775000000001,
-   "end": 37.41754166666667,
+   "start": 35.12791666666668,
+   "end": 37.48387500000001,
    "show": "Which one is yours? Follow Berlin in 30!"
   }
  ]
