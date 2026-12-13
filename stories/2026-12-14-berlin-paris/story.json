@@ -10,7 +10,7 @@
  "teaser": {
   "text": "WAIT FOR THE NIGHT OPTION",
   "from": 1,
-  "to": 6
+  "to": 5
  },
  "german": [
   "Hauptbahnhof",
@@ -126,7 +126,7 @@
    "photo": "File:2. Klasse des ICE 3 (nach Redesign).jpg"
   },
   {
-   "say": "Leave at five past seven, and you're in Paris at ten to three.",
+   "say": "Leave at seven-oh-five. Paris by ten to three.",
    "show": "Berlin Hbf 07:05 → Paris Est 14:50.",
    "visual": {
     "type": "headline",
@@ -155,8 +155,8 @@
    "photo": "File:ICE - Gare de Paris-Est - 2019-05-17 - patrick janicek.jpg"
   },
   {
-   "say": "Rather sleep? The night train leaves Hauptbahnhof Monday, Wednesday and Friday evenings. Wake up in Paris.",
-   "show": "Rather sleep? Night train from Berlin Hbf: Mon, Wed, Fri evenings. Wake up in Paris.",
+   "say": "Rather sleep? Night train, three evenings a week. Wake up in Paris.",
+   "show": "Rather sleep? Night train from Berlin Hbf, Mon · Wed · Fri evenings. Wake up in Paris.",
    "visual": {
     "type": "headline",
     "kicker": "OR SLEEP THERE",
