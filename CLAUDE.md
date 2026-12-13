@@ -31,6 +31,10 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
     who would send it to whom, sources (links), suggested posting time, what Skip should double-check.
 
 ## What to cover (priority order)
+**Breadth test first (Dec 2026 data):** would most people living in Berlin care? Median views: money/prices 1,171 · €X vs €0 / free 622 ·
+everyday surprises 350 · calendar warnings 235 · paperwork/rules/rent 169. Narrow paperwork (Abmeldung, WBS, Kaution, old tax years) only when
+nearly everyone is affected. **Sends**: the most-sent reels (2.3–3.8% of viewers vs 1.0% average) were free or time-limited things to do
+with friends (Yeah 27 tickets, ice rink €4, shops closed 4 days): put the date/price on screen.
 1. Housing / rent / WG-hunting / Anmeldung · 2. Transport (U-Bahn, S-Bahn, BVG strikes, closures, Deutschlandticket) · 3. Plans & leisure
 (free/cheap things, lakes, parks, flea markets, festivals) · 4. Jobs & money (wages, prices, cost of living, taxes) · 5. Rules & fines that affect you
 (Ruhezeit, recycling/Pfand, Rundfunkbeitrag, fare dodging, e-scooters) · 6. City & weather · 7. Viral curiosities.
@@ -43,6 +47,14 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
 Clickbait in framing, never in facts: exaggerate the angle, never invent or distort numbers.
 
 **Scene 1 = the hook (0–3 s) — ALWAYS. The build refuses a story whose first scene is not `hook`.**
+- **Hook v4 (analytics pass, 13 Dec 2026, 63 reels in Metricool) — use it on every new reel:** story `"hook_style": "full"`.
+  The hook's photo/video plays full-bleed and bright (no pavement, no sunburst, Bärli small in the corner). The hook `say` has TWO short
+  sentences: at the start of the second one comes the BEAT (cut to the scene's `"cut": {"video": "File:..", "photo": "File:.."}` shot,
+  white flash, punch-in) and `visual.lines2` replaces `lines` (e.g. lines "€15 / TO GET IN?" → lines2 "LOCALS / PAY €0"). Beat by ~2 s.
+  `"beat": <seconds>` overrides; `"hook_dim"` (default 0.06) and `"bear_x"` tune it. The cut shot must also show what is said.
+- **Say the surprising fact first.** Never open with a question that picks out a group ("Leaving Berlin?", "Sending presents abroad?",
+  "Moving out?"): those hooks got median 169 views / 42% 3-s hold vs 382 / 47% for statements. Price questions ("€20 for this view?") are fine.
+  Best holds: an odd statement about normal life ("The yellow bin and the orange bin are the same bin" 69%, "Never ask for a Berliner" 65%).
 - `hook` template: 2–3 short lines, hot words coloured (`hot`), a `sticker` topic tag, optional `icon`. Frame 0 = the cover, hook text big.
 - Hook formulas: shocking fact, contrast ("Rents froze… so why is your WG €750?"), money ("€2 vs €0: same Christmas market"), warning
   ("Don't take the S-Bahn on Friday if…"), secret ("Berliners don't tell tourists this"), "you're doing it wrong", numbers that sound impossible.
@@ -50,7 +62,7 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
 
 **Keep them watching**
 - Scene 2 opens a loop ("Wait for the three-day market"); story-level `"teaser": {"text","from":1,"to":<scene before the payoff>}`.
-- Best fact last, then an easy question tied to the hook + "Follow Berlin in thirty!". Ideally the last line flows back into the first.
+- Best fact last, then an easy question tied to the hook + a follow line WITH a reason ("Follow Berlin in thirty for free Berlin, every day!"): 40k views gave only ~90 follows. Ideally the last line flows back into the first.
 - One idea per scene, a new visual every 2–4 s, 6–9 scenes. Change Bärli's emotion often. `zoom` 0.14–0.18, `dim` 0.32–0.38.
 - Length: ~30 s is a guide. German names make lines longer: cut filler words, never a good fact or the payoff.
 - No engagement bait ("comment YES", "tag 3 friends", "send this to…", "share"). Genuine questions are fine.
