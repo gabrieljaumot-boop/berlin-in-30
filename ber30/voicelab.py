@@ -1,0 +1,196 @@
+"""Voice lab: render the same story narration with several TTS engines/settings, side by side, and score them.
+
+Runs where the models can be downloaded (GitHub Actions, `.github/workflows/voice.yml`; Hugging Face is blocked
+in cloud sessions). Each variant is rendered scene by scene, assembled with the same pauses and mastering as the
+real build (voice.assemble), and written as MP3 + per-scene WAVs, so the winning take can be dropped into a build.
+
+    python -m ber30.voicelab voicelab/<name>.json [--engine qwen]      # all variants, or only one engine
+    python -m ber30.voicelab --score assets/voicelab/<name>            # MOS/WER table for rendered variants
+
+Config (voicelab/<name>.json):
+    {"story": "stories/.../story.json", "variants": [
+        {"id": "kokoro-michael-1.2", "engine": "kokoro", "voice": "am_michael", "speed": 1.2},
+        {"id": "qwen-ryan", "engine": "qwen", "speaker": "Ryan", "instruct": "..."},
+        {"id": "qwen-design", "engine": "qwen-design", "design": "<voice description>", "instruct": "..."},
+        {"id": "chatterbox-turbo", "engine": "chatterbox-turbo", "ref": "assets/voice/barli_ref.wav"}]}
+"""
+import json, os, re, sys, time
+import numpy as np, soundfile as sf
+from .common import ROOT
+
+OUT = os.path.join(ROOT, "assets", "voicelab")
+REF_TEXT = ("Hey, it's Bärli! I've lived in Berlin since before the Wall fell, so trust me on this one: "
+            "the best Christmas market in town is free, and almost nobody knows about it.")
+
+
+def say_text(scene, plain=False):
+    """Narration as a TTS engine should read it: numbers are already words; turn list colons into commas."""
+    t = scene["say"]
+    if plain: t = t.replace("…", "...")
+    return t
+
+
+# ---------------------------------------------------------------- engines (each returns list of (audio, sr))
+def eng_kokoro(v, scenes, german):
+    from . import voice as V, german as de
+    k = V.kokoro(); out = []
+    for s in scenes:
+        ph = de.phonemes(s["say"], german)
+        a, sr = (k.create(ph, voice=v.get("voice", "am_michael"), speed=v.get("speed", 1.2), lang="en-us", is_phonemes=True) if ph
+                 else k.create(s["say"], voice=v.get("voice", "am_michael"), speed=v.get("speed", 1.2), lang="en-us"))
+        out.append((np.asarray(a, np.float32), sr))
+    return out
+
+
+_qwen = {}
+def _qwen_model(kind, size="1.7B"):
+    import torch
+    from qwen_tts import Qwen3TTSModel
+    key = f"Qwen/Qwen3-TTS-12Hz-{size}-{kind}"
+    if key not in _qwen:
+        torch.set_num_threads(os.cpu_count() or 4)
+        _qwen[key] = Qwen3TTSModel.from_pretrained(key, device_map="cpu", dtype=torch.float32)
+    return _qwen[key]
+
+def _gen_kw(v):
+    return {k: v[k] for k in ("temperature", "top_p", "top_k", "repetition_penalty") if k in v}
+
+def eng_qwen(v, scenes, german):
+    """Qwen3-TTS CustomVoice: built-in speaker (Ryan, Aiden) + a natural-language delivery instruction."""
+    m = _qwen_model("CustomVoice", v.get("size", "1.7B")); out = []
+    for s in scenes:
+        wavs, sr = m.generate_custom_voice(text=say_text(s), language=v.get("language", "English"), speaker=v["speaker"],
+                                           instruct=s.get("instruct", v.get("instruct", "")), **_gen_kw(v))
+        out.append((np.asarray(wavs[0], np.float32), sr))
+    return out
+
+def qwen_reference(v, path):
+    """Design a voice once from a text description (VoiceDesign) and keep the clip as the reusable reference."""
+    if os.path.exists(path): a, sr = sf.read(path, dtype="float32"); return a, sr
+    m = _qwen_model("VoiceDesign")
+    wavs, sr = m.generate_voice_design(text=v.get("ref_text", REF_TEXT), language="English", instruct=v["design"], **_gen_kw(v))
+    os.makedirs(os.path.dirname(path), exist_ok=True); sf.write(path, wavs[0], sr)
+    return np.asarray(wavs[0], np.float32), sr
+
+def eng_qwen_design(v, scenes, german):
+    """VoiceDesign -> reference clip -> Base model voice clone: one consistent, made-to-measure Bärli voice."""
+    ref = v.get("ref") or os.path.join(OUT, "_refs", v["id"] + ".wav")
+    ra, rsr = qwen_reference(v, os.path.join(ROOT, ref) if not os.path.isabs(ref) else ref)
+    m = _qwen_model("Base", v.get("size", "1.7B"))
+    prompt = m.create_voice_clone_prompt(ref_audio=(ra, rsr), ref_text=v.get("ref_text", REF_TEXT))
+    out = []
+    for s in scenes:
+        wavs, sr = m.generate_voice_clone(text=say_text(s), language=v.get("language", "English"), voice_clone_prompt=prompt, **_gen_kw(v))
+        out.append((np.asarray(wavs[0], np.float32), sr))
+    return out
+
+_cb = {}
+def eng_chatterbox(v, scenes, german):
+    """Chatterbox (Resemble AI, MIT). turbo: fast, paralinguistic tags ([chuckle]); multilingual: exaggeration knob."""
+    import torch
+    torch.set_num_threads(os.cpu_count() or 4)
+    kind = v["engine"]
+    if kind not in _cb:
+        if kind == "chatterbox-turbo":
+            from chatterbox.tts_turbo import ChatterboxTurboTTS as C
+        else:
+            from chatterbox.tts import ChatterboxTTS as C
+        _cb[kind] = C.from_pretrained(device="cpu")
+    m = _cb[kind]; ref = v.get("ref")
+    if ref and not os.path.isabs(ref): ref = os.path.join(ROOT, ref)
+    out = []
+    for i, s in enumerate(scenes):
+        kw = dict(audio_prompt_path=ref) if (ref and i == 0) else {}
+        if kind != "chatterbox-turbo":
+            kw.update(exaggeration=v.get("exaggeration", 0.6), cfg_weight=v.get("cfg_weight", 0.4))
+        if "temperature" in v: kw["temperature"] = v["temperature"]
+        wav = m.generate(s.get("say_cb", say_text(s)), **kw)
+        out.append((wav.squeeze(0).cpu().numpy().astype(np.float32), m.sr))
+    return out
+
+ENGINES = {"kokoro": eng_kokoro, "qwen": eng_qwen, "qwen-design": eng_qwen_design,
+           "chatterbox-turbo": eng_chatterbox, "chatterbox": eng_chatterbox}
+
+
+# ---------------------------------------------------------------- run + score
+def run(cfg_path, only=None):
+    from . import voice as V
+    cfg = json.load(open(cfg_path)); name = os.path.splitext(os.path.basename(cfg_path))[0]
+    story = json.load(open(os.path.join(ROOT, cfg["story"])))
+    scenes = story["scenes"]; german = story.get("german", [])
+    d = os.path.join(OUT, name); os.makedirs(d, exist_ok=True)
+    for v in cfg["variants"]:
+        if only and v["engine"] != only: continue
+        if os.path.exists(os.path.join(d, v["id"] + ".mp3")) and not v.get("redo"): print("skip (done):", v["id"]); continue
+        print(f"== {v['id']} ({v['engine']})", flush=True); t0 = time.time()
+        try:
+            clips = ENGINES[v["engine"]](v, [dict(s, **v.get("scene_overrides", {}).get(str(i), {})) for i, s in enumerate(scenes)], german)
+        except Exception as e:
+            import traceback; traceback.print_exc(); print(f"::warning::{v['id']} failed: {e}"); continue
+        dt = time.time() - t0
+        sd = os.path.join(d, v["id"]); os.makedirs(sd, exist_ok=True)
+        for i, (a, sr) in enumerate(clips): sf.write(os.path.join(sd, f"scene_{i}.flac"), a, sr)
+        wav = os.path.join(d, v["id"] + ".wav")
+        timing = V.assemble(clips, scenes, wav, pause=v.get("pause", story.get("pause", 0.2)))
+        os.system(f"ffmpeg -y -loglevel error -i '{wav}' -c:a libmp3lame -b:a 160k '{wav[:-4]}.mp3'")
+        for f in (wav, wav[:-4] + "_raw.wav"):
+            if os.path.exists(f): os.remove(f)
+        json.dump({"variant": v, "synth_seconds": round(dt, 1), "length": round(timing[-1]["end"], 2), "timing": timing},
+                  open(os.path.join(sd, "meta.json"), "w"), indent=1)
+        print(f"   {timing[-1]['end']:.1f}s audio in {dt:.0f}s", flush=True)
+
+
+def score(d):
+    """Predicted naturalness (UTMOS22, 1-5) + intelligibility (Whisper WER) + pacing for every rendered variant."""
+    import torch, librosa
+    from faster_whisper import WhisperModel
+    utmos = None
+    for tag in ("v1.2.0", "main"):
+        try: utmos = torch.hub.load(f"tarepan/SpeechMOS:{tag}", "utmos22_strong", trust_repo=True); break
+        except Exception as e: print("::warning::UTMOS", tag, e)
+    asr = WhisperModel("small.en", device="cpu", compute_type="int8")
+    rows = []
+    for v in sorted(os.listdir(d)):
+        md = os.path.join(d, v, "meta.json")
+        if not os.path.exists(md): continue
+        meta = json.load(open(md)); moss, ref, hyp = [], [], []
+        for i, seg in enumerate(meta["timing"]):
+            a, sr = librosa.load(os.path.join(d, v, f"scene_{i}.flac"), sr=16000)
+            if utmos is not None:
+                with torch.no_grad(): moss.append(float(utmos(torch.from_numpy(a).unsqueeze(0), 16000)))
+            segs, _ = asr.transcribe(a, language="en", beam_size=1)
+            hyp.append(" ".join(s.text for s in segs)); ref.append(seg["show"])
+        a, sr = librosa.load(os.path.join(d, v + ".mp3"), sr=16000)
+        f0, vf, _ = librosa.pyin(a, fmin=60, fmax=400, sr=sr, frame_length=1024)
+        f0 = f0[vf & ~np.isnan(f0)]; st = 12 * np.log2(f0 / np.median(f0)) if len(f0) else np.zeros(1)
+        words = sum(len(r.split()) for r in ref)
+        rows.append({"id": v, "mos": round(float(np.mean(moss)), 2) if moss else 0, "wer": round(wer(" ".join(ref), " ".join(hyp)), 3),
+                     "pitch_range_st": round(float(np.percentile(st, 95) - np.percentile(st, 5)), 1),
+                     "words_per_s": round(words / meta["length"], 2), "length": meta["length"], "synth_s": meta["synth_seconds"],
+                     "heard": " | ".join(hyp)})
+        print(rows[-1], flush=True)
+    rows.sort(key=lambda r: -r["mos"])
+    json.dump(rows, open(os.path.join(d, "scores.json"), "w"), indent=1)
+    with open(os.path.join(d, "SCORES.md"), "w") as f:
+        f.write("| variant | MOS (UTMOS, 1-5) | WER | pitch range (st) | words/s | length s | synth s |\n|---|---|---|---|---|---|---|\n")
+        for r in rows: f.write(f"| {r['id']} | {r['mos']} | {r['wer']} | {r['pitch_range_st']} | {r['words_per_s']} | {r['length']} | {r['synth_s']} |\n")
+    return rows
+
+
+def _norm(t):
+    return re.sub(r"[^a-z0-9äöüß ]+", " ", t.lower().replace("-", " ")).split()
+
+def wer(ref, hyp):
+    r, h = _norm(ref), _norm(hyp)
+    D = np.arange(len(h) + 1)
+    for i in range(1, len(r) + 1):
+        prev, D[0] = D.copy(), i
+        for j in range(1, len(h) + 1):
+            D[j] = min(prev[j] + 1, D[j - 1] + 1, prev[j - 1] + (r[i - 1] != h[j - 1]))
+    return D[len(h)] / max(len(r), 1)
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a and a[0] == "--score": score(a[1])
+    else: run(a[0], a[a.index("--engine") + 1] if "--engine" in a else None)
