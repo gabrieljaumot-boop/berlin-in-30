@@ -325,11 +325,13 @@ class Renderer:
             img.alpha_composite(tl, (150, 295))
         sc_ = self.story["scenes"][i]
         cr = sc_.get("vcredit") if sc_.get("video_path") and not sc_.get("_card") and sc_["visual"]["type"] != "map" else sc_.get("credit")
+        cu = sc_.get("cut") if i == 0 and sc_.get("_beat") is not None and t >= sc_["_beat"] else None
+        if cu and (cu.get("vcredit") or cu.get("pcredit")): cr = cu.get("vcredit") or cu.get("pcredit")
         if cr:
             import re as _re
             a, _, l = cr.partition(" · "); a = _re.split(r" from |\(|,| at | \d{1,2}:\d\d", a)[0].strip()[:28]
             if not _re.search(r"[A-Za-zÀ-ÿ]{2}", a): a = "Wikimedia Commons user"
-            s = ("Video: " if cr is sc_.get("vcredit") else "Photo: ") + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 560, "SemiBold", 18)
+            s = ("Video: " if (cr is sc_.get("vcredit") or (cu and cr is cu.get("vcredit"))) else "Photo: ") + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 560, "SemiBold", 18)
             text(img, s, f, W - 150 - text_layer(s, f, WHITE).width / 2, 290, (220, 225, 235))
         d = ImageDraw.Draw(img)
         if not getattr(self, "_still", False):                   # story-style segmented progress: one segment per scene

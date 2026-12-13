@@ -1,0 +1,225 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "dom-free-v4",
+ "topic": "money",
+ "series": "TOURIST vs LOCAL",
+ "seed": 1416,
+ "send_to": "friend visiting Berlin over Christmas who wants to see the Berliner Dom",
+ "teaser": {
+  "text": "WAIT FOR CHRISTMAS EVE",
+  "from": 1,
+  "to": 6
+ },
+ "german": [
+  "Berliner Dom",
+  "Lustgarten",
+  "Mittagsandacht",
+  "Christvesper"
+ ],
+ "pinned_comment": "Berliner Dom visit ticket: €15 (€12 reduced) on the official site, with dome walkway (270 steps), Hohenzollern crypt and audio guide. No ticket: the daily midday prayer 12:00-12:20 with organ, the free 'Hour of Cathedral Music' on Saturdays at 18:00, and the Christmas Eve services (14:00, 16:00, 18:00, 22:00, 24:00), public, no registration. These are church services, not tours: come on time, stay quiet, and you see the church but not the dome or crypt. The Sauer organ (1905) has 7,269 pipes. €15 or €0?",
+ "story_poll": {
+  "q": "Berliner Dom?",
+  "a": "€15 ticket + dome",
+  "b": "€0 at noon"
+ },
+ "caption": {
+  "text": "Berliner Dom: €15 vs €0 ⛪\n\nVisit ticket: €15 (€12 reduced): dome walkway with 270 steps, crypt, audio guide.\n\nNo ticket needed:\n• Daily midday prayer, 12:00-12:20, with the organ (7,269 pipes)\n• Hour of Cathedral Music, Saturdays 18:00, free\n• Christmas Eve services at 14:00, 16:00, 18:00, 22:00 and midnight, no registration\n\nIt's a service, not a tour: be on time and stay quiet. The dome and crypt are only with the ticket. Check the Dom calendar before you go.\n\n€15 or €0?\n\nFollow @berlinin30 for daily Berlin tips.",
+  "hashtags": [
+   "Berlin",
+   "BerlinerDom",
+   "FreeBerlin",
+   "BerlinChristmas",
+   "BerlinTips"
+  ],
+  "alt_text": "Animated Berlin bear mascot compares the €15 Berliner Dom ticket with free ways in: the daily noon prayer with organ, the free Saturday cathedral music and the Christmas Eve services."
+ },
+ "sources": [
+  {
+   "name": "Berliner Dom – Visitors service (€15 / €12, hours)",
+   "url": "https://www.berlinerdom.de/en/visiting/service/visitors-service/"
+  },
+  {
+   "name": "Berliner Dom – Dates (midday prayer 12:00, Christmas Eve services, no registration)",
+   "url": "https://www.berlinerdom.de/en/dates"
+  },
+  {
+   "name": "Berliner Dom – Home (Hour of Cathedral Music, Saturdays 18:00, free)",
+   "url": "https://www.berlinerdom.de/en"
+  },
+  {
+   "name": "berlin.de – Berliner Dom (270 steps, organ 7,269 pipes)",
+   "url": "https://www.berlin.de/sehenswuerdigkeiten/3559744-3558930-berliner-dom.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Fifteen euros to get in here? Locals pay zero.",
+   "show": "€15 to get in here? Locals pay €0.",
+   "visual": {
+    "type": "hook",
+    "sticker": "TOURIST vs LOCAL",
+    "lines": [
+     "€15",
+     "TO GET IN?"
+    ],
+    "hot": [
+     "€15",
+     "€0"
+    ],
+    "icon": "euro",
+    "lines2": [
+     "LOCALS",
+     "PAY €0"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Blick vom Lustgarten auf den Berliner Dom nachts.jpg",
+   "jump": true,
+   "video": "File:Berlin Cathedral with bells ringing.webm",
+   "cut": {
+    "photo": "File:Berlin Dom Innen Kuppel.JPG"
+   }
+  },
+  {
+   "say": "Tourists buy a ticket. Locals just come at noon.",
+   "show": "Tourists buy a ticket. Locals come at noon.",
+   "visual": {
+    "type": "versus",
+    "kicker": "BERLINER DOM",
+    "left": {
+     "label": "TICKET",
+     "value": "€15"
+    },
+    "right": {
+     "label": "AT NOON",
+     "value": "€0"
+    },
+    "change": "-100%",
+    "change_color": "green"
+   },
+   "pose": "shrug",
+   "emotion": "laugh",
+   "move": "slide",
+   "photo": "File:Berliner Dom aus Lustgarten.jpg"
+  },
+  {
+   "say": "To be fair, the ticket gets you the dome walk, two hundred seventy steps, and the crypt.",
+   "show": "Fair: the €15 ticket = dome walkway (270 steps), crypt, audio guide.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE €15 TICKET",
+    "title": "DOME + CRYPT",
+    "sub": "270 steps · audio guide",
+    "icon": "ticket"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "peek",
+   "photo": "File:Berlin-vom Berliner Dom-06-Lustgarten-2006-gje.jpg"
+  },
+  {
+   "say": "But first, guess: how many pipes does this organ have?",
+   "show": "Guess: how many pipes does the Dom organ have?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Organ pipes…",
+    "options": [
+     "726",
+     "7,269",
+     "72,690"
+    ],
+    "answer": 1
+   },
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Berliner Dom Orgel 001.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "Seven thousand two hundred sixty-nine. And you can hear it for free.",
+   "show": "7,269 pipes. And you can hear it for free.",
+   "visual": {
+    "type": "number",
+    "label": "ORGAN PIPES",
+    "value": "7,269",
+    "sub": "Sauer organ, 1905"
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "move": "hop",
+   "photo": "File:Orgelempore des Berliner Doms.jpg"
+  },
+  {
+   "say": "Every day at twelve: a twenty-minute prayer with organ. No ticket.",
+   "show": "Daily 12:00–12:20: midday prayer with organ. No ticket.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "calendar",
+    "title": "DAILY 12:00",
+    "pill": "NO TICKET"
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "slide",
+   "photo": "File:Altar Berliner Dom 2.JPG"
+  },
+  {
+   "say": "And once a week, the Hour of Cathedral Music. Also free.",
+   "show": "Saturdays 18:00: Hour of Cathedral Music. Free.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SATURDAYS 18:00",
+    "title": "FREE MUSIC",
+    "sub": "Hour of Cathedral Music",
+    "icon": "music"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:Berlin-Berliner Dom-52-Orgel-2006-gje.jpg"
+  },
+  {
+   "say": "On the twenty-fourth: five Christmas services, no sign-up. It's a service, so stay quiet.",
+   "show": "24 December: services at 14, 16, 18, 22 and 24 h. No registration. It's a service, not a tour.",
+   "visual": {
+    "type": "headline",
+    "kicker": "24 DECEMBER",
+    "title": "5 SERVICES · €0",
+    "sub": "No sign-up · a service, not a tour",
+    "icon": "calendar"
+   },
+   "pose": "point_up",
+   "emotion": "heart",
+   "move": "slide",
+   "photo": "File:Berlin Dom Innen Kuppel.JPG",
+   "jump": true
+  },
+  {
+   "say": "So: fifteen euros, or zero at noon? Follow Berlin in thirty!",
+   "show": "€15 or €0 at noon? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "€15 OR €0?",
+    "line2": "TICKET OR NOON?",
+    "bubble": "12:00 · €0"
+   },
+   "pose": "point_down",
+   "emotion": "laugh",
+   "move": "hop",
+   "photo": "File:Berliner Dom-03-Aussicht Lustgarten.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "hook_style": "full"
+}
