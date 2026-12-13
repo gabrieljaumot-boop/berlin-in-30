@@ -90,12 +90,10 @@
     "items": [
      "10 DAHLEM · ENDS 20 DEC",
      "9 RAW · ENDS 22 DEC",
-     "8 SPANDAU · ENDS 22 DEC",
-     "7 LUCIA · ENDS 22 DEC",
+     "8 SPANDAU + 7 LUCIA · 22 DEC",
      "6 ALEX · ENDS 26 DEC"
     ],
     "icons": [
-     "calendar",
      "calendar",
      "calendar",
      "calendar",
@@ -183,7 +181,7 @@
     "sub": "€2 · free Mon–Fri 11–14"
    },
    "pose": "point_up",
-   "emotion": "euro",
+   "emotion": "wink",
    "move": "slide",
    "photo": "File:B-weihn-markt.jpg"
   },

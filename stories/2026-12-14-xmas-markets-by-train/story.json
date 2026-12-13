@@ -63,7 +63,7 @@
  ],
  "scenes": [
   {
-   "say": "Four Christmas markets, just one train from Berlin.",
+   "say": "Four Christmas markets, one train from Berlin.",
    "show": "4 Christmas markets, one train from Berlin.",
    "visual": {
     "type": "hook",
@@ -86,7 +86,7 @@
    "video": "File:Berlin Gesundbrunnen station lub 2026-02-07 night.webm"
   },
   {
-   "say": "Number four: Cottbus. A tree with over a thousand stars. Free, until the twenty-third.",
+   "say": "Four: Cottbus. A tree with over a thousand stars. Free.",
    "show": "Number 4: Cottbus. A tree with 1,000+ stars. Free, until 23 December.",
    "visual": {
     "type": "rank",
@@ -101,7 +101,7 @@
    "photo": "File:Cottbus - Weihnachtsmarkt.jpg"
   },
   {
-   "say": "Number three: Brandenburg an der Havel. An ice rink right in the market square.",
+   "say": "Three: Brandenburg an der Havel. Ice rink in the market square.",
    "show": "Number 3: Brandenburg an der Havel. An ice rink in the market square.",
    "visual": {
     "type": "headline",
@@ -116,7 +116,7 @@
    "photo": "File:Brandenburg an der Havel, Weihnachtsmarkt 2019, Bild 4.jpg"
   },
   {
-   "say": "Number two: Potsdam. The whole old town street turns into a market.",
+   "say": "Two: Potsdam. The old town turns into one long market.",
    "show": "Number 2: Potsdam. The old-town street becomes one long market.",
    "visual": {
     "type": "rank",
@@ -131,7 +131,7 @@
    "photo": "File:Potsdam, Weihnachtsmarkt, 2017 06.jpg"
   },
   {
-   "say": "Number one gets mail. Guess: how many letters to Santa in a year?",
+   "say": "Number one gets mail. Guess: how many letters a year?",
    "show": "Number 1 gets mail. Guess: how many letters to Santa a year?",
    "visual": {
     "type": "guess",
@@ -151,7 +151,7 @@
    "pause": 2.0
   },
   {
-   "say": "Over two hundred eighty thousand! Number one: Himmelpfort, Santa's real post office.",
+   "say": "Over two hundred eighty thousand! Himmelpfort: Santa's real post office.",
    "show": "280,000+! Number 1: Himmelpfort, Santa's real post office.",
    "visual": {
     "type": "rank",
@@ -167,7 +167,7 @@
    "jump": true
   },
   {
-   "say": "Regional train to Fürstenberg, then a bus. The Advent market: the nineteenth and twentieth of December.",
+   "say": "Regional train to Fürstenberg, then the bus. Market: nineteenth and twentieth of December.",
    "show": "RE5 to Fürstenberg (Havel) + bus. Thu–Sun 11:00–17:00. Advent market: 19–20 December.",
    "visual": {
     "type": "list",
@@ -189,7 +189,7 @@
    "photo": "File:Fürstenberg (Havel) - Bahnhof (16238807970).jpg"
   },
   {
-   "say": "And all four are covered by the Deutschlandticket.",
+   "say": "All four: covered by the Deutschlandticket.",
    "show": "All 4 are covered by the Deutschlandticket.",
    "visual": {
     "type": "icon_text",
@@ -203,7 +203,7 @@
    "photo": "File:Brandenburg an der Havel, Weihnachtsmarkt 2019, Bild 1.jpg"
   },
   {
-   "say": "So, which train are you taking? Follow Berlin in thirty!",
+   "say": "Which train are you taking? Follow Berlin in thirty!",
    "show": "Which train are you taking? Follow Berlin in 30!",
    "visual": {
     "type": "cta",

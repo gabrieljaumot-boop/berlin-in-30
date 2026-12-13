@@ -72,7 +72,7 @@
     "icon": "euro"
    },
    "pose": "surprised",
-   "emotion": "euro",
+   "emotion": "shock",
    "move": "shake",
    "photo": "File:Blick vom Lustgarten auf den Berliner Dom nachts.jpg",
    "jump": true,
@@ -113,7 +113,7 @@
    "pose": "point_up",
    "emotion": "cool",
    "move": "peek",
-   "photo": "File:Berliner Dom utsikt 2026-04-02 img04.jpg"
+   "photo": "File:Berlin-vom Berliner Dom-06-Lustgarten-2006-gje.jpg"
   },
   {
    "say": "But first, guess: how many pipes does this organ have?",
