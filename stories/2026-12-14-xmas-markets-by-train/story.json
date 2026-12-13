@@ -104,11 +104,11 @@
    "say": "Number three: Brandenburg an der Havel. An ice rink right in the market square.",
    "show": "Number 3: Brandenburg an der Havel. An ice rink in the market square.",
    "visual": {
-    "type": "rank",
-    "n": 3,
-    "of": 4,
-    "title": "BRANDENBURG AN DER HAVEL",
-    "sub": "RE1 · until 29 Dec"
+    "type": "headline",
+    "kicker": "#3 · BRANDENBURG AN DER HAVEL",
+    "title": "ICE RINK IN THE SQUARE",
+    "sub": "RE1 · until 29 Dec",
+    "icon": "train"
    },
    "pose": "celebrate",
    "emotion": "happy",
@@ -167,7 +167,7 @@
    "jump": true
   },
   {
-   "say": "RE5 to Fürstenberg, then the bus. Thursday to Sunday, eleven to five. The market: the last Advent weekend.",
+   "say": "Regional train to Fürstenberg, then a bus. The Advent market: the nineteenth and twentieth of December.",
    "show": "RE5 to Fürstenberg (Havel) + bus. Thu–Sun 11:00–17:00. Advent market: 19–20 December.",
    "visual": {
     "type": "list",

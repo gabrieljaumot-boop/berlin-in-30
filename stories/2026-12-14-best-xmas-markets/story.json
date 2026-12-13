@@ -140,11 +140,11 @@
    "say": "Number three: Rotes Rathaus. An ice rink around the Neptunbrunnen, and a Ferris wheel.",
    "show": "Number 3: Rotes Rathaus. Ice rink around the Neptunbrunnen + Ferris wheel.",
    "visual": {
-    "type": "rank",
-    "n": 3,
-    "of": 5,
-    "title": "ROTES RATHAUS",
-    "sub": "Ice rink + Ferris wheel"
+    "type": "headline",
+    "kicker": "#3 · ROTES RATHAUS",
+    "title": "ICE RINK + FERRIS WHEEL",
+    "sub": "Free · until 3 Jan",
+    "icon": "calendar"
    },
    "pose": "shrug",
    "emotion": "laugh",
