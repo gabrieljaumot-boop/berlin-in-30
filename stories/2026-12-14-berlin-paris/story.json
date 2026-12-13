@@ -1,0 +1,194 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "berlin-paris",
+ "topic": "transport",
+ "seed": 1514,
+ "send_to": "friend in Berlin who keeps saying 'one day I'll go to Paris'",
+ "teaser": {
+  "text": "WAIT FOR THE NIGHT OPTION",
+  "from": 1,
+  "to": 6
+ },
+ "german": [
+  "Hauptbahnhof",
+  "Gesundbrunnen",
+  "Südkreuz"
+ ],
+ "pinned_comment": "Direct ICE Berlin-Paris, back since Sunday 13 December 2026: daily, Berlin Hbf 07:05 → Paris Est 14:50 (also boards at Gesundbrunnen and Südkreuz; stops Halle, Erfurt, Frankfurt, Mannheim, Karlsruhe, Strasbourg). Back: Paris Est 11:07 → Berlin Hbf 18:54. One train a day each way, seat reservation required (bahn.de / DB Navigator). It had been suspended since the summer because of train-control (ETCS) problems. Berliner Zeitung reports a possible new break from 6 Feb to 14 May 2027, not confirmed by DB. Prefer to sleep? European Sleeper runs Berlin Hbf → Paris Nord on Monday, Wednesday and Friday evenings, arriving around 10:00. Day train or night train?",
+ "story_poll": {
+  "q": "Berlin → Paris?",
+  "a": "Day ICE (7h45)",
+  "b": "Night train"
+ },
+ "caption": {
+  "text": "Berlin → Paris with no change: the direct ICE is back 🚄🇫🇷\n\nSince Sunday 13 December the direct train runs again, once a day:\n• Berlin Hbf 07:05 → Paris Est 14:50 (about 7 h 45)\n• Paris Est 11:07 → Berlin Hbf 18:54\n• Seat reservation required\n\nPrefer to sleep? The European Sleeper night train leaves Berlin Hbf on Monday, Wednesday and Friday evenings and gets to Paris Nord in the morning.\n\nA new break from February 2027 has been reported but not confirmed: check bahn.de before you plan.\n\nDay train or night train?\n\nFollow @berlinin30 for daily Berlin tips.",
+  "hashtags": [
+   "Berlin",
+   "BerlinParis",
+   "DeutscheBahn",
+   "NightTrain",
+   "BerlinTips"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that the direct ICE train from Berlin to Paris is back: once a day, 7:05 from Berlin Hauptbahnhof, Paris at 14:50, plus the night train option three evenings a week."
+ },
+ "sources": [
+  {
+   "name": "Berliner Zeitung – ICE Berlin–Paris runs again from 13 December (times, stops, reservation, possible 2027 break)",
+   "url": "https://www.berliner-zeitung.de/article/ice-berlin-paris-direktverbindung-deutsche-bahn-fahrplan-10649534"
+  },
+  {
+   "name": "reisetopia – ICE Berlin–Paris direct again (paused since summer, ETCS)",
+   "url": "https://reisetopia.de/news/ice-berlin-paris-direktverbindung/"
+  },
+  {
+   "name": "dpa via ARIVA – ICE von Berlin nach Paris fährt ab Mitte Dezember wieder",
+   "url": "https://www.ariva.de/news/ice-von-berlin-nach-paris-faehrt-ab-mitte-dezember-wieder-12224039"
+  },
+  {
+   "name": "European Sleeper (Paris–Brussels–Berlin, Mon/Wed/Fri from Berlin)",
+   "url": "https://en.wikipedia.org/wiki/European_Sleeper"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin to Paris. No change of train. It's back.",
+   "show": "Berlin → Paris. No change. It's back.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN → PARIS",
+    "lines": [
+     "BERLIN → PARIS",
+     "NO CHANGE",
+     "IS BACK"
+    ],
+    "hot": [
+     "NO CHANGE"
+    ],
+    "icon": "train"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:Velaro-ice-db-class-407-paris-est.jpg",
+   "video": "File:(20260502 173648155) ICE train passing by Bitterfeld.webm"
+  },
+  {
+   "say": "Since Sunday, thirteenth December, the direct I C E runs again. It was off since the summer.",
+   "show": "Since Sunday 13 December the direct ICE runs again. Off since the summer.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SINCE SUN 13 DEC",
+    "title": "DIRECT ICE",
+    "sub": "paused since the summer",
+    "icon": "train"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:BR 407 Paris-Est.jpg"
+  },
+  {
+   "say": "Quick guess: how long from Hauptbahnhof to Paris?",
+   "show": "Guess: how long from Hauptbahnhof to Paris?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Berlin → Paris…",
+    "options": [
+     "5h 45",
+     "7h 45",
+     "11h 45"
+    ],
+    "answer": 1
+   },
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "pause": 2.0,
+   "photo": "File:150524 Berlin Hauptbahnhof Ostseite.jpg"
+  },
+  {
+   "say": "Seven hours forty-five. Faster than you think.",
+   "show": "7 h 45. Faster than you think.",
+   "visual": {
+    "type": "number",
+    "label": "BERLIN → PARIS",
+    "value": "7h 45",
+    "sub": "one seat, no change"
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "move": "hop",
+   "photo": "File:2. Klasse des ICE 3 (nach Redesign).jpg"
+  },
+  {
+   "say": "Leave at five past seven, and you're in Paris at ten to three.",
+   "show": "Berlin Hbf 07:05 → Paris Est 14:50.",
+   "visual": {
+    "type": "headline",
+    "kicker": "EVERY DAY",
+    "title": "07:05 → 14:50",
+    "sub": "Berlin Hbf → Paris Est",
+    "icon": "calendar"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "peek",
+   "photo": "File:Berlin Hauptbahnhof und Humboldthafen, 170402, ako.jpg"
+  },
+  {
+   "say": "But only one train a day, and you need a seat reservation. Book early.",
+   "show": "Only 1 train a day. Seat reservation required. Book early.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "ticket",
+    "title": "1 TRAIN A DAY",
+    "pill": "RESERVATION REQUIRED"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:ICE - Gare de Paris-Est - 2019-05-17 - patrick janicek.jpg"
+  },
+  {
+   "say": "Rather sleep? The night train leaves Hauptbahnhof Monday, Wednesday and Friday evenings. Wake up in Paris.",
+   "show": "Rather sleep? Night train from Berlin Hbf: Mon, Wed, Fri evenings. Wake up in Paris.",
+   "visual": {
+    "type": "headline",
+    "kicker": "OR SLEEP THERE",
+    "title": "NIGHT TRAIN",
+    "sub": "Mon · Wed · Fri from Berlin Hbf",
+    "icon": "train"
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "dance",
+   "jump": true,
+   "photo": "File:20260407 Frankreich Paris Nord European Sleeper Train Charter Services RDC Deutschland Schlafwagen WLAB33s 61817171462-8 A-BTEX.jpg"
+  },
+  {
+   "say": "So: day train, or night train? Follow Berlin in thirty!",
+   "show": "Day train or night train? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "DAY OR NIGHT?",
+    "line2": "BERLIN → PARIS",
+    "bubble": "7h 45"
+   },
+   "pose": "point_down",
+   "emotion": "laugh",
+   "move": "hop",
+   "photo": "File:Eiffel Tower and Pont Alexandre III at night.jpg",
+   "video": "File:Eiffel Tower shortly before the New Year.webm",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ]
+}
