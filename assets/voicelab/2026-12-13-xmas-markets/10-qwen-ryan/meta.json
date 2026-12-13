@@ -1,0 +1,57 @@
+{
+ "variant": {
+  "id": "10-qwen-ryan",
+  "engine": "qwen",
+  "speaker": "Ryan",
+  "instruct": "Energetic, warm and chatty, like a friend sharing an insider tip in an Instagram reel. Natural rhythm, a smile in the voice, quick but relaxed."
+ },
+ "synth_seconds": 278.8,
+ "length": 46.55,
+ "timing": [
+  {
+   "start": 0.0,
+   "end": 4.304625,
+   "show": "Berlin's 10 best Christmas markets. Some close soon!"
+  },
+  {
+   "start": 4.504625,
+   "end": 9.706208333333333,
+   "show": "10 to 6: Dom\u00e4ne Dahlem, medieval RAW, Spandau, Lucia, Alexanderplatz."
+  },
+  {
+   "start": 9.906208333333334,
+   "end": 14.787875,
+   "show": "Number 5: Breitscheidplatz. 100+ stalls under a sky of lights."
+  },
+  {
+   "start": 14.987875,
+   "end": 18.917125000000002,
+   "show": "Number 4: Humboldt Forum. Gl\u00fchwein in front of a palace, until 3 January."
+  },
+  {
+   "start": 19.117125,
+   "end": 23.125541666666667,
+   "show": "Number 3: Rotes Rathaus. Ice rink around the Neptunbrunnen + Ferris wheel."
+  },
+  {
+   "start": 23.325541666666666,
+   "end": 29.972625,
+   "show": "Guess: number 1 is free, and it's in front of\u2026"
+  },
+  {
+   "start": 31.972625,
+   "end": 37.420833333333334,
+   "show": "Number 2: Gendarmenmarkt. \u20ac2, but free Mon\u2013Fri 11:00\u201314:00."
+  },
+  {
+   "start": 37.62083333333334,
+   "end": 43.70041666666667,
+   "show": "Number 1: Schloss Charlottenburg. A palace lit up, free entry. Until 27 December."
+  },
+  {
+   "start": 43.90041666666667,
+   "end": 46.54625000000001,
+   "show": "Which one is yours? Follow Berlin in 30!"
+  }
+ ]
+}
