@@ -1,0 +1,149 @@
+{
+ "query": "Berlin Hauptbahnhof morning",
+ "results": [
+  {
+   "title": "File:150524 Berlin Hauptbahnhof Ostseite.jpg",
+   "author": "Ansgar Koreng",
+   "license": "CC BY 3.0 de",
+   "ok": true,
+   "w": 5472,
+   "h": 3648,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/150524_Berlin_Hauptbahnhof_Ostseite.jpg/960px-150524_Berlin_Hauptbahnhof_Ostseite.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:150524_Berlin_Hauptbahnhof_Ostseite.jpg",
+   "date": "2015-05-24",
+   "index": 1
+  },
+  {
+   "title": "File:150524 Berlin Hauptbahnhof Ostseite (HDR).jpg",
+   "author": "Ansgar Koreng",
+   "license": "CC BY 3.0 de",
+   "ok": true,
+   "w": 5472,
+   "h": 3648,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/150524_Berlin_Hauptbahnhof_Ostseite_%28HDR%29.jpg/960px-150524_Berlin_Hauptbahnhof_Ostseite_%28HDR%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:150524_Berlin_Hauptbahnhof_Ostseite_(HDR).jpg",
+   "date": "2015-05-24",
+   "index": 2
+  },
+  {
+   "title": "File:Berlin Hauptbahnhof und Humboldthafen, 170402, ako.jpg",
+   "author": "Ansgar Koreng",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 5472,
+   "h": 3648,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Berlin_Hauptbahnhof_und_Humboldthafen%2C_170402%2C_ako.jpg/960px-Berlin_Hauptbahnhof_und_Humboldthafen%2C_170402%2C_ako.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin_Hauptbahnhof_und_Humboldthafen,_170402,_ako.jpg",
+   "date": "2017-04-02",
+   "index": 3
+  },
+  {
+   "title": "File:(20260604 112144884) Berlin Thursday morning.jpg",
+   "author": "Roy Zuo",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 4096,
+   "h": 3072,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/%2820260604_112144884%29_Berlin_Thursday_morning.jpg/960px-%2820260604_112144884%29_Berlin_Thursday_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:(20260604_112144884)_Berlin_Thursday_morning.jpg",
+   "date": "2026-06-04",
+   "index": 4
+  },
+  {
+   "title": "File:(20260614 102259220 HDR) Berlin Sunday morning.jpg",
+   "author": "Roy Zuo",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 4096,
+   "h": 3072,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/%2820260614_102259220_HDR%29_Berlin_Sunday_morning.jpg/960px-%2820260614_102259220_HDR%29_Berlin_Sunday_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:(20260614_102259220_HDR)_Berlin_Sunday_morning.jpg",
+   "date": "2026-06-14",
+   "index": 5
+  },
+  {
+   "title": "File:(20260614 102358469 HDR) Berlin Sunday morning.jpg",
+   "author": "Roy Zuo",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 4096,
+   "h": 3072,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/%2820260614_102358469_HDR%29_Berlin_Sunday_morning.jpg/960px-%2820260614_102358469_HDR%29_Berlin_Sunday_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:(20260614_102358469_HDR)_Berlin_Sunday_morning.jpg",
+   "date": "2026-06-14",
+   "index": 6
+  },
+  {
+   "title": "File:(20260614 102223408 HDR) Berlin Sunday morning.jpg",
+   "author": "Roy Zuo",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 4096,
+   "h": 3072,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/%2820260614_102223408_HDR%29_Berlin_Sunday_morning.jpg/960px-%2820260614_102223408_HDR%29_Berlin_Sunday_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:(20260614_102223408_HDR)_Berlin_Sunday_morning.jpg",
+   "date": "2026-06-14",
+   "index": 7
+  },
+  {
+   "title": "File:(20260614 101106873 HDR) Berlin Sunday morning.jpg",
+   "author": "Roy Zuo",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 4096,
+   "h": 3072,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/%2820260614_101106873_HDR%29_Berlin_Sunday_morning.jpg/960px-%2820260614_101106873_HDR%29_Berlin_Sunday_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:(20260614_101106873_HDR)_Berlin_Sunday_morning.jpg",
+   "date": "2026-06-14",
+   "index": 8
+  },
+  {
+   "title": "File:(20260604 112155882 HDR) Berlin Thursday morning.jpg",
+   "author": "Roy Zuo",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 3072,
+   "h": 4096,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/%2820260604_112155882_HDR%29_Berlin_Thursday_morning.jpg/960px-%2820260604_112155882_HDR%29_Berlin_Thursday_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:(20260604_112155882_HDR)_Berlin_Thursday_morning.jpg",
+   "date": "2026-06-04",
+   "index": 9
+  },
+  {
+   "title": "File:(20260614 102524270) Berlin Sunday morning.jpg",
+   "author": "Roy Zuo",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 4096,
+   "h": 3072,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/%2820260614_102524270%29_Berlin_Sunday_morning.jpg/960px-%2820260614_102524270%29_Berlin_Sunday_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:(20260614_102524270)_Berlin_Sunday_morning.jpg",
+   "date": "2026-06-14",
+   "index": 10
+  },
+  {
+   "title": "File:(20260614 102433598) Berlin Sunday morning.jpg",
+   "author": "Roy Zuo",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 4096,
+   "h": 3072,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/%2820260614_102433598%29_Berlin_Sunday_morning.jpg/960px-%2820260614_102433598%29_Berlin_Sunday_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:(20260614_102433598)_Berlin_Sunday_morning.jpg",
+   "date": "2026-06-14",
+   "index": 11
+  },
+  {
+   "title": "File:(20260614 101839064 HDR) Berlin Sunday morning.jpg",
+   "author": "Roy Zuo",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 4096,
+   "h": 3072,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/%2820260614_101839064_HDR%29_Berlin_Sunday_morning.jpg/960px-%2820260614_101839064_HDR%29_Berlin_Sunday_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:(20260614_101839064_HDR)_Berlin_Sunday_morning.jpg",
+   "date": "2026-06-14",
+   "index": 12
+  }
+ ]
+}
