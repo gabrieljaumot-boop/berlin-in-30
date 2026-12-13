@@ -1,0 +1,186 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "stollen-butter",
+ "topic": "wtf",
+ "series": "WTF GERMANY",
+ "seed": 1813,
+ "send_to": "friend who just discovered Stollen at a Berlin Christmas market",
+ "pinned_comment": "Stollen facts: first written mention in 1329 in Naumburg an der Saale, as a Christmas gift for a bishop. Advent was a fasting time, so the early Stollen had no butter and no milk. Pope Innocent VIII lifted the ban with the 'Butterbrief' of 1491, in exchange for a payment. The shape is said to recall the swaddled Christ child. Today 'Dresdner Christstollen' is an EU-protected name. Stollen or Lebkuchen?",
+ "story_poll": {
+  "q": "Team Stollen?",
+  "a": "Yes, with butter",
+  "b": "Lebkuchen forever"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE SHAPE SECRET",
+  "from": 1,
+  "to": 5
+ },
+ "german": [
+  "Stollen",
+  "Butterbrief",
+  "Naumburg",
+  "Lebkuchen",
+  "Christstollen"
+ ],
+ "scenes": [
+  {
+   "say": "This Christmas cake once needed the Pope's permission.",
+   "show": "This Christmas cake once needed the Pope's permission.",
+   "visual": {
+    "type": "hook",
+    "sticker": "GERMAN CHRISTMAS",
+    "lines": [
+     "THE POPE",
+     "BANNED BUTTER",
+     "IN THIS CAKE"
+    ],
+    "hot": [
+     "BUTTER"
+    ],
+    "icon": "alert"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Dresdner Christstollen, Berlin Christmas Market (23727510916).jpg",
+   "jump": true
+  },
+  {
+   "say": "It's Stollen. Heavy, sweet, covered in sugar. Wait for the shape secret.",
+   "show": "It's Stollen: heavy, sweet, covered in sugar. Wait for the shape secret.",
+   "visual": {
+    "type": "headline",
+    "kicker": "GERMANY'S CHRISTMAS CAKE",
+    "title": "STOLLEN"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Stollen-w.jpg"
+  },
+  {
+   "say": "First written mention: thirteen twenty-nine, in Naumburg.",
+   "show": "First written mention: 1329, in Naumburg.",
+   "visual": {
+    "type": "number",
+    "label": "FIRST MENTION",
+    "value": "1329",
+    "sub": "Naumburg an der Saale"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "peek",
+   "photo": "File:Stollen in the making.jpg"
+  },
+  {
+   "say": "Back then, Advent was a fasting time. No butter, no milk. Pretty sad cake.",
+   "show": "Advent was a fasting time: no butter, no milk. Pretty sad cake.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ADVENT = FASTING",
+    "title": "NO BUTTER, NO MILK"
+   },
+   "pose": "shrug",
+   "emotion": "sad",
+   "move": "slide",
+   "photo": "File:Stollen tradicional, pan dulce alemán de Navidad hecho en Capioví, Misiones, Argentina (vista superior).jpg"
+  },
+  {
+   "say": "Quick guess: who finally allowed the butter?",
+   "show": "Guess: who finally allowed the butter?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Butter allowed by…",
+    "options": [
+     "The Pope",
+     "The Kaiser",
+     "The bakers"
+    ],
+    "answer": 0
+   },
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Dresden, Striezelmarkt -- 2023 -- 9367.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "The Pope! In fourteen ninety-one, with the Butterbrief. For a fee, of course.",
+   "show": "The Pope! In 1491, with the \"Butterbrief\" (butter letter). For a fee, of course.",
+   "visual": {
+    "type": "headline",
+    "kicker": "1491 · BUTTERBRIEF",
+    "title": "BUTTER ALLOWED",
+    "sub": "Pope Innocent VIII · for a fee",
+    "icon": "euro"
+   },
+   "pose": "celebrate",
+   "emotion": "laugh",
+   "move": "dance",
+   "photo": "File:Dresdner Mandelstollen 2 141228 AW.jpg",
+   "jump": true
+  },
+  {
+   "say": "And the shape? It's said to show baby Jesus, wrapped in a blanket.",
+   "show": "And the shape? It's said to recall baby Jesus, wrapped in swaddling cloth.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE SHAPE SECRET",
+    "title": "A WRAPPED BABY"
+   },
+   "pose": "explain",
+   "emotion": "heart",
+   "move": "hop",
+   "photo": "File:Stollen Bärenhecke 1.JPG"
+  },
+  {
+   "say": "So: Stollen, or Lebkuchen? Follow Berlin in thirty!",
+   "show": "Stollen or Lebkuchen? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "STOLLEN OR",
+    "line2": "LEBKUCHEN?",
+    "bubble": "WITH BUTTER!"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Original Dresdner Stollen - geo.hlipp.de - 31331.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Berlin's Christmas markets are full of Stollen. But this cake once needed the Pope's permission 🧈\n\nFirst mentioned in 1329 in Naumburg. Advent was a fasting time, so no butter, no milk. In 1491 Pope Innocent VIII allowed butter with the 'Butterbrief' (for a fee). And the shape is said to recall the swaddled baby Jesus.\n\nStollen or Lebkuchen?\n\nFollow @berlinin30 for German culture, Berlin style.",
+  "hashtags": [
+   "Berlin",
+   "Stollen",
+   "GermanChristmas",
+   "GermanCulture",
+   "Weihnachten"
+  ],
+  "alt_text": "Animated Berlin bear mascot tells the history of German Christmas Stollen: first mentioned in 1329, made without butter during Advent fasting until the Pope's butter letter of 1491, and shaped like the swaddled baby Jesus."
+ },
+ "sources": [
+  {
+   "name": "evangelisch.de – Christstollen, ursprünglich eine Fastenspeise (1329 Naumburg, Butterbrief 1491, shape)",
+   "url": "https://www.evangelisch.de/inhalte/97358/08-12-2009/christstollen-urspruenglich-eine-fastenspeise"
+  },
+  {
+   "name": "Berliner Kurier – Wie der Stollen seinen Weg nach Berlin fand (butter ban, Pope Innocent VIII)",
+   "url": "https://www.berliner-kurier.de/berlin/wie-der-stollen-ihren-weg-nach-berlin-fand-li.10008342"
+  },
+  {
+   "name": "European Commission – Dresdner Christstollen PGI",
+   "url": "https://agriculture.ec.europa.eu/farming/geographical-indications-and-quality-schemes/geographical-indications-food-and-drink/dresdner-christsollen-pgi_en"
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "voice": "am_michael",
+ "speed": 1.2,
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "nye-german",
+ "topic": "city",
+ "series": "SURVIVAL GERMAN",
+ "seed": 1913,
+ "send_to": "friend celebrating their first Silvester in Berlin",
+ "pinned_comment": "Silvester is named after Pope Sylvester I, who died on 31 December 335. 'Guten Rutsch' has two origin theories, linguists still debate: 19th-century northern German 'Rutsch' = a trip/journey, or Hebrew 'Rosch' (head, beginning, as in Rosch Haschana). In Berlin German, a g at the start of a word often becomes j: gut becomes jut, so 'Juten Rutsch!'. Which one will you say?",
+ "story_poll": {
+  "q": "Your Silvester word?",
+  "a": "Guten Rutsch",
+  "b": "Juten Rutsch"
+ },
+ "teaser": {
+  "text": "WAIT FOR THE BERLIN ONE",
+  "from": 1,
+  "to": 6
+ },
+ "german": [
+  "Silvester",
+  "Prost Neujahr",
+  "Frohes Neues",
+  "Guten Rutsch",
+  "Juten Rutsch",
+  "Rosch"
+ ],
+ "scenes": [
+  {
+   "say": "New Year's Eve in German: five words you need.",
+   "show": "New Year's Eve in German: five words you need.",
+   "visual": {
+    "type": "hook",
+    "sticker": "SURVIVAL GERMAN",
+    "lines": [
+     "NEW YEAR'S EVE",
+     "5 WORDS",
+     "IN GERMAN"
+    ],
+    "hot": [
+     "GERMAN"
+    ],
+    "icon": "calendar"
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "shake",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg",
+   "jump": true,
+   "video": "File:Berlin-Wilmersdorf and Schöneberg from Drachenberg during new year celebration 2023 01.webm"
+  },
+  {
+   "say": "Number five: Silvester. Named after a pope who died on the thirty-first.",
+   "show": "Number 5: Silvester. New Year's Eve, named after Pope Sylvester I (died 31 December 335).",
+   "visual": {
+    "type": "rank",
+    "n": 5,
+    "of": 5,
+    "title": "SILVESTER",
+    "sub": "New Year's Eve · after Pope Sylvester I"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Pope Sylvester I.jpg"
+  },
+  {
+   "say": "Number four: Prost Neujahr! Cheers to the new year, right at midnight.",
+   "show": "Number 4: Prost Neujahr! Cheers to the new year, at midnight.",
+   "visual": {
+    "type": "rank",
+    "n": 4,
+    "of": 5,
+    "title": "PROST NEUJAHR!",
+    "sub": "Cheers to the new year"
+   },
+   "pose": "celebrate",
+   "emotion": "laugh",
+   "move": "dance",
+   "photo": "File:Bundesarchiv Bild 183-1984-1220-021, Berlin, Neujahrsfest, Feuerwerk.jpg"
+  },
+  {
+   "say": "Next one. Guess: what does Guten Rutsch mean?",
+   "show": "Guess: what does \"Guten Rutsch\" literally mean?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Guten Rutsch = …",
+    "options": [
+     "Good slide",
+     "Good party",
+     "Good luck"
+    ],
+    "answer": 0
+   },
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Bundesarchiv Bild 183-D1224-0013-004, Neujahr, Schonsteinfeger mit Schwein.jpg",
+   "pause": 2.0
+  },
+  {
+   "say": "Number three: Guten Rutsch! Literally: have a good slide.",
+   "show": "Number 3: Guten Rutsch! Literally: have a good slide.",
+   "visual": {
+    "type": "rank",
+    "n": 3,
+    "of": 5,
+    "title": "GUTEN RUTSCH!",
+    "sub": "Literally: a good slide"
+   },
+   "pose": "shrug",
+   "emotion": "laugh",
+   "move": "peek",
+   "photo": "File:Teufelsberg with snow 2021-01-31 08.jpg"
+  },
+  {
+   "say": "Why a slide? Maybe an old word for a trip. Or Rosch, Hebrew for beginning.",
+   "show": "Why a slide? Maybe old northern German \"Rutsch\" = a trip. Or Hebrew \"Rosch\" = beginning.",
+   "visual": {
+    "type": "headline",
+    "kicker": "WHY A SLIDE?",
+    "title": "A TRIP OR A BEGINNING"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:Breitenbachplatz Berlin with snow at night 2025-01-05 02.jpg"
+  },
+  {
+   "say": "Number two: Frohes Neues! Happy New Year. You'll hear it all January.",
+   "show": "Number 2: Frohes Neues! Happy New Year. You'll hear it all of January.",
+   "visual": {
+    "type": "rank",
+    "n": 2,
+    "of": 5,
+    "title": "FROHES NEUES!",
+    "sub": "Happy New (Year)"
+   },
+   "pose": "point_up",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Künstlerkolonie Berlin Berlin-Wilmersdorf with snow at night 2025-01-05 02.jpg"
+  },
+  {
+   "say": "And number one, pure Berlin: Juten Rutsch! Berliners turn the G into a J.",
+   "show": "And number 1, pure Berlin: Juten Rutsch! In Berlinerisch, gut becomes jut.",
+   "visual": {
+    "type": "rank",
+    "n": 1,
+    "of": 5,
+    "title": "JUTEN RUTSCH!",
+    "sub": "Berlinerisch: gut → jut"
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "dance",
+   "photo": "File:Breitenbachplatz Berlin with snow at night 2025-01-05 06.jpg",
+   "jump": true,
+   "video": "File:Berlin-Wilmersdorf and Schöneberg from Drachenberg during new year celebration 2023 02.webm"
+  },
+  {
+   "say": "So, which one will you say? Follow Berlin in thirty!",
+   "show": "Which one will you say? Follow Berlin in 30!",
+   "visual": {
+    "type": "cta",
+    "line1": "GUTEN OR",
+    "line2": "JUTEN RUTSCH?",
+    "bubble": "JUTEN RUTSCH!"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 04.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "laugh"
+   }
+  }
+ ],
+ "caption": {
+  "text": "5 German words for New Year's Eve in Berlin 🎆\n\n5. Silvester: New Year's Eve, named after Pope Sylvester I (died 31 December 335)\n4. Prost Neujahr! Cheers to the new year\n3. Guten Rutsch! Literally 'a good slide' (old word for a trip, or Hebrew 'Rosch' = beginning)\n2. Frohes Neues! Happy New Year\n1. Juten Rutsch! Pure Berlinerisch: gut becomes jut\n\nWhich one will you say?\n\nFollow @berlinin30 for Survival German.",
+  "hashtags": [
+   "Berlin",
+   "LearnGerman",
+   "Silvester",
+   "GutenRutsch",
+   "Berlinerisch"
+  ],
+  "alt_text": "Animated Berlin bear mascot counts down five German words for New Year's Eve: Silvester, Prost Neujahr, Guten Rutsch, Frohes Neues and the Berlin dialect version Juten Rutsch."
+ },
+ "sources": [
+  {
+   "name": "Volksstimme – Warum wünscht man Silvester 'Guten Rutsch'? Woher kommt 'Silvester'?",
+   "url": "https://www.volksstimme.de/panorama/vermischtes/warum-wuenscht-man-silvester-guten-rutsch-und-woher-kommt-der-begriff-silvester-3754986"
+  },
+  {
+   "name": "Wikipedia – Berlin German (initial g pronounced j: gut → jut)",
+   "url": "https://en.wikipedia.org/wiki/Berlin_German"
+  }
+ ]
+}
