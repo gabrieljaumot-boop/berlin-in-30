@@ -105,6 +105,20 @@ def check(story_path):
         # 'where' labels are off by default (Gabriel, 8 Dec 2026: a wrong place label is worse than none)
     if not sc[0].get("video"): Wn.append("hook has no video: motion in the first second stops the scroll better than a still")
     else: G.append("video hook")
+
+    # ---- hook v4 (analytics pass, 13 Dec 2026: 63 reels in Metricool)
+    say0 = sc[0].get("say", ""); first = re.split(r"(?<=[.?!…])\s", say0.strip())[0]
+    if first.endswith("?") and not re.search(r"euro|€|\d", first, re.I):   # "Who is this for?" questions; price questions are fine
+        Wn.append(f"hook opens with an audience question ('{first}'): question-first hooks got median 169 views / 42% 3-s hold vs 382 / 47% "
+                  "for a surprising statement. Say the surprising fact first (\"Locals pay €0 for this.\")")
+    if st.get("hook_style") != "full": Wn.append("hook_style is not 'full' (real footage full-bleed + beat cut on the hook)")
+    else:
+        if not re.search(r"[.?!…:]\s+\S", say0.strip()) and not sc[0].get("beat"):
+            Wn.append("hook has one sentence, so no beat: split the hook line in two (shot 1 → cut → shot 2 by ~2 s)")
+        if not sc[0].get("cut"): Wn.append("hook has no 'cut' shot: the beat falls back to a punch-in of the same shot")
+        if sc[0].get("visual", {}).get("lines2"): G.append("hook beat with second text")
+    if timing and timing[0]["end"] - timing[0]["start"] > 3.0 and st.get("hook_style") != "full":
+        Wn.append("hook shows one static picture for over 3 s: half the viewers decide in that window")
     nv = sum(1 for s in sc if s.get("video"))
     if nv: G.append(f"{nv} video scene(s)")
 
