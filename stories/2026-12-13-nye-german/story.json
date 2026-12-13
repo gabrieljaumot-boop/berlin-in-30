@@ -47,7 +47,7 @@
    "pose": "surprised",
    "emotion": "star",
    "move": "shake",
-   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg",
+   "photo": "File:Sylvester I and Constantine.jpg",
    "jump": true,
    "video": "File:Berlin-Wilmersdorf and Schöneberg from Drachenberg during new year celebration 2023 01.webm"
   },
@@ -114,7 +114,7 @@
    "pose": "shrug",
    "emotion": "laugh",
    "move": "peek",
-   "photo": "File:Teufelsberg with snow 2021-01-31 08.jpg"
+   "photo": "File:Rodeln Dez2010 - panoramio.jpg"
   },
   {
    "say": "Why a slide? Maybe an old word for a trip. Or Rosch, Hebrew for beginning.",
@@ -173,7 +173,7 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 04.jpg",
+   "photo": "File:Rodeln im Rudolph-Wilde-Park, Berlin Tempelhof-Schöneberg.jpg",
    "then": {
     "at": 2.0,
     "pose": "celebrate",
