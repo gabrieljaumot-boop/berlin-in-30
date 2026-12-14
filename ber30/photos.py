@@ -45,7 +45,12 @@ def search(query, n=24, width=600, kind="image"):
     gs = query + (" filetype:video" if kind == "video" else "")
     q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrsearch": gs,
                                 "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": width})
-    d = json.loads(_get(f"{API}?{q}"))
+    import time
+    for wait in (0, 15, 45, 90):                         # Commons throttles the runner: an "error" body (not HTTP) used to read as 0 hits
+        if wait: print(f"  search throttled, retry in {wait}s:", query); time.sleep(wait)
+        d = json.loads(_get(f"{API}?{q}"))
+        if "error" not in d and ("query" in d or "batchcomplete" in d): break
+    time.sleep(3)                                        # be gentle between queries
     ext = (".webm", ".ogv", ".mpg", ".mpeg") if kind == "video" else (".jpg", ".jpeg", ".png")
     return [r for r in _info(d.get("query", {}).get("pages", {})) if r["title"].lower().endswith(ext)]
 
@@ -152,9 +157,15 @@ def sync(root=ROOT):
         except Exception: continue
         for sc in st.get("scenes", []):
             if sc.get("photo") and sc["photo"] not in titles: titles.append(sc["photo"])
+            if sc.get("photo2") and sc["photo2"] not in titles: titles.append(sc["photo2"])   # split scenes: second photo
             if sc.get("video"):
                 try: get_video(sc["video"]); print("video", sc["video"])
                 except Exception as e: print("FAILED video", sc["video"], e)
+            cu = sc.get("cut") if isinstance(sc.get("cut"), dict) else {}   # hook v4: second shot after the beat
+            if cu.get("photo") and cu["photo"] not in titles: titles.append(cu["photo"])
+            if cu.get("video"):
+                try: get_video(cu["video"]); print("video", cu["video"])
+                except Exception as e: print("FAILED video", cu["video"], e)
     for t in titles:
         safe = re.sub(r"[^A-Za-z0-9._-]", "_", t)[:120]
         if os.path.exists(os.path.join(LIB, safe + ".jpg")): continue

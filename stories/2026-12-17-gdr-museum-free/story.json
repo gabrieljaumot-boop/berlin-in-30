@@ -1,0 +1,180 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "gdr-museum-free",
+ "topic": "money",
+ "series": "TOURIST vs LOCAL",
+ "seed": 1717,
+ "hook_style": "full",
+ "scene_style": "full",
+ "send_to": "friend visiting Berlin over the holidays who wants to see the GDR side of the city",
+ "teaser": {
+  "text": "WAIT FOR THE BONUS",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Kulturbrauerei",
+  "Tränenpalast",
+  "Datsche",
+  "Trabi",
+  "Prenzlauer Berg",
+  "Eberswalder Straße"
+ ],
+ "pinned_comment": "DDR Museum (Karl-Liebknecht-Str. 1, by the Berliner Dom): adults €13.90, reduced €8.50, open daily 9-21 (24 + 31 Dec 9-16). It's a great hands-on museum. The free ones, both run by the federal Haus der Geschichte foundation: Museum in der Kulturbrauerei (Knaackstraße 97, U2 Eberswalder Straße), exhibition 'Alltag in der DDR' with about 800 original objects, and the Tränenpalast (Reichstagufer 17, at S+U Friedrichstraße), the old border-crossing hall. Both: Tue-Fri 9-18, Sat-Sun 10-18, closed Mondays, closed 24 + 31 Dec, open 25 Dec 10-18. €13.90 or €0?",
+ "story_poll": {
+  "q": "East Germany museum?",
+  "a": "€13.90 DDR Museum",
+  "b": "€0 Kulturbrauerei"
+ },
+ "caption": {
+  "text": "Berlin GDR museum: €13.90 vs €0 🚗🇩🇪\n\nTourist: the DDR Museum next to the Berliner Dom, €13.90 (€8.50 reduced).\n\nLocal: the Museum in der Kulturbrauerei in Prenzlauer Berg (U2 Eberswalder Straße). 'Everyday life in the GDR', about 800 original objects: a newspaper kiosk, a Datsche (garden cottage) and a Trabant with a roof tent. Free.\n\nBonus: the Tränenpalast at Friedrichstraße, the old East-West border hall. Also free.\n\nBoth free museums: closed Mondays and on 24 + 31 December, open on Christmas Day 10:00-18:00.\n\n€13.90 or €0?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "FreeBerlin",
+   "DDR",
+   "BerlinMuseum",
+   "TouristVsLocal"
+  ],
+  "alt_text": "Animated Berlin bear mascot compares the €13.90 DDR Museum with two free museums about East Germany: the Museum in der Kulturbrauerei and the Tränenpalast."
+ },
+ "sources": [
+  {
+   "name": "DDR Museum – Your visit (€13.90 / €8.50, hours, 24 + 31 Dec)",
+   "url": "https://www.ddr-museum.de/en/visit"
+  },
+  {
+   "name": "Haus der Geschichte – Museum in der Kulturbrauerei, visitor information (free, hours, holidays, U2 Eberswalder Straße)",
+   "url": "https://www.hdg.de/en/museum-in-der-kulturbrauerei/visitor-information"
+  },
+  {
+   "name": "Museumsportal Berlin – Museum in der Kulturbrauerei (800 original objects, kiosk, Datsche, Trabant with roof tent, free)",
+   "url": "https://www.museumsportal-berlin.de/de/museen/museum-in-der-kulturbrauerei/"
+  },
+  {
+   "name": "Haus der Geschichte – Tränenpalast, visitor information (free, hours, holidays)",
+   "url": "https://hdg.de/en/traenenpalast/visitor-information"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Tourists pay thirteen ninety for this. Locals pay zero.",
+   "show": "Tourists pay €13.90 for this. Locals pay €0.",
+   "visual": {
+    "type": "hook",
+    "sticker": "TOURIST vs LOCAL",
+    "lines": [
+     "€13.90",
+     "FOR THE GDR?"
+    ],
+    "lines2": [
+     "LOCALS",
+     "PAY €0"
+    ],
+    "hot": [
+     "€13.90",
+     "€0"
+    ]
+   },
+   "emotion": "euro",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:20220811 DDR-Museum 02.jpg",
+   "video": "File:DDR-Kultauto Trabant.webm",
+   "cut": {
+    "photo": "File:Berlin, Mitte, Friedrichstrasse, Traenenpalast.jpg"
+   },
+   "video_start": 3.5,
+   "video_speed": 1.0
+  },
+  {
+   "say": "Tourist: the DDR Museum by the Dom. Thirteen ninety.",
+   "show": "Tourist: DDR Museum by the Dom. €13.90.",
+   "visual": {
+    "type": "versus",
+    "kicker": "SAME GDR, TWO PRICES",
+    "left": {
+     "label": "DDR MUSEUM",
+     "value": "€13.90"
+    },
+    "right": {
+     "label": "KULTURBRAUEREI",
+     "value": "€0"
+    },
+    "change": "-100%",
+    "change_color": "green"
+   },
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:20240815 DDR Museum.jpg",
+   "dim": 0.3
+  },
+  {
+   "say": "Local: the Museum in der Kulturbrauerei. No ticket.",
+   "show": "Local: Museum in der Kulturbrauerei. No ticket.",
+   "visual": {
+    "type": "number",
+    "label": "MUSEUM IN DER KULTURBRAUEREI",
+    "value": "€0",
+    "sub": "U2 Eberswalder Straße"
+   },
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Christmas market Lucia Kulturbrauerei Berlin-Prenzlauer Berg 2024-12-22 04.jpg",
+   "full": false
+  },
+  {
+   "say": "Inside: eight hundred real objects. Even a Trabi with a tent on the roof.",
+   "show": "Inside: 800 real objects. Even a Trabi with a roof tent.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ALLTAG IN DER DDR",
+    "title": "800 OBJECTS",
+    "sub": "kiosk · Datsche · Trabi with a roof tent"
+   },
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:1965 Trabant 601 Universal.jpg"
+  },
+  {
+   "say": "Bonus: the Tränenpalast, the old border hall. Also free.",
+   "show": "Bonus: the Tränenpalast, the old border hall. Also free.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BONUS · ALSO €0",
+    "title": "TRÄNENPALAST",
+    "sub": "the old East-West border hall"
+   },
+   "emotion": "happy",
+   "move": "peek",
+   "photo": "File:2024-11-02 Berlin Traenenpalast Eingang IMG 1595.JPEG"
+  },
+  {
+   "say": "Careful: both close Mondays and on Christmas Eve.",
+   "show": "Careful: both closed Mondays + 24 December.",
+   "visual": {
+    "type": "headline",
+    "kicker": "CAREFUL",
+    "title": "CLOSED MONDAYS",
+    "sub": "+ 24 and 31 December · open 25 Dec"
+   },
+   "emotion": "worried",
+   "move": "shake",
+   "photo": "File:Berlin Traenenpalast Dezember 2004.jpg"
+  },
+  {
+   "say": "Thirteen ninety or zero? Follow Berlin in thirty for free Berlin, every day!",
+   "show": "€13.90 or €0? Follow Berlin in 30 for free Berlin, every day!",
+   "visual": {
+    "type": "cta",
+    "line1": "€13.90",
+    "line2": "OR €0?",
+    "bubble": "SAVE THIS!"
+   },
+   "emotion": "wink",
+   "move": "dance",
+   "photo": "File:DDR-Museum Berlin Wohnzimmer 02.jpg"
+  }
+ ]
+}

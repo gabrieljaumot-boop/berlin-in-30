@@ -1,0 +1,184 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "nye-lucky-charms",
+ "topic": "wtf",
+ "series": "WTF GERMANY",
+ "seed": 1231,
+ "hook_style": "full",
+ "send_to": "friends you're spending New Year's Eve with",
+ "teaser": {
+  "text": "WAIT FOR THE WALLET TRICK",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Bleigießen",
+  "Silvester"
+ ],
+ "pinned_comment": "Bleigießen: for generations Germans melted small lead figures on a spoon at Silvester and read the future in the shape they made in cold water. The kits were over 70% lead; since 2018, EU limits on lead took them off the shelves. Today it's wax (Wachsgießen) or an app. Other lucky charms: a carp scale in your wallet so money never runs out, marzipan pigs, chimney sweeps (touch the soot for luck), four-leaf clover. Which one are you trying?",
+ "story_poll": {
+  "q": "Carp scale in your wallet?",
+  "a": "Doing it",
+  "b": "Weird, no"
+ },
+ "caption": {
+  "text": "Silvester in Berlin: Germany banned its own New Year's tradition 🧪\n\nBleigießen: melt lead on a spoon, drop it in cold water, read your future in the shape. The kits were over 70% lead, and since 2018 EU lead limits took them off the shelves. Now Germans pour wax instead.\n\nMore German Silvester luck:\n• a carp scale in your wallet, so the money never runs out\n• marzipan pigs\n• chimney sweeps: touch the soot for luck\n\nWhich one are you trying this year?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "Silvester",
+   "Bleigiessen",
+   "GermanCulture",
+   "NewYearsEve"
+  ],
+  "alt_text": "Animated Berlin bear explains German New Year's Eve lucky charms: lead pouring, banned since 2018 and replaced by wax, a carp scale kept in the wallet for money, marzipan pigs and chimney sweeps."
+ },
+ "sources": [
+  {
+   "name": "Öko-Test – Bleigießen ist verboten (since 2018, EU lead limit 0.3%, kits >70% lead, wax alternative)",
+   "url": "https://www.oekotest.de/freizeit-technik/EU-Gesetz-Bleigiessen-ist-jetzt-verboten-_600757_1.html"
+  },
+  {
+   "name": "Nordkurier – Silvesterkarpfen: warum es auf eine Schuppe ankommt (carp scale in the wallet)",
+   "url": "https://www.nordkurier.de/regional/schwerin/silvesterkarpfen-bei-fischer-piehl-warum-es-auf-nur-eine-schuppe-ankommt-2936784"
+  },
+  {
+   "name": "t-online – Warum bringen Schornsteinfeger und Co. Glück? (sweep soot, marzipan pigs)",
+   "url": "https://www.t-online.de/leben/id_67198818/silvester-und-neujahr-warum-bringen-schornsteinfeger-und-co-glueck-.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Germany banned its own New Year's tradition. It was toxic.",
+   "show": "Germany banned its own New Year's tradition. It was toxic.",
+   "visual": {
+    "type": "hook",
+    "sticker": "SILVESTER",
+    "lines": [
+     "GERMANY BANNED",
+     "ITS OWN TRADITION"
+    ],
+    "hot": [
+     "BANNED",
+     "TOXIC"
+    ],
+    "lines2": [
+     "IT WAS",
+     "TOXIC"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:New Year Berlin.jpg",
+   "video": "File:Berlin-Mitte from Drachenberg during new year celebration 2023 01.webm",
+   "video_speed": 1.0,
+   "cut": {
+    "photo": "File:Bleigiessen-Set.jpg"
+   }
+  },
+  {
+   "say": "Bleigießen: melt lead, drop it in cold water, read your future in the shape.",
+   "show": "Bleigießen: melt lead, drop it in cold water, read your future in the shape.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BLEIGIESSEN",
+    "title": "MELT LEAD, READ YOUR FUTURE",
+    "sub": "a Silvester classic"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Bleigiessen-Vorgang.jpg"
+  },
+  {
+   "say": "The kits were seventy percent lead. Since twenty eighteen, they're gone from the shelves.",
+   "show": "The kits were 70% lead. Since 2018, they're gone from the shelves.",
+   "visual": {
+    "type": "number",
+    "label": "LEAD IN THE KITS",
+    "value": "70%+",
+    "sub": "off the shelves since 2018"
+   },
+   "pose": "surprised",
+   "emotion": "worried",
+   "move": "shake",
+   "photo": "File:Bleigiessen-Ergebnis.jpg"
+  },
+  {
+   "say": "Now it's wax. But what goes in your wallet for money?",
+   "show": "Now it's wax. But what goes in your wallet for money?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "In your wallet:",
+    "options": [
+     "A coin",
+     "A fish scale",
+     "A leaf"
+    ],
+    "answer": 1
+   },
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "pause": 2.0,
+   "photo": "File:Berlin 50 Pfennig 1921 Tiergarten.jpg"
+  },
+  {
+   "say": "A fish scale! From the New Year's carp, so money never runs out.",
+   "show": "A fish scale! From the New Year's carp, so money never runs out.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "euro",
+    "title": "CARP SCALE = MONEY",
+    "pill": "ALL YEAR"
+   },
+   "pose": "celebrate",
+   "emotion": "euro",
+   "move": "dance",
+   "photo": "File:Cyprinus carpio 2021 G2.jpg"
+  },
+  {
+   "say": "Marzipan pigs and chimney sweeps bring luck too.",
+   "show": "Marzipan pigs and chimney sweeps bring luck too.",
+   "visual": {
+    "type": "list",
+    "kicker": "MORE LUCK",
+    "items": [
+     "MARZIPAN PIGS",
+     "CHIMNEY SWEEPS"
+    ],
+    "icons": [
+     "heart",
+     "people"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "laugh",
+   "move": "hop",
+   "photo": "File:Marzipan Glückschweine.jpg"
+  },
+  {
+   "say": "Which one are you trying? Follow Berlin in thirty for free Berlin, every day!",
+   "show": "Which one are you trying? Follow Berlin in 30 for free Berlin, every day!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHICH ONE",
+    "line2": "ARE YOU TRYING?",
+    "bubble": "GUTEN RUTSCH!"
+   },
+   "pose": "point_down",
+   "emotion": "happy",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "wink"
+   },
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
+  }
+ ]
+}

@@ -72,7 +72,7 @@ def check(story_path):
             d = seg["end"] - seg["start"]; words = len(sc[k].get("say", "").split())
             if d > 5.2 and sc[k]["visual"]["type"] not in ("map", "guess"): Wn.append(f"scene {k + 1} lasts {d:.1f}s on one visual: split it or add motion")
             if d > 0 and words / d > 3.9: Wn.append(f"scene {k + 1} speaks {words / d:.1f} words/s: too fast to follow")
-        if timing[0]["end"] - timing[0]["start"] > 3.4: Wn.append("hook line takes over 3.4 s to say")
+        if timing[0]["end"] - timing[0]["start"] > (4.2 if st.get("hook_style") == "full" else 3.4): Wn.append("hook line takes too long to say (v4 hook: keep it under ~4 s, beat by ~2 s)")
 
     # ---- script rules
     for k, s in enumerate(sc):
@@ -80,8 +80,12 @@ def check(story_path):
         if re.search(r"\d", re.sub(r"\b[SU]\d{1,2}\b", "", say)): Wn.append(f"scene {k + 1}: digits in 'say' (spell numbers out)")
         low = say.lower()
         for wd in WEEKDAYS:
-            if wd in low and not re.search(wd + r",? (the )?\w+ (january|february|march|april|may|june|july|august|september|october|november|december)", low):
-                Wn.append(f"scene {k + 1}: '{wd.title()}' without its date")
+            if wd in low:
+                MONTHS = r"(january|february|march|april|may|june|july|august|september|october|november|december)"
+                sents = [x for x in re.split(r"(?<=[.?!:])\s", low) if wd in x]
+                prev = low                                   # a date in the same sentence (or the scene) counts: "Monday, the eighth of March", "May Day is a Saturday"
+                if not any(re.search(MONTHS, x) or re.search(r"\b(day|christmas|easter|eve)\b", x.replace(wd, "")) for x in sents):
+                    Wn.append(f"scene {k + 1}: '{wd.title()}' without its date")
         for w in re.findall(r"[A-Za-zÄÖÜäöüß-]{4,}", say):
             if DE_CHARS.search(w) and w.lower() not in known and not any(w.lower().startswith(x) for x in known if len(x) > 5):
                 Wn.append(f"scene {k + 1}: German word '{w}' not in german.WORDS: add it so it's pronounced in real German"); break
@@ -105,6 +109,30 @@ def check(story_path):
         # 'where' labels are off by default (Gabriel, 8 Dec 2026: a wrong place label is worse than none)
     if not sc[0].get("video"): Wn.append("hook has no video: motion in the first second stops the scroll better than a still")
     else: G.append("video hook")
+
+    # ---- hook v4 (analytics pass, 13 Dec 2026: 63 reels in Metricool)
+    say0 = sc[0].get("say", ""); first = re.split(r"(?<=[.?!…])\s", say0.strip())[0]
+    if first.endswith("?") and not re.search(r"euro|€|\d", first, re.I):   # "Who is this for?" questions; price questions are fine
+        Wn.append(f"hook opens with an audience question ('{first}'): question-first hooks got median 169 views / 42% 3-s hold vs 382 / 47% "
+                  "for a surprising statement. Say the surprising fact first (\"Locals pay €0 for this.\")")
+    # listicle openers (14 Dec 2026 data): "Berlin's ten best Christmas markets" 23.5% hold / 3.7 s watch, "Three Christmas markets,
+    # one train" 29.7%, vs one concrete surprise ("Berlin to Paris. No change of train." 64.7%, "€15 to get in here? Locals pay €0" 44.6%)
+    if re.match(r"(?i)^(berlin's\s+)?(the\s+)?(top\s+)?(two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(best\s+)?\w+", first.strip()):
+        Wn.append(f"hook opens with a count ('{first}'): list openers held 24-30% at 3 s vs 45-65% for one concrete surprise. "
+                  "Lead with the single most surprising item, then reveal the list (\"Berlin's best market costs €0.\")")
+    if st.get("scene_style") == "full": G.append("look v5: full-bleed photos + jump cuts")
+    if len(sc) >= 8:   # 71 reels, 3-14 Dec 2026: <=7 scenes broke out 40% of the time, 8 scenes 12%, 9+ 0%
+        Wn.append(f"{len(sc)} scenes: reels with 8+ scenes broke out 0-12% of the time vs ~40% at 6-7. Merge or cut scenes")
+    if re.search(r"(?i)christmas market|weihnachtsmarkt", say0):
+        Wn.append("Christmas-market hook: 0 of 4 market reels broke out (saturated topic). Only with a truly new angle")
+    if st.get("hook_style") != "full": Wn.append("hook_style is not 'full' (real footage full-bleed + beat cut on the hook)")
+    else:
+        if not re.search(r"[.?!…:]\s+\S", say0.strip()) and not sc[0].get("beat"):
+            Wn.append("hook has one sentence, so no beat: split the hook line in two (shot 1 → cut → shot 2 by ~2 s)")
+        if not sc[0].get("cut"): Wn.append("hook has no 'cut' shot: the beat falls back to a punch-in of the same shot")
+        if sc[0].get("visual", {}).get("lines2"): G.append("hook beat with second text")
+    if timing and timing[0]["end"] - timing[0]["start"] > 3.0 and st.get("hook_style") != "full":
+        Wn.append("hook shows one static picture for over 3 s: half the viewers decide in that window")
     nv = sum(1 for s in sc if s.get("video"))
     if nv: G.append(f"{nv} video scene(s)")
 

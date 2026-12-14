@@ -1,0 +1,193 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "gift-returns",
+ "topic": "money",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 1226,
+ "hook_style": "full",
+ "send_to": "the friend or family member you buy Christmas presents with",
+ "teaser": {
+  "text": "WAIT: UNTIL WHEN?",
+  "from": 1,
+  "to": 4
+ },
+ "german": [],
+ "pinned_comment": "In a German shop there's no legal right to swap a present you simply don't like: it's goodwill, unless the exchange was promised in writing when you bought it. Online: usually 14 days from delivery to withdraw, and only the person who ordered can do it. Many shops extend returns at Christmas, often to the end of January (often as a voucher, not cash). Defective? 2 years of legal warranty, shop or online. Vouchers usually last 3 years. Which present are you swapping?",
+ "story_poll": {
+  "q": "Ever returned a Christmas present?",
+  "a": "Yes, no shame",
+  "b": "Never"
+ },
+ "caption": {
+  "text": "Berlin shops can refuse your Christmas gift return 🎁\n\nIn a shop, swapping a present you don't like is goodwill, not a right. How to protect yourself:\n• Get \"exchange allowed\" written on the receipt when you buy\n• Online: usually 14 days from delivery, but only the buyer can send it back\n• Many shops extend returns at Christmas, often until the end of January (often as a voucher)\n• Broken? That's different: 2 years of legal warranty, shop or online\n\nWhich present are you swapping?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "Weihnachten",
+   "Umtausch",
+   "BerlinTips",
+   "ExpatBerlin"
+  ],
+  "alt_text": "Animated Berlin bear explains that German shops don't have to take back unwanted Christmas presents, and gives tips: exchange promise on the receipt, 14-day online returns, extended Christmas return periods and the 2-year warranty for defects."
+ },
+ "sources": [
+  {
+   "name": "Verbraucherzentrale – Geschenke umtauschen: Das sind Ihre Rechte (goodwill in shops, 14 days online from delivery, extended to end of January, 2-year warranty, vouchers 3 years)",
+   "url": "https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/geschenke-umtauschen-das-sind-ihre-rechte-10498"
+  },
+  {
+   "name": "ZDFheute – Weihnachtsgeschenke umtauschen: Welche Rechte gelten",
+   "url": "https://www.zdfheute.de/ratgeber/weihnachten-geschenke-umtausch-retoure-rechte-100.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Shops can refuse your gift return. Unless you know this.",
+   "show": "Shops can refuse your gift return. Unless you know this.",
+   "visual": {
+    "type": "hook",
+    "sticker": "CHRISTMAS GIFTS",
+    "lines": [
+     "SHOPS CAN SAY",
+     "NO RETURNS"
+    ],
+    "hot": [
+     "NO",
+     "THIS"
+    ],
+    "lines2": [
+     "UNLESS YOU",
+     "KNOW THIS"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:Christmas Tree and Presents.jpg",
+   "video": "File:Weihnachtsbaum Spieluhr.webm",
+   "cut": {
+    "photo": "File:Couple sharing christmas presents.jpg"
+   },
+   "video_speed": 1.0
+  },
+  {
+   "say": "Don't like it? In a shop, swapping is goodwill, not a right.",
+   "show": "Don't like it? In a shop, swapping is goodwill, not a right.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE RULE",
+    "title": "GOODWILL, NOT A RIGHT",
+    "sub": "for gifts you just don't like"
+   },
+   "pose": "shrug",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Gifts xmas.jpg"
+  },
+  {
+   "say": "Trick one: get the exchange promise written on the receipt.",
+   "show": "Trick 1: get the exchange promise written on the receipt.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "ticket",
+    "title": "\"EXCHANGE OK\" ON THE RECEIPT",
+    "pill": "TRICK 1"
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "peek",
+   "photo": "File:Receipt from the store (PNG).jpg"
+  },
+  {
+   "say": "Trick two: online, fourteen days from delivery. Only the buyer can return it.",
+   "show": "Trick 2: online, 14 days from delivery. Only the buyer can return it.",
+   "visual": {
+    "type": "number",
+    "label": "TRICK 2 · ONLINE",
+    "value": "14 DAYS",
+    "sub": "from delivery · buyer only"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "bounce",
+   "photo": "File:Cardboard box.jpg"
+  },
+  {
+   "say": "At Christmas, many shops give you longer. Until when?",
+   "show": "At Christmas, many shops give you longer. Until when?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Returns often until:",
+    "options": [
+     "31 December",
+     "End of January",
+     "Easter"
+    ],
+    "answer": 1
+   },
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "pause": 2.0,
+   "photo": "File:Gift-present-christmas-xmas (24217172092).jpg"
+  },
+  {
+   "say": "Often the end of January! Mostly as a voucher.",
+   "show": "Often the end of January! Mostly as a voucher.",
+   "visual": {
+    "type": "number",
+    "label": "CHRISTMAS RETURNS",
+    "value": "END OF JAN",
+    "sub": "often a voucher, not cash"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Christmas gift -3 (11540115656).jpg"
+  },
+  {
+   "say": "Broken? Then it's the law: two years of warranty.",
+   "show": "Broken? Then it's the law: 2 years of warranty.",
+   "visual": {
+    "type": "versus",
+    "kicker": "BROKEN GIFT",
+    "left": {
+     "label": "DON'T LIKE IT",
+     "value": "GOODWILL"
+    },
+    "right": {
+     "label": "BROKEN",
+     "value": "2 YEARS"
+    },
+    "change": "YOUR RIGHT",
+    "change_color": "green"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "dance",
+   "photo": "File:Christmas gift -2 (11539990805).jpg"
+  },
+  {
+   "say": "Which gift goes back? Follow Berlin in thirty for free Berlin, every day!",
+   "show": "Which gift goes back? Follow Berlin in 30 for free Berlin, every day!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHICH GIFT",
+    "line2": "GOES BACK?",
+    "bubble": "SAVE THIS!"
+   },
+   "pose": "point_down",
+   "emotion": "laugh",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "happy"
+   },
+   "photo": "File:Overview of Christmas gift in 2024 at Karlovo náměstí street in Třebíč, Třebíč District.jpg"
+  }
+ ]
+}

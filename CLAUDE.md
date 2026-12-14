@@ -31,6 +31,10 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
     who would send it to whom, sources (links), suggested posting time, what Skip should double-check.
 
 ## What to cover (priority order)
+**Breadth test first (Dec 2026 data):** would most people living in Berlin care? Median views: money/prices 1,171 · €X vs €0 / free 622 ·
+everyday surprises 350 · calendar warnings 235 · paperwork/rules/rent 169. Narrow paperwork (Abmeldung, WBS, Kaution, old tax years) only when
+nearly everyone is affected. **Sends**: the most-sent reels (2.3–3.8% of viewers vs 1.0% average) were free or time-limited things to do
+with friends (Yeah 27 tickets, ice rink €4, shops closed 4 days): put the date/price on screen.
 1. Housing / rent / WG-hunting / Anmeldung · 2. Transport (U-Bahn, S-Bahn, BVG strikes, closures, Deutschlandticket) · 3. Plans & leisure
 (free/cheap things, lakes, parks, flea markets, festivals) · 4. Jobs & money (wages, prices, cost of living, taxes) · 5. Rules & fines that affect you
 (Ruhezeit, recycling/Pfand, Rundfunkbeitrag, fare dodging, e-scooters) · 6. City & weather · 7. Viral curiosities.
@@ -43,15 +47,51 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
 Clickbait in framing, never in facts: exaggerate the angle, never invent or distort numbers.
 
 **Scene 1 = the hook (0–3 s) — ALWAYS. The build refuses a story whose first scene is not `hook`.**
+- **Hook v4 (analytics pass, 13 Dec 2026, 63 reels in Metricool) — use it on every new reel:** story `"hook_style": "full"`.
+  The hook's photo/video plays full-bleed and bright (no pavement, no sunburst, Bärli small in the corner). The hook `say` has TWO short
+  sentences: at the start of the second one comes the BEAT (cut to the scene's `"cut": {"video": "File:..", "photo": "File:.."}` shot,
+  white flash, punch-in) and `visual.lines2` replaces `lines` (e.g. lines "€15 / TO GET IN?" → lines2 "LOCALS / PAY €0"). Beat by ~2 s.
+  `"beat": <seconds>` overrides; `"hook_dim"` (default 0.06) and `"bear_x"` tune it. The cut shot must also show what is said.
+- **Say the surprising fact first.** Never open with a question that picks out a group ("Leaving Berlin?", "Sending presents abroad?",
+  "Moving out?"): those hooks got median 169 views / 42% 3-s hold vs 382 / 47% for statements. Price questions ("€20 for this view?") are fine.
+  Best holds: an odd statement about normal life ("The yellow bin and the orange bin are the same bin" 69%, "Never ask for a Berliner" 65%).
 - `hook` template: 2–3 short lines, hot words coloured (`hot`), a `sticker` topic tag, optional `icon`. Frame 0 = the cover, hook text big.
 - Hook formulas: shocking fact, contrast ("Rents froze… so why is your WG €750?"), money ("€2 vs €0: same Christmas market"), warning
   ("Don't take the S-Bahn on Friday if…"), secret ("Berliners don't tell tourists this"), "you're doing it wrong", numbers that sound impossible.
 - Bärli reacts strongly in scene 1 (`emotion`: `shock`, `euro`, `star`), `jump`, `move: shake`.
 
+- **No list openers** (14 Dec 2026 data): "Berlin's ten best Christmas markets" held 23.5% at 3 s (avg watch 3.7 s), "Three Christmas
+  markets, one train" 29.7%; one concrete surprise held 45–65% ("Berlin to Paris. No change of train. It's back." 64.7%). Lead with the
+  single best item ("Berlin's best Christmas market costs €0."), reveal the list after the beat. The QA warns on count-first hooks.
+- **Views are all-or-nothing (71 reels, 3–14 Dec 2026):** a reel either stays at ~150 views (only the first test audience) or breaks out
+  to 900–2,300. 22 of 71 broke out (31%). The same ice-rink reel posted twice got 1,734 and 253: there is luck in it, so every reel is
+  a ticket. Breakouts had longer watch time (11.2 s vs 8.6 s median) and more sends/saves; the 3-s hold barely differs (48% vs 45%).
+  Posting several at once did NOT hurt: batches of 6 averaged 764 views per reel vs 502 for single posts. Days with 6+ reels made
+  7–14k views; days with 1 reel made 150–1,500. Fewer reels = fewer breakouts.
+- **What the breakouts share** (breakout rate by hook type): warning / "never" statements 60% (n=5), "Tourists pay X. Locals pay Y." 57%
+  (n=7), plain surprising statements 42%; audience questions 8% (n=13), count/list openers 0% (n=7). Christmas-market reels 0 of 4
+  (saturated topic: every account posts them). Top hooks: "Tourists pay twenty euros for this view. Locals pay zero." · "Warning: at
+  Christmas, Berlin's shops close for four days in a row." · "At four in the morning, Berlin's U-Bahn is still running."
+- **6–7 scenes, not 8–9**: reels with ≤7 scenes broke out 40% of the time, 8 scenes 12%, 9+ 0% (also within 3–6 Dec alone: 44% vs 0%).
+  `rank` countdowns (12% vs 33%) and `map` scenes (20% vs 33%) under-perform; `number` scenes over-perform (36% vs 21%). The QA warns at 8+.
+
+**Look v5 (14 Dec 2026, opt-in: story `"scene_style": "full"`)** — makes the middle of the reel feel like footage, not slides:
+- Scenes 2+ show their photo SHARP and full-bleed (no blurred copy + small card): dark shade only behind the title (top) and captions
+  (bottom), stronger on bright photos, plus a soft dark halo under all text. Bärli shrinks and steps aside.
+- Very bright photos (receipts, documents, white sky: band luminance > 150) keep the framed card automatically; `"full": false` on a scene forces the card.
+- **Jump cuts**: every photo scene longer than ~3.4 s re-frames once at a word boundary near its middle (zoom ×1.14 + side shift + punch),
+  so the picture changes every ~2 s. `"jumps": false` switches off. Pick photos >= 1200 px: full-bleed shows softness.
+
+**Split screen for TOURIST vs LOCAL (14 Dec 2026, template `split`)** — the format that breaks out most (57%):
+`"visual": {"type": "split", "top": {"label": "Tourist", "place": "DDR Museum", "price": "€13.90"}, "bottom": {"label": "Local",
+"place": "Kulturbrauerei", "price": "€0"}}` + scene `"photo"` (top half) and `"photo2"` (bottom half; the bot downloads it).
+The tourist price appears, a red strike crosses it (`strike_at`), VS badge on the seam, then the local price pops (`reveal_at`).
+Say both prices in that scene's line ("Tourist: thirteen ninety. Local: zero."). `focus` / `focus2` move the crops sideways.
+
 **Keep them watching**
 - Scene 2 opens a loop ("Wait for the three-day market"); story-level `"teaser": {"text","from":1,"to":<scene before the payoff>}`.
-- Best fact last, then an easy question tied to the hook + "Follow Berlin in thirty!". Ideally the last line flows back into the first.
-- One idea per scene, a new visual every 2–4 s, 6–9 scenes. Change Bärli's emotion often. `zoom` 0.14–0.18, `dim` 0.32–0.38.
+- Best fact last, then an easy question tied to the hook + a follow line WITH a reason ("Follow Berlin in thirty for free Berlin, every day!"): 40k views gave only ~90 follows. Ideally the last line flows back into the first.
+- One idea per scene, a new visual every 2–4 s, 6–7 scenes (data above: 8+ scenes rarely break out). Change Bärli's emotion often. `zoom` 0.14–0.18, `dim` 0.32–0.38.
 - Length: ~30 s is a guide. German names make lines longer: cut filler words, never a good fact or the payoff.
 - No engagement bait ("comment YES", "tag 3 friends", "send this to…", "share"). Genuine questions are fine.
 
@@ -114,7 +154,7 @@ Adventskalender, shops closing on 24 Dec, Silvester (firework rules, where to wa
 
 ## Brand identity (automatic)
 Berlin granite-slab pavement floor (only on hook + ending by default; `"floor"`: `ends` · `all` · `none`), logo slab (grey granite + red "30") in the header,
-slab-flip transitions + "clack" sound, branded ending, and a **fixed colour per series** (Gabriel, 8 Dec 2026, replaces the rotating 8-colour wheel; `brand.SERIES_COL`):
+**punch transitions** between scenes (zoom-settle + short whip blur + soft whoosh; Gabriel, 14 Dec 2026: no more panot-wall flip; `"transition": "tiles"` brings it back, `"cut"` = hard cut), branded ending, and a **fixed colour per series** (Gabriel, 8 Dec 2026, replaces the rotating 8-colour wheel; `brand.SERIES_COL`):
 RENT WATCH red · BUREAUCRACY HACKS blue · TOURIST vs LOCAL orange · SURVIVAL GERMAN yellow · FREE BERLIN / ONE STOP AWAY / WEEKEND IN 30 green ·
 LOCALS DON'T TELL YOU / BÄRLI RESPONDS purple · WTF GERMANY pink · BEST OF BERLIN teal. Reels without a series take their topic colour
 (transport cyan, housing red, plans green, money orange, rules blue, wtf pink, city purple). New series → add a colour to `SERIES_COL`.

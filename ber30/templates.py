@@ -196,13 +196,17 @@ def cta(img, lt, dur, v, t, inst):
 def hook(img, lt, dur, v, t, inst):
     """Clickbait title card. v: lines [str], hot [words to colour], icon, sticker (small tag above), color"""
     lines = v["lines"][:4]; hot = [h.upper() for h in v.get("hot", [])]
-    # rotating sunburst behind the hook (cover-frame punch)
+    full = v.get("_full"); bt = v.get("_beat")
+    if full and bt is not None and lt >= bt and v.get("lines2"):        # hook v4 beat: the second line set replaces the first
+        lines = v["lines2"][:4]; lt_l = lt - bt; inst_l = False
+    else: lt_l, inst_l = lt, inst
+    # rotating sunburst behind the hook (cover-frame punch); hook v4 keeps the real footage clean instead
     rays = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(rays)
     cx0, cy0 = W / 2, 700; R = 1400; n = 18; rot0 = lt * 0.25
     for k in range(n):
         a0 = rot0 + k * 2 * math.pi / n; a1 = a0 + math.pi / n * 0.55
         dr.polygon([(cx0, cy0), (cx0 + R * math.cos(a0), cy0 + R * math.sin(a0)), (cx0 + R * math.cos(a1), cy0 + R * math.sin(a1))], fill=tuple(v.get("_hot", YEL)) + (40,))
-    img.alpha_composite(rays)
+    if not full: img.alpha_composite(rays)
     if v.get("sticker"):
         from . import brand
         tn = v.get("_topic", "news"); tc = v.get("_tcol") or brand.TOPICS.get(tn, brand.TOPICS["news"])[0]
@@ -212,7 +216,7 @@ def hook(img, lt, dur, v, t, inst):
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pill(lay, v["sticker"].upper(), 0, -999, tc, WHITE, size=46)
         tw = text_layer(v["sticker"].upper(), fit_font(v["sticker"].upper(), MONT, 46, 892, "Black", 28), WHITE).width + 68
         paste(img, brand.badge(116, tn, tuple(tc)), W / 2 + 45 - tw / 2 - 62, 430, scale=_pop(lt, 0.0, inst), rot=-8 + 4 * math.sin(lt * 3))
-    y = 560; shake = 12 * math.exp(-lt * 5) * math.sin(lt * 55)
+    y = 560; shake = 12 * math.exp(-lt_l * 5) * math.sin(lt_l * 55)
     cm = v.get("comment")
     if cm:   # "Panot responds": a follower's real comment as a speech bubble above the hook lines (no Instagram branding)
         p = _pop(lt, 0.0, inst); d = ImageDraw.Draw(img)
@@ -232,10 +236,12 @@ def hook(img, lt, dur, v, t, inst):
         gap = 26; total = sum(l.width for l in lays) + gap * (len(lays) - 1)
         lay = Image.new("RGBA", (total + 10, max(l.height for l in lays) + 10), (0, 0, 0, 0)); x = 0
         for l in lays: lay.alpha_composite(l, (x, 0)); x += l.width + gap
-        a = _pop(lt, 0.0 if inst else 0.12 * k, inst and True, 0.3)
+        a = _pop(lt_l, 0.0 if inst_l else 0.08 * k, inst_l and True, 0.25)
+        if full and bt is not None and not v.get("lines2") and lt >= bt and any(h in ln.upper() for h in hot):
+            a *= 1 + 0.22 * math.exp(-(lt - bt) * 9)               # no second text: the hot line re-slams on the beat
         paste(img, lay, W / 2 + shake * (1 if k % 2 else -1), y, scale=a, rot=(-3 if k % 2 == 0 else 2.5))
         y += lay.height * 1.04
-    if v.get("icon"):
+    if v.get("icon") and not full:
         sc_ = (1.0 if inst else ease_back(prog(lt, 0.3, 0.35))) * (1 + 0.06 * math.sin(lt * 9))
         paste(img, icons.ICONS[v["icon"]](300, _col(v, "icon_color", "yellow"), t), v.get("icon_x", 250), y + 170, scale=sc_, rot=10 * math.sin(lt * 4))
     for k, (fx, fy, fs, fr) in enumerate(v.get("flags") or []):
@@ -340,7 +346,34 @@ def bcnmap(img, lt, dur, v, t, inst):
     from . import citymap
     citymap.draw(img, lt, dur, v, inst, PLACES, v.get("_hot"))
 
-TEMPLATES = {"myth": myth, "rank": rank, "map": bcnmap, "guess": guess, "hook": hook, "number": number, "headline": headline, "question": question, "bars": bars,
+def split(img, lt, dur, v, t, inst):
+    """Split screen (TOURIST vs LOCAL): photo on top, photo2 below (drawn by the renderer).
+    v: top{label, place, price}, bottom{label, place, price}, strike_at, reveal_at. Top price gets a red strike, bottom price pops."""
+    tp, bt = v.get("top", {}), v.get("bottom", {})
+    sa = v.get("strike_at", min(1.5, dur * 0.38)); ra = v.get("reveal_at", min(1.9, dur * 0.48))
+    a = _pop(lt, 0.05, inst)
+    if tp.get("label"): pill(img, tp["label"].upper(), W / 2, 455, (90, 98, 118), WHITE, size=44, scale=a)
+    if tp.get("place"): text(img, tp["place"].upper(), fit_font(tp["place"].upper(), MONT, 52, 900, "Black"), W / 2, 545, WHITE, scale=a, stroke=4, stroke_fill=NAVY)
+    if tp.get("price"):
+        f = fit_font(tp["price"], ANTON, 200, 700); text(img, tp["price"], f, W / 2, 700, WHITE, scale=a, stroke=6, stroke_fill=NAVY)
+        k = ease_out(prog(lt, sa, 0.22))                     # red strike through the tourist price
+        if k > 0:
+            tw = text_layer(tp["price"], f, WHITE).width + 60; d = ImageDraw.Draw(img)
+            x0, y0 = W / 2 - tw / 2, 735; x1, y1 = x0 + tw * k, 735 - 110 * k
+            d.line((x0, y0, x1, y1), fill=RED + (255,), width=22)
+    vs = ease_back(prog(lt, 0.25, 0.3))
+    if vs > 0.01:
+        lay = Image.new("RGBA", (150, 150), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        d.ellipse((6, 6, 144, 144), fill=_col(v, "_hot", "yellow") + (255,), outline=NAVY + (255,), width=8)
+        tl = text_layer("VS", font(ANTON, 64), NAVY); lay.alpha_composite(tl, ((150 - tl.width) // 2, (150 - tl.height) // 2))
+        paste(img, lay, W / 2, 1067, scale=vs, rot=-8)
+    b = ease_back(prog(lt, ra, 0.4))
+    if bt.get("label"): pill(img, bt["label"].upper(), W / 2, 1185, GREEN, NAVY, size=44, scale=b)
+    if bt.get("place"): text(img, bt["place"].upper(), fit_font(bt["place"].upper(), MONT, 52, 900, "Black"), W / 2, 1270, WHITE, scale=b, stroke=4, stroke_fill=NAVY)
+    if bt.get("price"):
+        f = fit_font(bt["price"], ANTON, 240, 700); text(img, bt["price"], f, W / 2, 1420, YEL, scale=b * (1 + 0.12 * math.exp(-6 * max(0, lt - ra))), stroke=7, stroke_fill=NAVY)
+
+TEMPLATES = {"split": split, "myth": myth, "rank": rank, "map": bcnmap, "guess": guess, "hook": hook, "number": number, "headline": headline, "question": question, "bars": bars,
              "icon_text": icon_text, "list": listing, "versus": versus, "cta": cta}
 
 # Mascot pose presets: list of (lt, left_arm, right_arm, brows, look_x, look_y); 'dur' resolved at runtime

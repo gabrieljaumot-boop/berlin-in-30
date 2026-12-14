@@ -1,5 +1,5 @@
 """Render a story to silent scene videos (one MP4 per scene) + concat."""
-import math, os, subprocess, json
+import math, os, re, subprocess, json
 import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter
@@ -47,12 +47,40 @@ class VideoClip:
         if buf is None: self._open(lt); buf = self.p.stdout.read(sz); self.n = n
         return np.frombuffer(buf, np.uint8).reshape(self.h, self.w, 3)
 
+def photo_too_busy(path):
+    """Look v5 guard: a very bright or text-heavy photo (receipts, documents, white sky) can't carry white titles full-bleed,
+    so such scenes keep the framed photo card. Mean luminance + edge density of the central band, on a small copy."""
+    try:
+        g = Image.open(path).convert("L"); g.thumbnail((240, 240))
+        a = np.asarray(g, np.float32); hh = a.shape[0]; band = a[int(hh * 0.15):int(hh * 0.6)]
+        edges = np.abs(np.diff(band, axis=1)).mean()
+        return band.mean() > 150
+    except Exception:
+        return False
+
 class Backgrounds:
     def __init__(self, scenes, dim=0.5):
-        self.scenes = scenes; self.cache = {}; self.dim = dim; self.graded = True
+        self.scenes = scenes; self.cache = {}; self.dim = dim; self.graded = True; self.dims = {}
+    def dim_of(self, i): return self.dims.get(i, self.dim)
     def base(self, i):
         if i in self.cache: return self.cache[i]
         sc = self.scenes[i]; BW, BH = int(W * 1.12), int(H * 1.12)
+        if sc["visual"]["type"] == "split" and sc.get("photo_path") and sc.get("photo2_path") and os.path.exists(sc["photo2_path"]):
+            im = Image.new("RGB", (BW, BH)); hh = BH // 2
+            for k_, (pp, fx) in enumerate(((sc["photo_path"], sc.get("focus", 0.5)), (sc["photo2_path"], sc.get("focus2", 0.5)))):
+                ph = Image.open(pp).convert("RGB"); kk = max(BW / ph.width, hh / ph.height)
+                ph = ph.resize((int(ph.width * kk) + 1, int(ph.height * kk) + 1), Image.LANCZOS)
+                x0 = int((ph.width - BW) * fx); y0 = (ph.height - hh) // 2
+                im.paste(ph.crop((x0, y0, x0 + BW, y0 + hh)), (0, k_ * hh))
+            a = np.asarray(im).astype(np.float32)
+            if self.graded: a = brand.grade(a)
+            yy = np.linspace(0, 1, BH)[:, None, None]
+            dark = 0.22 + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.45 * np.clip((yy - 0.72) / 0.28, 0, 1) + brand.vignette(BH, BW)
+            dark = dark + 0.25 * np.exp(-((yy - 0.5) / 0.03) ** 2)       # soft dark seam behind the VS badge
+            a = a * (1 - dark) + np.array(NAVY, np.float32) * dark
+            a[hh - 4:hh + 4] = 255                                          # white seam
+            im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+            self.cache[i] = im; return im
         if sc.get("photo_path") and os.path.exists(sc["photo_path"]):
             im = Image.open(sc["photo_path"]).convert("RGB")
             k = max(BW / im.width, BH / im.height)
@@ -65,7 +93,12 @@ class Backgrounds:
             a = np.asarray(im).astype(np.float32)
             if self.graded: a = brand.grade(a)
             yy = np.linspace(0, 1, BH)[:, None, None]
-            dark = self.dim + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.35 * np.clip((yy - 0.6) / 0.4, 0, 1) + brand.vignette(BH, BW)
+            if sc.get("_fullbg"):                               # look v5: sharp photo, dark only behind the title (top) and captions (bottom)
+                lum = float(a[int(BH * 0.12):int(BH * 0.42)].mean())   # bright / busy title area (white receipt, sky) gets extra shade
+                top = 0.62 + 0.32 * clamp((lum - 90) / 70)
+                dark = self.dim_of(i) + (top - 0.62) * np.clip((0.46 - yy) / 0.46, 0, 1) + 0.62 * np.clip((0.40 - yy) / 0.30, 0, 1) ** 1.3 + 0.55 * np.clip((yy - 0.66) / 0.34, 0, 1) + brand.vignette(BH, BW)
+            else:
+                dark = self.dim_of(i) + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.35 * np.clip((yy - 0.6) / 0.4, 0, 1) + brand.vignette(BH, BW)
             a = a * (1 - dark) + np.array(NAVY, np.float32) * dark
             im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
         else:
@@ -83,19 +116,38 @@ class Backgrounds:
         if k not in self.cache:
             self.cache[k] = VideoClip(sc["video_path"], W, H, sc.get("video_start", 0.0), sc.get("video_speed", 0.75), sc.get("focus", 0.5))
             yy = np.linspace(0, 1, H)[:, None, None]
-            self.cache[("vd", i)] = (self.dim + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.35 * np.clip((yy - 0.6) / 0.4, 0, 1) + brand.vignette(H, W)).astype(np.float32)
+            self.cache[("vd", i)] = (self.dim_of(i) + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.35 * np.clip((yy - 0.6) / 0.4, 0, 1) + brand.vignette(H, W)).astype(np.float32)
         a = self.cache[k].frame(lt).astype(np.float32); dark = self.cache[("vd", i)]
         if self.graded: a = brand.grade(a)
         a = a * (1 - dark) + np.array(NAVY, np.float32) * dark
         return Image.fromarray(a.astype(np.uint8))
-    def at(self, i, lt, dur):
+    def cut(self, i, lt, dur):
+        """Hook v4: the second shot after the beat (scene "cut": {"video"/"photo"}); falls back to a punched-in crop of shot 1."""
+        c = self.scenes[i].get("cut") or {}
+        if c.get("video_path") or c.get("photo_path"):
+            if ("cut", i) not in self.cache:
+                sub = dict(visual={"type": "hook"}, focus=c.get("focus", 0.5), video_start=c.get("video_start", 0.0), video_speed=c.get("video_speed", 0.9))
+                if c.get("video_path"): sub["video_path"] = c["video_path"]
+                if c.get("photo_path"): sub["photo_path"] = c["photo_path"]
+                b = Backgrounds([sub], self.dim_of(i)); b.graded = self.graded; b.zoom = getattr(self, "zoom", 0.1); b.dims = {0: self.dim_of(i)}
+                self.cache[("cut", i)] = b
+            return self.cache[("cut", i)].at(0, lt, dur)
+        im = self.at(i, lt, dur, raw=True); z = 1.16 + 0.03 * clamp(lt / max(dur, 0.1))
+        cw, ch = W / z, H / z
+        return im.resize((W, H), Image.BILINEAR, box=((W - cw) / 2, (H - ch) * 0.42, (W + cw) / 2, (H - ch) * 0.42 + ch))
+    def at(self, i, lt, dur, raw=False):
         sc = self.scenes[i]
+        if not raw and sc.get("_beat") is not None and lt >= sc["_beat"]:
+            return self.cut(i, lt - sc["_beat"], dur - sc["_beat"])
         if sc.get("video_path") and os.path.exists(sc["video_path"]) and not sc.get("_card") and sc["visual"]["type"] != "map":
             return self.video(i, lt)
         base = self.base(i); u = clamp(lt / max(dur, 0.1))
         zz = getattr(self, 'zoom', 0.1); z = 1.0 + zz * (1 - u) if i % 2 == 0 else 1.0 + zz * u
+        jx = 0.0
+        if sc.get("_jump") is not None and lt >= sc["_jump"]:   # look v5: jump cut inside a long scene (new framing, same photo)
+            z *= 1.14; jx = 0.16 if i % 2 else -0.16
         cw, ch = base.width / z, base.height / z
-        x0 = (base.width - cw) / 2; y0 = (base.height - ch) / 2
+        x0 = (base.width - cw) / 2 * (1 + jx); y0 = (base.height - ch) / 2
         return base.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
 
 # ---------- captions ----------
@@ -216,13 +268,15 @@ class Mascot:
         spots[0] = cx0
         if k == 1 and abs(spots[1] - cx0) < 120: spots[1] = 330 if cx0 > 540 else 720
         if k > 0: size, crot, cyo = 250, 0, 0
-        if k > 0 and (sc["visual"]["type"] == "map" or sc.get("_card")): size = 205   # map / photo-card scenes: smaller Bärli, the picture gets the room
+        if k == 0 and sc["visual"].get("_full"):             # hook v4: Bärli reacts from the corner, the footage gets the frame
+            spots[0], size, crot, cyo = sc.get("bear_x", 820), 250, -6, 90
+        if k > 0 and (sc["visual"]["type"] in ("map", "split") or sc.get("_card") or sc.get("_fullbg")): size = 205   # map / photo-card scenes: smaller Bärli, the picture gets the room
         last = len(self.starts) - 1
         if self.story["scenes"][last]["visual"]["type"] == "cta":
             spots[last % len(spots)] = 720            # ending: Panot right of centre, logo tile lands on the left
             if abs(spots[(last - 1) % len(spots)] - 720) < 100: spots[(last - 1) % len(spots)] = 360
         for j, sj in enumerate(self.story["scenes"]):          # photo-card scenes: Bärli steps to the side so the card + its label stay clear
-            if j > 0 and sj.get("_card"): spots[j % len(spots)] = 905 if j % 2 == 0 else 175
+            if j > 0 and (sj.get("_card") or sj.get("_fullbg") or sj["visual"]["type"] == "split"): spots[j % len(spots)] = 905 if j % 2 == 0 else 175
         cur = spots[k % len(spots)]; prev = spots[(k - 1) % len(spots)] if k > 0 else cur
         u = ease_out(prog(lt, 0.0, 0.55)); hop = math.sin(math.pi * clamp(lt / 0.55)) if prev != cur else 0
         xpos = prev + (cur - prev) * u
@@ -246,7 +300,9 @@ class Mascot:
         peek = (1 - ease_back(prog(lt, 0.0, 0.5))) * 520 if move == "peek" else 0
         rot += crot
         low = {"guess": 190, "list": 120, "versus": 70, "map": 200, "rank": 70, "bars": 180}.get(sc["visual"]["type"], 0)
-        if sc.get("_card"): low = 240 if sc.get("where") else 200   # photo card (+ label): Panot steps down + aside
+        if sc.get("_card"): low = 240 if sc.get("where") else 200
+        if sc["visual"]["type"] == "split": low = 230
+        if sc.get("_fullbg"): low = max(low, 150) + (90 if sc["visual"]["type"] in ("guess", "list", "rank") else 0)   # photo card (+ label): Panot steps down + aside
         px, py = xpos + sway * (size == 250), 1250 + cyo + 5 * math.sin(t * 3.2) - 90 * max(jump, hop * 0.8) - bounce + peek + low
         emofx.speed_lines(img, px, py - 40, 1 if cur > prev else -1, hop)
         paste(img, lay, px, py, rot=rot)
@@ -265,17 +321,51 @@ class Renderer:
         n_ = len(story["scenes"]); fm = story.get("floor", "ends")
         self.floor_scenes = set(range(n_)) if fm == "all" else {0, n_ - 1} if fm == "ends" else set()
         self.bg.accent = brand.topic(story)[0]; self.bg.floor_scenes = self.floor_scenes
+        # ---- hook v4 ("hook_style": "full", Dec 2026 analytics pass): real footage full-bleed on the hook, no pavement /
+        # sunburst over it, Bärli small in the corner, and a BEAT (cut + flash + punch-in + second text) when the 2nd sentence starts.
+        s0 = story["scenes"][0]; self.hook_full = story.get("hook_style") == "full" and bool(s0.get("photo_path") or s0.get("video_path"))
+        if self.hook_full:
+            self.floor_scenes.discard(0); self.bg.dims[0] = story.get("hook_dim", 0.06)
+            s0["visual"]["_full"] = True
+            b = s0.get("beat")
+            if b is None:                                        # default: where the first sentence of the hook line ends
+                ws = [w for ch in self.chunks for w in ch if w[0] < self.ends[0]]   # word timings of the hook line (same as captions)
+                k_ = next((j for j, w in enumerate(ws[:-1]) if re.search(r"[.?!…:]$", w[2])), None)
+                b = None if k_ is None else max(0.7, min(2.6, ws[k_ + 1][0] - 0.04))
+            if b is not None: s0["_beat"] = s0["visual"]["_beat"] = float(b)
         CARD_OK = {"headline": lambda v: not v.get("stamp"), "number": lambda v: not v.get("after"), "icon_text": lambda v: not v.get("progress")}
         for k_, sc_ in enumerate(story["scenes"]):
             ok_ = sc_.get("photo_path") and not sc_.get("video_path") and k_ > 0 and sc_["visual"]["type"] in CARD_OK and CARD_OK[sc_["visual"]["type"]](sc_["visual"])
             sc_["_card"] = bool(ok_ and sc_.get("card", story.get("cards", True)))
+            if story.get("scene_style") == "full" and k_ > 0 and sc_.get("photo_path") and not sc_.get("video_path") \
+                    and sc_["visual"]["type"] not in ("map", "cta", "split") and sc_.get("full", not photo_too_busy(sc_["photo_path"])):
+                sc_["_card"] = False; sc_["_fullbg"] = True; self.bg.dims[k_] = sc_.get("dim", story.get("scene_dim", 0.14))
+        if story.get("jumps", story.get("scene_style") == "full"):   # look v5: a jump cut inside every scene longer than ~3.4 s
+            for k_, sc_ in enumerate(story["scenes"]):
+                d_ = self.ends[k_] - self.starts[k_]
+                if k_ == 0 or d_ < 3.4 or sc_["visual"]["type"] in ("map", "guess", "cta", "split") or not sc_.get("photo_path") or sc_.get("video_path"): continue
+                mid = self.starts[k_] + d_ * 0.5
+                ws = [w[0] for ch in self.chunks for w in ch if self.starts[k_] + 1.4 < w[0] < self.ends[k_] - 1.2]
+                if ws: sc_["_jump"] = min(ws, key=lambda x: abs(x - mid)) - self.starts[k_] - 0.03
+        for k_, sc_ in enumerate(story["scenes"]):   # split: strike when the bottom label is said, pop its price when the price is said
+            v_ = sc_["visual"]
+            if v_.get("type") != "split": continue
+            ws = [w for ch in self.chunks for w in ch if self.starts[k_] <= w[0] < self.ends[k_]]
+            norm = lambda s: re.sub(r"[^\w€]", "", s.lower())
+            lab = norm(v_.get("bottom", {}).get("label", "local")); pr = norm(v_.get("bottom", {}).get("price", ""))
+            wl = next((w[0] for w in ws if lab and norm(w[2]) == lab), None)
+            wp = next((w[0] for w in ws if pr and norm(w[2]) == pr and (wl is None or w[0] > wl)), None)
+            if wl is not None and "strike_at" not in v_: v_["strike_at"] = max(0.6, wl - self.starts[k_] - 0.1)
+            if wp is not None and "reveal_at" not in v_: v_["reveal_at"] = max(v_.get("strike_at", 0.6) + 0.3, wp - self.starts[k_] - 0.05)
         from .sfx import events_for
         self.punches = [t0 for t0, n in events_for(story, self.starts, self.ends) if n in ("pop", "thud", "cash")]
+        if self.hook_full and s0.get("_beat") is not None: self.punches.append(s0["_beat"])
+        self.punches += [self.starts[k_] + sc_["_jump"] for k_, sc_ in enumerate(story["scenes"]) if sc_.get("_jump") is not None]
         self.mascot = Mascot(story, self.starts, self.ends, vo_path)
         self.tcol, _ = brand.topic(story)
         v0 = story["scenes"][0]["visual"]; v0.setdefault("_topic", story.get("topic", "news"))
         for sc_ in story["scenes"]:
-            if sc_["visual"]["type"] in ("myth", "rank", "map"): sc_["visual"]["_hot"] = brand.hot_colour(story)
+            if sc_["visual"]["type"] in ("myth", "rank", "map", "split"): sc_["visual"]["_hot"] = brand.hot_colour(story)
             if sc_["visual"]["type"] == "guess": sc_["visual"]["_cd"] = sc_.get("pause", 2.0); sc_["visual"]["_hot"] = brand.hot_colour(story)
         v0["_tcol"] = self.tcol; v0["_hot"] = brand.hot_colour(story)
         v0.setdefault("icon_x", Mascot.COVERS[Mascot.cover_style(story)][4])
@@ -293,11 +383,14 @@ class Renderer:
             img.alpha_composite(tl, (150, 295))
         sc_ = self.story["scenes"][i]
         cr = sc_.get("vcredit") if sc_.get("video_path") and not sc_.get("_card") and sc_["visual"]["type"] != "map" else sc_.get("credit")
+        cu = sc_.get("cut") if i == 0 and sc_.get("_beat") is not None and t >= sc_["_beat"] else None
+        if cu and (cu.get("vcredit") or cu.get("pcredit")): cr = cu.get("vcredit") or cu.get("pcredit")
+        if sc_["visual"]["type"] == "split" and sc_.get("credit2") and t - self.starts[i] > (self.ends[i] - self.starts[i]) / 2: cr = sc_["credit2"]
         if cr:
             import re as _re
             a, _, l = cr.partition(" · "); a = _re.split(r" from |\(|,| at | \d{1,2}:\d\d", a)[0].strip()[:28]
             if not _re.search(r"[A-Za-zÀ-ÿ]{2}", a): a = "Wikimedia Commons user"
-            s = ("Video: " if cr is sc_.get("vcredit") else "Photo: ") + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 560, "SemiBold", 18)
+            s = ("Video: " if (cr is sc_.get("vcredit") or (cu and cr is cu.get("vcredit"))) else "Photo: ") + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 560, "SemiBold", 18)
             text(img, s, f, W - 150 - text_layer(s, f, WHITE).width / 2, 290, (220, 225, 235))
         d = ImageDraw.Draw(img)
         if not getattr(self, "_still", False):                   # story-style segmented progress: one segment per scene
@@ -326,9 +419,15 @@ class Renderer:
             TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
             brand.photo_card(sl, self.bg.photo(i), W / 2, 1190 if vis["type"] == "number" else 1105, lt, e - s, rot=(-3 if i % 2 else 3), inst=(i == 0), label=(sc.get("where") if self.story.get("where_labels") else None))
         else:
+            if sc.get("_fullbg"): vis = dict(vis); vis.pop("icon", None); vis["_full_bg"] = True
             TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
         sl = sl.resize((int(W * GS), int(H * GS)), Image.BILINEAR)
         tz = self.story.get("teaser"); tz_on = bool(tz and tz.get("from", 1) <= i <= tz.get("to", 99)) and not getattr(self, "_still", False)
+        if sc.get("_fullbg"):                                       # look v5: soft dark halo under all text so it reads on any photo
+            q = sl.getchannel("A").resize((sl.width // 4, sl.height // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5))
+            q = q.point(lambda v: min(255, int(v * 1.6))).resize(sl.size, Image.BILINEAR)
+            sh = Image.new("RGBA", sl.size, NAVY + (0,)); sh.putalpha(q.point(lambda v: int(v * 0.72)))
+            img.alpha_composite(sh, (int((W - W * GS) / 2), GOY + 6 + (55 if tz_on else 0)))
         img.alpha_composite(sl, (int((W - W * GS) / 2), GOY + (55 if tz_on else 0)))
         self.mascot.draw(img, t)
         if i == len(self.starts) - 1 and vis["type"] == "cta":
@@ -337,14 +436,25 @@ class Renderer:
         if tz_on:
             brand.teaser(img, tz["text"].upper(), W / 2, 362, brand.hot_colour(self.story), t, ease_back(prog(t, self.starts[tz.get("from", 1)], 0.35)))
         draw_caption(img, self.chunks, t)
-        if i > 0: brand.tile_flip(img, lt, self.tcol)
+        if i > 0 and self.story.get("transition") == "tiles": brand.tile_flip(img, lt, self.tcol)   # old panot wall (opt-in only)
+        bt = self.story["scenes"][i].get("_beat") if i == 0 else None
+        if bt is not None and 0 <= lt - bt < 0.16:                # white flash on the hook beat (the cut)
+            img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - (lt - bt) / 0.16)))))
         # camera punch-in on visual beats
         z = 0.0
         for p in self.punches:
             if 0 <= t - p < 0.25: z = max(z, 0.035 * (1 - (t - p) / 0.25))
+        tr = self.story.get("transition", "punch")
+        if i > 0 and tr == "punch" and lt < 0.24:            # default scene change: zoom-settle punch (+ whip blur on the first frames)
+            z = max(z, 0.08 * (1 - ease_out(lt / 0.24)))
         if z > 0.002:
             cw, ch = W / (1 + z), H / (1 + z)
             img = img.resize((W, H), Image.BILINEAR, box=((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2))
+        if i > 0 and tr == "punch" and lt < 0.09:
+            a_ = np.asarray(img.convert("RGB")).astype(np.uint16); sh = int(46 * (1 - lt / 0.09)) * (1 if i % 2 else -1)
+            acc = a_.copy()
+            for k_ in (1, 2, 3): acc += np.roll(a_, sh * k_ // 3, axis=1)
+            return Image.fromarray((acc // 4).astype(np.uint8))
         return img.convert("RGB")
     def render_scene(self, i, outdir):
         s, e = self.starts[i], self.ends[i]; n0, n1 = round(s * FPS), round(e * FPS)
