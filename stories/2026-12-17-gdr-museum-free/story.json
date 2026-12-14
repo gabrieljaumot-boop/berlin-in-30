@@ -59,8 +59,8 @@
  ],
  "scenes": [
   {
-   "say": "Tourists pay thirteen ninety to step into East Germany. Locals pay zero.",
-   "show": "Tourists pay €13.90 to step into East Germany. Locals pay €0.",
+   "say": "Tourists pay thirteen ninety for this. Locals pay zero.",
+   "show": "Tourists pay €13.90 for this. Locals pay €0.",
    "visual": {
     "type": "hook",
     "sticker": "TOURIST vs LOCAL",
@@ -107,7 +107,8 @@
    },
    "emotion": "worried",
    "move": "slide",
-   "photo": "File:20240815 DDR Museum.jpg"
+   "photo": "File:20240815 DDR Museum.jpg",
+   "dim": 0.3
   },
   {
    "say": "Local: the Museum in der Kulturbrauerei. No ticket.",
@@ -120,7 +121,8 @@
    },
    "emotion": "cool",
    "move": "hop",
-   "photo": "File:Christmas market Lucia Kulturbrauerei Berlin-Prenzlauer Berg 2024-12-22 04.jpg"
+   "photo": "File:Christmas market Lucia Kulturbrauerei Berlin-Prenzlauer Berg 2024-12-22 04.jpg",
+   "full": false
   },
   {
    "say": "Inside: eight hundred real objects. Even a Trabi with a tent on the roof.",
