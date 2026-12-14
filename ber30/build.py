@@ -26,6 +26,12 @@ def resolve_photos(story):
                 if a not in [c[0] for c in credits]: credits.append((a, r["license"]))
             except Exception as e:
                 print(f"  ! photo skipped ({sc['photo']}): {e}"); sc.pop("photo", None)
+        if sc.get("photo2"):           # split scenes (TOURIST vs LOCAL): the bottom photo
+            try:
+                r = photos.get(sc["photo2"]); sc["photo2_path"] = r["path"]; sc["credit2"] = r["credit"]
+                a = str(r.get("author", ""))[:28]
+                if a and a not in [c[0] for c in credits]: credits.append((a, r["license"]))
+            except Exception as e: print(f"  ! photo2 skipped ({sc['photo2']}): {e}")
         cut = sc.get("cut")            # hook v4: second shot after the beat ({"photo": "File:..", "video": "File:..webm"})
         if isinstance(cut, dict):
             for key, fn in (("video", photos.get_video), ("photo", photos.get)):

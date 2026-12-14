@@ -82,6 +82,12 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
 - **Jump cuts**: every photo scene longer than ~3.4 s re-frames once at a word boundary near its middle (zoom ×1.14 + side shift + punch),
   so the picture changes every ~2 s. `"jumps": false` switches off. Pick photos >= 1200 px: full-bleed shows softness.
 
+**Split screen for TOURIST vs LOCAL (14 Dec 2026, template `split`)** — the format that breaks out most (57%):
+`"visual": {"type": "split", "top": {"label": "Tourist", "place": "DDR Museum", "price": "€13.90"}, "bottom": {"label": "Local",
+"place": "Kulturbrauerei", "price": "€0"}}` + scene `"photo"` (top half) and `"photo2"` (bottom half; the bot downloads it).
+The tourist price appears, a red strike crosses it (`strike_at`), VS badge on the seam, then the local price pops (`reveal_at`).
+Say both prices in that scene's line ("Tourist: thirteen ninety. Local: zero."). `focus` / `focus2` move the crops sideways.
+
 **Keep them watching**
 - Scene 2 opens a loop ("Wait for the three-day market"); story-level `"teaser": {"text","from":1,"to":<scene before the payoff>}`.
 - Best fact last, then an easy question tied to the hook + a follow line WITH a reason ("Follow Berlin in thirty for free Berlin, every day!"): 40k views gave only ~90 follows. Ideally the last line flows back into the first.

@@ -65,6 +65,22 @@ class Backgrounds:
     def base(self, i):
         if i in self.cache: return self.cache[i]
         sc = self.scenes[i]; BW, BH = int(W * 1.12), int(H * 1.12)
+        if sc["visual"]["type"] == "split" and sc.get("photo_path") and sc.get("photo2_path") and os.path.exists(sc["photo2_path"]):
+            im = Image.new("RGB", (BW, BH)); hh = BH // 2
+            for k_, (pp, fx) in enumerate(((sc["photo_path"], sc.get("focus", 0.5)), (sc["photo2_path"], sc.get("focus2", 0.5)))):
+                ph = Image.open(pp).convert("RGB"); kk = max(BW / ph.width, hh / ph.height)
+                ph = ph.resize((int(ph.width * kk) + 1, int(ph.height * kk) + 1), Image.LANCZOS)
+                x0 = int((ph.width - BW) * fx); y0 = (ph.height - hh) // 2
+                im.paste(ph.crop((x0, y0, x0 + BW, y0 + hh)), (0, k_ * hh))
+            a = np.asarray(im).astype(np.float32)
+            if self.graded: a = brand.grade(a)
+            yy = np.linspace(0, 1, BH)[:, None, None]
+            dark = 0.22 + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.45 * np.clip((yy - 0.72) / 0.28, 0, 1) + brand.vignette(BH, BW)
+            dark = dark + 0.25 * np.exp(-((yy - 0.5) / 0.03) ** 2)       # soft dark seam behind the VS badge
+            a = a * (1 - dark) + np.array(NAVY, np.float32) * dark
+            a[hh - 4:hh + 4] = 255                                          # white seam
+            im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+            self.cache[i] = im; return im
         if sc.get("photo_path") and os.path.exists(sc["photo_path"]):
             im = Image.open(sc["photo_path"]).convert("RGB")
             k = max(BW / im.width, BH / im.height)
@@ -254,13 +270,13 @@ class Mascot:
         if k > 0: size, crot, cyo = 250, 0, 0
         if k == 0 and sc["visual"].get("_full"):             # hook v4: Bärli reacts from the corner, the footage gets the frame
             spots[0], size, crot, cyo = sc.get("bear_x", 820), 250, -6, 90
-        if k > 0 and (sc["visual"]["type"] == "map" or sc.get("_card") or sc.get("_fullbg")): size = 205   # map / photo-card scenes: smaller Bärli, the picture gets the room
+        if k > 0 and (sc["visual"]["type"] in ("map", "split") or sc.get("_card") or sc.get("_fullbg")): size = 205   # map / photo-card scenes: smaller Bärli, the picture gets the room
         last = len(self.starts) - 1
         if self.story["scenes"][last]["visual"]["type"] == "cta":
             spots[last % len(spots)] = 720            # ending: Panot right of centre, logo tile lands on the left
             if abs(spots[(last - 1) % len(spots)] - 720) < 100: spots[(last - 1) % len(spots)] = 360
         for j, sj in enumerate(self.story["scenes"]):          # photo-card scenes: Bärli steps to the side so the card + its label stay clear
-            if j > 0 and (sj.get("_card") or sj.get("_fullbg")): spots[j % len(spots)] = 905 if j % 2 == 0 else 175
+            if j > 0 and (sj.get("_card") or sj.get("_fullbg") or sj["visual"]["type"] == "split"): spots[j % len(spots)] = 905 if j % 2 == 0 else 175
         cur = spots[k % len(spots)]; prev = spots[(k - 1) % len(spots)] if k > 0 else cur
         u = ease_out(prog(lt, 0.0, 0.55)); hop = math.sin(math.pi * clamp(lt / 0.55)) if prev != cur else 0
         xpos = prev + (cur - prev) * u
@@ -285,6 +301,7 @@ class Mascot:
         rot += crot
         low = {"guess": 190, "list": 120, "versus": 70, "map": 200, "rank": 70, "bars": 180}.get(sc["visual"]["type"], 0)
         if sc.get("_card"): low = 240 if sc.get("where") else 200
+        if sc["visual"]["type"] == "split": low = 230
         if sc.get("_fullbg"): low = max(low, 150) + (90 if sc["visual"]["type"] in ("guess", "list", "rank") else 0)   # photo card (+ label): Panot steps down + aside
         px, py = xpos + sway * (size == 250), 1250 + cyo + 5 * math.sin(t * 3.2) - 90 * max(jump, hop * 0.8) - bounce + peek + low
         emofx.speed_lines(img, px, py - 40, 1 if cur > prev else -1, hop)
@@ -321,12 +338,12 @@ class Renderer:
             ok_ = sc_.get("photo_path") and not sc_.get("video_path") and k_ > 0 and sc_["visual"]["type"] in CARD_OK and CARD_OK[sc_["visual"]["type"]](sc_["visual"])
             sc_["_card"] = bool(ok_ and sc_.get("card", story.get("cards", True)))
             if story.get("scene_style") == "full" and k_ > 0 and sc_.get("photo_path") and not sc_.get("video_path") \
-                    and sc_["visual"]["type"] not in ("map", "cta") and sc_.get("full", not photo_too_busy(sc_["photo_path"])):
+                    and sc_["visual"]["type"] not in ("map", "cta", "split") and sc_.get("full", not photo_too_busy(sc_["photo_path"])):
                 sc_["_card"] = False; sc_["_fullbg"] = True; self.bg.dims[k_] = sc_.get("dim", story.get("scene_dim", 0.14))
         if story.get("jumps", story.get("scene_style") == "full"):   # look v5: a jump cut inside every scene longer than ~3.4 s
             for k_, sc_ in enumerate(story["scenes"]):
                 d_ = self.ends[k_] - self.starts[k_]
-                if k_ == 0 or d_ < 3.4 or sc_["visual"]["type"] in ("map", "guess", "cta") or not sc_.get("photo_path") or sc_.get("video_path"): continue
+                if k_ == 0 or d_ < 3.4 or sc_["visual"]["type"] in ("map", "guess", "cta", "split") or not sc_.get("photo_path") or sc_.get("video_path"): continue
                 mid = self.starts[k_] + d_ * 0.5
                 ws = [w[0] for ch in self.chunks for w in ch if self.starts[k_] + 1.4 < w[0] < self.ends[k_] - 1.2]
                 if ws: sc_["_jump"] = min(ws, key=lambda x: abs(x - mid)) - self.starts[k_] - 0.03
@@ -338,7 +355,7 @@ class Renderer:
         self.tcol, _ = brand.topic(story)
         v0 = story["scenes"][0]["visual"]; v0.setdefault("_topic", story.get("topic", "news"))
         for sc_ in story["scenes"]:
-            if sc_["visual"]["type"] in ("myth", "rank", "map"): sc_["visual"]["_hot"] = brand.hot_colour(story)
+            if sc_["visual"]["type"] in ("myth", "rank", "map", "split"): sc_["visual"]["_hot"] = brand.hot_colour(story)
             if sc_["visual"]["type"] == "guess": sc_["visual"]["_cd"] = sc_.get("pause", 2.0); sc_["visual"]["_hot"] = brand.hot_colour(story)
         v0["_tcol"] = self.tcol; v0["_hot"] = brand.hot_colour(story)
         v0.setdefault("icon_x", Mascot.COVERS[Mascot.cover_style(story)][4])
@@ -358,6 +375,7 @@ class Renderer:
         cr = sc_.get("vcredit") if sc_.get("video_path") and not sc_.get("_card") and sc_["visual"]["type"] != "map" else sc_.get("credit")
         cu = sc_.get("cut") if i == 0 and sc_.get("_beat") is not None and t >= sc_["_beat"] else None
         if cu and (cu.get("vcredit") or cu.get("pcredit")): cr = cu.get("vcredit") or cu.get("pcredit")
+        if sc_["visual"]["type"] == "split" and sc_.get("credit2") and t - self.starts[i] > (self.ends[i] - self.starts[i]) / 2: cr = sc_["credit2"]
         if cr:
             import re as _re
             a, _, l = cr.partition(" · "); a = _re.split(r" from |\(|,| at | \d{1,2}:\d\d", a)[0].strip()[:28]

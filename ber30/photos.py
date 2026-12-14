@@ -152,6 +152,7 @@ def sync(root=ROOT):
         except Exception: continue
         for sc in st.get("scenes", []):
             if sc.get("photo") and sc["photo"] not in titles: titles.append(sc["photo"])
+            if sc.get("photo2") and sc["photo2"] not in titles: titles.append(sc["photo2"])   # split scenes: second photo
             if sc.get("video"):
                 try: get_video(sc["video"]); print("video", sc["video"])
                 except Exception as e: print("FAILED video", sc["video"], e)
