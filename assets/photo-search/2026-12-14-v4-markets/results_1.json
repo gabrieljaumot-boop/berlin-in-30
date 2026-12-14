@@ -1,0 +1,29 @@
+{
+ "query": "Christmas market Berlin",
+ "results": [
+  {
+   "title": "File:Xmas Market in Berlin.ogv",
+   "author": "Toniher",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 640,
+   "h": 480,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Xmas_Market_in_Berlin.ogv/500px-Xmas_Market_in_Berlin.ogv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+   "page": "https://commons.wikimedia.org/wiki/File:Xmas_Market_in_Berlin.ogv",
+   "date": "",
+   "index": 1
+  },
+  {
+   "title": "File:Manhunt Under Way in Germany to Find Perpetrators of Attack.webm",
+   "author": "VOA Africa",
+   "license": "Public domain",
+   "ok": true,
+   "w": 854,
+   "h": 480,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Manhunt_Under_Way_in_Germany_to_Find_Perpetrators_of_Attack.webm/500px-Manhunt_Under_Way_in_Germany_to_Find_Perpetrators_of_Attack.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+   "page": "https://commons.wikimedia.org/wiki/File:Manhunt_Under_Way_in_Germany_to_Find_Perpetrators_of_Attack.webm",
+   "date": "2016-12-21",
+   "index": 2
+  }
+ ]
+}

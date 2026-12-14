@@ -196,13 +196,17 @@ def cta(img, lt, dur, v, t, inst):
 def hook(img, lt, dur, v, t, inst):
     """Clickbait title card. v: lines [str], hot [words to colour], icon, sticker (small tag above), color"""
     lines = v["lines"][:4]; hot = [h.upper() for h in v.get("hot", [])]
-    # rotating sunburst behind the hook (cover-frame punch)
+    full = v.get("_full"); bt = v.get("_beat")
+    if full and bt is not None and lt >= bt and v.get("lines2"):        # hook v4 beat: the second line set replaces the first
+        lines = v["lines2"][:4]; lt_l = lt - bt; inst_l = False
+    else: lt_l, inst_l = lt, inst
+    # rotating sunburst behind the hook (cover-frame punch); hook v4 keeps the real footage clean instead
     rays = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(rays)
     cx0, cy0 = W / 2, 700; R = 1400; n = 18; rot0 = lt * 0.25
     for k in range(n):
         a0 = rot0 + k * 2 * math.pi / n; a1 = a0 + math.pi / n * 0.55
         dr.polygon([(cx0, cy0), (cx0 + R * math.cos(a0), cy0 + R * math.sin(a0)), (cx0 + R * math.cos(a1), cy0 + R * math.sin(a1))], fill=tuple(v.get("_hot", YEL)) + (40,))
-    img.alpha_composite(rays)
+    if not full: img.alpha_composite(rays)
     if v.get("sticker"):
         from . import brand
         tn = v.get("_topic", "news"); tc = v.get("_tcol") or brand.TOPICS.get(tn, brand.TOPICS["news"])[0]
@@ -212,7 +216,7 @@ def hook(img, lt, dur, v, t, inst):
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pill(lay, v["sticker"].upper(), 0, -999, tc, WHITE, size=46)
         tw = text_layer(v["sticker"].upper(), fit_font(v["sticker"].upper(), MONT, 46, 892, "Black", 28), WHITE).width + 68
         paste(img, brand.badge(116, tn, tuple(tc)), W / 2 + 45 - tw / 2 - 62, 430, scale=_pop(lt, 0.0, inst), rot=-8 + 4 * math.sin(lt * 3))
-    y = 560; shake = 12 * math.exp(-lt * 5) * math.sin(lt * 55)
+    y = 560; shake = 12 * math.exp(-lt_l * 5) * math.sin(lt_l * 55)
     cm = v.get("comment")
     if cm:   # "Panot responds": a follower's real comment as a speech bubble above the hook lines (no Instagram branding)
         p = _pop(lt, 0.0, inst); d = ImageDraw.Draw(img)
@@ -232,10 +236,12 @@ def hook(img, lt, dur, v, t, inst):
         gap = 26; total = sum(l.width for l in lays) + gap * (len(lays) - 1)
         lay = Image.new("RGBA", (total + 10, max(l.height for l in lays) + 10), (0, 0, 0, 0)); x = 0
         for l in lays: lay.alpha_composite(l, (x, 0)); x += l.width + gap
-        a = _pop(lt, 0.0 if inst else 0.12 * k, inst and True, 0.3)
+        a = _pop(lt_l, 0.0 if inst_l else 0.08 * k, inst_l and True, 0.25)
+        if full and bt is not None and not v.get("lines2") and lt >= bt and any(h in ln.upper() for h in hot):
+            a *= 1 + 0.22 * math.exp(-(lt - bt) * 9)               # no second text: the hot line re-slams on the beat
         paste(img, lay, W / 2 + shake * (1 if k % 2 else -1), y, scale=a, rot=(-3 if k % 2 == 0 else 2.5))
         y += lay.height * 1.04
-    if v.get("icon"):
+    if v.get("icon") and not full:
         sc_ = (1.0 if inst else ease_back(prog(lt, 0.3, 0.35))) * (1 + 0.06 * math.sin(lt * 9))
         paste(img, icons.ICONS[v["icon"]](300, _col(v, "icon_color", "yellow"), t), v.get("icon_x", 250), y + 170, scale=sc_, rot=10 * math.sin(lt * 4))
     for k, (fx, fy, fs, fr) in enumerate(v.get("flags") or []):
