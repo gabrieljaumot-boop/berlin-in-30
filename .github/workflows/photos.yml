@@ -14,7 +14,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow numpy
       - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-      - run: python -m ber30.photos sync 2>&1 | tee bot.log; grep -E 'FAILED|unreachable' bot.log | head -20 | sed 's/^/::warning::/' || true
+      - run: timeout 1800 python -m ber30.photos sync 2>&1 | tee bot.log; grep -E 'FAILED|unreachable' bot.log | head -20 | sed 's/^/::warning::/' || true
       - name: Commit photos
         run: |
           git config user.name "berlin-in-30 photo bot"
