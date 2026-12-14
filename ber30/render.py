@@ -347,6 +347,16 @@ class Renderer:
                 mid = self.starts[k_] + d_ * 0.5
                 ws = [w[0] for ch in self.chunks for w in ch if self.starts[k_] + 1.4 < w[0] < self.ends[k_] - 1.2]
                 if ws: sc_["_jump"] = min(ws, key=lambda x: abs(x - mid)) - self.starts[k_] - 0.03
+        for k_, sc_ in enumerate(story["scenes"]):   # split: strike when the bottom label is said, pop its price when the price is said
+            v_ = sc_["visual"]
+            if v_.get("type") != "split": continue
+            ws = [w for ch in self.chunks for w in ch if self.starts[k_] <= w[0] < self.ends[k_]]
+            norm = lambda s: re.sub(r"[^\w€]", "", s.lower())
+            lab = norm(v_.get("bottom", {}).get("label", "local")); pr = norm(v_.get("bottom", {}).get("price", ""))
+            wl = next((w[0] for w in ws if lab and norm(w[2]) == lab), None)
+            wp = next((w[0] for w in ws if pr and norm(w[2]) == pr and (wl is None or w[0] > wl)), None)
+            if wl is not None and "strike_at" not in v_: v_["strike_at"] = max(0.6, wl - self.starts[k_] - 0.1)
+            if wp is not None and "reveal_at" not in v_: v_["reveal_at"] = max(v_.get("strike_at", 0.6) + 0.3, wp - self.starts[k_] - 0.05)
         from .sfx import events_for
         self.punches = [t0 for t0, n in events_for(story, self.starts, self.ends) if n in ("pop", "thud", "cash")]
         if self.hook_full and s0.get("_beat") is not None: self.punches.append(s0["_beat"])
