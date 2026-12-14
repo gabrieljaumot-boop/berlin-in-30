@@ -1,0 +1,193 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "library-card-streaming",
+ "topic": "money",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 1215,
+ "hook_style": "full",
+ "send_to": "flatmate or friend who pays for three streaming subscriptions",
+ "teaser": {
+  "text": "WAIT: WHICH NEWSPAPER?",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Anmeldung",
+  "filmfriend"
+ ],
+ "pinned_comment": "Berlin's public library card (VÖBB): €10 a year, €5 for students and trainees, free under 18. It works in every public library in Berlin and unlocks films and series (filmfriend), newspapers and magazines (Der Spiegel, Die Zeit, The Washington Post), e-books, audiobooks, music and language courses. You need an address in Germany: ID + Meldebescheinigung at the desk, or sign up online (always €10). Which one would you cancel first?",
+ "story_poll": {
+  "q": "Do you have a Berlin library card?",
+  "a": "Yes",
+  "b": "Not yet"
+ },
+ "caption": {
+  "text": "Berlin's cheapest streaming deal: €10 a year 📚\n\nThe public library card (VÖBB) gets you:\n• films + series to stream (filmfriend)\n• Der Spiegel, Die Zeit, The Washington Post\n• e-books, audiobooks, music, language courses\n\nPrice: €10 a year · €5 students/trainees · free under 18\nYou need: ID + Anmeldung (Meldebescheinigung) at any public library, or sign up online.\n\nWhich subscription would you cancel?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTips",
+   "Bibliothek",
+   "SaveMoney",
+   "ExpatBerlin"
+  ],
+  "alt_text": "Animated Berlin bear explains that a Berlin public library card costs 10 euros a year and includes film and series streaming, newspapers like Der Spiegel and the Washington Post, e-books, music and language courses."
+ },
+ "sources": [
+  {
+   "name": "berlin.de – Stadtbibliothek Mitte: Bibliotheksausweis (€10/year, €5 reduced, free under 18, ID + Meldebescheinigung)",
+   "url": "https://www.berlin.de/stadtbibliothek-mitte/anmeldung-und-ausleihe/bibliotheksausweis/"
+  },
+  {
+   "name": "berlin.de – Bibliotheken Marzahn-Hellersdorf: digitale Angebote (filmfriend, Spiegel, Zeit, Washington Post, music, languages, all for €10/year)",
+   "url": "https://www.berlin.de/bibliotheken-mh/service/digitale-angebote/digitale-angebote-504617.php"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's best streaming deal costs ten euros a year. It's your library card.",
+   "show": "Berlin's best streaming deal: €10 a year. It's your library card.",
+   "visual": {
+    "type": "hook",
+    "sticker": "SAVE MONEY",
+    "lines": [
+     "STREAMING",
+     "FOR €10 A YEAR"
+    ],
+    "hot": [
+     "€10",
+     "LIBRARY"
+    ],
+    "lines2": [
+     "YOUR LIBRARY",
+     "CARD"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "One card, every public library in Berlin. Students pay five, under eighteen free.",
+   "show": "One card, every public library in Berlin. Students: €5. Under 18: free.",
+   "visual": {
+    "type": "list",
+    "kicker": "THE PRICE",
+    "items": [
+     "€10 · A YEAR",
+     "€5 · STUDENTS",
+     "€0 · UNDER 18"
+    ],
+    "icons": [
+     "euro",
+     "euro",
+     "euro"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide"
+  },
+  {
+   "say": "Inside: films and series to stream, on filmfriend.",
+   "show": "Inside: films and series to stream (filmfriend).",
+   "visual": {
+    "type": "icon_text",
+    "icon": "ticket",
+    "title": "FILMS + SERIES",
+    "pill": "STREAM AT HOME"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "hop"
+  },
+  {
+   "say": "Quick guess: which newspaper comes with it?",
+   "show": "Quick guess: which newspaper comes with it?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "Included:",
+    "options": [
+     "Der Spiegel",
+     "Washington Post",
+     "Both"
+    ],
+    "answer": 2
+   },
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "pause": 2.0
+  },
+  {
+   "say": "Both! Der Spiegel, Die Zeit, even the Washington Post.",
+   "show": "Both! Der Spiegel, Die Zeit, even the Washington Post.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ALL INCLUDED",
+    "title": "SPIEGEL · ZEIT · WASHINGTON POST",
+    "sub": "on your phone"
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "move": "dance"
+  },
+  {
+   "say": "Plus e-books, audiobooks, music and language courses.",
+   "show": "Plus e-books, audiobooks, music and language courses.",
+   "visual": {
+    "type": "list",
+    "kicker": "AND",
+    "items": [
+     "E-BOOKS",
+     "AUDIOBOOKS",
+     "MUSIC",
+     "LANGUAGE COURSES"
+    ],
+    "icons": [
+     "arrow_up",
+     "arrow_up",
+     "music",
+     "people"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "peek"
+  },
+  {
+   "say": "You need an ID and your Anmeldung. Or sign up online.",
+   "show": "You need: ID + Anmeldung. Or sign up online.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "house",
+    "title": "ID + ANMELDUNG",
+    "pill": "OR ONLINE"
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "slide"
+  },
+  {
+   "say": "Which subscription goes first? Follow Berlin in thirty for free Berlin, every day!",
+   "show": "Which subscription goes first? Follow Berlin in 30 for free Berlin, every day!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHICH ONE",
+    "line2": "GOES FIRST?",
+    "bubble": "SAVE THIS!"
+   },
+   "pose": "point_down",
+   "emotion": "laugh",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "happy"
+   }
+  }
+ ]
+}
