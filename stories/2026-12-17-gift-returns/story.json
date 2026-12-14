@@ -65,10 +65,10 @@
    "emotion": "shock",
    "move": "shake",
    "jump": true,
-   "photo": "File:A Christmas tree with gifts underneath.jpg",
+   "photo": "File:Christmas Tree and Presents.jpg",
    "video": "File:Weihnachtsbaum Spieluhr.webm",
    "cut": {
-    "photo": "File:Christmas gifts or presents.jpg"
+    "photo": "File:Couple sharing christmas presents.jpg"
    },
    "video_speed": 1.0
   },
@@ -84,7 +84,7 @@
    "pose": "shrug",
    "emotion": "worried",
    "move": "slide",
-   "photo": "File:Kurfürstendamm Berlin-Charlottenburg with Christmas illumination at night 2025-12-12 15.jpg"
+   "photo": "File:Gifts xmas.jpg"
   },
   {
    "say": "Trick one: get the exchange promise written on the receipt.",
@@ -98,7 +98,7 @@
    "pose": "explain",
    "emotion": "wink",
    "move": "peek",
-   "photo": "File:Pay the bill.jpg"
+   "photo": "File:Receipt from the store (PNG).jpg"
   },
   {
    "say": "Trick two: online, fourteen days from delivery. Only the buyer can return it.",
@@ -112,7 +112,7 @@
    "pose": "point_up",
    "emotion": "cool",
    "move": "bounce",
-   "photo": "File:Packstation Holzmarktstraße, Berlin (20251129-DSC 0030).jpg"
+   "photo": "File:Cardboard box.jpg"
   },
   {
    "say": "At Christmas, many shops give you longer. Until when?",
@@ -132,7 +132,7 @@
    "emotion": "think",
    "move": "bounce",
    "pause": 2.0,
-   "photo": "File:Tannenbaum Geschenke und der Mond 2007 by-RaBoe.jpg"
+   "photo": "File:Gift-present-christmas-xmas (24217172092).jpg"
   },
   {
    "say": "Often the end of January! Mostly as a voucher.",
@@ -146,7 +146,7 @@
    "pose": "celebrate",
    "emotion": "happy",
    "move": "hop",
-   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg"
+   "photo": "File:Christmas gift -3 (11540115656).jpg"
   },
   {
    "say": "Broken? Then it's the law: two years of warranty.",
@@ -168,7 +168,7 @@
    "pose": "celebrate",
    "emotion": "star",
    "move": "dance",
-   "photo": "File:Illuminated Christmas presents at Kamppi shopping centre.jpg"
+   "photo": "File:Christmas gift -2 (11539990805).jpg"
   },
   {
    "say": "Which gift goes back? Follow Berlin in thirty for free Berlin, every day!",
@@ -187,7 +187,7 @@
     "pose": "celebrate",
     "emotion": "happy"
    },
-   "photo": "File:Weihnachtskitsch am Gendarmenmarkt.jpg"
+   "photo": "File:Overview of Christmas gift in 2024 at Karlovo náměstí street in Třebíč, Třebíč District.jpg"
   }
  ]
 }
