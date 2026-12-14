@@ -149,35 +149,13 @@
    "photo": "File:Christmas gift -3 (11540115656).jpg"
   },
   {
-   "say": "Broken? Then it's the law: two years of warranty.",
-   "show": "Broken? Then it's the law: 2 years of warranty.",
-   "visual": {
-    "type": "versus",
-    "kicker": "BROKEN GIFT",
-    "left": {
-     "label": "DON'T LIKE IT",
-     "value": "GOODWILL"
-    },
-    "right": {
-     "label": "BROKEN",
-     "value": "2 YEARS"
-    },
-    "change": "YOUR RIGHT",
-    "change_color": "green"
-   },
-   "pose": "celebrate",
-   "emotion": "star",
-   "move": "dance",
-   "photo": "File:Christmas gift -2 (11539990805).jpg"
-  },
-  {
    "say": "Which gift goes back? Follow Berlin in thirty for free Berlin, every day!",
    "show": "Which gift goes back? Follow Berlin in 30 for free Berlin, every day!",
    "visual": {
     "type": "cta",
     "line1": "WHICH GIFT",
     "line2": "GOES BACK?",
-    "bubble": "SAVE THIS!"
+    "verdict": "KEEP THE RECEIPT"
    },
    "pose": "point_down",
    "emotion": "laugh",
@@ -187,7 +165,7 @@
     "pose": "celebrate",
     "emotion": "happy"
    },
-   "photo": "File:Overview of Christmas gift in 2024 at Karlovo náměstí street in Třebíč, Třebíč District.jpg"
+   "photo": "File:Christmas Tree and Presents.jpg"
   }
  ],
  "scene_style": "full"
