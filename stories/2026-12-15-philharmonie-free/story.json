@@ -1,0 +1,70 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "philharmonie-free",
+ "topic": "plans",
+ "series": "FREE BERLIN",
+ "seed": 1515,
+ "send_to": "friend or colleague to meet for a lunch break on Wednesday",
+ "teaser": {"text": "WAIT: UNDER 30?", "from": 1, "to": 3},
+ "german": ["Philharmonie", "Philharmoniker"],
+ "pinned_comment": "Lunch concert at the Philharmonie Berlin (Herbert-von-Karajan-Straße 1): Wednesday 16 December 2026, 13:00, in the foyer of the main hall. Free, no tickets, no reservations; places are limited, so come early. About 40-50 minutes of chamber music by members of the Berliner Philharmoniker, the Karajan-Akademie and guests. Catering in the foyer from 12:00 (no own food or drinks). The series runs on Wednesdays from September to June: check the calendar for the dates after the holidays. Under 30? Limited U30 tickets for Foundation concerts cost €18 (ClassicCard members: €16, or €11 two hours before). Lunch break at the Philharmonie?",
+ "story_poll": {"q": "Free concert on Wednesday?", "a": "I'm going", "b": "Next time"},
+ "caption": {
+  "text": "Berlin Philharmonie for €0: Wednesday, 13:00 🎻\n\nLunch concert in the foyer of the Philharmonie, Wednesday 16 December, 13:00.\n• Free, no ticket, no booking\n• Places are limited: come early\n• 40-50 minutes of chamber music with musicians of the Berliner Philharmoniker and guests\n• Food and drinks in the foyer from 12:00\n\nUnder 30? Evening concerts: limited U30 tickets for €18.\n\nThe lunch concerts run on Wednesdays from September to June: check the calendar for the dates after the holidays.\n\nLunch break at the Philharmonie?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "hashtags": ["Berlin", "FreeBerlin", "Philharmonie", "BerlinMusic", "BerlinTips"],
+  "alt_text": "Animated Berlin bear mascot explains that the Berlin Philharmonie has a free lunch concert in its foyer on Wednesday 16 December at 1 pm, with no tickets or booking, and that under-30s can get evening tickets for 18 euros."
+ },
+ "sources": [
+  {"name": "Berliner Philharmoniker – Lunch concerts (Wednesdays 13:00, September-June, free, no reservations, limited places, catering from 12:00)", "url": "https://www.berliner-philharmoniker.de/en/concert/calendar/56497/"},
+  {"name": "berlin.de – Lunch concert, Wednesday 16 December 2026, 13:00, Philharmonie", "url": "https://www.berlin.de/en/tickets/concerts/lunch-concert/2026-12-16-n-a-45df94fa-d561-4a00-9ed8-cca6f97d2909/"},
+  {"name": "visitBerlin – Lunchkonzert (free, up to capacity, no reservations, 40-50 min)", "url": "https://www.visitberlin.de/en/node/2249461"},
+  {"name": "Berliner Philharmoniker – Ticket information (U30 €18, ClassicCard €16 / €11)", "url": "https://www.berliner-philharmoniker.de/en/concerts/ticket-info/"}
+ ],
+ "scenes": [
+  {
+   "say": "Tomorrow, the Berlin Philharmonie costs zero euros. Lunch concert at one.",
+   "show": "Tomorrow, the Berlin Philharmonie costs €0. Lunch concert at 1 pm.",
+   "visual": {"type": "hook", "sticker": "FREE BERLIN", "lines": ["PHILHARMONIE", "FOR €0?"], "lines2": ["WEDNESDAY", "13:00 · FREE"], "hot": ["€0", "FREE"]},
+   "emotion": "star", "move": "shake", "jump": true,
+   "photo": "File:Berlin - Philharmonie Kulturforum Nacht.jpg",
+   "cut": {"photo": "File:2024-05-19-Philharmonie-Foyer.jpg"}
+  },
+  {
+   "say": "Wednesday, the sixteenth of December, one o'clock, in the foyer.",
+   "show": "Wednesday, 16 December, 1 pm, in the foyer.",
+   "visual": {"type": "headline", "kicker": "LUNCH CONCERT", "title": "WED 16 DEC · 13:00", "sub": "Philharmonie foyer"},
+   "emotion": "happy", "move": "slide",
+   "photo": "File:Philharmonie Berlin Foyer.jpg"
+  },
+  {
+   "say": "No ticket, no booking. But places are limited, so come early.",
+   "show": "No ticket, no booking. Places are limited: come early.",
+   "visual": {"type": "icon_text", "icon": "alert", "title": "NO TICKET, NO BOOKING", "pill": "COME EARLY"},
+   "emotion": "worried", "move": "peek",
+   "photo": "File:Berlin- Foyer der Philharmonie - LABW - Staatsarchiv Freiburg W 134 Nr. 078822a.jpeg"
+  },
+  {
+   "say": "Forty minutes of chamber music, with musicians of the Philharmoniker.",
+   "show": "40-50 minutes of chamber music, with musicians of the Philharmoniker.",
+   "visual": {"type": "number", "label": "CHAMBER MUSIC", "value": "40 MIN", "sub": "Philharmoniker musicians + guests"},
+   "emotion": "heart", "move": "hop",
+   "photo": "File:Berlin - Berliner Philharmonie (3).jpg"
+  },
+  {
+   "say": "And under thirty? Evening concerts from eighteen euros.",
+   "show": "Under 30? Evening concerts from €18.",
+   "visual": {"type": "number", "label": "UNDER 30", "value": "€18", "sub": "U30 tickets · limited"},
+   "emotion": "euro", "move": "bounce",
+   "photo": "File:Philharmonie, Berlin, 170518, ako.jpg"
+  },
+  {
+   "say": "Lunch break at the Philharmonie? Follow Berlin in thirty for free Berlin, every day!",
+   "show": "Lunch break at the Philharmonie? Follow Berlin in 30 for free Berlin, every day!",
+   "visual": {"type": "cta", "line1": "LUNCH BREAK", "line2": "AT THE PHILHARMONIE?", "verdict": "GO EARLY"},
+   "emotion": "wink", "move": "dance",
+   "photo": "File:Berlin - Philharmonie Kulturforum Nacht.jpg"
+  }
+ ]
+}
