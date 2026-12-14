@@ -72,7 +72,7 @@ def check(story_path):
             d = seg["end"] - seg["start"]; words = len(sc[k].get("say", "").split())
             if d > 5.2 and sc[k]["visual"]["type"] not in ("map", "guess"): Wn.append(f"scene {k + 1} lasts {d:.1f}s on one visual: split it or add motion")
             if d > 0 and words / d > 3.9: Wn.append(f"scene {k + 1} speaks {words / d:.1f} words/s: too fast to follow")
-        if timing[0]["end"] - timing[0]["start"] > 3.4: Wn.append("hook line takes over 3.4 s to say")
+        if timing[0]["end"] - timing[0]["start"] > (4.2 if st.get("hook_style") == "full" else 3.4): Wn.append("hook line takes too long to say (v4 hook: keep it under ~4 s, beat by ~2 s)")
 
     # ---- script rules
     for k, s in enumerate(sc):
@@ -80,8 +80,12 @@ def check(story_path):
         if re.search(r"\d", re.sub(r"\b[SU]\d{1,2}\b", "", say)): Wn.append(f"scene {k + 1}: digits in 'say' (spell numbers out)")
         low = say.lower()
         for wd in WEEKDAYS:
-            if wd in low and not re.search(wd + r",? (the )?\w+ (january|february|march|april|may|june|july|august|september|october|november|december)", low):
-                Wn.append(f"scene {k + 1}: '{wd.title()}' without its date")
+            if wd in low:
+                MONTHS = r"(january|february|march|april|may|june|july|august|september|october|november|december)"
+                sents = [x for x in re.split(r"(?<=[.?!:])\s", low) if wd in x]
+                prev = low                                   # a date in the same sentence (or the scene) counts: "Monday, the eighth of March", "May Day is a Saturday"
+                if not any(re.search(MONTHS, x) or re.search(r"\b(day|christmas|easter|eve)\b", x.replace(wd, "")) for x in sents):
+                    Wn.append(f"scene {k + 1}: '{wd.title()}' without its date")
         for w in re.findall(r"[A-Za-zÄÖÜäöüß-]{4,}", say):
             if DE_CHARS.search(w) and w.lower() not in known and not any(w.lower().startswith(x) for x in known if len(x) > 5):
                 Wn.append(f"scene {k + 1}: German word '{w}' not in german.WORDS: add it so it's pronounced in real German"); break

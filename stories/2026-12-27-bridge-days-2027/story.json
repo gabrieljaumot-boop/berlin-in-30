@@ -69,7 +69,9 @@
    "video": "File:Airplane takeoff at Naples Int'I Airport from cabin.webm",
    "cut": {
     "photo": "File:Strandbad Wannsee 09.04.2016 16-29-40.jpg"
-   }
+   },
+   "video_start": 3.5,
+   "video_speed": 1.0
   },
   {
    "say": "May Day is a Saturday. Unity Day, a Sunday. And Christmas? A whole weekend.",
@@ -94,7 +96,7 @@
    "photo": "File:Tempelhofer Feld May 2021.jpg"
   },
   {
-   "say": "But Berlin gets a bonus. Women's Day is Monday, the eighth of March. Take four days off, get nine free.",
+   "say": "Berlin bonus: Women's Day, Monday the eighth of March. Four days off, nine free.",
    "show": "Berlin bonus: Women's Day, Monday 8 March. 4 days off → 9 free.",
    "visual": {
     "type": "number",
@@ -128,8 +130,8 @@
    "photo": "File:Cherry Blossom In Berlin (150040451).jpeg"
   },
   {
-   "say": "Ten. From Good Friday, the twenty-sixth of March, to Sunday, the fourth of April.",
-   "show": "10 days: Good Friday 26 March → Sunday 4 April.",
+   "say": "Ten! Good Friday to Sunday, the fourth of April.",
+   "show": "10 days: Good Friday → Sunday 4 April.",
    "visual": {
     "type": "number",
     "label": "EASTER",
@@ -142,7 +144,7 @@
    "photo": "File:30 Jahre ICE, Berlin (IMG 20230515 102332).jpg"
   },
   {
-   "say": "Ascension Day is Thursday, the sixth of May. Take the Friday: four days free.",
+   "say": "Ascension, Thursday the sixth of May. Take Friday the seventh off: four days free.",
    "show": "Ascension: Thursday 6 May. Take Friday off: 4 days free.",
    "visual": {
     "type": "versus",
@@ -178,8 +180,8 @@
    "photo": "File:Kirschblüte. Cherry Blossom - Flickr - abbilder.jpg"
   },
   {
-   "say": "So, which bridge are you taking first? Follow Berlin in thirty for free Berlin, every day!",
-   "show": "Which bridge are you taking first? Follow Berlin in 30 for free Berlin, every day!",
+   "say": "Which bridge first? Follow Berlin in thirty for free Berlin, every day!",
+   "show": "Which bridge first? Follow Berlin in 30 for free Berlin, every day!",
    "visual": {
     "type": "cta",
     "line1": "WHICH BRIDGE",
