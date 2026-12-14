@@ -45,7 +45,12 @@ def search(query, n=24, width=600, kind="image"):
     gs = query + (" filetype:video" if kind == "video" else "")
     q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrsearch": gs,
                                 "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": width})
-    d = json.loads(_get(f"{API}?{q}"))
+    import time
+    for wait in (0, 15, 45, 90):                         # Commons throttles the runner: an "error" body (not HTTP) used to read as 0 hits
+        if wait: print(f"  search throttled, retry in {wait}s:", query); time.sleep(wait)
+        d = json.loads(_get(f"{API}?{q}"))
+        if "error" not in d and ("query" in d or "batchcomplete" in d): break
+    time.sleep(3)                                        # be gentle between queries
     ext = (".webm", ".ogv", ".mpg", ".mpeg") if kind == "video" else (".jpg", ".jpeg", ".png")
     return [r for r in _info(d.get("query", {}).get("pages", {})) if r["title"].lower().endswith(ext)]
 
