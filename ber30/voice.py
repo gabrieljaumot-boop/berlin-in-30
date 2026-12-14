@@ -25,7 +25,23 @@ MASTER = ("aresample=48000:resampler=soxr,highpass=f=70,equalizer=f=250:t=q:w=1:
           "equalizer=f=10000:t=q:w=1:g=1.5,deesser=i=0.3,acompressor=threshold=-18dB:ratio=2.5:attack=5:release=80:makeup=2,"
           "loudnorm=I=-15:TP=-1.5:LRA=7")
 
-def assemble(clips, scenes, out_wav, pause=0.2, tempo=1.0):
+def tighten(a, sr, max_gap=0.3):
+    """Shorten pauses inside a line to max_gap seconds (like a creator's jump cuts); speech itself is untouched."""
+    hop = int(sr * 0.01); n = len(a) // hop
+    if n < 3: return a
+    fr = np.abs(a[: n * hop]).reshape(-1, hop).max(1); q = fr < max(fr.max() * 0.02, 1e-3)
+    keep = np.ones(len(a), bool); i, lim = 0, int(max_gap * 100)
+    while i < n:
+        if q[i]:
+            j = i
+            while j < n and q[j]: j += 1
+            if j - i > lim and i > 0 and j < n:
+                c0 = (i + lim // 2) * hop; c1 = (j - lim // 2) * hop; keep[c0:c1] = False
+            i = j
+        else: i += 1
+    return a[keep]
+
+def assemble(clips, scenes, out_wav, pause=0.2, tempo=1.0, max_gap=None):
     """Per-scene clips [(audio, sr)] -> one mastered narration + timing. Trims silence, keeps scene pauses.
     tempo > 1 speeds the narration up without changing the pitch (rubberband, formants preserved)."""
     sr = 24000; parts = []; t = 0.0; timing = []
@@ -37,6 +53,7 @@ def assemble(clips, scenes, out_wav, pause=0.2, tempo=1.0):
             g = gcd(sr, csr); a = resample_poly(a, sr // g, csr // g).astype(np.float32)
         idx = np.where(np.abs(a) > 0.008)[0]
         if len(idx): a = a[max(idx[0] - 240, 0):idx[-1] + 1200]
+        if max_gap: a = tighten(a, sr, max_gap)
         timing.append({"start": t, "end": t + len(a) / sr, "show": s.get("show", s["say"])})
         p = 0.0 if i == len(scenes) - 1 else s.get("pause", pause)
         parts += [a, np.zeros(int(sr * p), dtype=np.float32)]; t += len(a) / sr + p
@@ -94,7 +111,8 @@ def narrate(story, story_dir, out_wav):
     if missing:
         raise SystemExit(f"   ! voice ({tts['engine']}) not rendered yet for scene(s) {', '.join(str(i + 1) for i in missing)}: "
                          "commit + push story.json, the voice bot renders it (~5-15 min), then git pull and build again")
-    return assemble([sf.read(p, dtype="float32") for p in paths], scenes, out_wav, pause, tempo=tts.get("tempo", 1.0))
+    return assemble([sf.read(p, dtype="float32") for p in paths], scenes, out_wav, pause, tempo=tts.get("tempo", 1.0),
+                    max_gap=tts.get("max_gap", 0.3 if tts["engine"] == "gemini" else None))
 
 
 def bot(days=4):
