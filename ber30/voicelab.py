@@ -242,7 +242,7 @@ def run(cfg_path, only=None):
         sd = os.path.join(d, v["id"]); os.makedirs(sd, exist_ok=True)
         for i, (a, sr) in enumerate(clips): sf.write(os.path.join(sd, f"scene_{i}.flac"), a, sr)
         wav = os.path.join(d, v["id"] + ".wav")
-        timing = V.assemble(clips, scenes, wav, pause=v.get("pause", story.get("pause", 0.2)))
+        timing = V.assemble(clips, scenes, wav, pause=v.get("pause", story.get("pause", 0.2)), tempo=v.get("tempo", 1.0))
         os.system(f"ffmpeg -y -loglevel error -i '{wav}' -c:a libmp3lame -b:a 160k '{wav[:-4]}.mp3'")
         for f in (wav, wav[:-4] + "_raw.wav"):
             if os.path.exists(f): os.remove(f)

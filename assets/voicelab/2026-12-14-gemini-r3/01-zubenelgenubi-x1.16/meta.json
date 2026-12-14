@@ -1,0 +1,65 @@
+{
+ "variant": {
+  "id": "01-zubenelgenubi-x1.16",
+  "engine": "gemini",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "zubenelgenubi",
+  "style": "A friendly Berlin local hosting a top Instagram reel for people from all over the world, many of them still learning English. Crisp, clear pronunciation of every word; natural, warm and confident, a smile in the voice. Punchy energy on the hook and on number one, slightly slower on names and numbers so anyone can follow. Never rushed, never like a news announcer. German place names in German, everything else in clear standard English.",
+  "scene_overrides": {
+   "7": {
+    "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+   }
+  },
+  "sleep": 21,
+  "tempo": 1.16
+ },
+ "synth_seconds": 67.9,
+ "length": 35.49,
+ "timing": [
+  {
+   "start": 0.0,
+   "end": 3.136530172413793,
+   "show": "Berlin's 10 best Christmas markets. Some close soon!"
+  },
+  {
+   "start": 3.308943965517242,
+   "end": 8.441630747126437,
+   "show": "10 to 6: Dom\u00e4ne Dahlem, medieval RAW, Spandau, Lucia, Alexanderplatz."
+  },
+  {
+   "start": 8.614044540229886,
+   "end": 12.430280172413795,
+   "show": "Number 5: Breitscheidplatz. 100+ stalls under a sky of lights."
+  },
+  {
+   "start": 12.602693965517243,
+   "end": 15.766882183908047,
+   "show": "Number 4: Humboldt Forum. Gl\u00fchwein in front of a palace, until 3 January."
+  },
+  {
+   "start": 15.939295977011497,
+   "end": 19.155172413793107,
+   "show": "Number 3: Rotes Rathaus. Ice rink around the Neptunbrunnen + Ferris wheel."
+  },
+  {
+   "start": 19.327586206896555,
+   "end": 21.521659482758622,
+   "show": "Guess: number 1 is free, and it's in front of\u2026"
+  },
+  {
+   "start": 23.245797413793106,
+   "end": 27.375359195402304,
+   "show": "Number 2: Gendarmenmarkt. \u20ac2, but free Mon\u2013Fri 11:00\u201314:00."
+  },
+  {
+   "start": 27.54777298850575,
+   "end": 33.144755747126446,
+   "show": "Number 1: Schloss Charlottenburg. A palace lit up, free entry. Until 27 December."
+  },
+  {
+   "start": 33.31716954022989,
+   "end": 35.486602011494256,
+   "show": "Which one is yours? Follow Berlin in 30!"
+  }
+ ]
+}

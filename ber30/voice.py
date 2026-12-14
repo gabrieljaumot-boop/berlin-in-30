@@ -25,8 +25,9 @@ MASTER = ("aresample=48000:resampler=soxr,highpass=f=70,equalizer=f=250:t=q:w=1:
           "equalizer=f=10000:t=q:w=1:g=1.5,deesser=i=0.3,acompressor=threshold=-18dB:ratio=2.5:attack=5:release=80:makeup=2,"
           "loudnorm=I=-15:TP=-1.5:LRA=7")
 
-def assemble(clips, scenes, out_wav, pause=0.2):
-    """Per-scene clips [(audio, sr)] -> one mastered narration + timing. Trims silence, keeps scene pauses."""
+def assemble(clips, scenes, out_wav, pause=0.2, tempo=1.0):
+    """Per-scene clips [(audio, sr)] -> one mastered narration + timing. Trims silence, keeps scene pauses.
+    tempo > 1 speeds the narration up without changing the pitch (rubberband, formants preserved)."""
     sr = 24000; parts = []; t = 0.0; timing = []
     for i, ((a, csr), s) in enumerate(zip(clips, scenes)):
         a = np.asarray(a, dtype=np.float32)
@@ -41,7 +42,10 @@ def assemble(clips, scenes, out_wav, pause=0.2):
         parts += [a, np.zeros(int(sr * p), dtype=np.float32)]; t += len(a) / sr + p
     raw = out_wav.replace(".wav", "_raw.wav")
     sf.write(raw, np.concatenate(parts), sr)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", MASTER, "-ar", "48000", "-ac", "1", out_wav], check=True)
+    af = (f"rubberband=tempo={tempo}:formant=preserved:pitchq=quality:window=short," if abs(tempo - 1) > 1e-3 else "") + MASTER
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", af, "-ar", "48000", "-ac", "1", out_wav], check=True)
+    if abs(tempo - 1) > 1e-3:
+        for seg in timing: seg["start"] /= tempo; seg["end"] /= tempo
     return timing
 
 
@@ -89,7 +93,7 @@ def narrate(story, story_dir, out_wav):
     if missing:
         raise SystemExit(f"   ! voice ({tts['engine']}) not rendered yet for scene(s) {', '.join(str(i + 1) for i in missing)}: "
                          "commit + push story.json, the voice bot renders it (~5-15 min), then git pull and build again")
-    return assemble([sf.read(p, dtype="float32") for p in paths], scenes, out_wav, pause)
+    return assemble([sf.read(p, dtype="float32") for p in paths], scenes, out_wav, pause, tempo=tts.get("tempo", 1.0))
 
 
 def bot(days=4):

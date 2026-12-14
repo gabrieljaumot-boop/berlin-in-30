@@ -1,0 +1,65 @@
+{
+ "variant": {
+  "id": "03-puck-x1.12",
+  "engine": "gemini",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "puck",
+  "style": "A friendly Berlin local hosting a top Instagram reel for people from all over the world, many of them still learning English. Crisp, clear pronunciation of every word; natural, warm and confident, a smile in the voice. Punchy energy on the hook and on number one, slightly slower on names and numbers so anyone can follow. Never rushed, never like a news announcer. German place names in German, everything else in clear standard English.",
+  "scene_overrides": {
+   "7": {
+    "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+   }
+  },
+  "sleep": 21,
+  "tempo": 1.12
+ },
+ "synth_seconds": 43.9,
+ "length": 35.46,
+ "timing": [
+  {
+   "start": 0.0,
+   "end": 3.0922619047619047,
+   "show": "Berlin's 10 best Christmas markets. Some close soon!"
+  },
+  {
+   "start": 3.270833333333333,
+   "end": 8.328869047619047,
+   "show": "10 to 6: Dom\u00e4ne Dahlem, medieval RAW, Spandau, Lucia, Alexanderplatz."
+  },
+  {
+   "start": 8.507440476190476,
+   "end": 12.155505952380953,
+   "show": "Number 5: Breitscheidplatz. 100+ stalls under a sky of lights."
+  },
+  {
+   "start": 12.334077380952381,
+   "end": 15.526264880952382,
+   "show": "Number 4: Humboldt Forum. Gl\u00fchwein in front of a palace, until 3 January."
+  },
+  {
+   "start": 15.70483630952381,
+   "end": 18.863244047619045,
+   "show": "Number 3: Rotes Rathaus. Ice rink around the Neptunbrunnen + Ferris wheel."
+  },
+  {
+   "start": 19.04181547619048,
+   "end": 20.84248511904762,
+   "show": "Guess: number 1 is free, and it's in front of\u2026"
+  },
+  {
+   "start": 22.628199404761904,
+   "end": 27.364806547619047,
+   "show": "Number 2: Gendarmenmarkt. \u20ac2, but free Mon\u2013Fri 11:00\u201314:00."
+  },
+  {
+   "start": 27.543377976190474,
+   "end": 32.965327380952374,
+   "show": "Number 1: Schloss Charlottenburg. A palace lit up, free entry. Until 27 December."
+  },
+  {
+   "start": 33.143898809523805,
+   "end": 35.46164434523809,
+   "show": "Which one is yours? Follow Berlin in 30!"
+  }
+ ]
+}
