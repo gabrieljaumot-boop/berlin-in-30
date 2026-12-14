@@ -83,8 +83,10 @@
    "photo": "File:20220811 DDR-Museum 02.jpg",
    "video": "File:DDR-Kultauto Trabant.webm",
    "cut": {
-    "photo": "File:Christmas market Lucia Kulturbrauerei Berlin-Prenzlauer Berg 2024-12-22 04.jpg"
-   }
+    "photo": "File:Berlin, Mitte, Friedrichstrasse, Traenenpalast.jpg"
+   },
+   "video_start": 3.5,
+   "video_speed": 1.0
   },
   {
    "say": "Tourist: the DDR Museum by the Dom. Thirteen ninety.",
@@ -157,7 +159,7 @@
    },
    "emotion": "worried",
    "move": "shake",
-   "photo": "File:Berlin, Mitte, Friedrichstrasse, Traenenpalast.jpg"
+   "photo": "File:Berlin Traenenpalast Dezember 2004.jpg"
   },
   {
    "say": "Thirteen ninety or zero? Follow Berlin in thirty for free Berlin, every day!",
