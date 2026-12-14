@@ -60,6 +60,19 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
   ("Don't take the S-Bahn on Friday if…"), secret ("Berliners don't tell tourists this"), "you're doing it wrong", numbers that sound impossible.
 - Bärli reacts strongly in scene 1 (`emotion`: `shock`, `euro`, `star`), `jump`, `move: shake`.
 
+- **No list openers** (14 Dec 2026 data): "Berlin's ten best Christmas markets" held 23.5% at 3 s (avg watch 3.7 s), "Three Christmas
+  markets, one train" 29.7%; one concrete surprise held 45–65% ("Berlin to Paris. No change of train. It's back." 64.7%). Lead with the
+  single best item ("Berlin's best Christmas market costs €0."), reveal the list after the beat. The QA warns on count-first hooks.
+- **Post reels at least ~3 h apart.** On 13 Dec three reels went out in the same minute twice: each time one took almost all the views
+  (1,414 vs 131 vs 128; 585 vs 322 vs 136). One or two a day, spaced, gives every reel its own test audience.
+
+**Look v5 (14 Dec 2026, opt-in: story `"scene_style": "full"`)** — makes the middle of the reel feel like footage, not slides:
+- Scenes 2+ show their photo SHARP and full-bleed (no blurred copy + small card): dark shade only behind the title (top) and captions
+  (bottom), stronger on bright photos, plus a soft dark halo under all text. Bärli shrinks and steps aside.
+- Very bright photos (receipts, documents, white sky: band luminance > 150) keep the framed card automatically; `"full": false` on a scene forces the card.
+- **Jump cuts**: every photo scene longer than ~3.4 s re-frames once at a word boundary near its middle (zoom ×1.14 + side shift + punch),
+  so the picture changes every ~2 s. `"jumps": false` switches off. Pick photos >= 1200 px: full-bleed shows softness.
+
 **Keep them watching**
 - Scene 2 opens a loop ("Wait for the three-day market"); story-level `"teaser": {"text","from":1,"to":<scene before the payoff>}`.
 - Best fact last, then an easy question tied to the hook + a follow line WITH a reason ("Follow Berlin in thirty for free Berlin, every day!"): 40k views gave only ~90 follows. Ideally the last line flows back into the first.

@@ -115,6 +115,12 @@ def check(story_path):
     if first.endswith("?") and not re.search(r"euro|€|\d", first, re.I):   # "Who is this for?" questions; price questions are fine
         Wn.append(f"hook opens with an audience question ('{first}'): question-first hooks got median 169 views / 42% 3-s hold vs 382 / 47% "
                   "for a surprising statement. Say the surprising fact first (\"Locals pay €0 for this.\")")
+    # listicle openers (14 Dec 2026 data): "Berlin's ten best Christmas markets" 23.5% hold / 3.7 s watch, "Three Christmas markets,
+    # one train" 29.7%, vs one concrete surprise ("Berlin to Paris. No change of train." 64.7%, "€15 to get in here? Locals pay €0" 44.6%)
+    if re.match(r"(?i)^(berlin's\s+)?(the\s+)?(top\s+)?(two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(best\s+)?\w+", first.strip()):
+        Wn.append(f"hook opens with a count ('{first}'): list openers held 24-30% at 3 s vs 45-65% for one concrete surprise. "
+                  "Lead with the single most surprising item, then reveal the list (\"Berlin's best market costs €0.\")")
+    if st.get("scene_style") == "full": G.append("look v5: full-bleed photos + jump cuts")
     if st.get("hook_style") != "full": Wn.append("hook_style is not 'full' (real footage full-bleed + beat cut on the hook)")
     else:
         if not re.search(r"[.?!…:]\s+\S", say0.strip()) and not sc[0].get("beat"):
