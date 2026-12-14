@@ -67,7 +67,11 @@
    "pose": "surprised",
    "emotion": "euro",
    "move": "shake",
-   "jump": true
+   "jump": true,
+   "photo": "File:2020-08-09-Amerika-Gedenkbibliothek-Bluecherplatz-Berlin-Kreuzberg.jpg",
+   "cut": {
+    "photo": "File:2019-05-05-Stadtbibliothek-Breite-Str.jpg"
+   }
   },
   {
    "say": "One card, every public library in Berlin. Students pay five, under eighteen free.",
@@ -88,7 +92,8 @@
    },
    "pose": "explain",
    "emotion": "happy",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Berlin Stadtbibliothek 2.jpg"
   },
   {
    "say": "Inside: films and series to stream, on filmfriend.",
@@ -101,7 +106,8 @@
    },
    "pose": "celebrate",
    "emotion": "star",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Plasma Mobile on Xiaomi POCO X3 NFC.jpg"
   },
   {
    "say": "Quick guess: which newspaper comes with it?",
@@ -120,7 +126,8 @@
    "pose": "neutral",
    "emotion": "think",
    "move": "bounce",
-   "pause": 2.0
+   "pause": 2.0,
+   "photo": "File:Bundesarchiv Bild 183-K0118-0301-003, Berlin, Stadtbibliothek, Lesesaal.jpg"
   },
   {
    "say": "Both! Der Spiegel, Die Zeit, even the Washington Post.",
@@ -133,7 +140,8 @@
    },
    "pose": "celebrate",
    "emotion": "shock",
-   "move": "dance"
+   "move": "dance",
+   "photo": "File:Bundesarchiv Bild 183-K0118-0301-001, Berlin, Stadtbibliothek, Lesesaal.jpg"
   },
   {
    "say": "Plus e-books, audiobooks, music and language courses.",
@@ -156,7 +164,8 @@
    },
    "pose": "point_up",
    "emotion": "cool",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:Amerika-Gedenkbibliothek-Bluecherplatz-Berlin-Kreuzberg-Mai-2016.jpg"
   },
   {
    "say": "You need an ID and your Anmeldung. Or sign up online.",
@@ -169,7 +178,8 @@
    },
    "pose": "explain",
    "emotion": "wink",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Personalausweis Deutschland 2010 Sicherheitsmerkmale 003.JPG"
   },
   {
    "say": "Which subscription goes first? Follow Berlin in thirty for free Berlin, every day!",
@@ -187,7 +197,8 @@
     "at": 2.0,
     "pose": "celebrate",
     "emotion": "happy"
-   }
+   },
+   "photo": "File:Stadtbibliothek, Breite Straße, Berlin (8882491277).jpg"
   }
  ]
 }

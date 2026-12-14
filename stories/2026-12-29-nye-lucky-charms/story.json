@@ -71,7 +71,10 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "shake",
-   "jump": true
+   "jump": true,
+   "photo": "File:New Year Berlin.jpg",
+   "video": "File:Berlin-Mitte from Drachenberg during new year celebration 2023 01.webm",
+   "video_speed": 1.0
   },
   {
    "say": "Bleigießen: melt lead, drop it in cold water, read your future in the shape.",
@@ -148,7 +151,8 @@
    },
    "pose": "celebrate",
    "emotion": "laugh",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Bundesarchiv Bild 183-D1224-0013-004, Neujahr, Schonsteinfeger mit Schwein.jpg"
   },
   {
    "say": "Which one are you trying? Follow Berlin in thirty for free Berlin, every day!",
@@ -166,7 +170,8 @@
     "at": 2.0,
     "pose": "celebrate",
     "emotion": "wink"
-   }
+   },
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
   }
  ]
 }
