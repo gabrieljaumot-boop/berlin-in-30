@@ -69,6 +69,7 @@ def render_missing(story_dir, story, scenes_idx=None):
     paths = clip_paths(story_dir, story); tts = dict(story["tts"])
     todo = [i for i, p in enumerate(paths) if not os.path.exists(p)] if scenes_idx is None else scenes_idx
     if not todo: return []
+    if tts["engine"] == "gemini" and tts.get("whole", True): todo = list(range(len(paths)))   # one continuous take
     tts.setdefault("id", os.path.basename(story_dir))
     clips = voicelab.ENGINES[tts["engine"]](tts, [story["scenes"][i] for i in todo], story.get("german", []))
     os.makedirs(os.path.join(story_dir, "voice"), exist_ok=True)
