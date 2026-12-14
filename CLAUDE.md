@@ -88,6 +88,19 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
 The tourist price appears, a red strike crosses it (`strike_at`), VS badge on the seam, then the local price pops (`reveal_at`).
 Say both prices in that scene's line ("Tourist: thirteen ninety. Local: zero."). `focus` / `focus2` move the crops sideways.
 
+**Format v6 (14 Dec 2026, on by default for stories dated 2026-12-15 or later)**: `hook_style`, `scene_style` = "full" and `loop` = true
+are set automatically (build + QA); set them to something else in story.json only for a reason.
+- **Loop ending**: the last 0.4 s melt into frame 0, so Instagram's replay looks like one continuous video (rewatches = watch time).
+  Give the `cta` scene the SAME `"photo"` as the hook (QA counts that as good, not as a repeat) and end on a line that leads back
+  into the hook ("Sixteen ninety or zero?" → "Tourists pay sixteen ninety…"). `"loop": false` switches it off.
+- **Bärli's verdict** on the `cta`: `"verdict": "GO FOR €0"` (+ optional `"verdict_color"`, `"verdict_at"`): a rubber stamp slams down
+  with a thud ("BÄRLI'S VERDICT" under it), then makes room for the follow pill. A recurring payoff: use it on every money/plans reel
+  (WORTH IT · SKIP IT · GO FOR €0 · BOOK NOW · GO EARLY). It replaces the bubble.
+- **Snap-in on still hooks**: a photo hook (no video) zooms in fast during the first 0.6 s (frame 0 = the cover stays unchanged).
+  `"snap": false` switches it off. A video hook is still better.
+- **Split sync**: the red strike lands when the bottom label ("Local") is said and the €0 pops when its price is said (word timings);
+  `strike_at` / `reveal_at` override. Strike = whoosh, reveal = cash + thud.
+
 **Keep them watching**
 - Scene 2 opens a loop ("Wait for the three-day market"); story-level `"teaser": {"text","from":1,"to":<scene before the payoff>}`.
 - Best fact last, then an easy question tied to the hook + a follow line WITH a reason ("Follow Berlin in thirty for free Berlin, every day!"): 40k views gave only ~90 follows. Ideally the last line flows back into the first.

@@ -143,6 +143,8 @@ class Backgrounds:
             return self.video(i, lt)
         base = self.base(i); u = clamp(lt / max(dur, 0.1))
         zz = getattr(self, 'zoom', 0.1); z = 1.0 + zz * (1 - u) if i % 2 == 0 else 1.0 + zz * u
+        if i == 0 and getattr(self, "snap", False) and not raw and lt > 0:   # still hook: fast snap-in during the first 0.6 s (motion stops the scroll; frame 0 = cover unchanged)
+            z *= 1 + 0.2 * (1 - ease_out(min(1.0, lt / 0.6)))
         jx = 0.0
         if sc.get("_jump") is not None and lt >= sc["_jump"]:   # look v5: jump cut inside a long scene (new framing, same photo)
             z *= 1.14; jx = 0.16 if i % 2 else -0.16
@@ -325,6 +327,7 @@ class Renderer:
         # sunburst over it, Bärli small in the corner, and a BEAT (cut + flash + punch-in + second text) when the 2nd sentence starts.
         s0 = story["scenes"][0]; self.hook_full = story.get("hook_style") == "full" and bool(s0.get("photo_path") or s0.get("video_path"))
         if self.hook_full:
+            self.bg.snap = story.get("snap", not s0.get("video_path"))
             self.floor_scenes.discard(0); self.bg.dims[0] = story.get("hook_dim", 0.06)
             s0["visual"]["_full"] = True
             b = s0.get("beat")
@@ -401,6 +404,13 @@ class Renderer:
                 f_ = clamp((t - a_) / max(0.01, b_ - a_))
                 if f_ > 0: d.rounded_rectangle((sx0, 232, max(sx0 + 10, sx0 + (sx1 - sx0) * f_), 242), radius=5, fill=self.tcol + (255,))
     def frame(self, t, i=None):
+        im = self._frame(t, i)
+        lp = 0.4
+        if self.story.get("loop") and not getattr(self, "_still", False) and t > self.T - lp:   # seamless loop: the last 0.4 s melt into frame 0
+            if not hasattr(self, "_f0"): self._f0 = self._frame(0.0, 0)
+            im = Image.blend(im, self._f0, ease_out(clamp((t - (self.T - lp)) / lp)))
+        return im
+    def _frame(self, t, i=None):
         if i is None: i = max(k for k, s in enumerate(self.starts) if s <= t)
         s, e = self.starts[i], self.ends[i]; lt = t - s
         bgi = self.bg.at(i, lt, e - s)

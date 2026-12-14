@@ -143,11 +143,13 @@
     "type": "cta",
     "line1": "€16.90",
     "line2": "OR €0?",
-    "bubble": "SAVE THIS!"
+    "bubble": "SAVE THIS!",
+    "verdict": "GO FOR €0"
    },
    "emotion": "wink",
    "move": "dance",
-   "photo": "File:Tauentzienstraße Berlin-Charlottenburg with Christmas illumination 2024-12-10 02.jpg"
+   "photo": "File:Kurfürstendamm Berlin-Charlottenburg with Christmas illumination at night 2025-12-12 15.jpg"
   }
- ]
+ ],
+ "loop": true
 }

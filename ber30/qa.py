@@ -42,6 +42,8 @@ def recent_photos(story_path, days=14):
 
 def check(story_path):
     st = json.load(open(story_path)); sc = st["scenes"]; B, Wn, G = [], [], []   # blockers, warnings, good
+    if st.get("date", os.path.basename(os.path.dirname(os.path.abspath(story_path)))[:10]) >= "2026-12-15":   # same defaults as build.py
+        st.setdefault("hook_style", "full"); st.setdefault("scene_style", "full"); st.setdefault("loop", True)
     work = os.path.join(os.path.dirname(os.path.abspath(story_path)), "work", "timing.json")
     timing = json.load(open(work)) if os.path.exists(work) else None
     try:
@@ -70,7 +72,7 @@ def check(story_path):
         if T > 38: Wn.append(f"voice runs {T:.1f}s: tighten to ~30-35 s")
         for k, seg in enumerate(timing):
             d = seg["end"] - seg["start"]; words = len(sc[k].get("say", "").split())
-            if d > 5.2 and sc[k]["visual"]["type"] not in ("map", "guess"): Wn.append(f"scene {k + 1} lasts {d:.1f}s on one visual: split it or add motion")
+            if d > 5.2 and sc[k]["visual"]["type"] not in ("map", "guess", "split"): Wn.append(f"scene {k + 1} lasts {d:.1f}s on one visual: split it or add motion")
             if d > 0 and words / d > 3.9: Wn.append(f"scene {k + 1} speaks {words / d:.1f} words/s: too fast to follow")
         if timing[0]["end"] - timing[0]["start"] > (4.2 if st.get("hook_style") == "full" else 3.4): Wn.append("hook line takes too long to say (v4 hook: keep it under ~4 s, beat by ~2 s)")
 
@@ -98,6 +100,8 @@ def check(story_path):
     for k, s in enumerate(sc):
         ph = s.get("photo")
         if not ph: B.append(f"scene {k + 1} has no real photo"); continue
+        loop_end = k == len(sc) - 1 and k > 0 and st.get("loop") and ph == sc[0].get("photo")   # loop: the ending shows the hook photo again on purpose
+        if loop_end: G.append("loop: the ending returns to the hook photo"); continue
         if ph in seen: Wn.append(f"scene {k + 1}: same photo as an earlier scene")
         seen.add(ph)
         if ph in used: Wn.append(f"scene {k + 1}: photo already used in {used[ph]} (last 14 days)")
