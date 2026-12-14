@@ -1,0 +1,153 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "lights-second-chance",
+ "topic": "money",
+ "series": "TOURIST vs LOCAL",
+ "seed": 2012,
+ "hook_style": "full",
+ "scene_style": "full",
+ "send_to": "partner or date looking for a cheap Christmas evening plan",
+ "teaser": {
+  "text": "WAIT FOR THE END DATE",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Kurfürstendamm",
+  "Tauentzienstraße",
+  "Wittenbergplatz",
+  "Rathenauplatz",
+  "Botanischer Garten"
+ ],
+ "pinned_comment": "Christmas Garden Berlin (Botanischer Garten, entrance Königin-Luise-Straße 6-8): adults from €16.90, open until 10 January 2027. The free one: the Christmas lights on Kurfürstendamm and Tauentzienstraße, about 4 km from Wittenbergplatz to Rathenauplatz, every evening from sunset until 23:00, until Wednesday 6 January 2027. €16.90 or €0?",
+ "story_poll": {
+  "q": "Christmas lights walk?",
+  "a": "Ku'damm, €0",
+  "b": "Christmas Garden, €16.90"
+ },
+ "caption": {
+  "text": "Berlin Christmas lights: €16.90 vs €0 ✨\n\nTourist: Christmas Garden in the Botanischer Garten, adults from €16.90 (until 10 January).\n\nLocal: the Kurfürstendamm and Tauentzienstraße lights. About 4 km from Wittenbergplatz to Rathenauplatz, every evening from sunset until 23:00. Free, until Wednesday 6 January.\n\n€16.90 or €0?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinChristmas",
+   "FreeBerlin",
+   "Kudamm",
+   "TouristVsLocal"
+  ],
+  "alt_text": "Animated Berlin bear mascot compares the €16.90 Christmas Garden ticket with the free Christmas lights on Kurfürstendamm and Tauentzienstraße."
+ },
+ "sources": [
+  {
+   "name": "visitBerlin – Christmas Garden Berlin ticket (adults from €16.90, until 10.01.2027)",
+   "url": "https://www.visitberlin.de/en/tickets/christmas-garden-berlin-ticket"
+  },
+  {
+   "name": "berlin.de – Christmas lights Kurfürstendamm (24 Nov 2026 - 6 Jan 2027, sunset to 23:00, 4 km Wittenbergplatz-Rathenauplatz, free)",
+   "url": "https://www.berlin.de/en/events/christmas/7095619-5512185-christmas-lights-kurfuerstendamm.en.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Tourists pay sixteen ninety for Christmas lights. Locals pay zero.",
+   "show": "Tourists pay €16.90 for Christmas lights. Locals pay €0.",
+   "visual": {
+    "type": "hook",
+    "sticker": "TOURIST vs LOCAL",
+    "lines": [
+     "€16.90",
+     "FOR LIGHTS?"
+    ],
+    "lines2": [
+     "LOCALS",
+     "PAY €0"
+    ],
+    "hot": [
+     "€16.90",
+     "€0"
+    ]
+   },
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:Kurfürstendamm Berlin-Charlottenburg with Christmas illumination at night 2025-12-12 15.jpg",
+   "cut": {
+    "photo": "File:Tauentzienstraße Berlin-Charlottenburg with Christmas illumination 2024-12-10 01.jpg"
+   }
+  },
+  {
+   "say": "Tourist: the Christmas Garden, sixteen ninety. Local: the Kurfürstendamm, zero.",
+   "show": "Tourist: Christmas Garden, €16.90. Local: Kurfürstendamm, €0.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "Tourist",
+     "place": "Christmas Garden",
+     "price": "€16.90"
+    },
+    "bottom": {
+     "label": "Local",
+     "place": "Ku'damm lights",
+     "price": "€0"
+    }
+   },
+   "emotion": "laugh",
+   "move": "slide",
+   "photo": "File:Tropenhaus im Christmas Garden Berlin 2024.jpg",
+   "photo2": "File:Kurfürstendamm Berlin-Charlottenburg with Christmas illumination at night 2025-12-12 15.jpg"
+  },
+  {
+   "say": "Four kilometres of lights, from Wittenbergplatz to Rathenauplatz.",
+   "show": "4 km of lights, Wittenbergplatz to Rathenauplatz.",
+   "visual": {
+    "type": "number",
+    "label": "KU'DAMM + TAUENTZIEN",
+    "value": "4 KM",
+    "sub": "Wittenbergplatz → Rathenauplatz"
+   },
+   "emotion": "star",
+   "move": "hop",
+   "photo": "File:Tauentzienstraße Berlin-Charlottenburg with Christmas illumination 2024-12-10 03.jpg"
+  },
+  {
+   "say": "Every evening, from sunset until eleven.",
+   "show": "Every evening, sunset until 23:00.",
+   "visual": {
+    "type": "headline",
+    "kicker": "EVERY EVENING",
+    "title": "SUNSET – 23:00",
+    "sub": "free, no ticket"
+   },
+   "emotion": "cool",
+   "move": "peek",
+   "photo": "File:Tauentzienstraße Berlin-Charlottenburg with Christmas illumination 2024-12-10 05.jpg"
+  },
+  {
+   "say": "But only until Wednesday, the sixth of January.",
+   "show": "Only until Wednesday, 6 January.",
+   "visual": {
+    "type": "number",
+    "label": "LIGHTS ON UNTIL",
+    "value": "6 JAN",
+    "sub": "Wednesday"
+   },
+   "emotion": "worried",
+   "move": "bounce",
+   "photo": "File:Tauentzienstraße Berlin-Charlottenburg with Christmas illumination 2024-12-10 02.jpg"
+  },
+  {
+   "say": "Sixteen ninety or zero? Follow Berlin in thirty for free Berlin, every day!",
+   "show": "€16.90 or €0? Follow Berlin in 30 for free Berlin, every day!",
+   "visual": {
+    "type": "cta",
+    "line1": "€16.90",
+    "line2": "OR €0?",
+    "bubble": "SAVE THIS!"
+   },
+   "emotion": "wink",
+   "move": "dance",
+   "photo": "File:Tauentzienstraße Berlin-Charlottenburg with Christmas illumination 2024-12-10 04.jpg"
+  }
+ ]
+}
