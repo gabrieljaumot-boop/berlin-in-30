@@ -45,6 +45,12 @@ def riser(d=0.6):
     t = _t(d); n = np.random.default_rng(3).normal(0, 1, len(t))
     return 0.25 * _hp(n, 1500) * (t / d) ** 2
 
+def whoosh(d=0.26):
+    """Soft air whoosh for the punch transition (replaces the tile clack, Gabriel 14 Dec 2026)."""
+    t = _t(d); n = np.random.default_rng(7).normal(0, 1, len(t))
+    env = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2
+    return 0.22 * _lp(_hp(n, 700), 5000) * env
+
 def jingle():
     """Sonic logo: three bright mallet notes ("B-C-N") + a low tile knock ("in 30")."""
     out = np.zeros(int(0.95 * SR))
@@ -55,7 +61,7 @@ def jingle():
     i = int(0.46 * SR); out[i:i + len(knock)] += 0.6 * knock
     return out
 
-SOUNDS = {"jingle": jingle, "clack": clack, "pop": pop, "tick": tick, "thud": thud, "cash": cash, "boing": boing, "riser": riser}
+SOUNDS = {"jingle": jingle, "clack": clack, "pop": pop, "tick": tick, "thud": thud, "cash": cash, "boing": boing, "riser": riser, "whoosh": whoosh}
 
 def events_for(story, starts, ends):
     """Derive sound events from the story's scenes and templates."""
@@ -64,7 +70,9 @@ def events_for(story, starts, ends):
     for k, sc in enumerate(story["scenes"]):
         s, e = starts[k], ends[k]; dur = e - s; v = sc["visual"]; typ = v["type"]
         ev.append((s + (0.02 if k == 0 else 0.12), "pop"))
-        if k > 0: ev += [(s + 0.0, "clack"), (s + 0.12, "clack")]
+        if k > 0:
+            if story.get("transition") == "tiles": ev += [(s + 0.0, "clack"), (s + 0.12, "clack")]
+            elif story.get("transition") != "cut": ev.append((s - 0.1, "whoosh"))
         val = str(v.get("value", "")) + str(v.get("title", ""))
         if "€" in val or sc.get("emotion") == "euro": ev.append((s + 0.35, "cash"))
         if typ == "number" and "count" in v and k > 0:

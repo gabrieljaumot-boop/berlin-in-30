@@ -371,7 +371,7 @@ class Renderer:
         if tz_on:
             brand.teaser(img, tz["text"].upper(), W / 2, 362, brand.hot_colour(self.story), t, ease_back(prog(t, self.starts[tz.get("from", 1)], 0.35)))
         draw_caption(img, self.chunks, t)
-        if i > 0: brand.tile_flip(img, lt, self.tcol)
+        if i > 0 and self.story.get("transition") == "tiles": brand.tile_flip(img, lt, self.tcol)   # old panot wall (opt-in only)
         bt = self.story["scenes"][i].get("_beat") if i == 0 else None
         if bt is not None and 0 <= lt - bt < 0.16:                # white flash on the hook beat (the cut)
             img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - (lt - bt) / 0.16)))))
@@ -379,9 +379,17 @@ class Renderer:
         z = 0.0
         for p in self.punches:
             if 0 <= t - p < 0.25: z = max(z, 0.035 * (1 - (t - p) / 0.25))
+        tr = self.story.get("transition", "punch")
+        if i > 0 and tr == "punch" and lt < 0.24:            # default scene change: zoom-settle punch (+ whip blur on the first frames)
+            z = max(z, 0.08 * (1 - ease_out(lt / 0.24)))
         if z > 0.002:
             cw, ch = W / (1 + z), H / (1 + z)
             img = img.resize((W, H), Image.BILINEAR, box=((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2))
+        if i > 0 and tr == "punch" and lt < 0.09:
+            a_ = np.asarray(img.convert("RGB")).astype(np.uint16); sh = int(46 * (1 - lt / 0.09)) * (1 if i % 2 else -1)
+            acc = a_.copy()
+            for k_ in (1, 2, 3): acc += np.roll(a_, sh * k_ // 3, axis=1)
+            return Image.fromarray((acc // 4).astype(np.uint8))
         return img.convert("RGB")
     def render_scene(self, i, outdir):
         s, e = self.starts[i], self.ends[i]; n0, n1 = round(s * FPS), round(e * FPS)
