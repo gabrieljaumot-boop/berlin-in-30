@@ -155,6 +155,11 @@ def sync(root=ROOT):
             if sc.get("video"):
                 try: get_video(sc["video"]); print("video", sc["video"])
                 except Exception as e: print("FAILED video", sc["video"], e)
+            cu = sc.get("cut") if isinstance(sc.get("cut"), dict) else {}   # hook v4: second shot after the beat
+            if cu.get("photo") and cu["photo"] not in titles: titles.append(cu["photo"])
+            if cu.get("video"):
+                try: get_video(cu["video"]); print("video", cu["video"])
+                except Exception as e: print("FAILED video", cu["video"], e)
     for t in titles:
         safe = re.sub(r"[^A-Za-z0-9._-]", "_", t)[:120]
         if os.path.exists(os.path.join(LIB, safe + ".jpg")): continue
