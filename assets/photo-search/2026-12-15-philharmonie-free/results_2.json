@@ -1,0 +1,53 @@
+{
+ "query": "Berliner Philharmonie Großer Saal",
+ "results": [
+  {
+   "title": "File:Berlin - Berliner Philharmonie (3).jpg",
+   "author": "Fred Romero from Paris, France",
+   "license": "CC BY 2.0",
+   "ok": true,
+   "w": 5184,
+   "h": 3456,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Berlin_-_Berliner_Philharmonie_%283%29.jpg/960px-Berlin_-_Berliner_Philharmonie_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin_-_Berliner_Philharmonie_(3).jpg",
+   "date": "Taken on 1",
+   "index": 1
+  },
+  {
+   "title": "File:Berlin - Berliner Philharmonie (1).jpg",
+   "author": "Fred Romero from Paris, France",
+   "license": "CC BY 2.0",
+   "ok": true,
+   "w": 5184,
+   "h": 3456,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Berlin_-_Berliner_Philharmonie_%281%29.jpg/960px-Berlin_-_Berliner_Philharmonie_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin_-_Berliner_Philharmonie_(1).jpg",
+   "date": "Taken on 1",
+   "index": 2
+  },
+  {
+   "title": "File:Berlin - Berliner Philharmonie (2).jpg",
+   "author": "Fred Romero from Paris, France",
+   "license": "CC BY 2.0",
+   "ok": true,
+   "w": 5125,
+   "h": 3417,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Berlin_-_Berliner_Philharmonie_%282%29.jpg/960px-Berlin_-_Berliner_Philharmonie_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin_-_Berliner_Philharmonie_(2).jpg",
+   "date": "Taken on 1",
+   "index": 3
+  },
+  {
+   "title": "File:Berlin - Berliner Philharmonie.jpg",
+   "author": "Fred Romero from Paris, France",
+   "license": "CC BY 2.0",
+   "ok": true,
+   "w": 5184,
+   "h": 3456,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Berlin_-_Berliner_Philharmonie.jpg/960px-Berlin_-_Berliner_Philharmonie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin_-_Berliner_Philharmonie.jpg",
+   "date": "Taken on 1",
+   "index": 4
+  }
+ ]
+}

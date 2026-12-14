@@ -1,0 +1,65 @@
+{
+ "query": "Philharmonie Berlin night",
+ "results": [
+  {
+   "title": "File:Philharmonie, Berlin, 170518, ako.jpg",
+   "author": "Ansgar Koreng",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 10000,
+   "h": 5625,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Philharmonie%2C_Berlin%2C_170518%2C_ako.jpg/960px-Philharmonie%2C_Berlin%2C_170518%2C_ako.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Philharmonie,_Berlin,_170518,_ako.jpg",
+   "date": "2017-05-17",
+   "index": 1
+  },
+  {
+   "title": "File:Berlin - Philharmonie Kulturforum Nacht.jpg",
+   "author": "Pedelecs",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 1146,
+   "h": 819,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Berlin_-_Philharmonie_Kulturforum_Nacht.jpg/960px-Berlin_-_Philharmonie_Kulturforum_Nacht.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin_-_Philharmonie_Kulturforum_Nacht.jpg",
+   "date": "2012-03-06",
+   "index": 2
+  },
+  {
+   "title": "File:Berliner Philharmonie.nightshot.cut.JPG",
+   "author": "De-okin (talk) 00:03, 15 January 2009 (U",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 3701,
+   "h": 1249,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Berliner_Philharmonie.nightshot.cut.JPG/960px-Berliner_Philharmonie.nightshot.cut.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berliner_Philharmonie.nightshot.cut.JPG",
+   "date": "2009-01",
+   "index": 3
+  },
+  {
+   "title": "File:Berliner Philharmonie.nightshot.JPG",
+   "author": "De-okin (talk) 21:20, 14 January 2009 (U",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 3888,
+   "h": 2592,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Berliner_Philharmonie.nightshot.JPG/960px-Berliner_Philharmonie.nightshot.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berliner_Philharmonie.nightshot.JPG",
+   "date": "2009-01",
+   "index": 4
+  },
+  {
+   "title": "File:Berlin Kammermusiksaal Kulturforum Tiergarten & Sony-Center.jpg",
+   "author": "Pedelecs",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 2398,
+   "h": 1199,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Berlin_Kammermusiksaal_Kulturforum_Tiergarten_%26_Sony-Center.jpg/960px-Berlin_Kammermusiksaal_Kulturforum_Tiergarten_%26_Sony-Center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin_Kammermusiksaal_Kulturforum_Tiergarten_%26_Sony-Center.jpg",
+   "date": "2012-03-06",
+   "index": 5
+  }
+ ]
+}
