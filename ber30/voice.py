@@ -72,18 +72,31 @@ def assemble(clips, scenes, out_wav, pause=0.2, tempo=1.0, max_gap=None):
 # renders each scene into stories/<dir>/voice/ on push; the build reuses those clips while the scene's text is unchanged.
 import hashlib
 
+# Bärli's voice (Gabriel's pick, 14 Dec 2026, after 3 rounds in the voice lab): Gemini "en-us-podcaster-5", clear + brisk.
+STYLE_BARLI = ("A friendly Berlin local hosting a top Instagram reel for people from all over the world, many of them still learning English. "
+    "Brisk, upbeat pace like a confident creator who knows the viewer might scroll away, but every word crisp and clear. "
+    "Warm, a smile in the voice, punchy on the hook and on number one, no long gaps between sentences. Never like a news announcer. "
+    "German place names in German, everything else in clear standard English.")
+PRESETS = {"barli": {"engine": "gemini", "model": "gemini-3.8-flash-tts", "voice": "en-us-podcaster-5", "style": STYLE_BARLI}}
+
+def tts_of(story):
+    t = story.get("tts")
+    if isinstance(t, str): t = {"preset": t}
+    if t and "preset" in t: t = dict(PRESETS[t["preset"]], **{k: v for k, v in t.items() if k != "preset"})
+    return t
+
 def clip_key(tts, scene):
     keep = {k: scene.get(k) for k in ("say", "say_tts", "style", "instruct") if scene.get(k)}
     return hashlib.sha1(json.dumps([tts, keep], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]
 
 def clip_paths(story_dir, story):
-    tts = story["tts"]
+    tts = tts_of(story)
     return [os.path.join(story_dir, "voice", f"scene_{i}_{clip_key(tts, s)}.flac") for i, s in enumerate(story["scenes"])]
 
 def render_missing(story_dir, story, scenes_idx=None):
     """Render the clips that are missing (where the engine can run: the voice bot, or here for Gemini with a key)."""
     from . import voicelab
-    paths = clip_paths(story_dir, story); tts = dict(story["tts"])
+    paths = clip_paths(story_dir, story); tts = dict(tts_of(story))
     todo = [i for i, p in enumerate(paths) if not os.path.exists(p)] if scenes_idx is None else scenes_idx
     if not todo: return []
     if tts["engine"] == "gemini" and tts.get("whole", True): todo = list(range(len(paths)))   # one continuous take
@@ -99,7 +112,7 @@ def render_missing(story_dir, story, scenes_idx=None):
 def narrate(story, story_dir, out_wav):
     """The build's entry point: Kokoro locally, or the cached clips of another engine."""
     scenes, pause = story["scenes"], story.get("pause", 0.2)
-    tts = story.get("tts")
+    tts = tts_of(story)
     if not tts or tts.get("engine") == "kokoro":
         tts = tts or {}
         return synth(scenes, out_wav, voice=tts.get("voice", story.get("voice", "am_michael")),
@@ -109,8 +122,11 @@ def narrate(story, story_dir, out_wav):
     if missing and tts["engine"] == "gemini" and os.environ.get("GEMINI_API_KEY"):
         render_missing(story_dir, story); missing = []
     if missing:
-        raise SystemExit(f"   ! voice ({tts['engine']}) not rendered yet for scene(s) {', '.join(str(i + 1) for i in missing)}: "
-                         "commit + push story.json, the voice bot renders it (~5-15 min), then git pull and build again")
+        msg = (f"   ! VOICE: {tts['engine']} narration not rendered yet for scene(s) {', '.join(str(i + 1) for i in missing)}. "
+               "Set GEMINI_API_KEY, or push story.json so the voice bot renders it (~3 min), git pull, build again.")
+        if not story.get("voice_fallback", True): raise SystemExit(msg)
+        print(msg + " Falling back to Kokoro for now: do NOT deliver this build.")
+        return synth(scenes, out_wav, voice=story.get("voice", "am_michael"), speed=story.get("speed", 1.12), pause=pause, german=story.get("german", []))
     return assemble([sf.read(p, dtype="float32") for p in paths], scenes, out_wav, pause, tempo=tts.get("tempo", 1.0),
                     max_gap=tts.get("max_gap", 0.3 if tts["engine"] == "gemini" else None))
 
@@ -123,7 +139,7 @@ def bot(days=4):
     for p in sorted(glob.glob(os.path.join(ROOT, "stories", "*", "story.json"))):
         d = os.path.dirname(p)
         if os.path.basename(d)[:10] < cutoff: continue
-        story = json.load(open(p)); tts = story.get("tts")
+        story = json.load(open(p)); tts = tts_of(story)
         if not tts or tts.get("engine") == "kokoro": continue
         try:
             done = render_missing(d, story)
@@ -139,7 +155,7 @@ def engines_needed(days=4):
     for p in sorted(glob.glob(os.path.join(ROOT, "stories", "*", "story.json"))):
         d = os.path.dirname(p)
         if os.path.basename(d)[:10] < cutoff: continue
-        story = json.load(open(p)); tts = story.get("tts")
+        story = json.load(open(p)); tts = tts_of(story)
         if tts and tts.get("engine") != "kokoro" and any(not os.path.exists(x) for x in clip_paths(d, story)): need.add(tts["engine"])
     return sorted(need)
 

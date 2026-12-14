@@ -123,7 +123,7 @@ def gemini_tts(text, voice="Puck", style="", model="gemini-3.8-flash-tts", key=N
             r = json.load(urllib.request.urlopen(req, timeout=120)); break
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
-            if e.code in (429, 500, 503) and attempt < 4: print("   retry", e.code, msg[:120]); time.sleep(15 * (attempt + 1)); continue
+            if e.code in (429, 500, 503) and attempt < 4 and "per day" not in msg: print("   retry", e.code, msg[:120]); time.sleep(15 * (attempt + 1)); continue
             raise RuntimeError(f"Gemini {e.code}: {msg}")
     data = [c["data"] for st in r.get("steps", []) for c in st.get("content", []) if c.get("type") == "audio"]
     if not data and "output_audio" in r: data = [r["output_audio"]["data"]]
@@ -208,7 +208,12 @@ def eng_gemini(v, scenes, german):
     texts = [s.get("say_tts", say_text(s)) for s in scenes]
     model = v.get("model", "gemini-3.8-flash-tts")
     if v.get("whole", True) and len(scenes) > 1:
-        a, sr = gemini_tts(" <long pause> ".join(texts), v.get("voice", "Puck"), v.get("style", ""), model)
+        try:
+            a, sr = gemini_tts(" <long pause> ".join(texts), v.get("voice", "Puck"), v.get("style", ""), model)
+        except RuntimeError as e:          # free tier: 10 takes/day per model -> same voice on Flash-Lite
+            if "per day" not in str(e) or "lite" in model: raise
+            print("   ! Gemini daily limit reached: using gemini-3.8-flash-lite-tts for this take")
+            a, sr = gemini_tts(" <long pause> ".join(texts), v.get("voice", "Puck"), v.get("style", ""), "gemini-3.8-flash-lite-tts")
         time.sleep(v.get("sleep", 0))
         if v.get("keep_take", True):
             os.makedirs(os.path.join(OUT, "_takes"), exist_ok=True); sf.write(os.path.join(OUT, "_takes", v["id"] + ".flac"), a, sr)
