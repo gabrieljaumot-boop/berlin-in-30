@@ -46,8 +46,8 @@
  ],
  "scenes": [
   {
-   "say": "Berlin's best streaming deal costs ten euros a year. It's your library card.",
-   "show": "Berlin's best streaming deal: €10 a year. It's your library card.",
+   "say": "Berlin streaming: ten euros a year. It's your library card.",
+   "show": "Berlin streaming: €10 a year. It's your library card.",
    "visual": {
     "type": "hook",
     "sticker": "SAVE MONEY",

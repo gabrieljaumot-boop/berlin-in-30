@@ -43,8 +43,8 @@
  ],
  "scenes": [
   {
-   "say": "German shops can refuse your Christmas gift return. Unless you know this.",
-   "show": "German shops can refuse your Christmas gift return. Unless you know this.",
+   "say": "Shops can refuse your gift return. Unless you know this.",
+   "show": "Shops can refuse your gift return. Unless you know this.",
    "visual": {
     "type": "hook",
     "sticker": "CHRISTMAS GIFTS",
@@ -110,7 +110,7 @@
     "sub": "from delivery · buyer only"
    },
    "pose": "point_up",
-   "emotion": "think",
+   "emotion": "cool",
    "move": "bounce",
    "photo": "File:Packstation Holzmarktstraße, Berlin (20251129-DSC 0030).jpg"
   },
