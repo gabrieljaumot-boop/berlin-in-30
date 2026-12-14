@@ -7,37 +7,37 @@
   "words_per_s": 2.6,
   "length": 35.4,
   "synth_s": 436.9,
-  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10 to 6, Dalam, Rah, Spandau, Lucia, Alexander Platz. |  Five Brightshide Platts, a hundred stalls under a sky of lights. |  4. Humboldt Forum. Glue wine in front of a palace. |  3. Roach's Rathaus. Ice rink plus ferris wheel. |  Guess number one is in front of |  Two Jen darman marked two euros free on weekdays from 11 to 2 |  Number one, Schloss-Charlottenburg, a palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30?"
+  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10 to 6, Dalam, Rah, Spandau, Lucia, Alexander Platz. |  Five Brightshyde Platts, a hundred stalls under a sky of lights. |  4. Humboldt Forum. Glue wine in front of a palace. |  3. Roach's Rathaus. Ice rink plus ferris wheel. |  Guess number one is in front of |  Two Jen darman marked two euros free on weekdays from 11 to 2 |  Number one, Schloss Charlottenburg, a palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30?"
  },
  {
   "id": "11-qwen-aiden",
   "mos": 4.41,
-  "wer": 0.423,
+  "wer": 0.412,
   "pitch_range_st": 20.6,
   "words_per_s": 2.21,
   "length": 41.68,
   "synth_s": 210.8,
-  "heard": " Berlin's 10 Best Christmas Markets.  Some close soon. |  10-6.  Dalam, Ra, Spandau, Lutia, Alexanderplatz. |  5. Breach-eyed plats. 100 stalls under a sky of lights. |  4.  Humboldt Forum.  Glue vine in front of a palace. |  3. Root's Wrath House. Ice rink plus ferris wheel. |  Guess! Number one is in front of... |  2. Gondarmin marked. 2 euros. Free. On weekdays from 11 to 2. |  Number 1. Schloss-Jarlottenburg. A palace lit up free. Until the 27th. |  Which one is yours? Follow Berlin in 30!"
+  "heard": " Berlin's 10 Best Christmas Markets.  Some close soon. |  10 to 6.  Dalam, Ra, Spandau, Lutia, Alexanderplatz. |  5. Breach-eyed plats. 100 stalls under a sky of lights. |  4.  Humboldt Forum.  Glue vine in front of a palace. |  3. Root's Wrath House. Ice rink plus ferris wheel. |  Guess! Number one is in front of... |  2. Gondarmin marked. 2 euros. Free. On weekdays from 11 to 2. |  Number 1. Schloss-Jarlottenburg. A palace lit up, free. Until the 27th. |  Which one is yours? Follow Berlin in 30!"
  },
  {
   "id": "04-kokoro-puck-1.1",
   "mos": 4.4,
-  "wer": 0.474,
+  "wer": 0.464,
   "pitch_range_st": 11.7,
   "words_per_s": 3.14,
   "length": 29.32,
   "synth_s": 14.9,
-  "heard": " Berlin's 10 Best Christmas Markets, some close soon. |  10-6 Dallum Rosh Bandao, Lucia Alexanderplatz |  5 Pite Shite Plats, 100 stalls under a sky of lights. |  For Humboldt-Fohum, Glee vine in front of a palace. |  3 HODES Hot House Ice Ring Plus Ferris Wheel |  Guess number one is in front of. |  to Zhendahmenmacht, 2 euros, free on weekdays from 11 to 2. |  Number 1 Shloss Shala Tenbuk, a palace lit up free until the 27th |  Which one is yours? Follow Berlin in 30."
+  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10-6 Dolom Rosh Bandao Lusia Alexanderplatz |  5 Pite Shape Plats, 100 Stalls Under a Sky of Lights. |  For Humboldt Fohum, Glivine in front of a palace. |  3 HODES Hot House Ice Ring Plus Ferris Wheel |  Guess number one is in front of. |  to Zhendahmenmacht, 2 euros, free on weekdays from 11 to 2. |  Number 1 Shloss Shalotenbuch, a palace lit up free until the 27th |  Which one is yours? Follow Berlin in 30."
  },
  {
   "id": "20-qwen-barli-designed",
   "mos": 4.39,
-  "wer": 0.443,
+  "wer": 0.433,
   "pitch_range_st": 12.8,
   "words_per_s": 2.64,
   "length": 34.85,
   "synth_s": 593.0,
-  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10 to 6, Dalam, Ra, Spandau, Lucia, Alexander Platz. |  Five bright shied plaits, a hundred stalls under a sky of lights, |  Four Humboldt Forum, Glue Wine in Front of a Palace |  Three-rotes Rathaus. Ice rink plus ferris wheel. |  Guess number one is in front of |  2.  GenDarmon marked, 2 euros, free on weekdays from 11 to 2. |  Number one, Schloss Charlottenburg.  A palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30?"
+  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10 to 6.  Dalam, Raw, Spandau, Lucia, Alexander Platts. |  Five bright shied plats, a hundred stalls under a sky of lights, |  Four Humboldt Forum, Glue Wine in Front of a Palace |  Three-rotes Rathaus. Ice rink plus Ferris wheel. |  Guess number one is in front of |  2.  GenDarmon marked, 2 euros, free on weekdays from 11 to 2. |  Number one, Schloss Charlottenburg.  A palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30?"
  },
  {
   "id": "03-kokoro-fenrir-1.1",
@@ -47,7 +47,7 @@
   "words_per_s": 3.01,
   "length": 30.52,
   "synth_s": 15.1,
-  "heard": " Berlin's 10 Best Christmas Markets, some close soon. |  10-6 Dolum Rosh Bandau Lusia Alexanderplatz |  5 bite-shaped plats, 100 stalls under a sky of lights. |  4 Humboldt Fohum, GliVine in front of a palace. |  3 HODAS Hot House, Ice Rink Plus Ferris Wheel |  Guess number one is in front of. |  2 gendarmenmacht, 2 euros free on weekdays from 11 to 2. |  Number 1. Shlosh Shahla Tenbuk. A palace lit up free until the 27th. |  Which one is yours?  Follow Berlin in 30."
+  "heard": " Berlin's 10 Best Christmas Markets, some close soon. |  10-6 Dolum Rosh Bandau Lusia Alexanderplatz |  5 bite-shite plats, 100 stalls under a sky of lights. |  4 Humboldt Fohum, Glivine in front of a palace. |  3 HODAS Hot House, Ice Rink Plus Ferris Wheel |  Guess number one is in front of. |  2 gendarmenmacht, 2 euros free on weekdays from 11 to 2. |  Number 1. Shlosh Shahla Tenbuk. A palace lit up free until the 27th. |  Which one is yours?  Follow Berlin in 30."
  },
  {
   "id": "30-chatterbox-turbo-default",
@@ -57,7 +57,7 @@
   "words_per_s": 2.33,
   "length": 39.53,
   "synth_s": 178.3,
-  "heard": " Berlin's 10 best Christmas markets.  Some close soon. |  10-6, Dalam, Rah, Spandau, Lucia, Alexander Platz |  5 Bright Cheap Plots. 100 Stalls Under a Sky of Lights. |  4. Humboldt Forum. Glue wine in front of a palace. |  Three, wrote Rathos.  Ice rink plus ferris wheel. |  Guests.  Number one is in front of... |  2 gondarmin marked. 2 euros free on weekdays from 11 to 2. |  Number one, Schloss-Schar-Lautenberg, a palace lit up free. Until the 27th. |  Which one is yours? Follow Berlin in 30."
+  "heard": " Berlin's 10 Best Christmas Markets.  Some close soon. |  10-6, Dalam, Rah, Spandau, Lucia, Alexander Plots |  5 Bright Cheap Plots. 100 stalls under a sky of lights. |  4. Humboldt Forum. Glue wine in front of a palace. |  Three, wrote Rathos.  Ice rink plus Ferris wheel. |  Guests.  Number one is in front of... |  2 gondarmin marked. 2 euros free on weekdays from 11 to 2. |  Number one, Schlosser Lautenberg, a palace lit up free until the 27th |  Which one is yours? Follow Berlin in 30."
  },
  {
   "id": "22-qwen-barli-designed-neutral",
@@ -67,7 +67,7 @@
   "words_per_s": 2.46,
   "length": 37.44,
   "synth_s": 654.5,
-  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10-6, Dallum, Ra, Spandau, Lucia, Alexanderplatz |  Five bright shied plaits, a hundred stalls under a sky of lights. |  4. Humboldt Forum  Glue-Wain in front of a palace |  3. Roach's Rathaus. Ice rink plus Ferris wheel. |  Guess number one is in front of |  2.  Jen Darmon marked 2 Euros.  Free on weekdays from 11 to 2. |  Number one, Schloss Charlottenburg.  A palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30!"
+  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10-6, Dallum, Ra, Spandau, Lucia, Alexanderplatz |  Five bright shied plaits, a hundred stalls under a sky of lights. |  4. Humboldt Forum, Glue-Wain in Front of a Palace |  3. Roach's Rathaus. Ice rink plus Ferris wheel. |  Guess number one is in front of |  2.  Jen Darmon marked 2 Euros.  Free on weekdays from 11 to 2. |  Number one, Schloss Charlottenburg. A palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30!"
  },
  {
   "id": "02-kokoro-michael-1.05",
@@ -77,17 +77,17 @@
   "words_per_s": 2.56,
   "length": 35.98,
   "synth_s": 18.2,
-  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10-6 \u2013 Dalam, Rosh, Pandal, Lucia, Alexander Platz |  Five bite-shaped plats, a hundred stalls under a sky of light. |  4. Humboldt Full Home. Glievine in front of a palace. |  Three Hors Hothouse, ice rink plus ferris wheel. |  Guess number one is in front of. |  to Zhendam in mind.  Two euros free on weekdays from 11 to 2. |  Number 1. Shla Shala Tenbuk. A palace lit up free until the 27th. |  Which one is yours?  Follow Berlin in 30."
+  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10-6, Dalam, Rosh, Pandow, Lucia, Alexander, Platts |  Five bite-shaped plats, a hundred stalls under a sky of light. |  4. Humboldt Full Home. Glievine in front of a palace. |  Three Hordes Hot House, Ice Rink plus Ferris Wheel. |  Guess number one is in front of. |  to Zhendam in mind.  Two euros free on weekdays from 11 to 2. |  Number 1. Shlosh Shallowton Book. A palace lit up free until the 27th. |  Which one is yours?  Follow Berlin in 30."
  },
  {
   "id": "01-kokoro-michael-1.2-NOW",
   "mos": 4.26,
-  "wer": 0.474,
+  "wer": 0.464,
   "pitch_range_st": 9.1,
   "words_per_s": 2.85,
   "length": 32.29,
   "synth_s": 17.1,
-  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10-6, Dalam, Rosh, Bandau, Lucia, Alexander Platz. |  5 pie-shaped plats, 100 stalls under a sky of light. |  4. Humboldt Full Home. Glievine in front of a palace. |  3 Holders Hot House, Ice Rink plus Ferris Wheel. |  Guess number one is in front of. |  to Zhendamenmacht, 2 euros free on weekdays from 11 to 2. |  Number 1. Shlosh Shalatan Book. A palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30."
+  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10-6, Dalam Rosh Bandow, Lucia Alexander-Platz. |  5 pie-shaped plats, 100 stalls under a sky of light. |  4. Humboldt-Fohom. Glievine in front of a palace. |  3 Holders Hot House, Ice Rink plus Ferris Wheel. |  Guess number one is in front of. |  to Zhendamenmacht, 2 euros free on weekdays from 11 to 2. |  Number 1.  Shlosh Shalatan Book.  A palace lit up free until the 27th. |  Which one is yours?  Follow Berlin in 30."
  },
  {
   "id": "05-kokoro-george-1.1",
@@ -97,17 +97,17 @@
   "words_per_s": 2.55,
   "length": 36.14,
   "synth_s": 17.5,
-  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10-6, Dalam-Ror-Spandau-Lusia-Alexandarplatz |  5 Pitechite Plats, 100 Stalls Under a Sky of Lights |  4 Humboldt 4 Hum, Gluevine in front of a Palace |  3 Horta's Hardhouse, Ice Rink Plus Ferris Wheel |  Guess number one is in front of. |  2 Zandarmen marked. 2 euros, free on weekdays from 11 to 2. |  Number one, Schloss Schaltenberg, a palace lit up free until the 27th. |  Which one is yours?  Follow Berlin in 30."
+  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10-6, Dalam-Ror-Spandau-Lusia-Alexandarplatz |  5 Pitechite Plats, 100 stalls under a sky of lights |  4 Humboldt 4 Hum, Gluevine in front of a palace. |  3 Horta's Hardhouse, Ice Rink Plus Ferris Wheel |  Guess number one is in front of. |  2 Zandarmen marked. 2 euros, free on weekdays from 11 to 2. |  Number one, Schloss Schaltenberg, a palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30."
  },
  {
   "id": "10-qwen-ryan",
   "mos": 4.18,
-  "wer": 0.392,
+  "wer": 0.464,
   "pitch_range_st": 18.5,
   "words_per_s": 1.98,
   "length": 46.55,
   "synth_s": 278.8,
-  "heard": " Berlin's 10 best Christmas markets, some close soon! |  10 to 6, Dallum-Raw, Spandau, Lucia, Alexander Platz. |  5. Brickshide Plots. 100 Stalls Under a Sky of Lights. |  4. Humboldt Forum. Glue wine in front of a palace. |  3. Rhodes Rathouse. Ice rink plus ferris wheel. |  Guess. Number one is in front of... |  2. Dion Darmonmart, 2 euros, free on weekdays from 11 to 2. |  Number 1. Schloss-Sarlonberg. A palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30."
+  "heard": " Berlin's 10 best Christmas markets, some close soon! |  10 to 6, Dalam Ra, Spandau, Lucia, Alexander Platz. |  5. Brickshine Plots. 100 Stalls Under a Sky of Lights. |  4. Humboldt Forum. Glue wine in front of a palace. |  3. Rhodes Rathouse. Ice rink plus ferris wheel. |  Guess. Number one is in front of... |  2. Dion Darmonmart, 2 euros, free on weekdays from 11 to 2. |  Number 1. Schloss Charle |  Which one is yours? Follow Berlin in 30."
  },
  {
   "id": "32-chatterbox-barli-expressive",
@@ -117,7 +117,7 @@
   "words_per_s": 2.54,
   "length": 36.29,
   "synth_s": 229.8,
-  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10-6.  D'alem, R.A.W., Spandau, Lucia, Alexander Plutz, |  5. Bright hideplants. 100 stalls under a sky of lights. |  4. Humboldt Forum. Gluevine in front of a palace. |  3. Rhodes Rat House. Ice rink plus Ferris wheel. |  Guess, number one is in front of |  2.  Zindarmen marked  2 euros, free on weekdays from 11 to 2. |  Number one shlaw charlotte and burg a palace lit up free until the 27th |  Which one is yours? Follow Berlin in 30."
+  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10-6.  D'alem, R.A.W., Spandau, Lucia, Alexander Plutz, |  5. Brightide Plats. 100 stalls under a sky of lights. |  4. Humboldt Forum. Gluevine in front of a palace. |  3. Rhodes Rat House. Ice rink plus Ferris wheel. |  Guess, number one is in front of... |  2.  Zindarmen marked  2 euros, free on weekdays from 11 to 2. |  Number one shlaw charlotte and burg a palace lit up free until the 27th |  Which one is yours? Follow Berlin in 30."
  },
  {
   "id": "53-gemini-lite-sadachbia-whole",
@@ -127,7 +127,7 @@
   "words_per_s": 2.34,
   "length": 39.29,
   "synth_s": 6.3,
-  "heard": " Berlin's 10 Best Christmas Markets?  Some close soon. |  10 to 6, Dalam, Ra, Spondow, Lucia, Alexander Platz. |  Five bright, shy plots, 100 stalls under a sky of lights. |  For Humboldt Forum, Glue vine in front of a palace. |  3. Rotus Rothaus. Ice rink plus Ferris wheel. |  Guess number one is in front of |  2.  Shun Dharman Marked  2 Euros, free on weekdays from 11 to 2. |  1. Schloss Schar Lautenberg \u2013 A Palace Let Up Free  Until the 27th |  Which one is yours? Follow Berlin in 30."
+  "heard": " Berlin's 10 Best Christmas Markets.  Some close soon. |  10 to 6, Dalam, Ra, Spondow, Lucia, Alexander Platz. |  Five bright, shy plots, a hundred stalls under a sky of lights. |  For Humboldt Forum, Gluevine in front of a palace. |  3. Rotus Rothaus. Ice rink plus Ferris wheel. |  Guess number one is in front of |  2.  ShunDarmon Marked  2 Euros, free on weekdays from 11 to 2. |  1. Schloss Schar Lautenberg \u2013 A Palace Let Up Free  Until the 27th |  Which one is yours? Follow Berlin in 30."
  },
  {
   "id": "52-gemini-lite-zubenelgenubi-whole",
@@ -137,7 +137,7 @@
   "words_per_s": 2.38,
   "length": 38.69,
   "synth_s": 6.2,
-  "heard": " Berlin's 10 best Christmas markets.  Some close soon. |  10-6. Dallum, Rah, Spondow, Lucia, Alexanderplatz, |  5. Bright Shyde Plots. 100 stalls under a sky of lights. |  4. Humboldt Forum. Glue vine in front of a palace. |  3 Rotis Rottaus.  Ice rink plus Ferris wheel. |  Guess number one is in front of |  2.  Guendarmen marked.  2 Euros, free on weekdays from 11 to 2. |  Number one, Schloss Charlottenburg.  A palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30."
+  "heard": " Berlin's 10 best Christmas markets.  Some close soon. |  10-6. Dallum, Rah, Spondow, Lucia, Alexanderplatz, |  5. Bright Shyde Plots. 100 stalls under a sky of lights. |  4. Humboldt Forum. Glue vine in front of a palace. |  3 Rotus Rottaus.  Ice rink plus Ferris wheel. |  Guess number one is in front of |  2.  Guendarmen marked.  2 Euros, free on weekdays from 11 to 2. |  Number one, Schloss Charlottenburg.  A palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30."
  },
  {
   "id": "55-gemini-lite-fenrir-whole",
@@ -147,7 +147,7 @@
   "words_per_s": 2.41,
   "length": 38.23,
   "synth_s": 21.4,
-  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10-6, D'alem, R.A.W., Spandau, Lucia, Alexander Platts. |  Five bright-shy'd plaits, a hundred stalls under a sky of lights. |  4. Humboldt Forum. Glue vine in front of a palace. |  3.  Rottas Rottaus.  Ice rink plus Ferris wheel. |  Guess number one is in front of? |  2.  JUNDARMAN MARKED.  2 EUROs, free on weekdays from 11 to 2. |  Number one, Schloss Schaltenberg, a palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30."
+  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10-6, D'alem, R.A.W., Spandau, Lucia, Alexander Platts. |  Five bright-shy'd plaits, a hundred stalls under a sky of lights. |  4. Humboldt Forum, Gluevine in Front of a Palace |  3.  Rottas Rottaus.  Ice rink plus Ferris wheel. |  Guess number one is in front of? |  2.  Jundarmann marked.  2 euros, free on weekdays from 11 to 2. |  Number one, Schl\u00f6sz-Schalatenberg, a palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30."
  },
  {
   "id": "50-gemini-lite-puck-whole",
@@ -157,7 +157,7 @@
   "words_per_s": 2.59,
   "length": 35.51,
   "synth_s": 6.2,
-  "heard": " Berlin's 10 best Christmas markets.  Some close soon. |  10-6.  Dallum, Rah, Spondow, Lucia, Alexander Platts |  Five, bright-shite plots, a hundred stalls under a sky of lights. |  4 Humboldt form, Glue vine in front of a polish. |  3. Rotus Rottaus, Ice Ring plus Ferris Wheel |  Guess number one is in front of? |  2.  Jindarman marked.  2 euros, free on weekdays from 11 to 2. |  Number one, Schloss Scharlenberg, a palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30."
+  "heard": " Berlin's 10 best Christmas markets.  Some close soon. |  10-6.  Dolem, Ra, Spondow, Lucia, Alexander Platts |  Five bright shite plots a hundred stalls under a sky of lights |  4 Humboldt form, Glue vine in front of a polis. |  3. Rotus Rottaus, Ice Ring plus Ferris Wheel |  Guess number one is in front of? |  2.  Jindarman marked.  2 euros, free on weekdays from 11 to 2. |  Number one, Schloss Scharlenberg, a palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30."
  },
  {
   "id": "51-gemini-lite-achird-whole",
@@ -167,7 +167,7 @@
   "words_per_s": 2.45,
   "length": 37.48,
   "synth_s": 6.3,
-  "heard": " Berlin's 10 best Christmas markets.  Some glow soon! |  10 to 6. Dalam, Ra, Spandau, Lucia, Alexanderplatz |  5 Brightshide Plats.  100 stalls under a sky of light. |  For Humble Forum, Glubine in front of a Palace |  3.  Rota's Rott House.  Ice Ring plus Ferris Wheel. |  Guess number one is in front of |  2.  Jean Darmon marked.  2 euros, free on weekdays from 11am to 2am. |  1. |  Which one is yours? Follow Berlin in 30."
+  "heard": " Berlin's 10 best Christmas markets.  Some glow soon! |  10 to 6, Dalam, Ra, Spandau, Lucia, Alexanderplatz |  5 Brightshite Plats.  100 stalls under a sky of light. |  For Humble Forum, Glubine in front of a Palace. |  3.  Rota's Rott House.  Ice Ring plus Ferris Wheel. |  Guess number one is in front of |  2.  Jean Darmon marked.  2 euros, free on weekdays from 11 or 2. |  1. |  Which one is yours? Follow Berlin in 30."
  },
  {
   "id": "40-gemini-puck",
@@ -177,7 +177,7 @@
   "words_per_s": 2.42,
   "length": 37.97,
   "synth_s": 86.9,
-  "heard": " Berlin's 10 best Christmas markets.  Some close soon. |  10 to 6, Dalam, Rah, Spandau, Lucia, Alexander Platz. |  Five Brightshide Plots, a hundred stalls under a sky of lights. |  Four. Humboldt Forum. Glue vine in front of a palace. |  3. Rote's Rod House. Ice rink plus Ferris wheel. |  Guess number one is in front of... |  2.  Jindarman Market  2 euros, free on weekdays from 11 to 2. |  Number one, Schloss Charlottenburg,  a palace lit up free until the 27th. |  Which one is yours?  Follow Berlin in 30."
+  "heard": " Berlin's 10 best Christmas markets.  Some close soon. |  10 to 6, Dalam, Ra, Spandau, Lucia, Alexander Platts. |  Five Brightshide Plots, a hundred stalls under a sky of lights. |  Four. Humboldt Forum. Glue vine in front of a palace. |  3. Rote's Rod House. Ice rink plus Ferris wheel. |  Guess number one is in front of... |  2.  Jindarman Market  2 euros, free on weekdays from 11 to 2. |  Number one, Schloss Charlottenburg,  a palace lit up free until the 27th. |  Which one is yours?  Follow Berlin in 30."
  },
  {
   "id": "31-chatterbox-turbo-barli",
@@ -187,17 +187,17 @@
   "words_per_s": 2.6,
   "length": 35.36,
   "synth_s": 118.5,
-  "heard": " for Lin's 10 Best Christmas Markets. Some close soon! |  10 to 6. Dalam, bra, Spondow, Lucia, Alexander Platts. |  Five. Bridget plots. A hundred stalls under a sky of lights. |  4. Humboldt Forum. Glue one in front of a palace. |  3. Rhodes Rathaus. Ice rink plus Ferris wheel. |  Guess number one is in front of |  2. John Darman Mart. 2 euros free on weekdays from 11 to 2. |  Number one, Schloss-Sjarlottenburg, a palace lit up free until the 20th event. |  Which one is yours? Follow Berlin in 30."
+  "heard": " for Lin's 10 Best Christmas Markets.  Some close soon! |  10 to 6. Dallum, bra, Spondow, Lucia, Alexander Platts. |  Five. Bridget plots. A hundred stalls under a sky of lights. |  4. Humboldt Forum. Glue one in front of a palace. |  3. Rhodes Rathaus. Ice rink plus Ferris wheel. |  Guess number one is in front of |  2. John Darman Mart. 2 euros free on weekdays from 11 to 2. |  Number one, Schloss-Sjarlottenburg, a palace lit up free until the 20th event. |  Which one is yours? Follow Berlin in 30."
  },
  {
   "id": "54-gemini-lite-algenib-whole",
   "mos": 3.95,
-  "wer": 0.412,
-  "pitch_range_st": 15.1,
+  "wer": 0.423,
+  "pitch_range_st": 15.2,
   "words_per_s": 2.75,
   "length": 33.43,
   "synth_s": 21.0,
-  "heard": " Berlin's 10 best Christmas markets.  Some close soon. |  10-6, Dallum, Raw, Spandau, Lucia, Alexander Platts. |  5. Bright Shite Plats 100 Stalls Under a Sky of Lights |  4. Humboldt Forum. Glue wine in front of a palace. |  3. ROTUS Rathouse Ice Rink Plus Ferris Wheel |  Guess, number one is in front of... |  2. Zendarmen marked. 2 euros, free on weekdays from 11 to 2. |  Number one, Schloss Charlottenburg, a palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30."
+  "heard": " Berlin's 10 best Christmas markets.  Some close soon. |  10-6, Dolem, Raw, Spandau, Lucia, Alexander Platts. |  5. Bright Shite Plats 100 Stalls Under a Sky of Lights |  4. Humboldt Forum. Glue wine in front of a palace. |  3. ROTUS Rathouse Ice Rink Plus Ferris Wheel |  Yes, number one is in front of... |  2. Zendarmen marked. 2 euros, free on weekdays from 11 to 2. |  Number one, Schloss Charlottenburg, a palace lit up free until the 27th. |  Which one is yours? Follow Berlin in 30."
  },
  {
   "id": "41-gemini-fenrir",
@@ -207,6 +207,6 @@
   "words_per_s": 2.34,
   "length": 39.34,
   "synth_s": 253.7,
-  "heard": " Berlin's 10 best Christmas markets, some close soon. |  10 to 6.  Dallum, R.A.W., Spandau, Lucia, Alexander Platts? |  Five bright-shade plots, a hundred stalls under a sky of lights. |  4. Humboldt Forum  Glue vine in front of a palace. |  3. Rotus Rod House. Ice rink plus Ferris wheel. |  Guess number one is in front of... |  2.  Gindarmen marked.  2 euros, free on weekdays from 11 to 2. |  Number one, Schlosser Lautenberg, a palace lit up free until the 27th. |  Which one is yours?  Follow Berlin in 30."
+  "heard": " Berlin's 10 Best Christmas Markets.  Some close soon. |  10 to 6.  Dallum, R.A.W., Spandau, Lucia, Alexander Platts? |  Five bright-shade plots, a hundred stalls under a sky of lights. |  4. Humboldt Forum  Glue vine in front of a palace. |  3. ROTAS RODHOUSE. ICE RINK PLUS FERRIS WHEEL. |  Guess number one is in front of... |  2.  Gindarmen marked.  2 euros, free on weekdays from 11 to 2. |  Number one, Schlosser Lautenberg, a palace lit up free until the 27th. |  Which one is yours?  Follow Berlin in 30."
  }
 ]
