@@ -74,7 +74,10 @@
    "jump": true,
    "photo": "File:New Year Berlin.jpg",
    "video": "File:Berlin-Mitte from Drachenberg during new year celebration 2023 01.webm",
-   "video_speed": 1.0
+   "video_speed": 1.0,
+   "cut": {
+    "photo": "File:Bleigiessen-Set.jpg"
+   }
   },
   {
    "say": "Bleigießen: melt lead, drop it in cold water, read your future in the shape.",
@@ -87,7 +90,8 @@
    },
    "pose": "explain",
    "emotion": "think",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Bleigiessen-Vorgang.jpg"
   },
   {
    "say": "The kits were seventy percent lead. Since twenty eighteen, they're gone from the shelves.",
@@ -100,7 +104,8 @@
    },
    "pose": "surprised",
    "emotion": "worried",
-   "move": "shake"
+   "move": "shake",
+   "photo": "File:Bleigiessen-Ergebnis.jpg"
   },
   {
    "say": "Now it's wax. But what goes in your wallet for money?",
@@ -119,7 +124,8 @@
    "pose": "neutral",
    "emotion": "think",
    "move": "bounce",
-   "pause": 2.0
+   "pause": 2.0,
+   "photo": "File:Berlin 50 Pfennig 1921 Tiergarten.jpg"
   },
   {
    "say": "A fish scale! From the New Year's carp, so money never runs out.",
@@ -152,7 +158,7 @@
    "pose": "celebrate",
    "emotion": "laugh",
    "move": "hop",
-   "photo": "File:Bundesarchiv Bild 183-D1224-0013-004, Neujahr, Schonsteinfeger mit Schwein.jpg"
+   "photo": "File:Marzipan Glückschweine.jpg"
   },
   {
    "say": "Which one are you trying? Follow Berlin in thirty for free Berlin, every day!",
