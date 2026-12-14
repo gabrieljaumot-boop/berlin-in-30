@@ -1,0 +1,64 @@
+{
+ "variant": {
+  "id": "08-de-de-csagent-11",
+  "engine": "gemini",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "de-de-csagent-11",
+  "style": "Voice note from a Berlin local to a friend who just moved here: warm, quick and punchy, dry Berliner humour, a grin in the voice, never like an announcer. Lift the energy on the hook and on number one. Say German names the native German way.",
+  "scene_overrides": {
+   "7": {
+    "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+   }
+  },
+  "sleep": 21
+ },
+ "synth_seconds": 125.4,
+ "length": 35.8,
+ "timing": [
+  {
+   "start": 0.0,
+   "end": 2.4389583333333333,
+   "show": "Berlin's 10 best Christmas markets. Some close soon!"
+  },
+  {
+   "start": 2.6389583333333335,
+   "end": 7.195666666666666,
+   "show": "10 to 6: Dom\u00e4ne Dahlem, medieval RAW, Spandau, Lucia, Alexanderplatz."
+  },
+  {
+   "start": 7.395666666666667,
+   "end": 12.106458333333332,
+   "show": "Number 5: Breitscheidplatz. 100+ stalls under a sky of lights."
+  },
+  {
+   "start": 12.306458333333333,
+   "end": 15.839041666666667,
+   "show": "Number 4: Humboldt Forum. Gl\u00fchwein in front of a palace, until 3 January."
+  },
+  {
+   "start": 16.039041666666666,
+   "end": 19.35725,
+   "show": "Number 3: Rotes Rathaus. Ice rink around the Neptunbrunnen + Ferris wheel."
+  },
+  {
+   "start": 19.55725,
+   "end": 21.21875,
+   "show": "Guess: number 1 is free, and it's in front of\u2026"
+  },
+  {
+   "start": 23.21875,
+   "end": 27.693833333333334,
+   "show": "Number 2: Gendarmenmarkt. \u20ac2, but free Mon\u2013Fri 11:00\u201314:00."
+  },
+  {
+   "start": 27.893833333333333,
+   "end": 33.56483333333333,
+   "show": "Number 1: Schloss Charlottenburg. A palace lit up, free entry. Until 27 December."
+  },
+  {
+   "start": 33.764833333333335,
+   "end": 35.79745833333334,
+   "show": "Which one is yours? Follow Berlin in 30!"
+  }
+ ]
+}

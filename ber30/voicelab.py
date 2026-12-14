@@ -209,6 +209,7 @@ def eng_gemini(v, scenes, german):
     model = v.get("model", "gemini-3.8-flash-tts")
     if v.get("whole", True) and len(scenes) > 1:
         a, sr = gemini_tts(" <long pause> ".join(texts), v.get("voice", "Puck"), v.get("style", ""), model)
+        time.sleep(v.get("sleep", 0))
         if v.get("keep_take", True):
             os.makedirs(os.path.join(OUT, "_takes"), exist_ok=True); sf.write(os.path.join(OUT, "_takes", v["id"] + ".flac"), a, sr)
         return [(c, sr) for c in align_split(a, sr, scenes, german)]
