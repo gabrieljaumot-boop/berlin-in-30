@@ -21,7 +21,7 @@
   "b": "Never"
  },
  "caption": {
-  "text": "German shops can refuse your Christmas gift return 🎁\n\nIn a shop, swapping a present you don't like is goodwill, not a right. How to protect yourself:\n• Get \"exchange allowed\" written on the receipt when you buy\n• Online: usually 14 days from delivery, but only the buyer can send it back\n• Many shops extend returns at Christmas, often until the end of January (often as a voucher)\n• Broken? That's different: 2 years of legal warranty, shop or online\n\nWhich present are you swapping?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "text": "Berlin shops can refuse your Christmas gift return 🎁\n\nIn a shop, swapping a present you don't like is goodwill, not a right. How to protect yourself:\n• Get \"exchange allowed\" written on the receipt when you buy\n• Online: usually 14 days from delivery, but only the buyer can send it back\n• Many shops extend returns at Christmas, often until the end of January (often as a voucher)\n• Broken? That's different: 2 years of legal warranty, shop or online\n\nWhich present are you swapping?\n\nFollow @berlinin30 for free Berlin, every day.",
   "hashtags": [
    "Berlin",
    "Weihnachten",
@@ -64,7 +64,13 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "shake",
-   "jump": true
+   "jump": true,
+   "photo": "File:A Christmas tree with gifts underneath.jpg",
+   "video": "File:Weihnachtsbaum Spieluhr.webm",
+   "cut": {
+    "photo": "File:Christmas gifts or presents.jpg"
+   },
+   "video_speed": 1.0
   },
   {
    "say": "Don't like it? In a shop, swapping is goodwill, not a right.",
@@ -77,7 +83,8 @@
    },
    "pose": "shrug",
    "emotion": "worried",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Kurfürstendamm Berlin-Charlottenburg with Christmas illumination at night 2025-12-12 15.jpg"
   },
   {
    "say": "Trick one: get the exchange promise written on the receipt.",
@@ -90,7 +97,8 @@
    },
    "pose": "explain",
    "emotion": "wink",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:Pay the bill.jpg"
   },
   {
    "say": "Trick two: online, fourteen days from delivery. Only the buyer can return it.",
@@ -103,7 +111,8 @@
    },
    "pose": "point_up",
    "emotion": "think",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:Packstation Holzmarktstraße, Berlin (20251129-DSC 0030).jpg"
   },
   {
    "say": "At Christmas, many shops give you longer. Until when?",
@@ -122,7 +131,8 @@
    "pose": "neutral",
    "emotion": "think",
    "move": "bounce",
-   "pause": 2.0
+   "pause": 2.0,
+   "photo": "File:Tannenbaum Geschenke und der Mond 2007 by-RaBoe.jpg"
   },
   {
    "say": "Often the end of January! Mostly as a voucher.",
@@ -135,7 +145,8 @@
    },
    "pose": "celebrate",
    "emotion": "happy",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Leipziger Platz 12 Mall of Berlin.jpg"
   },
   {
    "say": "Broken? Then it's the law: two years of warranty.",
@@ -156,7 +167,8 @@
    },
    "pose": "celebrate",
    "emotion": "star",
-   "move": "dance"
+   "move": "dance",
+   "photo": "File:Illuminated Christmas presents at Kamppi shopping centre.jpg"
   },
   {
    "say": "Which gift goes back? Follow Berlin in thirty for free Berlin, every day!",
@@ -174,7 +186,8 @@
     "at": 2.0,
     "pose": "celebrate",
     "emotion": "happy"
-   }
+   },
+   "photo": "File:Weihnachtskitsch am Gendarmenmarkt.jpg"
   }
  ]
 }
