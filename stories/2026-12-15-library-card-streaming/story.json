@@ -145,30 +145,6 @@
    "photo": "File:Bundesarchiv Bild 183-K0118-0301-003, Berlin, Stadtbibliothek, Lesesaal.jpg"
   },
   {
-   "say": "Plus e-books, audiobooks, music and language courses.",
-   "show": "Plus e-books, audiobooks, music and language courses.",
-   "visual": {
-    "type": "list",
-    "kicker": "AND",
-    "items": [
-     "E-BOOKS",
-     "AUDIOBOOKS",
-     "MUSIC",
-     "LANGUAGE COURSES"
-    ],
-    "icons": [
-     "arrow_up",
-     "arrow_up",
-     "music",
-     "people"
-    ]
-   },
-   "pose": "point_up",
-   "emotion": "cool",
-   "move": "peek",
-   "photo": "File:Amerika-Gedenkbibliothek-Bluecherplatz-Berlin-Kreuzberg-Mai-2016.jpg"
-  },
-  {
    "say": "You need an ID and your Anmeldung. Or sign up online.",
    "show": "You need: ID + Anmeldung. Or sign up online.",
    "visual": {
@@ -189,7 +165,7 @@
     "type": "cta",
     "line1": "WHICH ONE",
     "line2": "GOES FIRST?",
-    "bubble": "SAVE THIS!"
+    "verdict": "WORTH IT"
    },
    "pose": "point_down",
    "emotion": "laugh",
@@ -199,7 +175,7 @@
     "pose": "celebrate",
     "emotion": "happy"
    },
-   "photo": "File:Stadtbibliothek, Breite Straße, Berlin (8882491277).jpg"
+   "photo": "File:2020-08-09-Amerika-Gedenkbibliothek-Bluecherplatz-Berlin-Kreuzberg.jpg"
   }
  ]
 }
