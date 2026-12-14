@@ -121,6 +121,10 @@ def check(story_path):
         Wn.append(f"hook opens with a count ('{first}'): list openers held 24-30% at 3 s vs 45-65% for one concrete surprise. "
                   "Lead with the single most surprising item, then reveal the list (\"Berlin's best market costs €0.\")")
     if st.get("scene_style") == "full": G.append("look v5: full-bleed photos + jump cuts")
+    if len(sc) >= 8:   # 71 reels, 3-14 Dec 2026: <=7 scenes broke out 40% of the time, 8 scenes 12%, 9+ 0%
+        Wn.append(f"{len(sc)} scenes: reels with 8+ scenes broke out 0-12% of the time vs ~40% at 6-7. Merge or cut scenes")
+    if re.search(r"(?i)christmas market|weihnachtsmarkt", say0):
+        Wn.append("Christmas-market hook: 0 of 4 market reels broke out (saturated topic). Only with a truly new angle")
     if st.get("hook_style") != "full": Wn.append("hook_style is not 'full' (real footage full-bleed + beat cut on the hook)")
     else:
         if not re.search(r"[.?!…:]\s+\S", say0.strip()) and not sc[0].get("beat"):

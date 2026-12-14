@@ -63,8 +63,17 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
 - **No list openers** (14 Dec 2026 data): "Berlin's ten best Christmas markets" held 23.5% at 3 s (avg watch 3.7 s), "Three Christmas
   markets, one train" 29.7%; one concrete surprise held 45–65% ("Berlin to Paris. No change of train. It's back." 64.7%). Lead with the
   single best item ("Berlin's best Christmas market costs €0."), reveal the list after the beat. The QA warns on count-first hooks.
-- **Post reels at least ~3 h apart.** On 13 Dec three reels went out in the same minute twice: each time one took almost all the views
-  (1,414 vs 131 vs 128; 585 vs 322 vs 136). One or two a day, spaced, gives every reel its own test audience.
+- **Views are all-or-nothing (71 reels, 3–14 Dec 2026):** a reel either stays at ~150 views (only the first test audience) or breaks out
+  to 900–2,300. 22 of 71 broke out (31%). The same ice-rink reel posted twice got 1,734 and 253: there is luck in it, so every reel is
+  a ticket. Breakouts had longer watch time (11.2 s vs 8.6 s median) and more sends/saves; the 3-s hold barely differs (48% vs 45%).
+  Posting several at once did NOT hurt: batches of 6 averaged 764 views per reel vs 502 for single posts. Days with 6+ reels made
+  7–14k views; days with 1 reel made 150–1,500. Fewer reels = fewer breakouts.
+- **What the breakouts share** (breakout rate by hook type): warning / "never" statements 60% (n=5), "Tourists pay X. Locals pay Y." 57%
+  (n=7), plain surprising statements 42%; audience questions 8% (n=13), count/list openers 0% (n=7). Christmas-market reels 0 of 4
+  (saturated topic: every account posts them). Top hooks: "Tourists pay twenty euros for this view. Locals pay zero." · "Warning: at
+  Christmas, Berlin's shops close for four days in a row." · "At four in the morning, Berlin's U-Bahn is still running."
+- **6–7 scenes, not 8–9**: reels with ≤7 scenes broke out 40% of the time, 8 scenes 12%, 9+ 0% (also within 3–6 Dec alone: 44% vs 0%).
+  `rank` countdowns (12% vs 33%) and `map` scenes (20% vs 33%) under-perform; `number` scenes over-perform (36% vs 21%). The QA warns at 8+.
 
 **Look v5 (14 Dec 2026, opt-in: story `"scene_style": "full"`)** — makes the middle of the reel feel like footage, not slides:
 - Scenes 2+ show their photo SHARP and full-bleed (no blurred copy + small card): dark shade only behind the title (top) and captions
@@ -76,7 +85,7 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
 **Keep them watching**
 - Scene 2 opens a loop ("Wait for the three-day market"); story-level `"teaser": {"text","from":1,"to":<scene before the payoff>}`.
 - Best fact last, then an easy question tied to the hook + a follow line WITH a reason ("Follow Berlin in thirty for free Berlin, every day!"): 40k views gave only ~90 follows. Ideally the last line flows back into the first.
-- One idea per scene, a new visual every 2–4 s, 6–9 scenes. Change Bärli's emotion often. `zoom` 0.14–0.18, `dim` 0.32–0.38.
+- One idea per scene, a new visual every 2–4 s, 6–7 scenes (data above: 8+ scenes rarely break out). Change Bärli's emotion often. `zoom` 0.14–0.18, `dim` 0.32–0.38.
 - Length: ~30 s is a guide. German names make lines longer: cut filler words, never a good fact or the payoff.
 - No engagement bait ("comment YES", "tag 3 friends", "send this to…", "share"). Genuine questions are fine.
 
