@@ -1,0 +1,135 @@
+{
+ "story": "stories/2026-12-14-best-xmas-markets/story.json",
+ "variants": [
+  {
+   "id": "01-zubenelgenubi",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "zubenelgenubi",
+   "style": "Voice note from a Berlin local to a friend who just moved here: warm, quick and punchy, dry Berliner humour, a grin in the voice, never like an announcer. Lift the energy on the hook and on number one. Say German names the native German way.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "02-umbriel",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "umbriel",
+   "style": "Voice note from a Berlin local to a friend who just moved here: warm, quick and punchy, dry Berliner humour, a grin in the voice, never like an announcer. Lift the energy on the hook and on number one. Say German names the native German way.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "03-en-gb-advisor-10",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "en-gb-advisor-10",
+   "style": "Voice note from a Berlin local to a friend who just moved here: warm, quick and punchy, dry Berliner humour, a grin in the voice, never like an announcer. Lift the energy on the hook and on number one. Say German names the native German way.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "04-en-us-concierge-4",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "en-us-concierge-4",
+   "style": "Voice note from a Berlin local to a friend who just moved here: warm, quick and punchy, dry Berliner humour, a grin in the voice, never like an announcer. Lift the energy on the hook and on number one. Say German names the native German way.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "05-en-us-podcaster-5",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "en-us-podcaster-5",
+   "style": "Voice note from a Berlin local to a friend who just moved here: warm, quick and punchy, dry Berliner humour, a grin in the voice, never like an announcer. Lift the energy on the hook and on number one. Say German names the native German way.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "06-de-de-podcaster-3",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "de-de-podcaster-3",
+   "style": "Voice note from a Berlin local to a friend who just moved here: warm, quick and punchy, dry Berliner humour, a grin in the voice, never like an announcer. Lift the energy on the hook and on number one. Say German names the native German way.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "07-de-de-training-4",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "de-de-training-4",
+   "style": "Voice note from a Berlin local to a friend who just moved here: warm, quick and punchy, dry Berliner humour, a grin in the voice, never like an announcer. Lift the energy on the hook and on number one. Say German names the native German way.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "08-de-de-csagent-11",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "de-de-csagent-11",
+   "style": "Voice note from a Berlin local to a friend who just moved here: warm, quick and punchy, dry Berliner humour, a grin in the voice, never like an announcer. Lift the energy on the hook and on number one. Say German names the native German way.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "09-algenib",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "algenib",
+   "style": "Voice note from a Berlin local to a friend who just moved here: warm, quick and punchy, dry Berliner humour, a grin in the voice, never like an announcer. Lift the energy on the hook and on number one. Say German names the native German way.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "10-puck",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "puck",
+   "style": "Voice note from a Berlin local to a friend who just moved here: warm, quick and punchy, dry Berliner humour, a grin in the voice, never like an announcer. Lift the energy on the hook and on number one. Say German names the native German way.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  }
+ ]
+}

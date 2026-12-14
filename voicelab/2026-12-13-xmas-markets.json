@@ -1,0 +1,135 @@
+{
+ "story": "stories/2026-12-14-best-xmas-markets/story.json",
+ "variants": [
+  {
+   "id": "01-kokoro-michael-1.2-NOW",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 1.2
+  },
+  {
+   "id": "02-kokoro-michael-1.05",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 1.05
+  },
+  {
+   "id": "03-kokoro-fenrir-1.1",
+   "engine": "kokoro",
+   "voice": "am_fenrir",
+   "speed": 1.1
+  },
+  {
+   "id": "04-kokoro-puck-1.1",
+   "engine": "kokoro",
+   "voice": "am_puck",
+   "speed": 1.1
+  },
+  {
+   "id": "05-kokoro-george-1.1",
+   "engine": "kokoro",
+   "voice": "bm_george",
+   "speed": 1.1
+  },
+  {
+   "id": "10-qwen-ryan",
+   "engine": "qwen",
+   "speaker": "Ryan",
+   "instruct": "Energetic, warm and chatty, like a friend sharing an insider tip in an Instagram reel. Natural rhythm, a smile in the voice, quick but relaxed."
+  },
+  {
+   "id": "11-qwen-aiden",
+   "engine": "qwen",
+   "speaker": "Aiden",
+   "instruct": "Energetic, warm and chatty, like a friend sharing an insider tip in an Instagram reel. Natural rhythm, a smile in the voice, quick but relaxed."
+  },
+  {
+   "id": "20-qwen-barli-designed",
+   "engine": "qwen-design",
+   "design": "Male voice, early thirties, warm and slightly husky baritone. A friendly, slightly cheeky Berlin local who speaks fluent, natural English with a very light German accent. Upbeat social-media storyteller: conversational, lively rhythm, smiling, relaxed natural breaths, never announcer-like."
+  },
+  {
+   "id": "21-qwen-barli-designed-auto",
+   "engine": "qwen-design",
+   "language": "Auto",
+   "ref": "assets/voicelab/_refs/20-qwen-barli-designed.wav"
+  },
+  {
+   "id": "22-qwen-barli-designed-neutral",
+   "engine": "qwen-design",
+   "design": "Male voice, around thirty, warm, bright and clear with a natural American accent. Sounds like a friendly content creator talking to a friend: conversational, playful, lively pitch, relaxed breaths, fast but easy to follow, never like a news announcer."
+  },
+  {
+   "id": "30-chatterbox-turbo-default",
+   "engine": "chatterbox-turbo"
+  },
+  {
+   "id": "31-chatterbox-turbo-barli",
+   "engine": "chatterbox-turbo",
+   "ref": "assets/voicelab/_refs/20-qwen-barli-designed.wav"
+  },
+  {
+   "id": "32-chatterbox-barli-expressive",
+   "engine": "chatterbox",
+   "ref": "assets/voicelab/_refs/20-qwen-barli-designed.wav",
+   "exaggeration": 0.65,
+   "cfg_weight": 0.4
+  },
+  {
+   "id": "40-gemini-puck",
+   "engine": "gemini",
+   "voice": "Puck",
+   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice.",
+   "whole": false
+  },
+  {
+   "id": "41-gemini-fenrir",
+   "engine": "gemini",
+   "voice": "Fenrir",
+   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice.",
+   "whole": false
+  },
+  {
+   "id": "50-gemini-lite-puck-whole",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "Puck",
+   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
+  },
+  {
+   "id": "51-gemini-lite-achird-whole",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "Achird",
+   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
+  },
+  {
+   "id": "52-gemini-lite-zubenelgenubi-whole",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "Zubenelgenubi",
+   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
+  },
+  {
+   "id": "53-gemini-lite-sadachbia-whole",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "Sadachbia",
+   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
+  },
+  {
+   "id": "54-gemini-lite-algenib-whole",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "Algenib",
+   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
+  },
+  {
+   "id": "55-gemini-lite-fenrir-whole",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-lite-tts",
+   "voice": "Fenrir",
+   "style": "Chatty, warm and upbeat, like a friend telling you an insider tip in an Instagram reel. Quick, natural rhythm, a smile in the voice."
+  }
+ ]
+}

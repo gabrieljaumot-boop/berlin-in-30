@@ -1,0 +1,122 @@
+{
+ "story": "stories/2026-12-14-best-xmas-markets/story.json",
+ "variants": [
+  {
+   "id": "01-zubenelgenubi",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "zubenelgenubi",
+   "style": "A friendly Berlin local hosting a top Instagram reel for people from all over the world, many of them still learning English. Crisp, clear pronunciation of every word; natural, warm and confident, a smile in the voice. Punchy energy on the hook and on number one, slightly slower on names and numbers so anyone can follow. Never rushed, never like a news announcer. German place names in German, everything else in clear standard English.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "02-en-us-podcaster-5",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "en-us-podcaster-5",
+   "style": "A friendly Berlin local hosting a top Instagram reel for people from all over the world, many of them still learning English. Crisp, clear pronunciation of every word; natural, warm and confident, a smile in the voice. Punchy energy on the hook and on number one, slightly slower on names and numbers so anyone can follow. Never rushed, never like a news announcer. German place names in German, everything else in clear standard English.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "03-puck",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "puck",
+   "style": "A friendly Berlin local hosting a top Instagram reel for people from all over the world, many of them still learning English. Crisp, clear pronunciation of every word; natural, warm and confident, a smile in the voice. Punchy energy on the hook and on number one, slightly slower on names and numbers so anyone can follow. Never rushed, never like a news announcer. German place names in German, everything else in clear standard English.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "04-algenib",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "algenib",
+   "style": "A friendly Berlin local hosting a top Instagram reel for people from all over the world, many of them still learning English. Crisp, clear pronunciation of every word; natural, warm and confident, a smile in the voice. Punchy energy on the hook and on number one, slightly slower on names and numbers so anyone can follow. Never rushed, never like a news announcer. German place names in German, everything else in clear standard English.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "05-en-us-concierge-4",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "en-us-concierge-4",
+   "style": "A friendly Berlin local hosting a top Instagram reel for people from all over the world, many of them still learning English. Crisp, clear pronunciation of every word; natural, warm and confident, a smile in the voice. Punchy energy on the hook and on number one, slightly slower on names and numbers so anyone can follow. Never rushed, never like a news announcer. German place names in German, everything else in clear standard English.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "06-achird",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "achird",
+   "style": "A friendly Berlin local hosting a top Instagram reel for people from all over the world, many of them still learning English. Crisp, clear pronunciation of every word; natural, warm and confident, a smile in the voice. Punchy energy on the hook and on number one, slightly slower on names and numbers so anyone can follow. Never rushed, never like a news announcer. German place names in German, everything else in clear standard English.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "07-en-us-podcaster-5-brisk",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "en-us-podcaster-5",
+   "style": "A friendly Berlin local hosting a top Instagram reel for people from all over the world, many of them still learning English. Brisk, upbeat pace like a confident creator who knows the viewer might scroll away, but every word crisp and clear. Warm, a smile in the voice, punchy on the hook and on number one, no long gaps between sentences. Never like a news announcer. German place names in German, everything else in clear standard English.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "08-zubenelgenubi-brisk",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "zubenelgenubi",
+   "style": "A friendly Berlin local hosting a top Instagram reel for people from all over the world, many of them still learning English. Brisk, upbeat pace like a confident creator who knows the viewer might scroll away, but every word crisp and clear. Warm, a smile in the voice, punchy on the hook and on number one, no long gaps between sentences. Never like a news announcer. German place names in German, everything else in clear standard English.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  },
+  {
+   "id": "09-algenib-brisk",
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "algenib",
+   "style": "A friendly Berlin local hosting a top Instagram reel for people from all over the world, many of them still learning English. Brisk, upbeat pace like a confident creator who knows the viewer might scroll away, but every word crisp and clear. Warm, a smile in the voice, punchy on the hook and on number one, no long gaps between sentences. Never like a news announcer. German place names in German, everything else in clear standard English.",
+   "scene_overrides": {
+    "7": {
+     "say_tts": "Number one: <short pause> Schloss Charlottenburg. A palace, lit up, free. Until the twenty-seventh."
+    }
+   },
+   "sleep": 21
+  }
+ ]
+}
