@@ -1,0 +1,29 @@
+{
+ "query": "Christmas Garden Berlin",
+ "results": [
+  {
+   "title": "File:Tropenhaus im Christmas Garden Berlin 2024.jpg",
+   "author": "EditEule",
+   "license": "CC0",
+   "ok": true,
+   "w": 1024,
+   "h": 576,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Tropenhaus_im_Christmas_Garden_Berlin_2024.jpg/960px-Tropenhaus_im_Christmas_Garden_Berlin_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tropenhaus_im_Christmas_Garden_Berlin_2024.jpg",
+   "date": "2024-12-20",
+   "index": 1
+  },
+  {
+   "title": "File:Botanischer Garten Berlin kz01.jpg",
+   "author": "Krzysztof Ziarnek, Kenraiz",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 2965,
+   "h": 4448,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Botanischer_Garten_Berlin_kz01.jpg/960px-Botanischer_Garten_Berlin_kz01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Botanischer_Garten_Berlin_kz01.jpg",
+   "date": "2025-11-22",
+   "index": 2
+  }
+ ]
+}
