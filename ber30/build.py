@@ -107,7 +107,7 @@ def main(path, preview_only=False):
     miss = [str(k + 1) for k, s_ in enumerate(story["scenes"]) if not s_.get("photo_path")]
     if miss: print(f"   ! NO REAL PHOTO in scene(s) {', '.join(miss)}: get them via the photo bot (photo-requests/) before delivering")
     print("2/5 voice"); vo = os.path.join(work, "vo.wav")
-    timing = voice.synth(story["scenes"], vo, voice=story.get("voice", "am_michael"), speed=story.get("speed", 1.12), german=story.get("german", []))
+    timing = voice.narrate(story, base, vo)
     T = timing[-1]["end"] + OFFSET + TAIL
     print(f"   length: {T:.1f}s")
     if T > story.get("max_len", MAX_LEN): print(f"   note: {T:.1f}s is long; fine if every scene earns its place, otherwise tighten")

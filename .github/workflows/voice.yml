@@ -1,0 +1,84 @@
+# Voice lab: Hugging Face is blocked from Claude's cloud sessions, so GitHub's runners render the TTS comparisons.
+# Triggered by a push that adds/changes voicelab/*.json. Results are committed back to assets/voicelab/<name>/
+# (one MP3 per variant + per-scene FLACs + meta.json) and scored (SCORES.md: UTMOS naturalness, Whisper WER, pacing).
+name: voice
+on:
+  push:
+    paths: ["voicelab/**.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: voice-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 1          # one at a time: later engines reuse the Bärli reference voice designed by qwen-design
+      matrix:
+        engine: [kokoro, gemini, qwen-design, qwen, chatterbox-turbo, chatterbox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: git pull --rebase || true
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg sox espeak-ng
+      - name: Install engine
+        run: |
+          case "${{ matrix.engine }}" in
+            kokoro) bash setup.sh ;;
+            gemini) pip install -q soundfile scipy numpy pillow ;;
+            qwen*) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+                   pip install -q qwen-tts soundfile scipy pillow numpy ;;
+            chatterbox*) pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+                   pip install -q chatterbox-tts soundfile scipy pillow ;;
+          esac
+      - name: Render
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ matrix.engine }}" = gemini ] && [ -z "$GEMINI_API_KEY" ]; then echo "::warning::no GEMINI_API_KEY secret: gemini skipped"; touch lab.log; exit 0; fi
+          for f in voicelab/*.json; do python -m ber30.voicelab "$f" --engine ${{ matrix.engine }}; done 2>&1 | tee lab.log
+      - name: Commit
+        run: |
+          grep -E '::warning::' lab.log | head -20 || true
+          git config user.name "berlin-in-30 voice bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/voicelab
+          if git diff --cached --quiet; then echo "::warning::nothing new to commit"; exit 0; fi
+          git commit -m "voice bot: ${{ matrix.engine }} takes"
+          ok=0; for i in 1 2 3 4 5; do git pull --rebase && git push && ok=1 && break; sleep 7; done
+          [ "$ok" = 1 ] || { echo "::error::push failed"; exit 1; }
+          echo "::notice::pushed ${{ matrix.engine }} takes"
+  score:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: git pull --rebase || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q faster-whisper librosa soundfile pillow numpy
+      - run: for d in assets/voicelab/*/; do [ "$d" = "assets/voicelab/_refs/" ] || python -m ber30.voicelab --score "$d"; done
+      - name: Commit
+        run: |
+          git config user.name "berlin-in-30 voice bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/voicelab
+          git diff --cached --quiet && exit 0
+          git commit -m "voice bot: scores"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 7; done
+          echo "::notice::$(cat assets/voicelab/*/SCORES.md | tr '\n' ' ' | head -c 1500)"

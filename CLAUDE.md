@@ -2,7 +2,7 @@
 
 Instagram account **Berlin in 30** (owner: Skip). Daily ~30-second Reels in **English** for **young internationals in Berlin**
 (students, Erasmus, expats, remote workers, people who just moved). Presenter: **Bärli**, an animated Berlin bear (brown, red-white scarf, red sneakers).
-Voice: Kokoro `am_michael`. Goal: the best Berlin account on Instagram — videos people watch to the end, rewatch, save and send to friends.
+Voice: Gemini TTS `en-us-podcaster-5` (story `"tts": "barli"`, see **Voice** below). Goal: the best Berlin account on Instagram — videos people watch to the end, rewatch, save and send to friends.
 Sister project of BCN in 30 (same engine, same rules; only the city, mascot and pronunciation change).
 
 ## Daily routine (scheduled run)
@@ -54,6 +54,20 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
 - One idea per scene, a new visual every 2–4 s, 6–9 scenes. Change Bärli's emotion often. `zoom` 0.14–0.18, `dim` 0.32–0.38.
 - Length: ~30 s is a guide. German names make lines longer: cut filler words, never a good fact or the payoff.
 - No engagement bait ("comment YES", "tag 3 friends", "send this to…", "share"). Genuine questions are fine.
+
+**Voice (Gabriel, 14 Dec 2026, after a 3-round voice lab of 40 takes)**: every new story sets `"tts": "barli"` = Google Gemini TTS
+(`gemini-3.8-flash-tts`, voice `en-us-podcaster-5`, style `voice.STYLE_BARLI`: clear + brisk creator, understandable for NON-native speakers, hooky).
+- Needs `GEMINI_API_KEY` (cloud env var, or the repo secret for the voice bot `.github/workflows/voice-bot.yml`, which renders on push).
+  Free tier: 10 takes/day per model, so the whole script is ONE request (`<long pause>` between scenes), cut back into scenes by DTW
+  alignment against a Kokoro guide take; at the daily limit it falls back to Flash-Lite (same voice). Clips are cached in
+  `stories/<dir>/voice/` (commit them): rebuilding without text changes costs nothing. Without key or clips the build falls back to
+  Kokoro and prints `! VOICE`: never deliver such a build.
+- **Write ~70 words for ~35 s**: a natural voice speaks ~2.3 words/s (Kokoro was pushed to 2.85, which sounded robotic). Never time-stretch
+  the voice (quality drops a lot); long in-line pauses are trimmed automatically (`max_gap` 0.3 s).
+- Per-scene `"say_tts"` overrides the spoken text only, for inline Gemini tags: `<short pause>` before a payoff, `<laugh>`, `<sigh>`.
+- Gemini pronounces German names itself (Whisper heard "Schloss Charlottenburg" correctly); `german.py` phonemes only apply to Kokoro.
+- Voice lab for new experiments: `voicelab/<name>.json` + `python -m ber30.voicelab` (workflow `voice.yml` renders Qwen3-TTS / Chatterbox on
+  GitHub runners and scores UTMOS + Whisper WER). Round results live on branch `voice-lab` (assets/voicelab/).
 
 **Pronunciation (Skip's explicit choice)**: German words are pronounced in **real German** inside the English narration.
 Write them in proper German spelling in `say` (Weihnachtsmarkt, Glühwein, Pfand, Anmeldung, Bürgeramt, Kreuzberg, Neukölln, Karl-Marx-Straße…),
@@ -184,5 +198,5 @@ Fewer, better reels. Time goes into polish, not volume. A reel is delivered only
   Skip still pins the comment and does the Story poll himself.
 
 ## Notes
-- Photo credits must stay (on screen + caption). Kokoro voice is Apache-2.0. Music and SFX are synthesized.
+- Photo credits must stay (on screen + caption). Narration: Google Gemini TTS (AI voice; keep `isAiGenerated` true); Kokoro fallback is Apache-2.0. Music and SFX are synthesized.
 - Skip reviews and posts manually from his phone. Never post anything yourself.
