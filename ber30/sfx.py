@@ -94,6 +94,9 @@ def events_for(story, starts, ends):
         if typ == "guess":
             cd = sc.get("pause", 2.0); t_cd = dur - cd; t_rev = dur - 0.55
             ev += [(s + t_cd + j * (t_rev - t_cd) / 3, "tick") for j in range(3)] + [(s + t_rev, "cash"), (s + t_rev + 0.02, "thud")]
+        if typ == "split":
+            ev += [(s + v.get("strike_at", min(1.5, dur * 0.38)), "whoosh"), (s + v.get("reveal_at", min(1.9, dur * 0.48)), "cash"), (s + v.get("reveal_at", min(1.9, dur * 0.48)) + 0.02, "thud")]
+        if typ == "cta" and v.get("verdict"): ev.append((s + v.get("verdict_at", min(1.0, dur * 0.3)) + 0.2, "thud"))
         if typ == "cta": fa = v.get("follow_at", max(1.6, dur - 1.8)); ev += [(s + fa - 0.2, "jingle"), (s + fa + 0.25, "thud"), (s + fa + 0.27, "clack")]
         if sc.get("then"): ev.append((s + sc["then"]["at"], "boing"))
     return sorted(ev)

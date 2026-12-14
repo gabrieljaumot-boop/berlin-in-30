@@ -180,13 +180,29 @@ def cta(img, lt, dur, v, t, inst):
         s = v["line2"].upper(); text(img, s, fit_font(s, ANTON, 140, 980), W / 2, 690, YEL, scale=_pop(lt, 0.15, inst))
     fa = v.get("follow_at", max(1.6, dur - 1.8))
     a = ease_back(prog(lt, 1.0, 0.4)) * (1 - ease_out(prog(lt, fa, 0.2)))   # bubble makes room for the follow pill
+    if v.get("verdict"):                                   # Bärli's verdict: a rubber stamp slams down (recurring payoff ritual)
+        va = v.get("verdict_at", min(1.0, dur * 0.3)); p = prog(lt, va, 0.22)
+        if inst: p = 1.0
+        if p > 0:
+            s = v["verdict"].upper(); col = _col(v, "verdict_color", "green")
+            f = fit_font(s, ANTON, 120, 700); tl = text_layer(s, f, col)
+            bw, bh = tl.width + 110, tl.height + 90
+            lay = Image.new("RGBA", (bw, bh + 56), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+            d.rounded_rectangle((8, 8, bw - 8, bh - 8), radius=28, fill=(12, 18, 40, 150), outline=col + (255,), width=14)
+            d.rounded_rectangle((24, 24, bw - 24, bh - 24), radius=18, outline=col + (150,), width=4)
+            lay.alpha_composite(tl, ((bw - tl.width) // 2, (bh - tl.height) // 2))
+            sub = text_layer("BÄRLI'S VERDICT", font(MONT, 30, "Black"), WHITE, stroke=4, stroke_fill=NAVY)
+            lay.alpha_composite(sub, ((bw - sub.width) // 2, bh - 4))
+            out = ease_out(prog(lt, fa - 0.15, 0.2))           # shrinks away to make room for the follow pill
+            if out < 1: paste(img, lay, W / 2, 935, scale=(2.2 - 1.2 * ease_out(p)) * (1 - 0.6 * out), alpha=min(1.0, p * 1.6) * (1 - out), rot=-8)
+        a = 0
     if a > 0.01 and v.get("bubble"):
         s = v["bubble"].upper(); tl = text_layer(s, fit_font(s, MONT, 46, 700, "Black"), NAVY)
         bw = tl.width + 90
         lay = Image.new("RGBA", (bw, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
         d.rounded_rectangle((0, 0, bw, 200), radius=50, fill=WHITE + (255,)); d.polygon([(120, 195), (200, 195), (110, 258)], fill=WHITE + (255,))
         lay.alpha_composite(tl, ((bw - tl.width) // 2, (200 - tl.height) // 2)); paste(img, lay, W / 2, 950, scale=a)
-    if 1.4 < lt < fa:
+    if 1.4 < lt < fa and not v.get("verdict"):
         text(img, "↓", font(MONT, 120, "Black"), W / 2, 1150 + 18 * math.sin(lt * 7), YEL, alpha=ease_out(prog(lt, 1.4, 0.3)))
     if lt >= fa:
         pill(img, "FOLLOW  BERLIN IN 30", W / 2, 950, RED, WHITE, size=56, scale=ease_back(prog(lt, fa, 0.4)))
