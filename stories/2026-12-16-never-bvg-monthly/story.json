@@ -1,0 +1,156 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "never-bvg-monthly",
+ "topic": "transport",
+ "seed": 1216,
+ "send_to": "flatmate or colleague who still pays for the BVG monthly subscription",
+ "teaser": {
+  "text": "WAIT FOR THE CATCH",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Deutschlandticket",
+  "BVG"
+ ],
+ "pinned_comment": "From 1 January 2027: VBB-Umweltkarte Berlin AB in a subscription €84.30 a month (was €81.30), Deutschlandticket €66.80 (was €63). The Deutschlandticket also covers buses, trams, U-Bahn, S-Bahn and regional trains in all of Germany. The catch: the Umweltkarte is transferable, and you can take one adult and up to three kids (6-14) along for free Mon-Fri from 20:00 and all day at weekends and on holidays. The AB single ticket stays at €4. Cancel a subscription by the 10th of the month for the next month. Which one do you have?",
+ "story_poll": {
+  "q": "Your Berlin ticket?",
+  "a": "Deutschlandticket",
+  "b": "BVG monthly"
+ },
+ "caption": {
+  "text": "Berlin transport: never pay €84.30 for the BVG monthly 🚇💶\n\nFrom 1 January 2027:\n• VBB-Umweltkarte Berlin AB (subscription): €84.30 a month\n• Deutschlandticket: €66.80 a month, and it works in all of Germany (buses, trams, U-Bahn, S-Bahn, regional trains)\n\nThe catch: the Umweltkarte is transferable, and evenings from 20:00 and all weekend you can take one adult (+ up to three kids) along for free.\n\nThe AB single ticket stays at €4. To switch, cancel by the 10th of the month for the next month.\n\nWhich one do you have?\n\nFollow @berlinin30 for money tips, every day.",
+  "hashtags": [
+   "Berlin",
+   "Deutschlandticket",
+   "BVG",
+   "BerlinTransport",
+   "MoneyTips"
+  ],
+  "alt_text": "Animated Berlin bear mascot compares the BVG monthly subscription for Berlin AB at 84.30 euros with the Deutschlandticket at 66.80 euros from January 2027, and explains the catch: the monthly lets you take a friend along in the evenings and at weekends."
+ },
+ "sources": [
+  {
+   "name": "berlin.de – VBB raises ticket prices from 2027 (Umweltkarte AB €81.30 → €84.30, single AB stays €4)",
+   "url": "https://www.berlin.de/en/news/10659631-5559700-vbb-erhoeht-ticketpreise-ab-2027-berlin-.en.html"
+  },
+  {
+   "name": "ZDFheute – Deutschlandticket costs €66.80 from January 2027",
+   "url": "https://www.zdfheute.de/politik/deutschland/deutschlandticket-preis-2027-regionalverkehr-nahverkehr-100.html"
+  },
+  {
+   "name": "VBB – VBB-Umweltkarte (transferable, take 1 adult + up to 3 kids Mon-Fri 20:00-3:00 and all day at weekends)",
+   "url": "https://www.vbb.de/tickets/monatskarten/vbb-umweltkarte/"
+  },
+  {
+   "name": "ADAC – Deutschlandticket 2027 (€66.80, cancel by the 10th)",
+   "url": "https://www.adac.de/news/deutschlandticket/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Never buy the BVG monthly ticket. The Deutschlandticket is cheaper.",
+   "show": "Never buy the BVG monthly ticket. The Deutschlandticket is cheaper.",
+   "visual": {
+    "type": "hook",
+    "sticker": "WARNING",
+    "lines": [
+     "NEVER BUY",
+     "THE BVG MONTHLY"
+    ],
+    "lines2": [
+     "THE D-TICKET",
+     "IS CHEAPER"
+    ],
+    "hot": [
+     "NEVER",
+     "CHEAPER"
+    ]
+   },
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:Berlin Innsbrucker Platz lub 2023-01-25 img04 U-Bahnhof.jpg",
+   "video": "File:Berlin U2 Viadukt zwischen Landwehrkanal und Gleisdreieck.webm",
+   "cut": {
+    "photo": "File:Berlin S-Bahn Bhf Nordbahnhof (S01 0633).jpg"
+   }
+  },
+  {
+   "say": "From January, the Berlin monthly: eighty-four thirty. Deutschlandticket: sixty-six eighty.",
+   "show": "From January: Berlin monthly €84.30. Deutschlandticket €66.80.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "BVG monthly",
+     "place": "Berlin AB only",
+     "price": "€84.30"
+    },
+    "bottom": {
+     "label": "Deutschlandticket",
+     "place": "all of Germany",
+     "price": "€66.80"
+    }
+   },
+   "emotion": "euro",
+   "move": "slide",
+   "photo": "File:U-Bahn Kottbusser Tor - Berlin - panoramio.jpg",
+   "photo2": "File:Berlin S-Bahn Bhf Westend (S41 2535).jpg"
+  },
+  {
+   "say": "That's two hundred and ten euros a year, back in your pocket.",
+   "show": "That's €210 a year, back in your pocket.",
+   "visual": {
+    "type": "number",
+    "label": "YOU SAVE",
+    "value": "€210",
+    "sub": "a year · €17.50 a month"
+   },
+   "emotion": "star",
+   "move": "hop",
+   "photo": "File:Berlin S-Bahn Bhf Ostkreuz (S41 1246).jpg"
+  },
+  {
+   "say": "And it works on regional trains, in all of Germany.",
+   "show": "And it works on regional trains, in all of Germany.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "train",
+    "title": "ALL OF GERMANY",
+    "pill": "BUS · TRAM · U · S · RE"
+   },
+   "emotion": "cool",
+   "move": "peek",
+   "photo": "File:Alexanderplatz Berlin Regional+S-Bahnhof.jpg"
+  },
+  {
+   "say": "The catch: with the monthly, a friend rides free after eight, and all weekend.",
+   "show": "The catch: with the monthly, a friend rides free after 8 pm, and all weekend.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE CATCH",
+    "title": "+1 FRIEND FREE",
+    "sub": "Mon–Fri from 20:00 · weekends all day"
+   },
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Berlin Innsbrucker Platz lub 2023-01-25 img03 U-Bahnhof.jpg"
+  },
+  {
+   "say": "Eighty-four or sixty-six? Follow Berlin in thirty for money tips, every day!",
+   "show": "€84.30 or €66.80? Follow Berlin in 30 for money tips, every day!",
+   "visual": {
+    "type": "cta",
+    "line1": "€84.30",
+    "line2": "OR €66.80?",
+    "verdict": "GO D-TICKET"
+   },
+   "emotion": "wink",
+   "move": "dance",
+   "photo": "File:Berlin Innsbrucker Platz lub 2023-01-25 img04 U-Bahnhof.jpg"
+  }
+ ]
+}
