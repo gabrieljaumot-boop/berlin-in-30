@@ -44,6 +44,8 @@ def check(story_path):
     st = json.load(open(story_path)); sc = st["scenes"]; B, Wn, G = [], [], []   # blockers, warnings, good
     if st.get("date", os.path.basename(os.path.dirname(os.path.abspath(story_path)))[:10]) >= "2026-12-15":   # same defaults as build.py
         st.setdefault("hook_style", "full"); st.setdefault("scene_style", "full"); st.setdefault("loop", True)
+        # Gabriel, 15 Dec 2026: no sudden zooms (no jump cuts, no hook snap-in, no punch-ins on beats); scene transitions stay
+        st.setdefault("jumps", False); st.setdefault("snap", False); st.setdefault("punches", False)
     work = os.path.join(os.path.dirname(os.path.abspath(story_path)), "work", "timing.json")
     timing = json.load(open(work)) if os.path.exists(work) else None
     try:
@@ -124,7 +126,7 @@ def check(story_path):
     if re.match(r"(?i)^(berlin's\s+)?(the\s+)?(top\s+)?(two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(best\s+)?\w+", first.strip()):
         Wn.append(f"hook opens with a count ('{first}'): list openers held 24-30% at 3 s vs 45-65% for one concrete surprise. "
                   "Lead with the single most surprising item, then reveal the list (\"Berlin's best market costs €0.\")")
-    if st.get("scene_style") == "full": G.append("look v5: full-bleed photos + jump cuts")
+    if st.get("scene_style") == "full": G.append("look v5: full-bleed photos" + (" + jump cuts" if st.get("jumps") else ""))
     if len(sc) >= 8:   # 71 reels, 3-14 Dec 2026: <=7 scenes broke out 40% of the time, 8 scenes 12%, 9+ 0%
         Wn.append(f"{len(sc)} scenes: reels with 8+ scenes broke out 0-12% of the time vs ~40% at 6-7. Merge or cut scenes")
     if re.search(r"(?i)christmas market|weihnachtsmarkt", say0):

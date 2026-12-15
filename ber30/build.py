@@ -110,6 +110,8 @@ def main(path, preview_only=False):
     story.setdefault("date", os.path.basename(base)[:10])
     if story["date"] >= "2026-12-15":            # Gabriel merged the v4 hook + v5 look on 14 Dec 2026: default for every new reel
         story.setdefault("hook_style", "full"); story.setdefault("scene_style", "full"); story.setdefault("loop", True)
+        # Gabriel, 15 Dec 2026: no sudden zooms (no jump cuts, no hook snap-in, no punch-ins on beats); scene transitions stay
+        story.setdefault("jumps", False); story.setdefault("snap", False); story.setdefault("punches", False)
     root_ = os.path.dirname(base)
     story.setdefault("accent_idx", sum(1 for d in os.listdir(root_) if d < os.path.basename(base) and os.path.isdir(os.path.join(root_, d))))
     if "cover" not in story:   # rotate cover layouts so neighbouring reels in the grid never look the same
