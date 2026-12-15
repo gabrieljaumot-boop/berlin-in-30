@@ -1,0 +1,29 @@
+{
+ "query": "Schlosskeller Berlin",
+ "results": [
+  {
+   "title": "File:Schlosskeller Berliner Stadtschloss.jpg",
+   "author": "P A",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 3024,
+   "h": 4032,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Schlosskeller_Berliner_Stadtschloss.jpg/960px-Schlosskeller_Berliner_Stadtschloss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Schlosskeller_Berliner_Stadtschloss.jpg",
+   "date": "2021-07-28",
+   "index": 1
+  },
+  {
+   "title": "File:Gründungspfähle des Berliner Stadtschlosses.jpg",
+   "author": "P A",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 3024,
+   "h": 4032,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Gr%C3%BCndungspf%C3%A4hle_des_Berliner_Stadtschlosses.jpg/960px-Gr%C3%BCndungspf%C3%A4hle_des_Berliner_Stadtschlosses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gr%C3%BCndungspf%C3%A4hle_des_Berliner_Stadtschlosses.jpg",
+   "date": "2021-07-28",
+   "index": 2
+  }
+ ]
+}
