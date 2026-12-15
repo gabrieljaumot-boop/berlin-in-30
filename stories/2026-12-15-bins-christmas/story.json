@@ -43,11 +43,11 @@
  ],
  "scenes": [
   {
-   "say": "Christmas week: bins come a day early. Monday's come the Saturday before Christmas!",
-   "show": "Christmas week: bins come a day early. Monday's come the Saturday before Christmas!",
+   "say": "Bins come a day early. Monday's come the Saturday before Christmas!",
+   "show": "Bins come a day early. Monday's come the Saturday before Christmas!",
    "visual": {
     "type": "hook",
-    "sticker": "WARNING",
+    "sticker": "CHRISTMAS WEEK",
     "lines": [
      "YOUR BINS",
      "COME EARLY"
