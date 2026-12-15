@@ -7,61 +7,142 @@
  "series": "TOURIST vs LOCAL",
  "seed": 1812,
  "send_to": "friend who says museums in Berlin are too expensive",
- "teaser": {"text": "WAIT FOR THE CELLAR", "from": 1, "to": 2},
- "german": ["Humboldt Forum", "Schlosskeller"],
+ "teaser": {
+  "text": "WAIT FOR THE CELLAR",
+  "from": 1,
+  "to": 2
+ },
+ "german": [
+  "Humboldt Forum",
+  "Schlosskeller"
+ ],
  "pinned_comment": "Free at the Humboldt Forum (no ticket): Castle Cellar (Schlosskeller), Sculpture Hall, Humboldt Laboratory, 'Impressions. The Humboldt Brothers' and the Video Panorama. The paid exhibitions: day ticket €14 (reduced €7), two days €18; free for everyone up to 19. Open Wed-Mon 10:30-18:30, closed Tuesdays. Christmas: closed 24 Dec and Tue 29 Dec, open 25-26 Dec, 31 Dec until 16:00. Which free room would you see first?",
- "story_poll": {"q": "Been inside the Humboldt Forum?", "a": "Yes", "b": "Not yet"},
+ "story_poll": {
+  "q": "Been inside the Humboldt Forum?",
+  "a": "Yes",
+  "b": "Not yet"
+ },
  "caption": {
-  "text": "Humboldt Forum: €14 for the exhibitions… but 5 spaces inside are free 🏛️\n\nFree, no ticket needed:\n• Castle Cellar (Schlosskeller): remains of the old Berlin Palace\n• Sculpture Hall: original figures from the palace façade\n• Humboldt Laboratory\n• Impressions. The Humboldt Brothers\n• Video Panorama\n\nPaid exhibitions: day ticket €14 (reduced €7), free up to age 19.\nOpen Wed-Mon 10:30-18:30, closed Tuesdays. Closed 24 Dec and Tue 29 Dec; 31 Dec until 16:00.\n\nWhich free room would you see first?\n\nFollow @berlinin30 for free Berlin, every day.",
-  "hashtags": ["Berlin", "HumboldtForum", "FreeBerlin", "BerlinMuseum", "LivingInBerlin"],
+  "text": "Berlin's Humboldt Forum: €14 for the exhibitions… but 5 spaces inside are free 🏛️\n\nFree, no ticket needed:\n• Castle Cellar (Schlosskeller): remains of the old Berlin Palace\n• Sculpture Hall: original figures from the palace façade\n• Humboldt Laboratory\n• Impressions. The Humboldt Brothers\n• Video Panorama\n\nPaid exhibitions: day ticket €14 (reduced €7), free up to age 19.\nOpen Wed-Mon 10:30-18:30, closed Tuesdays. Closed 24 Dec and Tue 29 Dec; 31 Dec until 16:00.\n\nWhich free room would you see first?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "HumboldtForum",
+   "FreeBerlin",
+   "BerlinMuseum",
+   "LivingInBerlin"
+  ],
   "alt_text": "Animated Berlin bear mascot compares the Humboldt Forum day ticket at 14 euros with five free spaces inside: the castle cellar with remains of the old palace, the sculpture hall, the Humboldt Laboratory, an exhibition on the Humboldt brothers and a video panorama."
  },
  "sources": [
-  {"name": "Humboldt Forum – Admission (prices, free areas, free up to 19)", "url": "https://www.humboldtforum.org/en/visit/admission"},
-  {"name": "Humboldt Forum – Practical info (opening hours, Christmas 2026 hours)", "url": "https://www.humboldtforum.org/en/visit/"}
+  {
+   "name": "Humboldt Forum – Admission (prices, free areas, free up to 19)",
+   "url": "https://www.humboldtforum.org/en/visit/admission"
+  },
+  {
+   "name": "Humboldt Forum – Practical info (opening hours, Christmas 2026 hours)",
+   "url": "https://www.humboldtforum.org/en/visit/"
+  }
  ],
  "scenes": [
   {
    "say": "Tourists pay fourteen euros at the Humboldt Forum. Locals pay zero.",
    "show": "Tourists pay €14 at the Humboldt Forum. Locals pay €0.",
-   "visual": {"type": "hook", "sticker": "TOURIST vs LOCAL", "lines": ["€14", "TO GET IN?"], "lines2": ["LOCALS", "PAY €0"], "hot": ["€14", "€0"]},
-   "emotion": "euro", "move": "shake", "jump": true,
-   "photo": "PHOTO_HOOK", "cut": {"photo": "PHOTO_CUT"}
+   "visual": {
+    "type": "hook",
+    "sticker": "TOURIST vs LOCAL",
+    "lines": [
+     "€14",
+     "TO GET IN?"
+    ],
+    "lines2": [
+     "LOCALS",
+     "PAY €0"
+    ],
+    "hot": [
+     "€14",
+     "€0"
+    ]
+   },
+   "emotion": "euro",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:Humboldt Forum and Berlin Cathedral June 2023 01.jpg",
+   "cut": {
+    "photo": "File:Humboldt Forum Foyer-002.jpg"
+   }
   },
   {
    "say": "Tourist: fourteen euros for the exhibitions. Local: zero, for five free spaces.",
    "show": "Tourist: €14 for the exhibitions. Local: €0 for 5 free spaces.",
-   "visual": {"type": "split", "top": {"label": "Tourist", "place": "day ticket", "price": "€14"}, "bottom": {"label": "Local", "place": "5 free spaces", "price": "€0"}},
-   "emotion": "cool", "move": "slide",
-   "photo": "PHOTO_2", "photo2": "PHOTO_3"
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "Tourist",
+     "place": "day ticket",
+     "price": "€14"
+    },
+    "bottom": {
+     "label": "Local",
+     "place": "5 free spaces",
+     "price": "€0"
+    }
+   },
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:At Berlin 2024 240.jpg",
+   "photo2": "File:Humboldt Forum, Innenhof (3).jpg"
   },
   {
    "say": "Go down to the castle cellar: the real remains of the old palace. Free.",
    "show": "Down to the castle cellar: the real remains of the old palace. Free.",
-   "visual": {"type": "headline", "kicker": "FREE · NO TICKET", "title": "CASTLE CELLAR", "sub": "remains of the old palace"},
-   "emotion": "star", "move": "peek",
-   "photo": "PHOTO_4"
+   "visual": {
+    "type": "headline",
+    "kicker": "FREE · NO TICKET",
+    "title": "CASTLE CELLAR",
+    "sub": "remains of the old palace"
+   },
+   "emotion": "star",
+   "move": "peek",
+   "photo": "File:2022-02-23 Berlin, Humboldt Forum, 07.jpg"
   },
   {
    "say": "The Sculpture Hall: original figures from the palace front. Also free.",
    "show": "The Sculpture Hall: original figures from the palace front. Also free.",
-   "visual": {"type": "number", "label": "SCULPTURE HALL", "value": "€0", "sub": "+ Humboldt Lab · Video Panorama"},
-   "emotion": "happy", "move": "hop",
-   "photo": "PHOTO_5"
+   "visual": {
+    "type": "number",
+    "label": "SCULPTURE HALL",
+    "value": "€0",
+    "sub": "+ Humboldt Lab · Video Panorama"
+   },
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Humboldt Forum Skulpturensaal.jpg"
   },
   {
-   "say": "And under nineteen? Every exhibition is free. Just skip Tuesdays: it's closed.",
-   "show": "Under 19? Every exhibition is free. Skip Tuesdays: closed.",
-   "visual": {"type": "number", "label": "UNDER 19", "value": "ALL FREE", "sub": "closed Tuesdays + 24 Dec"},
-   "emotion": "wink", "move": "bounce",
-   "photo": "PHOTO_6"
+   "say": "And under nineteen? Every exhibition is free. Closed on Tuesdays and on Christmas Eve.",
+   "show": "Under 19? Every exhibition is free. Closed on Tuesdays and on Christmas Eve.",
+   "visual": {
+    "type": "number",
+    "label": "UNDER 19",
+    "value": "ALL FREE",
+    "sub": "closed Tuesdays + 24 Dec"
+   },
+   "emotion": "wink",
+   "move": "bounce",
+   "photo": "File:Humboldt Forum Foyer-006.jpg"
   },
   {
    "say": "Fourteen euros or zero? Follow Berlin in thirty for free Berlin, every day!",
    "show": "€14 or €0? Follow Berlin in 30 for free Berlin, every day!",
-   "visual": {"type": "cta", "line1": "€14", "line2": "OR €0?", "verdict": "GO FOR €0"},
-   "emotion": "laugh", "move": "dance",
-   "photo": "PHOTO_HOOK"
+   "visual": {
+    "type": "cta",
+    "line1": "€14",
+    "line2": "OR €0?",
+    "verdict": "GO FOR €0"
+   },
+   "emotion": "laugh",
+   "move": "dance",
+   "photo": "File:Humboldt Forum and Berlin Cathedral June 2023 01.jpg"
   }
  ]
 }

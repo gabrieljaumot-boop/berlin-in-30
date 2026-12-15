@@ -64,9 +64,9 @@
    "emotion": "shock",
    "move": "shake",
    "jump": true,
-   "photo": "PHOTO_HOOK",
+   "photo": "File:Mülltonnen Berlin-Pankow 2013 (Alter Fritz) 07.JPG",
    "cut": {
-    "photo": "PHOTO_CUT"
+    "photo": "File:CSD 2008 Berlin (12).JPG"
    }
   },
   {
@@ -80,7 +80,7 @@
    },
    "emotion": "worried",
    "move": "slide",
-   "photo": "PHOTO_2"
+   "photo": "File:Mülltonnen Berlin-Pankow 2013 (Alter Fritz) 12.JPG"
   },
   {
    "say": "Tuesday to Friday of Christmas week: every pickup moves one day earlier.",
@@ -93,7 +93,7 @@
    },
    "emotion": "think",
    "move": "peek",
-   "photo": "PHOTO_3"
+   "photo": "File:Mülltonnen Berlin-Pankow 2013 (Alter Fritz) 14.JPG"
   },
   {
    "say": "And the New Year's Day pickup? Saturday, the second of January.",
@@ -106,7 +106,7 @@
    },
    "emotion": "happy",
    "move": "hop",
-   "photo": "PHOTO_4"
+   "photo": "File:BSR Mülleimer Du bist voll in Ordnung (S07 2100).jpg"
   },
   {
    "say": "Recycling centres close on five days, from Christmas Eve to New Year's Day.",
@@ -119,7 +119,7 @@
    },
    "emotion": "sad",
    "move": "bounce",
-   "photo": "PHOTO_5"
+   "photo": "File:BSR Recyclinghof Behmstraße am Gründonnerstag 2020 12 33 46 825000.jpeg"
   },
   {
    "say": "Bins out early this Christmas? Follow Berlin in thirty for Berlin tips, every day!",
@@ -132,7 +132,7 @@
    },
    "emotion": "wink",
    "move": "dance",
-   "photo": "PHOTO_HOOK"
+   "photo": "File:Mülltonnen Berlin-Pankow 2013 (Alter Fritz) 07.JPG"
   }
  ]
 }
