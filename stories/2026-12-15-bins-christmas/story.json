@@ -1,0 +1,66 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "bins-christmas",
+ "topic": "rules",
+ "seed": 1530,
+ "send_to": "flatmate whose turn it is to take the bins out",
+ "teaser": {"text": "WAIT FOR NEW YEAR", "from": 1, "to": 2},
+ "german": ["BSR"],
+ "pinned_comment": "BSR collection dates over Christmas 2026: Mon 21 Dec → Sat 19 Dec · Tue 22 → Mon 21 · Wed 23 → Tue 22 · Thu 24 → Wed 23 · Fri 25 → Thu 24 Dec. 28-31 Dec as usual. The Fri 1 Jan collection moves to Sat 2 Jan, normal again from Mon 4 Jan. BSR recycling centres are closed on 24, 25, 26 and 31 Dec and 1 Jan. Yellow/orange bins and private collectors can have their own dates: check your provider. Christmas tree pick-up: 9-23 January 2027, dates by area on bsr.de. Who takes the bins out in your flat?",
+ "story_poll": {"q": "Who takes the bins out?", "a": "Me, always", "b": "My flatmate"},
+ "caption": {
+  "text": "Berlin bins at Christmas: everything comes one day early 🗑️🎄\n\nBSR collection, Christmas week 2026:\n• Mon 21 Dec → Sat 19 Dec\n• Tue 22 → Mon 21 Dec\n• Wed 23 → Tue 22 Dec\n• Thu 24 → Wed 23 Dec\n• Fri 25 → Thu 24 Dec\n• 28-31 Dec: as usual\n• Fri 1 Jan → Sat 2 Jan\n\nBSR recycling centres are closed on 24, 25, 26 and 31 December and 1 January.\n\nYellow/orange bins and private collectors can have their own dates: check your provider.\n\nWho takes the bins out in your flat?\n\nFollow @berlinin30 for Berlin tips, every day.",
+  "hashtags": ["Berlin", "BSR", "BerlinTips", "ChristmasInBerlin", "LivingInBerlin"],
+  "alt_text": "Animated Berlin bear mascot warns that in Christmas week 2026 Berlin's BSR bin collections come one day early: Monday's collection on Saturday 19 December, New Year's Day collection on Saturday 2 January, and recycling centres closed on five holidays."
+ },
+ "sources": [
+  {"name": "Berliner Zeitung – Müllabfuhr Berlin: Abholtermine zu Weihnachten 2026 (shifts 19-24 Dec, 2 Jan, recycling centres closed)", "url": "https://www.berliner-zeitung.de/article/muellabfuhr-berlin-abholtermine-zu-weihnachten-2026-10693202"},
+  {"name": "berlinecho – Müllabfuhr Weihnachten und Silvester Berlin 2026/27 (shifts, recycling centres, tree pick-up 9-23 Jan 2027)", "url": "https://berlinecho.de/muellabfuhr-weihnachten-silvester-berlin/"}
+ ],
+ "scenes": [
+  {
+   "say": "Christmas week: your bins get emptied one day early. Monday's come on Saturday!",
+   "show": "Christmas week: your bins get emptied one day early. Monday's come on Saturday!",
+   "visual": {"type": "hook", "sticker": "WARNING", "lines": ["YOUR BINS", "COME EARLY"], "lines2": ["MONDAY'S", "ON SATURDAY"], "hot": ["EARLY", "SATURDAY"]},
+   "emotion": "shock", "move": "shake", "jump": true,
+   "photo": "PHOTO_HOOK", "cut": {"photo": "PHOTO_CUT"}
+  },
+  {
+   "say": "Monday, the twenty-first of December? Emptied on Saturday, the nineteenth.",
+   "show": "Monday, 21 December? Emptied on Saturday, 19 December.",
+   "visual": {"type": "headline", "kicker": "BSR · CHRISTMAS WEEK", "title": "MON 21 → SAT 19", "sub": "December"},
+   "emotion": "worried", "move": "slide",
+   "photo": "PHOTO_2"
+  },
+  {
+   "say": "Tuesday to Friday of Christmas week: every pickup moves one day earlier.",
+   "show": "Tuesday to Friday of Christmas week: every pickup moves one day earlier.",
+   "visual": {"type": "number", "label": "TUE – FRI", "value": "−1 DAY", "sub": "22→21 · 23→22 · 24→23 · 25→24 Dec"},
+   "emotion": "think", "move": "peek",
+   "photo": "PHOTO_3"
+  },
+  {
+   "say": "And the New Year's Day pickup? Saturday, the second of January.",
+   "show": "And the New Year's Day pickup? Saturday, 2 January.",
+   "visual": {"type": "number", "label": "1 JAN PICKUP", "value": "SAT 2 JAN", "sub": "normal again from Mon 4 Jan"},
+   "emotion": "happy", "move": "hop",
+   "photo": "PHOTO_4"
+  },
+  {
+   "say": "Recycling centres close on five days, from Christmas Eve to New Year's Day.",
+   "show": "Recycling centres close on 5 days: 24, 25, 26, 31 Dec and 1 Jan.",
+   "visual": {"type": "icon_text", "icon": "alert", "title": "RECYCLING CENTRES", "pill": "CLOSED 24–26 + 31 DEC, 1 JAN"},
+   "emotion": "sad", "move": "bounce",
+   "photo": "PHOTO_5"
+  },
+  {
+   "say": "Bins out early this Christmas? Follow Berlin in thirty for Berlin tips, every day!",
+   "show": "Bins out early this Christmas? Follow Berlin in 30 for Berlin tips, every day!",
+   "visual": {"type": "cta", "line1": "BINS OUT", "line2": "ONE DAY EARLY?", "verdict": "PLAN AHEAD"},
+   "emotion": "wink", "move": "dance",
+   "photo": "PHOTO_HOOK"
+  }
+ ]
+}
