@@ -1,0 +1,66 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "shopping-sunday",
+ "topic": "money",
+ "seed": 1520,
+ "send_to": "flatmate who still has no Christmas presents",
+ "teaser": {"text": "WAIT FOR CHRISTMAS EVE", "from": 1, "to": 2},
+ "german": ["Heiligabend"],
+ "pinned_comment": "Berlin shopping Sunday: Sunday 20 December 2026, shops may open 13:00-20:00 (one of the Senate's fixed Sunday openings, for the Christmas markets). Many shopping centres open 13:00-18:00, some until 19:00, and single shops can stay closed: check yours. Then: Thursday 24 December (Heiligabend) shops close at 14:00, Friday 25 and Saturday 26 December are public holidays, Sunday 27 is a Sunday. Next normal shopping day: Monday 28 December. Ready or still searching?",
+ "story_poll": {"q": "Christmas presents?", "a": "All done", "b": "Sunday it is"},
+ "caption": {
+  "text": "Berlin shops are open this Sunday, 20 December 🛍️🎄\n\nSunday 20 December: shops may open 13:00-20:00. Many malls open 13:00-18:00, some until 19:00. Not every shop opens: check yours first.\n\nAfter that:\n• Thursday 24 December: shops close at 14:00\n• 25 + 26 December: public holidays, closed\n• Sunday 27 December: closed\n• Next normal shopping day: Monday 28 December\n\nReady or still searching?\n\nFollow @berlinin30 for Berlin tips, every day.",
+  "hashtags": ["Berlin", "BerlinShopping", "ChristmasInBerlin", "Weihnachten", "BerlinTips"],
+  "alt_text": "Animated Berlin bear mascot explains that Berlin's shops may open on Sunday 20 December from 1 to 8 pm, that shops close at 2 pm on Christmas Eve and stay closed from 25 to 27 December."
+ },
+ "sources": [
+  {"name": "berlin.de – Verkaufsoffene Sonntage in Berlin 2026 (6 + 20 December, 13:00-20:00; malls often 13:00-18:00)", "url": "https://www.berlin.de/en/shopping/1784369-2947095-verkaufsoffene-sonntage-in-berlin.en.html"},
+  {"name": "Berliner Kurier – Verkaufsoffene Sonntage im Advent 2026", "url": "https://www.berliner-kurier.de/article/verkaufsoffene-sonntage-berlin-advent-2026-10586277"}
+ ],
+ "scenes": [
+  {
+   "say": "This Sunday, Berlin's shops are open. Last chance before Christmas.",
+   "show": "This Sunday, Berlin's shops are open. Last chance before Christmas.",
+   "visual": {"type": "hook", "sticker": "WARNING", "lines": ["SHOPS OPEN", "THIS SUNDAY"], "lines2": ["LAST CHANCE", "BEFORE XMAS"], "hot": ["SUNDAY", "LAST"]},
+   "emotion": "shock", "move": "shake", "jump": true,
+   "photo": "PHOTO_HOOK", "cut": {"photo": "PHOTO_CUT"}
+  },
+  {
+   "say": "Sunday, the twentieth of December. Shops may open from one to eight.",
+   "show": "Sunday, 20 December. Shops may open from 1 to 8 pm.",
+   "visual": {"type": "headline", "kicker": "SHOPPING SUNDAY", "title": "SUN 20 DEC", "sub": "shops may open 13:00–20:00"},
+   "emotion": "happy", "move": "slide",
+   "photo": "PHOTO_2"
+  },
+  {
+   "say": "Most malls: one to six. So check your shop first.",
+   "show": "Most malls: 1 to 6 pm. Check your shop first.",
+   "visual": {"type": "number", "label": "MOST MALLS", "value": "13–18", "sub": "some until 19:00 · check first"},
+   "emotion": "think", "move": "peek",
+   "photo": "PHOTO_3"
+  },
+  {
+   "say": "Then on Thursday, the twenty-fourth, shops close at two.",
+   "show": "Then on Thursday, 24 December, shops close at 2 pm.",
+   "visual": {"type": "number", "label": "THU 24 DEC · HEILIGABEND", "value": "14:00", "sub": "shops close"},
+   "emotion": "worried", "move": "bounce",
+   "photo": "PHOTO_4"
+  },
+  {
+   "say": "And from Friday to Sunday, everything stays closed.",
+   "show": "And from Friday to Sunday, everything stays closed.",
+   "visual": {"type": "headline", "kicker": "25 – 27 DEC", "title": "CLOSED", "sub": "next shopping day: Mon 28 Dec"},
+   "emotion": "sad", "move": "hop",
+   "photo": "PHOTO_5"
+  },
+  {
+   "say": "Sunday, or never? Follow Berlin in thirty for Berlin tips, every day!",
+   "show": "Sunday, or never? Follow Berlin in 30 for Berlin tips, every day!",
+   "visual": {"type": "cta", "line1": "SUNDAY", "line2": "OR NEVER?", "verdict": "GO SUNDAY"},
+   "emotion": "wink", "move": "dance",
+   "photo": "PHOTO_HOOK"
+  }
+ ]
+}
