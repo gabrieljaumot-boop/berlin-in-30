@@ -364,6 +364,7 @@ class Renderer:
         self.punches = [t0 for t0, n in events_for(story, self.starts, self.ends) if n in ("pop", "thud", "cash")]
         if self.hook_full and s0.get("_beat") is not None: self.punches.append(s0["_beat"])
         self.punches += [self.starts[k_] + sc_["_jump"] for k_, sc_ in enumerate(story["scenes"]) if sc_.get("_jump") is not None]
+        if not story.get("punches", True): self.punches = []   # "punches": false = no camera punch-in on beats/pops
         self.mascot = Mascot(story, self.starts, self.ends, vo_path)
         self.tcol, _ = brand.topic(story)
         v0 = story["scenes"][0]["visual"]; v0.setdefault("_topic", story.get("topic", "news"))

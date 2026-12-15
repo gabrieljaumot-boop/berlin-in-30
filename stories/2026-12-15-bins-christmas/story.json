@@ -134,5 +134,8 @@
    "move": "dance",
    "photo": "File:Mülltonnen Berlin-Pankow 2013 (Alter Fritz) 07.JPG"
   }
- ]
+ ],
+ "jumps": false,
+ "snap": false,
+ "punches": false
 }
