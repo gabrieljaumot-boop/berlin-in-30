@@ -88,6 +88,10 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
 The tourist price appears, a red strike crosses it (`strike_at`), VS badge on the seam, then the local price pops (`reveal_at`).
 Say both prices in that scene's line ("Tourist: thirteen ninety. Local: zero."). `focus` / `focus2` move the crops sideways.
 
+**No sudden zooms (Gabriel, 15 Dec 2026)**: he dislikes the jump-cut re-frames, the hook snap-in and the punch-ins on beats.
+For stories dated 2026-12-15 or later the build sets `"jumps": false`, `"snap": false`, `"punches": false` by default (the scene
+transition and the slow push-in stay). Don't switch them back on unless Gabriel asks.
+
 **Format v6 (14 Dec 2026, on by default for stories dated 2026-12-15 or later)**: `hook_style`, `scene_style` = "full" and `loop` = true
 are set automatically (build + QA); set them to something else in story.json only for a reason.
 - **Loop ending**: the last 0.4 s melt into frame 0, so Instagram's replay looks like one continuous video (rewatches = watch time).
