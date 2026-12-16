@@ -1,0 +1,74 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "voucher-deadline",
+ "topic": "money",
+ "seed": 1616,
+ "send_to": "friend who got a gift voucher for their birthday in 2023 and never used it",
+ "teaser": {"text": "WAIT FOR THE START DATE", "from": 1, "to": 1},
+ "german": ["Gutschein"],
+ "pinned_comment": "The rule (German Civil Code, 3-year limitation): a gift voucher WITHOUT an end date can be used for 3 years, counted from 31 December of the year it was bought. Bought any time in 2023 → last day Thursday 31 December 2026. Bought in 2024 → 31 Dec 2027. A voucher with a printed date: courts have ruled a 1-year limit too short (OLG München), then the 3 years apply. No right to cash instead, but you can usually spend part of it and keep the rest. Vouchers for one specific event (a show, a concert) can be tied to that event. What's the oldest voucher in your drawer?",
+ "story_poll": {"q": "Got an unused gift voucher?", "a": "Yes, somewhere", "b": "No, I spent it"},
+ "caption": {
+  "text": "Berlin money warning: gift vouchers from 2023 expire on 31 December 🎁⏰\n\nIn Germany, a voucher with no end date lasts 3 years. But the clock starts on 31 December of the year it was bought.\n\n• Bought in 2023 → last day Thursday 31 Dec 2026\n• Bought in 2024 → 31 Dec 2027\n• Only 1 year in the small print? Courts have called that too short\n• No right to cash instead: spend it\n\nCheck your drawer before New Year's Eve.\n\nFollow @berlinin30 for Berlin money tips, every day.",
+  "hashtags": ["Berlin", "Gutschein", "BerlinTips", "MoneyTips", "LivingInBerlin"],
+  "alt_text": "Animated Berlin bear mascot warns that gift vouchers bought in 2023 expire on 31 December 2026 in Germany: vouchers without a date last three years from the end of the year of purchase, one-year limits are often too short, and shops don't have to pay out cash."
+ },
+ "sources": [
+  {"name": "Verbraucherzentrale – Gutscheine als Geschenk: So lange sind sie gültig (3 years from end of purchase year, 1 year too short, no cash)", "url": "https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/gutscheine-als-geschenk-so-lange-sind-sie-gueltig-13861"},
+  {"name": "echo24 – Gutschein mit Haken: wer ihn 2023 bekommen hat, muss ihn bis Silvester einlösen", "url": "https://www.echo24.de/welt/gutschein-mit-haken-wer-ihn-2023-bekommen-hat-muss-ihn-bis-silvester-einloesen-zr-94620918.html"}
+ ],
+ "scenes": [
+  {
+   "say": "Warning: gift vouchers from twenty twenty-three expire this New Year's Eve. Check your drawer.",
+   "show": "Warning: gift vouchers from 2023 expire this New Year's Eve. Check your drawer.",
+   "visual": {"type": "hook", "sticker": "MONEY WARNING", "lines": ["VOUCHER", "FROM 2023?"], "lines2": ["GONE ON", "31 DEC"], "hot": ["2023?", "31 DEC"]},
+   "emotion": "shock", "move": "shake", "jump": true,
+   "photo": "File:Berlin The Playce lub 2025-11-26 img01 Interior.jpg",
+   "cut": {"photo": "File:Gift card assortment.jpg"}
+  },
+  {
+   "say": "No date on it? In Germany, a voucher lasts three years.",
+   "show": "No date on it? In Germany, a voucher lasts 3 years.",
+   "visual": {"type": "number", "label": "NO DATE ON IT?", "value": "3 YEARS", "sub": "German law"},
+   "emotion": "think", "move": "peek",
+   "photo": "File:Gift-present-christmas-xmas (24217172092).jpg"
+  },
+  {
+   "say": "But the clock starts on thirty-one December of the year you got it.",
+   "show": "But the clock starts on 31 December of the year you got it.",
+   "visual": {"type": "headline", "kicker": "THE CLOCK STARTS", "title": "31 DECEMBER", "sub": "of the year you got it"},
+   "emotion": "worried", "move": "slide",
+   "photo": "File:KaDeWe Rolltreppe-001.jpg"
+  },
+  {
+   "say": "So vouchers from twenty twenty-three end on Thursday, thirty-one December.",
+   "show": "So vouchers from 2023 end on Thursday, 31 December.",
+   "visual": {"type": "number", "label": "BOUGHT IN 2023", "value": "THU 31 DEC", "sub": "last day to spend it"},
+   "emotion": "euro", "move": "hop",
+   "photo": "File:Berlin The Playce lub 2025-11-26 img02 Interior.jpg"
+  },
+  {
+   "say": "Only one year in the small print? Courts have called that too short.",
+   "show": "Only 1 year in the small print? Courts have called that too short.",
+   "visual": {"type": "headline", "kicker": "SMALL PRINT", "title": "1 YEAR? TOO SHORT", "sub": "then the 3 years apply"},
+   "emotion": "cool", "move": "bounce",
+   "photo": "File:Deutsche Bahn - Gutschein aus Fahrgastrechte 2013.jpg"
+  },
+  {
+   "say": "And shops don't have to give you cash for it. So spend it!",
+   "show": "And shops don't have to give you cash for it. So spend it!",
+   "visual": {"type": "icon_text", "icon": "euro", "title": "NO CASH BACK", "pill": "SPEND IT BY 31 DEC"},
+   "emotion": "angry", "move": "slide",
+   "photo": "File:20190330 135048 Shoppingcenter Alexa Berlin anagoria.jpg"
+  },
+  {
+   "say": "Got one in a drawer? Follow Berlin in thirty for money tips, every day!",
+   "show": "Got one in a drawer? Follow Berlin in 30 for money tips, every day!",
+   "visual": {"type": "cta", "line1": "VOUCHER", "line2": "IN A DRAWER?", "verdict": "SPEND IT NOW"},
+   "emotion": "wink", "move": "dance",
+   "photo": "File:Berlin The Playce lub 2025-11-26 img01 Interior.jpg"
+  }
+ ]
+}

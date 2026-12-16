@@ -1,0 +1,153 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "museums-christmas",
+ "topic": "plans",
+ "seed": 2512,
+ "send_to": "friend staying in Berlin over Christmas who says there's nothing to do",
+ "teaser": {
+  "text": "WAIT FOR CHRISTMAS EVE",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Neues Museum",
+  "Gemäldegalerie",
+  "Neue Nationalgalerie"
+ ],
+ "pinned_comment": "Staatliche Museen zu Berlin over the holidays 2026/27: Thu 24 Dec only the Neue Nationalgalerie is open (10:00-18:00), all other houses closed. Fri 25 + Sat 26 Dec: all houses open with Sunday hours (Musikinstrumenten-Museum 10:00-17:00). Thu 31 Dec: Alte Nationalgalerie, Gemäldegalerie, Hamburger Bahnhof, James-Simon-Galerie and Neues Museum 10:00-16:00, Neue Nationalgalerie 10:00-18:00, the rest closed. Fri 1 Jan 2027: all houses 12:00-18:00. Under 18: free entry. The Pergamonmuseum is closed for renovation. Changes possible: check smb.museum before you go. Which one is first on your list?",
+ "story_poll": {
+  "q": "Christmas Day plan?",
+  "a": "Museum",
+  "b": "Sofa"
+ },
+ "caption": {
+  "text": "Berlin at Christmas: shops shut, museums open 🏛️🎄\n\nStaatliche Museen zu Berlin, holidays 2026/27:\n• Thu 24 Dec: only the Neue Nationalgalerie (10:00-18:00)\n• Fri 25 + Sat 26 Dec: all open, Sunday hours\n• Thu 31 Dec: Neues Museum, Gemäldegalerie, Alte Nationalgalerie, Hamburger Bahnhof, James-Simon-Galerie 10:00-16:00\n• Fri 1 Jan: all open 12:00-18:00\n• Under 18: free entry\n\nNefertiti at the Neues Museum, Rembrandt at the Gemäldegalerie. Check smb.museum before you go.\n\nFollow @berlinin30 for Berlin plans, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinMuseum",
+   "ChristmasInBerlin",
+   "BerlinTips",
+   "LivingInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot explains that Berlin's state museums are open on 25 and 26 December with Sunday hours while shops are closed, that only the Neue Nationalgalerie opens on Christmas Eve, that all open at noon on New Year's Day, and that entry is free under 18."
+ },
+ "sources": [
+  {
+   "name": "Staatliche Museen zu Berlin – Sonderöffnungszeiten an Feiertagen (24-26, 31 Dec 2026, 1 Jan 2027)",
+   "url": "https://www.smb.museum/besuch-planen/sonderoeffnungszeiten-an-feiertagen/"
+  },
+  {
+   "name": "berlin.de – Museums: special opening hours on holidays",
+   "url": "https://www.berlin.de/museum/4661673-2926344-special-opening-hours-holidays.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "On Christmas Day, Berlin's shops are shut. Its big museums are open.",
+   "show": "On Christmas Day, Berlin's shops are shut. Its big museums are open.",
+   "visual": {
+    "type": "hook",
+    "sticker": "CHRISTMAS IN BERLIN",
+    "lines": [
+     "SHOPS",
+     "SHUT"
+    ],
+    "lines2": [
+     "MUSEUMS",
+     "OPEN"
+    ],
+    "hot": [
+     "SHUT",
+     "OPEN"
+    ]
+   },
+   "emotion": "star",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:Alexa Center - Alexa Einkaufszentrum photo1.jpg",
+   "cut": {
+    "photo": "File:Nofretete Neues Museum.jpg"
+   }
+  },
+  {
+   "say": "Friday and Saturday, twenty-five and twenty-six December: all state museums are open.",
+   "show": "Friday and Saturday, 25 and 26 December: all state museums are open.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FRI 25 + SAT 26 DEC",
+    "title": "ALL OPEN",
+    "sub": "all state museums"
+   },
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Neues Museum interior.jpg"
+  },
+  {
+   "say": "Nefertiti at the Neues Museum. Rembrandt at the Gemäldegalerie.",
+   "show": "Nefertiti at the Neues Museum. Rembrandt at the Gemäldegalerie.",
+   "visual": {
+    "type": "headline",
+    "kicker": "YOUR CHRISTMAS DATE",
+    "title": "REMBRANDT",
+    "sub": "Gemäldegalerie"
+   },
+   "emotion": "heart",
+   "move": "peek",
+   "photo": "File:Gemäldegalerie room XVIII - 2022-01.jpg"
+  },
+  {
+   "say": "Under eighteen? Free entry, every day.",
+   "show": "Under 18? Free entry, every day.",
+   "visual": {
+    "type": "number",
+    "label": "UNDER 18",
+    "value": "€0",
+    "sub": "every day"
+   },
+   "emotion": "euro",
+   "move": "bounce",
+   "photo": "File:Neues Museum Berlin Treppen (165456833).jpg"
+  },
+  {
+   "say": "And on Christmas Eve? Just one is open: the Neue Nationalgalerie, ten to six.",
+   "show": "And on Christmas Eve? Just one is open: the Neue Nationalgalerie, 10 to 6.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THU 24 DEC",
+    "title": "ONLY ONE OPEN",
+    "sub": "Neue Nationalgalerie · 10–18"
+   },
+   "emotion": "shock",
+   "move": "slide",
+   "photo": "File:Berlin-Neue Nationalgalerie-28-2022-gje.jpg"
+  },
+  {
+   "say": "New Year's Day? They all open at noon. Sleep in first.",
+   "show": "New Year's Day? They all open at noon. Sleep in first.",
+   "visual": {
+    "type": "number",
+    "label": "FRI 1 JAN",
+    "value": "FROM 12:00",
+    "sub": "all state museums"
+   },
+   "emotion": "laugh",
+   "move": "bounce",
+   "photo": "File:Berlin Museumsinsel Fernsehturm.jpg"
+  },
+  {
+   "say": "Nefertiti or Rembrandt? Follow Berlin in thirty for Berlin plans, every day!",
+   "show": "Nefertiti or Rembrandt? Follow Berlin in 30 for Berlin plans, every day!",
+   "visual": {
+    "type": "cta",
+    "line1": "NEFERTITI",
+    "line2": "OR REMBRANDT?",
+    "verdict": "GO ON THE 25TH"
+   },
+   "emotion": "wink",
+   "move": "dance",
+   "photo": "File:Alexa Center - Alexa Einkaufszentrum photo1.jpg"
+  }
+ ]
+}
