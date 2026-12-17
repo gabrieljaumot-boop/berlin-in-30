@@ -1,0 +1,203 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "best-mexican",
+ "topic": "city",
+ "series": "BEST OF BERLIN",
+ "seed": 1812,
+ "send_to": "the friend you always end up eating tacos with",
+ "teaser": {
+  "text": "WAIT FOR NUMBER 1",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Mehringdamm",
+  "Danziger Straße",
+  "Pfefferberg",
+  "Friedrichshain",
+  "Prenzlauer Berg"
+ ],
+ "pinned_comment": "Our ranking, based on six Berlin food guides and what they keep recommending. 1 Taquería El Oso, Markthalle Pfefferberg, Schönhauser Allee 176 (al pastor from the trompo; birria on Sundays; closed Mondays). 2 El Amigo Taqueria, Veteranenstraße 21, ACUD courtyard (birria with consomé; closed Mondays). 3 Sabor a mí, Grünberger Straße 83 (salsa bar; Tue-Thu from 17:00). 4 Maria Bonita, Danziger Straße 33 (fish tacos, guacamole). 5 Mama Rosas, Mehringdamm 72 (tacos dorados, open daily). Holiday hours can change: check before you go. Which one did we miss?",
+ "story_poll": {
+  "q": "Al pastor or birria?",
+  "a": "Al pastor",
+  "b": "Birria"
+ },
+ "caption": {
+  "text": "Berlin's best tacos: our top 5 Mexican spots 🇲🇽🌮\n\n1. Taquería El Oso, Markthalle Pfefferberg, Schönhauser Allee 176 (Prenzlauer Berg): tacos al pastor sliced off the trompo, birria on Sundays. Closed Mondays\n2. El Amigo Taqueria, Veteranenstraße 21 (Mitte), in the ACUD courtyard: birria tacos to dip in hot consomé. Closed Mondays\n3. Sabor a mí, Grünberger Straße 83 (Friedrichshain): salsa bar, carnitas, tortas\n4. Maria Bonita, Danziger Straße 33 (Prenzlauer Berg): fish tacos and fresh guacamole\n5. Mama Rosas, Mehringdamm 72 (Kreuzberg): crispy tacos dorados, open every day\n\nOur ranking, from six Berlin food guides. Holiday hours can change: check before you go.\n\nAl pastor or birria?\n\nFollow @berlinin30 for the best of Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "Tacos",
+   "MexicanFood",
+   "MexicanosEnBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot ranks Berlin's top five Mexican restaurants: Mama Rosas in Kreuzberg, Maria Bonita in Prenzlauer Berg, Sabor a mí in Friedrichshain, El Amigo Taqueria in Mitte and Taquería El Oso at Markthalle Pfefferberg, with photos of tacos al pastor, birria and guacamole."
+ },
+ "sources": [
+  {
+   "name": "Top10 Berlin – Tacos and Mexican restaurants 2026 (updated 11 Nov 2026)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/tacos-and-mexican-restaurants"
+  },
+  {
+   "name": "Top10 Berlin – Taquería El Oso (trompo al pastor, Sunday birria, closed Mon)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/tacos-and-mexican-restaurants/taqueria-el-oso"
+  },
+  {
+   "name": "Top10 Berlin – El Amigo Taqueria (birria with consomé, started as a food truck, closed Mon)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/tacos-and-mexican-restaurants/el-amigo-taqueria"
+  },
+  {
+   "name": "Top10 Berlin – Sabor a mí (salsa bar, carnitas)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/tacos-and-mexican-restaurants/sabor-a-mi"
+  },
+  {
+   "name": "Top10 Berlin – Mama Rosas (tacos dorados, open daily 12-23)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/tacos-and-mexican-restaurants/mama-rosas-taqueria"
+  },
+  {
+   "name": "Berliner Zeitung – Der große Taco-Test (Mexican writer: El Oso's al pastor closest to Mexico City)",
+   "url": "https://www.berliner-zeitung.de/article/268989"
+  },
+  {
+   "name": "Berlin Poche – 12 best Mexican restaurants (Maria Bonita fish tacos + guacamole)",
+   "url": "https://berlinpoche.de/en/mexican-restaurants-berlin"
+  },
+  {
+   "name": "Hello Berlin – Top 10 Mexican restaurants (updated April 2026)",
+   "url": "https://helloberl.in/best-mexican-restaurants-in-berlin/"
+  },
+  {
+   "name": "The Berliner – Best Mexican restaurants in Berlin",
+   "url": "https://www.the-berliner.com/food/best-mexican-restaurants-berlin/"
+  },
+  {
+   "name": "Falstaff – Best Mexican street food in Berlin",
+   "url": "https://www.falstaff.com/en/listings/the-best-mexican-street-food-in-berlin"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's best taco is sliced off a spinning spit. Here's our top five.",
+   "show": "Berlin's best taco is sliced off a spinning spit. Here's our top 5.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BEST OF BERLIN",
+    "lines": [
+     "BERLIN'S",
+     "BEST TACO"
+    ],
+    "lines2": [
+     "OUR TOP 5",
+     "MEXICAN"
+    ],
+    "hot": [
+     "TACO",
+     "5"
+    ],
+    "flag_icon": "flag_mx",
+    "flags": [
+     [
+      860,
+      1180,
+      210,
+      8
+     ]
+    ]
+   },
+   "emotion": "star",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:Trompo de carne al pastor.jpg",
+   "cut": {
+    "photo": "File:01 Tacos al Pastor.jpg"
+   }
+  },
+  {
+   "say": "Five: Mama Rosas on Mehringdamm. Crispy tacos dorados.",
+   "show": "#5: Mama Rosas, Mehringdamm, Kreuzberg. Crispy tacos dorados.",
+   "visual": {
+    "type": "rank",
+    "n": 5,
+    "of": 5,
+    "title": "MAMA ROSAS",
+    "sub": "Kreuzberg · tacos dorados"
+   },
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Tacos Dorados.jpg"
+  },
+  {
+   "say": "Four: Maria Bonita. Fish tacos and fresh guacamole.",
+   "show": "#4: Maria Bonita, Danziger Straße. Fish tacos and fresh guacamole.",
+   "visual": {
+    "type": "headline",
+    "kicker": "#4 · MARIA BONITA",
+    "title": "FISH TACOS + GUACAMOLE",
+    "sub": "Prenzlauer Berg"
+   },
+   "emotion": "heart",
+   "move": "peek",
+   "photo": "File:Guacamole - La Casa Restaurant - January 2023 - Sarah Stierch.jpg"
+  },
+  {
+   "say": "Three: Sabor a mí. Pick your own heat at the salsa bar.",
+   "show": "#3: Sabor a mí, Friedrichshain. Pick your own heat at the salsa bar.",
+   "visual": {
+    "type": "rank",
+    "n": 3,
+    "of": 5,
+    "title": "SABOR A MÍ",
+    "sub": "Friedrichshain · salsa bar"
+   },
+   "emotion": "laugh",
+   "move": "hop",
+   "photo": "File:Don Juan's Taqueria - November 2023 - Sarah Stierch 04.jpg"
+  },
+  {
+   "say": "Two: El Amigo, in a Mitte courtyard. Birria you dip in hot broth.",
+   "show": "#2: El Amigo, in a courtyard in Mitte. Birria tacos you dip in hot broth.",
+   "visual": {
+    "type": "headline",
+    "kicker": "#2 · EL AMIGO",
+    "title": "DIP IT IN THE BROTH",
+    "sub": "Mitte · birria tacos"
+   },
+   "emotion": "cool",
+   "move": "bounce",
+   "photo": "File:Birria combination.jpg"
+  },
+  {
+   "say": "Number one: El Oso at Pfefferberg. Al pastor off the spit. Closest to Mexico City, says a Mexican food writer.",
+   "say_tts": "Number one: <short pause> El Oso at Pfefferberg. Al pastor off the spit. Closest to Mexico City, says a Mexican food writer.",
+   "show": "#1: Taquería El Oso, Markthalle Pfefferberg. Al pastor off the spit: closest to Mexico City, says a Mexican food writer.",
+   "visual": {
+    "type": "rank",
+    "n": 1,
+    "of": 5,
+    "title": "TAQUERÍA EL OSO",
+    "sub": "Pfefferberg · al pastor"
+   },
+   "emotion": "shock",
+   "move": "spin",
+   "jump": true,
+   "photo": "File:Trompo de tacos al pastor.jpg"
+  },
+  {
+   "say": "Al pastor or birria? Follow Berlin in thirty for the best of Berlin!",
+   "show": "Al pastor or birria? Follow Berlin in 30 for the best of Berlin!",
+   "visual": {
+    "type": "cta",
+    "line1": "AL PASTOR",
+    "line2": "OR BIRRIA?",
+    "verdict": "GO HUNGRY",
+    "flag_icon": "flag_mx"
+   },
+   "emotion": "wink",
+   "move": "dance",
+   "photo": "File:Trompo de carne al pastor.jpg"
+  }
+ ]
+}

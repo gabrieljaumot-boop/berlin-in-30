@@ -136,4 +136,22 @@ def flag_cl(s, col=None, t=0.0):
         im.alpha_composite(fl.crop((x, 0, x + 1, h)), (int((s - w) / 2) + x, int((s - h) / 2 + dy)))
     return im
 
+def flag_mx(s, col=None, t=0.0):
+    """Mexican flag (full colour, waving; simplified round emblem over a green wreath). Ignores col."""
+    w, h = int(s * 0.92), int(s * 0.53)
+    fl = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(fl)
+    d.rectangle((0, 0, w // 3, h), fill=(0, 104, 71, 255)); d.rectangle((w // 3, 0, 2 * w // 3, h), fill=(255, 255, 255, 255))
+    d.rectangle((2 * w // 3, 0, w, h), fill=(206, 17, 38, 255))
+    cx, cy, R = w / 2, h / 2, h * 0.25
+    lw = max(2, int(R * 0.2))
+    d.arc((cx - R, cy - R, cx + R, cy + R), 15, 165, fill=(0, 104, 71, 255), width=lw)             # wreath
+    d.ellipse((cx - R * 0.62, cy - R * 0.78, cx + R * 0.62, cy + R * 0.46), fill=(150, 98, 44, 255))  # emblem
+    d.ellipse((cx - R * 0.36, cy - R * 0.52, cx + R * 0.36, cy + R * 0.2), fill=(196, 150, 60, 255))
+    d.rectangle((0, 0, w - 1, h - 1), outline=(0, 0, 0, 90), width=max(2, s // 90))
+    im, _ = _canvas(s); amp = s * 0.035
+    for x in range(w):
+        dy = amp * math.sin(x / w * 2 * math.pi * 1.2 - t * 7) * (x / w)
+        im.alpha_composite(fl.crop((x, 0, x + 1, h)), (int((s - w) / 2) + x, int((s - h) / 2 + dy)))
+    return im
+
 ICONS = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_")}
