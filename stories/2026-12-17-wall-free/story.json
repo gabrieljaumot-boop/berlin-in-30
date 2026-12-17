@@ -1,0 +1,69 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "wall-free",
+ "topic": "plans",
+ "series": "TOURIST vs LOCAL",
+ "seed": 1712,
+ "send_to": "friend visiting Berlin over Christmas who wants to see the Wall",
+ "teaser": {"text": "WAIT FOR THE VIEW FROM ABOVE", "from": 1, "to": 2},
+ "german": ["Bernauer Straße", "Mauermuseum", "Gedenkstätte Berliner Mauer"],
+ "pinned_comment": "Wall Museum at Checkpoint Charlie (Mauermuseum): adults €18.50, students €14.50, open daily 10:00-20:00. Berlin Wall Memorial (Gedenkstätte Berliner Mauer), Bernauer Straße: free. Open-air area daily 8:00-22:00; visitor + documentation centre with the viewing platform Tue-Sun 10:00-18:00 (closed Mondays). East Side Gallery: free, open air. Holiday hours can change: check the websites before 24 and 31 Dec. Which one have you seen?",
+ "story_poll": {"q": "Seen the Wall Memorial on Bernauer Straße?", "a": "Yes", "b": "Not yet"},
+ "caption": {
+  "text": "Berlin Wall: €18.50 at Checkpoint Charlie… or €0 at the real thing 🧱\n\n• Wall Museum at Checkpoint Charlie: €18.50 (students €14.50)\n• Berlin Wall Memorial, Bernauer Straße: FREE. A real piece of the death strip with a watchtower, open daily 8:00-22:00\n• Viewing platform at the documentation centre: free, Tue-Sun 10:00-18:00\n• East Side Gallery: the longest piece of the Wall still standing, free\n\nHoliday hours can change: check before you go.\n\nFollow @berlinin30 for free Berlin, every day.",
+  "hashtags": ["Berlin", "BerlinWall", "FreeBerlin", "CheckpointCharlie", "LivingInBerlin"],
+  "alt_text": "Animated Berlin bear mascot compares the 18.50 euro Wall Museum at Checkpoint Charlie with the free Berlin Wall Memorial on Bernauer Straße: a preserved death strip with a watchtower, a free viewing platform, and the free East Side Gallery."
+ },
+ "sources": [
+  {"name": "berlin.de – Wall Museum Haus am Checkpoint Charlie (prices, hours)", "url": "https://www.berlin.de/en/museums/3108687-3104050-wall-museum-haus-am-checkpoint-charlie.en.html"},
+  {"name": "berlin.de – Berlin Wall Memorial (free, opening hours, viewing platform)", "url": "https://www.berlin.de/en/museums/3109351-3104050-gedenkstaette-berliner-mauer.en.html"}
+ ],
+ "scenes": [
+  {
+   "say": "Tourists pay eighteen fifty for the Wall. Locals pay zero.",
+   "show": "Tourists pay €18.50 for the Wall. Locals pay €0.",
+   "visual": {"type": "hook", "sticker": "TOURIST vs LOCAL", "lines": ["€18.50", "FOR THE WALL?"], "lines2": ["LOCALS", "PAY €0"], "hot": ["€18.50", "€0"]},
+   "emotion": "shock", "move": "shake", "jump": true,
+   "photo": "File:Checkpoint Charlie, 2024 (02).jpg",
+   "cut": {"photo": "File:Gedenkstätte-Berliner-Mauer-Grenzanlage-mit-Wachturm-2026.jpg"}
+  },
+  {
+   "say": "Tourist: eighteen fifty at the Checkpoint Charlie museum. Local: zero at the Wall Memorial.",
+   "show": "Tourist: €18.50 at the Checkpoint Charlie museum. Local: €0 at the Wall Memorial.",
+   "visual": {"type": "split", "top": {"label": "Tourist", "place": "Wall Museum", "price": "€18.50"}, "bottom": {"label": "Local", "place": "Wall Memorial", "price": "€0"}},
+   "emotion": "cool", "move": "slide",
+   "photo": "File:Berlin, Kreuzberg, Friedrichstrasse 43-44, Haus am Checkpoint Charlie (cropped).jpg",
+   "photo2": "File:Berlin Wall Bernauer Strasse.jpg"
+  },
+  {
+   "say": "On Bernauer Straße you walk along a real piece of the death strip. Open every day, eight till ten.",
+   "show": "On Bernauer Straße you walk along a real piece of the death strip. Open every day, 8:00–22:00.",
+   "visual": {"type": "headline", "kicker": "FREE · NO TICKET", "title": "THE REAL DEATH STRIP", "sub": "open daily 8:00–22:00"},
+   "emotion": "think", "move": "peek",
+   "photo": "File:Mauergedenkstätte Bernauer Straße, Berlin, 170514, ako.jpg"
+  },
+  {
+   "say": "The best bit? The viewing platform. You see the whole strip from above. Free, Tuesday to Sunday.",
+   "show": "The best bit? The viewing platform. You see the whole strip from above. Free, Tuesday to Sunday.",
+   "visual": {"type": "number", "label": "VIEWING PLATFORM", "value": "€0", "sub": "Tue–Sun 10:00–18:00"},
+   "emotion": "star", "move": "hop",
+   "photo": "File:Gedenkstätte-Berliner-Mauer-Grenzanlage-vom-Dokumentationszentrum-2026.jpg"
+  },
+  {
+   "say": "Then the East Side Gallery: the longest piece of the Wall still standing. Also free.",
+   "show": "Then the East Side Gallery: the longest piece of the Wall still standing. Also free.",
+   "visual": {"type": "number", "label": "EAST SIDE GALLERY", "value": "€0", "sub": "longest piece still standing"},
+   "emotion": "happy", "move": "bounce",
+   "photo": "File:Erwin Mauer, East Side Gallery (Ank Kumar, INFOSYS Limited) 12.jpg"
+  },
+  {
+   "say": "Eighteen fifty or zero? Follow Berlin in thirty for free Berlin, every day!",
+   "show": "€18.50 or €0? Follow Berlin in 30 for free Berlin, every day!",
+   "visual": {"type": "cta", "line1": "€18.50", "line2": "OR €0?", "verdict": "GO FOR €0"},
+   "emotion": "laugh", "move": "dance",
+   "photo": "File:Checkpoint Charlie, 2024 (02).jpg"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "minimum-wage",
+ "topic": "money",
+ "seed": 1713,
+ "send_to": "flatmate with a Minijob or a café/bar job",
+ "teaser": {"text": "WAIT FOR THE MINIJOB CATCH", "from": 1, "to": 3},
+ "german": ["Minijob"],
+ "pinned_comment": "From Friday 1 January 2027 the legal minimum wage in Germany rises from €13.90 to €14.60 gross per hour. Full time (40 h/week, ~173 h/month) that is about €121 more per month before tax. Minijob limit: €603 -> €633 a month (€7,596 a year); at €14.60 that is about 43 hours a month. Exceptions exist (e.g. under-18s without vocational training, some internships). Does your January payslip show it?",
+ "story_poll": {"q": "Does the new minimum wage change your pay?", "a": "Yes", "b": "No"},
+ "caption": {
+  "text": "Germany's minimum wage goes up on Friday 1 January 2027 💶\n\n• €13.90 → €14.60 gross per hour\n• Full time: about €120 more a month (before tax)\n• Minijob limit: €603 → €633 a month\n• The catch: at €14.60 that's only ~43 hours a month in a Minijob\n\nSome exceptions apply (under-18s without vocational training, some internships). Check your January payslip.\n\nFollow @berlinin30 for money tips, every day.",
+  "hashtags": ["Berlin", "Mindestlohn", "Minijob", "MoneyBerlin", "LivingInBerlin"],
+  "alt_text": "Animated Berlin bear mascot explains that Germany's minimum wage rises from 13.90 to 14.60 euros per hour on 1 January 2027, about 120 euros more a month full time, and that the Minijob limit rises from 603 to 633 euros, about 43 hours a month."
+ },
+ "sources": [
+  {"name": "DIHK – Mindestlohn und Minijobs ab Januar 2027 (€14.60, €633, ~43 h)", "url": "https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/mindestlohn-und-minijobs-lohnabrechnung-ab-januar-anpassen--194616"},
+  {"name": "All About Berlin – changes for 2027", "url": "https://allaboutberlin.com/newsletter/december-2026"}
+ ],
+ "scenes": [
+  {
+   "say": "Fourteen sixty an hour. That's Germany's new minimum wage.",
+   "show": "€14.60 an hour. That's Germany's new minimum wage.",
+   "visual": {"type": "hook", "sticker": "NEW IN 2027", "lines": ["€14.60", "AN HOUR"], "lines2": ["NEW MINIMUM", "WAGE"], "hot": ["€14.60", "MINIMUM"]},
+   "emotion": "euro", "move": "shake", "jump": true,
+   "video": "File:Latte art flower - 01.ogv",
+   "photo": "File:Barista prepares espresso at coffee shop.jpg",
+   "cut": {"photo": "File:Euro coins and banknotes (cropped).jpg"}
+  },
+  {
+   "say": "From Friday, the first of January, the lowest legal wage goes up from thirteen ninety to fourteen sixty.",
+   "show": "From Friday, 1 January, the lowest legal wage goes up from €13.90 to €14.60.",
+   "visual": {"type": "number", "label": "FROM FRI 1 JAN", "value": "€14.60", "sub": "was €13.90 per hour"},
+   "emotion": "happy", "move": "hop",
+   "photo": "File:Munich - Waiter preparing a street table - 7642.jpg"
+  },
+  {
+   "say": "Working full time? That's about a hundred and twenty euros more a month, before tax.",
+   "show": "Working full time? That's about €120 more a month, before tax.",
+   "visual": {"type": "number", "label": "FULL TIME", "value": "+€120", "sub": "a month, before tax"},
+   "emotion": "star", "move": "bounce",
+   "photo": "File:20 and 50 Euro banknote straps delivered by G4S.jpg"
+  },
+  {
+   "say": "Got a Minijob? The limit goes up too, from six hundred and three to six hundred and thirty-three euros a month.",
+   "show": "Got a Minijob? The limit goes up too: from €603 to €633 a month.",
+   "visual": {"type": "number", "label": "MINIJOB LIMIT", "value": "€633", "sub": "was €603 a month"},
+   "emotion": "cool", "move": "slide",
+   "photo": "File:EDEKA E-Center Tauberbischofsheim Kasse Getränkemarkt 5.jpg"
+  },
+  {
+   "say": "The catch: at minimum wage, that's only about forty-three hours a month.",
+   "show": "The catch: at minimum wage, that's only about 43 hours a month.",
+   "visual": {"type": "number", "label": "THE CATCH", "value": "43 h", "sub": "a month in a Minijob"},
+   "emotion": "worried", "move": "peek",
+   "photo": "File:2019 02 Rustic Barista Specialty Coffee Korat 01.jpg"
+  },
+  {
+   "say": "Fourteen sixty on your January payslip? Follow Berlin in thirty for money tips, every day!",
+   "show": "€14.60 on your January payslip? Follow Berlin in 30 for money tips, every day!",
+   "visual": {"type": "cta", "line1": "€14.60", "line2": "ON YOUR PAYSLIP?", "verdict": "CHECK IT"},
+   "emotion": "wink", "move": "dance",
+   "photo": "File:Barista prepares espresso at coffee shop.jpg"
+  }
+ ]
+}
