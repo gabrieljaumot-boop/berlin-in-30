@@ -100,20 +100,21 @@
     "flag_icon": "flag_mx",
     "flags": [
      [
-      860,
+      190,
       1180,
-      210,
-      8
+      230,
+      -8
      ]
     ]
    },
-   "emotion": "star",
+   "emotion": "shock",
    "move": "shake",
    "jump": true,
    "photo": "File:Trompo de carne al pastor.jpg",
    "cut": {
     "photo": "File:01 Tacos al Pastor.jpg"
-   }
+   },
+   "beat": 3.35
   },
   {
    "say": "Five: Mama Rosas on Mehringdamm. Crispy tacos dorados.",
@@ -172,7 +173,7 @@
   {
    "say": "Number one: El Oso at Pfefferberg. Al pastor off the spit. Closest to Mexico City, says a Mexican food writer.",
    "say_tts": "Number one: <short pause> El Oso at Pfefferberg. Al pastor off the spit. Closest to Mexico City, says a Mexican food writer.",
-   "show": "#1: Taquería El Oso, Markthalle Pfefferberg. Al pastor off the spit: closest to Mexico City, says a Mexican food writer.",
+   "show": "#1: Taquería El Oso, Pfefferberg. Al pastor off the spit. Closest to Mexico City, says a Mexican food writer.",
    "visual": {
     "type": "rank",
     "n": 1,
@@ -180,10 +181,15 @@
     "title": "TAQUERÍA EL OSO",
     "sub": "Pfefferberg · al pastor"
    },
-   "emotion": "shock",
+   "emotion": "star",
    "move": "spin",
    "jump": true,
-   "photo": "File:Trompo de tacos al pastor.jpg"
+   "photo": "File:Trompo de tacos al pastor.jpg",
+   "then": {
+    "at": 4.4,
+    "pose": "celebrate",
+    "emotion": "heart"
+   }
   },
   {
    "say": "Al pastor or birria? Follow Berlin in thirty for the best of Berlin!",
