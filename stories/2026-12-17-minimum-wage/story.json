@@ -21,7 +21,7 @@
   "b": "No"
  },
  "caption": {
-  "text": "Germany's minimum wage goes up on Friday 1 January 2027 💶\n\n• €13.90 → €14.60 gross per hour\n• Full time: about €120 more a month (before tax)\n• Minijob limit: €603 → €633 a month\n• The catch: at €14.60 that's only ~43 hours a month in a Minijob\n\nSome exceptions apply (under-18s without vocational training, some internships). Check your January payslip.\n\nFollow @berlinin30 for money tips, every day.",
+  "text": "Berlin jobs: the minimum wage goes up on Friday 1 January 2027 💶\n\n• €13.90 → €14.60 gross per hour\n• Full time: about €120 more a month (before tax)\n• Minijob limit: €603 → €633 a month\n• The catch: at €14.60 that's only ~43 hours a month in a Minijob\n\nSome exceptions apply (under-18s without vocational training, some internships). Check your January payslip.\n\nFollow @berlinin30 for money tips, every day.",
   "hashtags": [
    "Berlin",
    "Mindestlohn",
@@ -73,10 +73,16 @@
    "say": "From Friday, the first of January, the lowest legal wage goes up from thirteen ninety to fourteen sixty.",
    "show": "From Friday, 1 January, the lowest legal wage goes up from €13.90 to €14.60.",
    "visual": {
-    "type": "number",
-    "label": "FROM FRI 1 JAN",
-    "value": "€14.60",
-    "sub": "was €13.90 per hour"
+    "type": "versus",
+    "kicker": "MINIMUM WAGE · PER HOUR",
+    "left": {
+     "label": "2026",
+     "value": "€13.90"
+    },
+    "right": {
+     "label": "FROM 1 JAN",
+     "value": "€14.60"
+    }
    },
    "emotion": "happy",
    "move": "hop",
@@ -99,10 +105,10 @@
    "say": "Got a Minijob? The limit goes up too, from six hundred and three to six hundred and thirty-three euros a month.",
    "show": "Got a Minijob? The limit goes up too: from €603 to €633 a month.",
    "visual": {
-    "type": "number",
-    "label": "MINIJOB LIMIT",
-    "value": "€633",
-    "sub": "was €603 a month"
+    "type": "headline",
+    "kicker": "MINIJOB LIMIT",
+    "title": "€603 → €633",
+    "sub": "a month, from 1 January"
    },
    "emotion": "cool",
    "move": "slide",
@@ -112,10 +118,10 @@
    "say": "The catch: at minimum wage, that's only about forty-three hours a month.",
    "show": "The catch: at minimum wage, that's only about 43 hours a month.",
    "visual": {
-    "type": "number",
-    "label": "THE CATCH",
-    "value": "43 h",
-    "sub": "a month in a Minijob"
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "ONLY ~43 HOURS A MONTH",
+    "pill": "THE CATCH"
    },
    "emotion": "worried",
    "move": "peek",
