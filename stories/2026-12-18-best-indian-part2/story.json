@@ -1,0 +1,195 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "best-indian-part2",
+ "topic": "city",
+ "series": "BEST OF BERLIN",
+ "seed": 1822,
+ "send_to": "the friend who still thinks Indian food means only curry",
+ "teaser": {
+  "text": "WAIT FOR NUMBER 1",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Kastanienallee",
+  "Halensee",
+  "Wilmersdorf",
+  "Potsdamer Platz",
+  "Prenzlauer Berg",
+  "Sredzkistraße",
+  "Güntzelstraße",
+  "Bornimer Straße"
+ ],
+ "pinned_comment": "Our ranking, based on five Berlin food guides (Top10 Berlin, The Berliner, visitBerlin, Falstaff, tip Berlin). Part 2 = dosas, biryani and street food. 1 Chutnify, Sredzkistraße 43, Prenzlauer Berg (also Pflügerstraße 25, Neukölln and Uhlandstraße 157, Charlottenburg): ghee roast masala dosa, chutneys. 2 Saravanaa Bhavan, Potsdamer Platz 5: all vegetarian, dosas and thali. 3 Gapshap, Güntzelstraße 19, Wilmersdorf: chaat, street food, dosa brunch at weekends. 4 Tandoori Nächte, Bornimer Straße 4, Halensee: Hyderabadi dum biryani. 5 W - der Imbiss, Kastanienallee 49: naan pizza from the oven (cash only). Holiday hours can change: check before you go. Which one did we miss?",
+ "story_poll": {
+  "q": "Dosa or biryani?",
+  "a": "Dosa",
+  "b": "Biryani"
+ },
+ "caption": {
+  "text": "Berlin's best Indian dish isn't a curry: our top 5 for dosas, biryani and street food, part 2 🇮🇳🥞\n\n1. Chutnify, Sredzkistraße 43 (Prenzlauer Berg) + Neukölln and Charlottenburg: ghee roast masala dosa with fresh chutneys\n2. Saravanaa Bhavan, Potsdamer Platz 5: all vegetarian, dosas and thali\n3. Gapshap, Güntzelstraße 19 (Wilmersdorf): chaat and street food, dosa brunch at weekends\n4. Tandoori Nächte, Bornimer Straße 4 (Halensee): Hyderabadi biryani, slow-cooked dum style\n5. W – der Imbiss, Kastanienallee 49 (Prenzlauer Berg): naan pizza from the oven, cash only\n\nOur ranking, from five Berlin food guides. Part 1 (curry and tandoor) is on our profile. Holiday hours can change: check before you go.\n\nDosa or biryani?\n\nFollow @berlinin30 for the best of Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "IndianFood",
+   "Dosa",
+   "IndiansInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot ranks Berlin's top five Indian spots for dosas, biryani and street food: W der Imbiss, Tandoori Nächte in Halensee, Gapshap in Wilmersdorf, Saravanaa Bhavan at Potsdamer Platz and Chutnify in Prenzlauer Berg, with photos of dosas, biryani and chaat."
+ },
+ "sources": [
+  {
+   "name": "Top10 Berlin – Top 10 Indian restaurants (updated 7 Apr 2026)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/indian-restaurants-3001"
+  },
+  {
+   "name": "The Berliner – Spice revolution: Berlin's best Indian restaurants (15 Jul 2025)",
+   "url": "https://www.the-berliner.com/food/best-indian-restaurants-berlin/"
+  },
+  {
+   "name": "visitBerlin – 11 Indian restaurants in Berlin",
+   "url": "https://www.visitberlin.de/en/blog/11-indian-restaurants-berlin"
+  },
+  {
+   "name": "Falstaff – The 10 best Indian restaurants in Berlin",
+   "url": "https://www.falstaff.com/en/the-best/the-10-best-indian-restaurants-in-berlin-1"
+  },
+  {
+   "name": "tip Berlin – Indische Restaurants in Berlin",
+   "url": "https://www.tip-berlin.de/essen-trinken/restaurants/indische-restaurants-berlin/"
+  },
+  {
+   "name": "Top10 Berlin – Chutnify (dosas, branches)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/indian-restaurants-3001/chutnify-4178"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's best Indian dish isn't a curry. It's a giant, crispy dosa.",
+   "show": "Berlin's best Indian dish isn't a curry. It's a giant, crispy dosa.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BEST OF BERLIN",
+    "lines": [
+     "BEST INDIAN",
+     "ISN'T CURRY"
+    ],
+    "lines2": [
+     "TOP 5 DOSA",
+     "PART 2"
+    ],
+    "hot": [
+     "CURRY",
+     "DOSA"
+    ],
+    "flag_icon": "flag_in",
+    "flags": [
+     [
+      190,
+      1180,
+      230,
+      -8
+     ]
+    ]
+   },
+   "emotion": "euro",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:Masala dosa 01.jpg",
+   "cut": {
+    "photo": "File:Masala dosa 2.jpg"
+   }
+  },
+  {
+   "say": "Five: W, der Imbiss, on Kastanienallee. Naan pizza, fresh from the oven.",
+   "show": "#5: W – der Imbiss, Kastanienallee. Naan pizza, fresh from the oven.",
+   "visual": {
+    "type": "rank",
+    "n": 5,
+    "of": 5,
+    "title": "W – DER IMBISS",
+    "sub": "Kastanienallee · naan pizza"
+   },
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Nan, Noon, Paan, Faan- kolkata.jpg"
+  },
+  {
+   "say": "Four: Tandoori Nächte in Halensee. Hyderabadi biryani, slow-cooked in a sealed pot.",
+   "show": "#4: Tandoori Nächte, Halensee. Hyderabadi biryani, slow-cooked in a sealed pot.",
+   "visual": {
+    "type": "headline",
+    "kicker": "#4 · TANDOORI NÄCHTE",
+    "title": "HYDERABADI BIRYANI",
+    "sub": "Halensee · dum style"
+   },
+   "emotion": "heart",
+   "move": "peek",
+   "photo": "File:Dum Biryani Plate.jpg"
+  },
+  {
+   "say": "Three: Gapshap in Wilmersdorf. Chaat and street food, dosa brunch at weekends.",
+   "show": "#3: Gapshap, Wilmersdorf. Chaat and street food, dosa brunch at weekends.",
+   "visual": {
+    "type": "rank",
+    "n": 3,
+    "of": 5,
+    "title": "GAPSHAP",
+    "sub": "Wilmersdorf · chaat"
+   },
+   "emotion": "laugh",
+   "move": "hop",
+   "photo": "File:Crispy Pani Puri.jpg"
+  },
+  {
+   "say": "Two: Saravanaa Bhavan at Potsdamer Platz. All vegetarian, and the thali feeds a bear.",
+   "show": "#2: Saravanaa Bhavan, Potsdamer Platz. All vegetarian, and the thali feeds a bear.",
+   "visual": {
+    "type": "headline",
+    "kicker": "#2 · SARAVANAA BHAVAN",
+    "title": "ALL VEGETARIAN",
+    "sub": "Potsdamer Platz · thali"
+   },
+   "emotion": "cool",
+   "move": "bounce",
+   "photo": "File:Vegetarian Thali 4.jpg"
+  },
+  {
+   "say": "Number one: Chutnify in Prenzlauer Berg. Get the ghee roast masala dosa, with fresh chutneys.",
+   "say_tts": "Number one: <short pause> Chutnify in Prenzlauer Berg. Get the ghee roast masala dosa, with fresh chutneys.",
+   "show": "#1: Chutnify, Prenzlauer Berg. Get the ghee roast masala dosa, with fresh chutneys.",
+   "visual": {
+    "type": "rank",
+    "n": 1,
+    "of": 5,
+    "title": "CHUTNIFY",
+    "sub": "Prenzlauer Berg · dosa"
+   },
+   "emotion": "star",
+   "move": "spin",
+   "jump": true,
+   "photo": "File:Dosa with Chutney and Sambhar.jpg",
+   "then": {
+    "at": 4.0,
+    "pose": "celebrate",
+    "emotion": "heart"
+   }
+  },
+  {
+   "say": "Dosa or biryani? Part one is all curry. Follow Berlin in thirty for the best of Berlin!",
+   "show": "Dosa or biryani? Part 1 is all curry. Follow Berlin in 30 for the best of Berlin!",
+   "visual": {
+    "type": "cta",
+    "line1": "DOSA",
+    "line2": "OR BIRYANI?",
+    "verdict": "GET THE DOSA",
+    "flag_icon": "flag_in"
+   },
+   "emotion": "wink",
+   "move": "dance",
+   "photo": "File:Masala dosa 01.jpg"
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "best-indian-part1",
+ "topic": "city",
+ "series": "BEST OF BERLIN",
+ "seed": 1821,
+ "send_to": "the friend who always orders the butter chicken",
+ "teaser": {
+  "text": "WAIT FOR NUMBER 1",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Brandenburger Tor",
+  "Schöneberg",
+  "Kreuzberg",
+  "Charlottenburg",
+  "Wilmersdorf",
+  "Fuggerstraße",
+  "Behrenstraße",
+  "Meinekestraße",
+  "Sigmaringer Straße",
+  "Oranienburger Straße"
+ ],
+ "pinned_comment": "Our ranking, based on five Berlin food guides (Top10 Berlin, The Berliner, visitBerlin, Falstaff, tip Berlin) and what they keep recommending. Part 1 = curry and tandoor classics. 1 India Club, Behrenstraße 72, Mitte (in the Michelin Guide 2026; butter chicken, black dal). 2 Prince of Punjab, ex-Bahadur, Sigmaringer Straße 36, Wilmersdorf (tandoori lamb chops, dal makhani). 3 House of Tandoor, Meinekestraße 18-19, Charlottenburg (butter chicken, biryani). 4 Amrit, Oranienburger Straße 45, Mitte, and other branches (family recipes since 1996). 5 Maharadscha, Fuggerstraße 21, Schöneberg (since 1984, mild to very hot). Holiday hours can change: check before you go. Which one did we miss?",
+ "story_poll": {
+  "q": "Butter chicken or dal makhani?",
+  "a": "Butter chicken",
+  "b": "Dal makhani"
+ },
+ "caption": {
+  "text": "Berlin's best curry: our top 5 Indian restaurants, part 1 🇮🇳🍛\n\n1. India Club, Behrenstraße 72 (Mitte), right behind Hotel Adlon: in the Michelin Guide 2026. Order the butter chicken\n2. Prince of Punjab (formerly Bahadur), Sigmaringer Straße 36 (Wilmersdorf): dal makhani, tandoori lamb chops\n3. House of Tandoor, Meinekestraße 18-19 (Charlottenburg): tandoori dishes from the clay oven, butter chicken, biryani\n4. Amrit, Oranienburger Straße 45 (Mitte) + other branches: family recipes since 1996\n5. Maharadscha, Fuggerstraße 21 (Schöneberg): cooking since 1984, from mild to very hot\n\nOur ranking, from five Berlin food guides. Part 2 (dosas, biryani and street food) is out too. Holiday hours can change: check before you go.\n\nButter chicken or dal makhani?\n\nFollow @berlinin30 for the best of Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "IndianFood",
+   "Curry",
+   "IndiansInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot ranks Berlin's top five Indian restaurants for curry and tandoor: Maharadscha in Schöneberg, Amrit in Mitte, House of Tandoor in Charlottenburg, Prince of Punjab in Wilmersdorf and India Club in Mitte, with photos of butter chicken, tandoori dishes and dal."
+ },
+ "sources": [
+  {
+   "name": "Top10 Berlin – Top 10 Indian restaurants (updated 7 Apr 2026)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/indian-restaurants-3001"
+  },
+  {
+   "name": "The Berliner – Spice revolution: Berlin's best Indian restaurants (15 Jul 2025)",
+   "url": "https://www.the-berliner.com/food/best-indian-restaurants-berlin/"
+  },
+  {
+   "name": "visitBerlin – 11 Indian restaurants in Berlin",
+   "url": "https://www.visitberlin.de/en/blog/11-indian-restaurants-berlin"
+  },
+  {
+   "name": "Falstaff – The 10 best Indian restaurants in Berlin",
+   "url": "https://www.falstaff.com/en/the-best/the-10-best-indian-restaurants-in-berlin-1"
+  },
+  {
+   "name": "tip Berlin – Indische Restaurants in Berlin",
+   "url": "https://www.tip-berlin.de/essen-trinken/restaurants/indische-restaurants-berlin/"
+  },
+  {
+   "name": "Guide MICHELIN – INDIA CLUB (Germany 2026 selection)",
+   "url": "https://guide.michelin.com/fr/fr/berlin-region/berlin/restaurant/india-club"
+  },
+  {
+   "name": "Berlin Food Stories – Prince of Punjab (ex-Bahadur; lamb chops, tandoor)",
+   "url": "https://berlinfoodstories.com/map/prince-of-punjab"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's best curry is right behind the Brandenburger Tor. Here's our top five.",
+   "show": "Berlin's best curry is right behind the Brandenburger Tor. Here's our top 5.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BEST OF BERLIN",
+    "lines": [
+     "BERLIN'S",
+     "BEST CURRY"
+    ],
+    "lines2": [
+     "TOP 5 INDIAN",
+     "PART 1"
+    ],
+    "hot": [
+     "CURRY",
+     "5"
+    ],
+    "flag_icon": "flag_in",
+    "flags": [
+     [
+      190,
+      1180,
+      230,
+      -8
+     ]
+    ]
+   },
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:CreamyButterChicken.jpg",
+   "cut": {
+    "photo": "File:Butter naan and butter chicken.jpg"
+   }
+  },
+  {
+   "say": "Five: Maharadscha in Schöneberg. Cooking since nineteen eighty-four, from mild to very hot.",
+   "show": "#5: Maharadscha, Schöneberg. Cooking since 1984, from mild to very hot.",
+   "visual": {
+    "type": "rank",
+    "n": 5,
+    "of": 5,
+    "title": "MAHARADSCHA",
+    "sub": "Schöneberg · since 1984"
+   },
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Tandoori chicken Indian.jpg"
+  },
+  {
+   "say": "Four: Amrit. Family recipes, born in Kreuzberg in nineteen ninety-six.",
+   "show": "#4: Amrit. Family recipes, born in Kreuzberg in 1996.",
+   "visual": {
+    "type": "headline",
+    "kicker": "#4 · AMRIT",
+    "title": "FAMILY RECIPES SINCE 1996",
+    "sub": "Mitte + more branches"
+   },
+   "emotion": "heart",
+   "move": "peek",
+   "photo": "File:Darjeeling, India, Indian Thali meal.jpg"
+  },
+  {
+   "say": "Three: House of Tandoor. Tandoori chicken, straight from the clay oven.",
+   "show": "#3: House of Tandoor, Charlottenburg. Tandoori chicken, straight from the clay oven.",
+   "visual": {
+    "type": "rank",
+    "n": 3,
+    "of": 5,
+    "title": "HOUSE OF TANDOOR",
+    "sub": "Charlottenburg · clay oven"
+   },
+   "emotion": "laugh",
+   "move": "hop",
+   "photo": "File:Grilled Tandoori chicken.jpg"
+  },
+  {
+   "say": "Two: Prince of Punjab, once called Bahadur. Get the dal makhani.",
+   "show": "#2: Prince of Punjab (ex-Bahadur), Wilmersdorf. Get the dal makhani.",
+   "visual": {
+    "type": "headline",
+    "kicker": "#2 · PRINCE OF PUNJAB",
+    "title": "GET THE DAL MAKHANI",
+    "sub": "Wilmersdorf · ex-Bahadur"
+   },
+   "emotion": "cool",
+   "move": "bounce",
+   "photo": "File:Dal makhani.jpg"
+  },
+  {
+   "say": "Number one: India Club, behind the Adlon. It's in the Michelin Guide. Order the butter chicken.",
+   "say_tts": "Number one: <short pause> India Club, behind the Adlon. It's in the Michelin Guide. Order the butter chicken.",
+   "show": "#1: India Club, behind Hotel Adlon. In the Michelin Guide. Order the butter chicken.",
+   "visual": {
+    "type": "rank",
+    "n": 1,
+    "of": 5,
+    "title": "INDIA CLUB",
+    "sub": "Mitte · Michelin Guide"
+   },
+   "emotion": "star",
+   "move": "spin",
+   "jump": true,
+   "photo": "File:Chicken makhani.jpg",
+   "then": {
+    "at": 4.4,
+    "pose": "celebrate",
+    "emotion": "heart"
+   }
+  },
+  {
+   "say": "Part two: dosas and street food. Follow Berlin in thirty for the best of Berlin!",
+   "show": "Part 2: dosas and street food. Follow Berlin in 30 for the best of Berlin!",
+   "visual": {
+    "type": "cta",
+    "line1": "PART 2:",
+    "line2": "DOSAS!",
+    "verdict": "ORDER NAAN",
+    "flag_icon": "flag_in"
+   },
+   "emotion": "wink",
+   "move": "dance",
+   "photo": "File:CreamyButterChicken.jpg"
+  }
+ ]
+}

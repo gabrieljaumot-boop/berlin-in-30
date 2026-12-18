@@ -154,4 +154,24 @@ def flag_mx(s, col=None, t=0.0):
         im.alpha_composite(fl.crop((x, 0, x + 1, h)), (int((s - w) / 2) + x, int((s - h) / 2 + dy)))
     return im
 
+def flag_in(s, col=None, t=0.0):
+    """Indian flag (full colour, waving; saffron/white/green with the navy 24-spoke Ashoka Chakra). Ignores col."""
+    w, h = int(s * 0.92), int(s * 0.61)
+    fl = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(fl)
+    d.rectangle((0, 0, w, h // 3), fill=(255, 153, 51, 255)); d.rectangle((0, h // 3, w, 2 * h // 3), fill=(255, 255, 255, 255))
+    d.rectangle((0, 2 * h // 3, w, h), fill=(19, 136, 8, 255))
+    cx, cy, R = w / 2, h / 2, h * 0.14
+    navy = (0, 0, 128, 255); lw = max(1, int(R * 0.12))
+    d.ellipse((cx - R, cy - R, cx + R, cy + R), outline=navy, width=lw)
+    for k in range(24):
+        a = k * math.pi / 12
+        d.line((cx, cy, cx + R * math.cos(a), cy + R * math.sin(a)), fill=navy, width=max(1, lw // 2))
+    d.ellipse((cx - R * 0.2, cy - R * 0.2, cx + R * 0.2, cy + R * 0.2), fill=navy)
+    d.rectangle((0, 0, w - 1, h - 1), outline=(0, 0, 0, 90), width=max(2, s // 90))
+    im, _ = _canvas(s); amp = s * 0.035
+    for x in range(w):
+        dy = amp * math.sin(x / w * 2 * math.pi * 1.2 - t * 7) * (x / w)
+        im.alpha_composite(fl.crop((x, 0, x + 1, h)), (int((s - w) / 2) + x, int((s - h) / 2 + dy)))
+    return im
+
 ICONS = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_")}
