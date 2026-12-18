@@ -1,0 +1,149 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "ice-rink-christmas",
+ "topic": "plans",
+ "series": "TOURIST vs LOCAL",
+ "seed": 2312,
+ "send_to": "friend looking for something to do on the Christmas holidays",
+ "teaser": {
+  "text": "WAIT FOR THE €2 TRICK",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Eisstadion Neukölln",
+  "Potsdamer Platz"
+ ],
+ "pinned_comment": "Ice rink Potsdamer Platz: €11 for 60 minutes on weekdays, €12 at weekends, until 10 January. Eisstadion Neukölln (public rink): €4, reduced €2, skate rental from €3.50, season until 14 March. Christmas: closed 24 + 31 Dec; 25 + 26 Dec 9-13 and 14-17; 1 Jan 14-17. Where are you skating?",
+ "story_poll": {
+  "q": "Can you ice skate?",
+  "a": "Yes",
+  "b": "Wobbly"
+ },
+ "caption": {
+  "text": "Berlin ice skating: €11 an hour… or €4 ⛸️\n\nTOURIST: rink at Potsdamer Platz, €11 for 60 minutes (€12 at weekends).\nLOCAL: Eisstadion Neukölln, €4 (reduced €2), skates to rent from €3.50.\n\nOpen over Christmas: 25 + 26 Dec 9-13 and 14-17. Closed 24 + 31 Dec. 1 Jan 14-17.\n\nWho are you taking skating?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "IceSkating",
+   "BerlinWinter",
+   "BerlinTips",
+   "LivingInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear compares the 11 euro hour at the Potsdamer Platz ice rink with the 4 euro public Eisstadion Neukölln, open on 25 and 26 December, with 2 euro reduced entry and skate rental from 3.50 euros."
+ },
+ "sources": [
+  {
+   "name": "berlin.de – Eisstadion Neukölln (prices, Christmas hours, season)",
+   "url": "https://www.berlin.de/en/sports-leisure/ice-rinks/8003000-7794429-eisstadion-neukoelln.en.html"
+  },
+  {
+   "name": "berlin.de – Eisbahn Potsdamer Platz (€11 weekdays, €12 weekends, until 10 Jan)",
+   "url": "https://www.berlin.de/en/sports-leisure/ice-rinks/10000264-7794429-eisbahn-potsdamer-platz.en.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Tourists pay eleven euros for one hour on the ice. Locals pay four.",
+   "show": "Tourists pay €11 for one hour on the ice. Locals pay €4.",
+   "visual": {
+    "type": "hook",
+    "sticker": "TOURIST vs LOCAL",
+    "lines": [
+     "€11",
+     "AN HOUR?"
+    ],
+    "lines2": [
+     "LOCALS",
+     "PAY €4"
+    ],
+    "hot": [
+     "€11",
+     "€4"
+    ]
+   },
+   "emotion": "euro",
+   "move": "shake",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   }
+  },
+  {
+   "say": "Tourist: eleven euros at Potsdamer Platz. Local: four, at the Eisstadion Neukölln.",
+   "show": "Tourist: €11 at Potsdamer Platz. Local: €4 at the Eisstadion Neukölln.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "Tourist",
+     "place": "Potsdamer Platz",
+     "price": "€11"
+    },
+    "bottom": {
+     "label": "Local",
+     "place": "Eisstadion Neukölln",
+     "price": "€4"
+    }
+   },
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "photo2": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "And it's open on Christmas Day and the twenty-sixth. Nine to one, then two to five.",
+   "show": "And it's open on Christmas Day and the 26th. 9 to 1, then 2 to 5.",
+   "visual": {
+    "type": "number",
+    "label": "25 + 26 DEC",
+    "value": "OPEN",
+    "sub": "9–13 · 14–17"
+   },
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "Reduced ticket? Just two euros. Skates to rent from three fifty.",
+   "show": "Reduced ticket? Just €2. Skates to rent from €3.50.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE TRICK",
+    "title": "€2 REDUCED",
+    "sub": "skate rental from €3.50"
+   },
+   "emotion": "star",
+   "move": "spin",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "Only closed on Christmas Eve and New Year's Eve.",
+   "show": "Only closed on Christmas Eve and New Year's Eve.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "calendar",
+    "title": "CLOSED 24 + 31 DEC",
+    "pill": "PLAN AHEAD"
+   },
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "pose": "explain"
+  },
+  {
+   "say": "Eleven or four? Follow Berlin in thirty for free and cheap Berlin, every day!",
+   "show": "€11 or €4? Follow Berlin in 30 for free and cheap Berlin, every day!",
+   "visual": {
+    "type": "cta",
+    "line1": "€11",
+    "line2": "OR €4?",
+    "verdict": "GO FOR €4"
+   },
+   "emotion": "laugh",
+   "move": "dance",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  }
+ ]
+}

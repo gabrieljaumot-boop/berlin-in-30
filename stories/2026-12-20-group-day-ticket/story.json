@@ -1,0 +1,159 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "group-day-ticket",
+ "topic": "money",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 2012,
+ "send_to": "family or friends visiting Berlin over Christmas",
+ "teaser": {
+  "text": "WAIT FOR THE CATCH",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Kleingruppen-Tageskarte"
+ ],
+ "pinned_comment": "BVG/VBB Berlin AB fares until 31 Dec 2026: single €4.00, 24-hour ticket €11.20, Kleingruppen-Tageskarte (small-group day ticket) €35.30 for up to 5 people, unlimited rides together for 24 hours. ABC (incl. BER airport) €37.70. Children under 6 ride free. 5 people: €56 vs €35.30. 4 people: €44.80 vs €35.30. 3 people: €33.60, so 3 single day tickets are cheaper. New fares from 1 Jan 2027. Who's visiting you?",
+ "story_poll": {
+  "q": "Visitors coming for Christmas?",
+  "a": "Yes",
+  "b": "No"
+ },
+ "caption": {
+  "text": "Never buy five BVG day tickets in Berlin 🚇\n\nOne small-group day ticket (Kleingruppen-Tageskarte) covers up to 5 people for 24 hours:\n• 5 × 24-hour ticket AB: €56\n• 1 group ticket AB: €35.30, so €20.70 saved\n• Flying in? ABC (with BER airport): €37.70\n• Kids under 6 ride free anyway\nThe catch: for 3 people, 3 day tickets (€33.60) are cheaper.\n\nPrices valid until 31 December 2026; new fares from 1 January.\n\nWho's visiting you this Christmas?\n\nFollow @berlinin30 for money tips, every day.",
+  "hashtags": [
+   "Berlin",
+   "BVG",
+   "BerlinTips",
+   "BerlinTransport",
+   "ExpatBerlin"
+  ],
+  "alt_text": "Animated Berlin bear explains that five BVG 24-hour tickets cost 56 euros, while one small-group day ticket for up to five people costs 35.30 euros, and that for three people single day tickets are cheaper."
+ },
+ "sources": [
+  {
+   "name": "BVG – Kleingruppen-Tageskarte (€35.30 AB, €37.70 ABC, up to 5 people)",
+   "url": "https://www.bvg.de/de/abos-und-tickets/alle-tickets/24-stunden-karten/kleingruppe"
+  },
+  {
+   "name": "VBB – New fares from 1 January 2026 (24-hour ticket AB €11.20, single €4.00)",
+   "url": "https://www.vbb.de/news/neue-fahrpreise-im-vbb-ab-1-januar-2026/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Never buy five day tickets in Berlin. One covers five people.",
+   "show": "Never buy five day tickets in Berlin. One covers five people.",
+   "visual": {
+    "type": "hook",
+    "sticker": "LOCALS DON'T TELL YOU",
+    "lines": [
+     "5 TICKETS?",
+     "€56"
+    ],
+    "lines2": [
+     "1 TICKET",
+     "€35.30"
+    ],
+    "hot": [
+     "€56",
+     "€35.30"
+    ]
+   },
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   }
+  },
+  {
+   "say": "Five day tickets: fifty-six euros. One Kleingruppen-Tageskarte: thirty-five thirty.",
+   "show": "Five day tickets: €56. One Kleingruppen-Tageskarte: €35.30.",
+   "visual": {
+    "type": "versus",
+    "kicker": "24 HOURS · ZONE AB",
+    "left": {
+     "label": "5 × DAY TICKET",
+     "value": "€56"
+    },
+    "right": {
+     "label": "GROUP TICKET",
+     "value": "€35.30"
+    }
+   },
+   "emotion": "euro",
+   "move": "hop",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "Up to five people, all day, as many rides as you want. Kids under six ride free anyway.",
+   "show": "Up to 5 people, all day, as many rides as you want. Kids under 6 ride free anyway.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SMALL-GROUP DAY TICKET",
+    "title": "UP TO 5 PEOPLE",
+    "sub": "24 hours · unlimited rides"
+   },
+   "emotion": "happy",
+   "move": "bounce",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "That's twenty euros seventy saved. Perfect when your family visits.",
+   "show": "That's €20.70 saved. Perfect when your family visits.",
+   "visual": {
+    "type": "number",
+    "label": "YOU SAVE",
+    "value": "€20.70",
+    "sub": "5 people, one day"
+   },
+   "emotion": "star",
+   "move": "spin",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "The catch: with three people, three day tickets are cheaper.",
+   "show": "The catch: with 3 people, 3 day tickets are cheaper.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "ONLY FROM 4 PEOPLE",
+    "pill": "THE CATCH"
+   },
+   "emotion": "worried",
+   "move": "peek",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "pose": "explain"
+  },
+  {
+   "say": "Landing at BER? Take the ABC version: thirty-seven seventy, airport included.",
+   "show": "Landing at BER? Take the ABC version: €37.70, airport included.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FLYING IN?",
+    "title": "ABC: €37.70",
+    "sub": "BER airport included"
+   },
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "Fifty-six or thirty-five thirty? Follow Berlin in thirty for money tips, every day!",
+   "show": "€56 or €35.30? Follow Berlin in 30 for money tips, every day!",
+   "visual": {
+    "type": "cta",
+    "line1": "€56",
+    "line2": "OR €35.30?",
+    "verdict": "BUY 1 TICKET"
+   },
+   "emotion": "laugh",
+   "move": "dance",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  }
+ ]
+}

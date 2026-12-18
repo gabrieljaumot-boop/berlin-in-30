@@ -1,0 +1,149 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "drachenberg-free",
+ "topic": "plans",
+ "series": "TOURIST vs LOCAL",
+ "seed": 1912,
+ "send_to": "friend who wants a winter walk with a view this weekend",
+ "teaser": {
+  "text": "WAIT FOR THE VIEW",
+  "from": 1,
+  "to": 2
+ },
+ "german": [
+  "Teufelsberg",
+  "Drachenberg"
+ ],
+ "pinned_comment": "Teufelsberg (the old US listening station): €10, reduced €8, ages 8-17 €3, daily 11:00 until sunset, closed 24 + 31 Dec. The Drachenberg right next to it: free, open any time, about 99 m high, with a view of the Teufelsberg domes, the Funkturm, the Olympiastadion and the TV tower. Sunset these days is just before 4 pm. Which hill are you climbing?",
+ "story_poll": {
+  "q": "Been up the Drachenberg?",
+  "a": "Yes",
+  "b": "Not yet"
+ },
+ "caption": {
+  "text": "Berlin's Teufelsberg costs €10… the hill next door is free ⛰️\n\nTOURIST: Teufelsberg field station, €10 (reduced €8), daily 11:00 until sunset, closed 24 + 31 Dec.\nLOCAL: the Drachenberg, right next to it. Free, open any time, about 99 m high.\n\nFrom the top: the white spy-station domes, the Funkturm, the Olympiastadion and the TV tower. Go before sunset (just before 4 pm right now).\n\nWhich hill are you climbing this weekend?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "Teufelsberg",
+   "FreeBerlin",
+   "BerlinWinter",
+   "LivingInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear compares the 10 euro entry to the Teufelsberg listening station with the free Drachenberg hill right next to it, which has views of the spy-station domes and the Berlin skyline."
+ },
+ "sources": [
+  {
+   "name": "berlin.de – Teufelsberg (prices, hours, closed 24 + 31 Dec)",
+   "url": "https://www.berlin.de/sehenswuerdigkeiten/3560349-3558930-teufelsberg.html"
+  },
+  {
+   "name": "berlin.de – Drachenberg (free, open any time, view)",
+   "url": "https://www.berlin.de/sehenswuerdigkeiten/5681116-3558930-drachenberg.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Tourists pay ten euros for this hill. Locals pay zero.",
+   "show": "Tourists pay €10 for this hill. Locals pay €0.",
+   "visual": {
+    "type": "hook",
+    "sticker": "TOURIST vs LOCAL",
+    "lines": [
+     "€10",
+     "FOR A HILL?"
+    ],
+    "lines2": [
+     "LOCALS",
+     "PAY €0"
+    ],
+    "hot": [
+     "€10",
+     "€0"
+    ]
+   },
+   "emotion": "euro",
+   "move": "shake",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   }
+  },
+  {
+   "say": "Tourist: ten euros for the Teufelsberg. Local: zero, for the Drachenberg right next door.",
+   "show": "Tourist: €10 for the Teufelsberg. Local: €0 for the Drachenberg right next door.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "Tourist",
+     "place": "Teufelsberg",
+     "price": "€10"
+    },
+    "bottom": {
+     "label": "Local",
+     "place": "Drachenberg",
+     "price": "€0"
+    }
+   },
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "photo2": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "No gate, no ticket. The Drachenberg is open any time.",
+   "show": "No gate, no ticket. The Drachenberg is open any time.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FREE · ALWAYS OPEN",
+    "title": "DRACHENBERG",
+    "sub": "the hill next door"
+   },
+   "emotion": "star",
+   "move": "peek",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "From the top: the old spy domes, the Funkturm and the TV tower.",
+   "show": "From the top: the old spy domes, the Funkturm and the TV tower.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "arrow_up",
+    "title": "SPY DOMES + SKYLINE",
+    "pill": "THE VIEW"
+   },
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "pose": "explain"
+  },
+  {
+   "say": "Go before sunset, just before four p m. The Teufelsberg is closed on the twenty-fourth and thirty-first anyway.",
+   "show": "Go before sunset, just before 4 pm. The Teufelsberg is closed on 24 and 31 December anyway.",
+   "visual": {
+    "type": "number",
+    "label": "SUNSET",
+    "value": "~15:55",
+    "sub": "Teufelsberg closed 24 + 31 Dec"
+   },
+   "emotion": "wink",
+   "move": "bounce",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "Ten euros or zero? Follow Berlin in thirty for free Berlin, every day!",
+   "show": "€10 or €0? Follow Berlin in 30 for free Berlin, every day!",
+   "visual": {
+    "type": "cta",
+    "line1": "€10",
+    "line2": "OR €0?",
+    "verdict": "GO FOR €0"
+   },
+   "emotion": "laugh",
+   "move": "dance",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  }
+ ]
+}

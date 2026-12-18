@@ -1,0 +1,153 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "charlottenburg-garden",
+ "topic": "plans",
+ "series": "TOURIST vs LOCAL",
+ "seed": 2412,
+ "send_to": "family member visiting for Christmas who loves palaces",
+ "teaser": {
+  "text": "WAIT FOR CHRISTMAS DAY",
+  "from": 1,
+  "to": 2
+ },
+ "german": [
+  "Schloss Charlottenburg",
+  "Spree"
+ ],
+ "pinned_comment": "Schloss Charlottenburg (Old Palace): €12, reduced €8, winter Tue-Sun 10:00-16:30. Christmas: closed 24 + 25 Dec, open 26 Dec 10:00-16:30, 31 Dec until 14:30. The palace garden: free, open daily from 8:00 until dark, Christmas Day included. Who are you taking for a walk?",
+ "story_poll": {
+  "q": "Been to the palace garden?",
+  "a": "Yes",
+  "b": "Not yet"
+ },
+ "caption": {
+  "text": "Berlin's Schloss Charlottenburg: €12 for the palace… the garden is free 🏰\n\nTOURIST: the Old Palace rooms, €12 (reduced €8). Closed 24 + 25 Dec, open 26 Dec 10:00-16:30.\nLOCAL: the palace garden, free, daily from 8:00 until dark, even on Christmas Day.\n\nThe walk: the Baroque garden, the carp pond, then along the Spree.\n\nWho are you taking for a Christmas walk?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "SchlossCharlottenburg",
+   "FreeBerlin",
+   "BerlinWinter",
+   "LivingInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear compares the 12 euro ticket for Charlottenburg Palace with its free palace garden, open daily from 8 am until dark, even on Christmas Day, with the Baroque garden, carp pond and river Spree."
+ },
+ "sources": [
+  {
+   "name": "SPSG – Schlossgarten Charlottenburg (free, daily 8:00 until dark)",
+   "url": "https://spsg.de/en/palaces-gardens/object/schlossgarten-charlottenburg"
+  },
+  {
+   "name": "berlin.de – Schloss Charlottenburg (€12, winter hours)",
+   "url": "https://www.berlin.de/museum/3109862-2926344-schloss-charlottenburg.html"
+  },
+  {
+   "name": "berlin.de – Museums: special opening hours over the holidays 2026/27",
+   "url": "https://www.berlin.de/museum/4661673-2926344-special-opening-hours-holidays.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Tourists pay twelve euros at Schloss Charlottenburg. Locals pay zero.",
+   "show": "Tourists pay €12 at Schloss Charlottenburg. Locals pay €0.",
+   "visual": {
+    "type": "hook",
+    "sticker": "TOURIST vs LOCAL",
+    "lines": [
+     "€12",
+     "FOR A PALACE?"
+    ],
+    "lines2": [
+     "LOCALS",
+     "PAY €0"
+    ],
+    "hot": [
+     "€12",
+     "€0"
+    ]
+   },
+   "emotion": "euro",
+   "move": "shake",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   }
+  },
+  {
+   "say": "Tourist: twelve euros for the palace rooms. Local: zero, for the palace garden.",
+   "show": "Tourist: €12 for the palace rooms. Local: €0 for the palace garden.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "Tourist",
+     "place": "palace rooms",
+     "price": "€12"
+    },
+    "bottom": {
+     "label": "Local",
+     "place": "palace garden",
+     "price": "€0"
+    }
+   },
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "photo2": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "The garden is free, every day from eight until dark. Even on Christmas Day.",
+   "show": "The garden is free, every day from 8 until dark. Even on Christmas Day.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FREE · EVERY DAY",
+    "title": "PALACE GARDEN",
+    "sub": "8:00 until dark"
+   },
+   "emotion": "star",
+   "move": "peek",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "The walk: the Baroque garden, the carp pond, then along the Spree.",
+   "show": "The walk: the Baroque garden, the carp pond, then along the Spree.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "drop",
+    "title": "BAROQUE GARDEN + CARP POND",
+    "pill": "THE WALK"
+   },
+   "emotion": "heart",
+   "move": "hop",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "pose": "explain"
+  },
+  {
+   "say": "Want the rooms anyway? The palace is closed on the twenty-fourth and twenty-fifth, open on the twenty-sixth.",
+   "show": "Want the rooms anyway? The palace is closed on 24 and 25 December, open on the 26th.",
+   "visual": {
+    "type": "number",
+    "label": "PALACE ROOMS",
+    "value": "26 DEC",
+    "sub": "closed 24 + 25 Dec"
+   },
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "Twelve or zero? Follow Berlin in thirty for free Berlin, every day!",
+   "show": "€12 or €0? Follow Berlin in 30 for free Berlin, every day!",
+   "visual": {
+    "type": "cta",
+    "line1": "€12",
+    "line2": "OR €0?",
+    "verdict": "GO FOR €0"
+   },
+   "emotion": "laugh",
+   "move": "dance",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  }
+ ]
+}

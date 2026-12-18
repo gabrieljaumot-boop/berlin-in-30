@@ -1,0 +1,141 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "second-christmas-day",
+ "topic": "wtf",
+ "series": "WTF GERMANY",
+ "seed": 2212,
+ "send_to": "friend from the UK or Ireland spending Christmas in Berlin",
+ "teaser": {
+  "text": "WAIT FOR THE TREE",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Erster Weihnachtsfeiertag",
+  "Zweiter Weihnachtsfeiertag",
+  "Heiligabend"
+ ],
+ "pinned_comment": "In Germany, 25 December is the Erster Weihnachtsfeiertag and 26 December the Zweiter Weihnachtsfeiertag: both public holidays. Heiligabend (24 Dec) is not a public holiday, but in Berlin shops may only open until 14:00 (Thursday this year). Traditionally the tree is decorated on the 24th and stays up until 6 January; the BSR picks trees up in January. What do you call the 26th at home?",
+ "story_poll": {
+  "q": "Do you call it Boxing Day?",
+  "a": "Yes",
+  "b": "No"
+ },
+ "caption": {
+  "text": "Berlin Christmas fact: in Germany, 26 December isn't Boxing Day 🎄\n\n• 25 Dec: Erster Weihnachtsfeiertag (first Christmas Day)\n• 26 Dec: Zweiter Weihnachtsfeiertag (second Christmas Day)\nBoth are public holidays.\n• 24 Dec (Heiligabend) is the big night with the presents, but NOT a holiday: shops close at 14:00 on Thursday.\n• Traditionally the tree goes up on the 24th and stays until 6 January.\n\nWhat do you call the 26th where you're from?\n\nFollow @berlinin30 for German life, explained.",
+  "hashtags": [
+   "Berlin",
+   "Weihnachten",
+   "Germany",
+   "ExpatBerlin",
+   "GermanCulture"
+  ],
+  "alt_text": "Animated Berlin bear explains that in Germany 25 and 26 December are the first and second Christmas Day, both public holidays, that 24 December is the main evening but not a holiday, and that the tree traditionally stays up until 6 January."
+ },
+ "sources": [
+  {
+   "name": "berlin.de – Feiertage in Berlin",
+   "url": "https://www.berlin.de/kultur-und-tickets/feiertage/"
+  },
+  {
+   "name": "berlin.de – Ladenöffnung an Heiligabend (bis 14 Uhr)",
+   "url": "https://www.berlin.de/special/shopping/sonntag/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Germany has no Boxing Day. It has Christmas Day two.",
+   "show": "Germany has no Boxing Day. It has Christmas Day 2.",
+   "visual": {
+    "type": "hook",
+    "sticker": "WTF GERMANY",
+    "lines": [
+     "BOXING",
+     "DAY?"
+    ],
+    "lines2": [
+     "CHRISTMAS",
+     "DAY 2"
+    ],
+    "hot": [
+     "BOXING",
+     "DAY 2"
+    ]
+   },
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   }
+  },
+  {
+   "say": "Erster and Zweiter Weihnachtsfeiertag: the first and second Christmas Day. Both are days off.",
+   "show": "Erster and Zweiter Weihnachtsfeiertag: the first and second Christmas Day. Both are days off.",
+   "visual": {
+    "type": "headline",
+    "kicker": "25 + 26 DECEMBER",
+    "title": "2 CHRISTMAS DAYS",
+    "sub": "both public holidays"
+   },
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "And it all starts on Heiligabend, the evening of the twenty-fourth. That's when the presents come.",
+   "show": "And it all starts on Heiligabend, the evening of the 24th. That's when the presents come.",
+   "visual": {
+    "type": "number",
+    "label": "CHRISTMAS",
+    "value": "3 DAYS",
+    "sub": "24 evening → 26"
+   },
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "But Heiligabend is no holiday. On Thursday, the twenty-fourth of December, shops close at two p m.",
+   "show": "But Heiligabend is no holiday. On Thursday, 24 December, shops close at 2 pm.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "SHOPS CLOSE 14:00",
+    "pill": "THURSDAY 24 DEC"
+   },
+   "emotion": "worried",
+   "move": "peek",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "pose": "explain"
+  },
+  {
+   "say": "And the tree? Traditionally it goes up on the twenty-fourth and stays until the sixth of January.",
+   "show": "And the tree? Traditionally it goes up on the 24th and stays until 6 January.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE TREE",
+    "title": "24 DEC → 6 JAN",
+    "sub": "the traditional way"
+   },
+   "emotion": "heart",
+   "move": "slide",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  },
+  {
+   "say": "Boxing Day or Christmas Day number two? Follow Berlin in thirty for German life, explained!",
+   "show": "Boxing Day or Christmas Day 2? Follow Berlin in 30 for German life, explained!",
+   "visual": {
+    "type": "cta",
+    "line1": "BOXING DAY",
+    "line2": "OR DAY 2?"
+   },
+   "emotion": "laugh",
+   "move": "dance",
+   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+  }
+ ]
+}
