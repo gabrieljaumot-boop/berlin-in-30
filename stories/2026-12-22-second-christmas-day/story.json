@@ -36,12 +36,12 @@
  },
  "sources": [
   {
-   "name": "berlin.de – Feiertage in Berlin",
-   "url": "https://www.berlin.de/kultur-und-tickets/feiertage/"
+   "name": "Berliner Ladenöffnungsgesetz §3 (24 Dec: shops 7:00-14:00)",
+   "url": "https://gesetze.berlin.de/bsbe/document/jlr-LadOeffnGBErahmen"
   },
   {
-   "name": "berlin.de – Ladenöffnung an Heiligabend (bis 14 Uhr)",
-   "url": "https://www.berlin.de/special/shopping/sonntag/"
+   "name": "Berlin Feiertagsgesetz (25 + 26 Dec public holidays)",
+   "url": "https://gesetze.berlin.de/bsbe/document/jlr-FeiertGBErahmen"
   }
  ],
  "scenes": [
