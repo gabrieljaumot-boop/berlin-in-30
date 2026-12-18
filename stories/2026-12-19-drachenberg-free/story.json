@@ -65,10 +65,11 @@
    },
    "emotion": "euro",
    "move": "shake",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "photo": "File:Field Station Berlin Herbst 2022.jpg",
    "jump": true,
    "cut": {
-    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+    "video": "File:Berlin-Mitte from Drachenberg during new year celebration 2023 01.webm",
+    "photo": "File:New year celebration 2023 on Drachenberg Berlin 05.jpg"
    }
   },
   {
@@ -89,8 +90,8 @@
    },
    "emotion": "cool",
    "move": "slide",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
-   "photo2": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Die Vandalen waren schon da - panoramio.jpg",
+   "photo2": "File:Drachenberg-Kuppe Berlin 2011.jpg"
   },
   {
    "say": "No gate, no ticket. The Drachenberg is open any time.",
@@ -103,7 +104,7 @@
    },
    "emotion": "star",
    "move": "peek",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Drachenberg Berlin 2021-11-22 04.jpg"
   },
   {
    "say": "From the top: the old spy domes, the Funkturm and the TV tower.",
@@ -116,8 +117,9 @@
    },
    "emotion": "happy",
    "move": "hop",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
-   "pose": "explain"
+   "photo": "File:New year celebration 2023 on Drachenberg Berlin 06.jpg",
+   "pose": "explain",
+   "video": "File:Berlin-Wilmersdorf and Schöneberg from Drachenberg during new year celebration 2023 01.webm"
   },
   {
    "say": "Go before sunset, just before four p m. The Teufelsberg is closed on the twenty-fourth and thirty-first anyway.",
@@ -130,7 +132,7 @@
    },
    "emotion": "wink",
    "move": "bounce",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:NSA-Station Teufelsberg (2009).jpg"
   },
   {
    "say": "Ten euros or zero? Follow Berlin in thirty for free Berlin, every day!",
@@ -143,7 +145,7 @@
    },
    "emotion": "laugh",
    "move": "dance",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Field Station Berlin Herbst 2022.jpg"
   }
  ]
 }

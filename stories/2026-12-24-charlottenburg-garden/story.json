@@ -69,10 +69,10 @@
    },
    "emotion": "euro",
    "move": "shake",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "photo": "File:Schloss Charlottenburg nachts (Zuschnitt).jpg",
    "jump": true,
    "cut": {
-    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+    "photo": "File:Schloßgarten Schloß Charlottenburg - panoramio.jpg"
    }
   },
   {
@@ -93,8 +93,8 @@
    },
    "emotion": "cool",
    "move": "slide",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
-   "photo2": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Berlin, Charlottenburg, Schloss, 2012-07 CN-03.jpg",
+   "photo2": "File:Schloss Charlottenburg, Nordansicht.jpg"
   },
   {
    "say": "The garden is free, every day from eight until dark. Even on Christmas Day.",
@@ -107,7 +107,7 @@
    },
    "emotion": "star",
    "move": "peek",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Berlin Schloss Charlottenburg (S41 2558).jpg"
   },
   {
    "say": "The walk: the Baroque garden, the carp pond, then along the Spree.",
@@ -120,7 +120,7 @@
    },
    "emotion": "heart",
    "move": "hop",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "photo": "File:Das Teehaus Belvedere im Schlossgarten Charlottenburg - panoramio.jpg",
    "pose": "explain"
   },
   {
@@ -134,7 +134,7 @@
    },
    "emotion": "think",
    "move": "bounce",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Schloss-Charlottenburg Berlin.jpg"
   },
   {
    "say": "Twelve or zero? Follow Berlin in thirty for free Berlin, every day!",
@@ -147,7 +147,7 @@
    },
    "emotion": "laugh",
    "move": "dance",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Schloss Charlottenburg nachts (Zuschnitt).jpg"
   }
  ]
 }

@@ -64,11 +64,12 @@
    },
    "emotion": "shock",
    "move": "shake",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "photo": "File:S-Bahn Berlin - Berlin Hbf (3968786526).jpg",
    "jump": true,
    "cut": {
-    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
-   }
+    "photo": "File:BVG machine.jpg"
+   },
+   "video": "File:Berlin Hauptbahnhof S3.webm"
   },
   {
    "say": "Five day tickets: fifty-six euros. One Kleingruppen-Tageskarte: thirty-five thirty.",
@@ -87,7 +88,7 @@
    },
    "emotion": "euro",
    "move": "hop",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Berlin Ticket Mashine S and U bahn.JPG"
   },
   {
    "say": "Up to five people, all day, as many rides as you want. Kids under six ride free anyway.",
@@ -100,7 +101,7 @@
    },
    "emotion": "happy",
    "move": "bounce",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:DB S BAHN S75 TRAIN AT BERLIN HAUPTBAHNHOF GERMANY JUNE 2013 (9022186555).jpg"
   },
   {
    "say": "That's twenty euros seventy saved. Perfect when your family visits.",
@@ -113,7 +114,7 @@
    },
    "emotion": "star",
    "move": "spin",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Tickets, BVG Berlin (27166901954).jpg"
   },
   {
    "say": "The catch: with three people, three day tickets are cheaper.",
@@ -126,7 +127,7 @@
    },
    "emotion": "worried",
    "move": "peek",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "photo": "File:U-Bahnhof Unter den Linden Ticketmaschine.jpg",
    "pose": "explain"
   },
   {
@@ -140,7 +141,7 @@
    },
    "emotion": "cool",
    "move": "slide",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Berlin Brandenburg Airport Terminal 1.jpg"
   },
   {
    "say": "Fifty-six or thirty-five thirty? Follow Berlin in thirty for money tips, every day!",
@@ -153,7 +154,7 @@
    },
    "emotion": "laugh",
    "move": "dance",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:S-Bahn Berlin - Berlin Hbf (3968786526).jpg"
   }
  ]
 }

@@ -67,11 +67,12 @@
    },
    "emotion": "shock",
    "move": "shake",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "photo": "File:Berlin Ostbahnhof interior4.JPG",
    "jump": true,
    "cut": {
-    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
-   }
+    "photo": "File:2019-08-01 Krustenbrot for sale at supermarket.jpg"
+   },
+   "video": "File:Berlin Gesundbrunnen station lub 2026-02-07 night.webm"
   },
   {
    "say": "Holidays today and tomorrow, then Sunday, so shops reopen on Monday, the twenty-eighth of December.",
@@ -84,7 +85,7 @@
    },
    "emotion": "worried",
    "move": "peek",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Galeria Kaufhof Berlin-Alexanderplatz, 2024 (01).jpg"
   },
   {
    "say": "The trick: supermarkets inside big train stations can open on holidays.",
@@ -97,7 +98,7 @@
    },
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "photo": "File:Bad Ems, Germany - Lidl inside.jpg",
    "pose": "explain"
   },
   {
@@ -121,7 +122,7 @@
    },
    "emotion": "happy",
    "move": "bounce",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Bahnhof Berlin Friedrichstraße - Detailansicht.jpg"
   },
   {
    "say": "Most open around eight till ten p m. Holiday hours can change, so check before you go.",
@@ -134,7 +135,7 @@
    },
    "emotion": "think",
    "move": "slide",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Berlin Ostbahnhof2.JPG"
   },
   {
    "say": "Shut for three days, or open today? Follow Berlin in thirty for Berlin tips, every day!",
@@ -147,7 +148,7 @@
    },
    "emotion": "laugh",
    "move": "dance",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Berlin Ostbahnhof interior4.JPG"
   }
  ]
 }

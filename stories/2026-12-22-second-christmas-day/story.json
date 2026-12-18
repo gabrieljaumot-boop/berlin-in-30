@@ -66,11 +66,12 @@
    },
    "emotion": "shock",
    "move": "shake",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "photo": "File:Christmas tree with presents in a privite house on Christmas Eve night.jpg",
    "jump": true,
    "cut": {
-    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
-   }
+    "photo": "File:WikiBär2019 Weihnachtsgans.jpg"
+   },
+   "video": "File:Weihnachtsbaum Spieluhr.webm"
   },
   {
    "say": "Erster and Zweiter Weihnachtsfeiertag: the first and second Christmas Day. Both are days off.",
@@ -83,7 +84,7 @@
    },
    "emotion": "happy",
    "move": "hop",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Christmas room in Sweden.jpg"
   },
   {
    "say": "And it all starts on Heiligabend, the evening of the twenty-fourth. That's when the presents come.",
@@ -96,7 +97,7 @@
    },
    "emotion": "star",
    "move": "bounce",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Christmas tree with presents - 2015.JPG"
   },
   {
    "say": "But Heiligabend is no holiday. On Thursday, the twenty-fourth of December, shops close at two p m.",
@@ -109,7 +110,7 @@
    },
    "emotion": "worried",
    "move": "peek",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
+   "photo": "File:Galeria Kaufhof Berlin-Alexanderplatz, 2024 (01).jpg",
    "pose": "explain"
   },
   {
@@ -123,7 +124,7 @@
    },
    "emotion": "heart",
    "move": "slide",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Man on ladder decorating Christmas tree in living room.jpg"
   },
   {
    "say": "Boxing Day or Christmas Day number two? Follow Berlin in thirty for German life, explained!",
@@ -135,7 +136,7 @@
    },
    "emotion": "laugh",
    "move": "dance",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Christmas tree with presents in a privite house on Christmas Eve night.jpg"
   }
  ]
 }
