@@ -20,7 +20,9 @@
   "Prenzlauer Berg",
   "Sredzkistraße",
   "Güntzelstraße",
-  "Bornimer Straße"
+  "Bornimer Straße",
+  "Tandoori Nächte",
+  "Nächte"
  ],
  "pinned_comment": "Our ranking, based on five Berlin food guides (Top10 Berlin, The Berliner, visitBerlin, Falstaff, tip Berlin). Part 2 = dosas, biryani and street food. 1 Chutnify, Sredzkistraße 43, Prenzlauer Berg (also Pflügerstraße 25, Neukölln and Uhlandstraße 157, Charlottenburg): ghee roast masala dosa, chutneys. 2 Saravanaa Bhavan, Potsdamer Platz 5: all vegetarian, dosas and thali. 3 Gapshap, Güntzelstraße 19, Wilmersdorf: chaat, street food, dosa brunch at weekends. 4 Tandoori Nächte, Bornimer Straße 4, Halensee: Hyderabadi dum biryani. 5 W - der Imbiss, Kastanienallee 49: naan pizza from the oven (cash only). Holiday hours can change: check before you go. Which one did we miss?",
  "story_poll": {
@@ -117,8 +119,8 @@
    "photo": "File:Nan, Noon, Paan, Faan- kolkata.jpg"
   },
   {
-   "say": "Four: Tandoori Nächte in Halensee. Hyderabadi biryani, slow-cooked in a sealed pot.",
-   "show": "#4: Tandoori Nächte, Halensee. Hyderabadi biryani, slow-cooked in a sealed pot.",
+   "say": "Four: Tandoori Nächte. Hyderabadi biryani, cooked in a sealed pot.",
+   "show": "#4: Tandoori Nächte, Halensee. Hyderabadi biryani, cooked in a sealed pot.",
    "visual": {
     "type": "headline",
     "kicker": "#4 · TANDOORI NÄCHTE",
@@ -144,7 +146,7 @@
    "photo": "File:Crispy Pani Puri.jpg"
   },
   {
-   "say": "Two: Saravanaa Bhavan at Potsdamer Platz. All vegetarian, and the thali feeds a bear.",
+   "say": "Two: Saravanaa Bhavan. All vegetarian, and the thali feeds a bear.",
    "show": "#2: Saravanaa Bhavan, Potsdamer Platz. All vegetarian, and the thali feeds a bear.",
    "visual": {
     "type": "headline",
@@ -157,9 +159,9 @@
    "photo": "File:Vegetarian Thali 4.jpg"
   },
   {
-   "say": "Number one: Chutnify in Prenzlauer Berg. Get the ghee roast masala dosa, with fresh chutneys.",
-   "say_tts": "Number one: <short pause> Chutnify in Prenzlauer Berg. Get the ghee roast masala dosa, with fresh chutneys.",
-   "show": "#1: Chutnify, Prenzlauer Berg. Get the ghee roast masala dosa, with fresh chutneys.",
+   "say": "Number one: Chutnify in Prenzlauer Berg. Get the ghee roast masala dosa.",
+   "say_tts": "Number one: <short pause> Chutnify in Prenzlauer Berg. Get the ghee roast masala dosa.",
+   "show": "#1: Chutnify, Prenzlauer Berg. Get the ghee roast masala dosa.",
    "visual": {
     "type": "rank",
     "n": 1,
