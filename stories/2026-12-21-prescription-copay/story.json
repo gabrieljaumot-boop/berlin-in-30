@@ -63,10 +63,10 @@
    },
    "emotion": "shock",
    "move": "shake",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
    "jump": true,
+   "photo": "File:Berlin-Weissensee Berliner Allee Apotheke.jpg",
    "cut": {
-    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+    "photo": "File:Flora Apotheke Berlin Weissensee 001.jpg"
    }
   },
   {
@@ -86,7 +86,7 @@
    },
    "emotion": "worried",
    "move": "hop",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Flora Apotheke Berlin Weissensee 012.jpg"
   },
   {
    "say": "The rule stays: ten percent of the price, with a higher floor and ceiling.",
@@ -99,7 +99,7 @@
    },
    "emotion": "think",
    "move": "peek",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Flora Apotheke Berlin Weissensee 004a.jpg"
   },
   {
    "say": "A night in hospital? Fifteen euros a day instead of ten.",
@@ -112,7 +112,7 @@
    },
    "emotion": "sad",
    "move": "bounce",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Franziskus-Krankenhaus Berlin Eingang.jpg"
   },
   {
    "say": "The trick: keep every receipt. Above two percent of your income, your Krankenkasse can let you off.",
@@ -125,8 +125,8 @@
    },
    "emotion": "wink",
    "move": "slide",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
-   "pose": "explain"
+   "pose": "explain",
+   "photo": "File:Receipt from the store (PNG).jpg"
   },
   {
    "say": "Up to fifteen euros a prescription? Follow Berlin in thirty for money tips, every day!",
@@ -139,7 +139,7 @@
    },
    "emotion": "cool",
    "move": "dance",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Berlin-Weissensee Berliner Allee Apotheke.jpg"
   }
  ]
 }

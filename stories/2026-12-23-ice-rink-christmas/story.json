@@ -65,10 +65,10 @@
    },
    "emotion": "euro",
    "move": "shake",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
    "jump": true,
+   "photo": "File:Blick vom fernsehturm eislaufen 17.12.2009 14-12-30.jpg",
    "cut": {
-    "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+    "photo": "File:Berlin Eisbahn Lankwitz lub 2025-01-13.jpg"
    }
   },
   {
@@ -83,14 +83,14 @@
     },
     "bottom": {
      "label": "Local",
-     "place": "Eisstadion Neukölln",
+     "place": "public Eisstadion",
      "price": "€4"
     }
    },
    "emotion": "cool",
    "move": "slide",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
-   "photo2": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Potsdamer Platz vom Reichstag aus 2005.jpg",
+   "photo2": "File:Öffentliches Eislaufen im Sportforum Hohenschönhausen.jpg"
   },
   {
    "say": "And it's open on Christmas Day and the twenty-sixth. Nine to one, then two to five.",
@@ -103,7 +103,7 @@
    },
    "emotion": "happy",
    "move": "hop",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Horst-Dohm-Eisstadion 01.jpg"
   },
   {
    "say": "Reduced ticket? Just two euros. Skates to rent from three fifty.",
@@ -116,7 +116,7 @@
    },
    "emotion": "star",
    "move": "spin",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Ice rink at Place D’Youville, Quebec City.jpg"
   },
   {
    "say": "Only closed on Christmas Eve and New Year's Eve.",
@@ -129,8 +129,8 @@
    },
    "emotion": "think",
    "move": "peek",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg",
-   "pose": "explain"
+   "pose": "explain",
+   "photo": "File:Clp 20060514 Sportforum Eisstadion.jpg"
   },
   {
    "say": "Eleven or four? Follow Berlin in thirty for free and cheap Berlin, every day!",
@@ -143,7 +143,7 @@
    },
    "emotion": "laugh",
    "move": "dance",
-   "photo": "File:Teufelsberg with snow 2021-01-31 09.jpg"
+   "photo": "File:Blick vom fernsehturm eislaufen 17.12.2009 14-12-30.jpg"
   }
  ]
 }
