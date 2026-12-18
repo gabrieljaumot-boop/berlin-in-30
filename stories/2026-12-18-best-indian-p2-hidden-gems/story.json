@@ -1,0 +1,201 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "best-indian-p2-hidden",
+ "topic": "city",
+ "series": "BEST OF BERLIN",
+ "seed": 1823,
+ "send_to": "the friend who says they know every Indian place in Berlin",
+ "teaser": {
+  "text": "PART 2 · WAIT FOR NUMBER 1",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Arminiusmarkthalle",
+  "Moabit",
+  "Kantstraße",
+  "Bülowstraße",
+  "Schöneberg",
+  "Uber Platz"
+ ],
+ "pinned_comment": "Our ranking, from Berlin food guides (The Berliner, tip Berlin, Top10 Berlin, Crème Guides) and what they keep recommending. Part 2 = hidden gems. 1 Khaugalli, Arminiusmarkthalle, Arminiusstraße 2-4, Moabit (Mumbai street food by two sisters: vada pav, pani puri). 2 Mr Chai-Wala, Kantstraße 31, Charlottenburg (South Indian: lamb kothu, masala dosa). 3 Agni, Kaiserin-Augusta-Allee 1, Moabit + Prenzlauer Allee 154 (Punjabi, lots of vegan, kulcha). 4 Spice Junction, Bülowstraße 44, Schöneberg (Indian supermarket with a snack bar: samosa chaat). 5 Swadesh, Uber Platz, Friedrichshain (North Indian, parathas). Holiday hours can change: check before you go. Which one did we miss?",
+ "story_poll": {
+  "q": "Vada pav or kothu?",
+  "a": "Vada pav",
+  "b": "Kothu"
+ },
+ "caption": {
+  "text": "PART 2 · Berlin's best Indian street food hides in a market hall: our top 5 hidden gems 🇮🇳\n\n1. Khaugalli, Arminiusmarkthalle (Moabit): Mumbai street food by two sisters. Get the vada pav\n2. Mr Chai-Wala, Kantstraße 31 (Charlottenburg): South Indian, order the lamb kothu\n3. Agni, Kaiserin-Augusta-Allee 1 (Moabit) + Prenzlauer Allee 154: Punjabi food, lots of it vegan\n4. Spice Junction, Bülowstraße 44 (Schöneberg): an Indian supermarket with a snack bar. Samosa chaat\n5. Swadesh, Uber Platz (Friedrichshain): North Indian chefs, fresh parathas\n\nOur ranking, from Berlin food guides. Part 1 (dosas, biryani and street food) is on our profile. Holiday hours can change: check before you go.\n\nVada pav or kothu?\n\nFollow @berlinin30 for the best of Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "IndianFood",
+   "StreetFood",
+   "IndiansInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear mascot ranks five hidden-gem Indian spots in Berlin: Swadesh at Uber Platz, Spice Junction in Schöneberg, Agni in Moabit, Mr Chai-Wala on Kantstraße and Khaugalli in the Arminiusmarkthalle, with photos of vada pav, kothu, samosa chaat and parathas."
+ },
+ "sources": [
+  {
+   "name": "The Berliner – Khaugalli's founders (Mumbai street food in Arminiusmarkthalle, sisters Manjula and Anjali Dube; 17 Jul 2025)",
+   "url": "https://www.the-berliner.com/food/khaugallis-founders-share-their-favourite-berlin-restaurants/"
+  },
+  {
+   "name": "The Berliner – Spice revolution: Berlin's best Indian restaurants (15 Jul 2025)",
+   "url": "https://www.the-berliner.com/food/best-indian-restaurants-berlin/"
+  },
+  {
+   "name": "Crème Guides – Mr Chai Wala (South Indian, lamb kothu, Kantstraße 31)",
+   "url": "https://www.cremeguides.com/en/berlin/mr-chai-wala-indian-colourful-and-authentic/"
+  },
+  {
+   "name": "Top10 Berlin – Mr Chai-Wala (Kantstraße 31, hours)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/indian-restaurants-3001/mr-chai-wala"
+  },
+  {
+   "name": "tip Berlin – Indische Restaurants in Berlin (Agni: Punjabi, kulcha, parathas, paneer)",
+   "url": "https://www.tip-berlin.de/essen-trinken/restaurants/indische-restaurants-berlin/"
+  },
+  {
+   "name": "The Berliner – Spice Junction: Indian street food in a supermarket (Bülowstraße 44)",
+   "url": "https://www.the-berliner.com/food/spice-junction-authentic-indian-street-food-berlin-supermarket/"
+  },
+  {
+   "name": "Uber Platz – Swadesh (North Indian chefs, tandoori, parathas, daily from 11:30)",
+   "url": "https://www.uber-platz.de/en/eat-drink/swadesh"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's best Indian street food hides in a market hall. Here's part two.",
+   "show": "Berlin's best Indian street food hides in a market hall. Here's part 2.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BEST OF BERLIN",
+    "lines": [
+     "PART 2",
+     "BEST INDIAN",
+     "STREET FOOD"
+    ],
+    "lines2": [
+     "PART 2:",
+     "HIDDEN GEMS"
+    ],
+    "hot": [
+     "PART",
+     "2",
+     "STREET",
+     "FOOD",
+     "GEMS"
+    ],
+    "flag_icon": "flag_in",
+    "flags": [
+     [
+      190,
+      1180,
+      230,
+      -8
+     ]
+    ]
+   },
+   "emotion": "star",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:Arminius-Markthallt.jpg",
+   "cut": {
+    "photo": "File:Vada Pav-Indian street food.JPG"
+   }
+  },
+  {
+   "say": "Five: Swadesh at Uber Platz. North Indian chefs, fresh parathas.",
+   "show": "#5: Swadesh, Uber Platz. North Indian chefs, fresh parathas.",
+   "visual": {
+    "type": "rank",
+    "n": 5,
+    "of": 5,
+    "title": "SWADESH",
+    "sub": "Uber Platz · parathas"
+   },
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Paratha is a dough fried flatbread of India and Pakistan.jpg"
+  },
+  {
+   "say": "Four: Spice Junction, an Indian supermarket. Its snack bar does samosa chaat.",
+   "show": "#4: Spice Junction, an Indian supermarket in Schöneberg. Its snack bar does samosa chaat.",
+   "visual": {
+    "type": "headline",
+    "kicker": "#4 · SPICE JUNCTION",
+    "title": "SNACKS IN A SUPERMARKET",
+    "sub": "Schöneberg · samosa chaat"
+   },
+   "emotion": "laugh",
+   "move": "peek",
+   "photo": "File:Samosa chaat garnished with sev, onions, and peanuts on plate.jpg"
+  },
+  {
+   "say": "Three: Agni in Moabit. Punjabi food, lots of it vegan.",
+   "show": "#3: Agni, Moabit + Prenzlauer Berg. Punjabi food, lots of it vegan.",
+   "visual": {
+    "type": "rank",
+    "n": 3,
+    "of": 5,
+    "title": "AGNI",
+    "sub": "Moabit · Punjabi"
+   },
+   "emotion": "heart",
+   "move": "hop",
+   "photo": "File:Amritsari kulcha chana.jpg"
+  },
+  {
+   "say": "Two: Mr Chai-Wala on Kantstraße. Get the lamb kothu.",
+   "show": "#2: Mr Chai-Wala, Kantstraße. South Indian. Get the lamb kothu.",
+   "visual": {
+    "type": "headline",
+    "kicker": "#2 · MR CHAI-WALA",
+    "title": "GET THE KOTHU",
+    "sub": "Charlottenburg · South Indian"
+   },
+   "emotion": "cool",
+   "move": "bounce",
+   "photo": "File:Kothu porotta making.jpg"
+  },
+  {
+   "say": "Number one: Khaugalli, in the Arminiusmarkthalle. Two sisters, Mumbai street food. Get the vada pav.",
+   "say_tts": "Number one: <short pause> Khaugalli, in the Arminiusmarkthalle. Two sisters, Mumbai street food. Get the vada pav.",
+   "show": "#1: Khaugalli, Arminiusmarkthalle (Moabit). Two sisters, Mumbai street food. Get the vada pav.",
+   "visual": {
+    "type": "rank",
+    "n": 1,
+    "of": 5,
+    "title": "KHAUGALLI",
+    "sub": "Moabit · market hall"
+   },
+   "emotion": "euro",
+   "move": "spin",
+   "jump": true,
+   "photo": "File:Crunchy Crispy Vada pav.jpg",
+   "then": {
+    "at": 4.0,
+    "pose": "celebrate",
+    "emotion": "heart"
+   }
+  },
+  {
+   "say": "Vada pav or kothu? Follow Berlin in thirty for the best of Berlin!",
+   "show": "Vada pav or kothu? Follow Berlin in 30 for the best of Berlin!",
+   "visual": {
+    "type": "cta",
+    "line1": "VADA PAV",
+    "line2": "OR KOTHU?",
+    "verdict": "GO HUNGRY",
+    "flag_icon": "flag_in"
+   },
+   "emotion": "wink",
+   "move": "dance",
+   "photo": "File:Arminius-Markthallt.jpg"
+  }
+ ]
+}
