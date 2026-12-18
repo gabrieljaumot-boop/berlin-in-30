@@ -105,7 +105,7 @@
    }
   },
   {
-   "say": "Five: W, der Imbiss, on Kastanienallee. Naan pizza, fresh from the oven.",
+   "say": "Five: W, der Imbiss. Naan pizza, fresh from the oven.",
    "show": "#5: W – der Imbiss, Kastanienallee. Naan pizza, fresh from the oven.",
    "visual": {
     "type": "rank",
@@ -132,8 +132,8 @@
    "photo": "File:Dum Biryani Plate.jpg"
   },
   {
-   "say": "Three: Gapshap in Wilmersdorf. Chaat and street food, dosa brunch at weekends.",
-   "show": "#3: Gapshap, Wilmersdorf. Chaat and street food, dosa brunch at weekends.",
+   "say": "Three: Gapshap in Wilmersdorf. Chaat, and dosa brunch at weekends.",
+   "show": "#3: Gapshap, Wilmersdorf. Chaat, and dosa brunch at weekends.",
    "visual": {
     "type": "rank",
     "n": 3,
@@ -180,8 +180,8 @@
    }
   },
   {
-   "say": "Dosa or biryani? Part one is all curry. Follow Berlin in thirty for the best of Berlin!",
-   "show": "Dosa or biryani? Part 1 is all curry. Follow Berlin in 30 for the best of Berlin!",
+   "say": "Dosa or biryani? Follow Berlin in thirty for the best of Berlin!",
+   "show": "Dosa or biryani? Follow Berlin in 30 for the best of Berlin!",
    "visual": {
     "type": "cta",
     "line1": "DOSA",
