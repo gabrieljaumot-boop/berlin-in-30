@@ -76,6 +76,9 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
   bin" 68.3%), a named dish/place with a twist ("isn't a curry. It's a giant, crispy dosa." 66.8%) and "Tourists pay X for [named thing]".
 - **High hold but few views = bad luck, not a bad reel**: Berlin-Paris (58.6% hold, 278 views) and the BVG monthly (55.4%, 309) held like
   breakouts. Repost such reels as Trial reels (unchanged, or with a fresh first frame) before making a new one on the same topic.
+- **Hook checker (v7)**: `python -m ber30.hooks "Your hook line."` rates a draft in a second with the rules above (season, question, count,
+  named thing, twist, length) and says what to fix. Write 3 drafts, keep the best. Past hooks: bottom third scored <=45 and broke out 17%,
+  top third >=61 and broke out 55-59% (in-sample). The QA prints the score and warns below 46.
 - `hook` template: 2–3 short lines, hot words coloured (`hot`), a `sticker` topic tag, optional `icon`. Frame 0 = the cover, hook text big.
 - Hook formulas: shocking fact, contrast ("Rents froze… so why is your WG €750?"), money ("€2 vs €0: same Christmas market"), warning
   ("Don't take the S-Bahn on Friday if…"), secret ("Berliners don't tell tourists this"), "you're doing it wrong", numbers that sound impossible.

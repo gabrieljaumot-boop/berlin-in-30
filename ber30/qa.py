@@ -205,6 +205,12 @@ def check(story_path):
 
     # round 9 (87 reels): the QA score measures craft; the topic decides most of the rest. QA >= 90 broke out 79%, below 90 ~30%
     # whatever the score. Show the topic's track record so a weak topic is a conscious choice.
+    try:   # round 19: the hook checker's score (ber30.hooks). In-sample: bottom third broke out 17%, top third 55-59%
+        from . import hooks as _hooks
+        hs_, hn_ = _hooks.rate(say0)
+        G.append(f"hook checker {hs_}/100")
+        if hs_ < 46: Wn.append(f"hook checker {hs_}/100 (bottom third broke out 17%): try `python -m ber30.hooks \"...\"` on 2-3 drafts")
+    except Exception: pass
     ser_ = (st.get("series") or "").upper(); top_ = st.get("topic") or ""
     odds = SERIES_ODDS.get(ser_) or TOPIC_ODDS.get(top_)
     if odds: G.append(f"track record for {ser_ or top_}: {odds}")
