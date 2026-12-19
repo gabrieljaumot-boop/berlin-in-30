@@ -66,6 +66,12 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
   60.7%, the Wall 60.1%, a dosa 66.8%, a taco spit 58.3%, a Trabant clip 57.3%). Generic pictures held worst: mall interiors (vouchers 38.3%,
   shopping Sunday 44.5%), a coffee machine for minimum wage (44.9%), a street of lights (39.0%), a logo (BSR bins 43.0%).
   If the topic has no iconic picture, find the most concrete object in it (the voucher card itself, a payslip, a bin lorry), never a logo.
+- **Round 4 (34 hooks matched to their stories, 19 Dec 2026)**: a video hook alone does NOT hold better (median 46% vs 45% for stills):
+  pick the clip only when it shows the named thing; an iconic still beats a generic clip. Price QUESTIONS held 28-45% ("Twenty euros for
+  this view?" 39.8%, "Fifteen euros to get in here?" 45.4%) vs 52-61% for the statement ("Tourists pay eighteen fifty for the Wall. Locals
+  pay zero." 60.1%): say it as a fact. The QA now warns on price-question hooks and generic hook photos (interiors, coffee, gift boxes, office).
+- **High hold but few views = bad luck, not a bad reel**: Berlin-Paris (58.6% hold, 278 views) and the BVG monthly (55.4%, 309) held like
+  breakouts. Repost such reels as Trial reels (unchanged, or with a fresh first frame) before making a new one on the same topic.
 - `hook` template: 2–3 short lines, hot words coloured (`hot`), a `sticker` topic tag, optional `icon`. Frame 0 = the cover, hook text big.
 - Hook formulas: shocking fact, contrast ("Rents froze… so why is your WG €750?"), money ("€2 vs €0: same Christmas market"), warning
   ("Don't take the S-Bahn on Friday if…"), secret ("Berliners don't tell tourists this"), "you're doing it wrong", numbers that sound impossible.

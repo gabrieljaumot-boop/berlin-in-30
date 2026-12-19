@@ -123,14 +123,18 @@ def check(story_path):
             w, h = Image.open(p).size
             if min(w, h) < 700: Wn.append(f"scene {k + 1}: photo only {w}x{h}: will look soft full-screen")
         # 'where' labels are off by default (Gabriel, 8 Dec 2026: a wrong place label is worse than none)
-    if not sc[0].get("video"): Wn.append("hook has no video: motion in the first second stops the scroll better than a still")
-    else: G.append("video hook")
+    # round 4 (19 Dec 2026, 34 hooks matched to Metricool): video hooks held 46% at 3 s (median, n=13), still hooks 45% (n=21).
+    # Motion alone doesn't stop the scroll; the subject does. So no warning for a still hook, only a note for a video one.
+    if sc[0].get("video"): G.append("video hook")
 
     # ---- hook v4 (analytics pass, 13 Dec 2026: 63 reels in Metricool)
     say0 = sc[0].get("say", ""); first = re.split(r"(?<=[.?!…])\s", say0.strip())[0]
-    if first.endswith("?") and not re.search(r"euro|€|\d", first, re.I):   # "Who is this for?" questions; price questions are fine
+    if first.endswith("?") and not re.search(r"euro|€|\d", first, re.I):   # "Who is this for?" questions
         Wn.append(f"hook opens with an audience question ('{first}'): question-first hooks got median 169 views / 42% 3-s hold vs 382 / 47% "
                   "for a surprising statement. Say the surprising fact first (\"Locals pay €0 for this.\")")
+    elif first.endswith("?"):   # round 4: price questions held 28-45% ("Twenty euros for this view?" 39.8%) vs 52-61% for the statement
+        Wn.append(f"hook opens with a price question ('{first}'): the statement form held better (\"Tourists pay eighteen fifty for the Wall. "
+                  "Locals pay zero.\" 60.1% vs price questions 28-45%). Say it as a fact")
     # listicle openers (14 Dec 2026 data): "Berlin's ten best Christmas markets" 23.5% hold / 3.7 s watch, "Three Christmas markets,
     # one train" 29.7%, vs one concrete surprise ("Berlin to Paris. No change of train." 64.7%, "€15 to get in here? Locals pay €0" 44.6%)
     if re.match(r"(?i)^(berlin's\s+)?(the\s+)?(top\s+)?(two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(best\s+)?\w+", first.strip()):
@@ -159,6 +163,10 @@ def check(story_path):
             if same >= 3: Wn.append(f"series {ser}: {same} other episodes in the last 7 days. Rotate formats (~2-3 a week) so the format stays a surprise")
         except ValueError: pass
     hp_ = (sc[0].get("photo") or "").lower()
+    # round 4: generic hook pictures held worst (shop interior 38.3%, escalator 44.5%, barista 44.9%, gift boxes 29.5%, home office 33.0%)
+    if re.search(r"interior|innen|einkaufszentrum|mall|rolltreppe|escalator|barista|espresso|coffee|gifts|presents|home office|stock phot", hp_):
+        Wn.append("hook photo looks generic (shop interior, coffee, gift boxes, office): show the named thing itself (the hill, the dish, the Wall, "
+                  "the voucher card), generic hook pictures held 29-45% at 3 s vs 57-67% for the named thing")
     if "logo" in hp_: Wn.append("hook photo looks like a logo: show the thing itself (the hill, the dish, the Wall), logos as main subject held worst")
     if st.get("hook_style") != "full": Wn.append("hook_style is not 'full' (real footage full-bleed + beat cut on the hook)")
     else:
