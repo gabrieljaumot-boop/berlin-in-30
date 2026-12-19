@@ -23,7 +23,7 @@
   "b": "2 h max"
  },
  "caption": {
-  "text": "Berlin's biggest New Year party lasts 82 hours 🪩\n\nBerlin's New Year club marathons (Resident Advisor):\n• RSO 'Null Reset' @rso.berlin: Thu 31 Dec 23:59 → Mon 4 Jan 10:00 (82 h, the most popular NYE party on RA)\n• Renate: 31 Dec 22:00 → Sun 3 Jan 10:00 (60 h)\n• OXI: 60 h from 22:00\n• OST (GEGEN x PRNCPTL): 34 h from midnight\n\nAnd Berghain? Its Silvester Klubnacht only opens at 1 am on 1 January.\n\nTimes from Resident Advisor (checked 19 Dec). Ticket tiers change fast: check before you go.\n\nHow many hours would you last?\n\nFollow @berlinin30 for Berlin's best plans, every day.",
+  "text": "One Berlin party lasts 82 hours, from New Year's Eve to Monday 🪩\nNew Year's Eve parties in Berlin: the club marathons.\n\nBerlin's New Year club marathons (Resident Advisor):\n• RSO 'Null Reset' @rso.berlin: Thu 31 Dec 23:59 → Mon 4 Jan 10:00 (82 h, the most popular NYE party on RA)\n• Renate: 31 Dec 22:00 → Sun 3 Jan 10:00 (60 h)\n• OXI: 60 h from 22:00\n• OST (GEGEN x PRNCPTL): 34 h from midnight\n\nAnd Berghain? Its Silvester Klubnacht only opens at 1 am on 1 January.\n\nTimes from Resident Advisor (checked 19 Dec). Ticket tiers change fast: check before you go.\n\nHow many hours would you last?\n\nFollow @berlinin30 for Berlin's best plans, every day.",
   "hashtags": [
    "Berlin",
    "BerlinNightlife",
@@ -57,33 +57,32 @@
  ],
  "scenes": [
   {
-   "say": "Berlin's biggest New Year party lasts eighty-two hours. Nonstop.",
-   "show": "Berlin's biggest New Year party lasts 82 hours. Nonstop.",
+   "say": "One Berlin party lasts eighty-two hours. It starts on New Year's Eve.",
+   "show": "One Berlin party lasts 82 hours. It starts on New Year's Eve.",
    "visual": {
     "type": "hook",
     "sticker": "BERLIN NYE",
     "lines": [
-     "NEW YEAR'S PARTY:",
+     "ONE PARTY:",
      "82 HOURS"
     ],
     "hot": [
      "82",
-     "NONSTOP"
+     "MONDAY"
     ],
     "lines2": [
-     "NONSTOP.",
+     "FROM NEW YEAR'S EVE",
      "TILL MONDAY"
     ]
    },
    "pose": "surprised",
-   "emotion": "shock",
-   "move": "shake",
+   "emotion": "star",
+   "move": "dance",
    "jump": true,
    "photo": "File:1 Berlin Berghain NYE 03.jpg",
    "cut": {
     "photo": "File:Tresor Nightclub Berlin DJ 5.jpg"
-   },
-   "beat": 3.3
+   }
   },
   {
    "say": "It's RSO's Null Reset, in an old brewery: from midnight on New Year's Eve to Monday, the fourth of January.",
