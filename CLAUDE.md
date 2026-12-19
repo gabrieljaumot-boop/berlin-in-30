@@ -35,6 +35,13 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
 everyday surprises 350 · calendar warnings 235 · paperwork/rules/rent 169. Narrow paperwork (Abmeldung, WBS, Kaution, old tax years) only when
 nearly everyone is affected. **Sends**: the most-sent reels (2.3–3.8% of viewers vs 1.0% average) were free or time-limited things to do
 with friends (Yeah 27 tickets, ice rink €4, shops closed 4 days): put the date/price on screen.
+**v7 data (19 Dec 2026, 25 reels 13-19 Dec, after the v4/v5 look):** once the look was fixed, the TOPIC decides. Broke out (700+ views):
+a place to go + its price (€X vs €0, free culture) 7 of 8 · BEST OF BERLIN food 2 of 2 · money news for everyone 1 of 1 · deadlines/rules/bins/
+tickets 1 of 5 · culture facts, German words, events 0 of 4 · Christmas-market lists 0 of 2. **Views ≠ follows**: tourist-sight days gave ~2
+follows per 1,000 views, resident insider days (library card, Philharmonie lunch concert, Yeah 27 tickets) 7-8 per 1,000.
+**Weekly mix**: ~2 TOURIST vs LOCAL / FREE BERLIN place reels (reach) + ~2 LOCALS DON'T TELL YOU resident secrets (follows: things only people
+who live here can use: library card, Bürgeramt hacks, lunch concerts, cheap tickets) + 1 BEST OF BERLIN food (multi-part when it fits) +
+1 money/news reel that hits everyone. Deadlines, rules and culture facts only with a strong money or plan angle.
 1. Housing / rent / WG-hunting / Anmeldung · 2. Transport (U-Bahn, S-Bahn, BVG strikes, closures, Deutschlandticket) · 3. Plans & leisure
 (free/cheap things, lakes, parks, flea markets, festivals) · 4. Jobs & money (wages, prices, cost of living, taxes) · 5. Rules & fines that affect you
 (Ruhezeit, recycling/Pfand, Rundfunkbeitrag, fare dodging, e-scooters) · 6. City & weather · 7. Viral curiosities.
@@ -55,6 +62,20 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
 - **Say the surprising fact first.** Never open with a question that picks out a group ("Leaving Berlin?", "Sending presents abroad?",
   "Moving out?"): those hooks got median 169 views / 42% 3-s hold vs 382 / 47% for statements. Price questions ("€20 for this view?") are fine.
   Best holds: an odd statement about normal life ("The yellow bin and the orange bin are the same bin" 69%, "Never ask for a Berliner" 65%).
+- **Hook picture = the named thing itself (v7, 19 Dec 2026)**: best 3-s holds had a subject you recognise in one second (Teufelsberg domes
+  60.7%, the Wall 60.1%, a dosa 66.8%, a taco spit 58.3%, a Trabant clip 57.3%). Generic pictures held worst: mall interiors (vouchers 38.3%,
+  shopping Sunday 44.5%), a coffee machine for minimum wage (44.9%), a street of lights (39.0%), a logo (BSR bins 43.0%).
+  If the topic has no iconic picture, find the most concrete object in it (the voucher card itself, a payslip, a bin lorry), never a logo.
+- **Round 4 (34 hooks matched to their stories, 19 Dec 2026)**: a video hook alone does NOT hold better (median 46% vs 45% for stills):
+  pick the clip only when it shows the named thing; an iconic still beats a generic clip. Price QUESTIONS held 28-45% ("Twenty euros for
+  this view?" 39.8%, "Fifteen euros to get in here?" 45.4%) vs 52-61% for the statement ("Tourists pay eighteen fifty for the Wall. Locals
+  pay zero." 60.1%): say it as a fact. The QA now warns on price-question hooks and generic hook photos (mall interiors, escalators, coffee, gift boxes, office).
+- **Don't open with the season (round 15, 87 reels)**: hooks whose first sentence says Christmas / New Year's Eve / Silvester held 40% vs
+  47.5% and broke out 25% vs 46% (every account posts the season). Lead with the concrete thing, the date second: "Berlin's shops close for
+  four days. From Christmas Eve." The QA warns. Best holds were odd facts about normal life ("the yellow bin and the orange bin are the same
+  bin" 68.3%), a named dish/place with a twist ("isn't a curry. It's a giant, crispy dosa." 66.8%) and "Tourists pay X for [named thing]".
+- **High hold but few views = bad luck, not a bad reel**: Berlin-Paris (58.6% hold, 278 views) and the BVG monthly (55.4%, 309) held like
+  breakouts. Repost such reels as Trial reels (unchanged, or with a fresh first frame) before making a new one on the same topic.
 - `hook` template: 2–3 short lines, hot words coloured (`hot`), a `sticker` topic tag, optional `icon`. Frame 0 = the cover, hook text big.
 - Hook formulas: shocking fact, contrast ("Rents froze… so why is your WG €750?"), money ("€2 vs €0: same Christmas market"), warning
   ("Don't take the S-Bahn on Friday if…"), secret ("Berliners don't tell tourists this"), "you're doing it wrong", numbers that sound impossible.
@@ -82,6 +103,19 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
 - **Jump cuts**: every photo scene longer than ~3.4 s re-frames once at a word boundary near its middle (zoom ×1.14 + side shift + punch),
   so the picture changes every ~2 s. `"jumps": false` switches off. Pick photos >= 1200 px: full-bleed shows softness.
 
+**Photo B (v7, 19 Dec 2026)** — zooms are off (Gabriel), so a long scene needs a second picture to keep a new visual every ~2 s:
+scene `"photo_b": "File:..."` (+ optional `"focus_b"`, `"b_at"` seconds) = a second still of the same subject; the build cuts to it with a soft
+0.2 s cross-fade at a word boundary near the middle of the scene (no zoom, no jump). Works on full-bleed and photo-card scenes (not map/split/
+guess/cta). The photo bot downloads it like `photo`; the header credit switches with it. The QA warns when a scene holds one still for over
+3.6 s without `photo_b` or `video`. Same rules as any photo: it must show what the scene says, fresh (14 days), >= 1200 px.
+
+**Round 5 (87 reels matched to their stories)**: scene 2 as `versus` or `split` broke out 60-67% (n=14), as a plain `headline` 33% (n=52).
+70-80 spoken words broke out 67% (n=6), 80-90 40%, 90+ 36%: aim ~80 words (the QA warns above 88).
+
+**Scene 2 must add something new (v7, to test)**: the hook already gives the payoff ("Locals pay €0"), so scene 2 should not just say it
+again. Give the name + the new fact ("Tourist: ten euros for the Teufelsberg. Local: the hill right next to it, open any time."), or keep
+one thing back from the hook (the name, the place, the date) and reveal it in scene 2.
+
 **Split screen for TOURIST vs LOCAL (14 Dec 2026, template `split`)** — the format that breaks out most (57%):
 `"visual": {"type": "split", "top": {"label": "Tourist", "place": "DDR Museum", "price": "€13.90"}, "bottom": {"label": "Local",
 "place": "Kulturbrauerei", "price": "€0"}}` + scene `"photo"` (top half) and `"photo2"` (bottom half; the bot downloads it).
@@ -100,6 +134,11 @@ are set automatically (build + QA); set them to something else in story.json onl
 - **Bärli's verdict** on the `cta`: `"verdict": "GO FOR €0"` (+ optional `"verdict_color"`, `"verdict_at"`): a rubber stamp slams down
   with a thud ("BÄRLI'S VERDICT" under it), then makes room for the follow pill. A recurring payoff: use it on every money/plans reel
   (WORTH IT · SKIP IT · GO FOR €0 · BOOK NOW · GO EARLY). It replaces the bubble.
+- **Follow reason (v7)**: the follow pill now says why to follow: "FOLLOW FOR LOCAL PRICES", "FOLLOW FOR BERLIN SECRETS", "FOLLOW FOR MONEY TIPS"
+  (`brand.FOLLOW_REASON` per series, else `TOPIC_REASON` per topic). Override with cta `"follow_reason": "PART 2"`; `""` brings back
+  "FOLLOW BERLIN IN 30" (the handle stays under the logo). Keep the spoken follow line matching it.
+- **Trial reels (v7)**: story `"trial": true` adds a note to caption.txt to post it as an Instagram Trial reel (shown to non-followers
+  first). Use it for second-chance remakes and hook tests, so a flop doesn't reach followers twice.
 - **Snap-in on still hooks**: a photo hook (no video) zooms in fast during the first 0.6 s (frame 0 = the cover stays unchanged).
   `"snap": false` switches it off. A video hook is still better.
 - **Split sync**: the red strike lands when the bottom label ("Local") is said and the €0 pops when its price is said (word timings);
@@ -164,10 +203,28 @@ Adventskalender, shops closing on 24 Dec, Silvester (firework rules, where to wa
 - **Sends first**: fill `"send_to"` before writing. Never ask for sends on screen.
 - **Saves**: practical facts (dates, prices, addresses, free days) → on `plans`/`money` reels the SAVE IT tile appears.
 - `"pinned_comment"` (bonus fact / maths + question), `"story_poll"` {q, a, b}, companion carousel for plans/money/rules (post it the next day).
-- `guess` quiz 2–3×/week before the payoff, `"pause": 2.0`; the next scene states the verified answer.
+  **Always deliver `carousel/`** with the reel (round 17: none had been delivered). Mosseri (Nov 2026): carousels with music now show in the
+  Reels viewer and resurface on their second slide; sends per reach is the key metric for new creators. Post the carousel with music.
+- `guess` quiz only when the answer is a real surprise (round 5, 87 reels: reels with a guess broke out 33% vs 50% without; within 3-7 Dec
+  alone 30% vs 39%), `"pause": 2.0`; the next scene states the verified answer.
 - **No B version** unless Skip asks for an A/B test.
 - **Search**: "Berlin" + topic words in the hook/sticker and the caption's first line; max 5 hashtags; alt text filled.
+  Instagram search reads captions like a search engine: put the phrase people would type in line 2 ("Free things to do in Berlin",
+  "Cheap eats in Berlin", "Berlin with the Deutschlandticket"), written as a normal sentence, not a hashtag list.
+- **Grid (v7)**: the build writes `grid.jpg` (the new cover top-left among the last 8): check it does not look like its neighbours
+  (same photo type, same price layout three times in a row).
+- **Series rotation (v7)**: the QA warns at 4+ episodes of one series in 7 days.
+- **Weekly growth check (v7)**: fetch the last 7-14 days from Metricool (IGRE02, IGRE03, IGRE23, IGRE28, IGRE24, IGRE21, IGRE12; captions in
+  ~5-day chunks), save the rows as JSON and run `python -m ber30.insights rows.json`: breakout rate by hook type, hook picture, scene 2,
+  scene count, words, quiz, series, topic and posting hour, plus high-hold flops to repost as Trial reels. Update these rules from it.
+- **Series data (round 6, 87 reels)**: FREE BERLIN broke out 83% (sends 1.0%), TOURIST vs LOCAL 62% (saves 1.2%, sends only 0.4%),
+  BEST OF BERLIN 50% (sends 1.0%, saves 1.3%); BUREAUCRACY HACKS 33%, LOCALS DON'T TELL YOU 25% (but best follows), SURVIVAL GERMAN 20%
+  (0 sends). Rules/housing topics got ~0 sends. To lift sends on TvL, add the "with friends" plan + a date.
 - **Posting time** (Berlin time): ~12:30–13:30 or ~18:00–20:00; weekday evenings are strongest.
+  Round 3 (88 reels, 1-19 Dec 2026): posts before 12:00 broke out 28% (9/32), 12-16 h 54% (13/24), after 16 h 41%. Since the v4 look,
+  10:00 and evenings both work (3/5, 4/6): the topic matters more than the hour.
+- **The 3-s hold is the gate** (88 reels): hold >= 55% broke out 77% (10/13), 45-55% 39%, < 45% 28%; avg watch >= 12 s 67%, < 8 s 17%.
+  The first frame and the first sentence decide most of a reel's fate: spend the most time on them.
 
 ## Brand identity (automatic)
 Berlin granite-slab pavement floor (only on hook + ending by default; `"floor"`: `ends` · `all` · `none`), logo slab (grey granite + red "30") in the header,

@@ -1,0 +1,89 @@
+{
+ "query": "waiter restaurant Berlin",
+ "results": [
+  {
+   "title": "File:Bundesarchiv Bild 183-1990-0321-031, Interhotel \"Stadt Berlin\", Auszubildende.jpg",
+   "author": "Bernd Settnik",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 800,
+   "h": 533,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Bundesarchiv_Bild_183-1990-0321-031%2C_Interhotel_%22Stadt_Berlin%22%2C_Auszubildende.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1990-0321-031,_Interhotel_%22Stadt_Berlin%22,_Auszubildende.jpg",
+   "date": "21 March 1",
+   "index": 1
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-1990-0321-031, Interhotel \"Stadt Berlin\", Auszubildende (cropped).jpg",
+   "author": "Bernd Settnik",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 787,
+   "h": 507,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Bundesarchiv_Bild_183-1990-0321-031%2C_Interhotel_%22Stadt_Berlin%22%2C_Auszubildende_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1990-0321-031,_Interhotel_%22Stadt_Berlin%22,_Auszubildende_(cropped).jpg",
+   "date": "21 March 1",
+   "index": 2
+  },
+  {
+   "title": "File:Flickr - Government Press Office (GPO) - Fresh Fish in Tiberias.jpg",
+   "author": "Fritz Cohen",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 3072,
+   "h": 2048,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Flickr_-_Government_Press_Office_%28GPO%29_-_Fresh_Fish_in_Tiberias.jpg/960px-Flickr_-_Government_Press_Office_%28GPO%29_-_Fresh_Fish_in_Tiberias.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_Fresh_Fish_in_Tiberias.jpg",
+   "date": "1960-05-07",
+   "index": 3
+  },
+  {
+   "title": "File:Max Schlichting Souper.jpg",
+   "author": "Max Schlichting",
+   "license": "Public domain",
+   "ok": true,
+   "w": 800,
+   "h": 1000,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Max_Schlichting_Souper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Max_Schlichting_Souper.jpg",
+   "date": "by 1923dat",
+   "index": 4
+  },
+  {
+   "title": "File:Fotothek df roe-neg 0006652 034 Ein Angestellter des VEB Bodenbearbeitungsgeräte.jpg",
+   "author": "Roger Rössing / Renate Rössing",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 528,
+   "h": 820,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/62/Fotothek_df_roe-neg_0006652_034_Ein_Angestellter_des_VEB_Bodenbearbeitungsger%C3%A4te.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Fotothek_df_roe-neg_0006652_034_Ein_Angestellter_des_VEB_Bodenbearbeitungsger%C3%A4te.jpg",
+   "date": "June 1954d",
+   "index": 5
+  },
+  {
+   "title": "File:Fotothek df roe-neg 0006652 030 Vier Angestellte des VEB Bodenbearbeitungsgeräte.jpg",
+   "author": "Roger Rössing / Renate Rössing",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 800,
+   "h": 540,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/57/Fotothek_df_roe-neg_0006652_030_Vier_Angestellte_des_VEB_Bodenbearbeitungsger%C3%A4te.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Fotothek_df_roe-neg_0006652_030_Vier_Angestellte_des_VEB_Bodenbearbeitungsger%C3%A4te.jpg",
+   "date": "1954.06",
+   "index": 6
+  },
+  {
+   "title": "File:Scene at a Café (SM 2468).png",
+   "author": "Ernst Ludwig Kirchner",
+   "license": "PDM-owner",
+   "ok": true,
+   "w": 7004,
+   "h": 5980,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Scene_at_a_Caf%C3%A9_%28SM_2468%29.png/960px-Scene_at_a_Caf%C3%A9_%28SM_2468%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Scene_at_a_Caf%C3%A9_(SM_2468).png",
+   "date": "circa 1926",
+   "index": 13
+  }
+ ]
+}
