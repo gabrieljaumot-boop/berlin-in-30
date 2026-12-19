@@ -200,6 +200,16 @@ def check(story_path):
             if common: hits_.append(f"{n_} ({', '.join(sorted(common))})")
         if hits_: Wn.append("hook names something used in the last 14 days: " + "; ".join(hits_[:3]) + ". Check it's a new angle")
     except (ValueError, OSError): pass
+    # round 34: cover variety. The last 14 hooks were all shock/euro + shake in the same corner: on the grid every cover looks alike
+    try:
+        sib_ = sorted(n for n in os.listdir(os.path.dirname(os.path.dirname(os.path.abspath(story_path))))
+                      if n < os.path.basename(os.path.dirname(os.path.abspath(story_path))) and n[:4].isdigit())
+        if sib_:
+            prev_ = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(story_path))), sib_[-1], "story.json")))["scenes"][0]
+            if (prev_.get("emotion"), prev_.get("move")) == (sc[0].get("emotion"), sc[0].get("move")):
+                Wn.append(f"hook pose = previous reel ({sc[0].get('emotion')} + {sc[0].get('move')}): vary it so covers differ on the grid "
+                          "(star, laugh, cool, wink, think · hop, dance, peek, bounce)")
+    except (OSError, ValueError, KeyError, IndexError): pass
     hp_ = (sc[0].get("photo") or "").lower()
     # round 4: generic hook pictures held worst (shop interior 38.3%, escalator 44.5%, barista 44.9%, gift boxes 29.5%, home office 33.0%)
     if re.search(r"einkaufszentrum|shopping cent|\bmall\b|playce|rolltreppe|escalator|barista|espresso|coffee|gifts|home office|stock phot", hp_):
