@@ -225,6 +225,15 @@ def check(story_path):
     if not st.get("story_poll"): Wn.append("no story_poll")
     if "berlin" not in cap.get("text", "").split("\n")[0].lower(): Wn.append("caption line 1 lacks 'Berlin' (search)")
     if len(cap.get("hashtags", [])) > 5: Wn.append("more than 5 hashtags")
+    # round 24: Gabriel (19 Dec 2026): tag the verified @accounts of places/venues/organisers in every caption
+    ctext_ = cap.get("text", "")
+    if (st.get("topic") in ("plans", "money") or (st.get("series") or "").upper() in ("BEST OF BERLIN", "TOURIST VS LOCAL", "FREE BERLIN")) \
+            and not re.search(r"@(?!berlinin30)\w", ctext_):
+        Wn.append("caption tags no @account: tag the verified Instagram handles of the places/venues named (Gabriel, 19 Dec 2026)")
+    # round 24: Instagram search reads captions: line 2 should be the phrase people type ("Free things to do in Berlin")
+    lines_ = [l for l in ctext_.split("\n") if l.strip()]
+    if len(lines_) > 1 and "berlin" not in lines_[1].lower():
+        Wn.append("caption line 2 has no search phrase: write what people would type, as a sentence (\"Free things to do in Berlin.\")")
     if not cap.get("alt_text"): Wn.append("no alt_text")
     if not st.get("sources"): B.append("no sources listed")
 
