@@ -141,6 +141,9 @@ def main(path, preview_only=False):
     r = Renderer(story, timing, vo)
     r.preview(os.path.join(base, "preview.jpg")); print("   preview:", os.path.join(base, "preview.jpg"))
     r.frame(0.0).save(os.path.join(base, "cover.jpg"), quality=92)
+    try:
+        from . import grid; print("   grid preview:", grid.grid(path))   # v7: the new cover in the profile grid
+    except Exception as e: print("   ! grid preview skipped:", e)
     open(os.path.join(base, "caption.txt"), "w").write(caption_text(story, credits) + "\n\n---\n" + extras_text(story, bool(story.get("hook_b"))))
     if preview_only: return
     if story.get("carousel", story.get("topic") in ("plans", "money", "rules")):

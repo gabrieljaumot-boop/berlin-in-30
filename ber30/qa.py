@@ -141,6 +141,25 @@ def check(story_path):
         Wn.append(f"{len(sc)} scenes: reels with 8+ scenes broke out 0-12% of the time vs ~40% at 6-7. Merge or cut scenes")
     if re.search(r"(?i)christmas market|weihnachtsmarkt", say0):
         Wn.append("Christmas-market hook: 0 of 4 market reels broke out (saturated topic). Only with a truly new angle")
+    # v7 (19 Dec 2026): series fatigue guard. TOURIST vs LOCAL ran 12 episodes in ~10 days (still breaking out, but one remake flopped)
+    ser = (st.get("series") or "").upper()
+    if ser:
+        base_ = os.path.dirname(os.path.abspath(story_path)); me_ = os.path.basename(base_)
+        try:
+            d0_ = datetime.date.fromisoformat(me_[:10]); same = 0
+            for p_ in glob.glob(os.path.join(os.path.dirname(base_), "*", "story.json")):
+                n_ = os.path.basename(os.path.dirname(p_))
+                if n_ == me_ or n_[:10] == me_[:10] and n_ > me_: continue
+                try: dd = datetime.date.fromisoformat(n_[:10])
+                except ValueError: continue
+                if 0 <= (d0_ - dd).days < 7:
+                    try:
+                        if (json.load(open(p_)).get("series") or "").upper() == ser: same += 1
+                    except Exception: pass
+            if same >= 3: Wn.append(f"series {ser}: {same} other episodes in the last 7 days. Rotate formats (~2-3 a week) so the format stays a surprise")
+        except ValueError: pass
+    hp_ = (sc[0].get("photo") or "").lower()
+    if "logo" in hp_: Wn.append("hook photo looks like a logo: show the thing itself (the hill, the dish, the Wall), logos as main subject held worst")
     if st.get("hook_style") != "full": Wn.append("hook_style is not 'full' (real footage full-bleed + beat cut on the hook)")
     else:
         if not re.search(r"[.?!…:]\s+\S", say0.strip()) and not sc[0].get("beat"):

@@ -62,6 +62,10 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
 - **Say the surprising fact first.** Never open with a question that picks out a group ("Leaving Berlin?", "Sending presents abroad?",
   "Moving out?"): those hooks got median 169 views / 42% 3-s hold vs 382 / 47% for statements. Price questions ("€20 for this view?") are fine.
   Best holds: an odd statement about normal life ("The yellow bin and the orange bin are the same bin" 69%, "Never ask for a Berliner" 65%).
+- **Hook picture = the named thing itself (v7, 19 Dec 2026)**: best 3-s holds had a subject you recognise in one second (Teufelsberg domes
+  60.7%, the Wall 60.1%, a dosa 66.8%, a taco spit 58.3%, a Trabant clip 57.3%). Generic pictures held worst: mall interiors (vouchers 38.3%,
+  shopping Sunday 44.5%), a coffee machine for minimum wage (44.9%), a street of lights (39.0%), a logo (BSR bins 43.0%).
+  If the topic has no iconic picture, find the most concrete object in it (the voucher card itself, a payslip, a bin lorry), never a logo.
 - `hook` template: 2–3 short lines, hot words coloured (`hot`), a `sticker` topic tag, optional `icon`. Frame 0 = the cover, hook text big.
 - Hook formulas: shocking fact, contrast ("Rents froze… so why is your WG €750?"), money ("€2 vs €0: same Christmas market"), warning
   ("Don't take the S-Bahn on Friday if…"), secret ("Berliners don't tell tourists this"), "you're doing it wrong", numbers that sound impossible.
@@ -189,6 +193,11 @@ Adventskalender, shops closing on 24 Dec, Silvester (firework rules, where to wa
 - `guess` quiz 2–3×/week before the payoff, `"pause": 2.0`; the next scene states the verified answer.
 - **No B version** unless Skip asks for an A/B test.
 - **Search**: "Berlin" + topic words in the hook/sticker and the caption's first line; max 5 hashtags; alt text filled.
+  Instagram search reads captions like a search engine: put the phrase people would type in line 2 ("Free things to do in Berlin",
+  "Cheap eats in Berlin", "Berlin with the Deutschlandticket"), written as a normal sentence, not a hashtag list.
+- **Grid (v7)**: the build writes `grid.jpg` (the new cover top-left among the last 8): check it does not look like its neighbours
+  (same photo type, same price layout three times in a row).
+- **Series rotation (v7)**: the QA warns at 4+ episodes of one series in 7 days.
 - **Posting time** (Berlin time): ~12:30–13:30 or ~18:00–20:00; weekday evenings are strongest.
 
 ## Brand identity (automatic)
