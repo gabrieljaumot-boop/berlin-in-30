@@ -36,7 +36,7 @@ def recent_photos(story_path, days=14):
             try: st = json.load(open(p))
             except Exception: continue
             for sc in st.get("scenes", []):
-                for k in ("photo", "video"):
+                for k in ("photo", "video", "photo_b", "photo2"):
                     if sc.get(k): used.setdefault(sc[k], name)
     return used
 
@@ -74,8 +74,15 @@ def check(story_path):
         if T > 38: Wn.append(f"voice runs {T:.1f}s: tighten to ~30-35 s")
         for k, seg in enumerate(timing):
             d = seg["end"] - seg["start"]; words = len(sc[k].get("say", "").split())
-            if d > 5.2 and sc[k]["visual"]["type"] not in ("map", "guess", "split"): Wn.append(f"scene {k + 1} lasts {d:.1f}s on one visual: split it or add motion")
+            if d > 5.2 and sc[k]["visual"]["type"] not in ("map", "guess", "split") and not sc[k].get("photo_b") and not sc[k].get("video"):
+                Wn.append(f"scene {k + 1} lasts {d:.1f}s on one visual: split it or add motion")
             if d > 0 and words / d > 3.9: Wn.append(f"scene {k + 1} speaks {words / d:.1f} words/s: too fast to follow")
+        # v7 (19 Dec 2026): average watch is ~10 s of ~30 s and zooms are off (Gabriel), so a long scene needs a second picture
+        still = [k + 1 for k, seg in enumerate(timing) if k > 0 and seg["end"] - seg["start"] > 3.6 and not sc[k].get("video")
+                 and not sc[k].get("photo_b") and sc[k]["visual"]["type"] not in ("map", "guess", "split", "cta")]
+        if still: Wn.append(f"scene(s) {', '.join(map(str, still))} hold one still for over 3.6 s: add a \"photo_b\" (second shot, soft cut mid-scene) or a \"video\"")
+        nb = sum(1 for s_ in sc if s_.get("photo_b"))
+        if nb: G.append(f"{nb} scene(s) with photo B")
         if timing[0]["end"] - timing[0]["start"] > (4.2 if st.get("hook_style") == "full" else 3.4): Wn.append("hook line takes too long to say (v4 hook: keep it under ~4 s, beat by ~2 s)")
 
     # ---- script rules
@@ -106,6 +113,11 @@ def check(story_path):
         if loop_end: G.append("loop: the ending returns to the hook photo"); continue
         if ph in seen: Wn.append(f"scene {k + 1}: same photo as an earlier scene")
         seen.add(ph)
+        pb = s.get("photo_b")
+        if pb:
+            if pb in seen: Wn.append(f"scene {k + 1}: photo_b repeats a photo already shown")
+            if pb in used: Wn.append(f"scene {k + 1}: photo_b already used in {used[pb]} (last 14 days)")
+            seen.add(pb)
         if ph in used: Wn.append(f"scene {k + 1}: photo already used in {used[ph]} (last 14 days)")
         p = _photo_meta(ph)
         if not p: Wn.append(f"scene {k + 1}: photo not in assets/photos yet (bot must download it)")

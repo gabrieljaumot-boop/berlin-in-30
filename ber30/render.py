@@ -58,6 +58,8 @@ def photo_too_busy(path):
     except Exception:
         return False
 
+ALT_FADE = 0.22   # photo B cross-fade length (s)
+
 class Backgrounds:
     def __init__(self, scenes, dim=0.5):
         self.scenes = scenes; self.cache = {}; self.dim = dim; self.graded = True; self.dims = {}
@@ -135,10 +137,31 @@ class Backgrounds:
         im = self.at(i, lt, dur, raw=True); z = 1.16 + 0.03 * clamp(lt / max(dur, 0.1))
         cw, ch = W / z, H / z
         return im.resize((W, H), Image.BILINEAR, box=((W - cw) / 2, (H - ch) * 0.42, (W + cw) / 2, (H - ch) * 0.42 + ch))
+    def alt(self, i):
+        """Photo B: a second still for the same scene (scene "photo_b"), framed and graded the same way."""
+        if ("alt", i) not in self.cache:
+            sc = self.scenes[i]
+            sub = dict(visual=sc["visual"], photo_path=sc["photo_b_path"], focus=sc.get("focus_b", sc.get("focus", 0.5)),
+                       _fullbg=sc.get("_fullbg"), _card=sc.get("_card"))
+            b = Backgrounds([sub], self.dim_of(i)); b.graded = self.graded; b.zoom = getattr(self, "zoom", 0.1); b.dims = {0: self.dim_of(i)}
+            b.accent = getattr(self, "accent", None); b.floor_scenes = ()
+            self.cache[("alt", i)] = b
+        return self.cache[("alt", i)]
+    def photo_at(self, i, lt):
+        """The sharp photo for card scenes: photo B after the soft cut."""
+        sc = self.scenes[i]; a = sc.get("_alt")
+        if a is None or lt < a: return self.photo(i)
+        return self.alt(i).photo(0)
     def at(self, i, lt, dur, raw=False):
         sc = self.scenes[i]
         if not raw and sc.get("_beat") is not None and lt >= sc["_beat"]:
             return self.cut(i, lt - sc["_beat"], dur - sc["_beat"])
+        a = sc.get("_alt")
+        if not raw and a is not None and lt >= a - ALT_FADE / 2:   # photo B: soft cut to a second still mid-scene (no zoom jump)
+            im_b = self.alt(i).at(0, lt - a + ALT_FADE / 2 + 0.6, dur - a + 0.6)
+            u = (lt - (a - ALT_FADE / 2)) / ALT_FADE
+            if u >= 1: return im_b
+            return Image.blend(self.at(i, lt, dur, raw=True), im_b, ease_out(clamp(u)))
         if sc.get("video_path") and os.path.exists(sc["video_path"]) and not sc.get("_card") and sc["visual"]["type"] != "map":
             return self.video(i, lt)
         base = self.base(i); u = clamp(lt / max(dur, 0.1))
@@ -343,10 +366,18 @@ class Renderer:
             if story.get("scene_style") == "full" and k_ > 0 and sc_.get("photo_path") and not sc_.get("video_path") \
                     and sc_["visual"]["type"] not in ("map", "cta", "split") and sc_.get("full", not photo_too_busy(sc_["photo_path"])):
                 sc_["_card"] = False; sc_["_fullbg"] = True; self.bg.dims[k_] = sc_.get("dim", story.get("scene_dim", 0.14))
+        for k_, sc_ in enumerate(story["scenes"]):   # photo B (Dec 2026 v7): a second still at a word boundary near the middle of the scene
+            d_ = self.ends[k_] - self.starts[k_]; sc_.pop("_alt", None)
+            if k_ == 0 or not sc_.get("photo_b_path") or not sc_.get("photo_path") or sc_.get("video_path") \
+                    or sc_["visual"]["type"] in ("map", "guess", "cta", "split") or d_ < 2.6: continue
+            if "b_at" in sc_: sc_["_alt"] = float(sc_["b_at"]); continue
+            mid = self.starts[k_] + d_ * 0.5
+            ws = [w[0] for ch in self.chunks for w in ch if self.starts[k_] + 1.1 < w[0] < self.ends[k_] - 0.9]
+            sc_["_alt"] = (min(ws, key=lambda x: abs(x - mid)) - self.starts[k_] - 0.05) if ws else d_ * 0.5
         if story.get("jumps", story.get("scene_style") == "full"):   # look v5: a jump cut inside every scene longer than ~3.4 s
             for k_, sc_ in enumerate(story["scenes"]):
                 d_ = self.ends[k_] - self.starts[k_]
-                if k_ == 0 or d_ < 3.4 or sc_["visual"]["type"] in ("map", "guess", "cta", "split") or not sc_.get("photo_path") or sc_.get("video_path"): continue
+                if k_ == 0 or d_ < 3.4 or sc_.get("_alt") is not None or sc_["visual"]["type"] in ("map", "guess", "cta", "split") or not sc_.get("photo_path") or sc_.get("video_path"): continue
                 mid = self.starts[k_] + d_ * 0.5
                 ws = [w[0] for ch in self.chunks for w in ch if self.starts[k_] + 1.4 < w[0] < self.ends[k_] - 1.2]
                 if ws: sc_["_jump"] = min(ws, key=lambda x: abs(x - mid)) - self.starts[k_] - 0.03
@@ -372,6 +403,8 @@ class Renderer:
             if sc_["visual"]["type"] in ("myth", "rank", "map", "split"): sc_["visual"]["_hot"] = brand.hot_colour(story)
             if sc_["visual"]["type"] == "guess": sc_["visual"]["_cd"] = sc_.get("pause", 2.0); sc_["visual"]["_hot"] = brand.hot_colour(story)
         v0["_tcol"] = self.tcol; v0["_hot"] = brand.hot_colour(story)
+        if story["scenes"][-1]["visual"]["type"] == "cta" and story.get("follow_reasons", True):
+            story["scenes"][-1]["visual"]["_reason"] = brand.follow_reason(story)
         v0.setdefault("icon_x", Mascot.COVERS[Mascot.cover_style(story)][4])
     def header(self, img, t, i):
         img.alpha_composite(brand.logo(68), (58, 252))
@@ -389,6 +422,7 @@ class Renderer:
         cr = sc_.get("vcredit") if sc_.get("video_path") and not sc_.get("_card") and sc_["visual"]["type"] != "map" else sc_.get("credit")
         cu = sc_.get("cut") if i == 0 and sc_.get("_beat") is not None and t >= sc_["_beat"] else None
         if cu and (cu.get("vcredit") or cu.get("pcredit")): cr = cu.get("vcredit") or cu.get("pcredit")
+        if sc_.get("_alt") is not None and sc_.get("credit_b") and t - self.starts[i] >= sc_["_alt"]: cr = sc_["credit_b"]
         if sc_["visual"]["type"] == "split" and sc_.get("credit2") and t - self.starts[i] > (self.ends[i] - self.starts[i]) / 2: cr = sc_["credit2"]
         if cr:
             import re as _re
@@ -428,7 +462,7 @@ class Renderer:
         if sc.get("_card"):                                        # real photo as a framed card where the icon would be
             vis = dict(vis); vis.pop("icon", None); vis["_card"] = True
             TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
-            brand.photo_card(sl, self.bg.photo(i), W / 2, 1190 if vis["type"] == "number" else 1105, lt, e - s, rot=(-3 if i % 2 else 3), inst=(i == 0), label=(sc.get("where") if self.story.get("where_labels") else None))
+            brand.photo_card(sl, self.bg.photo_at(i, lt), W / 2, 1190 if vis["type"] == "number" else 1105, lt, e - s, rot=(-3 if i % 2 else 3), inst=(i == 0), label=(sc.get("where") if self.story.get("where_labels") else None))
         else:
             if sc.get("_fullbg"): vis = dict(vis); vis.pop("icon", None); vis["_full_bg"] = True
             TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)

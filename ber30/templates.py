@@ -206,6 +206,9 @@ def cta(img, lt, dur, v, t, inst):
         text(img, "↓", font(MONT, 120, "Black"), W / 2, 1150 + 18 * math.sin(lt * 7), YEL, alpha=ease_out(prog(lt, 1.4, 0.3)))
     if lt >= fa:
         pill(img, "FOLLOW  BERLIN IN 30", W / 2, 950, RED, WHITE, size=56, scale=ease_back(prog(lt, fa, 0.4)))
+        if v.get("_reason"):                               # v7: the reason to follow, right under the pill
+            s = "FOR " + v["_reason"] if not v["_reason"].startswith("FOR ") else v["_reason"]
+            text(img, s, fit_font(s, MONT, 44, 860, "Black"), W / 2, 1040, WHITE, alpha=ease_out(prog(lt, fa + 0.25, 0.3)), stroke=5, stroke_fill=NAVY)
     for k, (fx, fy, fs, fr) in enumerate(v.get("flags") or []):
         paste(img, icons.ICONS[v.get("flag_icon", "flag_cl")](fs, None, t + k * 0.4), fx, fy, scale=_pop(lt, 0.3 + 0.1 * k, inst), rot=fr + 4 * math.sin(lt * 3 + k))
 

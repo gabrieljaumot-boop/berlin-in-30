@@ -32,6 +32,12 @@ def resolve_photos(story):
                 a = str(r.get("author", ""))[:28]
                 if a and a not in [c[0] for c in credits]: credits.append((a, r["license"]))
             except Exception as e: print(f"  ! photo2 skipped ({sc['photo2']}): {e}")
+        if sc.get("photo_b"):          # photo B: a second still inside the scene (soft cut mid-scene)
+            try:
+                r = photos.get(sc["photo_b"]); sc["photo_b_path"] = r["path"]; sc["credit_b"] = r["credit"]
+                a = str(r.get("author", ""))[:28]
+                if a and a not in [c[0] for c in credits]: credits.append((a, r["license"]))
+            except Exception as e: print(f"  ! photo_b skipped ({sc['photo_b']}): {e}")
         cut = sc.get("cut")            # hook v4: second shot after the beat ({"photo": "File:..", "video": "File:..webm"})
         if isinstance(cut, dict):
             for key, fn in (("video", photos.get_video), ("photo", photos.get)):
@@ -73,6 +79,7 @@ def extras_text(story, has_b):
     sp = story.get("story_poll")
     if sp: out.append(f"STORY RESHARE (share the reel to your Story + poll sticker):\nQ: {sp['q']}\nA: {sp['a']}  /  B: {sp['b']}")
     out.append("COVER: in 'Edit cover' pick the first frame (also saved as cover.jpg). It is already 3:4-grid safe.")
+    if story.get("trial"): out.append("TRIAL REEL: post this one as a Trial reel (Instagram shows it to non-followers first; share it to your profile later only if it does well). Good for second-chance remakes and hook tests.")
     if has_b: out.append("A/B HOOK: reel_B.mp4 has an alternative hook. Post it as a TRIAL REEL (non-followers only) a few hours later and compare 3-second retention in Insights.")
     return "\n\n".join(out)
 
