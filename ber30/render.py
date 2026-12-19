@@ -192,6 +192,8 @@ def caption_chunks(timing):
     if cur: chunks.append(cur)
     return chunks
 
+CAP_MAXW, CAP_CX = 840, 520
+
 def draw_caption(img, chunks, t):
     for ch in chunks:
         if ch[0][0] - 0.05 <= t < ch[-1][1] + 0.05 or (ch is chunks[-1] and t >= ch[0][0]):
@@ -201,10 +203,11 @@ def draw_caption(img, chunks, t):
                 return GREEN if any(c.isdigit() for c in w) or "€" in w else WHITE
             layers = [text_layer(w.upper(), font(MONT, 84 if (any(c.isdigit() for c in w) or "€" in w) else 74, "Black"), colw(a, b, w), stroke=7) for a, b, w in ch]
             gap = 22; total = sum(l.width for l in layers) + gap * (len(layers) - 1)
-            if total > 1000:
-                k = 1000 / total; layers = [l.resize((int(l.width * k), int(l.height * k))) for l in layers]; total = 1000; gap *= k
+            # round 10: keep captions clear of Instagram's button rail (right ~120 px from y 900): max 840 px wide, centred at x 520
+            if total > CAP_MAXW:
+                k = CAP_MAXW / total; layers = [l.resize((int(l.width * k), int(l.height * k))) for l in layers]; total = CAP_MAXW; gap *= k
             pop = ease_back(prog(t, ch[0][0] - 0.05, 0.14))
-            x = W / 2 - total / 2 * pop
+            x = CAP_CX - total / 2 * pop
             for l in layers:
                 paste(img, l, x + l.width * pop / 2, 1495, scale=pop); x += (l.width + gap) * pop
             return
