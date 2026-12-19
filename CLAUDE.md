@@ -8,12 +8,14 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
 ## Breakout checklist (read first; 87 reels, 3-19 Dec 2026, details below)
 1. **Topic**: a place + its price, a free plan, a BEST OF food list or money news for everyone (50-83% broke out). Rules, housing,
    German words, culture facts and the season itself rarely break out (20-38%): only with a money/plan angle. One resident secret
-   every 2-3 days for follows.
+   every 2-3 days for follows. Score candidates first: `python -m ber30.ideas "hook" --series "..." --topic ...` (tier A broke out
+   68%, C 26% in the back-test); make A ideas, B only with a strong picture.
 2. **Hook**: a statement, never a question or a count; the named thing (place, dish, object) in sentence 1; the season not in sentence 1;
    a twist ("isn't", "same", "still", "zero"). Run `python -m ber30.hooks "..."` on 3 drafts, keep the best (aim >= 61).
-3. **Hook picture**: the named thing, recognisable in one second. A clip only if it shows that thing.
+3. **Hook picture**: the named thing, recognisable in one second, and BRIGHT (dark covers held ~45% vs ~59%; the build lifts dark
+   hook shots from 21 Dec, `"hook_lift"`). Cover text 4 words or fewer (52% broke out vs 18% at 7+). A clip only if it shows that thing.
 4. **Body**: 6-7 scenes, ~80 words, scene 2 = the comparison (`split` / `versus`) or the new fact, a second still (`photo_b`) on any
-   scene over 3.6 s, no quiz unless the answer is a real shock.
+   scene over 3.6 s (`python -m ber30.photos suggest story.json` lists library candidates), no quiz unless the answer is a real shock.
 5. **End**: verdict stamp, follow pill with a reason, question that loops back into the hook.
 6. **Packaging**: "Berlin" + topic in caption line 1, the search phrase in line 2, venues' verified @handles, max 5 hashtags,
    carousel delivered with the reel, hook pose different from the last reel.

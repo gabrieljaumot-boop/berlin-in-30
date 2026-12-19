@@ -58,7 +58,9 @@ def check(story_path):
     if sc[-1]["visual"]["type"] != "cta": B.append("last scene is not the cta ending")
     if not 6 <= len(sc) <= 9: Wn.append(f"{len(sc)} scenes (6-9 keeps a new visual every 2-4 s)")
     hk = sc[0]["visual"]; hw = sum(len(l.split()) for l in hk.get("lines", []))
-    if hw > 9: Wn.append(f"hook has {hw} words: under 9 reads in the first second")
+    # round 50 (87 reels): cover text of <= 4 words broke out 52% (21/40), 5-6 words 33%, 7+ words 18% (2/11, hold 40.5%)
+    if hw > 6: Wn.append(f"cover text has {hw} words: 4 or fewer broke out 52%, 7+ only 18%. Keep the named thing + the price/twist")
+    elif hw <= 4: G.append(f"short cover text ({hw} words)")
     if not st.get("teaser"): Wn.append("no teaser (open loop)")
     # round 5 (19 Dec 2026, 87 reels matched to their stories): reels with 70-80 spoken words broke out 67% (n=6), 80-90 40%, 90+ 36%
     tw = sum(len(re.findall(r"\w+", s_.get("say", ""))) for s_ in sc)
