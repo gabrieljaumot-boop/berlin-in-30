@@ -1,0 +1,181 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "new-years-day-parties",
+ "topic": "plans",
+ "seed": 1228,
+ "send_to": "the friend who always falls asleep before midnight",
+ "teaser": {
+  "text": "WAIT FOR THE DJ QUIZ",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Silvester",
+  "Kreuzwerk",
+  "Zenner",
+  "Treptow"
+ ],
+ "pinned_comment": "New Year's Day parties in Berlin, 1 Jan 2027 (Resident Advisor, checked 19 Dec): Power Dance Club @ Kreuzwerk Fri 14:00 → Sat 20:00 (30 h) · Climate @ Backsteinboot from 17:00 (27 h, free re-entry) · ЯETURN @ Zenner with Ricardo Villalobos, Barbara Preisinger and more. Power Dance Club has the second-highest count of ALL New Year parties on RA (2.4K), behind only RSO's 82-hour NYE party. Ticket tiers sell out: check before you go. Midnight or the day after?",
+ "story_poll": {
+  "q": "When do you party?",
+  "a": "Midnight",
+  "b": "1 January"
+ },
+ "caption": {
+  "text": "Berlin's big New Year parties start on New Year's Day 🪩\n\n1 January 2027 on Resident Advisor:\n• Power Dance Club @power_dance_club at @kreuzwerk.berlin: Fri 14:00 → Sat 20:00 (30 h). 2.4K interested: only one NYE party has more.\n• Climate at Backsteinboot: from 17:00, 27 hours\n• ЯETURN at Zenner, Treptow: Ricardo Villalobos on New Year's Day\n\nSleep through midnight, wake up, party. Very Berlin.\n\nTimes from Resident Advisor (checked 19 Dec). Ticket tiers sell out: check before you go.\n\nMidnight or the day after?\n\nFollow @berlinin30 for Berlin's best plans, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNightlife",
+   "NewYearsDay",
+   "BerlinTechno",
+   "Silvester"
+  ],
+  "alt_text": "Animated Berlin bear explains that some of Berlin's biggest New Year parties start on 1 January: Power Dance Club at Kreuzwerk from 2 pm for 30 hours, Climate from 5 pm for 27 hours, and Ricardo Villalobos at Zenner."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor – Berlin events, NYE week (popular list + counts)",
+   "url": "https://ra.co/events/de/berlin?week=2026-12-31"
+  },
+  {
+   "name": "Resident Advisor – Power Dance Club NYD 2027 @ Kreuzwerk",
+   "url": "https://ra.co/events/2526997"
+  },
+  {
+   "name": "Resident Advisor – Climate 27 hours @ Backsteinboot",
+   "url": "https://ra.co/events/2563961"
+  },
+  {
+   "name": "Resident Advisor news – ZENNER books Ricardo Villalobos for New Year's Day",
+   "url": "https://ra.co/news/86208"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's big New Year parties don't start at midnight. They start on the first.",
+   "show": "Berlin's big New Year parties don't start at midnight. They start on the first.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN NYE",
+    "lines": [
+     "NOT AT",
+     "MIDNIGHT"
+    ],
+    "hot": [
+     "MIDNIGHT",
+     "1 JANUARY"
+    ],
+    "lines2": [
+     "THEY START",
+     "1 JANUARY"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg",
+   "cut": {
+    "photo": "File:Kater Blau Berlin Spree Holzmarkt.jpg"
+   }
+  },
+  {
+   "say": "Power Dance Club at Kreuzwerk: Friday, the first of January, from two pm. For thirty hours.",
+   "show": "Power Dance Club at Kreuzwerk: Friday, 1 January, from 2 pm. For 30 hours.",
+   "visual": {
+    "type": "number",
+    "label": "POWER DANCE CLUB",
+    "value": "30 H",
+    "sub": "Fri 1 Jan 14:00 → Sat 20:00"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Hey, Mister DJ (2008-01-20 20.07.34 by christina rutz).jpg"
+  },
+  {
+   "say": "Two thousand four hundred people are interested. Only one New Year's Eve party has more.",
+   "show": "2,400 people are interested. Only one New Year's Eve party has more.",
+   "visual": {
+    "type": "number",
+    "label": "INTERESTED ON RESIDENT ADVISOR",
+    "value": "2.4K",
+    "sub": "#2 of all New Year parties"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "hop",
+   "photo": "File:1 Berlin Berghain NYE 02.jpg"
+  },
+  {
+   "say": "Climate starts at five pm and goes twenty-seven hours.",
+   "show": "Climate starts at 5 pm and goes 27 hours.",
+   "visual": {
+    "type": "headline",
+    "kicker": "CLIMATE · BACKSTEINBOOT",
+    "title": "STARTS 5 PM, GOES 27 H",
+    "sub": "Friday, 1 January"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:Kater Blau Berlin Acidbogen Stage.jpg"
+  },
+  {
+   "say": "And who plays Zenner on New Year's Day?",
+   "show": "And who plays Zenner on New Year's Day?",
+   "visual": {
+    "type": "guess",
+    "kicker": "QUICK QUIZ",
+    "question": "At Zenner, 1 Jan:",
+    "options": [
+     "Villalobos",
+     "Daft Punk",
+     "DJ Ötzi"
+    ],
+    "answer": 0
+   },
+   "pose": "neutral",
+   "emotion": "think",
+   "move": "bounce",
+   "pause": 2.0,
+   "photo": "File:Berlin Alt-Treptow Zenner Garten.JPG"
+  },
+  {
+   "say": "Ricardo Villalobos! By the Spree, in Treptow.",
+   "show": "Ricardo Villalobos! By the Spree, in Treptow.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ЯETURN · ZENNER",
+    "title": "RICARDO VILLALOBOS",
+    "sub": "New Year's Day"
+   },
+   "pose": "celebrate",
+   "emotion": "laugh",
+   "move": "spin",
+   "photo": "File:Haus Zenner Insel der Jugend.jpg",
+   "full": false
+  },
+  {
+   "say": "Midnight, or sleep and go on the first? Follow Berlin in thirty for Berlin's best plans!",
+   "show": "Midnight, or sleep and go on the first? Follow Berlin in 30 for Berlin's best plans!",
+   "visual": {
+    "type": "cta",
+    "line1": "MIDNIGHT",
+    "line2": "OR THE DAY AFTER?",
+    "verdict": "SLEEP FIRST"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "happy"
+   },
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg"
+  }
+ ]
+}
