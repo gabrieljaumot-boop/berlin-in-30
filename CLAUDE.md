@@ -208,6 +208,12 @@ Adventskalender, shops closing on 24 Dec, Silvester (firework rules, where to wa
 - **Grid (v7)**: the build writes `grid.jpg` (the new cover top-left among the last 8): check it does not look like its neighbours
   (same photo type, same price layout three times in a row).
 - **Series rotation (v7)**: the QA warns at 4+ episodes of one series in 7 days.
+- **Weekly growth check (v7)**: fetch the last 7-14 days from Metricool (IGRE02, IGRE03, IGRE23, IGRE28, IGRE24, IGRE21, IGRE12; captions in
+  ~5-day chunks), save the rows as JSON and run `python -m ber30.insights rows.json`: breakout rate by hook type, hook picture, scene 2,
+  scene count, words, quiz, series, topic and posting hour, plus high-hold flops to repost as Trial reels. Update these rules from it.
+- **Series data (round 6, 87 reels)**: FREE BERLIN broke out 83% (sends 1.0%), TOURIST vs LOCAL 62% (saves 1.2%, sends only 0.4%),
+  BEST OF BERLIN 50% (sends 1.0%, saves 1.3%); BUREAUCRACY HACKS 33%, LOCALS DON'T TELL YOU 25% (but best follows), SURVIVAL GERMAN 20%
+  (0 sends). Rules/housing topics got ~0 sends. To lift sends on TvL, add the "with friends" plan + a date.
 - **Posting time** (Berlin time): ~12:30–13:30 or ~18:00–20:00; weekday evenings are strongest.
   Round 3 (88 reels, 1-19 Dec 2026): posts before 12:00 broke out 28% (9/32), 12-16 h 54% (13/24), after 16 h 41%. Since the v4 look,
   10:00 and evenings both work (3/5, 4/6): the topic matters more than the hour.
