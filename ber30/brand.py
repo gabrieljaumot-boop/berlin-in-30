@@ -20,20 +20,19 @@ HOT_ROT = [(255, 214, 10), (90, 225, 255), (130, 240, 120), (255, 120, 190), (25
 # legacy 8-colour wheel (rotation replaced by fixed series colours on 8 Dec 2026; kept for reference)
 WHEEL = [(222, 64, 56), (255, 140, 30), (255, 214, 10), (40, 175, 105), (20, 170, 190), (60, 120, 230), (150, 80, 210), (240, 90, 160)]
 # Fixed colour per series (Gabriel, 8 Dec 2026): the profile grid reads by colour ("the green ones are free plans").
-# Follow reason under the follow pill (v7, Dec 2026: 40k views gave ~90 follows; a pill with a reason tells people what they get)
+# Follow reason in the follow pill (v7, Dec 2026: 40k views gave ~90 follows; "FOLLOW FOR LOCAL PRICES" tells people what they get)
 FOLLOW_REASON = {
-    "TOURIST VS LOCAL": "LOCAL PRICES, EVERY DAY", "FREE BERLIN": "FREE BERLIN, EVERY DAY", "ONE STOP AWAY": "DAY TRIPS FROM BERLIN",
-    "WEEKEND IN 30": "YOUR BERLIN WEEKEND", "LOCALS DON'T TELL YOU": "BERLIN SECRETS, EVERY DAY", "BÄRLI RESPONDS": "BERLIN SECRETS, EVERY DAY",
-    "BEST OF BERLIN": "BERLIN'S BEST, EVERY WEEK", "BUREAUCRACY HACKS": "BERLIN HACKS, EVERY DAY", "RENT WATCH": "BERLIN RENT, MADE CLEAR",
-    "SURVIVAL GERMAN": "BERLIN GERMAN, EVERY WEEK", "WTF GERMANY": "GERMANY, EXPLAINED",
+    "TOURIST VS LOCAL": "LOCAL PRICES", "FREE BERLIN": "FREE BERLIN", "ONE STOP AWAY": "DAY TRIPS", "WEEKEND IN 30": "WEEKEND PLANS",
+    "LOCALS DON'T TELL YOU": "BERLIN SECRETS", "BÄRLI RESPONDS": "BERLIN SECRETS", "BEST OF BERLIN": "BERLIN'S BEST",
+    "BUREAUCRACY HACKS": "BERLIN HACKS", "RENT WATCH": "RENT FACTS", "SURVIVAL GERMAN": "BERLIN GERMAN", "WTF GERMANY": "GERMANY EXPLAINED",
 }
-TOPIC_REASON = {"money": "SAVE MONEY IN BERLIN", "plans": "BERLIN PLANS, EVERY DAY", "transport": "BERLIN TIPS, EVERY DAY"}
+TOPIC_REASON = {"money": "MONEY TIPS", "plans": "BERLIN PLANS", "transport": "BERLIN TIPS", "housing": "RENT FACTS"}
 def follow_reason(story):
     v = story["scenes"][-1].get("visual", {})
     if "follow_reason" in v: return v["follow_reason"] or ""
     if "follow_reason" in story: return story["follow_reason"] or ""
     s = (story.get("series") or "").upper()
-    return FOLLOW_REASON.get(s) or TOPIC_REASON.get(story.get("topic", ""), "BERLIN TIPS, EVERY DAY")
+    return FOLLOW_REASON.get(s) or TOPIC_REASON.get(story.get("topic", ""), "BERLIN TIPS")
 
 SERIES_COL = {
     "RENT WATCH": (222, 64, 56),            # red

@@ -35,6 +35,13 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
 everyday surprises 350 · calendar warnings 235 · paperwork/rules/rent 169. Narrow paperwork (Abmeldung, WBS, Kaution, old tax years) only when
 nearly everyone is affected. **Sends**: the most-sent reels (2.3–3.8% of viewers vs 1.0% average) were free or time-limited things to do
 with friends (Yeah 27 tickets, ice rink €4, shops closed 4 days): put the date/price on screen.
+**v7 data (19 Dec 2026, 25 reels 13-19 Dec, after the v4/v5 look):** once the look was fixed, the TOPIC decides. Broke out (700+ views):
+a place to go + its price (€X vs €0, free culture) 7 of 8 · BEST OF BERLIN food 2 of 2 · money news for everyone 1 of 1 · deadlines/rules/bins/
+tickets 1 of 5 · culture facts, German words, events 0 of 4 · Christmas-market lists 0 of 2. **Views ≠ follows**: tourist-sight days gave ~2
+follows per 1,000 views, resident insider days (library card, Philharmonie lunch concert, Yeah 27 tickets) 7-8 per 1,000.
+**Weekly mix**: ~2 TOURIST vs LOCAL / FREE BERLIN place reels (reach) + ~2 LOCALS DON'T TELL YOU resident secrets (follows: things only people
+who live here can use: library card, Bürgeramt hacks, lunch concerts, cheap tickets) + 1 BEST OF BERLIN food (multi-part when it fits) +
+1 money/news reel that hits everyone. Deadlines, rules and culture facts only with a strong money or plan angle.
 1. Housing / rent / WG-hunting / Anmeldung · 2. Transport (U-Bahn, S-Bahn, BVG strikes, closures, Deutschlandticket) · 3. Plans & leisure
 (free/cheap things, lakes, parks, flea markets, festivals) · 4. Jobs & money (wages, prices, cost of living, taxes) · 5. Rules & fines that affect you
 (Ruhezeit, recycling/Pfand, Rundfunkbeitrag, fare dodging, e-scooters) · 6. City & weather · 7. Viral curiosities.
@@ -82,6 +89,16 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
 - **Jump cuts**: every photo scene longer than ~3.4 s re-frames once at a word boundary near its middle (zoom ×1.14 + side shift + punch),
   so the picture changes every ~2 s. `"jumps": false` switches off. Pick photos >= 1200 px: full-bleed shows softness.
 
+**Photo B (v7, 19 Dec 2026)** — zooms are off (Gabriel), so a long scene needs a second picture to keep a new visual every ~2 s:
+scene `"photo_b": "File:..."` (+ optional `"focus_b"`, `"b_at"` seconds) = a second still of the same subject; the build cuts to it with a soft
+0.2 s cross-fade at a word boundary near the middle of the scene (no zoom, no jump). Works on full-bleed and photo-card scenes (not map/split/
+guess/cta). The photo bot downloads it like `photo`; the header credit switches with it. The QA warns when a scene holds one still for over
+3.6 s without `photo_b` or `video`. Same rules as any photo: it must show what the scene says, fresh (14 days), >= 1200 px.
+
+**Scene 2 must add something new (v7, to test)**: the hook already gives the payoff ("Locals pay €0"), so scene 2 should not just say it
+again. Give the name + the new fact ("Tourist: ten euros for the Teufelsberg. Local: the hill right next to it, open any time."), or keep
+one thing back from the hook (the name, the place, the date) and reveal it in scene 2.
+
 **Split screen for TOURIST vs LOCAL (14 Dec 2026, template `split`)** — the format that breaks out most (57%):
 `"visual": {"type": "split", "top": {"label": "Tourist", "place": "DDR Museum", "price": "€13.90"}, "bottom": {"label": "Local",
 "place": "Kulturbrauerei", "price": "€0"}}` + scene `"photo"` (top half) and `"photo2"` (bottom half; the bot downloads it).
@@ -100,6 +117,11 @@ are set automatically (build + QA); set them to something else in story.json onl
 - **Bärli's verdict** on the `cta`: `"verdict": "GO FOR €0"` (+ optional `"verdict_color"`, `"verdict_at"`): a rubber stamp slams down
   with a thud ("BÄRLI'S VERDICT" under it), then makes room for the follow pill. A recurring payoff: use it on every money/plans reel
   (WORTH IT · SKIP IT · GO FOR €0 · BOOK NOW · GO EARLY). It replaces the bubble.
+- **Follow reason (v7)**: the follow pill now says why to follow: "FOLLOW FOR LOCAL PRICES", "FOLLOW FOR BERLIN SECRETS", "FOLLOW FOR MONEY TIPS"
+  (`brand.FOLLOW_REASON` per series, else `TOPIC_REASON` per topic). Override with cta `"follow_reason": "PART 2"`; `""` brings back
+  "FOLLOW BERLIN IN 30" (the handle stays under the logo). Keep the spoken follow line matching it.
+- **Trial reels (v7)**: story `"trial": true` adds a note to caption.txt to post it as an Instagram Trial reel (shown to non-followers
+  first). Use it for second-chance remakes and hook tests, so a flop doesn't reach followers twice.
 - **Snap-in on still hooks**: a photo hook (no video) zooms in fast during the first 0.6 s (frame 0 = the cover stays unchanged).
   `"snap": false` switches it off. A video hook is still better.
 - **Split sync**: the red strike lands when the bottom label ("Local") is said and the €0 pops when its price is said (word timings);

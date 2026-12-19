@@ -74,8 +74,6 @@ def check(story_path):
         if T > 38: Wn.append(f"voice runs {T:.1f}s: tighten to ~30-35 s")
         for k, seg in enumerate(timing):
             d = seg["end"] - seg["start"]; words = len(sc[k].get("say", "").split())
-            if d > 5.2 and sc[k]["visual"]["type"] not in ("map", "guess", "split") and not sc[k].get("photo_b") and not sc[k].get("video"):
-                Wn.append(f"scene {k + 1} lasts {d:.1f}s on one visual: split it or add motion")
             if d > 0 and words / d > 3.9: Wn.append(f"scene {k + 1} speaks {words / d:.1f} words/s: too fast to follow")
         # v7 (19 Dec 2026): average watch is ~10 s of ~30 s and zooms are off (Gabriel), so a long scene needs a second picture
         still = [k + 1 for k, seg in enumerate(timing) if k > 0 and seg["end"] - seg["start"] > 3.6 and not sc[k].get("video")
