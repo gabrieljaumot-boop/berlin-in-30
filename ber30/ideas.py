@@ -29,14 +29,21 @@ def recent_names(days=14, today=None):
         if abs((today - d).days) > days: continue
         try: sc = json.load(open(p))["scenes"]
         except Exception: continue
-        for w in re.findall(r"\b[A-ZÄÖÜ][\wäöüß-]{3,}", " ".join(x.get("say", "") for x in sc[:2])):
+        for w in names(" ".join(x.get("say", "") for x in sc[:2])):
             out.setdefault(w, n)
     return out
 
 
 STOP = {"Berlin", "Tourists", "Locals", "Germany", "Germans", "German", "Never", "Warning", "Every", "This", "That", "There",
         "These", "Your", "Here", "And", "But", "The", "From", "With", "Christmas", "Part", "Year", "Monday", "Tuesday", "Wednesday",
-        "Thursday", "Friday", "Saturday", "Sunday", "December", "January", "What", "When", "Free"}
+        "Thursday", "Friday", "Saturday", "Sunday", "December", "January", "What", "When", "Free", "Only", "Berliner", "Berliners",
+        "Kiez", "Your", "Tourist", "Local", "Eve", "Years", "Germany's", "Berlin's", "Since", "Here's", "It's", "One", "Twenty"}
+
+
+def names(t):
+    """Capitalised words that don't start a sentence (same rule as the QA repeat guard), possessive 's dropped."""
+    t = re.sub(r"(^|[.?!…:]\s+)\S+", " ", t)
+    return {re.sub(r"['’]s$", "", w.strip(".,?!:'’")) for w in re.findall(r"\b[A-ZÄÖÜ][\wäöüß'’-]{3,}", t)} - STOP
 
 
 def check(hook, series="", topic="", today=None):
@@ -46,8 +53,9 @@ def check(hook, series="", topic="", today=None):
     # topic decides most (round 9), the hook adds or takes away
     score = round(0.6 * rate + 0.4 * hs)
     rec = recent_names(today=today)
-    names = {re.sub(r"'s$", "", w) for w in re.findall(r"\b[A-ZÄÖÜ][\wäöüß'-]{3,}", hook)} - STOP
-    reps = sorted({f"{w} ({rec[w]})" for w in names if w in rec})
+    # the hook's own first word counts too (it is often the named thing: "Bleigießen is banned.")
+    mine = names(hook) | ({re.sub(r"['’]s$", "", hook.split()[0])} - STOP if hook.split() and hook[0].isupper() else set())
+    reps = sorted({f"{w} ({rec[w]})" for w in mine if w in rec})
     fix = [m for s_, m in notes if s_ == "-"]
     if reps: fix.append("already used in the last 14 days: " + ", ".join(reps)); score -= 15
     tier = "A" if score >= 60 else "B" if score >= 48 else "C"
