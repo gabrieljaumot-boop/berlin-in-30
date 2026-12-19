@@ -164,7 +164,7 @@ def check(story_path):
         except ValueError: pass
     hp_ = (sc[0].get("photo") or "").lower()
     # round 4: generic hook pictures held worst (shop interior 38.3%, escalator 44.5%, barista 44.9%, gift boxes 29.5%, home office 33.0%)
-    if re.search(r"interior|innen|einkaufszentrum|mall|rolltreppe|escalator|barista|espresso|coffee|gifts|presents|home office|stock phot", hp_):
+    if re.search(r"einkaufszentrum|shopping cent|\bmall\b|playce|rolltreppe|escalator|barista|espresso|coffee|gifts|home office|stock phot", hp_):
         Wn.append("hook photo looks generic (shop interior, coffee, gift boxes, office): show the named thing itself (the hill, the dish, the Wall, "
                   "the voucher card), generic hook pictures held 29-45% at 3 s vs 57-67% for the named thing")
     if "logo" in hp_: Wn.append("hook photo looks like a logo: show the thing itself (the hill, the dish, the Wall), logos as main subject held worst")
