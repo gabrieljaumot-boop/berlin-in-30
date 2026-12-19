@@ -4,16 +4,18 @@ Usage:  python -m ber30.frames stories/<dir>/story.json 0 3.5 12   -> stories/<d
 import json, os, sys
 from PIL import Image
 from .render import Renderer
-from .build import resolve_photos
+from .build import resolve_photos, apply_defaults, series_number
 
 def main(argv):
     path = argv[0]; base = os.path.dirname(os.path.abspath(path)); work = os.path.join(base, "work")
-    story = json.load(open(path)); story.setdefault("date", os.path.basename(base)[:10])
+    story = apply_defaults(json.load(open(path)), base)
     root_ = os.path.dirname(base)
     story.setdefault("accent_idx", sum(1 for d in os.listdir(root_) if d < os.path.basename(base) and os.path.isdir(os.path.join(root_, d))))
     if "cover" not in story:
         from .render import Mascot
         story["cover"] = Mascot.ORDER[story["accent_idx"] % len(Mascot.ORDER)]
+    n = series_number(path, story)
+    if n: story["scenes"][0]["visual"]["sticker"] = f"{story['series'].upper()} #{n}"
     resolve_photos(story)
     timing = json.load(open(os.path.join(work, "timing.json")))
     r = Renderer(story, timing, os.path.join(work, "vo.wav"))

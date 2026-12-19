@@ -255,6 +255,18 @@ def check(story_path):
         G.append(f"hook checker {hs_}/100")
         if hs_ < 46: Wn.append(f"hook checker {hs_}/100 (bottom third broke out 17%): try `python -m ber30.hooks \"...\"` on 2-3 drafts")
     except Exception: pass
+    # round 45 (16 full-style hooks): covers with a dark centre band (luminance < ~93) held 44.7% vs 58.8% and broke out 3/8 vs 8/8.
+    # The build lifts dark hook shots from 21 Dec 2026 ("hook_lift"); this checks the cover.jpg that came out.
+    try:
+        cov_ = os.path.join(os.path.dirname(os.path.abspath(story_path)), "cover.jpg")
+        if os.path.exists(cov_):
+            from PIL import Image as _I
+            import numpy as _np
+            a_ = _np.asarray(_I.open(cov_).convert("L").resize((270, 480)), dtype=_np.float32)
+            mid_ = float(a_[120:360].mean())
+            if mid_ < 80: Wn.append(f"cover is dark (centre {mid_:.0f}/255; dark covers held ~45% vs ~59%): pick a brighter hook shot or set \"hook_lift\": 0.45")
+            elif mid_ >= 93: G.append("bright cover")
+    except Exception: pass
     ser_ = (st.get("series") or "").upper(); top_ = st.get("topic") or ""
     odds = SERIES_ODDS.get(ser_) or TOPIC_ODDS.get(top_)
     if odds: G.append(f"track record for {ser_ or top_}: {odds}")

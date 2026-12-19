@@ -62,7 +62,20 @@ ALT_FADE = 0.22   # photo B cross-fade length (s)
 
 class Backgrounds:
     def __init__(self, scenes, dim=0.5):
-        self.scenes = scenes; self.cache = {}; self.dim = dim; self.graded = True; self.dims = {}
+        self.scenes = scenes; self.cache = {}; self.dim = dim; self.graded = True; self.dims = {}; self.lifts = {}
+    def lift(self, i, a, key=None):
+        """Hook exposure (round 46, 20 Dec 2026): full-style hooks with a dark centre band held 44.7% vs 58.8% (8/8 broke out
+        vs 3/8). Lift the photo/clip's mid-tones with a soft gain so the centre band reaches the target (only ever brightens)."""
+        t = self.lifts.get(i)
+        if not t: return a
+        k = ("lg", i, key)
+        if k not in self.cache:
+            h = a.shape[0]; m = float(a[int(h * 0.25):int(h * 0.75)].mean()) / 255.0
+            self.cache[k] = float(np.clip(t * (1 - m) / (max(m, 0.03) * (1 - t)), 1.0, 2.2))
+        g = self.cache[k]                       # y = g*x / (1 + (g-1)*x): mids up, black stays black (no milky shadows), no clipping
+        if g <= 1.001: return a
+        x = np.clip(a, 0, 255) / 255.0
+        return 255.0 * g * x / (1 + (g - 1) * x)
     def dim_of(self, i): return self.dims.get(i, self.dim)
     def base(self, i):
         if i in self.cache: return self.cache[i]
@@ -94,6 +107,7 @@ class Backgrounds:
             if sc.get("_card"): im = im.filter(ImageFilter.GaussianBlur(14))      # the sharp copy is on the card in front
             a = np.asarray(im).astype(np.float32)
             if self.graded: a = brand.grade(a)
+            a = self.lift(i, a, "p")
             yy = np.linspace(0, 1, BH)[:, None, None]
             if sc.get("_fullbg"):                               # look v5: sharp photo, dark only behind the title (top) and captions (bottom)
                 lum = float(a[int(BH * 0.12):int(BH * 0.42)].mean())   # bright / busy title area (white receipt, sky) gets extra shade
@@ -121,6 +135,7 @@ class Backgrounds:
             self.cache[("vd", i)] = (self.dim_of(i) + 0.30 * np.clip((0.25 - yy) / 0.25, 0, 1) + 0.35 * np.clip((yy - 0.6) / 0.4, 0, 1) + brand.vignette(H, W)).astype(np.float32)
         a = self.cache[k].frame(lt).astype(np.float32); dark = self.cache[("vd", i)]
         if self.graded: a = brand.grade(a)
+        a = self.lift(i, a, "v")
         a = a * (1 - dark) + np.array(NAVY, np.float32) * dark
         return Image.fromarray(a.astype(np.uint8))
     def cut(self, i, lt, dur):
@@ -131,7 +146,7 @@ class Backgrounds:
                 sub = dict(visual={"type": "hook"}, focus=c.get("focus", 0.5), video_start=c.get("video_start", 0.0), video_speed=c.get("video_speed", 0.9))
                 if c.get("video_path"): sub["video_path"] = c["video_path"]
                 if c.get("photo_path"): sub["photo_path"] = c["photo_path"]
-                b = Backgrounds([sub], self.dim_of(i)); b.graded = self.graded; b.zoom = getattr(self, "zoom", 0.1); b.dims = {0: self.dim_of(i)}
+                b = Backgrounds([sub], self.dim_of(i)); b.graded = self.graded; b.zoom = getattr(self, "zoom", 0.1); b.dims = {0: self.dim_of(i)}; b.lifts = {0: self.lifts.get(i)} if self.lifts.get(i) else {}
                 self.cache[("cut", i)] = b
             return self.cache[("cut", i)].at(0, lt, dur)
         im = self.at(i, lt, dur, raw=True); z = 1.16 + 0.03 * clamp(lt / max(dur, 0.1))
@@ -143,7 +158,7 @@ class Backgrounds:
             sc = self.scenes[i]
             sub = dict(visual=sc["visual"], photo_path=sc["photo_b_path"], focus=sc.get("focus_b", sc.get("focus", 0.5)),
                        _fullbg=sc.get("_fullbg"), _card=sc.get("_card"))
-            b = Backgrounds([sub], self.dim_of(i)); b.graded = self.graded; b.zoom = getattr(self, "zoom", 0.1); b.dims = {0: self.dim_of(i)}
+            b = Backgrounds([sub], self.dim_of(i)); b.graded = self.graded; b.zoom = getattr(self, "zoom", 0.1); b.dims = {0: self.dim_of(i)}; b.lifts = {0: self.lifts.get(i)} if self.lifts.get(i) else {}
             b.accent = getattr(self, "accent", None); b.floor_scenes = ()
             self.cache[("alt", i)] = b
         return self.cache[("alt", i)]
@@ -355,6 +370,8 @@ class Renderer:
         if self.hook_full:
             self.bg.snap = story.get("snap", not s0.get("video_path"))
             self.floor_scenes.discard(0); self.bg.dims[0] = story.get("hook_dim", 0.06)
+            hl = story.get("hook_lift", 0.42 if str(story.get("date", "")) >= "2026-12-21" else 0)   # target centre luminance (0..1); 0 = off
+            if hl: self.bg.lifts[0] = float(hl)
             s0["visual"]["_full"] = True
             b = s0.get("beat")
             if b is None:                                        # default: where the first sentence of the hook line ends

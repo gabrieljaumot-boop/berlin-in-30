@@ -108,17 +108,22 @@ def lint(story):
     for x in w: print("   ! " + x)
     return w
 
+def apply_defaults(story, base):
+    """Date-based format defaults (shared by build and frames, so a frame check shows what the build renders)."""
+    story.setdefault("date", os.path.basename(base)[:10])
+    if story["date"] >= "2026-12-15":            # Gabriel merged the v4 hook + v5 look on 14 Dec 2026: default for every new reel
+        story.setdefault("hook_style", "full"); story.setdefault("scene_style", "full"); story.setdefault("loop", True)
+        # Gabriel, 15 Dec 2026: no sudden zooms (no jump cuts, no hook snap-in, no punch-ins on beats); scene transitions stay
+        story.setdefault("jumps", False); story.setdefault("snap", False); story.setdefault("punches", False)
+    return story
+
 def main(path, preview_only=False):
     t0 = time.time(); base = os.path.dirname(os.path.abspath(path)); work = os.path.join(base, "work"); os.makedirs(work, exist_ok=True)
     story = json.load(open(path))
     if story["scenes"][0]["visual"]["type"] != "hook":
         sys.exit("ERROR: scene 1 must use the 'hook' template (frame 0 = the hook). Fix story.json and rebuild.")
     lint(story)
-    story.setdefault("date", os.path.basename(base)[:10])
-    if story["date"] >= "2026-12-15":            # Gabriel merged the v4 hook + v5 look on 14 Dec 2026: default for every new reel
-        story.setdefault("hook_style", "full"); story.setdefault("scene_style", "full"); story.setdefault("loop", True)
-        # Gabriel, 15 Dec 2026: no sudden zooms (no jump cuts, no hook snap-in, no punch-ins on beats); scene transitions stay
-        story.setdefault("jumps", False); story.setdefault("snap", False); story.setdefault("punches", False)
+    apply_defaults(story, base)
     root_ = os.path.dirname(base)
     story.setdefault("accent_idx", sum(1 for d in os.listdir(root_) if d < os.path.basename(base) and os.path.isdir(os.path.join(root_, d))))
     if "cover" not in story:   # rotate cover layouts so neighbouring reels in the grid never look the same
