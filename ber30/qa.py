@@ -175,6 +175,31 @@ def check(story_path):
                     except Exception: pass
             if same >= 3: G.append(f"series {ser}: {same} other episodes in the last 7 days. Rotate formats (~2-3 a week) so the format stays a surprise")
         except ValueError: pass
+    # round 22: repeat guard. CLAUDE.md: never repeat a story or angle from the last 14 days. Compare the names in this hook with the
+    # hooks + scene 2 of every story dated in the 14 days before (drafts included, like the photo check)
+    try:
+        base_ = os.path.dirname(os.path.abspath(story_path)); me_ = os.path.basename(base_); d0_ = datetime.date.fromisoformat(me_[:10])
+        STOP_ = {"Berlin", "Berlin's", "Tourists", "Locals", "Germany", "Germans", "German", "Never", "Warning", "Every", "This", "That",
+                 "There", "These", "Your", "Here's", "It's", "And", "But", "The", "From", "With", "Monday", "Tuesday", "Wednesday",
+                 "Thursday", "Friday", "Saturday", "Sunday", "December", "January", "Christmas", "Part"}
+        STOP_ |= {"Year", "Years", "Eve", "Germanys", "Berlins", "Locals"}
+        def names_(t):   # capitalised words that don't start a sentence, possessive 's dropped
+            t = re.sub(r"(^|[.?!…:]\s+)\S+", " ", t)
+            return {re.sub(r"['’]s$", "", w.strip(".,?!:'’")) for w in re.findall(r"\b[A-ZÄÖÜ][\wäöüß'’-]{3,}", t)} - STOP_
+        mine_ = names_(say0)
+        hits_ = []
+        for p_ in glob.glob(os.path.join(os.path.dirname(base_), "*", "story.json")):
+            n_ = os.path.basename(os.path.dirname(p_))
+            if n_ == me_: continue
+            try: dd = datetime.date.fromisoformat(n_[:10])
+            except ValueError: continue
+            if not 0 <= (d0_ - dd).days <= 14: continue
+            try: o_ = json.load(open(p_))["scenes"]
+            except Exception: continue
+            common = mine_ & names_(" ".join(x.get("say", "") for x in o_[:2]))
+            if common: hits_.append(f"{n_} ({', '.join(sorted(common))})")
+        if hits_: Wn.append("hook names something used in the last 14 days: " + "; ".join(hits_[:3]) + ". Check it's a new angle")
+    except (ValueError, OSError): pass
     hp_ = (sc[0].get("photo") or "").lower()
     # round 4: generic hook pictures held worst (shop interior 38.3%, escalator 44.5%, barista 44.9%, gift boxes 29.5%, home office 33.0%)
     if re.search(r"einkaufszentrum|shopping cent|\bmall\b|playce|rolltreppe|escalator|barista|espresso|coffee|gifts|home office|stock phot", hp_):
