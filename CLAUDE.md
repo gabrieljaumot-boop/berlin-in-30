@@ -70,6 +70,10 @@ Clickbait in framing, never in facts: exaggerate the angle, never invent or dist
   pick the clip only when it shows the named thing; an iconic still beats a generic clip. Price QUESTIONS held 28-45% ("Twenty euros for
   this view?" 39.8%, "Fifteen euros to get in here?" 45.4%) vs 52-61% for the statement ("Tourists pay eighteen fifty for the Wall. Locals
   pay zero." 60.1%): say it as a fact. The QA now warns on price-question hooks and generic hook photos (mall interiors, escalators, coffee, gift boxes, office).
+- **Don't open with the season (round 15, 87 reels)**: hooks whose first sentence says Christmas / New Year's Eve / Silvester held 40% vs
+  47.5% and broke out 25% vs 46% (every account posts the season). Lead with the concrete thing, the date second: "Berlin's shops close for
+  four days. From Christmas Eve." The QA warns. Best holds were odd facts about normal life ("the yellow bin and the orange bin are the same
+  bin" 68.3%), a named dish/place with a twist ("isn't a curry. It's a giant, crispy dosa." 66.8%) and "Tourists pay X for [named thing]".
 - **High hold but few views = bad luck, not a bad reel**: Berlin-Paris (58.6% hold, 278 views) and the BVG monthly (55.4%, 309) held like
   breakouts. Repost such reels as Trial reels (unchanged, or with a fresh first frame) before making a new one on the same topic.
 - `hook` template: 2–3 short lines, hot words coloured (`hot`), a `sticker` topic tag, optional `icon`. Frame 0 = the cover, hook text big.
@@ -199,6 +203,8 @@ Adventskalender, shops closing on 24 Dec, Silvester (firework rules, where to wa
 - **Sends first**: fill `"send_to"` before writing. Never ask for sends on screen.
 - **Saves**: practical facts (dates, prices, addresses, free days) → on `plans`/`money` reels the SAVE IT tile appears.
 - `"pinned_comment"` (bonus fact / maths + question), `"story_poll"` {q, a, b}, companion carousel for plans/money/rules (post it the next day).
+  **Always deliver `carousel/`** with the reel (round 17: none had been delivered). Mosseri (Nov 2026): carousels with music now show in the
+  Reels viewer and resurface on their second slide; sends per reach is the key metric for new creators. Post the carousel with music.
 - `guess` quiz only when the answer is a real surprise (round 5, 87 reels: reels with a guess broke out 33% vs 50% without; within 3-7 Dec
   alone 30% vs 39%), `"pause": 2.0`; the next scene states the verified answer.
 - **No B version** unless Skip asks for an A/B test.
