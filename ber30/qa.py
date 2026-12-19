@@ -168,13 +168,14 @@ def check(story_path):
                     try:
                         if (json.load(open(p_)).get("series") or "").upper() == ser: same += 1
                     except Exception: pass
-            if same >= 3: Wn.append(f"series {ser}: {same} other episodes in the last 7 days. Rotate formats (~2-3 a week) so the format stays a surprise")
+            if same >= 3: G.append(f"series {ser}: {same} other episodes in the last 7 days. Rotate formats (~2-3 a week) so the format stays a surprise")
         except ValueError: pass
     hp_ = (sc[0].get("photo") or "").lower()
     # round 4: generic hook pictures held worst (shop interior 38.3%, escalator 44.5%, barista 44.9%, gift boxes 29.5%, home office 33.0%)
     if re.search(r"einkaufszentrum|shopping cent|\bmall\b|playce|rolltreppe|escalator|barista|espresso|coffee|gifts|home office|stock phot", hp_):
-        Wn.append("hook photo looks generic (shop interior, coffee, gift boxes, office): show the named thing itself (the hill, the dish, the Wall, "
-                  "the voucher card), generic hook pictures held 29-45% at 3 s vs 57-67% for the named thing")
+        # round 9: a note, not a warning. These hooks held less (29-45% at 3 s) but broke out 6 of 8 times on broad topics
+        G.append("hook photo looks generic (shop interior, coffee, gift boxes, office): the named thing itself holds better at 3 s "
+                 "(57-67% vs 29-45%), worth trying if one exists")
     if "logo" in hp_: Wn.append("hook photo looks like a logo: show the thing itself (the hill, the dish, the Wall), logos as main subject held worst")
     if st.get("hook_style") != "full": Wn.append("hook_style is not 'full' (real footage full-bleed + beat cut on the hook)")
     else:
@@ -197,8 +198,25 @@ def check(story_path):
     if not cap.get("alt_text"): Wn.append("no alt_text")
     if not st.get("sources"): B.append("no sources listed")
 
+    # round 9 (87 reels): the QA score measures craft; the topic decides most of the rest. QA >= 90 broke out 79%, below 90 ~30%
+    # whatever the score. Show the topic's track record so a weak topic is a conscious choice.
+    ser_ = (st.get("series") or "").upper(); top_ = st.get("topic") or ""
+    odds = SERIES_ODDS.get(ser_) or TOPIC_ODDS.get(top_)
+    if odds: G.append(f"track record for {ser_ or top_}: {odds}")
+    if ser_ in WEAK_SERIES or (not ser_ and top_ in WEAK_TOPICS):
+        Wn.append(f"{ser_ or top_} reels rarely broke out ({odds}): only with a strong money or plan angle and a price/date on the hook")
     score = max(0, 100 - 15 * len(B) - 3 * len(Wn))
     return score, B, Wn, G
+
+# round 6/9 data (87 reels, 3-19 Dec 2026): breakout rate (700+ views), sends and saves per view. Refresh with `python -m ber30.insights`.
+SERIES_ODDS = {"FREE BERLIN": "83% broke out, sends 1.0%", "TOURIST VS LOCAL": "62% broke out, saves 1.2%",
+               "BEST OF BERLIN": "50% broke out, sends 1.0%, saves 1.3%", "BUREAUCRACY HACKS": "33% broke out, sends 0.2%",
+               "LOCALS DON'T TELL YOU": "25% broke out, but the most follows", "WTF GERMANY": "38% broke out, sends 0.1%",
+               "SURVIVAL GERMAN": "20% broke out, 0 sends", "ONE STOP AWAY": "1 of 3 broke out", "RENT WATCH": "0 of 1 broke out"}
+TOPIC_ODDS = {"plans": "62% broke out", "money": "48% broke out", "city": "38% broke out", "wtf": "33% broke out",
+              "transport": "27% broke out", "rules": "25% broke out, ~0 sends", "housing": "20% broke out, ~0 sends"}
+WEAK_SERIES = {"SURVIVAL GERMAN", "RENT WATCH"}
+WEAK_TOPICS = {"rules", "housing"}
 
 def report(story_path):
     score, B, Wn, G = check(story_path)
