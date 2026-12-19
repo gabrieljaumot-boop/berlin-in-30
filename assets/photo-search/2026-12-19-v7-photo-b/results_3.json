@@ -1,0 +1,41 @@
+{
+ "query": "delivery rider Berlin",
+ "results": [
+  {
+   "title": "File:Gorillas strike in Berlin, June 2021.jpg",
+   "author": "FAU Berlin",
+   "license": "CC BY 4.0",
+   "ok": true,
+   "w": 1080,
+   "h": 720,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Gorillas_strike_in_Berlin%2C_June_2021.jpg/960px-Gorillas_strike_in_Berlin%2C_June_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gorillas_strike_in_Berlin,_June_2021.jpg",
+   "date": "2021-06-11",
+   "index": 1
+  },
+  {
+   "title": "File:Flink Logo.jpg",
+   "author": "Flink",
+   "license": "Public domain",
+   "ok": true,
+   "w": 1080,
+   "h": 360,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Flink_Logo.jpg/960px-Flink_Logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Flink_Logo.jpg",
+   "date": "2021-03-09",
+   "index": 4
+  },
+  {
+   "title": "File:At Work (95153007).jpeg",
+   "author": "Sascha Kohlmann",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 2048,
+   "h": 1285,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/At_Work_%2895153007%29.jpeg/960px-At_Work_%2895153007%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:At_Work_(95153007).jpeg",
+   "date": "24 October",
+   "index": 5
+  }
+ ]
+}
