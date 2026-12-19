@@ -60,6 +60,14 @@ def check(story_path):
     hk = sc[0]["visual"]; hw = sum(len(l.split()) for l in hk.get("lines", []))
     if hw > 9: Wn.append(f"hook has {hw} words: under 9 reads in the first second")
     if not st.get("teaser"): Wn.append("no teaser (open loop)")
+    # round 5 (19 Dec 2026, 87 reels matched to their stories): reels with 70-80 spoken words broke out 67% (n=6), 80-90 40%, 90+ 36%
+    tw = sum(len(re.findall(r"\w+", s_.get("say", ""))) for s_ in sc)
+    if tw > 88: Wn.append(f"{tw} spoken words: reels with 70-80 words broke out 67% vs 36% at 90+. Cut to ~80 (one fact per scene)")
+    # round 5: quiz scenes didn't help (49 reels with a guess broke out 33% vs 50% without; within 3-7 Dec 30% vs 39%)
+    if sum(s_["visual"]["type"] == "guess" for s_ in sc):
+        G.append("guess quiz: no lift in the data so far (33% vs 50% breakout): keep it only if the answer is a real surprise")
+    if len(sc) > 1 and sc[1]["visual"]["type"] == "headline":   # round 5: scene 2 as versus/split broke out 60-67%, as a headline 33%
+        Wn.append("scene 2 is a plain headline: scene 2 as 'versus' or 'split' broke out 60-67% vs 33% for a headline. Show the comparison or the new fact")
     if "?" not in sc[-1].get("say", ""): Wn.append("ending has no question tied to the hook")
     emos = [s.get("emotion") for s in sc]
     for k in range(1, len(sc)):

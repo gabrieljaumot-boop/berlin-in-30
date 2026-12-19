@@ -105,6 +105,9 @@ scene `"photo_b": "File:..."` (+ optional `"focus_b"`, `"b_at"` seconds) = a sec
 guess/cta). The photo bot downloads it like `photo`; the header credit switches with it. The QA warns when a scene holds one still for over
 3.6 s without `photo_b` or `video`. Same rules as any photo: it must show what the scene says, fresh (14 days), >= 1200 px.
 
+**Round 5 (87 reels matched to their stories)**: scene 2 as `versus` or `split` broke out 60-67% (n=14), as a plain `headline` 33% (n=52).
+70-80 spoken words broke out 67% (n=6), 80-90 40%, 90+ 36%: aim ~80 words (the QA warns above 88).
+
 **Scene 2 must add something new (v7, to test)**: the hook already gives the payoff ("Locals pay €0"), so scene 2 should not just say it
 again. Give the name + the new fact ("Tourist: ten euros for the Teufelsberg. Local: the hill right next to it, open any time."), or keep
 one thing back from the hook (the name, the place, the date) and reveal it in scene 2.
@@ -196,7 +199,8 @@ Adventskalender, shops closing on 24 Dec, Silvester (firework rules, where to wa
 - **Sends first**: fill `"send_to"` before writing. Never ask for sends on screen.
 - **Saves**: practical facts (dates, prices, addresses, free days) → on `plans`/`money` reels the SAVE IT tile appears.
 - `"pinned_comment"` (bonus fact / maths + question), `"story_poll"` {q, a, b}, companion carousel for plans/money/rules (post it the next day).
-- `guess` quiz 2–3×/week before the payoff, `"pause": 2.0`; the next scene states the verified answer.
+- `guess` quiz only when the answer is a real surprise (round 5, 87 reels: reels with a guess broke out 33% vs 50% without; within 3-7 Dec
+  alone 30% vs 39%), `"pause": 2.0`; the next scene states the verified answer.
 - **No B version** unless Skip asks for an A/B test.
 - **Search**: "Berlin" + topic words in the hook/sticker and the caption's first line; max 5 hashtags; alt text filled.
   Instagram search reads captions like a search engine: put the phrase people would type in line 2 ("Free things to do in Berlin",
