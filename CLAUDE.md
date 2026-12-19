@@ -199,6 +199,10 @@ Adventskalender, shops closing on 24 Dec, Silvester (firework rules, where to wa
   (same photo type, same price layout three times in a row).
 - **Series rotation (v7)**: the QA warns at 4+ episodes of one series in 7 days.
 - **Posting time** (Berlin time): ~12:30–13:30 or ~18:00–20:00; weekday evenings are strongest.
+  Round 3 (88 reels, 1-19 Dec 2026): posts before 12:00 broke out 28% (9/32), 12-16 h 54% (13/24), after 16 h 41%. Since the v4 look,
+  10:00 and evenings both work (3/5, 4/6): the topic matters more than the hour.
+- **The 3-s hold is the gate** (88 reels): hold >= 55% broke out 77% (10/13), 45-55% 39%, < 45% 28%; avg watch >= 12 s 67%, < 8 s 17%.
+  The first frame and the first sentence decide most of a reel's fate: spend the most time on them.
 
 ## Brand identity (automatic)
 Berlin granite-slab pavement floor (only on hook + ending by default; `"floor"`: `ends` · `all` · `none`), logo slab (grey granite + red "30") in the header,
