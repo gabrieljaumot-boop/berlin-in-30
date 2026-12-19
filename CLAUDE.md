@@ -5,6 +5,23 @@ Instagram account **Berlin in 30** (owner: Skip). Daily ~30-second Reels in **En
 Voice: Gemini TTS `en-us-podcaster-5` (story `"tts": "barli"`, see **Voice** below). Goal: the best Berlin account on Instagram — videos people watch to the end, rewatch, save and send to friends.
 Sister project of BCN in 30 (same engine, same rules; only the city, mascot and pronunciation change).
 
+## Breakout checklist (read first; 87 reels, 3-19 Dec 2026, details below)
+1. **Topic**: a place + its price, a free plan, a BEST OF food list or money news for everyone (50-83% broke out). Rules, housing,
+   German words, culture facts and the season itself rarely break out (20-38%): only with a money/plan angle. One resident secret
+   every 2-3 days for follows.
+2. **Hook**: a statement, never a question or a count; the named thing (place, dish, object) in sentence 1; the season not in sentence 1;
+   a twist ("isn't", "same", "still", "zero"). Run `python -m ber30.hooks "..."` on 3 drafts, keep the best (aim >= 61).
+3. **Hook picture**: the named thing, recognisable in one second. A clip only if it shows that thing.
+4. **Body**: 6-7 scenes, ~80 words, scene 2 = the comparison (`split` / `versus`) or the new fact, a second still (`photo_b`) on any
+   scene over 3.6 s, no quiz unless the answer is a real shock.
+5. **End**: verdict stamp, follow pill with a reason, question that loops back into the hook.
+6. **Packaging**: "Berlin" + topic in caption line 1, the search phrase in line 2, venues' verified @handles, max 5 hashtags,
+   carousel delivered with the reel, hook pose different from the last reel.
+7. **QA >= 90** (90+ broke out 79%, below that ~30%). Fix every hook warning first.
+8. **Volume**: views per reel stayed ~600-900 whether 1 or 7 reels went out that day, so 2-3 good reels a day = 2-3x the breakouts.
+9. **Second chances**: a reel with >= 55% 3-s hold but < 700 views was unlucky: repost it as a Trial reel.
+10. **Every week**: `python -m ber30.insights rows.json` on fresh Metricool data, then update this list.
+
 ## Daily routine (scheduled run)
 1. **Setup**: `bash setup.sh` (Python deps, Kokoro voice model, ffmpeg). ~2 min.
 2. **Avoid repeats**: list `stories/` and read the last ~10 `story.json`. Never repeat a story or angle from the last 14 days.
