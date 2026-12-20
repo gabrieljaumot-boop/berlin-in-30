@@ -24,7 +24,7 @@
   "b": "I'm in bed"
  },
  "caption": {
-  "text": "Berlin's Tresor opens a new room at 10 am on New Year's Day 🪩\nNew Year's Eve in Berlin: Tresor's techno night, room by room.\n\nTresor / Globus, Köpenicker Straße 70 (Resident Advisor):\n• 21:00 Globus\n• 22:00 Tresor room\n• 00:30 Aurora Bar\n• 10:00 on 1 Jan: OHM Afters\n\nThe night before: Final Knall, Wed 30 Dec, 23:00-06:00, with Daniel Avery.\nGoing both nights? There's a cheaper combi ticket on RA.\n\nTimes from Resident Advisor (checked 20 Dec): check before you go.\n\nHow far would you get?\n\nFollow @berlinin30 for Berlin's best plans.",
+  "text": "Berlin's Tresor opens a new room at 10 am on New Year's Day 🪩\nNew Year's Eve in Berlin: Tresor's techno night, room by room.\n\n@tresorberlin / Globus, Köpenicker Straße 70 (Resident Advisor):\n• 21:00 Globus\n• 22:00 Tresor room\n• 00:30 Aurora Bar\n• 10:00 on 1 Jan: OHM Afters\n\nThe night before: Final Knall, Wed 30 Dec, 23:00-06:00, with Daniel Avery.\nGoing both nights? There's a cheaper combi ticket on RA.\n\nTimes from Resident Advisor (checked 20 Dec): check before you go.\n\nHow far would you get?\n\nFollow @berlinin30 for Berlin's best plans.",
   "hashtags": [
    "Berlin",
    "BerlinTechno",
@@ -72,7 +72,8 @@
    "photo": "File:Tresor Nightclub Berlin Entrance.jpg",
    "cut": {
     "photo": "File:Sonnenaufgang am Bode-Museum - Flickr - abbilder.jpg"
-   }
+   },
+   "beat": 2.9
   },
   {
    "say": "Globus opens at nine pm. The Tresor room at ten. Aurora Bar at half past midnight.",
@@ -94,11 +95,12 @@
    "pose": "explain",
    "emotion": "cool",
    "move": "slide",
-   "photo": "File:Tresor Berlin 2012.jpg"
+   "photo": "File:Tresor Berlin 2008.jpg",
+   "photo_b": "File:Tresor Berlin 2012.jpg"
   },
   {
-   "say": "Then the OHM afters start at ten am, on Friday, the first of January.",
-   "show": "Then the OHM afters start at 10 am, on Friday, 1 January.",
+   "say": "Then the OHM afters: ten am, Friday, the first of January.",
+   "show": "Then the OHM afters: 10 am, Friday, 1 January.",
    "visual": {
     "type": "number",
     "label": "OHM AFTERS",
@@ -111,8 +113,8 @@
    "photo": "File:Sonnenaufgang am Bode-Museum - Flickr - abbilder.jpg"
   },
   {
-   "say": "The night before, it's Final Knall: Wednesday, the thirtieth, with Daniel Avery.",
-   "show": "The night before: Final Knall, Wednesday 30 December, with Daniel Avery.",
+   "say": "The night before: Final Knall, on Wednesday, the thirtieth of December.",
+   "show": "The night before: Final Knall, on Wednesday, 30 December.",
    "visual": {
     "type": "headline",
     "kicker": "WED 30 DEC · 23:00",
@@ -122,7 +124,7 @@
    "pose": "celebrate",
    "emotion": "star",
    "move": "dance",
-   "photo": "File:Tresor Nightclub Berlin DJ 5.jpg"
+   "photo": "File:The Spoiled, Tresor, Berlin, 2026.jpg"
   },
   {
    "say": "Going both nights? Tresor sells a cheaper combi ticket.",
@@ -158,5 +160,6 @@
    },
    "photo": "File:Tresor Nightclub Berlin Entrance.jpg"
   }
- ]
+ ],
+ "hook_lift": 0.45
 }

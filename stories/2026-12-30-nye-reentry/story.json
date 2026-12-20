@@ -78,7 +78,8 @@
    "photo": "File:2024-07-26-Osthafen-Kraftwerk-Club-Ost.jpg",
    "cut": {
     "photo": "File:Club Weisser Hase in Berlin 2025 NYE.jpg"
-   }
+   },
+   "beat": 2.35
   },
   {
    "say": "Kater Blau can charge five euros to get back in. At OST: zero.",
@@ -114,7 +115,7 @@
    "emotion": "cool",
    "move": "dance",
    "photo": "File:Berlin Osthafen lub 2023-11-18.jpg",
-   "photo_b": "File:Rave is King - Flickr - kadluba.jpg"
+   "photo_b": "File:Osthafen Berlin 2008.jpg"
   },
   {
    "say": "OXI goes sixty hours from ten pm. Re-entry: free.",
@@ -128,11 +129,12 @@
    "pose": "celebrate",
    "emotion": "party",
    "move": "hop",
-   "photo": "File:Berlin-Friedrichshain Wriezener Karree.jpg"
+   "photo": "File:Berlin-Friedrichshain Wriezener Karree.jpg",
+   "photo_b": "File:Wriezener Karree, 1, Friedrichshain, Berlin.jpg"
   },
   {
-   "say": "And Climate starts at five pm on New Year's Day. Free re-entry too.",
-   "show": "And Climate starts at 5 pm on New Year's Day. Free re-entry too.",
+   "say": "And Climate on New Year's Day: from five pm, free re-entry too.",
+   "show": "And Climate on New Year's Day: from 5 pm, free re-entry too.",
    "visual": {
     "type": "headline",
     "kicker": "CLIMATE · FRI 1 JAN",
@@ -142,8 +144,7 @@
    "pose": "neutral",
    "emotion": "sleepy",
    "move": "bounce",
-   "photo": "File:Kater Blau Berlin Spree Holzmarkt.jpg",
-   "photo_b": "File:Kater Blau Berlin Acidbogen Stage.jpg"
+   "photo": "File:Kater Blau Berlin Spree Holzmarkt.jpg"
   },
   {
    "say": "Dance, sleep, dance again. Which one are you picking? Follow for Berlin's best plans!",
