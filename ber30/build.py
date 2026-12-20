@@ -3,7 +3,7 @@ Usage:  python -m ber30.build stories/2026-12-02-bicing/story.json [--preview]
 Writes, next to the story: reel.mp4, caption.txt, preview.jpg (and work/ temp files)."""
 import re, json, os, sys, subprocess, time
 from .common import OFFSET, TAIL
-from . import voice, photos, music, sfx
+from . import voice, photos, music, sfx, brand
 from .render import Renderer
 
 MAX_LEN = 60  # soft guide only: ~30 s is the target, longer is fine if the story holds attention
@@ -54,6 +54,8 @@ def resolve_photos(story):
 def caption_text(story, credits):
     c = story.get("caption", {})
     parts = [c.get("text", "").strip()]
+    pn, ptot = brand.part_of(story)
+    if pn and not parts[0].upper().startswith("PART"): parts[0] = f"PART {pn}/{ptot} · " + parts[0]
     if story.get("sources"): parts.append("Source: " + ", ".join(s["name"] for s in story["sources"]))
     if credits: parts.append("📸 Photos: " + ", ".join(f"{a} ({l})" for a, l in credits) + " via Wikimedia Commons")
     if c.get("hashtags"): parts.append(" ".join("#" + h.lstrip("#") for h in c["hashtags"][:5]))
@@ -86,6 +88,10 @@ def extras_text(story, has_b):
     if tags: out.append("COLLAB INVITE (Tag people → Invite collaborator): " + ", ".join("@" + t for t in tags[:3]) +
                         ". If a venue accepts, the reel also shows to its followers; if not, nothing changes. Real venues only, never a fan account.")
     out.append("COVER: in 'Edit cover' pick the first frame (also saved as cover.jpg). It is already 3:4-grid safe.")
+    pn, ptot = brand.part_of(story)
+    if pn and pn < ptot: out.append(f"PART {pn} OF {ptot}: post Part {pn + 1} within ~24 h (Indian Part 2 went out ~19 h after Part 1 and set the "
+                                    f"record: 2,463 views). When it is up, edit this caption's first line to add 'Part {pn + 1} is on the profile'.")
+    if pn and pn > 1: out.append(f"PART {pn}: right after posting, comment on Part {pn - 1} 'Part {pn} is up 👉 @berlinin30' so its viewers find it.")
     if story.get("trial"): out.append("TRIAL REEL: post this one as a Trial reel (Instagram shows it to non-followers first; share it to your profile later only if it does well). Good for second-chance remakes and hook tests.")
     if has_b: out.append("A/B HOOK: reel_B.mp4 has an alternative hook. Post it as a TRIAL REEL (non-followers only) a few hours later and compare 3-second retention in Insights.")
     return "\n\n".join(out)
@@ -143,6 +149,8 @@ def main(path, preview_only=False):
     print("   cover layout:", story["cover"])
     n = series_number(path, story)
     if n: story["scenes"][0]["visual"]["sticker"] = f"{story['series'].upper()} #{n}"
+    pn, ptot = brand.part_of(story)
+    if pn: story["scenes"][0]["visual"]["sticker"] = f"{(story.get('series') or 'BERLIN').upper()} · PART {pn}/{ptot}"
     print("1/5 photos"); credits = resolve_photos(story)
     miss = [str(k + 1) for k, s_ in enumerate(story["scenes"]) if not s_.get("photo_path")]
     if miss: print(f"   ! NO REAL PHOTO in scene(s) {', '.join(miss)}: get them via the photo bot (photo-requests/) before delivering")

@@ -11,6 +11,9 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
    every 2-3 days for follows. Score candidates first: `python -m ber30.ideas "hook" --series "..." --topic ...` (tier A broke out
    68%, C 26% in the back-test); make A ideas, B only with a strong picture. **Food is now the strongest series** (20 Dec: BEST OF
    food 3 of 3 since the v4 look; Indian Part 2 = 2,463 views, the record, sends 1.6%, saves 1.7%): make food reels as Part 1 + Part 2.
+   Story `"part": [1, 2]` does the packaging: sticker "BEST OF BERLIN · PART 1/2", caption "PART 1/2 · ...", pill "FOLLOW FOR PART 2",
+   posting notes in caption.txt; the QA wants Part 1 to say what Part 2 brings. **Follows** (Metricool, 11-19 Dec): resident-secret days
+   7-8 new followers per 1,000 views, food and sight days 2-3: reach comes from food/TvL, followers from LOCALS DON'T TELL YOU.
    **Check `ber30/facts.py` first** (out-of-date "facts": the free Museumssonntag ended in Dec 2024; ideas + QA warn) and add every trap you find.
    **Don't stack one topic**: 5 NYE-party reels in 5 days compete with each other; max 1 per day, the rest as Trial reels.
 2. **Hook**: a statement, never a question or a count; the named thing (place, dish, object) in sentence 1; the season not in sentence 1;
@@ -150,7 +153,9 @@ one thing back from the hook (the name, the place, the date) and reveal it in sc
 `"visual": {"type": "split", "top": {"label": "Tourist", "place": "DDR Museum", "price": "€13.90"}, "bottom": {"label": "Local",
 "place": "Kulturbrauerei", "price": "€0"}}` + scene `"photo"` (top half) and `"photo2"` (bottom half; the bot downloads it).
 The tourist price appears, a red strike crosses it (`strike_at`), VS badge on the seam, then the local price pops (`reveal_at`).
-Say both prices in that scene's line ("Tourist: thirteen ninety. Local: zero."). `focus` / `focus2` move the crops sideways.
+Say both prices in that scene's line ("Tourist: thirteen ninety. Local: zero."). `focus` / `focus2` move the crops sideways;
+`zoom` / `zoom2` (1-1.5) + `focus_y` / `focus2_y` (0 top, 1 bottom) move them up/down: a wide photo in a half slot can be mostly sky
+(the Charlottenburg garden half showed clouds behind "€0", fixed with `"zoom2": 1.5, "focus2_y": 0.9`). Check the split frame every time.
 
 **No sudden zooms (Gabriel, 15 Dec 2026)**: he dislikes the jump-cut re-frames, the hook snap-in and the punch-ins on beats.
 For stories dated 2026-12-15 or later the build sets `"jumps": false`, `"snap": false`, `"punches": false` by default (the scene

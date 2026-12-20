@@ -60,6 +60,7 @@ def photo_too_busy(path):
 
 ALT_FADE = 0.22   # photo B cross-fade length (s)
 
+
 class Backgrounds:
     def __init__(self, scenes, dim=0.5):
         self.scenes = scenes; self.cache = {}; self.dim = dim; self.graded = True; self.dims = {}; self.lifts = {}
@@ -83,9 +84,13 @@ class Backgrounds:
         if sc["visual"]["type"] == "split" and sc.get("photo_path") and sc.get("photo2_path") and os.path.exists(sc["photo2_path"]):
             im = Image.new("RGB", (BW, BH)); hh = BH // 2
             for k_, (pp, fx) in enumerate(((sc["photo_path"], sc.get("focus", 0.5)), (sc["photo2_path"], sc.get("focus2", 0.5)))):
-                ph = Image.open(pp).convert("RGB"); kk = max(BW / ph.width, hh / ph.height)
+                ph = Image.open(pp).convert("RGB")
+                # round 250: a wide photo in a half-height slot can be 2/3 empty sky (the Charlottenburg garden showed sky
+                # behind "€0" and the garden itself under the captions): "zoom"/"zoom2" (1-1.5) + "focus_y"/"focus2_y" (0 top, 1 bottom).
+                z, fy = sc.get(("zoom", "zoom2")[k_], 1.0), sc.get(("focus_y", "focus2_y")[k_], 0.5)
+                kk = max(BW / ph.width, hh / ph.height) * z
                 ph = ph.resize((int(ph.width * kk) + 1, int(ph.height * kk) + 1), Image.LANCZOS)
-                x0 = int((ph.width - BW) * fx); y0 = (ph.height - hh) // 2
+                x0 = int((ph.width - BW) * fx); y0 = int((ph.height - hh) * fy)
                 im.paste(ph.crop((x0, y0, x0 + BW, y0 + hh)), (0, k_ * hh))
             a = np.asarray(im).astype(np.float32)
             if self.graded: a = brand.grade(a)

@@ -95,7 +95,9 @@
    "emotion": "cool",
    "move": "slide",
    "photo": "File:Berlin, Charlottenburg, Schloss, 2012-07 CN-03.jpg",
-   "photo2": "File:Schloss Charlottenburg, Nordansicht.jpg"
+   "photo2": "File:Schloss Charlottenburg, Nordansicht.jpg",
+   "zoom2": 1.5,
+   "focus2_y": 0.9
   },
   {
    "say": "The garden is free, every day from eight until dark. Even on Christmas Day.",

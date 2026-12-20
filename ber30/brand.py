@@ -27,10 +27,19 @@ FOLLOW_REASON = {
     "BUREAUCRACY HACKS": "BERLIN HACKS", "RENT WATCH": "RENT FACTS", "SURVIVAL GERMAN": "BERLIN GERMAN", "WTF GERMANY": "GERMANY EXPLAINED",
 }
 TOPIC_REASON = {"money": "MONEY TIPS", "plans": "BERLIN PLANS", "transport": "BERLIN TIPS", "housing": "RENT FACTS"}
+def part_of(story):
+    """story "part": [n, total] (or just n, total 2) for multi-part reels -> (n, total), else (0, 0)."""
+    p = story.get("part")
+    if not p: return 0, 0
+    if isinstance(p, int): return p, max(2, p)
+    return int(p[0]), int(p[1])
+
 def follow_reason(story):
     v = story["scenes"][-1].get("visual", {})
     if "follow_reason" in v: return v["follow_reason"] or ""
     if "follow_reason" in story: return story["follow_reason"] or ""
+    n, tot = part_of(story)
+    if n and n < tot: return f"PART {n + 1}"          # pill reads "FOLLOW FOR PART 2"
     s = (story.get("series") or "").upper()
     return FOLLOW_REASON.get(s) or TOPIC_REASON.get(story.get("topic", ""), "BERLIN TIPS")
 

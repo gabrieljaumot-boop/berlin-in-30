@@ -241,6 +241,14 @@ def check(story_path):
             Wn.append(f"FACT TRAP (checked {when}): {msg}")
     except Exception: pass
 
+    # round 300: multi-part reels (food Part 2 = the record): Part 1 must end by promising Part 2
+    _p = st.get("part")
+    if _p:
+        pn, ptot = (_p, max(2, _p)) if isinstance(_p, int) else (int(_p[0]), int(_p[1]))
+        if pn < ptot and "part" not in (sc[-1].get("say", "") + " " + sc[-2].get("say", "")).lower():
+            Wn.append(f"Part {pn} of {ptot}: say what Part {pn + 1} brings in the last two scenes (\"Part two: the hidden ones.\")")
+        elif pn < ptot: G.append(f"Part {pn} teases Part {pn + 1}")
+
     # ---- packaging (sends, saves, search)
     cap = st.get("caption", {})
     # round 104 (88 reels): send_to was never filled, so it only cost 3 points everywhere. What moves sends is a
