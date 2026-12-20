@@ -57,8 +57,8 @@
  ],
  "scenes": [
   {
-   "say": "One Berlin party lasts eighty-two hours. It starts on New Year's Eve.",
-   "show": "One Berlin party lasts 82 hours. It starts on New Year's Eve.",
+   "say": "One Berlin party lasts eighty-two hours. From New Year's Eve.",
+   "show": "One Berlin party lasts 82 hours. From New Year's Eve.",
    "visual": {
     "type": "hook",
     "sticker": "BERLIN NYE",
@@ -85,8 +85,8 @@
    }
   },
   {
-   "say": "It's RSO's Null Reset, in an old brewery: from midnight on New Year's Eve to Monday, the fourth of January.",
-   "show": "RSO's Null Reset, in an old brewery: midnight on New Year's Eve to Monday, 4 January.",
+   "say": "It's RSO's Null Reset, in an old brewery: midnight on New Year's Eve to Monday, the fourth.",
+   "show": "It's RSO's Null Reset, in an old brewery: midnight on New Year's Eve to Monday, the 4th.",
    "visual": {
     "type": "number",
     "label": "RSO · NULL RESET",
@@ -99,8 +99,8 @@
    "photo": "File:BQuell 01.jpg"
   },
   {
-   "say": "Three and a half thousand people are interested on Resident Advisor. Number one in Berlin.",
-   "show": "3,500 people are interested on Resident Advisor. Number one in Berlin.",
+   "say": "Three and a half thousand people are interested on Resident Advisor. Berlin's number one.",
+   "show": "3,500 people are interested on Resident Advisor. Berlin's number one.",
    "visual": {
     "type": "number",
     "label": "INTERESTED ON RESIDENT ADVISOR",
@@ -170,8 +170,8 @@
    "photo": "File:Berghain in Berlin (2023).jpg"
   },
   {
-   "say": "One am, on the first of January. Then it keeps going into the weekend.",
-   "show": "1 am, on 1 January. Then it keeps going into the weekend.",
+   "say": "One am on the first of January. Then it runs into the weekend.",
+   "show": "1 am on 1 January. Then it runs into the weekend.",
    "visual": {
     "type": "headline",
     "kicker": "SILVESTER KLUBNACHT",
@@ -184,8 +184,8 @@
    "photo": "File:1 Berlin Berghain NYE 01.jpg"
   },
   {
-   "say": "Eighty-two hours: how many would you last? Follow Berlin in thirty for Berlin's best plans!",
-   "show": "82 hours: how many would you last? Follow Berlin in 30 for Berlin's best plans!",
+   "say": "Eighty-two hours: how many would you last? Follow Berlin in thirty for the best plans!",
+   "show": "82 hours: how many would you last? Follow Berlin in 30 for the best plans!",
    "visual": {
     "type": "cta",
     "line1": "82 HOURS:",
