@@ -21,7 +21,7 @@
   "b": "No"
  },
  "caption": {
-  "text": "Berlin, from January every prescription costs more 💊\n\nStatutory health insurance, from Friday 1 January 2027:\n• Co-payment stays 10% of the price, but min €5 → €7.50 and max €10 → €15\n• Hospital: €15 a day (was €10)\n• Physio & co.: 10% + €15 per prescription\n• Under 18: still no co-payment for medicine\nTip: keep every pharmacy receipt. Above 2% of your yearly income (1% if chronically ill), your Krankenkasse can exempt you for the rest of the year.\n\nDid you know?\n\nFollow @berlinin30 for money tips, every day.",
+  "text": "Berlin, from January every prescription costs more 💊\nPrescription costs in Germany from 2027, explained for people in Berlin.\n\nStatutory health insurance, from Friday 1 January 2027:\n• Co-payment stays 10% of the price, but min €5 → €7.50 and max €10 → €15\n• Hospital: €15 a day (was €10)\n• Physio & co.: 10% + €15 per prescription\n• Under 18: still no co-payment for medicine\nTip: keep every pharmacy receipt. Above 2% of your yearly income (1% if chronically ill), your Krankenkasse can exempt you for the rest of the year.\n\nDid you know?\n\nFollow @berlinin30 for money tips, every day.",
   "hashtags": [
    "Berlin",
    "Germany",
@@ -61,8 +61,8 @@
      "€15"
     ]
    },
-   "emotion": "shock",
-   "move": "shake",
+   "emotion": "euro",
+   "move": "bounce",
    "jump": true,
    "photo": "File:Berlin-Weissensee Berliner Allee Apotheke.jpg",
    "cut": {
@@ -99,7 +99,8 @@
    },
    "emotion": "think",
    "move": "peek",
-   "photo": "File:Flora Apotheke Berlin Weissensee 004a.jpg"
+   "photo": "File:Flora Apotheke Berlin Weissensee 004a.jpg",
+   "photo_b": "File:Flora Apotheke Berlin Weissensee 001.jpg"
   },
   {
    "say": "A night in hospital? Fifteen euros a day instead of ten.",

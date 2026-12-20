@@ -23,7 +23,7 @@
   "b": "Not yet"
  },
  "caption": {
-  "text": "Berlin's Schloss Charlottenburg: €12 for the palace… the garden is free 🏰\n\nTOURIST: the Old Palace rooms, €12 (reduced €8). Closed 24 + 25 Dec, open 26 Dec 10:00-16:30.\nLOCAL: the palace garden, free, daily from 8:00 until dark, even on Christmas Day.\n\nThe walk: the Baroque garden, the carp pond, then along the Spree.\n\nWho are you taking for a Christmas walk?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "text": "Berlin's Schloss Charlottenburg: €12 for the palace… the garden is free 🏰\nFree things to do in Berlin at Christmas: the Charlottenburg palace garden.\n\nTOURIST: the Old Palace rooms @spsgmuseum, €12 (reduced €8). Closed 24 + 25 Dec, open 26 Dec 10:00-16:30.\nLOCAL: the palace garden, free, daily from 8:00 until dark, even on Christmas Day.\n\nThe walk: the Baroque garden, the carp pond, then along the Spree.\n\nWho are you taking for a Christmas walk?\n\nFollow @berlinin30 for free Berlin, every day.",
   "hashtags": [
    "Berlin",
    "SchlossCharlottenburg",
@@ -67,8 +67,8 @@
      "€0"
     ]
    },
-   "emotion": "euro",
-   "move": "shake",
+   "emotion": "wink",
+   "move": "bounce",
    "photo": "File:Schloss Charlottenburg nachts (Zuschnitt).jpg",
    "jump": true,
    "cut": {
@@ -107,7 +107,8 @@
    },
    "emotion": "star",
    "move": "peek",
-   "photo": "File:Berlin Schloss Charlottenburg (S41 2558).jpg"
+   "photo": "File:Berlin Schloss Charlottenburg (S41 2558).jpg",
+   "photo_b": "File:Schlossgarten, Berlín (març 2013) - panoramio (1).jpg"
   },
   {
    "say": "The walk: the Baroque garden, the carp pond, then along the Spree.",
@@ -121,7 +122,8 @@
    "emotion": "heart",
    "move": "hop",
    "photo": "File:Das Teehaus Belvedere im Schlossgarten Charlottenburg - panoramio.jpg",
-   "pose": "explain"
+   "pose": "explain",
+   "photo_b": "File:Schloßgarten Schloß Charlottenburg - panoramio.jpg"
   },
   {
    "say": "Want the rooms anyway? The palace is closed on the twenty-fourth and twenty-fifth, open on the twenty-sixth.",
@@ -134,7 +136,8 @@
    },
    "emotion": "think",
    "move": "bounce",
-   "photo": "File:Schloss-Charlottenburg Berlin.jpg"
+   "photo": "File:Schloss-Charlottenburg Berlin.jpg",
+   "photo_b": "File:Schloss Charlottenburg - Flickr - abbilder.jpg"
   },
   {
    "say": "Twelve or zero? Follow Berlin in thirty for free Berlin, every day!",
