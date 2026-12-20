@@ -82,7 +82,8 @@
    "photo": "File:BQuell 01.jpg",
    "cut": {
     "photo": "File:Berghain in Berlin (2023).jpg"
-   }
+   },
+   "beat": 2.8
   },
   {
    "say": "It's RSO. Renate and OXI go sixty hours, OST thirty-four. RSO goes eighty-two.",
@@ -120,11 +121,12 @@
    "emotion": "cool",
    "move": "dance",
    "photo": "File:Wilde Renate Berlin Courtyard.jpg",
-   "photo_b": "File:Tresor Nightclub Berlin DJ 5.jpg"
+   "photo_b": "File:Tresor Nightclub Berlin DJ 5.jpg",
+   "full": false
   },
   {
-   "say": "In an old brewery: midnight on New Year's Eve to Monday, the fourth of January, at ten am.",
-   "show": "In an old brewery: midnight on New Year's Eve to Monday, 4 January, 10 am.",
+   "say": "In an old brewery, from midnight on New Year's Eve to Monday, the fourth.",
+   "show": "In an old brewery, from midnight on New Year's Eve to Monday, 4 January.",
    "visual": {
     "type": "number",
     "label": "RSO · NULL RESET",
@@ -138,13 +140,13 @@
    "photo_b": "File:Bärenquell Maschinenhaus.JPG"
   },
   {
-   "say": "Three and a half thousand people are interested on Resident Advisor. Berlin's number one.",
-   "show": "3,500 people are interested on Resident Advisor. Berlin's number one.",
+   "say": "Three and a half thousand people want in.",
+   "show": "3,500 people want in.",
    "visual": {
     "type": "number",
     "label": "INTERESTED ON RESIDENT ADVISOR",
     "value": "3.5K",
-    "sub": "#1 New Year party in Berlin"
+    "sub": "#1 New Year party on Resident Advisor"
    },
    "pose": "celebrate",
    "emotion": "star",
@@ -167,8 +169,8 @@
    "photo_b": "File:1 Berlin Berghain NYE 03.jpg"
   },
   {
-   "say": "Eighty-two hours: how many would you last? Follow Berlin in thirty for the best plans!",
-   "show": "82 hours: how many would you last? Follow Berlin in 30 for the best plans!",
+   "say": "Eighty-two hours: how long would you last? Follow for Berlin's best plans!",
+   "show": "82 hours: how long would you last? Follow for Berlin's best plans!",
    "visual": {
     "type": "cta",
     "line1": "82 HOURS:",
