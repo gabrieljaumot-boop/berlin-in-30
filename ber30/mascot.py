@@ -8,12 +8,22 @@ GOLD = (245, 192, 60); NEON = (120, 255, 90); PINK = (255, 70, 170)
 
 # Clothes (outfit -> body colour, sleeve colour, sleeve length 1 = long / 0.55 = short, cuff colour, keeps the Berlin scarf?)
 WEAR = {
-    "indian": dict(body=(18, 128, 136), sleeve=(18, 128, 136), long=1, cuff=GOLD, scarf=False),   # festive kurta + marigold garland
-    "party":  dict(body=(22, 22, 28), sleeve=(22, 22, 28), long=0.55, cuff=None, scarf=False),    # all-black Berlin club look
-    "chef":   dict(body=(250, 250, 250), sleeve=(250, 250, 250), long=1, cuff=(220, 220, 225), scarf=False),
-    "office": dict(body=(32, 52, 104), sleeve=(32, 52, 104), long=1, cuff=WHITE, scarf=False),    # blazer, shirt + tie, glasses
-    "puffer": dict(body=(214, 40, 46), sleeve=(214, 40, 46), long=1, cuff=(150, 20, 28), scarf=True),
-    "football": dict(body=(240, 240, 240), sleeve=(240, 240, 240), long=0.55, cuff=RED, scarf=True),
+    "indian":   dict(body=(18, 128, 136), long=1, cuff=GOLD, scarf=False),          # festive kurta + marigold garland
+    "party":    dict(body=(22, 22, 28), long=0.55, cuff=None, scarf=False),          # all-black Berlin club look
+    "chef":     dict(body=(250, 250, 250), long=1, cuff=(220, 220, 225), scarf=False),
+    "office":   dict(body=(32, 52, 104), long=1, cuff=WHITE, scarf=False),           # blazer, shirt + tie, glasses
+    "puffer":   dict(body=(46, 112, 78), long=1, cuff=(28, 74, 50), scarf=True),     # forest-green puffer (+ red scarf)
+    "football": dict(body=(240, 240, 240), long=0.55, cuff=RED, scarf=True),
+    "xmas":     dict(body=(36, 128, 72), long=1, cuff=WHITE, scarf=False),           # Christmas jumper
+    "tourist":  dict(body=(40, 170, 170), long=0.55, cuff=None, scarf=False),        # flower shirt + camera
+    "rain":     dict(body=(250, 200, 40), long=1, cuff=(210, 160, 20), scarf=True),  # yellow raincoat
+    "hiviz":    dict(body=FUR, long=1, cuff=None, scarf=True, sleeve=FUR),           # construction vest (closures, Baustelle)
+    "pyjamas":  dict(body=(150, 170, 230), long=1, cuff=WHITE, scarf=False),         # Sunday / Ruhezeit / sleepy
+    "detective": dict(body=(196, 160, 104), long=1, cuff=(150, 115, 70), scarf=False),  # trench coat (secrets, locals don't tell you)
+    "fancy":    dict(body=(24, 24, 30), long=1, cuff=WHITE, scarf=False),            # tuxedo (opera, Philharmonie, gala)
+    "hoodie":   dict(body=(120, 124, 136), long=1, cuff=(95, 98, 110), scarf=False), # students, WG, Uni
+    "tracksuit": dict(body=(214, 40, 46), long=1, cuff=WHITE, scarf=False),          # 90s Berlin red/white track jacket
+    "lake":     dict(body=WHITE, long=0.55, cuff=None, scarf=False),                 # striped summer shirt (lakes)
 }
 
 def _arm(d, x0, y0, ang, length, w, sc, sleeve=None, long=1, cuff=None):
@@ -68,12 +78,16 @@ def _blush(im, cx, ey, er, tw, sc, strength, col=(240, 110, 120)):
         d.ellipse((bx - 21 * sc, by - 10 * sc, bx + 21 * sc, by + 10 * sc), fill=col + (int(255 * strength),))
     im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(3 * sc)))
 
-def draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), brows=0.0, squash=0.0, smile=0.6, eyes="normal", sweat=0.0, outline=True, t=0.0, wear=None):
+def draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), brows=0.0, squash=0.0, smile=0.6, eyes="normal", sweat=0.0, outline=True, t=0.0, wear=None, wear_col=None, prop=None):
     """Return an RGBA image of Bärli, the Berlin bear. Same API as the old Panot so every pose/emotion/move works.
     size = body width in px. arms: angles in degrees (0 = right, 90 = up). mouth 0..1; blink 0..1; look -1..1; brows -1..1.
-    wear: clothes from WEAR (indian, party, chef, office, puffer, football); hats are drawn by fx.outfit."""
+    wear: clothes from WEAR; wear_col: (r, g, b) recolours them for one reel; prop: thing held in the right paw (PROPS).
+    Hats are drawn by fx.outfit."""
     sc = size / 320
-    W = WEAR.get(wear) if wear else None
+    W = dict(WEAR[wear]) if wear in WEAR else None
+    if W:
+        W.setdefault("sleeve", W["body"])
+        if wear_col: W["body"] = W["sleeve"] = tuple(wear_col)
     Wd, Hd = int(size * 2.1), int(size * 1.85)
     im = Image.new("RGBA", (Wd, Hd), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -99,7 +113,7 @@ def draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), 
     if not W:
         d.ellipse((cx - tw * 0.26, T + th * 0.68, cx + tw * 0.26, B + th * 0.05), fill=FUR_L)
     else:
-        _clothes(d, wear, cx, T, B, tw, th, sc)
+        _clothes(d, wear, cx, T, B, tw, th, sc, W)
     # ears (round, pink inside)
     for side in (-1, 1):
         ex_, ey_, r = cx + side * tw * 0.33, T + th * 0.02, tw * 0.14
@@ -264,6 +278,12 @@ def draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), 
         for (px_, py_), (wx, wy), col in zip([p[0] for p in paws], [p[1] for p in paws], (NEON, PINK)):
             r = w * 0.62
             d.ellipse((wx - r, wy - r, wx + r, wy + r), outline=col, width=int(8 * sc))
+    if prop:      # pad the layer evenly (keeps Bärli centred) so tall props (umbrella, balloon) are not cut off
+        P = int(size * 0.5)
+        big = Image.new("RGBA", (im.width + 2 * P, im.height + 2 * P), (0, 0, 0, 0)); big.alpha_composite(im, (P, P)); im = big
+        d = ImageDraw.Draw(im)
+        (hx, hy), _ = paws[1]
+        _prop(d, prop, hx + P, hy + P, sc * (1.3 if prop in ("umbrella", "balloon") else 1.75), t)
     if outline:   # white sticker outline
         a = im.getchannel("A").point(lambda v: 255 if v > 140 else 0)
         big = a.filter(ImageFilter.MaxFilter(int(9 * sc) | 1)).filter(ImageFilter.GaussianBlur(1))
@@ -271,9 +291,16 @@ def draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), 
         st.alpha_composite(im); im = st
     return im
 
-def _clothes(d, wear, cx, T, B, tw, th, sc):
+def _ell_x(cx, cy, a, b, y):
+    """half-width of an ellipse (centre cx, cy, radii a, b) at height y"""
+    v = 1 - ((y - cy) / b) ** 2
+    return a * math.sqrt(v) if v > 0 else 0
+
+def _clothes(d, wear, cx, T, B, tw, th, sc, W=None):
     """Details on the torso (the body ellipse is already filled with the clothes colour)."""
     top, bot = T + th * 0.72, B + th * 0.06
+    if wear not in ("indian", "party", "chef", "office", "puffer", "football"):
+        return _clothes_more(d, wear, cx, T, B, tw, th, sc, W)
     if wear == "indian":      # kurta: gold embroidered placket + hem
         d.line((cx, top, cx, bot - th * 0.05), fill=GOLD, width=int(9 * sc))
         for k in range(4):
@@ -313,6 +340,201 @@ def _clothes(d, wear, cx, T, B, tw, th, sc):
         except Exception:
             pass
 
+def _stripes(d, cx, bcy, a, b, ys, col, w):
+    for y in ys:
+        hw = _ell_x(cx, bcy, a, b, y) - 3
+        if hw > 4: d.line((cx - hw, y, cx + hw, y), fill=col, width=w)
+
+def _clothes_more(d, wear, cx, T, B, tw, th, sc, W):
+    top, bcy, a, b = T + th * 0.72, T + th * 0.80, tw * 0.43, th * 0.30
+    u = sc
+    if wear == "xmas":        # white zigzag band + snowflakes + little tree
+        y = top + th * 0.05
+        pts = [(cx - a * 0.92 + k * a * 0.115, y + (10 * u if k % 2 else -10 * u)) for k in range(17)]
+        d.line(pts, fill=WHITE, width=int(7 * u))
+        tx, ty = cx, top + th * 0.17
+        d.polygon([(tx, ty - 26 * u), (tx - 26 * u, ty + 18 * u), (tx + 26 * u, ty + 18 * u)], fill=(20, 90, 45), outline=WHITE)
+        d.rectangle((tx - 5 * u, ty + 18 * u, tx + 5 * u, ty + 28 * u), fill=(120, 70, 30))
+        for dx, dy, c in ((-8, 0, RED), (8, 8, GOLD), (0, -12, RED)): d.ellipse((tx + dx * u - 4 * u, ty + dy * u - 4 * u, tx + dx * u + 4 * u, ty + dy * u + 4 * u), fill=c)
+        for fx_, fy_ in ((-0.25, 0.22), (0.25, 0.20)):
+            x, y2 = cx + tw * fx_, top + th * fy_
+            for k in range(3):
+                an = k * math.pi / 3; r = 11 * u
+                d.line((x - r * math.cos(an), y2 - r * math.sin(an), x + r * math.cos(an), y2 + r * math.sin(an)), fill=WHITE, width=int(3 * u))
+    elif wear == "tourist":   # flower shirt, open collar, camera hangs on the belly
+        for fx_, fy_ in ((-0.28, 0.08), (0.22, 0.04), (-0.12, 0.2), (0.3, 0.18), (0.05, 0.27), (-0.3, 0.27)):
+            x, y = cx + tw * fx_, top + th * fy_
+            for k in range(5):
+                an = k * 2 * math.pi / 5; r = 8 * u
+                d.ellipse((x + r * math.cos(an) - 7 * u, y + r * math.sin(an) - 7 * u, x + r * math.cos(an) + 7 * u, y + r * math.sin(an) + 7 * u), fill=(255, 130, 90))
+            d.ellipse((x - 5 * u, y - 5 * u, x + 5 * u, y + 5 * u), fill=(255, 225, 90))
+        d.line((cx, top, cx, B), fill=(20, 120, 120), width=int(4 * u))
+        cy_ = top + th * 0.16
+        d.line((cx - tw * 0.2, top - th * 0.04, cx - tw * 0.06, cy_), fill=INK, width=int(4 * u))
+        d.line((cx + tw * 0.2, top - th * 0.04, cx + tw * 0.06, cy_), fill=INK, width=int(4 * u))
+        d.rounded_rectangle((cx - tw * 0.12, cy_ - th * 0.05, cx + tw * 0.12, cy_ + th * 0.07), radius=int(8 * u), fill=(45, 45, 52), outline=INK, width=int(3 * u))
+        d.ellipse((cx - tw * 0.05, cy_ - th * 0.03, cx + tw * 0.05, cy_ + th * 0.07), fill=(20, 20, 24), outline=(150, 150, 165), width=int(4 * u))
+        d.ellipse((cx + tw * 0.06, cy_ - th * 0.04, cx + tw * 0.1, cy_ - th * 0.01), fill=(250, 230, 120))
+    elif wear == "rain":      # toggles + pocket flaps
+        for k in range(3):
+            y = top + th * (0.06 + 0.08 * k)
+            d.rounded_rectangle((cx - 10 * u, y - 4 * u, cx + 10 * u, y + 4 * u), radius=int(3 * u), fill=(140, 90, 30))
+        for side in (-1, 1):
+            d.line((cx + side * tw * 0.14, top + th * 0.22, cx + side * tw * 0.30, top + th * 0.22), fill=(200, 150, 20), width=int(5 * u))
+    elif wear == "hiviz":     # orange vest with reflective stripes, open in the middle
+        for side in (-1, 1):
+            pts = []
+            for k in range(13):
+                y = T + th * 0.62 + k * (B + th * 0.06 - (T + th * 0.62)) / 12
+                pts.append((cx + side * _ell_x(cx, bcy, a, b, y), y))
+            inner = [(cx + side * tw * 0.07, B + th * 0.06), (cx + side * tw * 0.07, T + th * 0.66)]
+            d.polygon(pts + inner, fill=(255, 120, 20), outline=INK)
+            for y in (top + th * 0.12, top + th * 0.24):
+                x1 = cx + side * (_ell_x(cx, bcy, a, b, y) - 4); x2 = cx + side * tw * 0.07
+                d.line((min(x1, x2), y, max(x1, x2), y), fill=(225, 230, 240), width=int(10 * u))
+    elif wear == "pyjamas":   # white polka dots + buttons
+        for k in range(14):
+            x = cx + (((k * 37) % 9) - 4) * tw * 0.085; y = top + ((k * 53) % 7) * th * 0.05
+            if abs(x - cx) < _ell_x(cx, bcy, a, b, y) - 10 * u and abs(x - cx) > 14 * u:
+                d.ellipse((x - 6 * u, y - 6 * u, x + 6 * u, y + 6 * u), fill=WHITE)
+        for k in range(3):
+            y = top + th * (0.06 + 0.08 * k); d.ellipse((cx - 5 * u, y - 5 * u, cx + 5 * u, y + 5 * u), fill=(90, 110, 190))
+    elif wear == "detective": # trench coat: lapels, belt, buttons
+        for side in (-1, 1):
+            d.polygon([(cx + side * tw * 0.04, top - th * 0.03), (cx + side * tw * 0.22, top - th * 0.04), (cx + side * tw * 0.06, top + th * 0.17)], fill=(170, 135, 82), outline=INK)
+        y = top + th * 0.2
+        _stripes(d, cx, bcy, a, b, [y], (110, 80, 45), int(16 * u))
+        d.rounded_rectangle((cx - 13 * u, y - 11 * u, cx + 13 * u, y + 11 * u), radius=int(3 * u), outline=GOLD, width=int(4 * u))
+        for k in range(2):
+            for side in (-1, 1): d.ellipse((cx + side * tw * 0.1 - 5 * u, top + th * (0.08 + 0.2 * k) - 5 * u, cx + side * tw * 0.1 + 5 * u, top + th * (0.08 + 0.2 * k) + 5 * u), fill=(90, 60, 30))
+    elif wear == "fancy":     # tux: white shirt front + studs
+        d.polygon([(cx - tw * 0.13, top - th * 0.03), (cx + tw * 0.13, top - th * 0.03), (cx + tw * 0.07, B), (cx - tw * 0.07, B)], fill=WHITE, outline=INK)
+        for k in range(3): y = top + th * (0.07 + 0.07 * k); d.ellipse((cx - 4 * u, y - 4 * u, cx + 4 * u, y + 4 * u), fill=INK)
+        for side in (-1, 1): d.line((cx + side * tw * 0.13, top - th * 0.03, cx + side * tw * 0.07, B - th * 0.1), fill=(60, 60, 70), width=int(6 * u))
+    elif wear == "hoodie":    # kangaroo pocket + strings
+        y = top + th * 0.16
+        d.rounded_rectangle((cx - tw * 0.2, y, cx + tw * 0.2, y + th * 0.13), radius=int(16 * u), fill=(105, 108, 120), outline=INK, width=int(3 * u))
+        for side in (-1, 1):
+            d.line((cx + side * tw * 0.06, top - th * 0.02, cx + side * tw * 0.07, top + th * 0.1), fill=WHITE, width=int(4 * u))
+            d.ellipse((cx + side * tw * 0.07 - 4 * u, top + th * 0.1 - 2 * u, cx + side * tw * 0.07 + 4 * u, top + th * 0.1 + 6 * u), fill=WHITE)
+    elif wear == "tracksuit": # white side stripes + zip
+        d.line((cx, top - th * 0.03, cx, B + th * 0.05), fill=WHITE, width=int(5 * u))
+        for side in (-1, 1):
+            for off in (0.0, 0.035):
+                pts = [(cx + side * (_ell_x(cx, bcy, a, b, y) - tw * (0.05 + off)), y) for y in [top + th * (k * 0.04) for k in range(9)]]
+                d.line(pts, fill=WHITE, width=int(5 * u))
+    elif wear == "lake":      # red-white Breton stripes (lakes, summer)
+        _stripes(d, cx, bcy, a, b, [top + th * (0.02 + 0.07 * k) for k in range(5)], RED, int(10 * u))
+
+
+PROPS = ("doener", "currywurst", "pretzel", "pizza", "coffee", "gluehwein", "icecream", "sparkler", "umbrella", "magnifier",
+         "phone", "ticket", "gift", "bag", "book", "money", "balloon", "camera")
+
+def _prop(d, kind, hx, hy, sc, t):
+    """Something Bärli holds in his right paw (drawn on his layer, so it moves with him)."""
+    u = sc; o = max(1, int(3 * u))
+    if kind == "doener":
+        d.polygon([(hx - 38 * u, hy - 70 * u), (hx + 38 * u, hy - 70 * u), (hx, hy + 12 * u)], fill=(236, 196, 130), outline=INK)
+        for k, c in enumerate([(70, 170, 60), (200, 40, 40), (150, 90, 50), (70, 170, 60), (240, 240, 230)]):
+            x = hx - 30 * u + k * 15 * u
+            d.ellipse((x - 11 * u, hy - 86 * u, x + 11 * u, hy - 64 * u), fill=c, outline=INK, width=max(1, int(2 * u)))
+        d.polygon([(hx - 25 * u, hy - 25 * u), (hx + 25 * u, hy - 25 * u), (hx, hy + 12 * u)], fill=WHITE, outline=INK)
+    elif kind == "currywurst":
+        d.polygon([(hx - 50 * u, hy - 50 * u), (hx + 50 * u, hy - 50 * u), (hx + 40 * u, hy - 20 * u), (hx - 40 * u, hy - 20 * u)], fill=WHITE, outline=INK)
+        for k in range(4):
+            x = hx - 33 * u + k * 22 * u
+            d.ellipse((x - 11 * u, hy - 62 * u, x + 11 * u, hy - 42 * u), fill=(200, 90, 50), outline=INK, width=max(1, int(2 * u)))
+        d.chord((hx - 45 * u, hy - 70 * u, hx + 45 * u, hy - 40 * u), 180, 360, fill=(190, 30, 30))
+        for k in range(6): x = hx - 30 * u + k * 12 * u; d.ellipse((x - 3 * u, hy - 60 * u, x + 3 * u, hy - 54 * u), fill=(250, 200, 40))
+        d.line((hx + 20 * u, hy - 50 * u, hx + 45 * u, hy - 95 * u), fill=(220, 50, 50), width=int(5 * u))
+    elif kind == "pretzel":
+        c = (160, 90, 40); w = int(13 * u); y = hy - 55 * u
+        d.ellipse((hx - 46 * u, y - 34 * u, hx + 46 * u, y + 30 * u), outline=c, width=w)
+        d.line((hx - 34 * u, y + 20 * u, hx + 18 * u, y - 24 * u), fill=c, width=w)
+        d.line((hx + 34 * u, y + 20 * u, hx - 18 * u, y - 24 * u), fill=c, width=w)
+        for k in range(7): x = hx - 36 * u + k * 12 * u; d.ellipse((x - 2.5 * u, y - 30 * u + (k % 3) * 22 * u, x + 2.5 * u, y - 25 * u + (k % 3) * 22 * u), fill=WHITE)
+    elif kind == "pizza":
+        d.polygon([(hx - 45 * u, hy - 85 * u), (hx + 45 * u, hy - 85 * u), (hx, hy + 5 * u)], fill=(250, 200, 70), outline=INK)
+        d.rounded_rectangle((hx - 50 * u, hy - 98 * u, hx + 50 * u, hy - 80 * u), radius=int(8 * u), fill=(205, 140, 60), outline=INK, width=o)
+        for x, y in ((-18, -62), (15, -55), (0, -32)): d.ellipse((hx + x * u - 9 * u, hy + y * u - 9 * u, hx + x * u + 9 * u, hy + y * u + 9 * u), fill=(200, 45, 40))
+    elif kind in ("coffee", "gluehwein"):
+        if kind == "coffee":
+            d.polygon([(hx - 28 * u, hy - 85 * u), (hx + 28 * u, hy - 85 * u), (hx + 21 * u, hy - 10 * u), (hx - 21 * u, hy - 10 * u)], fill=WHITE, outline=INK)
+            d.rectangle((hx - 26 * u, hy - 62 * u, hx + 26 * u, hy - 38 * u), fill=(150, 100, 60))
+            d.rounded_rectangle((hx - 32 * u, hy - 95 * u, hx + 32 * u, hy - 83 * u), radius=int(5 * u), fill=(60, 50, 50))
+        else:
+            d.arc((hx + 14 * u, hy - 70 * u, hx + 48 * u, hy - 30 * u), 270, 90, fill=WHITE, width=int(9 * u))
+            d.rounded_rectangle((hx - 30 * u, hy - 85 * u, hx + 30 * u, hy - 10 * u), radius=int(10 * u), fill=(200, 30, 45), outline=INK, width=o)
+            d.polygon([(hx, hy - 70 * u), (hx - 14 * u, hy - 40 * u), (hx + 14 * u, hy - 40 * u)], fill=(40, 130, 70))
+            d.ellipse((hx - 4 * u, hy - 76 * u, hx + 4 * u, hy - 68 * u), fill=GOLD)
+        for k in range(2):
+            ph = (t * 0.8 + k * 0.5) % 1; x = hx + (-10 + 20 * k) * u + 6 * u * math.sin(t * 4 + k)
+            d.arc((x - 8 * u, hy - 130 * u - ph * 20 * u, x + 8 * u, hy - 100 * u - ph * 20 * u), 90, 270, fill=WHITE, width=max(1, int(4 * u)))
+    elif kind == "icecream":
+        d.polygon([(hx - 26 * u, hy - 55 * u), (hx + 26 * u, hy - 55 * u), (hx, hy + 10 * u)], fill=(225, 170, 90), outline=INK)
+        d.ellipse((hx - 30 * u, hy - 85 * u, hx + 30 * u, hy - 45 * u), fill=(255, 160, 190), outline=INK, width=o)
+        d.ellipse((hx - 26 * u, hy - 115 * u, hx + 26 * u, hy - 75 * u), fill=(150, 230, 190), outline=INK, width=o)
+    elif kind == "sparkler":
+        tip = (hx + 10 * u, hy - 110 * u)
+        d.line((hx, hy, tip[0], tip[1]), fill=(120, 120, 130), width=int(5 * u))
+        for k in range(12):
+            an = k * math.pi / 6 + t * 7; r = (30 + 14 * math.sin(t * 30 + k * 2)) * u
+            d.line((tip[0], tip[1], tip[0] + r * math.cos(an), tip[1] + r * math.sin(an)), fill=(255, 230, 120) if k % 2 else WHITE, width=max(1, int(3 * u)))
+    elif kind == "umbrella":
+        top = hy - 190 * u
+        d.line((hx, hy + 10 * u, hx, top), fill=INK, width=int(6 * u))
+        d.arc((hx, hy, hx + 24 * u, hy + 24 * u), 0, 180, fill=INK, width=int(6 * u))
+        d.chord((hx - 110 * u, top - 60 * u, hx + 110 * u, top + 60 * u), 180, 360, fill=RED, outline=INK, width=o)
+        for k in (-1, 1): d.chord((hx + k * 37 * u - 37 * u, top - 60 * u, hx + k * 37 * u + 37 * u, top + 60 * u), 180, 360, fill=WHITE, outline=INK, width=o)
+    elif kind == "magnifier":
+        d.line((hx, hy, hx + 35 * u, hy - 50 * u), fill=(110, 70, 40), width=int(12 * u))
+        cx_, cy_ = hx + 60 * u, hy - 85 * u
+        d.ellipse((cx_ - 38 * u, cy_ - 38 * u, cx_ + 38 * u, cy_ + 38 * u), fill=(200, 230, 250), outline=(80, 80, 90), width=int(8 * u))
+        d.arc((cx_ - 24 * u, cy_ - 24 * u, cx_ + 24 * u, cy_ + 24 * u), 200, 260, fill=WHITE, width=int(5 * u))
+    elif kind == "phone":
+        d.rounded_rectangle((hx - 22 * u, hy - 85 * u, hx + 22 * u, hy - 5 * u), radius=int(8 * u), fill=(25, 25, 30), outline=INK, width=o)
+        d.rounded_rectangle((hx - 17 * u, hy - 78 * u, hx + 17 * u, hy - 14 * u), radius=int(5 * u), fill=(90, 200, 255))
+        _heart_small(d, hx, hy - 48 * u, 9 * u, (255, 80, 120))
+    elif kind == "ticket":
+        d.rounded_rectangle((hx - 40 * u, hy - 60 * u, hx + 40 * u, hy - 15 * u), radius=int(5 * u), fill=WHITE, outline=INK, width=o)
+        d.rectangle((hx - 38 * u, hy - 58 * u, hx - 22 * u, hy - 17 * u), fill=RED)
+        for k in range(3): d.line((hx - 14 * u, hy - 48 * u + k * 12 * u, hx + 32 * u, hy - 48 * u + k * 12 * u), fill=(170, 170, 180), width=int(4 * u))
+    elif kind == "gift":
+        d.rectangle((hx - 38 * u, hy - 70 * u, hx + 38 * u, hy - 5 * u), fill=RED, outline=INK, width=o)
+        d.rectangle((hx - 7 * u, hy - 70 * u, hx + 7 * u, hy - 5 * u), fill=GOLD)
+        d.rectangle((hx - 38 * u, hy - 44 * u, hx + 38 * u, hy - 32 * u), fill=GOLD)
+        for k in (-1, 1): d.ellipse((hx + k * 16 * u - 15 * u, hy - 90 * u, hx + k * 16 * u + 15 * u, hy - 68 * u), outline=GOLD, width=int(6 * u))
+    elif kind == "bag":
+        d.arc((hx - 22 * u, hy - 30 * u, hx + 22 * u, hy + 10 * u), 180, 360, fill=INK, width=int(5 * u))
+        d.polygon([(hx - 40 * u, hy - 10 * u), (hx + 40 * u, hy - 10 * u), (hx + 46 * u, hy + 70 * u), (hx - 46 * u, hy + 70 * u)], fill=(215, 170, 110), outline=INK)
+        d.ellipse((hx - 12 * u, hy + 20 * u, hx + 12 * u, hy + 44 * u), fill=RED)
+    elif kind == "book":
+        d.rounded_rectangle((hx - 36 * u, hy - 80 * u, hx + 36 * u, hy - 5 * u), radius=int(4 * u), fill=(40, 110, 200), outline=INK, width=o)
+        d.rectangle((hx + 28 * u, hy - 76 * u, hx + 34 * u, hy - 9 * u), fill=WHITE)
+        d.rectangle((hx - 22 * u, hy - 62 * u, hx + 16 * u, hy - 50 * u), fill=GOLD)
+    elif kind == "money":
+        for k in range(2):
+            dy = -k * 14 * u
+            d.rounded_rectangle((hx - 50 * u + k * 8 * u, hy - 55 * u + dy, hx + 50 * u + k * 8 * u, hy - 5 * u + dy), radius=int(5 * u), fill=(120, 200, 140), outline=INK, width=o)
+        try:
+            from .common import font, MONT
+            d.text((hx + 8 * u, hy - 44 * u), "€", font=font(MONT, int(36 * u) + 1, "Black"), fill=(30, 110, 60), anchor="mm")
+        except Exception:
+            pass
+    elif kind == "balloon":
+        bx, by = hx + 20 * u + 8 * u * math.sin(t * 2), hy - 200 * u
+        d.line([(hx, hy), (hx + 10 * u, hy - 60 * u), (bx - 5 * u, hy - 120 * u), (bx, by + 50 * u)], fill=INK, width=int(3 * u), joint="curve")
+        d.ellipse((bx - 42 * u, by - 52 * u, bx + 42 * u, by + 50 * u), fill=RED, outline=INK, width=o)
+        d.ellipse((bx - 24 * u, by - 34 * u, bx - 10 * u, by - 14 * u), fill=(255, 150, 150))
+    elif kind == "camera":
+        d.rounded_rectangle((hx - 45 * u, hy - 70 * u, hx + 45 * u, hy - 10 * u), radius=int(8 * u), fill=(45, 45, 52), outline=INK, width=o)
+        d.ellipse((hx - 22 * u, hy - 62 * u, hx + 22 * u, hy - 18 * u), fill=(20, 20, 24), outline=(150, 150, 165), width=int(5 * u))
+        d.rectangle((hx + 20 * u, hy - 80 * u, hx + 38 * u, hy - 70 * u), fill=(45, 45, 52))
+
+def _heart_small(d, x, y, r, col):
+    d.ellipse((x - r, y - r * 0.75, x, y + r * 0.2), fill=col); d.ellipse((x, y - r * 0.75, x + r, y + r * 0.2), fill=col)
+    d.polygon([(x - r * 0.98, y - r * 0.15), (x + r * 0.98, y - r * 0.15), (x, y + r)], fill=col)
+
 def _neck(d, wear, cx, T, tw, th, sc):
     if wear == "indian":      # marigold garland
         cols = [(255, 140, 20), (255, 196, 30)]
@@ -334,6 +556,14 @@ def _neck(d, wear, cx, T, tw, th, sc):
         y = T + th * 0.68
         d.rounded_rectangle((cx - tw * 0.26, y - th * 0.03, cx + tw * 0.26, y + th * 0.04), radius=int(10 * sc), fill=SCARF, outline=INK, width=int(4 * sc))
         d.polygon([(cx - tw * 0.07, y), (cx + tw * 0.07, y), (cx, y + th * 0.13)], fill=SCARF, outline=INK)
+    elif wear == "fancy":     # red bow tie
+        y = T + th * 0.70
+        d.polygon([(cx, y), (cx - tw * 0.11, y - th * 0.05), (cx - tw * 0.11, y + th * 0.05)], fill=RED, outline=INK)
+        d.polygon([(cx, y), (cx + tw * 0.11, y - th * 0.05), (cx + tw * 0.11, y + th * 0.05)], fill=RED, outline=INK)
+        d.ellipse((cx - 9 * sc, y - 9 * sc, cx + 9 * sc, y + 9 * sc), fill=(180, 30, 35), outline=INK)
+    elif wear in ("hoodie", "tracksuit", "xmas", "pyjamas", "lake", "tourist", "detective"):   # simple collar / hood rim
+        col = {"hoodie": (95, 98, 110), "tracksuit": WHITE, "xmas": WHITE, "pyjamas": WHITE, "lake": (30, 40, 90), "tourist": (20, 120, 120), "detective": (150, 115, 70)}[wear]
+        d.arc((cx - tw * 0.30, T + th * 0.56, cx + tw * 0.30, T + th * 0.78), 15, 165, fill=col, width=int((14 if wear == "hoodie" else 8) * sc))
     elif wear == "office":    # shirt collar points
         y = T + th * 0.67
         for side in (-1, 1):

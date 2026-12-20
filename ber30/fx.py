@@ -153,12 +153,14 @@ def outfit(lay, kind, size):
     elif kind == "summer":     # beach days: straw hat
         d.ellipse((cx - 170 * s, top - 20 * s, cx + 170 * s, top + 30 * s), fill=(235, 200, 120), outline=(140, 100, 40), width=max(1, int(4 * s)))
         d.chord((cx - 95 * s, top - 95 * s, cx + 95 * s, top + 60 * s), 180, 360, fill=(240, 210, 130), outline=(140, 100, 40), width=max(1, int(4 * s)))
-        d.rectangle((cx - 92 * s, top - 12 * s, cx + 92 * s, top + 4 * s), fill=(40, 110, 200))
+        d.rectangle((cx - 92 * s, top - 12 * s, cx + 92 * s, top + 4 * s), fill=(210, 40, 50))
         return lay
     elif kind == "beanie":
-        d.chord((cx - 128 * s, top - 110 * s, cx + 128 * s, top + 70 * s), 180, 360, fill=(40, 110, 220), outline=(15, 40, 90), width=max(1, int(3 * s)))
-        d.rounded_rectangle((cx - 135 * s, top - 22 * s, cx + 135 * s, top + 22 * s), radius=int(14 * s), fill=(250, 200, 40), outline=(120, 90, 10), width=max(1, int(3 * s)))
-        r = 24 * s; d.ellipse((cx - r, top - 135 * s - r, cx + r, top - 135 * s + r), fill=(250, 200, 40))
+        # Berlin red knit with a white band + white pompom (was blue/yellow: read as a flag, Gabriel 20 Dec 2026)
+        d.chord((cx - 128 * s, top - 110 * s, cx + 128 * s, top + 70 * s), 180, 360, fill=(205, 35, 45), outline=(110, 15, 20), width=max(1, int(3 * s)))
+        for k in range(-3, 4): d.line((cx + k * 32 * s, top - 15 * s, cx + k * 26 * s, top - 85 * s + abs(k) * 12 * s), fill=(170, 25, 35), width=max(1, int(4 * s)))
+        d.rounded_rectangle((cx - 135 * s, top - 22 * s, cx + 135 * s, top + 22 * s), radius=int(14 * s), fill=(250, 250, 250), outline=(170, 170, 180), width=max(1, int(3 * s)))
+        r = 26 * s; d.ellipse((cx - r, top - 135 * s - r, cx + r, top - 135 * s + r), fill=(250, 250, 250), outline=(170, 170, 180), width=max(1, int(3 * s)))
     elif kind == "toque":      # chef's hat
         for k, dx in enumerate((-70, 0, 70)):
             r = (62 if k == 1 else 52) * s
@@ -167,6 +169,40 @@ def outfit(lay, kind, size):
         d.line((cx - 95 * s, top - 140 * s, cx - 95 * s, top + 4 * s), fill=(170, 170, 180), width=max(1, int(3 * s)))
         d.line((cx + 95 * s, top - 140 * s, cx + 95 * s, top + 4 * s), fill=(170, 170, 180), width=max(1, int(3 * s)))
         d.rounded_rectangle((cx - 105 * s, top - 26 * s, cx + 105 * s, top + 20 * s), radius=int(10 * s), fill=(240, 240, 244), outline=(170, 170, 180), width=max(1, int(3 * s)))
+    elif kind == "hardhat":    # construction / closures
+        d.chord((cx - 118 * s, top - 95 * s, cx + 118 * s, top + 60 * s), 180, 360, fill=(250, 200, 30), outline=(130, 95, 0), width=max(1, int(3 * s)))
+        d.rounded_rectangle((cx - 20 * s, top - 100 * s, cx + 20 * s, top - 5 * s), radius=int(8 * s), fill=(255, 215, 70))
+        d.rounded_rectangle((cx - 150 * s, top - 14 * s, cx + 150 * s, top + 14 * s), radius=int(12 * s), fill=(250, 200, 30), outline=(130, 95, 0), width=max(1, int(3 * s)))
+    elif kind == "nightcap":   # floppy sleeping cap
+        d.polygon([(cx - 125 * s, top + 8 * s), (cx + 120 * s, top + 8 * s), (cx + 60 * s, top - 110 * s), (cx + 190 * s, top - 30 * s), (cx - 20 * s, top - 120 * s)], fill=(110, 130, 210), outline=(50, 60, 120))
+        for x, y in ((-60, -40), (20, -70), (90, -50), (150, -35)): d.ellipse((cx + x * s - 7 * s, top + y * s - 7 * s, cx + x * s + 7 * s, top + y * s + 7 * s), fill=(250, 250, 250))
+        d.rounded_rectangle((cx - 135 * s, top - 14 * s, cx + 135 * s, top + 26 * s), radius=int(18 * s), fill=(250, 250, 250), outline=(170, 170, 190), width=max(1, int(3 * s)))
+        r = 24 * s; d.ellipse((cx + 190 * s - r, top - 30 * s - r, cx + 190 * s + r, top - 30 * s + r), fill=(250, 250, 250), outline=(170, 170, 190))
+    elif kind == "tophat":
+        d.rectangle((cx - 72 * s, top - 160 * s, cx + 72 * s, top), fill=(25, 25, 30), outline=(5, 5, 8), width=max(1, int(3 * s)))
+        d.rectangle((cx - 72 * s, top - 40 * s, cx + 72 * s, top - 14 * s), fill=(210, 35, 45))
+        d.ellipse((cx - 125 * s, top - 14 * s, cx + 125 * s, top + 16 * s), fill=(25, 25, 30), outline=(5, 5, 8), width=max(1, int(3 * s)))
+    elif kind == "souwester":  # yellow rain hat
+        d.chord((cx - 110 * s, top - 95 * s, cx + 110 * s, top + 60 * s), 180, 360, fill=(250, 200, 40), outline=(150, 110, 10), width=max(1, int(3 * s)))
+        d.polygon([(cx - 165 * s, top + 30 * s), (cx - 120 * s, top - 15 * s), (cx + 120 * s, top - 15 * s), (cx + 165 * s, top + 30 * s), (cx + 120 * s, top + 10 * s), (cx - 120 * s, top + 10 * s)], fill=(250, 200, 40), outline=(150, 110, 10))
+    elif kind == "bucket":     # tourist bucket hat
+        d.polygon([(cx - 95 * s, top), (cx - 75 * s, top - 95 * s), (cx + 75 * s, top - 95 * s), (cx + 95 * s, top)], fill=(225, 205, 160), outline=(130, 110, 70))
+        d.rectangle((cx - 92 * s, top - 22 * s, cx + 92 * s, top - 6 * s), fill=(40, 150, 150))
+        d.polygon([(cx - 150 * s, top + 28 * s), (cx - 100 * s, top - 6 * s), (cx + 100 * s, top - 6 * s), (cx + 150 * s, top + 28 * s)], fill=(215, 195, 150), outline=(130, 110, 70))
+    elif kind == "fedora":     # detective hat
+        d.polygon([(cx - 85 * s, top), (cx - 70 * s, top - 95 * s), (cx, top - 75 * s), (cx + 70 * s, top - 95 * s), (cx + 85 * s, top)], fill=(120, 85, 50), outline=(60, 40, 20))
+        d.rectangle((cx - 84 * s, top - 26 * s, cx + 84 * s, top - 6 * s), fill=(45, 30, 20))
+        d.ellipse((cx - 150 * s, top - 18 * s, cx + 150 * s, top + 22 * s), fill=(120, 85, 50), outline=(60, 40, 20), width=max(1, int(3 * s)))
+    elif kind == "crown":      # "#1" / best of
+        pts = [(cx - 95 * s, top + 10 * s), (cx - 105 * s, top - 90 * s), (cx - 50 * s, top - 40 * s), (cx, top - 110 * s), (cx + 50 * s, top - 40 * s), (cx + 105 * s, top - 90 * s), (cx + 95 * s, top + 10 * s)]
+        d.polygon(pts, fill=(250, 200, 40), outline=(150, 100, 0))
+        for x in (-105, 0, 105): r = 12 * s; d.ellipse((cx + x * s - r, top - (90 if x else 110) * s - r, cx + x * s + r, top - (90 if x else 110) * s + r), fill=(250, 200, 40), outline=(150, 100, 0))
+        for x in (-50, 0, 50): r = 11 * s; d.ellipse((cx + x * s - r, top - 18 * s - r, cx + x * s + r, top - 18 * s + r), fill=(220, 40, 50))
+    elif kind == "headphones": # commute / music
+        d.arc((cx - 135 * s, top - 70 * s, cx + 135 * s, top + 170 * s), 190, 350, fill=(30, 30, 36), width=int(16 * s))
+        for side in (-1, 1):
+            x = cx + side * 132 * s
+            d.rounded_rectangle((x - 24 * s, top + 40 * s, x + 24 * s, top + 120 * s), radius=int(16 * s), fill=(30, 30, 36), outline=(255, 70, 170), width=max(1, int(4 * s)))
     elif kind == "party":      # New Year cone hat, tilted, with stripes + pompom
         base_l, base_r, tip = (cx - 70 * s, top + 10 * s), (cx + 80 * s, top + 4 * s), (cx + 40 * s, top - 170 * s)
         d.polygon([base_l, base_r, tip], fill=(140, 60, 220), outline=(60, 20, 110))

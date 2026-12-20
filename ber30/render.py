@@ -230,14 +230,16 @@ class Mascot:
         if c in cls.COVERS: return c
         import zlib
         return cls.ORDER[zlib.crc32(story.get("slug", "x").encode()) % len(cls.ORDER)]
-    HATS = ("santa", "beanie", "summer", "toque", "party", "none")
-    OWN_HAT = {"chef": "toque", "puffer": "beanie"}      # hat that comes with an outfit (outside the Santa season)
+    HATS = ("santa", "beanie", "summer", "toque", "party", "hardhat", "nightcap", "tophat", "souwester", "bucket", "fedora", "crown", "headphones", "none")
+    OWN_HAT = {"chef": "toque", "puffer": "beanie", "tourist": "bucket", "rain": "souwester", "hiviz": "hardhat", "pyjamas": "nightcap",
+               "detective": "fedora", "fancy": "tophat", "lake": "summer"}      # hat that comes with an outfit (outside the Santa season)
     def outfit(self, sc):
         """(clothes, hat) for a scene. Story/scene "outfit" = clothes (indian, party, chef, office, puffer, football)
         or a hat name (old stories); "hat" = santa · beanie · summer · toque · party · none.
         1-26 Dec the Santa hat stays on whatever the clothes, unless "hat" is set explicitly (Gabriel, 8 Dec 2026)."""
         o = sc.get("outfit", self.story.get("outfit")); hat = sc.get("hat", self.story.get("hat"))
-        if o in self.HATS: hat, o = (hat or o), None
+        from .mascot import WEAR
+        if o in self.HATS and o not in WEAR: hat, o = (hat or o), None
         if o == "nye": o, hat = "party", (hat or "party")
         if hat is None:
             import datetime
@@ -245,6 +247,10 @@ class Mascot:
             except Exception: dd = datetime.date.today()
             hat = "santa" if (dd.month == 12 and dd.day <= 26) else self.OWN_HAT.get(o)
         return o, (None if hat == "none" else hat)
+    def outfit_extra(self, sc):
+        """per-reel outfit colour + the thing Bärli holds (story or scene "outfit_colour", "prop")"""
+        col = sc.get("outfit_colour", self.story.get("outfit_colour"))
+        return (tuple(col) if col else None), sc.get("prop", self.story.get("prop"))
     EMO = {"surprised": "shock", "celebrate": "happy", "excited": "star", "worried": "worried"}
     def draw(self, img, t):
         la, ra, br, lx, ly = self.pose(t)
@@ -305,9 +311,9 @@ class Mascot:
         xpos = prev + (cur - prev) * u
         rot += 14 * hop * (1 if cur < prev else -1)
         sway = 14 * math.sin(t * 0.9)
-        wear, hat = self.outfit(sc)
+        wear, hat = self.outfit(sc); wcol, prop = self.outfit_extra(sc)
         lay = draw_panot(size, mouth=m, blink=self.blink(t) if eyes in ("normal", "shock", "shy", "aww") else 0, arms=(la, ra), look=(lx, ly),
-                         brows=br, squash=squash, smile=smile, eyes=eyes, sweat=sweat, t=t, wear=wear)
+                         brows=br, squash=squash, smile=smile, eyes=eyes, sweat=sweat, t=t, wear=wear, wear_col=wcol, prop=prop)
         lay = emofx.outfit(lay, hat, size)
         ent = prog(lt, 0.0, 0.6)
         if move == "spin": rot += 360 * ease_out(ent) * (lt < 0.6)
