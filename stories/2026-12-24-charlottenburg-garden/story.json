@@ -73,7 +73,8 @@
    "jump": true,
    "cut": {
     "photo": "File:Schloßgarten Schloß Charlottenburg - panoramio.jpg"
-   }
+   },
+   "prop": "camera"
   },
   {
    "say": "Tourist: twelve euros for the palace rooms. Local: zero, for the palace garden.",
@@ -152,5 +153,6 @@
    "move": "dance",
    "photo": "File:Schloss Charlottenburg nachts (Zuschnitt).jpg"
   }
- ]
+ ],
+ "outfit": "fancy"
 }

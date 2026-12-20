@@ -77,7 +77,8 @@
    "video_speed": 1.0,
    "cut": {
     "photo": "File:Bleigiessen-Set.jpg"
-   }
+   },
+   "prop": "magnifier"
   },
   {
    "say": "Bleigießen: melt lead, drop it in cold water, read your future in the shape.",
@@ -180,5 +181,6 @@
    },
    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
   }
- ]
+ ],
+ "outfit": "detective"
 }

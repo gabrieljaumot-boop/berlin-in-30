@@ -1,12 +1,14 @@
 """Build a reel from a story JSON.
 Usage:  python -m ber30.build stories/2026-12-02-bicing/story.json [--preview]
 Writes, next to the story: reel.mp4, caption.txt, preview.jpg (and work/ temp files)."""
-import json, os, sys, subprocess, time
+import re, json, os, sys, subprocess, time
 from .common import OFFSET, TAIL
 from . import voice, photos, music, sfx
 from .render import Renderer
 
 MAX_LEN = 60  # soft guide only: ~30 s is the target, longer is fine if the story holds attention
+
+WHO_WITH = ("TOURIST VS LOCAL", "FREE BERLIN", "BEST OF BERLIN", "ONE STOP AWAY", "WEEKEND IN 30")
 
 def resolve_photos(story):
     credits = []
@@ -78,6 +80,11 @@ def extras_text(story, has_b):
     if story.get("pinned_comment"): out.append("PINNED COMMENT (post it yourself right after publishing, then pin it):\n" + story["pinned_comment"])
     sp = story.get("story_poll")
     if sp: out.append(f"STORY RESHARE (share the reel to your Story + poll sticker):\nQ: {sp['q']}\nA: {sp['a']}  /  B: {sp['b']}")
+    tags = []
+    for h in re.findall(r"@([A-Za-z0-9_.]*[A-Za-z0-9_])", story.get("caption", {}).get("text", "")):
+        if h.lower() != "berlinin30" and h not in tags: tags.append(h)
+    if tags: out.append("COLLAB INVITE (Tag people → Invite collaborator): " + ", ".join("@" + t for t in tags[:3]) +
+                        ". If a venue accepts, the reel also shows to its followers; if not, nothing changes. Real venues only, never a fan account.")
     out.append("COVER: in 'Edit cover' pick the first frame (also saved as cover.jpg). It is already 3:4-grid safe.")
     if story.get("trial"): out.append("TRIAL REEL: post this one as a Trial reel (Instagram shows it to non-followers first; share it to your profile later only if it does well). Good for second-chance remakes and hook tests.")
     if has_b: out.append("A/B HOOK: reel_B.mp4 has an alternative hook. Post it as a TRIAL REEL (non-followers only) a few hours later and compare 3-second retention in Insights.")
@@ -98,7 +105,9 @@ def lint(story):
         if len(l) > 20: w.append(f"hook line too long to read in 1 s: '{l}'")
     first = story.get("caption", {}).get("text", "").split("\n")[0].lower()
     if "berlin" not in first: w.append("caption first line has no 'Berlin' keyword (Instagram search)")
-    if not story.get("send_to"): w.append("no 'send_to' (who would DM this to whom?) — sends are the #1 reach signal")
+    if (story.get("topic") == "plans" or (story.get("series") or "").upper() in WHO_WITH) and not re.search(r"(?i)friend|together|mates|date night|your (crew|flatmates|family|partner)|visitors?|who are you taking",
+                                                                    " ".join(s_.get("say", "") for s_ in sc) + story.get("caption", {}).get("text", "")):
+        w.append("no 'who with' line (friends / visitors / who are you taking): reels with one got 1.0% sends vs 0.4% (88 reels)")
     if not story.get("pinned_comment"): w.append("no 'pinned_comment'")
     txt = " ".join([s.get("say", "") + " " + s.get("show", "") for s in sc] + [story.get("caption", {}).get("text", "")]).lower()
     for p in BAIT:

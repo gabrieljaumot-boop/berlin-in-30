@@ -10,7 +10,7 @@ the hook checker (ber30.hooks), and a repeat check against the stories of the la
 """
 import datetime, glob, json, os, re, sys
 
-from . import hooks
+from . import hooks, facts
 from .common import ROOT
 
 # breakout rate (700+ views) per series / topic, rounds 6+9 (same data as qa.SERIES_ODDS)
@@ -58,6 +58,7 @@ def check(hook, series="", topic="", today=None):
     reps = sorted({f"{w} ({rec[w]})" for w in mine if w in rec})
     fix = [m for s_, m in notes if s_ == "-"]
     if reps: fix.append("already used in the last 14 days: " + ", ".join(reps)); score -= 15
+    for msg, when in facts.traps(hook): fix.append("FACT TRAP: " + msg)
     tier = "A" if score >= 60 else "B" if score >= 48 else "C"
     extra = " (but the best follows)" if ser in FOLLOWS else ""
     return dict(tier=tier, score=score, hook=hs, track=f"{ser or top or 'no series/topic'}: {rate}% broke out{extra}", fix=fix)

@@ -32,4 +32,6 @@ STORY RESHARE (share the reel to your Story + poll sticker):
 Q: When do you party?
 A: Midnight  /  B: 1 January
 
+COLLAB INVITE (Tag people → Invite collaborator): @power_dance_club, @kreuzwerk.berlin. If a venue accepts, the reel also shows to its followers; if not, nothing changes. Real venues only, never a fan account.
+
 COVER: in 'Edit cover' pick the first frame (also saved as cover.jpg). It is already 3:4-grid safe.

@@ -13,6 +13,8 @@ WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", 
 BAIT = ["comment yes", "tag 3", "tag three", "tag a friend", "send this to", "share this", "smash", "like if", "drop a"]
 DE_CHARS = re.compile(r"[äöüÄÖÜß]|straße|platz\b|bahnhof|markt\b|amt\b", re.I)
 
+WHO_WITH = ("TOURIST VS LOCAL", "FREE BERLIN", "BEST OF BERLIN", "ONE STOP AWAY", "WEEKEND IN 30")
+
 def _photo_meta(title):
     safe = re.sub(r"[^A-Za-z0-9._-]", "_", title)[:120]
     for ext in (".jpg", ".jpeg", ".png", ".JPG", ".PNG"):
@@ -79,6 +81,8 @@ def check(story_path):
         if types[k] == types[k - 1] == types[k - 2]: Wn.append(f"scenes {k - 1}-{k + 1}: three '{types[k]}' layouts in a row look repetitive")
 
     # ---- timing / pace
+    if timing and len(timing) != len(sc):
+        Wn.append(f"work/timing.json has {len(timing)} scenes, story has {len(sc)}: stale timing, run a --preview build"); timing = None
     if timing:
         T = timing[-1]["end"]
         if T > 38: Wn.append(f"voice runs {T:.1f}s: tighten to ~30-35 s")
@@ -230,9 +234,22 @@ def check(story_path):
     nv = sum(1 for s in sc if s.get("video"))
     if nv: G.append(f"{nv} video scene(s)")
 
+    # round 150: known fact traps (ber30/facts.py): out-of-date "facts" found during research
+    try:
+        from . import facts
+        for msg, when in facts.traps(" ".join(s.get("say", "") + " " + s.get("show", "") for s in sc) + " " + st.get("caption", {}).get("text", "")):
+            Wn.append(f"FACT TRAP (checked {when}): {msg}")
+    except Exception: pass
+
     # ---- packaging (sends, saves, search)
     cap = st.get("caption", {})
-    if not st.get("send_to"): Wn.append("no send_to")
+    # round 104 (88 reels): send_to was never filled, so it only cost 3 points everywhere. What moves sends is a
+    # "who with" line on a plan (friends / visitors / who are you taking): 1.0% sends vs 0.4% without.
+    _all = " ".join(s.get("say", "") for s in sc) + " " + cap.get("text", "")
+    if (st.get("topic") == "plans" or (st.get("series") or "").upper() in WHO_WITH) and not re.search(
+            r"(?i)friend|together|mates|date night|your (crew|flatmates|family|partner)|visitors?|who are you taking", _all):
+        Wn.append("no 'who with' line (friends / visitors / 'who are you taking?'): sends 1.0% with vs 0.4% without")
+    elif st.get("topic") == "plans" or (st.get("series") or "").upper() in WHO_WITH: G.append("'who with' line (sends)")
     if not st.get("pinned_comment"): Wn.append("no pinned_comment")
     if not st.get("story_poll"): Wn.append("no story_poll")
     if "berlin" not in cap.get("text", "").split("\n")[0].lower(): Wn.append("caption line 1 lacks 'Berlin' (search)")

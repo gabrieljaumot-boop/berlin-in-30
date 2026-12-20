@@ -71,7 +71,8 @@
     "photo": "File:Strandbad Wannsee 09.04.2016 16-29-40.jpg"
    },
    "video_start": 3.5,
-   "video_speed": 1.0
+   "video_speed": 1.0,
+   "prop": "phone"
   },
   {
    "say": "May Day is a Saturday. Unity Day, a Sunday. And Christmas? A whole weekend.",
@@ -198,5 +199,6 @@
     "emotion": "happy"
    }
   }
- ]
+ ],
+ "outfit": "office"
 }

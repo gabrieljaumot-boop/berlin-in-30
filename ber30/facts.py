@@ -1,0 +1,23 @@
+"""Known fact traps: things that sound true about Berlin but were wrong or unverified when we checked.
+
+Used by `ber30.ideas` (warns on an idea) and `ber30.qa` (warns on a story's say/caption). Add a line whenever research
+finds a popular "fact" that is out of date, so no later reel repeats it. Each entry: (regex, what we found, when).
+"""
+import re
+
+TRAPS = [
+    (r"museum\s*s?sonntag|free museum sunday|first sunday.{0,30}free|free.{0,30}first sunday",
+     "Berlin's Museumssonntag (free first Sunday) ended: last one 1 Dec 2024, no relaunch planned (checked 20 Dec 2026). "
+     "Still free: Jewish Museum core exhibition, Topographie des Terrors, under-18s at the Staatliche Museen", "2026-12-20"),
+    (r"hamburger bahnhof.{0,40}(free|thursday)", "Hamburger Bahnhof's free first-Thursday evening is gone (checked 20 Dec 2026)", "2026-12-20"),
+    (r"sanssouci.{0,60}(free|zero|€0)|(free|zero|€0).{0,60}sanssouci",
+     "Park Sanssouci entry fee: a 3-year pilot was proposed (annual pass €20), not confirmed when checked 20 Dec 2026: verify before saying the park is free or paid", "2026-12-20"),
+    (r"berghain.{0,40}door only|door only.{0,40}berghain", "Berghain 'door only' is not verified (resale tickets exist): don't claim it", "2026-12-19"),
+    (r"single ticket (now )?(costs more|goes up|rises|gets (more )?expensive)", "VBB 2027: the AB single ticket stays €4.00; the 4-trip ticket (€13.20), monthly AB (€84.30) and Deutschlandticket (€66.80) go up", "2026-12-20"),
+]
+
+
+def traps(text):
+    """List of (what we found, checked date) for every trap the text touches."""
+    t = text.lower()
+    return [(msg, when) for rx, msg, when in TRAPS if re.search(rx, t)]

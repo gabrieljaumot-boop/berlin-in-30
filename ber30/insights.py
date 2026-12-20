@@ -3,7 +3,7 @@
 Usage:
     python -m ber30.insights metrics.json [--since 2026-12-15] [--breakout 700]
 
-metrics.json = Metricool getAnalyticsDataByMetrics output (or just its "rows") for the metrics
+metrics.json = the saved feature rows (list of dicts with ts/name/v/h/w/sh/sv), or Metricool getAnalyticsDataByMetrics output (or just its "rows") for the metrics
     ["IGRE02", "IGRE03", "IGRE23", "IGRE28", "IGRE24", "IGRE21", "IGRE12"]
     (date, caption, views, 3-s hold %, avg watch s, shares, saves). Ask for the caption (IGRE03) in chunks of
     ~5 days: the Metricool answer has a size limit. Rows can be concatenated across calls.
@@ -23,6 +23,10 @@ def load_rows(path):
     if isinstance(d, dict): d = d.get("rows", [])
     out = []
     for r in d:
+        if isinstance(r, dict):      # saved feature rows (/mnt/project-files/analytics/*-with-story-features.json)
+            out.append(dict(ts=str(r["ts"]), cap="", name=r.get("name", ""), v=int(r["v"]), h=float(r["h"]), w=float(r["w"]),
+                            sh=int(r.get("sh", 0)), sv=int(r.get("sv", 0))))
+            continue
         if len(r) < 7: continue
         ts, cap, v, h, w, sh, sv = r[:7]
         out.append(dict(ts=str(ts), cap=cap or "", v=int(float(v or 0)), h=float(h or 0), w=float(w or 0),
@@ -78,8 +82,8 @@ def main():
     for m in load_rows(a.metrics):
         if a.since and m["ts"][:8] < a.since.replace("-", ""): continue
         fl = m["cap"].split("\n")[0].strip()[:22]
-        hit = [x for x in S if fl and x[2].startswith(fl)]
-        if not hit: miss.append(fl); continue
+        hit = [x for x in S if (fl and x[2].startswith(fl)) or (m.get("name") and x[0] == m["name"])]
+        if not hit: miss.append(fl or m.get("name")); continue
         R.append(features(hit[-1][0], hit[-1][1], m))
     print(f"{len(R)} reels matched to stories" + (f", {len(miss)} not matched: {miss[:5]}" if miss else ""))
     if not R: return
@@ -95,6 +99,9 @@ def main():
     table(R, lambda x: x["series"], bo, "SERIES")
     table(R, lambda x: x["topic"], bo, "TOPIC")
     table(R, lambda x: "before 12" if x["hour"] < 12 else "12-16" if x["hour"] < 16 else "16+", bo, "POSTING HOUR (Berlin)")
+    for lab, xs in (("breakouts", [x for x in R if x["v"] >= bo]), ("the rest", [x for x in R if x["v"] < bo])):
+        V = max(1, sum(x["v"] for x in xs))
+        print(f"\nSends / saves per view, {lab}: {100 * sum(x['sh'] for x in xs) / V:.2f}% / {100 * sum(x['sv'] for x in xs) / V:.2f}%")
     print("\nHigh hold, few views (repost as a Trial reel):")
     for x in sorted(R, key=lambda x: -x["h"]):
         if x["h"] >= 55 and x["v"] < bo: print(f"  {x['name']}: {x['h']}% hold, {x['v']} views")

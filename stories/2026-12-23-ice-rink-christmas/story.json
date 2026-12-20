@@ -69,7 +69,8 @@
    "photo": "File:Blick vom fernsehturm eislaufen 17.12.2009 14-12-30.jpg",
    "cut": {
     "photo": "File:Berlin Eisbahn Lankwitz lub 2025-01-13.jpg"
-   }
+   },
+   "prop": "ticket"
   },
   {
    "say": "Tourist: eleven euros at Potsdamer Platz. Local: four, at the Eisstadion Neukölln.",
@@ -145,5 +146,6 @@
    "move": "dance",
    "photo": "File:Blick vom fernsehturm eislaufen 17.12.2009 14-12-30.jpg"
   }
- ]
+ ],
+ "outfit": "puffer"
 }

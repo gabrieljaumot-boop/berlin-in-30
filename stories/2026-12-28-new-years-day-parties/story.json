@@ -79,7 +79,8 @@
    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg",
    "cut": {
     "photo": "File:Kater Blau Berlin Spree Holzmarkt.jpg"
-   }
+   },
+   "prop": "sparkler"
   },
   {
    "say": "Power Dance Club at Kreuzwerk: Friday, the first of January, from two pm. For thirty hours.",
@@ -177,5 +178,6 @@
    },
    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg"
   }
- ]
+ ],
+ "outfit": "nye"
 }

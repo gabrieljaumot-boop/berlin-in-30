@@ -71,7 +71,8 @@
    "cut": {
     "photo": "File:Christmas goose (Weihnachtsgans).jpg"
    },
-   "video": "File:Weihnachtsbaum Spieluhr.webm"
+   "video": "File:Weihnachtsbaum Spieluhr.webm",
+   "prop": "gift"
   },
   {
    "say": "Erster and Zweiter Weihnachtsfeiertag: the first and second Christmas Day. Both are days off.",
@@ -139,5 +140,6 @@
    "move": "dance",
    "photo": "File:Christmas tree with presents in a privite house on Christmas Eve night.jpg"
   }
- ]
+ ],
+ "outfit": "xmas"
 }

@@ -339,7 +339,7 @@ class Mascot:
         if k == 1 and abs(spots[1] - cx0) < 120: spots[1] = 330 if cx0 > 540 else 720
         if k > 0: size, crot, cyo = 250, 0, 0
         if k == 0 and sc["visual"].get("_full"):             # hook v4: Bärli reacts from the corner, the footage gets the frame
-            spots[0], size, crot, cyo = sc.get("bear_x", 820), 250, -6, 90
+            spots[0], size, crot, cyo = sc.get("bear_x", 770 if sc.get("prop", self.story.get("prop")) else 820), 250, -6, 90   # round 140: a paw prop needs room on the right
         if k > 0 and (sc["visual"]["type"] in ("map", "split") or sc.get("_card") or sc.get("_fullbg")): size = 205   # map / photo-card scenes: smaller Bärli, the picture gets the room
         last = len(self.starts) - 1
         if self.story["scenes"][last]["visual"]["type"] == "cta":

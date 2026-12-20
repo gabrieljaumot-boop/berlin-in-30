@@ -67,7 +67,8 @@
    "photo": "File:Berlin-Weissensee Berliner Allee Apotheke.jpg",
    "cut": {
     "photo": "File:Flora Apotheke Berlin Weissensee 001.jpg"
-   }
+   },
+   "prop": "money"
   },
   {
    "say": "From Friday, the first of January: minimum seven fifty instead of five, maximum fifteen instead of ten.",
@@ -142,5 +143,6 @@
    "move": "dance",
    "photo": "File:Berlin-Weissensee Berliner Allee Apotheke.jpg"
   }
- ]
+ ],
+ "outfit": "office"
 }

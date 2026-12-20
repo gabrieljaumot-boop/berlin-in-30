@@ -72,7 +72,8 @@
    "cut": {
     "photo": "File:2019-08-01 Krustenbrot for sale at supermarket.jpg"
    },
-   "video": "File:Berlin Gesundbrunnen station lub 2026-02-07 night.webm"
+   "video": "File:Berlin Gesundbrunnen station lub 2026-02-07 night.webm",
+   "prop": "bag"
   },
   {
    "say": "Holidays today and tomorrow, then Sunday, so shops reopen on Monday, the twenty-eighth of December.",
@@ -150,5 +151,6 @@
    "move": "dance",
    "photo": "File:Berlin Ostbahnhof interior4.JPG"
   }
- ]
+ ],
+ "outfit": "hoodie"
 }

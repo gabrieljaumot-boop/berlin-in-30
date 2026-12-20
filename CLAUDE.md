@@ -11,6 +11,8 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
    every 2-3 days for follows. Score candidates first: `python -m ber30.ideas "hook" --series "..." --topic ...` (tier A broke out
    68%, C 26% in the back-test); make A ideas, B only with a strong picture. **Food is now the strongest series** (20 Dec: BEST OF
    food 3 of 3 since the v4 look; Indian Part 2 = 2,463 views, the record, sends 1.6%, saves 1.7%): make food reels as Part 1 + Part 2.
+   **Check `ber30/facts.py` first** (out-of-date "facts": the free Museumssonntag ended in Dec 2024; ideas + QA warn) and add every trap you find.
+   **Don't stack one topic**: 5 NYE-party reels in 5 days compete with each other; max 1 per day, the rest as Trial reels.
 2. **Hook**: a statement, never a question or a count; the named thing (place, dish, object) in sentence 1; the season not in sentence 1;
    a twist ("isn't", "same", "still", "zero"). Run `python -m ber30.hooks "..."` on 3 drafts, keep the best (aim >= 61).
 3. **Hook picture**: the named thing, recognisable in one second, and BRIGHT (dark covers held ~45% vs ~59%; the build lifts dark
@@ -20,9 +22,14 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
 5. **End**: verdict stamp, follow pill with a reason, question that loops back into the hook.
 6. **Packaging**: "Berlin" + topic in caption line 1, the search phrase in line 2, venues' verified @handles, max 5 hashtags,
    carousel delivered with the reel, hook pose different from the last reel, Bärli dressed for the topic (`outfit` / `prop`; QA suggests one).
-7. **QA >= 90** (90+ broke out 79%, below that ~30%). Fix every hook warning first.
+   A "who with" line on plans (friends / visitors / "who are you taking?"): sends 1.0% vs 0.4%. caption.txt lists the tagged venues as
+   **collab invites** (Instagram: Tag people → Invite collaborator): an accepted invite shows the reel to the venue's followers too.
+7. **QA >= 90** (90+ broke out 79%, below that ~30%). Fix every hook warning first. Since the v4 look the 3-s hold is the whole game:
+   hold >= 45% broke out 10 of 11, below 45% 1 of 4. Length (24-38 s) and scene pacing made no difference (rounds 99-130, 20 Dec).
 8. **Volume**: views per reel stayed ~600-900 whether 1 or 7 reels went out that day, so 2-3 good reels a day = 2-3x the breakouts.
-9. **Second chances**: a reel with >= 55% 3-s hold but < 700 views was unlucky: repost it as a Trial reel.
+9. **Second chances**: a reel with >= 55% 3-s hold but < 700 views was unlucky: repost it as a Trial reel. Views lock in within
+   ~48 h (36 reels grew 0.4% from 19 to 20 Dec), so a flop won't recover on its own; a remake with the same weak hook flops again
+   (lights second chance: 180 views, 39% hold).
 10. **Every week**: `python -m ber30.insights rows.json` on fresh Metricool data, then update this list.
 
 ## Daily routine (scheduled run)
