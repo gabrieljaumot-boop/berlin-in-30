@@ -257,6 +257,19 @@ def check(story_path):
         G.append(f"hook checker {hs_}/100")
         if hs_ < 46: Wn.append(f"hook checker {hs_}/100 (bottom third broke out 17%): try `python -m ber30.hooks \"...\"` on 2-3 drafts")
     except Exception: pass
+    # round 80 (Gabriel, 20 Dec 2026: "Bärli dresses for each video; adapt it to the particular video"): suggest a look that fits
+    if not any(st.get(k) or any(x.get(k) for x in sc) for k in ("outfit", "prop")):
+        ser_l = (st.get("series") or "").upper(); top_l = st.get("topic") or ""; txt_l = " ".join(x.get("say", "") for x in sc).lower()
+        tip_ = ("chef + yum (food)" if ser_l == "BEST OF BERLIN" or re.search(r"restaurant|food|dish|eat|döner|curry", txt_l) else
+                "detective + magnifier" if ser_l == "LOCALS DON'T TELL YOU" else
+                "office + phone/book" if ser_l == "BUREAUCRACY HACKS" or top_l == "rules" else
+                "nye/party + sparkler" if re.search(r"new year|silvester|party|club", txt_l) else
+                "puffer or xmas + gluehwein" if re.search(r"christmas|winter|snow|ice", txt_l) else
+                "tourist look on the Selfie-Stick side, ticket/money prop" if ser_l == "TOURIST VS LOCAL" else
+                "money / ticket / bag prop" if top_l in ("money", "transport") else "an outfit or prop that fits the topic")
+        Wn.append(f"Bärli wears nothing for this video: Gabriel wants him dressed for each reel (\"outfit\" / \"prop\"). Idea: {tip_}")
+    else:
+        G.append("Bärli dressed for the topic")
     # round 45 (16 full-style hooks): covers with a dark centre band (luminance < ~93) held 44.7% vs 58.8% and broke out 3/8 vs 8/8.
     # The build lifts dark hook shots from 21 Dec 2026 ("hook_lift"); this checks the cover.jpg that came out.
     try:
@@ -279,7 +292,7 @@ def check(story_path):
 
 # round 6/9 data (87 reels, 3-19 Dec 2026): breakout rate (700+ views), sends and saves per view. Refresh with `python -m ber30.insights`.
 SERIES_ODDS = {"FREE BERLIN": "83% broke out, sends 1.0%", "TOURIST VS LOCAL": "62% broke out, saves 1.2%",
-               "BEST OF BERLIN": "50% broke out, sends 1.0%, saves 1.3%", "BUREAUCRACY HACKS": "33% broke out, sends 0.2%",
+               "BEST OF BERLIN": "food: 3 of 4 broke out (all 3 since the v4 look, 1,300-2,500 views), sends 1.4%, saves 1.6%", "BUREAUCRACY HACKS": "33% broke out, sends 0.2%",
                "LOCALS DON'T TELL YOU": "25% broke out, but the most follows", "WTF GERMANY": "38% broke out, sends 0.1%",
                "SURVIVAL GERMAN": "20% broke out, 0 sends", "ONE STOP AWAY": "1 of 3 broke out", "RENT WATCH": "0 of 1 broke out"}
 TOPIC_ODDS = {"plans": "62% broke out", "money": "48% broke out", "city": "38% broke out", "wtf": "33% broke out",

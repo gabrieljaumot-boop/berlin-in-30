@@ -14,7 +14,7 @@ from . import hooks
 from .common import ROOT
 
 # breakout rate (700+ views) per series / topic, rounds 6+9 (same data as qa.SERIES_ODDS)
-SERIES_RATE = {"FREE BERLIN": 83, "TOURIST VS LOCAL": 62, "BEST OF BERLIN": 50, "WTF GERMANY": 38, "BUREAUCRACY HACKS": 33,
+SERIES_RATE = {"FREE BERLIN": 83, "TOURIST VS LOCAL": 62, "BEST OF BERLIN": 75, "WTF GERMANY": 38, "BUREAUCRACY HACKS": 33,
                "ONE STOP AWAY": 33, "LOCALS DON'T TELL YOU": 25, "SURVIVAL GERMAN": 20, "RENT WATCH": 0}
 TOPIC_RATE = {"plans": 62, "money": 48, "city": 38, "wtf": 33, "news": 33, "transport": 27, "rules": 25, "housing": 20}
 FOLLOWS = {"LOCALS DON'T TELL YOU"}       # weaker reach but 7-8 follows per 1,000 views (vs ~2 for tourist sights)
