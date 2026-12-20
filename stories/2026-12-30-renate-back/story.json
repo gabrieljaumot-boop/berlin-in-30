@@ -1,0 +1,179 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "renate-back",
+ "topic": "plans",
+ "seed": 1231,
+ "outfit": "party",
+ "prop": "sparkler",
+ "send_to": "the friend who still thinks Renate closed",
+ "teaser": {
+  "text": "WAIT FOR THE HOUSE PARTY",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Renate",
+  "Friedrichshain",
+  "Prinzenstraße"
+ ],
+ "pinned_comment": "Renate expected to close for good at the end of 2025 (rent more than doubled, lease ending). Days before, it got a new lease (reported as 10 years) and reopened in 2026 after a refurb. NYE 2026/27 (Resident Advisor, checked 20 Dec): Renate 60h, Thu 31 Dec 22:00 to Sun 3 Jan 10:00, with Skee Mask, ferrari rot, Running Hot, CEM and many more; cashless, card only. Prince Charles x Coco Boule (Home Again x KOFFÄIN): house, 31 Dec 22:00 to 09:00, 21+. Where are you dancing?",
+ "story_poll": {
+  "q": "Renate for NYE?",
+  "a": "60 hours, let's go",
+  "b": "House at Prince Charles"
+ },
+ "caption": {
+  "text": "Renate was supposed to close forever. Now it's throwing a 60-hour New Year party 🪩\nNew Year's Eve parties in Berlin: Renate is back.\n\nRenate expected to close at the end of 2025. Days before, it got a new lease and reopened in 2026.\n\nNYE 2026/27 (Resident Advisor):\n• Renate: Thu 31 Dec 22:00 → Sun 3 Jan 10:00 (60 h), with Skee Mask, ferrari rot, Running Hot, CEM… Card only.\n• Prince Charles x Coco Boule: house, 31 Dec 22:00 → 09:00, 21+\n\nTicket tiers change fast: check before you go.\n\nWhere are you dancing?\n\nFollow @berlinin30 for Berlin's best plans.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNightlife",
+   "Silvester",
+   "BerlinTechno",
+   "NewYearsEve"
+  ],
+  "alt_text": "Animated Berlin bear in a black club outfit explains that the Berlin club Renate, which expected to close at the end of 2025, got a new lease and throws a 60-hour New Year's party from 31 December, plus a house night at Prince Charles until 9 am."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor – Renate NYE 60h",
+   "url": "https://ra.co/events/2498052"
+  },
+  {
+   "name": "Resident Advisor News – Renate to remain open in 2026",
+   "url": "https://ra.co/news/84228"
+  },
+  {
+   "name": "Mixmag – Wilde Renate to close in 2025 (rent doubled, opened 2007)",
+   "url": "https://mixmag.net/read/berlin-nightclub-wilde-renate-close-permanently-2025-news"
+  },
+  {
+   "name": "Renate blog – Time Machine (new lease, 10 years; reopening 2026)",
+   "url": "https://www.renate.cc/blog/4037/"
+  },
+  {
+   "name": "Entwicklungsstadt – Zehn Jahre gesichert",
+   "url": "https://www.entwicklungsstadt.de/zehn-jahre-gesichert-wie-es-mit-der-wilden-renate-in-friedrichshain-weitergeht/"
+  },
+  {
+   "name": "Resident Advisor – Home Again x KOFFÄIN NYE, Prince Charles",
+   "url": "https://ra.co/events/2588039"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Renate was supposed to close forever. Now it's throwing a sixty-hour party.",
+   "show": "Renate was supposed to close forever. Now it's throwing a 60-hour party.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN NYE",
+    "lines": [
+     "RENATE",
+     "CLOSED FOREVER?"
+    ],
+    "hot": [
+     "FOREVER?",
+     "60-HOUR"
+    ],
+    "lines2": [
+     "60-HOUR",
+     "PARTY"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:Wilde Renate Berlin.jpg",
+   "cut": {
+    "photo": "File:Wilde Renate Open Air.jpg"
+   }
+  },
+  {
+   "say": "It was meant to close at the end of twenty twenty-five. Days before: a new ten-year lease.",
+   "show": "It was meant to close at the end of 2025. Days before: a new 10-year lease.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "Plan",
+     "place": "close end of 2025",
+     "price": "CLOSED"
+    },
+    "bottom": {
+     "label": "New lease",
+     "place": "Renate stays",
+     "price": "10 YEARS"
+    }
+   },
+   "emotion": "aww",
+   "move": "slide",
+   "photo": "File:Wilde Renate Berlin Corridor.jpg",
+   "photo2": "File:Wilde Renate Berlin Garden.jpg"
+  },
+  {
+   "say": "It began in two thousand seven, in an empty old building in Friedrichshain.",
+   "show": "It began in 2007, in an empty old building in Friedrichshain.",
+   "visual": {
+    "type": "number",
+    "label": "RENATE SINCE",
+    "value": "2007",
+    "sub": "Alt-Stralau, Friedrichshain"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "bounce",
+   "photo": "File:Wilde Renate Berlin Basement.jpg",
+   "photo_b": "File:Peristal Singum.jpg"
+  },
+  {
+   "say": "This year: from ten pm on New Year's Eve to Sunday morning. Skee Mask plays.",
+   "show": "This year: from 10 pm on New Year's Eve to Sunday morning. Skee Mask plays.",
+   "visual": {
+    "type": "number",
+    "label": "RENATE · NYE",
+    "value": "60 H",
+    "sub": "Thu 31 Dec 22:00 → Sun 3 Jan 10:00"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Wilde Renate Berlin Bar Entrance.jpg",
+   "photo_b": "File:Decorations at Wilde Renate Berlin.jpg"
+  },
+  {
+   "say": "More into house? Prince Charles: ten pm to nine am. Twenty-one plus.",
+   "show": "More into house? Prince Charles: 10 pm to 9 am. 21+.",
+   "visual": {
+    "type": "headline",
+    "kicker": "PRINCE CHARLES · 31 DEC",
+    "title": "HOUSE TILL 9 AM",
+    "sub": "Prinzenstraße · 21+"
+   },
+   "pose": "neutral",
+   "emotion": "cool",
+   "move": "bounce",
+   "photo": "File:Berlin, Kreuzberg, Prinzenstrasse 85, Aufbau-Haus.jpg",
+   "photo_b": "File:Aufbau Haus am Moritzplatz.JPG"
+  },
+  {
+   "say": "Closed forever, or sixty hours? Where are you dancing? Follow for Berlin's best plans!",
+   "show": "Closed forever, or 60 hours? Where are you dancing? Follow for Berlin's best plans!",
+   "visual": {
+    "type": "cta",
+    "line1": "CLOSED FOREVER,",
+    "line2": "OR 60 HOURS?",
+    "verdict": "WELCOME BACK"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "party"
+   },
+   "photo": "File:Wilde Renate Berlin.jpg"
+  }
+ ]
+}
