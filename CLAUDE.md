@@ -193,8 +193,22 @@ never respelled in English. `ber30/german.py` detects them from `WORDS` and spea
 New words → add to `WORDS` (or story `"german": ["Teufelsberg"]`); if one sounds wrong, add hand-written IPA to `OVERRIDE`.
 Line names (U7, S41) are read "U seven", "S forty-one" automatically. English hacks only for non-German things: "Berlin in thirty".
 - Numbers spelled out in `say`, digits in `show`. Mention a day of the week together with its date ("Friday, 4 December").
-- Emotions: `shock` `euro` `happy` `star` `heart` `laugh` `cool` `wink` `worried` `sad` `angry` `think`. Moves: `shake` `hop` `dance` `spin` `peek` `slide` `bounce`.
-- **Outfits**: Santa hat automatically 1–26 December. Story `"outfit"`: `santa` · `beanie` (cold) · `summer` (straw hat: lakes, heat) · `none`.
+- Emotions: `shock` `euro` `happy` `star` `heart` `laugh` `cool` `wink` `worried` `sad` `angry` `think`, and since 20 Dec 2026 (Gabriel: more
+  expressions, as cute as possible): `yum` (food, tongue out + "YUM!") · `aww` (huge shiny eyes) · `shy` · `party` (confetti + notes, dances) ·
+  `smug` (Berliner Schnauze, "told you") · `grumpy` (BVG delays, Bürgeramt) · `sleepy` (Zzz) · `dizzy` (confusing rules) · `cold` (shivers) · `cheeky`.
+  Moves: `shake` `hop` `dance` `spin` `peek` `slide` `bounce`.
+- **Wardrobe (Gabriel, 20 Dec 2026: Bärli dresses for each video; "adapt it to the particular video")**. Story OR scene keys:
+  `"outfit"` clothes: `indian` (kurta + marigold garland) · `party` (black club look, glow sticks, bum bag) · `nye` (party + cone hat) · `chef` ·
+  `office` (blazer, tie, glasses: paperwork) · `puffer` (green, + red beanie) · `football` · `xmas` (Christmas jumper) · `tourist` (flower shirt,
+  camera, bucket hat: TOURIST vs LOCAL) · `rain` (yellow raincoat + rain hat) · `hiviz` (vest + hard hat: closures, Baustelle) · `pyjamas`
+  (+ nightcap: Sundays, Ruhezeit) · `detective` (trench + fedora: secrets, LOCALS DON'T TELL YOU) · `fancy` (tux + top hat: opera, gala) ·
+  `hoodie` (students, WG) · `tracksuit` (red/white) · `lake` (striped shirt + straw hat).
+  `"hat"`: `santa` `beanie` `summer` `toque` `party` `hardhat` `nightcap` `tophat` `souwester` `bucket` `fedora` `crown` (#1 reveal) `headphones` `none`.
+  `"prop"` (held in his right paw): `doener` `currywurst` `pretzel` `pizza` `coffee` `gluehwein` `icecream` `sparkler` `umbrella` `magnifier`
+  `phone` `ticket` `gift` `bag` `book` `money` `balloon` `camera`. `"outfit_colour": [r, g, b]` recolours the clothes for one reel.
+  Each outfit brings its own hat, but 1–26 December the Santa hat stays on whatever the clothes (only an explicit `"hat"` replaces it).
+  Old `"outfit": "beanie"/"summer"/"santa"` still work (read as hats). NO blue + yellow together (Gabriel: reads as the Ukrainian flag).
+  Change outfit/prop per scene when the topic changes inside the reel. New pieces: `mascot.WEAR` / `mascot._prop` / `fx.outfit`.
 - **Signature ending** (automatic): jingle, the logo slab slams onto the pavement, Bärli winks and salutes.
 - **Cover variety**: frame-0 layout rotates between 6 layouts; vary scene 1's emotion from the previous reel.
 

@@ -65,6 +65,64 @@ def draw(img, emo, x, y, lt, t, size=250):
             r = (8 + 6 * k) * s
             d.ellipse((x + (90 + 30 * k) * s - r, y - (10 + 40 * k) * s - r, x + (90 + 30 * k) * s + r, y - (10 + 40 * k) * s + r), fill=WHITE + (int(255 * a),))
         lay = text_layer("...", font(ANTON, int(60 * s) + 1), NAVY); paste(img, lay, x + 175 * s, y - 120 * s, alpha=a)
+    elif emo == "yum":
+        lay = text_layer("YUM!", font(ANTON, int(78 * s) + 1), YEL, stroke=6, stroke_fill=NAVY)
+        pop = ease_back(prog(lt, 0.1, 0.4))
+        paste(img, lay, x + 150 * s, y - 10 * s + 6 * math.sin(t * 6), rot=-10 + 4 * math.sin(t * 5), alpha=a * clamp(pop))
+        for k in range(3):
+            ph = (t * 1.1 + k * 0.33) % 1
+            _star(d, x + (-170 + 60 * k) * s, y + (30 - 80 * ph) * s, 16 * s * math.sin(math.pi * ph) + 1, YEL + (int(255 * a),))
+    elif emo == "shy":
+        for k in range(2):
+            ph = (t * 0.6 + k * 0.5) % 1
+            _heart(d, x + (120 + 40 * k) * s, y - 10 * s - ph * 110 * s, 14 * s, (255, 120, 160, int(230 * (1 - ph) * a)))
+    elif emo == "sleepy":
+        for k in range(3):
+            ph = (t * 0.5 + k * 0.33) % 1
+            lay = text_layer("Z", font(ANTON, int((36 + 22 * k) * s) + 1), WHITE, stroke=4, stroke_fill=NAVY)
+            paste(img, lay, x + (110 + 40 * ph + 25 * k) * s, y - (20 + 140 * ph) * s, rot=-12, alpha=(1 - ph) * a)
+    elif emo == "dizzy":
+        for k in range(4):
+            an = t * 4 + k * math.pi / 2
+            _star(d, x + 150 * s * math.cos(an), y + 10 * s + 40 * s * math.sin(an), 18 * s, YEL + (int(255 * a),))
+    elif emo == "cold":
+        for k in range(6):
+            ph = (t * 0.35 + k / 6) % 1
+            fx_, fy_ = x + (-200 + 80 * k) * s + 12 * math.sin(t * 2 + k), y - 120 * s + ph * 260 * s
+            r = 12 * s; al = int(240 * a * math.sin(math.pi * ph))
+            for j in range(3):
+                an = j * math.pi / 3
+                d.line((fx_ - r * math.cos(an), fy_ - r * math.sin(an), fx_ + r * math.cos(an), fy_ + r * math.sin(an)), fill=(220, 240, 255, al), width=max(1, int(4 * s)))
+    elif emo == "party":
+        cols = [(255, 70, 170), (120, 255, 90), (90, 200, 255), YEL]
+        for k in range(12):
+            ph = (t * 0.7 + k / 12) % 1
+            side = 1 if k % 2 else -1          # confetti falls beside the head, never across the face
+            px, py = x + side * (150 + 90 * abs(math.cos(k * 2.4))) * s, y - 120 * s + ph * 300 * s
+            ww = 14 * s * abs(math.cos(t * 7 + k)) + 2
+            d.rectangle((px - ww, py - 7 * s, px + ww, py + 7 * s), fill=cols[k % 4] + (int(255 * a * (1 - ph * 0.6)),))
+        nx, ny = x + 150 * s, y - 40 * s + 12 * math.sin(t * 6)     # music note drawn by hand (fonts lack the glyph)
+        col = WHITE + (int(255 * a),)
+        d.ellipse((nx - 22 * s, ny + 20 * s, nx + 4 * s, ny + 40 * s), fill=col); d.ellipse((nx + 26 * s, ny + 10 * s, nx + 52 * s, ny + 30 * s), fill=col)
+        d.line((nx + 2 * s, ny + 30 * s, nx + 2 * s, ny - 40 * s), fill=col, width=int(7 * s)); d.line((nx + 50 * s, ny + 20 * s, nx + 50 * s, ny - 50 * s), fill=col, width=int(7 * s))
+        d.polygon([(nx - 1 * s, ny - 40 * s), (nx + 53 * s, ny - 50 * s), (nx + 53 * s, ny - 34 * s), (nx - 1 * s, ny - 24 * s)], fill=col)
+    elif emo == "smug":
+        _star(d, x + 140 * s, y + 70 * s, (22 + 8 * math.sin(t * 9)) * s, WHITE + (int(255 * a),))
+        _star(d, x + 175 * s, y + 25 * s, (12 + 5 * math.sin(t * 9 + 1)) * s, YEL + (int(255 * a),))
+    elif emo == "grumpy":
+        cx, cy = x + 125 * s, y - 40 * s + 4 * math.sin(t * 3)
+        for k, (dx, r) in enumerate(((-35, 30), (0, 40), (38, 30))):
+            d.ellipse((cx + dx * s - r * s, cy - r * s, cx + dx * s + r * s, cy + r * s * 0.8), fill=(90, 95, 115, int(240 * a)))
+        pts = [(cx - 40 * s + k * 16 * s, cy + (8 if k % 2 else -8) * s + 2 * math.sin(t * 20 + k)) for k in range(6)]
+        d.line(pts, fill=NAVY + (int(255 * a),), width=max(1, int(4 * s)))
+    elif emo == "aww":
+        for k in range(4):
+            ph = (t * 0.9 + k * 0.25) % 1
+            sc_ = math.sin(math.pi * ph)
+            _star(d, x + math.cos(k * 1.7 + 0.5) * 160 * s, y + 10 * s + math.sin(k * 2.3) * 70 * s, 15 * s * sc_ + 1, (255, 255, 255, int(255 * a)))
+    elif emo == "cheeky":
+        lay = text_layer("hehe", font(ANTON, int(54 * s) + 1), (255, 120, 170), stroke=5, stroke_fill=NAVY)
+        paste(img, lay, x + 150 * s, y - 20 * s + 5 * math.sin(t * 7), rot=-8, alpha=a)
     elif emo == "shrug":
         lay = text_layer("?", font(ANTON, int(110 * s) + 1), YEL, stroke=6, stroke_fill=NAVY)
         paste(img, lay, x + 130 * s, y - 20 * s + 8 * math.sin(t * 5), rot=12 * math.sin(t * 3), alpha=a)
@@ -95,10 +153,64 @@ def outfit(lay, kind, size):
     elif kind == "summer":     # beach days: straw hat
         d.ellipse((cx - 170 * s, top - 20 * s, cx + 170 * s, top + 30 * s), fill=(235, 200, 120), outline=(140, 100, 40), width=max(1, int(4 * s)))
         d.chord((cx - 95 * s, top - 95 * s, cx + 95 * s, top + 60 * s), 180, 360, fill=(240, 210, 130), outline=(140, 100, 40), width=max(1, int(4 * s)))
-        d.rectangle((cx - 92 * s, top - 12 * s, cx + 92 * s, top + 4 * s), fill=(40, 110, 200))
+        d.rectangle((cx - 92 * s, top - 12 * s, cx + 92 * s, top + 4 * s), fill=(210, 40, 50))
         return lay
     elif kind == "beanie":
-        d.chord((cx - 128 * s, top - 110 * s, cx + 128 * s, top + 70 * s), 180, 360, fill=(40, 110, 220), outline=(15, 40, 90), width=max(1, int(3 * s)))
-        d.rounded_rectangle((cx - 135 * s, top - 22 * s, cx + 135 * s, top + 22 * s), radius=int(14 * s), fill=(250, 200, 40), outline=(120, 90, 10), width=max(1, int(3 * s)))
-        r = 24 * s; d.ellipse((cx - r, top - 135 * s - r, cx + r, top - 135 * s + r), fill=(250, 200, 40))
+        # Berlin red knit with a white band + white pompom (was blue/yellow: read as a flag, Gabriel 20 Dec 2026)
+        d.chord((cx - 128 * s, top - 110 * s, cx + 128 * s, top + 70 * s), 180, 360, fill=(205, 35, 45), outline=(110, 15, 20), width=max(1, int(3 * s)))
+        for k in range(-3, 4): d.line((cx + k * 32 * s, top - 15 * s, cx + k * 26 * s, top - 85 * s + abs(k) * 12 * s), fill=(170, 25, 35), width=max(1, int(4 * s)))
+        d.rounded_rectangle((cx - 135 * s, top - 22 * s, cx + 135 * s, top + 22 * s), radius=int(14 * s), fill=(250, 250, 250), outline=(170, 170, 180), width=max(1, int(3 * s)))
+        r = 26 * s; d.ellipse((cx - r, top - 135 * s - r, cx + r, top - 135 * s + r), fill=(250, 250, 250), outline=(170, 170, 180), width=max(1, int(3 * s)))
+    elif kind == "toque":      # chef's hat
+        for k, dx in enumerate((-70, 0, 70)):
+            r = (62 if k == 1 else 52) * s
+            d.ellipse((cx + dx * s - r, top - 150 * s - r * (1.1 if k == 1 else 0.9), cx + dx * s + r, top - 150 * s + r), fill=(252, 252, 252), outline=(170, 170, 180), width=max(1, int(3 * s)))
+        d.rectangle((cx - 95 * s, top - 140 * s, cx + 95 * s, top + 4 * s), fill=(252, 252, 252))
+        d.line((cx - 95 * s, top - 140 * s, cx - 95 * s, top + 4 * s), fill=(170, 170, 180), width=max(1, int(3 * s)))
+        d.line((cx + 95 * s, top - 140 * s, cx + 95 * s, top + 4 * s), fill=(170, 170, 180), width=max(1, int(3 * s)))
+        d.rounded_rectangle((cx - 105 * s, top - 26 * s, cx + 105 * s, top + 20 * s), radius=int(10 * s), fill=(240, 240, 244), outline=(170, 170, 180), width=max(1, int(3 * s)))
+    elif kind == "hardhat":    # construction / closures
+        d.chord((cx - 118 * s, top - 95 * s, cx + 118 * s, top + 60 * s), 180, 360, fill=(250, 200, 30), outline=(130, 95, 0), width=max(1, int(3 * s)))
+        d.rounded_rectangle((cx - 20 * s, top - 100 * s, cx + 20 * s, top - 5 * s), radius=int(8 * s), fill=(255, 215, 70))
+        d.rounded_rectangle((cx - 150 * s, top - 14 * s, cx + 150 * s, top + 14 * s), radius=int(12 * s), fill=(250, 200, 30), outline=(130, 95, 0), width=max(1, int(3 * s)))
+    elif kind == "nightcap":   # floppy sleeping cap
+        d.polygon([(cx - 125 * s, top + 8 * s), (cx + 120 * s, top + 8 * s), (cx + 60 * s, top - 110 * s), (cx + 190 * s, top - 30 * s), (cx - 20 * s, top - 120 * s)], fill=(110, 130, 210), outline=(50, 60, 120))
+        for x, y in ((-60, -40), (20, -70), (90, -50), (150, -35)): d.ellipse((cx + x * s - 7 * s, top + y * s - 7 * s, cx + x * s + 7 * s, top + y * s + 7 * s), fill=(250, 250, 250))
+        d.rounded_rectangle((cx - 135 * s, top - 14 * s, cx + 135 * s, top + 26 * s), radius=int(18 * s), fill=(250, 250, 250), outline=(170, 170, 190), width=max(1, int(3 * s)))
+        r = 24 * s; d.ellipse((cx + 190 * s - r, top - 30 * s - r, cx + 190 * s + r, top - 30 * s + r), fill=(250, 250, 250), outline=(170, 170, 190))
+    elif kind == "tophat":
+        d.rectangle((cx - 72 * s, top - 160 * s, cx + 72 * s, top), fill=(25, 25, 30), outline=(5, 5, 8), width=max(1, int(3 * s)))
+        d.rectangle((cx - 72 * s, top - 40 * s, cx + 72 * s, top - 14 * s), fill=(210, 35, 45))
+        d.ellipse((cx - 125 * s, top - 14 * s, cx + 125 * s, top + 16 * s), fill=(25, 25, 30), outline=(5, 5, 8), width=max(1, int(3 * s)))
+    elif kind == "souwester":  # yellow rain hat
+        d.chord((cx - 110 * s, top - 95 * s, cx + 110 * s, top + 60 * s), 180, 360, fill=(250, 200, 40), outline=(150, 110, 10), width=max(1, int(3 * s)))
+        d.polygon([(cx - 165 * s, top + 30 * s), (cx - 120 * s, top - 15 * s), (cx + 120 * s, top - 15 * s), (cx + 165 * s, top + 30 * s), (cx + 120 * s, top + 10 * s), (cx - 120 * s, top + 10 * s)], fill=(250, 200, 40), outline=(150, 110, 10))
+    elif kind == "bucket":     # tourist bucket hat
+        d.polygon([(cx - 95 * s, top), (cx - 75 * s, top - 95 * s), (cx + 75 * s, top - 95 * s), (cx + 95 * s, top)], fill=(225, 205, 160), outline=(130, 110, 70))
+        d.rectangle((cx - 92 * s, top - 22 * s, cx + 92 * s, top - 6 * s), fill=(40, 150, 150))
+        d.polygon([(cx - 150 * s, top + 28 * s), (cx - 100 * s, top - 6 * s), (cx + 100 * s, top - 6 * s), (cx + 150 * s, top + 28 * s)], fill=(215, 195, 150), outline=(130, 110, 70))
+    elif kind == "fedora":     # detective hat
+        d.polygon([(cx - 85 * s, top), (cx - 70 * s, top - 95 * s), (cx, top - 75 * s), (cx + 70 * s, top - 95 * s), (cx + 85 * s, top)], fill=(120, 85, 50), outline=(60, 40, 20))
+        d.rectangle((cx - 84 * s, top - 26 * s, cx + 84 * s, top - 6 * s), fill=(45, 30, 20))
+        d.ellipse((cx - 150 * s, top - 18 * s, cx + 150 * s, top + 22 * s), fill=(120, 85, 50), outline=(60, 40, 20), width=max(1, int(3 * s)))
+    elif kind == "crown":      # "#1" / best of
+        pts = [(cx - 95 * s, top + 10 * s), (cx - 105 * s, top - 90 * s), (cx - 50 * s, top - 40 * s), (cx, top - 110 * s), (cx + 50 * s, top - 40 * s), (cx + 105 * s, top - 90 * s), (cx + 95 * s, top + 10 * s)]
+        d.polygon(pts, fill=(250, 200, 40), outline=(150, 100, 0))
+        for x in (-105, 0, 105): r = 12 * s; d.ellipse((cx + x * s - r, top - (90 if x else 110) * s - r, cx + x * s + r, top - (90 if x else 110) * s + r), fill=(250, 200, 40), outline=(150, 100, 0))
+        for x in (-50, 0, 50): r = 11 * s; d.ellipse((cx + x * s - r, top - 18 * s - r, cx + x * s + r, top - 18 * s + r), fill=(220, 40, 50))
+    elif kind == "headphones": # commute / music
+        d.arc((cx - 135 * s, top - 70 * s, cx + 135 * s, top + 170 * s), 190, 350, fill=(30, 30, 36), width=int(16 * s))
+        for side in (-1, 1):
+            x = cx + side * 132 * s
+            d.rounded_rectangle((x - 24 * s, top + 40 * s, x + 24 * s, top + 120 * s), radius=int(16 * s), fill=(30, 30, 36), outline=(255, 70, 170), width=max(1, int(4 * s)))
+    elif kind == "party":      # New Year cone hat, tilted, with stripes + pompom
+        base_l, base_r, tip = (cx - 70 * s, top + 10 * s), (cx + 80 * s, top + 4 * s), (cx + 40 * s, top - 170 * s)
+        d.polygon([base_l, base_r, tip], fill=(140, 60, 220), outline=(60, 20, 110))
+        for u in (0.3, 0.6):
+            a = (base_l[0] + (tip[0] - base_l[0]) * u, base_l[1] + (tip[1] - base_l[1]) * u)
+            b = (base_r[0] + (tip[0] - base_r[0]) * u, base_r[1] + (tip[1] - base_r[1]) * u)
+            d.line((a, b), fill=(250, 200, 40), width=int(12 * s))
+        for k in range(5):
+            r = 10 * s; px, py = tip[0] + 18 * s * math.cos(k * 1.26), tip[1] + 18 * s * math.sin(k * 1.26)
+            d.ellipse((px - r, py - r, px + r, py + r), fill=(255, 90, 170))
     return lay

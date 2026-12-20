@@ -271,6 +271,27 @@ class Mascot:
         if c in cls.COVERS: return c
         import zlib
         return cls.ORDER[zlib.crc32(story.get("slug", "x").encode()) % len(cls.ORDER)]
+    HATS = ("santa", "beanie", "summer", "toque", "party", "hardhat", "nightcap", "tophat", "souwester", "bucket", "fedora", "crown", "headphones", "none")
+    OWN_HAT = {"chef": "toque", "puffer": "beanie", "tourist": "bucket", "rain": "souwester", "hiviz": "hardhat", "pyjamas": "nightcap",
+               "detective": "fedora", "fancy": "tophat", "lake": "summer"}      # hat that comes with an outfit (outside the Santa season)
+    def outfit(self, sc):
+        """(clothes, hat) for a scene. Story/scene "outfit" = clothes (indian, party, chef, office, puffer, football)
+        or a hat name (old stories); "hat" = santa · beanie · summer · toque · party · none.
+        1-26 Dec the Santa hat stays on whatever the clothes, unless "hat" is set explicitly (Gabriel, 8 Dec 2026)."""
+        o = sc.get("outfit", self.story.get("outfit")); hat = sc.get("hat", self.story.get("hat"))
+        from .mascot import WEAR
+        if o in self.HATS and o not in WEAR: hat, o = (hat or o), None
+        if o == "nye": o, hat = "party", (hat or "party")
+        if hat is None:
+            import datetime
+            try: dd = datetime.date.fromisoformat(self.story.get("date", "")[:10])
+            except Exception: dd = datetime.date.today()
+            hat = "santa" if (dd.month == 12 and dd.day <= 26) else self.OWN_HAT.get(o)
+        return o, (None if hat == "none" else hat)
+    def outfit_extra(self, sc):
+        """per-reel outfit colour + the thing Bärli holds (story or scene "outfit_colour", "prop")"""
+        col = sc.get("outfit_colour", self.story.get("outfit_colour"))
+        return (tuple(col) if col else None), sc.get("prop", self.story.get("prop"))
     EMO = {"surprised": "shock", "celebrate": "happy", "excited": "star", "worried": "worried"}
     def draw(self, img, t):
         la, ra, br, lx, ly = self.pose(t)
@@ -286,6 +307,8 @@ class Mascot:
         if emo == "worried": eyes, sweat, smile, br = "normal", 1.0, -1, min(br, -0.7)
         if emo == "angry": eyes, smile, br = "normal", -1, -1.0
         if emo == "shock": br = max(br, 1.0)
+        if emo in ("grumpy", "smug", "sleepy", "dizzy", "cold"): br = 0.0 if emo != "grumpy" else -0.9
+        if emo == "grumpy": smile = -0.4
         # signature sign-off: on the branded ending Panot always winks and salutes (same gesture every reel)
         if k == len(self.starts) - 1 and sc["visual"]["type"] == "cta":
             fa = sc["visual"].get("follow_at", max(1.6, (self.ends[k] - self.starts[k]) - 1.8))
@@ -298,11 +321,15 @@ class Mascot:
         # entrance pop + jumps
         squash = 0.9 * math.exp(-lt * 6) * math.cos(lt * 18) + 0.4 * m * math.sin(t * 9)
         jump = 0.0
-        if emo in ("happy", "star", "euro", "heart", "shock") or sc.get("jump"):
+        if emo in ("happy", "star", "euro", "heart", "shock", "party", "yum", "aww") or sc.get("jump"):
             if lt < 0.5: jump = math.sin(math.pi * lt / 0.5)
         bounce = abs(math.sin(t * 7)) * 22 * m
         rot = 5 * math.sin(t * 1.7) + 5 * m * math.sin(t * 8.5)
         if emo == "worried": rot += 3 * math.sin(t * 25) * (lt < 0.6)
+        if emo == "cold": rot += 2.5 * math.sin(t * 45)                  # shivering
+        if emo == "dizzy": rot += 9 * math.sin(t * 3.5)                   # wobbling
+        if emo == "party": bounce += 26 * abs(math.sin(t * 8.5))          # dancing on the beat
+        if emo == "shy": rot += 6
         AUTO = ["shake", "hop", "dance", "spin", "peek", "slide", "bounce", "hop", "dance", "spin"]
         move = sc.get("move") or AUTO[k % len(AUTO)]
         # travel around the screen: each scene has its own spot, Panot hops there
@@ -325,15 +352,10 @@ class Mascot:
         xpos = prev + (cur - prev) * u
         rot += 14 * hop * (1 if cur < prev else -1)
         sway = 14 * math.sin(t * 0.9)
-        lay = draw_panot(size, mouth=m, blink=self.blink(t) if eyes == "normal" or eyes == "shock" else 0, arms=(la, ra), look=(lx, ly),
-                         brows=br, squash=squash, smile=smile, eyes=eyes, sweat=sweat, t=t)
-        ok = self.story.get("outfit")
-        if ok is None:
-            import datetime
-            try: dd = datetime.date.fromisoformat(self.story.get("date", "")[:10])
-            except Exception: dd = datetime.date.today()
-            ok = "santa" if (dd.month == 12 and dd.day <= 26) else None
-        lay = emofx.outfit(lay, ok, size)
+        wear, hat = self.outfit(sc); wcol, prop = self.outfit_extra(sc)
+        lay = draw_panot(size, mouth=m, blink=self.blink(t) if eyes in ("normal", "shock", "shy", "aww") else 0, arms=(la, ra), look=(lx, ly),
+                         brows=br, squash=squash, smile=smile, eyes=eyes, sweat=sweat, t=t, wear=wear, wear_col=wcol, prop=prop)
+        lay = emofx.outfit(lay, hat, size)
         ent = prog(lt, 0.0, 0.6)
         if move == "spin": rot += 360 * ease_out(ent) * (lt < 0.6)
         if move == "slide": xpos = (-260 if cur < 540 else 1340) + (cur - (-260 if cur < 540 else 1340)) * ease_out(prog(lt, 0, 0.45)); hop = 0
