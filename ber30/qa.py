@@ -159,7 +159,7 @@ def check(story_path):
         Wn.append(f"{len(sc)} scenes: reels with 8+ scenes broke out 0-12% of the time vs ~40% at 6-7. Merge or cut scenes")
     # round 15 (87 reels): hooks whose first sentence names the season (Christmas, New Year's Eve, Silvester) held 40% vs 47.5% and broke
     # out 25% vs 46%: every account posts the season, so the word reads as "seen it". Lead with the concrete thing, the date comes second.
-    if re.search(r"(?i)christmas|new year|silvester|weihnacht|xmas", first):
+    if re.search(r"(?i)christmas|new year|silvester|weihnacht|xmas", first) and not re.search(__import__("ber30.hooks", fromlist=["NIGHT"]).NIGHT, first):
         Wn.append(f"hook's first sentence names the season ('{first}'): seasonal openers held 40% vs 47.5% and broke out 25% vs 46%. "
                   "Lead with the concrete thing (\"Berlin's shops close for four days.\"), put Christmas / New Year in sentence two")
     if re.search(r"(?i)christmas market|weihnachtsmarkt", say0):

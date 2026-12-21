@@ -15,7 +15,12 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
    posting notes in caption.txt; the QA wants Part 1 to say what Part 2 brings. **Follows** (Metricool, 11-19 Dec): resident-secret days
    7-8 new followers per 1,000 views, food and sight days 2-3: reach comes from food/TvL, followers from LOCALS DON'T TELL YOU.
    **Check `ber30/facts.py` first** (out-of-date "facts": the free Museumssonntag ended in Dec 2024; ideas + QA warn) and add every trap you find.
-   **Don't stack one topic**: 5 NYE-party reels in 5 days compete with each other; max 1 per day, the rest as Trial reels.
+   **Nightlife is the new #1 (21 Dec, rounds 399-418)**: NYE club reels broke out 4 of 5: 82-hour party 11,211 views + 384 shares
+   (3.4% sends, the record by far), free re-entry 4,469 (83 shares), Tresor 2,018, Renate 1,304; followers +77 that day (the best day ever).
+   Formula: ONE named club + hours / door / re-entry facts + "who are you taking?". Ravers send to their crew: sends beat saves 4:1.
+   **Stack topics, not angles**: 3 NYE reels on 20 Dec all broke out, but the second "60 hours" reel in a row (Kater after Renate,
+   21 Dec) got 349. Same topic on one day is fine; the same angle/number twice is not. `ideas` scores club hooks at 80%; the season
+   word in a club hook costs little (the party IS the season), elsewhere the season-first warning stays.
 2. **Hook**: a statement, never a question or a count; the named thing (place, dish, object) in sentence 1; the season not in sentence 1;
    a twist ("isn't", "same", "still", "zero"). Run `python -m ber30.hooks "..."` on 3 drafts, keep the best (aim >= 61).
 3. **Hook picture**: the named thing, recognisable in one second, and BRIGHT (dark covers held ~45% vs ~59%; the build lifts dark
@@ -30,8 +35,8 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
 7. **QA >= 90** (90+ broke out 79%, below that ~30%). Fix every hook warning first. Since the v4 look the 3-s hold is the whole game:
    hold >= 45% broke out 10 of 11, below 45% 1 of 4. Length (24-38 s) and scene pacing made no difference (rounds 99-130, 20 Dec).
 8. **Volume**: views per reel stayed ~600-900 whether 1 or 7 reels went out that day, so 2-3 good reels a day = 2-3x the breakouts.
-9. **Second chances**: a reel with >= 55% 3-s hold but < 700 views was unlucky: repost it as a Trial reel. Views lock in within
-   ~48 h (36 reels grew 0.4% from 19 to 20 Dec), so a flop won't recover on its own; a remake with the same weak hook flops again
+9. **Second chances**: a reel with >= 55% 3-s hold but < 700 views was unlucky: repost it as a Trial reel. A flop locks in within
+   ~48 h (+0.4%/day) and won't recover on its own, but breakouts keep growing 2-3%/day (Indian Part 2 2,463 → 2,632 in 2 days); a remake with the same weak hook flops again
    (lights second chance: 180 views, 39% hold).
 10. **Every week**: `python -m ber30.insights rows.json` on fresh Metricool data, then update this list.
 

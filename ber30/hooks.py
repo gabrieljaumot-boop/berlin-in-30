@@ -11,6 +11,8 @@ growth analysis, see CLAUDE.md). The score is a guide for choosing between hook 
 import json, re, sys
 
 SEASON = r"(?i)christmas|new year|silvester|weihnacht|xmas|advent"
+# round 400 (21 Dec 2026): NYE club reels broke out 4 of 5 (82 h party 11.2k views, 384 shares) even with the season in sentence 1
+NIGHT = r"(?i)\b(club|clubs|party|parties|rave|techno|klubnacht|dj|dance floor|berghain|tresor|kater|renate)\b"
 
 
 def first_sentence(say):
@@ -31,7 +33,9 @@ def rate(say):
         else: add(-18, "audience question: broke out 19% (n=16), held 43%. Say the surprising fact instead")
     if re.match(r"(?i)^(berlin's\s+)?(the\s+)?(top\s+)?(two|three|four|five|six|seven|eight|nine|ten|\d+)\s+", first):
         add(-18, "count first: broke out 14% (n=7), held 39%. Lead with the single best item")
-    if re.search(SEASON, first):
+    if re.search(SEASON, first) and re.search(NIGHT, first):
+        add(-3, "season in sentence 1, but the party IS the season: NYE club hooks broke out 2 of 3 (65% / 61% hold). Lead with the venue or the hours")
+    elif re.search(SEASON, first):
         add(-12, "season in sentence 1: held 40% vs 47.5%, broke out 25% vs 46%. Put Christmas / New Year in sentence 2")
     if re.search(r"(?i)\b(is|are|isn't|aren't|costs?|pays?|runs?|lasts?|banned|closes?|shut)\b", first) and not first.endswith("?"):
         add(5, "plain statement of fact")

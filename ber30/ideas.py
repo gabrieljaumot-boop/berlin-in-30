@@ -17,6 +17,8 @@ from .common import ROOT
 SERIES_RATE = {"FREE BERLIN": 83, "TOURIST VS LOCAL": 62, "BEST OF BERLIN": 75, "WTF GERMANY": 38, "BUREAUCRACY HACKS": 33,
                "ONE STOP AWAY": 33, "LOCALS DON'T TELL YOU": 25, "SURVIVAL GERMAN": 20, "RENT WATCH": 0}
 TOPIC_RATE = {"plans": 62, "money": 48, "city": 38, "wtf": 33, "news": 33, "transport": 27, "rules": 25, "housing": 20}
+# round 400 (21 Dec 2026): Berlin nightlife (named club + hours / door / re-entry) broke out 4 of 5, sends up to 3.4%
+NIGHT_RATE = 80
 FOLLOWS = {"LOCALS DON'T TELL YOU"}       # weaker reach but 7-8 follows per 1,000 views (vs ~2 for tourist sights)
 
 
@@ -50,6 +52,8 @@ def check(hook, series="", topic="", today=None):
     hs, notes = hooks.rate(hook)
     ser = series.upper().strip(); top = topic.lower().strip()
     rate = SERIES_RATE.get(ser, TOPIC_RATE.get(top, 35))
+    night = bool(re.search(hooks.NIGHT, hook))
+    if night: rate = max(rate, NIGHT_RATE)
     # topic decides most (round 9), the hook adds or takes away
     score = round(0.6 * rate + 0.4 * hs)
     rec = recent_names(today=today)
@@ -61,7 +65,8 @@ def check(hook, series="", topic="", today=None):
     for msg, when in facts.traps(hook): fix.append("FACT TRAP: " + msg)
     tier = "A" if score >= 60 else "B" if score >= 48 else "C"
     extra = " (but the best follows)" if ser in FOLLOWS else ""
-    return dict(tier=tier, score=score, hook=hs, track=f"{ser or top or 'no series/topic'}: {rate}% broke out{extra}", fix=fix)
+    label = "nightlife (named club)" if night else (ser or top or "no series/topic")
+    return dict(tier=tier, score=score, hook=hs, track=f"{label}: {rate}% broke out{extra}", fix=fix)
 
 
 def main(argv):
