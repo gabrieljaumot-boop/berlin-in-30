@@ -1,0 +1,173 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "currywurst",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 1223,
+ "outfit": "chef",
+ "prop": "currywurst",
+ "send_to": "the friend visiting Berlin who wants 'real' currywurst",
+ "teaser": {
+  "text": "WAIT FOR THE ORDER TIP",
+  "from": 1,
+  "to": 1
+ },
+ "german": [
+  "Konnopke",
+  "Kantstraße",
+  "Mehringdamm",
+  "ohne Darm",
+  "Prenzlauer Berg"
+ ],
+ "pinned_comment": "Our pick, not an official ranking. Herta Heuwer first sold currywurst on 4 September 1949 at her stand on Kantstraße, corner Kaiser-Friedrich-Straße (Charlottenburg; there's a plaque). Max Konnopke sold sausages from 1930 and served East Berlin's first currywurst in 1960 under the U-Bahn arches at Eberswalder Straße, ohne Darm (no skin). The family still runs it, 4th generation. Curry 36 opened on Mehringdamm in January 1981 and now has 4 Berlin stands. Mit oder ohne Darm?",
+ "story_poll": {
+  "q": "Currywurst: mit or ohne Darm?",
+  "a": "Mit Darm",
+  "b": "Ohne Darm"
+ },
+ "caption": {
+  "text": "Berlin's best currywurst isn't in Kreuzberg. It's under the U-Bahn 🌭🚇\nBest currywurst in Berlin: Konnopke's vs Curry 36 🔥\n\n📜 1949: Herta Heuwer invents currywurst on Kantstraße, West Berlin\n🚇 1960: Konnopke's serves East Berlin's first, under the U2 at Eberswalder Straße\n👨‍👩‍👧 Still the Konnopke family, 4th generation 🧡\n🌶️ Order it the East Berlin way: ohne Darm (no skin)\n\n🥈 Team Kreuzberg: Curry 36 @curry36, Mehringdamm, since 1981 🍟\n\n👯 Who are you taking on a currywurst crawl?\n\n🐻 Follow @berlinin30 for Berlin's best food.",
+  "hashtags": [
+   "Berlin",
+   "Currywurst",
+   "BerlinFood",
+   "PrenzlauerBerg",
+   "BerlinTips"
+  ],
+  "alt_text": "Animated Berlin bear in a chef outfit holding a currywurst shows Konnopke's Imbiss under the U2 viaduct at Eberswalder Straße, which served East Berlin's first currywurst in 1960, the plaque for Herta Heuwer who invented currywurst in 1949, and Curry 36 on Mehringdamm."
+ },
+ "sources": [
+  {
+   "name": "tip Berlin – Die beste Currywurst in Berlin (Herta Heuwer 1949, Konnopke under the U-Bahn, Curry 36)",
+   "url": "https://www.tip-berlin.de/essen-trinken/restaurants/currywurst-berlin-beste/"
+  },
+  {
+   "name": "Berliner Kurier – 95 Jahre Konnopke's (1930, first currywurst in East Berlin 1960, ohne Darm, 4th generation)",
+   "url": "https://www.berliner-kurier.de/berlin/95-jahre-konnopkes-hier-schreibt-berlin-wurst-geschichte-li.2360274"
+  },
+  {
+   "name": "tip Berlin – Curry 36 feiert 45 Jahre (since 1981, 4 stands)",
+   "url": "https://www.tip-berlin.de/essen-trinken/curry-36-feiert-geburtstag-45-jahre-currywurst-in-berlin/"
+  },
+  {
+   "name": "visitBerlin – Konnopke",
+   "url": "https://www.visitberlin.de/de/konnopke"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's best currywurst isn't in Kreuzberg. It's under the U-Bahn.",
+   "show": "Berlin's best currywurst isn't in Kreuzberg. It's under the U-Bahn.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BEST OF BERLIN",
+    "lines": [
+     "BEST",
+     "CURRYWURST?"
+    ],
+    "hot": [
+     "CURRYWURST?",
+     "U-BAHN"
+    ],
+    "lines2": [
+     "UNDER THE",
+     "U-BAHN"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:Konnopke's Imbiß in Berlin.jpg",
+   "cut": {
+    "photo": "File:Currywurst bei Konnopke.jpg"
+   }
+  },
+  {
+   "say": "It was invented in West Berlin in nineteen forty-nine. East Berlin's first? Konnopke's, in nineteen sixty.",
+   "show": "It was invented in West Berlin in 1949. East Berlin's first? Konnopke's, in 1960.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "West Berlin",
+     "place": "Herta Heuwer · Kantstraße",
+     "price": "1949"
+    },
+    "bottom": {
+     "label": "East Berlin",
+     "place": "Konnopke's · under the U2",
+     "price": "1960"
+    }
+   },
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Gedenktafel Kantstr 101 Herta Heuwer.JPG",
+   "photo2": "File:Konnopke Imbiss 2014 2.jpg"
+  },
+  {
+   "say": "Order it the East Berlin way: ohne Darm. No skin.",
+   "show": "Order it the East Berlin way: ohne Darm. No skin.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ORDER TIP",
+    "title": "OHNE DARM",
+    "sub": "= without the skin"
+   },
+   "pose": "explain",
+   "emotion": "yum",
+   "move": "bounce",
+   "photo": "File:Currywurst at Konnopke's Imbiß.jpg"
+  },
+  {
+   "say": "Still the same family since nineteen thirty. The fourth generation is behind the counter.",
+   "show": "Still the same family since 1930. The fourth generation is behind the counter.",
+   "visual": {
+    "type": "number",
+    "label": "KONNOPKE'S",
+    "value": "4TH",
+    "sub": "generation · family since 1930"
+   },
+   "pose": "neutral",
+   "emotion": "aww",
+   "move": "bounce",
+   "photo": "File:Konnopke.jpg",
+   "photo_b": "File:Konnopke - panoramio.jpg"
+  },
+  {
+   "say": "Team Kreuzberg? Curry 36 on Mehringdamm, frying since nineteen eighty-one.",
+   "show": "Team Kreuzberg? Curry 36 on Mehringdamm, frying since 1981.",
+   "visual": {
+    "type": "headline",
+    "kicker": "#2 · KREUZBERG",
+    "title": "CURRY 36",
+    "sub": "Mehringdamm 36 · since 1981"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:Berlin-Kreuzberg Curry 36.jpg",
+   "photo_b": "File:Currywurst von Curry 36.jpg"
+  },
+  {
+   "say": "Under the U-Bahn, or Mehringdamm? Follow for Berlin's best food!",
+   "show": "Under the U-Bahn, or Mehringdamm? Follow for Berlin's best food!",
+   "visual": {
+    "type": "cta",
+    "line1": "UNDER THE U-BAHN,",
+    "line2": "OR MEHRINGDAMM?",
+    "verdict": "GO OHNE DARM"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "yum"
+   },
+   "photo": "File:Konnopke's Imbiß in Berlin.jpg"
+  }
+ ]
+}
