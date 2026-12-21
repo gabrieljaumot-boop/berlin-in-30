@@ -23,7 +23,7 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
 4. **Body**: 6-7 scenes, ~80 words, scene 2 = the comparison (`split` / `versus`) or the new fact, a second still (`photo_b`) on any
    scene over 3.6 s (`python -m ber30.photos suggest story.json` lists library candidates), no quiz unless the answer is a real shock.
 5. **End**: verdict stamp, follow pill with a reason, question that loops back into the hook.
-6. **Packaging**: "Berlin" + topic in caption line 1, the search phrase in line 2, venues' verified @handles, max 5 hashtags,
+6. **Packaging**: **Lots of emojis in every caption (Gabriel, 21 Dec 2026: "always put lots of emojis")**: 1-2 on caption lines 1-2, one leading emoji on every fact line/bullet (🕙 time, 🎧 lineup, 💶/💳 money, 🔞 age, 🎟️ tickets, 📍 place, 👯 who-with, 🐻 follow line); never in on-screen text. "Berlin" + topic in caption line 1, the search phrase in line 2, venues' verified @handles, max 5 hashtags,
    carousel delivered with the reel, hook pose different from the last reel, Bärli dressed for the topic (`outfit` / `prop`; QA suggests one).
    A "who with" line on plans (friends / visitors / "who are you taking?"): sends 1.0% vs 0.4%. caption.txt lists the tagged venues as
    **collab invites** (Instagram: Tag people → Invite collaborator): an accepted invite shows the reel to the venue's followers too.
