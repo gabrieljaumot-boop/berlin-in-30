@@ -9,7 +9,7 @@
  "prop": "sparkler",
  "send_to": "the friend who wants to party but also wants a normal New Year's Day",
  "teaser": {
-  "text": "WAIT FOR THE PIANO PART",
+  "text": "WAIT FOR THE HOURS",
   "from": 1,
   "to": 1
  },
@@ -52,8 +52,8 @@
  ],
  "scenes": [
   {
-   "say": "This Berlin club hides an old swimming pool. It belonged to a piano factory.",
-   "show": "This Berlin club hides an old swimming pool. It belonged to a piano factory.",
+   "say": "This Berlin club hides a swimming pool. From a piano factory.",
+   "show": "This Berlin club hides a swimming pool. From a piano factory.",
    "visual": {
     "type": "hook",
     "sticker": "BERLIN NYE",
@@ -76,58 +76,58 @@
    "jump": true,
    "photo": "File:Aufbau-Verlag-Haus.Moritzplatz.Berlin.JPG",
    "cut": {
-    "photo": "File:Bechstein-Flügel in der Brenzkirche Stuttgart 01.jpg"
+    "photo": "File:C. Bechstein Poster, about 1920 edit.jpg"
    }
   },
   {
-   "say": "It's Prince Charles, at Moritzplatz. The building was the Bechstein piano factory, and the pool was for its workers.",
-   "show": "It's Prince Charles, at Moritzplatz. The building was the Bechstein piano factory, and the pool was for its workers.",
+   "say": "It's Prince Charles, at Moritzplatz. Then: the Bechstein piano factory's staff pool. Now: a club.",
+   "show": "It's Prince Charles, at Moritzplatz. Then: the Bechstein piano factory's staff pool. Now: a club.",
    "visual": {
-    "type": "headline",
-    "kicker": "PRINCE CHARLES · KREUZBERG",
-    "title": "THE WORKERS' POOL",
-    "sub": "Old Bechstein piano factory"
+    "type": "split",
+    "top": {
+     "label": "Then",
+     "place": "Bechstein piano factory",
+     "price": "STAFF POOL"
+    },
+    "bottom": {
+     "label": "Now",
+     "place": "Prince Charles",
+     "price": "CLUB"
+    }
    },
-   "pose": "explain",
    "emotion": "aww",
    "move": "slide",
-   "photo": "File:C. Bechstein Poster, about 1920 edit.jpg",
-   "photo_b": "File:Bechstein 576 Grand piano (Franz Liszt) - Wooden frame.jpg"
+   "photo": "File:Bechstein 576 Grand piano (Franz Liszt) - Wooden frame.jpg",
+   "photo2": "File:Aufbau Haus am Moritzplatz.JPG"
   },
   {
    "say": "Most big New Year parties here run sixty hours. This one: ten pm to nine am.",
    "show": "Most big New Year parties here run 60 hours. This one: 10 pm to 9 am.",
    "visual": {
-    "type": "split",
-    "top": {
-     "label": "Most big parties",
-     "place": "Thu → Sun",
-     "price": "60 H"
-    },
-    "bottom": {
-     "label": "Prince Charles",
-     "place": "31 Dec 22:00 → 09:00",
-     "price": "11 H"
-    }
+    "type": "number",
+    "label": "PRINCE CHARLES · NYE",
+    "value": "11 H",
+    "sub": "Thu 31 Dec 22:00 → Fri 1 Jan 09:00"
    },
+   "pose": "explain",
    "emotion": "smug",
    "move": "bounce",
-   "photo": "File:Rave is King - Flickr - kadluba.jpg",
-   "photo2": "File:Aufbau Haus am Moritzplatz.JPG"
+   "photo": "File:Berlin, Kreuzberg, Prinzenstrasse 85, Aufbau-Haus.jpg",
+   "photo_b": "File:Bechstein-Flügel in der Brenzkirche Stuttgart 01.jpg"
   },
   {
    "say": "House all night: Prosumer, Rosa Red, Black Loops, and more.",
    "show": "House all night: Prosumer, Rosa Red, Black Loops, and more.",
    "visual": {
-    "type": "number",
-    "label": "PRINCE CHARLES · NYE",
-    "value": "HOUSE",
+    "type": "headline",
+    "kicker": "PRINCE CHARLES · LINEUP",
+    "title": "HOUSE ALL NIGHT",
     "sub": "Prosumer · Rosa Red · Black Loops · Thabo"
    },
    "pose": "celebrate",
    "emotion": "party",
    "move": "dance",
-   "photo": "File:Bechstein-Flügel in der Brenzkirche Stuttgart 02.jpg"
+   "photo": "File:Bechstein 576 Grand piano (Franz Liszt) - Klavier.jpg"
   },
   {
    "say": "Twenty-one plus, and a ticket doesn't guarantee entry.",
@@ -142,7 +142,7 @@
    "emotion": "cool",
    "move": "bounce",
    "prop": "ticket",
-   "photo": "File:Berlin, Kreuzberg, Prinzenstrasse 85, Aufbau-Haus.jpg"
+   "photo": "File:Bechstein 576 Grand piano (Franz Liszt) - Detail.jpg"
   },
   {
    "say": "Sixty hours, or one night by the pool? Follow for Berlin's best plans!",

@@ -25,7 +25,7 @@
   "b": "One night is plenty"
  },
  "caption": {
-  "text": "This Berlin club on the Spree won't close for 60 hours this New Year 🪩\nNew Year's Eve parties in Berlin: Kater, the old Kater Blau.\n\nNYE 2026/27 at Kater (Resident Advisor + katerclub.de):\n• Thu 31 Dec 22:00 → Sun 3 Jan 10:00 (60 h)\n• 40+ DJs on 4 floors: Hopper, Acid Bogen, Extra, Extra Extra\n• Britta Arnold, Esther Silex, Kid Simius, Alex Neri, Rosa Red…\n• 18+, a €5 re-entry fee may apply\n\nBuilt where Bar 25 stood, the riverside club that opened in 2003.\n\nWho are you taking for the full 60 hours?\n\nFollow @berlinin30 for Berlin's best plans.",
+  "text": "This Berlin club on the Spree won't close for 60 hours this New Year 🪩\nNew Year's Eve parties in Berlin: Kater, the old Kater Blau.\n\nNYE 2026/27 at Kater @kater.berlin (Resident Advisor + katerclub.de):\n• Thu 31 Dec 22:00 → Sun 3 Jan 10:00 (60 h)\n• 40+ DJs on 4 floors: Hopper, Acid Bogen, Extra, Extra Extra\n• Britta Arnold @brittaarnold25, Esther Silex @esthersilex, Kid Simius, Alex Neri, Rosa Red…\n• 18+, a €5 re-entry fee may apply\n\nBuilt where Bar 25 stood, the riverside club that opened in 2003.\n\nWho are you taking for the full 60 hours?\n\nFollow @berlinin30 for Berlin's best plans.",
   "hashtags": [
    "Berlin",
    "BerlinNightlife",
@@ -83,8 +83,8 @@
    }
   },
   {
-   "say": "Most parties: one night. Kater: Thursday, thirty-first, ten pm, to Sunday morning.",
-   "show": "Most parties: one night. Kater: Thursday 31st, 10 pm, to Sunday morning.",
+   "say": "Most parties: one night. Kater: Thursday the thirty-first, ten pm, to Sunday the third.",
+   "show": "Most parties: one night. Kater: Thursday 31st, 10 pm, to Sunday 3rd.",
    "visual": {
     "type": "split",
     "top": {
@@ -134,8 +134,8 @@
    "photo_b": "File:Kater Blau Berlin Photoautomat.jpg"
   },
   {
-   "say": "Eighteen plus. Popping out for air? Re-entry can cost five euros.",
-   "show": "18+. Popping out for air? Re-entry can cost €5.",
+   "say": "Eighteen plus. Re-entry can cost five euros.",
+   "show": "18+. Re-entry can cost €5.",
    "visual": {
     "type": "headline",
     "kicker": "KATER · DOOR RULES",
