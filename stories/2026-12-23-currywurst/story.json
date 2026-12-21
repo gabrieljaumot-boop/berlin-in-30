@@ -99,7 +99,8 @@
      "label": "East Berlin",
      "place": "Konnopke's · under the U2",
      "price": "1960"
-    }
+    },
+    "strike_at": 99
    },
    "emotion": "think",
    "move": "slide",
@@ -136,7 +137,7 @@
    "photo_b": "File:Konnopke - panoramio.jpg"
   },
   {
-   "say": "Team Kreuzberg? Curry thirty-six on Mehringdamm, frying since nineteen eighty-one.",
+   "say": "Team Kreuzberg? Curry 36 on Mehringdamm, frying since nineteen eighty-one.",
    "show": "Team Kreuzberg? Curry 36 on Mehringdamm, frying since 1981.",
    "visual": {
     "type": "headline",
