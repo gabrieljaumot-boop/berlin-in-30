@@ -175,6 +175,7 @@ Other formats: WTF GERMANY, ONE STOP AWAY (day trips by S-Bahn/RE: Potsdam, Spre
 Adventskalender, shops closing on 24 Dec, Silvester (firework rules, where to watch), Berliner Pfannkuchen at New Year. Verify dates/hours every time.
 
 ## Engagement playbook
+- **Lots of emojis in every caption (Gabriel, 21 Dec 2026: "always put lots of emojis")**: 1-2 on caption lines 1-2, one leading emoji on every fact line/bullet (🕙 time, 🎧 lineup, 💶/💳 money, 🔞 age, 🎟️ tickets, 📍 place, 👯 who-with, 🐻 follow line); never in on-screen text.
 - **Sends first**: fill `"send_to"` before writing. Never ask for sends on screen.
 - **Saves**: practical facts (dates, prices, addresses, free days) → on `plans`/`money` reels the SAVE IT tile appears.
 - `"pinned_comment"` (bonus fact / maths + question), `"story_poll"` {q, a, b}, companion carousel for plans/money/rules (post it the next day).
