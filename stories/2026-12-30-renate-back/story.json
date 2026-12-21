@@ -9,23 +9,23 @@
  "prop": "sparkler",
  "send_to": "the friend who still thinks Renate closed",
  "teaser": {
-  "text": "WAIT FOR THE HOUSE PARTY",
+  "text": "WAIT FOR THE DOOR RULES",
   "from": 1,
   "to": 3
  },
  "german": [
   "Renate",
   "Friedrichshain",
-  "Prinzenstraße"
+  "Alt-Stralau"
  ],
- "pinned_comment": "Renate expected to close for good at the end of 2025 (rent more than doubled, lease ending). Days before, it got a new lease (reported as 10 years) and reopened in 2026 after a refurb. NYE 2026/27 (Resident Advisor, checked 20 Dec): Renate 60h, Thu 31 Dec 22:00 to Sun 3 Jan 10:00, with Skee Mask, ferrari rot, Running Hot, CEM and many more; cashless, card only. Prince Charles x Coco Boule (Home Again x KOFFÄIN): house in the former staff swimming pool of the Bechstein piano factory (Aufbau-Haus, Prinzenstraße 85F), 31 Dec 22:00 to 09:00, 21+. Where are you dancing?",
+ "pinned_comment": "Renate expected to close for good at the end of 2025 (rent more than doubled, lease ending). Days before, it got a new lease (reported as 10 years) and reopened in 2026 after a refurb. NYE 2026/27 (renate.cc + Resident Advisor, checked 21 Dec): 60 hours, Thu 31 Dec 22:00 to Sun 3 Jan 10:00, around 70 names incl. Skee Mask, Rachel Noon, Mattias El Mansouri, CEM and ferrari rot, plus showcases (Drift Kyiv, Daycare, casadephunk...). You get a stamp/wristband to come back in, it's fully cashless (card only), 21+ with ID, no photos inside. Tickets via RA; a ticket doesn't guarantee entry (refunded if you're turned away). How many of the 60 hours are you doing?",
  "story_poll": {
   "q": "Renate for NYE?",
   "a": "60 hours, let's go",
-  "b": "House at Prince Charles"
+  "b": "One night is enough"
  },
  "caption": {
-  "text": "Berlin's Renate was supposed to close forever. Now it's throwing a 60-hour New Year party 🪩\nNew Year's Eve parties in Berlin: Renate is back.\n\nRenate expected to close at the end of 2025. Days before, it got a new lease and reopened in 2026.\n\nNYE 2026/27 (Resident Advisor):\n• Renate @renate.berlin: Thu 31 Dec 22:00 → Sun 3 Jan 10:00 (60 h), with Skee Mask, ferrari rot, Running Hot, CEM… Card only.\n• Prince Charles x Coco Boule: house on a dance floor in a former swimming pool, 31 Dec 22:00 → 09:00, 21+\n\nTicket tiers change fast: check before you go.\n\nWhere are you dancing?\n\nFollow @berlinin30 for Berlin's best plans.",
+  "text": "Berlin's Renate was supposed to close forever. Now it's throwing a 60-hour New Year party 🪩\nNew Year's Eve parties in Berlin: Renate is back.\n\nRenate expected to close at the end of 2025. Days before, it got a new lease and reopened in 2026.\n\nNYE 2026/27 at Renate @renate.berlin:\n• Thu 31 Dec 22:00 → Sun 3 Jan 10:00 (60 h)\n• Skee Mask, Rachel Noon, Mattias El Mansouri, CEM, ferrari rot + ~70 names\n• Come and go: you get a stamp to get back in\n• Card only, 21+ with ID\n\nTickets via Resident Advisor: check before you go.\n\nWho are you taking for the full 60 hours?\n\nFollow @berlinin30 for Berlin's best plans.",
   "hashtags": [
    "Berlin",
    "BerlinNightlife",
@@ -33,7 +33,7 @@
    "BerlinTechno",
    "NewYearsEve"
   ],
-  "alt_text": "Animated Berlin bear in a black club outfit explains that the Berlin club Renate, which expected to close at the end of 2025, got a new lease and throws a 60-hour New Year's party from 31 December, plus a house night at Prince Charles until 9 am."
+  "alt_text": "Animated Berlin bear in a black club outfit explains that the Berlin club Renate, which expected to close at the end of 2025, got a new lease and throws a 60-hour New Year's party from 31 December to Sunday 3 January, with re-entry stamps, card-only payment and entry from 21."
  },
  "sources": [
   {
@@ -57,12 +57,8 @@
    "url": "https://www.entwicklungsstadt.de/zehn-jahre-gesichert-wie-es-mit-der-wilden-renate-in-friedrichshain-weitergeht/"
   },
   {
-   "name": "Resident Advisor – Home Again x KOFFÄIN NYE, Prince Charles",
-   "url": "https://ra.co/events/2588039"
-  },
-  {
-   "name": "visitBerlin – Prince Charles (former staff swimming pool)",
-   "url": "https://www.visitberlin.de/en/prince-charles"
+   "name": "Renate – NYE 2026/27 (60h, FAQ: cashless, 21+, re-entry)",
+   "url": "https://www.renate.cc/"
   }
  ],
  "scenes": [
@@ -117,8 +113,8 @@
    "photo2": "File:Wilde Renate Berlin Garden.jpg"
   },
   {
-   "say": "Since two thousand seven, in an old building in Friedrichshain.",
-   "show": "Since 2007, in an old building in Friedrichshain.",
+   "say": "Open since two thousand seven, in Friedrichshain.",
+   "show": "Open since 2007, in Friedrichshain.",
    "visual": {
     "type": "number",
     "label": "RENATE SINCE",
@@ -128,12 +124,11 @@
    "pose": "explain",
    "emotion": "smug",
    "move": "bounce",
-   "photo": "File:Wilde Renate Berlin Basement.jpg",
-   "photo_b": "File:Peristal Singum.jpg"
+   "photo": "File:Wilde Renate Berlin Basement.jpg"
   },
   {
-   "say": "This year: from ten pm on New Year's Eve to Sunday morning. Skee Mask plays.",
-   "show": "This year: from 10 pm on New Year's Eve to Sunday morning. Skee Mask plays.",
+   "say": "New Year's Eve, ten pm, until Sunday morning. Skee Mask and seventy more.",
+   "show": "New Year's Eve, 10 pm, until Sunday morning. Skee Mask and ~70 more.",
    "visual": {
     "type": "number",
     "label": "RENATE · NYE",
@@ -144,22 +139,23 @@
    "emotion": "party",
    "move": "dance",
    "photo": "File:Decorations at Wilde Renate Berlin.jpg",
-   "photo_b": "File:Wilde Renate Berlin Courtyard.jpg"
+   "photo_b": "File:Wilde Renate Berlin Decoration.jpg"
   },
   {
-   "say": "More into house? Prince Charles: a dance floor in an old swimming pool. Ten pm to nine am.",
-   "show": "More into house? Prince Charles: a dance floor in an old swimming pool. 10 pm to 9 am.",
+   "say": "Come and go all weekend with a re-entry stamp. Card only, twenty-one plus.",
+   "show": "Come and go all weekend with a re-entry stamp. Card only, 21+.",
    "visual": {
     "type": "headline",
-    "kicker": "PRINCE CHARLES · 31 DEC",
-    "title": "HOUSE IN AN OLD POOL",
-    "sub": "22:00 → 09:00 · Prinzenstraße · 21+"
+    "kicker": "RENATE · DOOR RULES",
+    "title": "COME AND GO ALL WEEKEND",
+    "sub": "Re-entry stamp · card only · 21+"
    },
-   "pose": "neutral",
+   "pose": "explain",
    "emotion": "cool",
    "move": "bounce",
-   "photo": "File:Berlin, Kreuzberg, Prinzenstrasse 85, Aufbau-Haus.jpg",
-   "photo_b": "File:Aufbau Haus am Moritzplatz.JPG"
+   "prop": "ticket",
+   "photo": "File:Wilde Renate Berlin Bar Area.jpg",
+   "photo_b": "File:Peristal Singum.jpg"
   },
   {
    "say": "Closed forever, or sixty hours? Follow for Berlin's best plans!",
