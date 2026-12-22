@@ -136,7 +136,8 @@
    "emotion": "think",
    "move": "bounce",
    "prop": "ticket",
-   "photo": "File:Deutsche Oper Berlin, curtain call after Die Entführung aus dem Serail.jpg"
+   "photo": "File:Deutsche Oper Berlin, curtain call after Die Entführung aus dem Serail.jpg",
+   "lift": 0.3
   },
   {
    "say": "It works at all three opera houses, the ballet, and the Philharmonie.",

@@ -97,7 +97,8 @@
      "label": "Now",
      "place": "Sisyphos",
      "price": "#1"
-    }
+    },
+    "reveal_at": 2.3
    },
    "emotion": "laugh",
    "move": "slide",

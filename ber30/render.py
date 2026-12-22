@@ -439,7 +439,7 @@ class Renderer:
             wl = next((w[0] for w in ws if lab and norm(w[2]) == lab), None)
             wp = next((w[0] for w in ws if pr and norm(w[2]) == pr and (wl is None or w[0] > wl)), None)
             if wl is not None and "strike_at" not in v_: v_["strike_at"] = max(0.6, wl - self.starts[k_] - 0.1)
-            if wp is not None and "reveal_at" not in v_: v_["reveal_at"] = max(v_.get("strike_at", 0.6) + 0.3, wp - self.starts[k_] - 0.05)
+            if wp is not None and "reveal_at" not in v_: v_["reveal_at"] = max((v_.get("strike_at", 0.6) + 0.3) if v_.get("strike_at", 0.6) < 90 else 0.6, wp - self.starts[k_] - 0.05)   # strike_at 99 = no strike: don't push the reveal out too
         from .sfx import events_for
         self.punches = [t0 for t0, n in events_for(story, self.starts, self.ends) if n in ("pop", "thud", "cash")]
         if self.hook_full and s0.get("_beat") is not None: self.punches.append(s0["_beat"])
