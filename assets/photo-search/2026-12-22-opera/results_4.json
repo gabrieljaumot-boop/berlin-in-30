@@ -1,0 +1,53 @@
+{
+ "query": "Konzerthaus Berlin Großer Saal",
+ "results": [
+  {
+   "title": "File:Konzerthausorchester Berlin Großer Saal 2008.jpg",
+   "author": "Christian Nielinger bearbeitet von Gisbe",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 1600,
+   "h": 1062,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Konzerthausorchester_Berlin_Gro%C3%9Fer_Saal_2008.jpg/960px-Konzerthausorchester_Berlin_Gro%C3%9Fer_Saal_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Konzerthausorchester_Berlin_Gro%C3%9Fer_Saal_2008.jpg",
+   "date": "2024-06-09",
+   "index": 1
+  },
+  {
+   "title": "File:Konzerthaus Gendarmenmarkt Buehne (1).jpg",
+   "author": "Bautsch 17:23, 27. Mär. 2008 (CET) bearb",
+   "license": "Public domain",
+   "ok": true,
+   "w": 2000,
+   "h": 1500,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Konzerthaus_Gendarmenmarkt_Buehne_%281%29.jpg/960px-Konzerthaus_Gendarmenmarkt_Buehne_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Konzerthaus_Gendarmenmarkt_Buehne_(1).jpg",
+   "date": "2024-06-09",
+   "index": 2
+  },
+  {
+   "title": "File:Konzerthaus Gendarmenmarkt Buehne.jpg",
+   "author": "Bautsch 17:23, 27. Mär. 2008 (CET)",
+   "license": "Public domain",
+   "ok": true,
+   "w": 1024,
+   "h": 768,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Konzerthaus_Gendarmenmarkt_Buehne.jpg/960px-Konzerthaus_Gendarmenmarkt_Buehne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Konzerthaus_Gendarmenmarkt_Buehne.jpg",
+   "date": "2008-03-24",
+   "index": 3
+  },
+  {
+   "title": "File:The Wiener Musikverein (8336449001).jpg",
+   "author": "Michal Osmenda from Brussels, Belgium",
+   "license": "CC BY 2.0",
+   "ok": true,
+   "w": 3264,
+   "h": 2448,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/The_Wiener_Musikverein_%288336449001%29.jpg/960px-The_Wiener_Musikverein_%288336449001%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Wiener_Musikverein_(8336449001).jpg",
+   "date": "2012-12-30",
+   "index": 4
+  }
+ ]
+}
