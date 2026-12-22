@@ -1,0 +1,182 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "ost-free-christmas-rave",
+ "topic": "plans",
+ "series": "FREE BERLIN",
+ "seed": 1301,
+ "outfit": "party",
+ "send_to": "the friend who is alone in Berlin over Christmas and wants to dance",
+ "teaser": {
+  "text": "WAIT FOR THE CATCH",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Spree",
+  "Alt-Stralau"
+ ],
+ "pinned_comment": "Small print: free tickets are on Resident Advisor (OST Free Christmas Weekender, checked 22 Dec), but the listing says a ticket does not guarantee entry: first come, first served, and dress accordingly. Each night runs 22:00 to 07:00, on 24, 25 and 26 December. The building was the power station of the old Osthafen port. Which night are you going?",
+ "story_poll": {
+  "q": "Christmas Eve plan?",
+  "a": "Family dinner",
+  "b": "Free rave"
+ },
+ "caption": {
+  "text": "Berlin has a free Christmas rave, and it's inside an old power station 🎄🪩\nFree techno parties in Berlin at Christmas: three nights at OST ⚡\n\n💶 €0: free tickets on Resident Advisor 🎟️\n📅 Thu 24, Fri 25 + Sat 26 December\n🕙 22:00 → 07:00, every night\n🎧 Techno on 2 floors: Pascal Oppenheimer, Catchyasis, Shanda, LUCIO, Katsy and more\n⚠️ A ticket doesn't guarantee entry: first come, first served 🏃\n🔞 18+, bring your ID 🪪\n📍 @club.ost, Alt-Stralau 1-2, Friedrichshain 🚆 S Treptower Park / Ostkreuz\n\n👯 Home alone in Berlin this Christmas? Who are you taking?\n\n🐻 Follow @berlinin30 for free Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNightlife",
+   "BerlinTechno",
+   "ChristmasInBerlin",
+   "FreeBerlin"
+  ],
+  "alt_text": "Animated Berlin bear in party clothes shows the free Christmas rave at OST in Berlin, a techno club in a former port power station: 24, 25 and 26 December 2026, 10 pm to 7 am, free tickets, first come first served, 18 plus."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor – OST Free Christmas Weekender (24-26 Dec 2026, free tickets, first come first served, 18+)",
+   "url": "https://ra.co/events/2601300"
+  },
+  {
+   "name": "shallowbunny – OST free Christmas weekender (line-up, times)",
+   "url": "https://shallowbunny.com/event/ost-free-christmas-weekender"
+  },
+  {
+   "name": "visitBerlin – Club OST (former harbour building on the Spree)",
+   "url": "https://www.visitberlin.de/en/club-ost"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin club is an old power station. Its Christmas rave costs zero euros.",
+   "show": "This Berlin club is an old power station. Its Christmas rave costs €0.",
+   "visual": {
+    "type": "hook",
+    "sticker": "FREE BERLIN",
+    "lines": [
+     "OLD POWER",
+     "STATION"
+    ],
+    "hot": [
+     "POWER",
+     "€0"
+    ],
+    "lines2": [
+     "CHRISTMAS",
+     "RAVE: €0"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "hop",
+   "photo": "File:2024-07-26-Osthafen-Kraftwerk-Club-Ost.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Great Cookies Nightclub Berlin.jpg"
+   }
+  },
+  {
+   "say": "Christmas Eve at home: presents. Christmas Eve at OST: techno, from ten p.m.",
+   "show": "Christmas Eve at home: presents. Christmas Eve at OST: techno, from 10 pm.",
+   "visual": {
+    "type": "split",
+    "strike_at": 99,
+    "top": {
+     "label": "At home",
+     "place": "24 December",
+     "price": "PRESENTS"
+    },
+    "bottom": {
+     "label": "At OST",
+     "place": "24 December",
+     "price": "TECHNO"
+    },
+    "reveal_at": 2.6
+   },
+   "pose": "explain",
+   "emotion": "laugh",
+   "move": "slide",
+   "photo": "File:Christmas tree with presents in a privite house on Christmas Eve night.jpg",
+   "photo2": "File:Elektro-Party im Potsdamer Nuthe-Park (2025).jpg"
+  },
+  {
+   "say": "And it's three nights in a row. Until Saturday, the twenty-sixth, always till seven a.m.",
+   "show": "And it's 3 nights in a row. Until Saturday, 26 December, always till 7 am.",
+   "visual": {
+    "type": "number",
+    "label": "THU 24 · FRI 25 · SAT 26 DEC",
+    "value": "3 NIGHTS",
+    "sub": "10 pm → 7 am"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Rave is King - Flickr - kadluba.jpg",
+   "lift": 0.42
+  },
+  {
+   "say": "Two floors of techno, right next to the Spree.",
+   "show": "2 floors of techno, right next to the Spree.",
+   "visual": {
+    "type": "headline",
+    "kicker": "OST · FRIEDRICHSHAIN",
+    "title": "2 FLOORS",
+    "sub": "Right next to the Spree"
+   },
+   "pose": "explain",
+   "emotion": "aww",
+   "move": "bounce",
+   "photo": "File:Berlin Spree Molecule men gesamtansicht.jpg"
+  },
+  {
+   "say": "The catch? A free ticket doesn't guarantee you get in. First come, first served.",
+   "show": "The catch? A free ticket doesn't guarantee you get in. First come, first served.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "ticket",
+    "title": "NOT GUARANTEED",
+    "pill": "FIRST COME, FIRST SERVED"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "peek",
+   "photo": "File:Berlin-friedrichshain osthafen old-power-plant 20050205 180 part.jpg",
+   "prop": "ticket"
+  },
+  {
+   "say": "So go early, and bring your ID. It's eighteen plus.",
+   "show": "So go early, and bring your ID. It's 18+.",
+   "visual": {
+    "type": "headline",
+    "kicker": "DOORS 10 PM",
+    "title": "GO EARLY",
+    "sub": "18+ · bring your ID"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "bounce",
+   "photo": "File:Berlin - S-Bahnhof Treptower Park (7612211622).jpg"
+  },
+  {
+   "say": "Family dinner, or the power station? Follow for free Berlin, every day!",
+   "show": "Family dinner, or the power station? Follow for free Berlin, every day!",
+   "visual": {
+    "type": "cta",
+    "line1": "FAMILY DINNER, OR",
+    "line2": "THE POWER STATION?",
+    "verdict": "GO EARLY"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:2024-07-26-Osthafen-Kraftwerk-Club-Ost.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "party"
+   }
+  }
+ ]
+}
