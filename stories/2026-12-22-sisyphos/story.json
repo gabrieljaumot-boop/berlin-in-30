@@ -138,9 +138,8 @@
    "visual": {
     "type": "icon_text",
     "icon": "alert",
-    "kicker": "DOOR RULES",
     "title": "21+ · NO PHOTOS",
-    "sub": "They cover your phone camera"
+    "pill": "THEY COVER YOUR CAMERA"
    },
    "pose": "neutral",
    "emotion": "cool",
