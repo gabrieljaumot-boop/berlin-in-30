@@ -103,8 +103,8 @@
     },
     "bottom": {
      "label": "Our #1",
-     "place": "Rüyam",
-     "price": "4.9 / 5"
+     "place": "Rüyam (out of 5)",
+     "price": "4.9"
     },
     "reveal_at": 2.4
    },
@@ -126,7 +126,7 @@
    "pose": "neutral",
    "emotion": "aww",
    "move": "bounce",
-   "photo": "File:A cup of traditional styled tea, Istanbul, Turkey.JPG"
+   "photo": "File:CaybARDAK.jpg"
   },
   {
    "say": "Then: Gemüse Kebap. Chicken, fried vegetables, fresh herbs. About seven euros.",
@@ -156,7 +156,8 @@
    "pose": "explain",
    "emotion": "star",
    "move": "slide",
-   "photo": "File:2011-01-15-doener-by-RalfR-6.jpg"
+   "photo": "File:20240608 Döner Kebab mit Efes Bier Alibaba Bistro Berlin anagoria.jpg",
+   "focus": 0.85
   },
   {
    "say": "And Rüyam is open until midnight.",
@@ -170,7 +171,7 @@
    "pose": "point_up",
    "emotion": "cheeky",
    "move": "bounce",
-   "photo": "File:20240608 Döner Kebab mit Efes Bier Alibaba Bistro Berlin anagoria.jpg"
+   "photo": "File:A Berlin style Döner with a glass of beer on side.jpg"
   },
   {
    "say": "So: team Mustafa's, or team Rüyam? Follow for Berlin's best food!",

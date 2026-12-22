@@ -90,15 +90,15 @@
     },
     "bottom": {
      "label": "At OST",
-     "place": "24 December",
-     "price": "TECHNO"
+     "place": "Techno from",
+     "price": "10 PM"
     },
     "reveal_at": 2.6
    },
    "pose": "explain",
-   "emotion": "laugh",
+   "emotion": "cool",
    "move": "slide",
-   "photo": "File:Christmas tree with presents in a privite house on Christmas Eve night.jpg",
+   "photo": "File:Illuminated Christmas presents at Kamppi shopping centre.jpg",
    "photo2": "File:Elektro-Party im Potsdamer Nuthe-Park (2025).jpg"
   },
   {
@@ -143,7 +143,8 @@
    "emotion": "worried",
    "move": "peek",
    "photo": "File:Berlin-friedrichshain osthafen old-power-plant 20050205 180 part.jpg",
-   "prop": "ticket"
+   "prop": "ticket",
+   "photo_b": "File:Berlin Osthafen lub 2023-11-18.jpg"
   },
   {
    "say": "So go early, and bring your ID. It's eighteen plus.",
@@ -155,9 +156,9 @@
     "sub": "18+ · bring your ID"
    },
    "pose": "point_up",
-   "emotion": "cool",
+   "emotion": "star",
    "move": "bounce",
-   "photo": "File:Berlin - S-Bahnhof Treptower Park (7612211622).jpg"
+   "photo": "File:Berlin - S-Bahnhof Ostkreuz (7818295404).jpg"
   },
   {
    "say": "Family dinner, or the power station? Follow for free Berlin, every day!",
