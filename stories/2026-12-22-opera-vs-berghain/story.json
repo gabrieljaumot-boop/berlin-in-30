@@ -62,11 +62,11 @@
     "type": "hook",
     "sticker": "BERLIN SECRET",
     "lines": [
-     "OPERA",
-     "< CLUB NIGHT"
+     "CHEAPER THAN",
+     "CLUBBING"
     ],
     "hot": [
-     "OPERA",
+     "CLUBBING",
      "€13"
     ],
     "lines2": [
@@ -77,7 +77,11 @@
    "pose": "point_up",
    "emotion": "smug",
    "move": "hop",
-   "jump": true
+   "jump": true,
+   "photo": "File:Komische Oper Berlin interior Oct 2007.jpg",
+   "cut": {
+    "photo": "File:Staatsoper-Unter-den-Linden-Berlin-Blaue-Stunde-2026.jpg"
+   }
   },
   {
    "say": "Berghain: around twenty-five to thirty euros. The Staatsoper, last minute: thirteen.",
@@ -97,7 +101,8 @@
    },
    "emotion": "euro",
    "move": "slide",
-   "photo": "File:Berghain in Berlin (2023).jpg"
+   "photo": "File:Berghain in Berlin (2023).jpg",
+   "photo2": "File:Zuschauerraum Staatsoper 20171003.jpg"
   },
   {
    "say": "The trick: the ClassicCard. Under thirty, twenty-eight euros a year.",
@@ -111,7 +116,8 @@
    "pose": "explain",
    "emotion": "wink",
    "move": "bounce",
-   "prop": "phone"
+   "prop": "phone",
+   "photo": "File:Berlin State Opera, La fanciulla del West.jpg"
   },
   {
    "say": "Opera or ballet: eighteen booked ahead, thirteen from two hours before.",
@@ -129,7 +135,8 @@
    },
    "emotion": "think",
    "move": "bounce",
-   "prop": "ticket"
+   "prop": "ticket",
+   "photo": "File:Deutsche Oper Berlin, curtain call after Die Entführung aus dem Serail.jpg"
   },
   {
    "say": "It works at all three opera houses, the ballet, and the Philharmonie.",
@@ -142,7 +149,9 @@
    },
    "pose": "celebrate",
    "emotion": "star",
-   "move": "spin"
+   "move": "spin",
+   "photo": "File:Berlin Deutsche Oper by night.jpg",
+   "photo_b": "File:2024-05-19-Philharmonie-Foyer.jpg"
   },
   {
    "say": "Friend under thirty, no card? They pay just five euros more.",
@@ -155,7 +164,8 @@
    },
    "pose": "neutral",
    "emotion": "heart",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Berlin Deutsche Oper Foyer.jpg"
   },
   {
    "say": "Techno, or opera tonight? Follow for the secrets locals don't tell you!",
@@ -164,7 +174,7 @@
     "type": "cta",
     "line1": "TECHNO, OR",
     "line2": "OPERA TONIGHT?",
-    "verdict": "WORTH THE €28"
+    "verdict": "WORTH IT"
    },
    "pose": "point_down",
    "emotion": "cool",
@@ -173,7 +183,8 @@
     "at": 2.0,
     "pose": "celebrate",
     "emotion": "happy"
-   }
+   },
+   "photo": "File:Komische Oper Berlin interior Oct 2007.jpg"
   }
  ]
 }

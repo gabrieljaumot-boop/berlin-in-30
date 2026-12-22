@@ -79,7 +79,7 @@
    "jump": true,
    "photo": "File:Sisyphos Nightclub Berlin.jpg",
    "cut": {
-    "photo": "File:Sisyphos hauptstr-15 lichtenberg 2022-08-14.png"
+    "photo": "File:Dog biscuits (14345200038).jpg"
    }
   },
   {
@@ -95,14 +95,14 @@
     },
     "bottom": {
      "label": "Now",
-     "place": "Sisyphos · Time Out 2026",
-     "price": "#1 CLUB"
+     "place": "Sisyphos",
+     "price": "#1"
     }
    },
    "emotion": "laugh",
    "move": "slide",
-   "photo": "File:Sisyphos eingang 2022-08-14.png",
-   "photo2": "File:Sisyphos Nightclub Berlin April 2022.jpg"
+   "photo": "File:Spratt's Dog and Puppy Cakes Biscuits pour chiens et chiots de Spratt (20439318096).jpg",
+   "photo2": "File:Sisyphos hauptstr-15 lichtenberg 2022-08-14.png"
   },
   {
    "say": "Inside: five stages. Outside: a big garden, with its own pond.",
@@ -116,7 +116,9 @@
    "pose": "explain",
    "emotion": "aww",
    "move": "bounce",
-   "photo": "File:Sisyphos Nightclub Berlin April 2022.jpg"
+   "photo": "File:Sisyphos Nightclub Berlin April 2022.jpg",
+   "lift": 0.42,
+   "dim": 0.02
   },
   {
    "say": "The party usually runs all weekend, day and night.",
@@ -145,7 +147,8 @@
    "emotion": "cool",
    "move": "bounce",
    "prop": "phone",
-   "photo": "File:Sisyphos Nightclub Berlin Entrance Gate.jpg"
+   "photo": "File:Sisyphos eingang 2022-08-14.png",
+   "lift": 0.35
   },
   {
    "say": "The catch? After New Year, it usually sleeps until around March.",
@@ -160,7 +163,7 @@
    "emotion": "sleepy",
    "move": "peek",
    "outfit": "pyjamas",
-   "photo": "File:Sisyphos eingang 2022-08-14.png"
+   "photo": "File:Sisyphos Nightclub Berlin Entrance Gate.jpg"
   },
   {
    "say": "Berghain, or the biscuit factory? Follow for Berlin's best plans!",

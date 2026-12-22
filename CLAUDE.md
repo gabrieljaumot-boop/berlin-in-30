@@ -154,6 +154,8 @@ guess/cta). The photo bot downloads it like `photo`; the header credit switches 
 again. Give the name + the new fact ("Tourist: ten euros for the Teufelsberg. Local: the hill right next to it, open any time."), or keep
 one thing back from the hook (the name, the place, the date) and reveal it in scene 2.
 
+**Dark photo in scenes 2+ (22 Dec 2026)**: scene `"lift": 0.42` brightens a dark still like `hook_lift` does for the hook (off by default).
+
 **Split screen for TOURIST vs LOCAL (14 Dec 2026, template `split`)** — the format that breaks out most (57%):
 `"visual": {"type": "split", "top": {"label": "Tourist", "place": "DDR Museum", "price": "€13.90"}, "bottom": {"label": "Local",
 "place": "Kulturbrauerei", "price": "€0"}}` + scene `"photo"` (top half) and `"photo2"` (bottom half; the bot downloads it).

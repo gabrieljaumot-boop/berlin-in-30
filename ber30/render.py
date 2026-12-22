@@ -406,6 +406,8 @@ class Renderer:
                 k_ = next((j for j, w in enumerate(ws[:-1]) if re.search(r"[.?!…:]$", w[2])), None)
                 b = None if k_ is None else max(0.7, min(2.6, ws[k_ + 1][0] - 0.04))
             if b is not None: s0["_beat"] = s0["visual"]["_beat"] = float(b)
+        for k_, sc_ in enumerate(story["scenes"]):               # per-scene exposure lift for a dark photo ("lift": 0.42); off by default
+            if k_ > 0 and sc_.get("lift"): self.bg.lifts[k_] = float(sc_["lift"])
         CARD_OK = {"headline": lambda v: not v.get("stamp"), "number": lambda v: not v.get("after"), "icon_text": lambda v: not v.get("progress")}
         for k_, sc_ in enumerate(story["scenes"]):
             ok_ = sc_.get("photo_path") and not sc_.get("video_path") and k_ > 0 and sc_["visual"]["type"] in CARD_OK and CARD_OK[sc_["visual"]["type"]](sc_["visual"])
