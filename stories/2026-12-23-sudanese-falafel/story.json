@@ -1,0 +1,166 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "sudanese-falafel",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 1224,
+ "outfit": "chef",
+ "send_to": "the friend who always orders the same falafel",
+ "teaser": {
+  "text": "WAIT FOR THE SAUCE STORY",
+  "from": 1,
+  "to": 2
+ },
+ "german": [
+  "Sonnenallee",
+  "Friedrichshain",
+  "Imbiss"
+ ],
+ "pinned_comment": "The ranking is ours, and we know Sonnenallee will disagree. In Sudan and Egypt falafel is called tamiya. Prices are from Nil's own menu (tamiya in bread €6, plate €9), checked on 23 December; call ahead over the holidays. Sesame or peanut sauce?",
+ "story_poll": {
+  "q": "On your falafel?",
+  "a": "Sesame sauce",
+  "b": "Peanut sauce"
+ },
+ "caption": {
+  "text": "Berlin's best falafel isn't on Sonnenallee. It's Sudanese, with peanut sauce 🧆🥜\nBest falafel in Berlin: Nil in Friedrichshain, and where else to try it 🇸🇩\n\n🥇 Nil, Grünberger Str. 52, Friedrichshain 📍\n🧆 Order the tamiya, that's falafel in Sudan: €6 in bread, €9 as a plate 💶\n🥜 The story: a guest with a nut allergy asked for the sauces on the side. The peanut sauce became the reason people came back\n👨‍🍳 Owner Walid Al-Sayed left Sudan in 1981 and opened his first restaurant in 2001\n🕙 Usually daily 11:00-00:00 (holiday hours can change, so check first 🎄)\n\n🥈 Sahara Imbiss @saharaimbiss: 11 shops across Berlin, homemade peanut sauce, since 2009\n🌱 The falafel is vegan, and Sahara's peanut sauce is too\n⚠️ Peanut allergy? Tell them before you order\n\n👯 Who are you taking for a falafel?\n\n🐻 Follow @berlinin30 for Berlin's best food.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "Falafel",
+   "Friedrichshain",
+   "VeganBerlin"
+  ],
+  "alt_text": "Animated Berlin bear in a chef outfit recommends Sudanese falafel with peanut sauce in Berlin: Nil in Friedrichshain, 6 euros in bread, and Sahara Imbiss with eleven shops."
+ },
+ "sources": [
+  {
+   "name": "Nil Sudanesischer Imbiss – menu (tamiya 6.00 / 9.00, address, hours)",
+   "url": "https://nil-imbiss.de/"
+  },
+  {
+   "name": "Nil – about us (Walid Al-Sayed, first restaurant 2001, nut allergy + peanut sauce)",
+   "url": "https://nil-imbiss.de/about"
+  },
+  {
+   "name": "Sahara Imbiss (since 2009, 11 Berlin shops, homemade peanut sauce)",
+   "url": "https://saharaimbiss.de/en/"
+  },
+  {
+   "name": "The Berliner – Where to get your falafel fix (Nov 2026: Sudanese-style falafel with peanut sauce)",
+   "url": "https://www.the-berliner.com/food/best-falafel-berlin/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's best falafel isn't on Sonnenallee. It's Sudanese, with peanut sauce.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FOOD",
+    "lines": [
+     "BERLIN'S",
+     "BEST FALAFEL"
+    ],
+    "hot": [
+     "BEST FALAFEL",
+     "PEANUT SAUCE"
+    ],
+    "lines2": [
+     "IT COMES WITH",
+     "PEANUT SAUCE"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "yum",
+   "move": "hop",
+   "jump": true,
+   "show": "Berlin's best falafel isn't on Sonnenallee. It's Sudanese, with peanut sauce."
+  },
+  {
+   "say": "The place: Nil, in Friedrichshain. Falafel in bread: six euros.",
+   "show": "The place: Nil, in Friedrichshain. Falafel in bread: €6.",
+   "visual": {
+    "type": "number",
+    "label": "NIL · FRIEDRICHSHAIN",
+    "value": "€6",
+    "sub": "falafel in bread"
+   },
+   "pose": "point_up",
+   "emotion": "euro",
+   "move": "slide",
+   "prop": "money"
+  },
+  {
+   "say": "The sauce has a story. A guest with a nut allergy asked for it on the side.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE SAUCE STORY",
+    "title": "NUT ALLERGY",
+    "sub": "“Sauce on the side, please”"
+   },
+   "pose": "explain",
+   "emotion": "shock",
+   "move": "peek",
+   "show": "The sauce has a story. A guest with a nut allergy asked for it on the side."
+  },
+  {
+   "say": "That peanut sauce became the reason people kept coming back.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "people",
+    "title": "THEY CAME BACK",
+    "pill": "FOR THE PEANUT SAUCE"
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "dance",
+   "show": "That peanut sauce became the reason people kept coming back."
+  },
+  {
+   "say": "At Nil, order it by its Sudanese name: tamiya.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ORDER LIKE A LOCAL",
+    "title": "TAMIYA",
+    "sub": "= falafel in Sudan"
+   },
+   "pose": "neutral",
+   "emotion": "smug",
+   "move": "bounce",
+   "show": "At Nil, order it by its Sudanese name: tamiya."
+  },
+  {
+   "say": "Too far away? Sahara Imbiss makes it too, with eleven shops across Berlin.",
+   "show": "Too far away? Sahara Imbiss makes it too, with 11 shops across Berlin.",
+   "visual": {
+    "type": "number",
+    "label": "SAHARA IMBISS",
+    "value": "11",
+    "sub": "shops across Berlin"
+   },
+   "pose": "explain",
+   "emotion": "star",
+   "move": "hop"
+  },
+  {
+   "say": "So: sesame, or peanut? Follow for Berlin's best food!",
+   "visual": {
+    "type": "cta",
+    "line1": "SESAME,",
+    "line2": "OR PEANUT?",
+    "verdict": "GO FOR PEANUT"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "yum"
+   },
+   "show": "So: sesame, or peanut? Follow for Berlin's best food!"
+  }
+ ]
+}
