@@ -26,7 +26,7 @@
   "b": "All mine"
  },
  "caption": {
-  "text": "Berlin's best cheese dish isn't pizza. It's khachapuri, a Georgian bread boat 🇬🇪🧀\nBest Georgian food in Berlin: where to eat khachapuri and khinkali 🥟\n\n🥇 Golden Fleece @golden.fleece.friedrichshain, Mainzer Str. 20, Friedrichshain 📍\n🔥 Khachapuri from the stone oven, with or without egg yolk. The boat: €14.50 on the delivery menu 💶\n🥈 Der blaue Fuchs @der_blaue_fuchs, Knaackstr. 43, Prenzlauer Berg 📍\n🍷 Georgian amber wine to go with it\n🥉 Gio's @gios.berlin, Dresdener Str. 16, near Kottbusser Tor 📍\n🥟 Order khinkali too: big dumplings, eaten by hand\n\n🥚 How to eat the boat: mix egg, butter and hot cheese, tear off the crust, dip\n⛵ On the menu, look for Adjaruli or Acharuli khachapuri\n🎄 Holiday hours can change: check or book before you go\n\n👯 Who are you sharing it with?\n\n🐻 Follow @berlinin30 for Berlin's best food.",
+  "text": "Berlin's best cheese dish isn't pizza. It's khachapuri, a Georgian bread boat 🇬🇪🧀\nBest Georgian food in Berlin: where to eat khachapuri and khinkali 🥟\n\n🥇 Golden Fleece @golden.fleece.friedrichshain, Mainzer Str. 20, Friedrichshain 📍\n🔥 Khachapuri from the stone oven, with or without egg yolk. The boat: €14.50 on the delivery menu 💶\n🥈 Der blaue Fuchs @der_blaue_fuchs, Knaackstr. 43, Prenzlauer Berg 📍\n🍷 Georgian amber wine to go with it\n🥉 Gio's @gios.berlin, Dresdener Str. 16, near Kottbusser Tor 📍\n🥟 Order khinkali too: big dumplings, eaten by hand\n\n🥚 How to eat the boat: mix egg, butter and hot cheese, tear off the crust, dip\n⛵ On the menu, look for Adjaruli or Acharuli khachapuri\n🎄 Holiday hours can change: check or book before you go\n\n👯 Who are you taking? One boat is easy to share with friends\n\n🐻 Follow @berlinin30 for Berlin's best food.",
   "hashtags": [
    "Berlin",
    "BerlinFood",
@@ -98,7 +98,8 @@
    "photo": "File:Batumi - Khatxapuri amb ou.jpg",
    "cut": {
     "photo": "File:Khachapuri Adjaruli with egg and butter 2016.jpg"
-   }
+   },
+   "beat": 2.72
   },
   {
    "say": "The bread is a boat. The egg yolk: the sun, over the sea.",
@@ -125,7 +126,7 @@
     "pill": "USE YOUR HANDS"
    },
    "pose": "point_up",
-   "emotion": "yum",
+   "emotion": "cheeky",
    "move": "bounce",
    "photo": "File:Good tasty delicious dish Adjara 2021.jpg",
    "photo_b": "File:Batumi - Khachapuri desfet.jpg"
@@ -142,8 +143,10 @@
    "pose": "neutral",
    "emotion": "happy",
    "move": "peek",
-   "photo": "File:Khinkali - Batumi València.jpg",
-   "photo_b": "File:Khinkali david.jpg"
+   "photo": "File:Khinkali david.jpg",
+   "photo_b": "File:Khinkali 553.jpg",
+   "focus_b": 0.5,
+   "lift": 0.2
   },
   {
    "say": "Two: Der blaue Fuchs, in Prenzlauer Berg. Try the amber wine.",
@@ -159,7 +162,8 @@
    "emotion": "smug",
    "move": "dance",
    "photo": "File:Old Town, Tbilisi, Georgia (48808293048).jpg",
-   "photo_b": "File:Rkatsiteli orange.JPG"
+   "photo_b": "File:Rkatsiteli orange.JPG",
+   "focus_b": 0.05
   },
   {
    "say": "Number one: Golden Fleece, in Friedrichshain. Stone oven. One boat: fourteen fifty.",
