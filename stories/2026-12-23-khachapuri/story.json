@@ -8,59 +8,197 @@
  "seed": 1225,
  "outfit": "chef",
  "send_to": "the friend who orders extra cheese on everything",
- "teaser": {"text": "WAIT FOR NUMBER 1", "from": 1, "to": 4},
- "german": ["Friedrichshain", "Der blaue Fuchs", "Prenzlauer Berg", "Kottbusser Tor"],
+ "teaser": {
+  "text": "WAIT FOR NUMBER 1",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Friedrichshain",
+  "Der blaue Fuchs",
+  "Prenzlauer Berg",
+  "Kottbusser Tor"
+ ],
  "pinned_comment": "The ranking is ours, built from Berlin food guides (Top10 Berlin, The Berliner, visitBerlin). Price check on 23 December: €14.50 is Golden Fleece's delivery menu, so the price at the table can differ. The boat shape comes from Adjara, on Georgia's Black Sea coast; on some menus it's spelled acharuli. Food photos show the dish, not these restaurants. One boat each, or do you share?",
- "story_poll": {"q": "One cheese boat:", "a": "We share", "b": "All mine"},
+ "story_poll": {
+  "q": "One cheese boat:",
+  "a": "We share",
+  "b": "All mine"
+ },
  "caption": {
   "text": "Berlin's best cheese dish isn't pizza. It's khachapuri, a Georgian bread boat 🇬🇪🧀\nBest Georgian food in Berlin: where to eat khachapuri and khinkali 🥟\n\n🥇 Golden Fleece @golden.fleece.friedrichshain, Mainzer Str. 20, Friedrichshain 📍\n🔥 Khachapuri from the stone oven, with or without egg yolk. The boat: €14.50 on the delivery menu 💶\n🥈 Der blaue Fuchs @der_blaue_fuchs, Knaackstr. 43, Prenzlauer Berg 📍\n🍷 Georgian amber wine to go with it\n🥉 Gio's @gios.berlin, Dresdener Str. 16, near Kottbusser Tor 📍\n🥟 Order khinkali too: big dumplings, eaten by hand\n\n🥚 How to eat the boat: mix egg, butter and hot cheese, tear off the crust, dip\n⛵ On the menu, look for Adjaruli or Acharuli khachapuri\n🎄 Holiday hours can change: check or book before you go\n\n👯 Who are you sharing it with?\n\n🐻 Follow @berlinin30 for Berlin's best food.",
-  "hashtags": ["Berlin", "BerlinFood", "Khachapuri", "GeorgianFood", "BerlinRestaurants"],
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "Khachapuri",
+   "GeorgianFood",
+   "BerlinRestaurants"
+  ],
   "alt_text": "Animated Berlin bear in a chef outfit recommends khachapuri, the boat-shaped Georgian cheese bread with egg yolk, at three Berlin restaurants: Golden Fleece in Friedrichshain, Der blaue Fuchs in Prenzlauer Berg and Gio's near Kottbusser Tor."
  },
  "sources": [
-  {"name": "Top10 Berlin – Golden Fleece Friedrichshain (stone-oven khachapuri with or without yolk, address)", "url": "https://www.top10berlin.de/en/cat/eating-257/georgian-restaurants/golden-fleece-friedrichshain"},
-  {"name": "Uber Eats – Golden Fleece Friedrichshain (Acharuli khachapuri 14.50)", "url": "https://www.ubereats.com/de-en/store/golden-fleece-friedrichshain/WO-keL-cQCaWR4O9CDzhZg"},
-  {"name": "The Berliner – Best Georgian restaurants (The Blue Fox: khachapuri acharuli)", "url": "https://www.the-berliner.com/food/best-georgian-restaurants-in-berlin-khinkali-khachapuri/"},
-  {"name": "Cee Cee – Der blaue Fuchs (khachapuri, amber wine, address)", "url": "https://ceecee.cc/en/der-blaue-fuchs-traditionelle-georgische-kueche-und-naturweine-in-gemuetlichem-ambiente/"},
-  {"name": "Top10 Berlin – gio's homemade food (khachapuri, khinkali, near Kottbusser Tor)", "url": "https://www.top10berlin.de/en/cat/eating-257/georgian-restaurants/gios-homemade-food"},
-  {"name": "Georgia.travel – Ship and sun: the inspiration for Ajarian khachapuri (boat, egg = sun, how to eat)", "url": "https://georgia.travel/ship-and-sun-the-inspiration-for-ajarian-khachapuri"}
+  {
+   "name": "Top10 Berlin – Golden Fleece Friedrichshain (stone-oven khachapuri with or without yolk, address)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/georgian-restaurants/golden-fleece-friedrichshain"
+  },
+  {
+   "name": "Uber Eats – Golden Fleece Friedrichshain (Acharuli khachapuri 14.50)",
+   "url": "https://www.ubereats.com/de-en/store/golden-fleece-friedrichshain/WO-keL-cQCaWR4O9CDzhZg"
+  },
+  {
+   "name": "The Berliner – Best Georgian restaurants (The Blue Fox: khachapuri acharuli)",
+   "url": "https://www.the-berliner.com/food/best-georgian-restaurants-in-berlin-khinkali-khachapuri/"
+  },
+  {
+   "name": "Cee Cee – Der blaue Fuchs (khachapuri, amber wine, address)",
+   "url": "https://ceecee.cc/en/der-blaue-fuchs-traditionelle-georgische-kueche-und-naturweine-in-gemuetlichem-ambiente/"
+  },
+  {
+   "name": "Top10 Berlin – gio's homemade food (khachapuri, khinkali, near Kottbusser Tor)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/georgian-restaurants/gios-homemade-food"
+  },
+  {
+   "name": "Georgia.travel – Ship and sun: the inspiration for Ajarian khachapuri (boat, egg = sun, how to eat)",
+   "url": "https://georgia.travel/ship-and-sun-the-inspiration-for-ajarian-khachapuri"
+  }
  ],
  "scenes": [
-  {"say": "Berlin's best cheese dish isn't pizza. It's khachapuri, a Georgian bread boat.",
-   "show": "Berlin's best cheese dish isn't pizza. It's khachapuri, a Georgian bread boat.",
-   "visual": {"type": "hook", "sticker": "BERLIN FOOD", "lines": ["BEST CHEESE", "ISN'T PIZZA"], "hot": ["PIZZA", "KHACHAPURI"], "lines2": ["IT'S", "KHACHAPURI"], "flag_icon": "flag_ge", "flags": [[190, 1180, 230, -8]]},
-   "pose": "excited", "emotion": "star", "move": "hop", "jump": true,
-   "photo": "File:Batumi - Khachapuri amb ou.jpg", "cut": {"photo": "File:Khachapuri Adjaruli with egg and butter 2016.jpg"}},
-  {"say": "The bread is a boat. The egg yolk is the sun, setting into the sea.",
-   "show": "The bread is a boat. The egg yolk is the sun, setting into the sea.",
-   "visual": {"type": "headline", "kicker": "A DISH WITH A STORY", "title": "BOAT + SUNSET", "sub": "From Georgia's Black Sea coast"},
-   "pose": "explain", "emotion": "aww", "move": "slide",
-   "photo": "File:Adjarian Khachapuri. Saint Petersburg, 2024-07-24.jpg"},
-  {"say": "Mix the egg, the butter and the hot cheese. Then tear off the crust, and dip.",
-   "show": "Mix the egg, the butter and the hot cheese. Then tear off the crust, and dip.",
-   "visual": {"type": "icon_text", "icon": "drop", "title": "MIX, TEAR, DIP", "pill": "NO FORK NEEDED"},
-   "pose": "point_up", "emotion": "yum", "move": "bounce",
-   "photo": "File:Batumi - Khachapuri desfet.jpg"},
-  {"say": "Three: Gio's, near Kottbusser Tor. Add khinkali: dumplings you eat by hand.",
-   "show": "#3: Gio's, near Kottbusser Tor. Add khinkali: dumplings you eat by hand.",
-   "visual": {"type": "headline", "kicker": "#3 · KREUZBERG", "title": "GIO'S", "sub": "khachapuri + khinkali"},
-   "pose": "neutral", "emotion": "happy", "move": "peek",
-   "photo": "File:Khinkali - Batumi València.jpg", "photo_b": "File:Khinkali david.jpg"},
-  {"say": "Two: Der blaue Fuchs, in Prenzlauer Berg. Try the Georgian amber wine.",
-   "show": "#2: Der blaue Fuchs, in Prenzlauer Berg. Try the Georgian amber wine.",
-   "visual": {"type": "rank", "n": 2, "of": 3, "title": "DER BLAUE FUCHS", "sub": "Prenzlauer Berg · amber wine"},
-   "pose": "explain", "emotion": "smug", "move": "dance",
-   "photo": "File:Old Town, Tbilisi, Georgia (48808293048).jpg"},
-  {"say": "Number one: Golden Fleece, in Friedrichshain. Stone oven. One boat: fourteen fifty.",
+  {
+   "say": "Berlin's best cheese dish isn't pizza. It's Georgian khachapuri.",
+   "show": "Berlin's best cheese dish isn't pizza. It's Georgian khachapuri.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FOOD",
+    "lines": [
+     "BEST CHEESE",
+     "ISN'T PIZZA"
+    ],
+    "hot": [
+     "PIZZA",
+     "KHACHAPURI"
+    ],
+    "lines2": [
+     "IT'S",
+     "KHACHAPURI"
+    ],
+    "flag_icon": "flag_ge",
+    "flags": [
+     [
+      190,
+      1180,
+      230,
+      -8
+     ]
+    ]
+   },
+   "pose": "excited",
+   "emotion": "star",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:Batumi - Khatxapuri amb ou.jpg",
+   "cut": {
+    "photo": "File:Khachapuri Adjaruli with egg and butter 2016.jpg"
+   }
+  },
+  {
+   "say": "The bread is a boat. The egg yolk: the sun, over the sea.",
+   "show": "The bread is a boat. The egg yolk: the sun, over the sea.",
+   "visual": {
+    "type": "headline",
+    "kicker": "A DISH WITH A STORY",
+    "title": "BOAT + SUNSET",
+    "sub": "From Georgia's Black Sea coast"
+   },
+   "pose": "explain",
+   "emotion": "aww",
+   "move": "slide",
+   "photo": "File:Adjarian Khachapuri. Saint Petersburg, 2024-07-24.jpg",
+   "photo_b": "File:Batumi - Khachapuri amb ou.jpg"
+  },
+  {
+   "say": "Mix the egg, butter and hot cheese. Tear off the crust. Dip.",
+   "show": "Mix the egg, butter and hot cheese. Tear off the crust. Dip.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "drop",
+    "title": "MIX, TEAR, DIP",
+    "pill": "USE YOUR HANDS"
+   },
+   "pose": "point_up",
+   "emotion": "yum",
+   "move": "bounce",
+   "photo": "File:Good tasty delicious dish Adjara 2021.jpg",
+   "photo_b": "File:Batumi - Khachapuri desfet.jpg"
+  },
+  {
+   "say": "Three: Gio's, near Kottbusser Tor. Add khinkali, dumplings you eat by hand.",
+   "show": "#3: Gio's, near Kottbusser Tor. Add khinkali, dumplings you eat by hand.",
+   "visual": {
+    "type": "headline",
+    "kicker": "#3 · KREUZBERG",
+    "title": "GIO'S",
+    "sub": "khachapuri + khinkali"
+   },
+   "pose": "neutral",
+   "emotion": "happy",
+   "move": "peek",
+   "photo": "File:Khinkali - Batumi València.jpg",
+   "photo_b": "File:Khinkali david.jpg"
+  },
+  {
+   "say": "Two: Der blaue Fuchs, in Prenzlauer Berg. Try the amber wine.",
+   "show": "#2: Der blaue Fuchs, in Prenzlauer Berg. Try the amber wine.",
+   "visual": {
+    "type": "rank",
+    "n": 2,
+    "of": 3,
+    "title": "DER BLAUE FUCHS",
+    "sub": "Prenzlauer Berg · amber wine"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "dance",
+   "photo": "File:Old Town, Tbilisi, Georgia (48808293048).jpg",
+   "photo_b": "File:Rkatsiteli orange.JPG"
+  },
+  {
+   "say": "Number one: Golden Fleece, in Friedrichshain. Stone oven. One boat: fourteen fifty.",
    "say_tts": "Number one: <short pause> Golden Fleece, in Friedrichshain. Stone oven. One boat: fourteen fifty.",
    "show": "#1: Golden Fleece, in Friedrichshain. Stone oven. One boat: €14.50.",
-   "visual": {"type": "number", "label": "#1 · GOLDEN FLEECE", "value": "€14.50", "sub": "delivery menu price"},
-   "pose": "celebrate", "emotion": "heart", "move": "spin", "jump": true, "hat": "crown",
-   "photo": "File:Adjaruli Khachapuri (48).jpg", "lift": 0.42, "photo_b": "File:Adjarian khachapuri in Tbilisi - March 2023.jpg"},
-  {"say": "One boat to share, or one each? Follow for Berlin's best food!",
-   "show": "One boat to share, or one each? Follow for Berlin's best food!",
-   "visual": {"type": "cta", "line1": "SHARE ONE,", "line2": "OR ONE EACH?", "verdict": "ONE EACH", "flag_icon": "flag_ge"},
-   "pose": "point_down", "emotion": "wink", "move": "hop", "then": {"at": 2.0, "pose": "celebrate", "emotion": "yum"},
-   "photo": "File:Batumi - Khachapuri amb ou.jpg"}
+   "visual": {
+    "type": "number",
+    "label": "#1 · GOLDEN FLEECE",
+    "value": "€14.50",
+    "sub": "delivery menu price"
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "spin",
+   "jump": true,
+   "hat": "crown",
+   "photo": "File:Adjaruli Khachapuri (48).jpg",
+   "lift": 0.42,
+   "photo_b": "File:Adjarian khachapuri in Tbilisi - March 2023.jpg"
+  },
+  {
+   "say": "Who are you sharing it with? Follow for Berlin's best food!",
+   "show": "Who are you sharing it with? Follow for Berlin's best food!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHO ARE YOU",
+    "line2": "SHARING IT WITH?",
+    "verdict": "ONE EACH",
+    "flag_icon": "flag_ge"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "yum"
+   },
+   "photo": "File:Batumi - Khatxapuri amb ou.jpg"
+  }
  ]
 }
