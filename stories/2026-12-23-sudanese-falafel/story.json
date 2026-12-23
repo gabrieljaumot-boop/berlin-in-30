@@ -76,7 +76,12 @@
    "emotion": "yum",
    "move": "hop",
    "jump": true,
-   "show": "Berlin's best falafel isn't on Sonnenallee. It's Sudanese, with peanut sauce."
+   "show": "Berlin's best falafel isn't on Sonnenallee. It's Sudanese, with peanut sauce.",
+   "photo": "File:Falafel (49728839526).jpg",
+   "cut": {
+    "photo": "File:Gado Gado PTG Gourmet IITMandi Nov17 D72 3256.jpg"
+   },
+   "focus": 0.25
   },
   {
    "say": "The place: Nil, in Friedrichshain. Falafel in bread: six euros.",
@@ -90,7 +95,9 @@
    "pose": "point_up",
    "emotion": "euro",
    "move": "slide",
-   "prop": "money"
+   "prop": "money",
+   "photo": "File:Falafel in a pita.jpg",
+   "photo_b": "File:BVG Bus 240 Berlin.jpg"
   },
   {
    "say": "The sauce has a story. A guest with a nut allergy asked for it on the side.",
@@ -98,12 +105,15 @@
     "type": "headline",
     "kicker": "THE SAUCE STORY",
     "title": "NUT ALLERGY",
-    "sub": "“Sauce on the side, please”"
+    "sub": "The guest asked: sauce on the side"
    },
    "pose": "explain",
    "emotion": "shock",
    "move": "peek",
-   "show": "The sauce has a story. A guest with a nut allergy asked for it on the side."
+   "show": "The sauce has a story. A guest with a nut allergy asked for it on the side.",
+   "photo": "File:Peanuts (Arachis hypogaea) - in shell, shell cracked open, shelled, peeled.jpg",
+   "photo_b": "File:Doppinda.JPG",
+   "focus": 0.3
   },
   {
    "say": "That peanut sauce became the reason people kept coming back.",
@@ -116,7 +126,9 @@
    "pose": "celebrate",
    "emotion": "heart",
    "move": "dance",
-   "show": "That peanut sauce became the reason people kept coming back."
+   "show": "That peanut sauce became the reason people kept coming back.",
+   "photo": "File:Gado Gado-02.jpg",
+   "focus": 0.9
   },
   {
    "say": "At Nil, order it by its Sudanese name: tamiya.",
@@ -129,7 +141,8 @@
    "pose": "neutral",
    "emotion": "smug",
    "move": "bounce",
-   "show": "At Nil, order it by its Sudanese name: tamiya."
+   "show": "At Nil, order it by its Sudanese name: tamiya.",
+   "photo": "File:صناعة الطعمية \"فلافل\" 01.jpg"
   },
   {
    "say": "Too far away? Sahara Imbiss makes it too, with eleven shops across Berlin.",
@@ -142,7 +155,9 @@
    },
    "pose": "explain",
    "emotion": "star",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Falafel in Dohuk.jpg",
+   "photo_b": "File:Falafel wraps at Anonymous Festival 2025 - 54744692230.jpg"
   },
   {
    "say": "So: sesame, or peanut? Follow for Berlin's best food!",
@@ -160,7 +175,9 @@
     "pose": "celebrate",
     "emotion": "yum"
    },
-   "show": "So: sesame, or peanut? Follow for Berlin's best food!"
+   "show": "So: sesame, or peanut? Follow for Berlin's best food!",
+   "photo": "File:Falafel (49728839526).jpg",
+   "focus": 0.25
   }
  ]
 }
