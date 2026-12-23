@@ -174,4 +174,26 @@ def flag_in(s, col=None, t=0.0):
         im.alpha_composite(fl.crop((x, 0, x + 1, h)), (int((s - w) / 2) + x, int((s - h) / 2 + dy)))
     return im
 
+def flag_ge(s, col=None, t=0.0):
+    """Georgian flag (full colour, waving; white, red St George's cross, four small red crosses). Ignores col."""
+    w, h = int(s * 0.92), int(s * 0.61)
+    red = (218, 41, 28, 255)
+    fl = Image.new("RGBA", (w, h), (255, 255, 255, 255)); d = ImageDraw.Draw(fl)
+    b = h * 0.1                                    # half the width of the big cross (1/5 of the height)
+    d.rectangle((w / 2 - b, 0, w / 2 + b, h), fill=red); d.rectangle((0, h / 2 - b, w, h / 2 + b), fill=red)
+    R, k = h * 0.115, h * 0.036
+    for cx in ((w / 2 - b) / 2, w - (w / 2 - b) / 2):
+        for cy in ((h / 2 - b) / 2, h - (h / 2 - b) / 2):
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):      # each arm widens slightly towards its end
+                px, py = -dy, dx
+                d.polygon([(cx + px * k * .7, cy + py * k * .7), (cx + dx * R + px * k * 1.3, cy + dy * R + py * k * 1.3),
+                           (cx + dx * R - px * k * 1.3, cy + dy * R - py * k * 1.3), (cx - px * k * .7, cy - py * k * .7)], fill=red)
+            d.rectangle((cx - k, cy - k, cx + k, cy + k), fill=red)
+    d.rectangle((0, 0, w - 1, h - 1), outline=(0, 0, 0, 90), width=max(2, s // 90))
+    im, _ = _canvas(s); amp = s * 0.035
+    for x in range(w):
+        dy = amp * math.sin(x / w * 2 * math.pi * 1.2 - t * 7) * (x / w)
+        im.alpha_composite(fl.crop((x, 0, x + 1, h)), (int((s - w) / 2) + x, int((s - h) / 2 + dy)))
+    return im
+
 ICONS = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_")}
