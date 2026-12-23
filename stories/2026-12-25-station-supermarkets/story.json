@@ -25,7 +25,7 @@
   "b": "All set"
  },
  "caption": {
-  "text": "Berlin's shops are shut for 3 days… but these supermarkets are open today 🛒\n\nClosed: Fri 25 + Sat 26 (holidays) and Sun 27. Next normal shopping day: Mon 28 Dec.\n\nOpen at big stations (usually ~8:00-22:00):\n• Hauptbahnhof: Rewe, Denns\n• Ostbahnhof: Rewe, Penny\n• Friedrichstraße, Südkreuz, Lichtenberg: Edeka\n• Gesundbrunnen, Ostkreuz, Zoo: Denns\n• BER Terminal 1: Rewe, 24 hours\nHoliday hours can differ: check before you go.\n\nWhat did you forget?\n\nFollow @berlinin30 for Berlin tips, every day.",
+  "text": "Berlin's shops are shut for 3 days… but these supermarkets are open today 🛒\nSupermarkets open on Christmas Day in Berlin.\n\nClosed: Fri 25 + Sat 26 (holidays) and Sun 27. Next normal shopping day: Mon 28 Dec.\n\nOpen at big stations (usually ~8:00-22:00):\n• Hauptbahnhof: Rewe, Denns\n• Ostbahnhof: Rewe, Penny\n• Friedrichstraße, Südkreuz, Lichtenberg: Edeka\n• Gesundbrunnen, Ostkreuz, Zoo: Denns\n• BER Terminal 1: Rewe, 24 hours\nHoliday hours can differ: check before you go.\n\nWhat did you forget?\n\nFollow @berlinin30 for Berlin tips, every day.",
   "hashtags": [
    "Berlin",
    "Weihnachten",
@@ -66,13 +66,14 @@
     ]
    },
    "emotion": "shock",
-   "move": "shake",
+   "move": "hop",
    "photo": "File:Berlin Ostbahnhof interior4.JPG",
    "jump": true,
    "cut": {
     "photo": "File:2019-08-01 Krustenbrot for sale at supermarket.jpg"
    },
-   "video": "File:Berlin Gesundbrunnen station lub 2026-02-07 night.webm"
+   "video": "File:Berlin Gesundbrunnen station lub 2026-02-07 night.webm",
+   "prop": "bag"
   },
   {
    "say": "Holidays today and tomorrow, then Sunday, so shops reopen on Monday, the twenty-eighth of December.",
@@ -150,5 +151,6 @@
    "move": "dance",
    "photo": "File:Berlin Ostbahnhof interior4.JPG"
   }
- ]
+ ],
+ "outfit": "hoodie"
 }

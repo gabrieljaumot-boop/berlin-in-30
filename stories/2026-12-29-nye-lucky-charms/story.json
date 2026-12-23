@@ -24,7 +24,7 @@
   "b": "Weird, no"
  },
  "caption": {
-  "text": "Silvester in Berlin: Germany banned its own New Year's tradition 🧪\n\nBleigießen: melt lead on a spoon, drop it in cold water, read your future in the shape. The kits were over 70% lead, and since 2018 EU lead limits took them off the shelves. Now Germans pour wax instead.\n\nMore German Silvester luck:\n• a carp scale in your wallet, so the money never runs out\n• marzipan pigs\n• chimney sweeps: touch the soot for luck\n\nWhich one are you trying this year?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "text": "Berlin New Year: Bleigießen is banned in Germany. It was toxic 🧪\nNew Year traditions in Germany, and what Berliners do instead.\n\nBleigießen: melt lead on a spoon, drop it in cold water, read your future in the shape. The kits were over 70% lead, and since 2018 EU lead limits took them off the shelves. Now Germans pour wax instead.\n\nMore German Silvester luck:\n• a carp scale in your wallet, so the money never runs out\n• marzipan pigs\n• chimney sweeps: touch the soot for luck\n\nWhich one are you trying this year?\n\nFollow @berlinin30 for free Berlin, every day.",
   "hashtags": [
    "Berlin",
    "Silvester",
@@ -50,14 +50,14 @@
  ],
  "scenes": [
   {
-   "say": "Germany banned its own New Year's tradition. It was toxic.",
-   "show": "Germany banned its own New Year's tradition. It was toxic.",
+   "say": "Bleigießen is banned in Germany. It was toxic.",
+   "show": "Bleigießen is banned in Germany. It was toxic.",
    "visual": {
     "type": "hook",
     "sticker": "SILVESTER",
     "lines": [
-     "GERMANY BANNED",
-     "ITS OWN TRADITION"
+     "BLEIGIESSEN:",
+     "BANNED"
     ],
     "hot": [
      "BANNED",
@@ -69,15 +69,16 @@
     ]
    },
    "pose": "surprised",
-   "emotion": "shock",
-   "move": "shake",
+   "emotion": "wink",
+   "move": "peek",
    "jump": true,
    "photo": "File:New Year Berlin.jpg",
    "video": "File:Berlin-Mitte from Drachenberg during new year celebration 2023 01.webm",
    "video_speed": 1.0,
    "cut": {
     "photo": "File:Bleigiessen-Set.jpg"
-   }
+   },
+   "prop": "magnifier"
   },
   {
    "say": "Bleigießen: melt lead, drop it in cold water, read your future in the shape.",
@@ -180,5 +181,6 @@
    },
    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
   }
- ]
+ ],
+ "outfit": "detective"
 }

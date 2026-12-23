@@ -1,0 +1,171 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "kater-60h",
+ "topic": "plans",
+ "seed": 1228,
+ "outfit": "party",
+ "prop": "sparkler",
+ "send_to": "the friend who always says 'just one more hour'",
+ "teaser": {
+  "text": "WAIT FOR THE HISTORY",
+  "from": 1,
+  "to": 2
+ },
+ "german": [
+  "Kater",
+  "Friedrichshain",
+  "Holzmarkt"
+ ],
+ "pinned_comment": "Kater (called Kater Blau until 2025) opened in 2014 on the Holzmarkt grounds by the Spree, where Bar 25 opened in 2003; the team came from Bar 25. NYE 2026/27 'Shining in the Dark' (katerclub.de + Resident Advisor, checked 21 Dec): Thu 31 Dec 22:00 to Sun 3 Jan 10:00, 40+ names across Hopper, Acid Bogen, Extra and Extra Extra (Britta Arnold, Esther Silex, Kid Simius, Alex Neri, Rosa Red and more). 18+, presale tickets on RA plus more at the club, a €5 re-entry fee may apply. How many of the 60 hours are you doing?",
+ "story_poll": {
+  "q": "60 hours at Kater?",
+  "a": "All of it",
+  "b": "One night is plenty"
+ },
+ "caption": {
+  "text": "This Berlin club on the Spree won't close for 60 hours this New Year 🪩🌊\nNew Year's Eve parties in Berlin: Kater, the old Kater Blau 🐱💙\n\n🎆 NYE 2026/27 at Kater @kater.berlin (Resident Advisor + katerclub.de):\n🕙 Thu 31 Dec 22:00 → Sun 3 Jan 10:00 (60 h)\n🎧 40+ DJs on 4 floors: Hopper, Acid Bogen, Extra, Extra Extra\n🔊 Britta Arnold @brittaarnold25, Esther Silex @esthersilex, Kid Simius, Alex Neri, Rosa Red…\n🔞 18+, a €5 re-entry fee may apply 💶\n\n🏚️ Built where Bar 25 stood, the riverside club that opened in 2003.\n\n👯 Who are you taking for the full 60 hours?\n\n🐻 Follow @berlinin30 for Berlin's best plans.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNightlife",
+   "Silvester",
+   "BerlinTechno",
+   "NewYearsEve"
+  ],
+  "alt_text": "Animated Berlin bear in a black club outfit explains that the Berlin club Kater, formerly Kater Blau, on the river Spree, stays open 60 hours for New Year from Thursday 31 December 10 pm to Sunday 3 January 10 am, with over 40 DJs, on the site where Bar 25 once stood."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor – Kater: Shining in the Dark",
+   "url": "https://ra.co/events/2539923"
+  },
+  {
+   "name": "Kater – NYE lineup",
+   "url": "https://www.katerclub.de/"
+  },
+  {
+   "name": "Mixmag – Kater Blau rebrands to Kater (opened 2014, team from Bar 25)",
+   "url": "https://mixmag.net/read/berlin-venue-kater-blau-new-era-rebrands-kater-news"
+  },
+  {
+   "name": "visitBerlin – Kater Blau (Bar 25 opened 2003, Holzmarkt)",
+   "url": "https://www.visitberlin.de/en/kater-blau"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin club sits on the river. And it won't close for sixty hours.",
+   "show": "This Berlin club sits on the river. And it won't close for 60 hours.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN NYE",
+    "lines": [
+     "KATER",
+     "ON THE SPREE"
+    ],
+    "hot": [
+     "SPREE",
+     "60"
+    ],
+    "lines2": [
+     "OPEN",
+     "60 HOURS"
+    ]
+   },
+   "pose": "point",
+   "emotion": "shock",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:Kater Blau Berlin.JPG",
+   "cut": {
+    "photo": "File:Kater Blau Berlin Interior.jpg"
+   }
+  },
+  {
+   "say": "Most parties: one night. Kater: Thursday the thirty-first, ten pm, to Sunday the third.",
+   "show": "Most parties: one night. Kater: Thursday 31st, 10 pm, to Sunday 3rd.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "Most parties",
+     "place": "one night",
+     "price": "1 NIGHT"
+    },
+    "bottom": {
+     "label": "Kater",
+     "place": "Thu 22:00 → Sun 10:00",
+     "price": "60 H"
+    }
+   },
+   "emotion": "dizzy",
+   "move": "slide",
+   "photo": "File:Kater Blau Berlin Café.jpg",
+   "photo2": "File:Kater Blau Berlin Seats.jpg"
+  },
+  {
+   "say": "Over forty DJs, on four floors. Hopper, Acid Bogen, and two extra rooms.",
+   "show": "Over 40 DJs, on 4 floors. Hopper, Acid Bogen, and two extra rooms.",
+   "visual": {
+    "type": "number",
+    "label": "KATER · NYE",
+    "value": "40+ DJs",
+    "sub": "Hopper · Acid Bogen · Extra · Extra Extra"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Kater Blau Berlin Graffito.jpg",
+   "photo_b": "File:Kater Blau Berlin Blue Tomcat.jpg"
+  },
+  {
+   "say": "It stands where Bar twenty-five was: the riverside club that opened in two thousand three.",
+   "show": "It stands where Bar 25 was: the riverside club that opened in 2003.",
+   "visual": {
+    "type": "headline",
+    "kicker": "KATER · SINCE 2014",
+    "title": "WHERE BAR 25 STOOD",
+    "sub": "Holzmarkt, Friedrichshain"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "bounce",
+   "photo": "File:Kater Blau Berlin Katerpelle.jpg",
+   "photo_b": "File:Kater Blau Berlin Photoautomat.jpg"
+  },
+  {
+   "say": "Eighteen plus. Re-entry can cost five euros.",
+   "show": "18+. Re-entry can cost €5.",
+   "visual": {
+    "type": "headline",
+    "kicker": "KATER · DOOR RULES",
+    "title": "18+ · RE-ENTRY €5",
+    "sub": "Check RA before you go"
+   },
+   "pose": "neutral",
+   "emotion": "cool",
+   "move": "bounce",
+   "prop": "ticket",
+   "photo": "File:Kater Blau Berlin Bar.jpg"
+  },
+  {
+   "say": "One night, or sixty hours? Follow for Berlin's best plans!",
+   "show": "One night, or 60 hours? Follow for Berlin's best plans!",
+   "visual": {
+    "type": "cta",
+    "line1": "ONE NIGHT,",
+    "line2": "OR 60 HOURS?",
+    "verdict": "PACE YOURSELF"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "party"
+   },
+   "photo": "File:Kater Blau Berlin.JPG"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "query": "Deutsche Oper Berlin foyer",
+ "results": [
+  {
+   "title": "File:Foyer of Deutsche Oper Berlin with Christmas tree.jpg",
+   "author": "Gerda Arendt",
+   "license": "CC0",
+   "ok": true,
+   "w": 3284,
+   "h": 2463,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Foyer_of_Deutsche_Oper_Berlin_with_Christmas_tree.jpg/960px-Foyer_of_Deutsche_Oper_Berlin_with_Christmas_tree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Foyer_of_Deutsche_Oper_Berlin_with_Christmas_tree.jpg",
+   "date": "2023-12-19",
+   "index": 1
+  },
+  {
+   "title": "File:Berlin Deutsche Oper Foyer 2.jpg",
+   "author": "Photo: Andreas Praefcke",
+   "license": "CC BY 3.0",
+   "ok": true,
+   "w": 3264,
+   "h": 2448,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Berlin_Deutsche_Oper_Foyer_2.jpg/960px-Berlin_Deutsche_Oper_Foyer_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin_Deutsche_Oper_Foyer_2.jpg",
+   "date": "2009-04",
+   "index": 2
+  },
+  {
+   "title": "File:Berlin Deutsche Oper Foyer.jpg",
+   "author": "Photo: Andreas Praefcke",
+   "license": "CC BY 3.0",
+   "ok": true,
+   "w": 3264,
+   "h": 2448,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Berlin_Deutsche_Oper_Foyer.jpg/960px-Berlin_Deutsche_Oper_Foyer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin_Deutsche_Oper_Foyer.jpg",
+   "date": "2009-04",
+   "index": 3
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-N1215-0008, Berlin, Solidaritätskonzert im \"Berliner Ensemble\".jpg",
+   "author": "Katscherowski (verehel. Stark),",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 790,
+   "h": 493,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/18/Bundesarchiv_Bild_183-N1215-0008%2C_Berlin%2C_Solidarit%C3%A4tskonzert_im_%22Berliner_Ensemble%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-N1215-0008,_Berlin,_Solidarit%C3%A4tskonzert_im_%22Berliner_Ensemble%22.jpg",
+   "date": "15 Decembe",
+   "index": 7
+  }
+ ]
+}

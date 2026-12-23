@@ -1,0 +1,189 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "sisyphos",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 1222,
+ "outfit": "party",
+ "send_to": "the rave friend who only ever talks about Berghain",
+ "teaser": {
+  "text": "WAIT FOR THE CATCH",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Rummelsburg",
+  "Hauptstraße",
+  "Sisyphos"
+ ],
+ "pinned_comment": "Small print: the number 1 comes from Time Out's list of Europe's best nightclubs (8 September 2026), with one club per city, so Berghain wasn't on it. The factory made Spratt's dog biscuits here from 1894, became a state-owned animal feed plant in East Germany and stopped in 1992. An arts association moved in in 2008, first parties in 2009. Better than Berghain, yes or no?",
+ "story_poll": {
+  "q": "Better night out?",
+  "a": "Berghain",
+  "b": "Sisyphos"
+ },
+ "caption": {
+  "text": "Europe's best club is in Berlin, and it's not Berghain. It's an old dog biscuit factory 🐶🪩\nBest clubs in Berlin: Sisyphos in Rummelsburg 🏭\n\n🏆 Number 1 in Time Out's list of Europe's best nightclubs, September 2026 (one club per city)\n🦴 1894: Spratt's dog biscuit factory. Parties since 2009\n🔊 5 indoor stages + a big garden with a pond 🌳\n🕙 Usually Friday night → Monday morning (check the calendar on their site 📅)\n🔞 21+, no photos: phone cameras get covered 📵\n❄️ The catch: after New Year it usually takes a winter break until around March\n📍 Hauptstraße 15, Rummelsburg 🚋 Tram 21\n\n👯 Who are you taking?\n\n🐻 Follow @berlinin30 for Berlin's best plans.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNightlife",
+   "Sisyphos",
+   "BerlinTechno",
+   "BerlinClubs"
+  ],
+  "alt_text": "Animated Berlin bear in party clothes shows Sisyphos, a techno club in a former dog biscuit factory in Berlin-Rummelsburg that Time Out ranked number one in Europe in 2026: five indoor stages, a garden with a pond, 21 plus, no photos, winter break after New Year."
+ },
+ "sources": [
+  {
+   "name": "Time Out – Europe's best nightclubs (8 Sep 2026: 1. Sisyphos; five indoor stages, garden, pond, no photos)",
+   "url": "https://www.timeout.com/news/europes-best-night-club-ranking-090826"
+  },
+  {
+   "name": "Entwicklungsstadt – Sisyphos war früher Hundekuchenfabrik (Spratt's 1894, production ended 1992, parties since 2009)",
+   "url": "https://www.entwicklungsstadt.de/europas-bester-club-sisyphos-war-frueher-hundekuchen-fabrik/"
+  },
+  {
+   "name": "Techno Airlines – Inside Sisyphos (Friday to Monday, 21+, winter break until about March)",
+   "url": "https://www.technoairlines.com/blog/inside-sisyphos-berlin-photos-videos"
+  },
+  {
+   "name": "Berliner Kurier – Sisyphos club ranking (one club per city)",
+   "url": "https://www.berliner-kurier.de/article/sisyphos-berlin-club-ranking-10448026"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Europe's best club isn't Berghain. It's an old dog biscuit factory.",
+   "show": "Europe's best club isn't Berghain. It's an old dog biscuit factory.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "EUROPE'S",
+     "BEST CLUB"
+    ],
+    "hot": [
+     "BEST CLUB",
+     "DOG BISCUIT"
+    ],
+    "lines2": [
+     "A DOG BISCUIT",
+     "FACTORY"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "party",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:Sisyphos Nightclub Berlin.jpg",
+   "cut": {
+    "photo": "File:Dog biscuits (14345200038).jpg"
+   }
+  },
+  {
+   "say": "Eighteen ninety-four: dog biscuits. Now: Sisyphos, Time Out's number one club in Europe.",
+   "show": "1894: dog biscuits. Now: Sisyphos, Time Out's number 1 club in Europe.",
+   "visual": {
+    "type": "split",
+    "strike_at": 99,
+    "top": {
+     "label": "1894",
+     "place": "Spratt's factory",
+     "price": "DOG BISCUITS"
+    },
+    "bottom": {
+     "label": "Now",
+     "place": "Sisyphos",
+     "price": "#1"
+    },
+    "reveal_at": 2.3
+   },
+   "emotion": "laugh",
+   "move": "slide",
+   "photo": "File:Spratt's Dog and Puppy Cakes Biscuits pour chiens et chiots de Spratt (20439318096).jpg",
+   "photo2": "File:Sisyphos hauptstr-15 lichtenberg 2022-08-14.png"
+  },
+  {
+   "say": "Inside: five stages. Outside: a big garden, with its own pond.",
+   "show": "Inside: 5 stages. Outside: a big garden, with its own pond.",
+   "visual": {
+    "type": "number",
+    "label": "SISYPHOS · RUMMELSBURG",
+    "value": "5",
+    "sub": "indoor stages + garden + pond"
+   },
+   "pose": "explain",
+   "emotion": "aww",
+   "move": "bounce",
+   "photo": "File:Sisyphos Nightclub Berlin April 2022.jpg",
+   "lift": 0.42,
+   "dim": 0.02
+  },
+  {
+   "say": "The party usually runs all weekend, day and night.",
+   "show": "The party usually runs all weekend, day and night.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ONE PARTY",
+    "title": "FRI → MON",
+    "sub": "Check their calendar first"
+   },
+   "pose": "celebrate",
+   "emotion": "dizzy",
+   "move": "dance",
+   "photo": "File:Sisyphos Nightclub Berlin Entrance Bikes.jpg"
+  },
+  {
+   "say": "At the door: twenty-one plus, and they cover your phone camera. No photos.",
+   "show": "At the door: 21+, and they cover your phone camera. No photos.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "21+ · NO PHOTOS",
+    "pill": "THEY COVER YOUR CAMERA"
+   },
+   "pose": "neutral",
+   "emotion": "cool",
+   "move": "bounce",
+   "prop": "phone",
+   "photo": "File:Sisyphos eingang 2022-08-14.png",
+   "lift": 0.35
+  },
+  {
+   "say": "The catch? After New Year, it usually sleeps until around March.",
+   "show": "The catch? After New Year, it usually sleeps until around March.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE CATCH",
+    "title": "WINTER BREAK",
+    "sub": "Usually: after New Year → around March"
+   },
+   "pose": "worried",
+   "emotion": "sleepy",
+   "move": "peek",
+   "outfit": "pyjamas",
+   "photo": "File:Sisyphos Nightclub Berlin Entrance Gate.jpg"
+  },
+  {
+   "say": "Berghain, or the biscuit factory? Follow for Berlin's best plans!",
+   "show": "Berghain, or the biscuit factory? Follow for Berlin's best plans!",
+   "visual": {
+    "type": "cta",
+    "line1": "BERGHAIN, OR THE",
+    "line2": "BISCUIT FACTORY?",
+    "verdict": "GO BEFORE THE NAP"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "party"
+   },
+   "photo": "File:Sisyphos Nightclub Berlin.jpg"
+  }
+ ]
+}

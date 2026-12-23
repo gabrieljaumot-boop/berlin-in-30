@@ -1,0 +1,197 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "best-doner",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 1302,
+ "outfit": "chef",
+ "send_to": "the friend who still queues at Mustafa's",
+ "teaser": {
+  "text": "WAIT FOR THE BEEF ONE",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Rüyam",
+  "Schöneberg",
+  "Döner",
+  "Kebap",
+  "Gemüse",
+  "Mustafa's",
+  "Imren"
+ ],
+ "pinned_comment": "Small print: this ranking is ours, but we're not alone. Rüyam is also number 1 on doener.io and in Berlin Authority's 2026 list, and shows 4.9 out of 5 from more than 44,000 Google reviews (November 2026). Mustafa's still makes a great Gemüse Kebap! Holiday hours can change, so check before you go. What's your number 1?",
+ "story_poll": {
+  "q": "Better döner?",
+  "a": "Mustafa's",
+  "b": "Rüyam"
+ },
+ "caption": {
+  "text": "Berlin's best döner isn't at Mustafa's 🥙🔥\nBest döner kebab in Berlin: our number 1 is in Schöneberg 👇\n\n🥇 Rüyam Gemüse Kebap @rueyamgemuesekebap: 4.9 ⭐ from 44,000+ Google reviews\n📍 Hauptstraße 36, Schöneberg (+ Schönhauser Allee 44A, Prenzlauer Berg)\n🎫 Take a number, wait with a free tea 🫖\n💶 Around €7, bring cash 💵\n🕙 Usually 11:00 → midnight (check holiday hours 🎄)\n\n🥈 Team beef: Imren Grill, bakes its own bread 🥩🍞\n📍 Boppstraße 10, Kreuzberg\n\n👯 Who are you taking?\n\n🐻 Follow @berlinin30 for the best food in Berlin.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "Döner",
+   "BerlinEats",
+   "Schöneberg"
+  ],
+  "alt_text": "Animated Berlin bear dressed as a chef explains where to find Berlin's best döner kebab: Rüyam in Schöneberg, rated 4.9 from more than 44,000 reviews with free tea while you wait, and Imren Grill in Kreuzberg for beef döner."
+ },
+ "sources": [
+  {
+   "name": "Wanderlog – Rüyam (4.9 on Google, 44,267 reviews; Hauptstraße 36; free tea; order number)",
+   "url": "https://wanderlog.com/place/details/120185/ryam-gemse-kebab"
+  },
+  {
+   "name": "Walk of Berlin – best döner 2026 (Rüyam ~€7, waiting number, free tea)",
+   "url": "https://www.walkofberlin.com/post/5-best-d%C3%B6ner-kebab-spots-in-berlin-you-need-to-try-in-2026"
+  },
+  {
+   "name": "Berlin Authority – 10 best döner (updated Dec 2026: 1. Rüyam; hours, €5-8)",
+   "url": "https://berlinauthority.com/en/articles/best-doner-kebab-berlin"
+  },
+  {
+   "name": "Berlin Food Stories – Imren, the old school beef döner (own bread)",
+   "url": "https://berlinfoodstories.com/reviews/the-old-school-beef-doner"
+  },
+  {
+   "name": "berlin.de – Berlin's best döner kebab (Imren, Rüyam)",
+   "url": "https://www.berlin.de/en/tourism/insider-tips/7409762-5766508-berlins-best-doner-kebab.en.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's best Döner isn't at Mustafa's. It's in Schöneberg.",
+   "show": "Berlin's best döner isn't at Mustafa's. It's in Schöneberg.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BEST DÖNER",
+    "lines": [
+     "BEST DÖNER?",
+     "NOT HERE"
+    ],
+    "hot": [
+     "NOT HERE",
+     "SCHÖNEBERG"
+    ],
+    "lines2": [
+     "IT'S IN",
+     "SCHÖNEBERG"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "hop",
+   "photo": "File:Warteschlange an Mustafa's Gemüse Kebap (Berlin, 2018).jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Chicken Döner in Berlin.jpg"
+   }
+  },
+  {
+   "say": "Mustafa's has the famous queue. Rüyam has four point nine stars, from forty-four thousand reviews.",
+   "show": "Mustafa's has the famous queue. Rüyam has 4.9 stars, from 44,000 reviews.",
+   "visual": {
+    "type": "split",
+    "strike_at": 99,
+    "top": {
+     "label": "Famous",
+     "place": "Mustafa's",
+     "price": "THE QUEUE"
+    },
+    "bottom": {
+     "label": "Our #1",
+     "place": "Rüyam (out of 5)",
+     "price": "4.9"
+    },
+    "reveal_at": 2.4
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "slide",
+   "photo": "File:Kreuzberg Mehringdamm Gemüse Kebap.jpg",
+   "photo2": "File:Lunch (47472550511).jpg"
+  },
+  {
+   "say": "You'll wait here too. But you get a number, and the tea is free.",
+   "show": "You'll wait here too. But you get a number, and the tea is free.",
+   "visual": {
+    "type": "headline",
+    "kicker": "WHILE YOU WAIT",
+    "title": "FREE TEA",
+    "sub": "Take a number first"
+   },
+   "pose": "neutral",
+   "emotion": "aww",
+   "move": "bounce",
+   "photo": "File:CaybARDAK.jpg"
+  },
+  {
+   "say": "Then: Gemüse Kebap. Chicken, fried vegetables, fresh herbs. About seven euros.",
+   "show": "Then: Gemüse Kebap. Chicken, fried vegetables, fresh herbs. About €7.",
+   "visual": {
+    "type": "number",
+    "label": "GEMÜSE KEBAP",
+    "value": "€7",
+    "sub": "chicken + fried vegetables + herbs"
+   },
+   "pose": "celebrate",
+   "emotion": "yum",
+   "move": "dance",
+   "photo": "File:Hahnchen Doner mit Gemuse at Mustafas Gemusekebap.jpg",
+   "prop": "doener",
+   "lift": 0.3
+  },
+  {
+   "say": "Team beef? Go to Imren Grill, in Kreuzberg. They even bake their own bread.",
+   "show": "Team beef? Go to Imren Grill, in Kreuzberg. They even bake their own bread.",
+   "visual": {
+    "type": "headline",
+    "kicker": "TEAM BEEF",
+    "title": "IMREN GRILL",
+    "sub": "Bakes its own bread"
+   },
+   "pose": "explain",
+   "emotion": "star",
+   "move": "slide",
+   "photo": "File:20240608 Döner Kebab mit Efes Bier Alibaba Bistro Berlin anagoria.jpg",
+   "focus": 0.85
+  },
+  {
+   "say": "And Rüyam is open until midnight.",
+   "show": "And Rüyam is open until midnight.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "calendar",
+    "title": "TILL MIDNIGHT",
+    "pill": "HAUPTSTRASSE 36"
+   },
+   "pose": "point_up",
+   "emotion": "cheeky",
+   "move": "bounce",
+   "photo": "File:A Berlin style Döner with a glass of beer on side.jpg"
+  },
+  {
+   "say": "So: team Mustafa's, or team Rüyam? Follow for Berlin's best food!",
+   "show": "So: team Mustafa's, or team Rüyam? Follow for Berlin's best food!",
+   "visual": {
+    "type": "cta",
+    "line1": "TEAM MUSTAFA'S,",
+    "line2": "OR TEAM RÜYAM?",
+    "verdict": "GO TO SCHÖNEBERG",
+    "follow_reason": "BERLIN FOOD"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Warteschlange an Mustafa's Gemüse Kebap (Berlin, 2018).jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "yum"
+   }
+  }
+ ]
+}

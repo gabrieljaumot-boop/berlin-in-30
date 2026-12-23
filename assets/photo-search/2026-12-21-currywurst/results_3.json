@@ -1,0 +1,41 @@
+{
+ "query": "Wittys Wittenbergplatz",
+ "results": [
+  {
+   "title": "File:Schöneberg Wittenbergplatz Wittys Imbiss.jpg",
+   "author": "Fridolin freudenfett",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 2560,
+   "h": 1920,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Sch%C3%B6neberg_Wittenbergplatz_Wittys_Imbiss.jpg/960px-Sch%C3%B6neberg_Wittenbergplatz_Wittys_Imbiss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sch%C3%B6neberg_Wittenbergplatz_Wittys_Imbiss.jpg",
+   "date": "2016-07-12",
+   "index": 1
+  },
+  {
+   "title": "File:Schöneberg Wittenbergplatz Wittys Imbiss-001.jpg",
+   "author": "Fridolin freudenfett",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 2560,
+   "h": 1920,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Sch%C3%B6neberg_Wittenbergplatz_Wittys_Imbiss-001.jpg/960px-Sch%C3%B6neberg_Wittenbergplatz_Wittys_Imbiss-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sch%C3%B6neberg_Wittenbergplatz_Wittys_Imbiss-001.jpg",
+   "date": "2016-07-12",
+   "index": 2
+  },
+  {
+   "title": "File:WITTYS,PLATZ DER CURRYWURST BERLIN GERMANY APRIL 2012 (7099982827).jpg",
+   "author": "calflier001",
+   "license": "CC BY-SA 2.0",
+   "ok": true,
+   "w": 3047,
+   "h": 1691,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/WITTYS%2CPLATZ_DER_CURRYWURST_BERLIN_GERMANY_APRIL_2012_%287099982827%29.jpg/960px-WITTYS%2CPLATZ_DER_CURRYWURST_BERLIN_GERMANY_APRIL_2012_%287099982827%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:WITTYS,PLATZ_DER_CURRYWURST_BERLIN_GERMANY_APRIL_2012_(7099982827).jpg",
+   "date": "2012-04-16",
+   "index": 3
+  }
+ ]
+}

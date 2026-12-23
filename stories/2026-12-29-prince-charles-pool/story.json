@@ -1,0 +1,167 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "prince-charles-pool",
+ "topic": "plans",
+ "seed": 1229,
+ "outfit": "fancy",
+ "prop": "sparkler",
+ "send_to": "the friend who wants to party but also wants a normal New Year's Day",
+ "teaser": {
+  "text": "WAIT FOR THE HOURS",
+  "from": 1,
+  "to": 1
+ },
+ "german": [
+  "Kreuzberg",
+  "Moritzplatz",
+  "Bechstein",
+  "Prinzenstraße"
+ ],
+ "pinned_comment": "Prince Charles is in the courtyard of the Aufbau-Haus at Moritzplatz (Prinzenstraße 85F, Kreuzberg), once the Bechstein piano factory; the club is built around the factory's former staff swimming pool (visitBerlin, berlin.de). NYE 2026/27, Home Again x KOFFÄIN (Resident Advisor, checked 21 Dec): Thu 31 Dec 22:00 to Fri 1 Jan 09:00, house, with Prosumer, Rosa Red, Black Loops, Thabo, André Dancekowski and more, together with Coco Boule. 21+, tickets on RA, and a ticket doesn't guarantee entry. 60 hours somewhere else, or one night in a pool?",
+ "story_poll": {
+  "q": "NYE: one night or 60 hours?",
+  "a": "One night in the pool",
+  "b": "60 hours, obviously"
+ },
+ "caption": {
+  "text": "This Berlin club hides an old swimming pool, from a piano factory 🏊🎹\nNew Year's Eve parties in Berlin: house music at Prince Charles 🪩\n\n🏭 Prince Charles sits in the old Bechstein piano factory at Moritzplatz, Kreuzberg, built around the workers' former swimming pool 💦\n\n🎆 NYE 2026/27 (Resident Advisor):\n🕙 Home Again x KOFFÄIN, Thu 31 Dec 22:00 → Fri 1 Jan 09:00\n🎧 House: Prosumer, Rosa Red, Black Loops, Thabo and more\n🔞 21+, tickets on RA (a ticket doesn't guarantee entry) 🎟️\n\n😴 One night, not 60 hours: you still get New Year's Day.\n\n👯 Who are you taking?\n\n🐻 Follow @berlinin30 for Berlin's best plans.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNightlife",
+   "Silvester",
+   "HouseMusic",
+   "NewYearsEve"
+  ],
+  "alt_text": "Animated Berlin bear in a tuxedo explains that the Berlin club Prince Charles, at Moritzplatz in Kreuzberg, is built around the former staff swimming pool of the Bechstein piano factory, and throws a house music New Year's Eve party from 10 pm to 9 am, entry from 21."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor – Home Again x KOFFÄIN NYE, Prince Charles",
+   "url": "https://ra.co/events/2588039"
+  },
+  {
+   "name": "visitBerlin – Prince Charles (Bechstein piano factory, former staff swimming pool)",
+   "url": "https://www.visitberlin.de/en/prince-charles"
+  },
+  {
+   "name": "berlin.de – Prince Charles (former swimming pool)",
+   "url": "https://www.berlin.de/en/clubs/8871858-4469452-prince-charles.en.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin club hides a swimming pool. From a piano factory.",
+   "show": "This Berlin club hides a swimming pool. From a piano factory.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN NYE",
+    "lines": [
+     "A CLUB WITH",
+     "A SWIMMING POOL"
+    ],
+    "hot": [
+     "POOL",
+     "PIANO"
+    ],
+    "lines2": [
+     "FROM A",
+     "PIANO FACTORY"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:Aufbau-Verlag-Haus.Moritzplatz.Berlin.JPG",
+   "cut": {
+    "photo": "File:C. Bechstein Poster, about 1920 edit.jpg"
+   }
+  },
+  {
+   "say": "It's Prince Charles, at Moritzplatz. Then: the Bechstein piano factory's staff pool. Now: a club.",
+   "show": "It's Prince Charles, at Moritzplatz. Then: the Bechstein piano factory's staff pool. Now: a club.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "Then",
+     "place": "Bechstein piano factory",
+     "price": "STAFF POOL"
+    },
+    "bottom": {
+     "label": "Now",
+     "place": "Prince Charles",
+     "price": "CLUB"
+    }
+   },
+   "emotion": "aww",
+   "move": "slide",
+   "photo": "File:Bechstein 576 Grand piano (Franz Liszt) - Wooden frame.jpg",
+   "photo2": "File:Aufbau Haus am Moritzplatz.JPG"
+  },
+  {
+   "say": "Most big New Year parties here run sixty hours. This one: ten pm to nine am.",
+   "show": "Most big New Year parties here run 60 hours. This one: 10 pm to 9 am.",
+   "visual": {
+    "type": "number",
+    "label": "PRINCE CHARLES · NYE",
+    "value": "11 H",
+    "sub": "Thu 31 Dec 22:00 → Fri 1 Jan 09:00"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "bounce",
+   "photo": "File:Berlin, Kreuzberg, Prinzenstrasse 85, Aufbau-Haus.jpg",
+   "photo_b": "File:Bechstein-Flügel in der Brenzkirche Stuttgart 01.jpg"
+  },
+  {
+   "say": "House all night: Prosumer, Rosa Red, Black Loops, and more.",
+   "show": "House all night: Prosumer, Rosa Red, Black Loops, and more.",
+   "visual": {
+    "type": "headline",
+    "kicker": "PRINCE CHARLES · LINEUP",
+    "title": "HOUSE ALL NIGHT",
+    "sub": "Prosumer · Rosa Red · Black Loops · Thabo"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Bechstein 576 Grand piano (Franz Liszt) - Klavier.jpg"
+  },
+  {
+   "say": "Twenty-one plus, and a ticket doesn't guarantee entry.",
+   "show": "21+, and a ticket doesn't guarantee entry.",
+   "visual": {
+    "type": "headline",
+    "kicker": "DOOR RULES",
+    "title": "21+ ONLY",
+    "sub": "Ticket ≠ guaranteed entry"
+   },
+   "pose": "neutral",
+   "emotion": "cool",
+   "move": "bounce",
+   "prop": "ticket",
+   "photo": "File:Bechstein 576 Grand piano (Franz Liszt) - Detail.jpg"
+  },
+  {
+   "say": "Sixty hours, or one night by the pool? Follow for Berlin's best plans!",
+   "show": "60 hours, or one night by the pool? Follow for Berlin's best plans!",
+   "visual": {
+    "type": "cta",
+    "line1": "60 HOURS, OR ONE",
+    "line2": "NIGHT BY THE POOL?",
+    "verdict": "YOU KEEP JAN 1"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "party"
+   },
+   "photo": "File:Aufbau-Verlag-Haus.Moritzplatz.Berlin.JPG"
+  }
+ ]
+}

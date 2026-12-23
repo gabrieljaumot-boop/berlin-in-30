@@ -1,12 +1,14 @@
 """Build a reel from a story JSON.
 Usage:  python -m ber30.build stories/2026-12-02-bicing/story.json [--preview]
 Writes, next to the story: reel.mp4, caption.txt, preview.jpg (and work/ temp files)."""
-import json, os, sys, subprocess, time
+import re, json, os, sys, subprocess, time
 from .common import OFFSET, TAIL
-from . import voice, photos, music, sfx
+from . import voice, photos, music, sfx, brand
 from .render import Renderer
 
 MAX_LEN = 60  # soft guide only: ~30 s is the target, longer is fine if the story holds attention
+
+WHO_WITH = ("TOURIST VS LOCAL", "FREE BERLIN", "BEST OF BERLIN", "ONE STOP AWAY", "WEEKEND IN 30")
 
 def resolve_photos(story):
     credits = []
@@ -32,6 +34,12 @@ def resolve_photos(story):
                 a = str(r.get("author", ""))[:28]
                 if a and a not in [c[0] for c in credits]: credits.append((a, r["license"]))
             except Exception as e: print(f"  ! photo2 skipped ({sc['photo2']}): {e}")
+        if sc.get("photo_b"):          # photo B: a second still inside the scene (soft cut mid-scene)
+            try:
+                r = photos.get(sc["photo_b"]); sc["photo_b_path"] = r["path"]; sc["credit_b"] = r["credit"]
+                a = str(r.get("author", ""))[:28]
+                if a and a not in [c[0] for c in credits]: credits.append((a, r["license"]))
+            except Exception as e: print(f"  ! photo_b skipped ({sc['photo_b']}): {e}")
         cut = sc.get("cut")            # hook v4: second shot after the beat ({"photo": "File:..", "video": "File:..webm"})
         if isinstance(cut, dict):
             for key, fn in (("video", photos.get_video), ("photo", photos.get)):
@@ -46,6 +54,8 @@ def resolve_photos(story):
 def caption_text(story, credits):
     c = story.get("caption", {})
     parts = [c.get("text", "").strip()]
+    pn, ptot = brand.part_of(story)
+    if pn and not parts[0].upper().startswith("PART"): parts[0] = f"PART {pn}/{ptot} · " + parts[0]
     if story.get("sources"): parts.append("Source: " + ", ".join(s["name"] for s in story["sources"]))
     if credits: parts.append("📸 Photos: " + ", ".join(f"{a} ({l})" for a, l in credits) + " via Wikimedia Commons")
     if c.get("hashtags"): parts.append(" ".join("#" + h.lstrip("#") for h in c["hashtags"][:5]))
@@ -72,7 +82,17 @@ def extras_text(story, has_b):
     if story.get("pinned_comment"): out.append("PINNED COMMENT (post it yourself right after publishing, then pin it):\n" + story["pinned_comment"])
     sp = story.get("story_poll")
     if sp: out.append(f"STORY RESHARE (share the reel to your Story + poll sticker):\nQ: {sp['q']}\nA: {sp['a']}  /  B: {sp['b']}")
+    tags = []
+    for h in re.findall(r"@([A-Za-z0-9_.]*[A-Za-z0-9_])", story.get("caption", {}).get("text", "")):
+        if h.lower() != "berlinin30" and h not in tags: tags.append(h)
+    if tags: out.append("COLLAB INVITE (Tag people → Invite collaborator): " + ", ".join("@" + t for t in tags[:3]) +
+                        ". If a venue accepts, the reel also shows to its followers; if not, nothing changes. Real venues only, never a fan account.")
     out.append("COVER: in 'Edit cover' pick the first frame (also saved as cover.jpg). It is already 3:4-grid safe.")
+    pn, ptot = brand.part_of(story)
+    if pn and pn < ptot: out.append(f"PART {pn} OF {ptot}: post Part {pn + 1} within ~24 h (Indian Part 2 went out ~19 h after Part 1 and set the "
+                                    f"record: 2,463 views). When it is up, edit this caption's first line to add 'Part {pn + 1} is on the profile'.")
+    if pn and pn > 1: out.append(f"PART {pn}: right after posting, comment on Part {pn - 1} 'Part {pn} is up 👉 @berlinin30' so its viewers find it.")
+    if story.get("trial"): out.append("TRIAL REEL: post this one as a Trial reel (Instagram shows it to non-followers first; share it to your profile later only if it does well). Good for second-chance remakes and hook tests.")
     if has_b: out.append("A/B HOOK: reel_B.mp4 has an alternative hook. Post it as a TRIAL REEL (non-followers only) a few hours later and compare 3-second retention in Insights.")
     return "\n\n".join(out)
 
@@ -91,7 +111,9 @@ def lint(story):
         if len(l) > 20: w.append(f"hook line too long to read in 1 s: '{l}'")
     first = story.get("caption", {}).get("text", "").split("\n")[0].lower()
     if "berlin" not in first: w.append("caption first line has no 'Berlin' keyword (Instagram search)")
-    if not story.get("send_to"): w.append("no 'send_to' (who would DM this to whom?) — sends are the #1 reach signal")
+    if (story.get("topic") == "plans" or (story.get("series") or "").upper() in WHO_WITH) and not re.search(r"(?i)friend|together|mates|date night|your (crew|flatmates|family|partner)|visitors?|who are you taking",
+                                                                    " ".join(s_.get("say", "") for s_ in sc) + story.get("caption", {}).get("text", "")):
+        w.append("no 'who with' line (friends / visitors / who are you taking): reels with one got 1.0% sends vs 0.4% (88 reels)")
     if not story.get("pinned_comment"): w.append("no 'pinned_comment'")
     txt = " ".join([s.get("say", "") + " " + s.get("show", "") for s in sc] + [story.get("caption", {}).get("text", "")]).lower()
     for p in BAIT:
@@ -101,17 +123,22 @@ def lint(story):
     for x in w: print("   ! " + x)
     return w
 
+def apply_defaults(story, base):
+    """Date-based format defaults (shared by build and frames, so a frame check shows what the build renders)."""
+    story.setdefault("date", os.path.basename(base)[:10])
+    if story["date"] >= "2026-12-15":            # Gabriel merged the v4 hook + v5 look on 14 Dec 2026: default for every new reel
+        story.setdefault("hook_style", "full"); story.setdefault("scene_style", "full"); story.setdefault("loop", True)
+        # Gabriel, 15 Dec 2026: no sudden zooms (no jump cuts, no hook snap-in, no punch-ins on beats); scene transitions stay
+        story.setdefault("jumps", False); story.setdefault("snap", False); story.setdefault("punches", False)
+    return story
+
 def main(path, preview_only=False):
     t0 = time.time(); base = os.path.dirname(os.path.abspath(path)); work = os.path.join(base, "work"); os.makedirs(work, exist_ok=True)
     story = json.load(open(path))
     if story["scenes"][0]["visual"]["type"] != "hook":
         sys.exit("ERROR: scene 1 must use the 'hook' template (frame 0 = the hook). Fix story.json and rebuild.")
     lint(story)
-    story.setdefault("date", os.path.basename(base)[:10])
-    if story["date"] >= "2026-12-15":            # Gabriel merged the v4 hook + v5 look on 14 Dec 2026: default for every new reel
-        story.setdefault("hook_style", "full"); story.setdefault("scene_style", "full"); story.setdefault("loop", True)
-        # Gabriel, 15 Dec 2026: no sudden zooms (no jump cuts, no hook snap-in, no punch-ins on beats); scene transitions stay
-        story.setdefault("jumps", False); story.setdefault("snap", False); story.setdefault("punches", False)
+    apply_defaults(story, base)
     root_ = os.path.dirname(base)
     story.setdefault("accent_idx", sum(1 for d in os.listdir(root_) if d < os.path.basename(base) and os.path.isdir(os.path.join(root_, d))))
     if "cover" not in story:   # rotate cover layouts so neighbouring reels in the grid never look the same
@@ -122,6 +149,8 @@ def main(path, preview_only=False):
     print("   cover layout:", story["cover"])
     n = series_number(path, story)
     if n: story["scenes"][0]["visual"]["sticker"] = f"{story['series'].upper()} #{n}"
+    pn, ptot = brand.part_of(story)
+    if pn: story["scenes"][0]["visual"]["sticker"] = f"{(story.get('series') or 'BERLIN').upper()} · PART {pn}/{ptot}"
     print("1/5 photos"); credits = resolve_photos(story)
     miss = [str(k + 1) for k, s_ in enumerate(story["scenes"]) if not s_.get("photo_path")]
     if miss: print(f"   ! NO REAL PHOTO in scene(s) {', '.join(miss)}: get them via the photo bot (photo-requests/) before delivering")
@@ -134,6 +163,9 @@ def main(path, preview_only=False):
     r = Renderer(story, timing, vo)
     r.preview(os.path.join(base, "preview.jpg")); print("   preview:", os.path.join(base, "preview.jpg"))
     r.frame(0.0).save(os.path.join(base, "cover.jpg"), quality=92)
+    try:
+        from . import grid; print("   grid preview:", grid.grid(path))   # v7: the new cover in the profile grid
+    except Exception as e: print("   ! grid preview skipped:", e)
     open(os.path.join(base, "caption.txt"), "w").write(caption_text(story, credits) + "\n\n---\n" + extras_text(story, bool(story.get("hook_b"))))
     if preview_only: return
     if story.get("carousel", story.get("topic") in ("plans", "money", "rules")):

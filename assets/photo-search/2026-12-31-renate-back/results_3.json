@@ -1,0 +1,65 @@
+{
+ "query": "Rummelsburger Bucht Stralau",
+ "results": [
+  {
+   "title": "File:Berlin, Rummelsburger See, Wohnanlage Hauptstrasse.jpg",
+   "author": "Jörg Zägel",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 2824,
+   "h": 1996,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Berlin%2C_Rummelsburger_See%2C_Wohnanlage_Hauptstrasse.jpg/960px-Berlin%2C_Rummelsburger_See%2C_Wohnanlage_Hauptstrasse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin,_Rummelsburger_See,_Wohnanlage_Hauptstrasse.jpg",
+   "date": "2009-11-20",
+   "index": 1
+  },
+  {
+   "title": "File:Schiffe (141362033).jpeg",
+   "author": "Marcel René",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 2048,
+   "h": 833,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Schiffe_%28141362033%29.jpeg/960px-Schiffe_%28141362033%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Schiffe_(141362033).jpeg",
+   "date": "15 Februar",
+   "index": 2
+  },
+  {
+   "title": "File:Dorfkirche Und Kapelle (141362027).jpeg",
+   "author": "Marcel René",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 2048,
+   "h": 1365,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Dorfkirche_Und_Kapelle_%28141362027%29.jpeg/960px-Dorfkirche_Und_Kapelle_%28141362027%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dorfkirche_Und_Kapelle_(141362027).jpeg",
+   "date": "15 Februar",
+   "index": 3
+  },
+  {
+   "title": "File:Berlin-Friedrichshain Liebesinsel.JPG",
+   "author": "Assenmacher",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 1600,
+   "h": 1200,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Berlin-Friedrichshain_Liebesinsel.JPG/960px-Berlin-Friedrichshain_Liebesinsel.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin-Friedrichshain_Liebesinsel.JPG",
+   "date": "2014-02-09",
+   "index": 4
+  },
+  {
+   "title": "File:Pfütze (141362029).jpeg",
+   "author": "Marcel René",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 1441,
+   "h": 2048,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Pf%C3%BCtze_%28141362029%29.jpeg/960px-Pf%C3%BCtze_%28141362029%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pf%C3%BCtze_(141362029).jpeg",
+   "date": "15 Februar",
+   "index": 5
+  }
+ ]
+}

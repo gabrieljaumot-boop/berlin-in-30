@@ -24,7 +24,7 @@
   "b": "No"
  },
  "caption": {
-  "text": "Berlin Christmas fact: in Germany, 26 December isn't Boxing Day 🎄\n\n• 25 Dec: Erster Weihnachtsfeiertag (first Christmas Day)\n• 26 Dec: Zweiter Weihnachtsfeiertag (second Christmas Day)\nBoth are public holidays.\n• 24 Dec (Heiligabend) is the big night with the presents, but NOT a holiday: shops close at 14:00 on Thursday.\n• Traditionally the tree goes up on the 24th and stays until 6 January.\n\nWhat do you call the 26th where you're from?\n\nFollow @berlinin30 for German life, explained.",
+  "text": "Berlin Christmas fact: in Germany, 26 December isn't Boxing Day 🎄\nChristmas holidays in Germany, explained for internationals in Berlin.\n\n• 25 Dec: Erster Weihnachtsfeiertag (first Christmas Day)\n• 26 Dec: Zweiter Weihnachtsfeiertag (second Christmas Day)\nBoth are public holidays.\n• 24 Dec (Heiligabend) is the big night with the presents, but NOT a holiday: shops close at 14:00 on Thursday.\n• Traditionally the tree goes up on the 24th and stays until 6 January.\n\nWhat do you call the 26th where you're from?\n\nFollow @berlinin30 for German life, explained.",
   "hashtags": [
    "Berlin",
    "Weihnachten",
@@ -64,14 +64,15 @@
      "DAY 2"
     ]
    },
-   "emotion": "shock",
-   "move": "shake",
+   "emotion": "laugh",
+   "move": "hop",
    "photo": "File:Christmas tree with presents in a privite house on Christmas Eve night.jpg",
    "jump": true,
    "cut": {
     "photo": "File:Christmas goose (Weihnachtsgans).jpg"
    },
-   "video": "File:Weihnachtsbaum Spieluhr.webm"
+   "video": "File:Weihnachtsbaum Spieluhr.webm",
+   "prop": "gift"
   },
   {
    "say": "Erster and Zweiter Weihnachtsfeiertag: the first and second Christmas Day. Both are days off.",
@@ -97,7 +98,8 @@
    },
    "emotion": "star",
    "move": "bounce",
-   "photo": "File:Christmas tree with presents - 2015.JPG"
+   "photo": "File:Christmas tree with presents - 2015.JPG",
+   "photo_b": "File:Couple sharing christmas presents.jpg"
   },
   {
    "say": "But Heiligabend is no holiday. On Thursday, the twenty-fourth of December, shops close at two p m.",
@@ -138,5 +140,6 @@
    "move": "dance",
    "photo": "File:Christmas tree with presents in a privite house on Christmas Eve night.jpg"
   }
- ]
+ ],
+ "outfit": "xmas"
 }

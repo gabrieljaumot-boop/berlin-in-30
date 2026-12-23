@@ -205,7 +205,9 @@ def cta(img, lt, dur, v, t, inst):
     if 1.4 < lt < fa and not v.get("verdict"):
         text(img, "↓", font(MONT, 120, "Black"), W / 2, 1150 + 18 * math.sin(lt * 7), YEL, alpha=ease_out(prog(lt, 1.4, 0.3)))
     if lt >= fa:
-        pill(img, "FOLLOW  BERLIN IN 30", W / 2, 950, RED, WHITE, size=56, scale=ease_back(prog(lt, fa, 0.4)))
+        r_ = (v.get("_reason") or "").upper()                   # v7: the pill says why to follow ("FOLLOW FOR LOCAL PRICES")
+        s_ = ("FOLLOW " + (r_ if r_.startswith("FOR ") else "FOR " + r_)) if r_ else "FOLLOW  BERLIN IN 30"
+        pill(img, s_, W / 2, 905, RED, WHITE, size=56, scale=ease_back(prog(lt, fa, 0.4)))
     for k, (fx, fy, fs, fr) in enumerate(v.get("flags") or []):
         paste(img, icons.ICONS[v.get("flag_icon", "flag_cl")](fs, None, t + k * 0.4), fx, fy, scale=_pop(lt, 0.3 + 0.1 * k, inst), rot=fr + 4 * math.sin(lt * 3 + k))
 

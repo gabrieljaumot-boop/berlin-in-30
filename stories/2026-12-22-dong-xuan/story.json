@@ -1,0 +1,169 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "dong-xuan",
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 1222,
+ "outfit": "puffer",
+ "hat": "santa",
+ "prop": "bag",
+ "send_to": "the friend who misses Vietnamese food from home",
+ "teaser": {
+  "text": "WAIT FOR THE ONE RULE",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Lichtenberg",
+  "Herzbergstraße"
+ ],
+ "pinned_comment": "Dong Xuan Center, Herzbergstraße 128-139, Lichtenberg. Founded in 2005 by Nguyen Van Hien, a former Vietnamese contract worker in East Germany, and named after Hanoi's Dong Xuan market. The site was a Siemens works from 1872 and later the East German VEB Elektrokohle carbon factory. Six sales halls: food, spices, fabrics, flowers, plus about 50 hairdressers and nail studios and several restaurants. Open Mon and Wed-Sun 10:00-20:00, closed Tuesdays. Tram M8 to Herzbergstraße/Industriegebiet. What do you order first?",
+ "story_poll": {
+  "q": "Been to Dong Xuan?",
+  "a": "Yes, love it",
+  "b": "Not yet, going"
+ },
+ "caption": {
+  "text": "Dong Xuan is Berlin's mini Hanoi, inside an old East German factory 🇻🇳🏭\nVietnamese food and markets in Berlin: Dong Xuan Center in Lichtenberg 🍜\n\n🏭 Once a Siemens works and an East German carbon factory. Since 2005: six halls of Vietnam 🛍️\n👨‍🍳 Founded by a former Vietnamese contract worker, named after Hanoi's famous market\n\n🍜 Phở, bánh mì, bánh xèo, Vietnamese iced coffee ☕\n💐 Food, spices, fabrics, flowers + ~50 hairdressers & nail studios 💅\n📍 Herzbergstraße 128-139, Lichtenberg\n🚋 Tram M8 to Herzbergstraße\n🕙 Mon + Wed-Sun 10:00-20:00\n🚫 Closed on Tuesdays!\n\n👯 Who are you taking for a bowl of phở?\n\n🐻 Follow @berlinin30 for the Berlin secrets locals don't tell you.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "VietnameseFood",
+   "Lichtenberg",
+   "BerlinTips"
+  ],
+  "alt_text": "Animated Berlin bear with a shopping bag shows Dong Xuan Center in Berlin-Lichtenberg, a Vietnamese market with six halls in a former East German factory, with phở and other Vietnamese food, open every day except Tuesday from 10 am to 8 pm, reached by tram M8."
+ },
+ "sources": [
+  {
+   "name": "berlin.de – Dong Xuan Center (hours, closed Tuesday, founder, trams)",
+   "url": "https://www.berlin.de/en/attractions-and-sights/4545977-3104052-dong-xuan-center.en.html"
+  },
+  {
+   "name": "tip Berlin – Dong Xuan Center (six halls, Siemens/VEB Elektrokohle site, founded 2005, food)",
+   "url": "https://www.tip-berlin.de/lifestyle/shopping/dong-xuan-center-lichtenberg-vietnam-in-berlin/"
+  },
+  {
+   "name": "visitBerlin – Dong Xuan Center",
+   "url": "https://www.visitberlin.de/en/dong-xuan-center"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Dong Xuan is Berlin's mini Hanoi. Inside an old East German factory.",
+   "show": "Dong Xuan is Berlin's mini Hanoi. Inside an old East German factory.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN SECRET",
+    "lines": [
+     "BERLIN'S",
+     "MINI HANOI"
+    ],
+    "hot": [
+     "HANOI",
+     "FACTORY"
+    ],
+    "lines2": [
+     "IN AN OLD",
+     "GDR FACTORY"
+    ]
+   },
+   "pose": "point",
+   "emotion": "shock",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:Lichtenberg Herzbergstraße Dong Xuan Center-010.jpg",
+   "cut": {
+    "photo": "File:Dong Xuan Center 2023-10-02 1.jpg"
+   }
+  },
+  {
+   "say": "Then: an East German carbon factory. Since two thousand five: six halls of Vietnam.",
+   "show": "Then: an East German carbon factory. Since 2005: six halls of Vietnam.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "Then",
+     "place": "East German factory",
+     "price": "CARBON"
+    },
+    "bottom": {
+     "label": "Now",
+     "place": "Dong Xuan Center",
+     "price": "6 HALLS"
+    }
+   },
+   "emotion": "aww",
+   "move": "slide",
+   "photo": "File:Lichtenberg Herzbergstraße Dong Xuan Center-0081.jpg",
+   "photo2": "File:(20230122) Dong Xuan Center 08.jpg"
+  },
+  {
+   "say": "A former Vietnamese contract worker founded it, and named it after Hanoi's famous market.",
+   "show": "A former Vietnamese contract worker founded it, and named it after Hanoi's famous market.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE NAME",
+    "title": "FROM HANOI'S DONG XUAN",
+    "sub": "Chợ Đồng Xuân, Hanoi"
+   },
+   "pose": "explain",
+   "emotion": "heart",
+   "move": "bounce",
+   "photo": "File:Another look at the Dong Xuan Market in the Hanoi old quarter (31454085665).jpg",
+   "photo_b": "File:Dong Xuan Market market in the Hanoi old quarter (30645886763).jpg"
+  },
+  {
+   "say": "Come hungry: phở, bánh mì, bánh xèo, and Vietnamese iced coffee.",
+   "show": "Come hungry: phở, bánh mì, bánh xèo, and Vietnamese iced coffee.",
+   "visual": {
+    "type": "headline",
+    "kicker": "DONG XUAN · FOOD",
+    "title": "COME HUNGRY",
+    "sub": "Phở · bánh mì · bánh xèo · iced coffee"
+   },
+   "pose": "celebrate",
+   "emotion": "yum",
+   "move": "bounce",
+   "prop": "none",
+   "photo": "File:Pho Vietnamese noodle soup in Ho Chi Minh City, Vietnam.jpg",
+   "photo_b": "File:Vietnamese Bánh mì (Banh Mi) Sandwich.jpg"
+  },
+  {
+   "say": "Plus spices, fabrics, flowers, and around fifty hairdressers and nail studios.",
+   "show": "Plus spices, fabrics, flowers, and around 50 hairdressers and nail studios.",
+   "visual": {
+    "type": "number",
+    "label": "DONG XUAN · ALSO",
+    "value": "~50",
+    "sub": "hairdressers & nail studios"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "bounce",
+   "photo": "File:(20230122) Dong Xuan Center 07.jpg",
+   "photo_b": "File:(20230122) Dong Xuan Center 06.jpg"
+  },
+  {
+   "say": "Flight to Hanoi, or tram M eight? Just not on Tuesdays. Follow for Berlin secrets!",
+   "show": "Flight to Hanoi, or tram M8? Just not on Tuesdays. Follow for Berlin secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "FLIGHT TO HANOI,",
+    "line2": "OR TRAM M8?",
+    "verdict": "NOT ON TUESDAYS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "happy"
+   },
+   "photo": "File:Lichtenberg Herzbergstraße Dong Xuan Center-010.jpg"
+  }
+ ]
+}

@@ -23,7 +23,7 @@
   "b": "Wobbly"
  },
  "caption": {
-  "text": "Berlin ice skating: €11 an hour… or €4 ⛸️\n\nTOURIST: rink at Potsdamer Platz, €11 for 60 minutes (€12 at weekends).\nLOCAL: Eisstadion Neukölln, €4 (reduced €2), skates to rent from €3.50.\n\nOpen over Christmas: 25 + 26 Dec 9-13 and 14-17. Closed 24 + 31 Dec. 1 Jan 14-17.\n\nWho are you taking skating?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "text": "Berlin ice skating: €11 an hour… or €4 ⛸️\nCheap ice skating in Berlin over Christmas.\n\nTOURIST: rink at Potsdamer Platz @potsdamer_platz, €11 for 60 minutes (€12 at weekends).\nLOCAL: Eisstadion Neukölln, €4 (reduced €2), skates to rent from €3.50.\n\nOpen over Christmas: 25 + 26 Dec 9-13 and 14-17. Closed 24 + 31 Dec. 1 Jan 14-17.\n\nWho are you taking skating?\n\nFollow @berlinin30 for free Berlin, every day.",
   "hashtags": [
    "Berlin",
    "IceSkating",
@@ -69,7 +69,8 @@
    "photo": "File:Blick vom fernsehturm eislaufen 17.12.2009 14-12-30.jpg",
    "cut": {
     "photo": "File:Berlin Eisbahn Lankwitz lub 2025-01-13.jpg"
-   }
+   },
+   "prop": "ticket"
   },
   {
    "say": "Tourist: eleven euros at Potsdamer Platz. Local: four, at the Eisstadion Neukölln.",
@@ -145,5 +146,6 @@
    "move": "dance",
    "photo": "File:Blick vom fernsehturm eislaufen 17.12.2009 14-12-30.jpg"
   }
- ]
+ ],
+ "outfit": "puffer"
 }

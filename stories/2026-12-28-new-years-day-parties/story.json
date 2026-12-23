@@ -24,7 +24,7 @@
   "b": "1 January"
  },
  "caption": {
-  "text": "Berlin's big New Year parties start on New Year's Day 🪩\n\n1 January 2027 on Resident Advisor:\n• Power Dance Club @power_dance_club at @kreuzwerk.berlin: Fri 14:00 → Sat 20:00 (30 h). 2.4K interested: only one NYE party has more.\n• Climate at Backsteinboot: from 17:00, 27 hours\n• ЯETURN at Zenner, Treptow: Ricardo Villalobos on New Year's Day\n\nSleep through midnight, wake up, party. Very Berlin.\n\nTimes from Resident Advisor (checked 19 Dec). Ticket tiers sell out: check before you go.\n\nMidnight or the day after?\n\nFollow @berlinin30 for Berlin's best plans, every day.",
+  "text": "Berlin's big New Year parties start on New Year's Day 🪩\nNew Year's Day parties in Berlin, from Friday 1 January.\n\n1 January 2027 on Resident Advisor:\n• Power Dance Club @power_dance_club at @kreuzwerk.berlin: Fri 14:00 → Sat 20:00 (30 h). 2.4K interested: only one NYE party has more.\n• Climate at Backsteinboot: from 17:00, 27 hours\n• ЯETURN at Zenner, Treptow: Ricardo Villalobos on New Year's Day\n\nSleep through midnight, wake up, party. Very Berlin.\n\nTimes from Resident Advisor (checked 19 Dec). Ticket tiers sell out: check before you go.\n\nMidnight or the day after?\n\nFollow @berlinin30 for Berlin's best plans, every day.",
   "hashtags": [
    "Berlin",
    "BerlinNightlife",
@@ -54,33 +54,33 @@
  ],
  "scenes": [
   {
-   "say": "Berlin's big New Year parties don't start at midnight. They start on the first.",
-   "show": "Berlin's big New Year parties don't start at midnight. They start on the first.",
+   "say": "Berlin's big parties start on the first of January. Not at midnight.",
+   "show": "Berlin's big parties start on 1 January. Not at midnight.",
    "visual": {
     "type": "hook",
     "sticker": "BERLIN NYE",
     "lines": [
-     "NOT AT",
-     "MIDNIGHT"
+     "PARTY STARTS",
+     "1 JANUARY"
     ],
     "hot": [
-     "MIDNIGHT",
-     "1 JANUARY"
+     "JANUARY",
+     "MIDNIGHT"
     ],
     "lines2": [
-     "THEY START",
-     "1 JANUARY"
+     "NOT AT",
+     "MIDNIGHT"
     ]
    },
    "pose": "surprised",
-   "emotion": "euro",
-   "move": "shake",
+   "emotion": "cool",
+   "move": "hop",
    "jump": true,
    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg",
    "cut": {
     "photo": "File:Kater Blau Berlin Spree Holzmarkt.jpg"
    },
-   "beat": 3.0
+   "prop": "sparkler"
   },
   {
    "say": "Power Dance Club at Kreuzwerk: Friday, the first of January, from two pm. For thirty hours.",
@@ -178,5 +178,6 @@
    },
    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg"
   }
- ]
+ ],
+ "outfit": "nye"
 }

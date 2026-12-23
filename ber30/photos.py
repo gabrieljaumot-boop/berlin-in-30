@@ -94,6 +94,43 @@ def find(words):
         if sc: out.append((sc, r["title"], r.get("license", ""), "video" if mp.startswith(VLIB) else "photo"))
     return sorted(out, key=lambda x: -x[0])
 
+_STOP = set("the a an and or of in on at to for with from by is it its this that you your are was be file jpg jpeg png webm berlin germany deutschland "
+             "one two three four five six seven eight nine ten zero euro euros here there just only still not no all every day days".split())
+
+# photos never to use as a main subject (sponsor logos, faces in the foreground): checked by eye in earlier sessions
+AVOID = {"File:Tauentzienstraße Berlin-Charlottenburg with Christmas illumination 2024-12-10 02.jpg",
+         "File:Tauentzienstraße Berlin-Charlottenburg with Christmas illumination 2024-12-10 03.jpg"}
+
+def suggest(story_path, n=3, min_words=9):
+    """Round 56 (20 Dec 2026): photo B candidates from the library for every scene that holds one still too long.
+    Ranks library photos by words shared with the scene's photo title + spoken line; skips photos used in the last 14 days,
+    in this story, or narrower than 1200 px. Prints titles to paste as "photo_b" (always open the photo before using it)."""
+    import glob
+    from .qa import recent_photos
+    st = json.load(open(story_path)); used = recent_photos(story_path)
+    mine = {sc.get(k) for sc in st["scenes"] for k in ("photo", "photo_b", "photo2", "video")}
+    lib = []
+    for mp in glob.glob(os.path.join(LIB, "*.json")):
+        try: r = json.load(open(mp))
+        except Exception: continue
+        if not r.get("ok", True) or r.get("w", 0) < 1200 or r["title"] in used or r["title"] in mine or r["title"] in AVOID: continue
+        hay = set(re.findall(r"[a-zäöüß]{3,}", (r["title"] + " " + r.get("query", "")).lower())) - _STOP
+        lib.append((r, hay))
+    import math
+    df = {}
+    for _, hay in lib:
+        for w in hay: df[w] = df.get(w, 0) + 1
+    idf = {w: math.log((len(lib) + 1) / c) for w, c in df.items()}      # rare shared words (a dish, a place) count more than "christmas"
+    out = {}
+    for i, sc in enumerate(st["scenes"]):
+        t = sc["visual"]["type"]
+        if t in ("hook", "cta", "split", "map", "guess") or sc.get("photo_b") or sc.get("video"): continue
+        if len(sc.get("say", "").split()) < min_words: continue          # ~2.3 words/s: under ~3.6 s needs no second still
+        key = set(re.findall(r"[a-zäöüß]{3,}", (sc.get("photo", "") + " " + sc.get("say", "")).lower())) - _STOP
+        ranked = sorted(((round(sum(idf[w] for w in key & hay), 1), r["title"]) for r, hay in lib if key & hay), reverse=True)[:n]
+        out[i] = ranked
+    return out
+
 def get(title, width=1920):
     """Download a Commons file (resized) to the cache. Returns dict with path + credit."""
     os.makedirs(os.path.join(CACHE, "photos"), exist_ok=True)
@@ -158,6 +195,7 @@ def sync(root=ROOT):
         for sc in st.get("scenes", []):
             if sc.get("photo") and sc["photo"] not in titles: titles.append(sc["photo"])
             if sc.get("photo2") and sc["photo2"] not in titles: titles.append(sc["photo2"])   # split scenes: second photo
+            if sc.get("photo_b") and sc["photo_b"] not in titles: titles.append(sc["photo_b"])   # photo B: second still inside a scene
             if sc.get("video"):
                 try: get_video(sc["video"]); print("video", sc["video"])
                 except Exception as e: print("FAILED video", sc["video"], e)
@@ -196,6 +234,11 @@ if __name__ == "__main__":
     if cmd == "sync": sync(); sys.exit(0)
     if cmd == "find":
         for sc, t, lic, kind in find(" ".join(sys.argv[2:]))[:30]: print(f"{kind:5s} {lic[:14]:14s} {t}")
+        sys.exit(0)
+    if cmd == "suggest":
+        for i, ranked in suggest(sys.argv[2]).items():
+            print(f"scene {i + 1}: " + ("no library match: add a '+ query' line to photo-requests/" if not ranked else ""))
+            for sc_, t in ranked: print(f"   {sc_}  {t}")
         sys.exit(0)
     if cmd == "search":
         n = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 24

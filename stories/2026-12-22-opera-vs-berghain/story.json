@@ -1,0 +1,191 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "opera-club-price",
+ "topic": "money",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 1229,
+ "outfit": "fancy",
+ "hat": "tophat",
+ "send_to": "the friend under 30 who says opera is for rich people",
+ "teaser": {
+  "text": "WAIT FOR THE FRIEND TRICK",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Berghain",
+  "Philharmonie",
+  "Staatsoper"
+ ],
+ "pinned_comment": "The maths: the ClassicCard is €28 a year (under 30 only). Last-minute opera or ballet is €13 from two hours before the show, €18 booked ahead; concerts are €11 and €16. It covers selected performances: the app shows which ones. Berghain's price is what Berlin media report for a Klubnacht (€25, sometimes €30), the club doesn't publish it. Techno or opera?",
+ "story_poll": {
+  "q": "Saturday night?",
+  "a": "Techno",
+  "b": "Opera"
+ },
+ "caption": {
+  "text": "Berlin's opera costs less than a club night: €13 🎭🪩\nCheap opera tickets in Berlin, if you're under 30: the ClassicCard 🎟️\n\n💳 ClassicCard: €28 a year, under 30 only, in an app 📱\n🎭 Opera + ballet: €18 booked ahead\n⏰ Last minute (from 2 hours before): €13\n🎻 Concerts: €16, or €11 last minute\n🏛️ Staatsoper @staatsoperberlin, Deutsche Oper @deutscheoperberlin, Komische Oper @komischeoperberlin, Staatsballett, Philharmoniker, Konzerthaus and more\n👯 Friend under 30 without a card? +€5 and they sit next to you\nℹ️ Selected performances: the app shows which ones\n\n🥂 Who are you taking to the opera?\n\n🐻 Follow @berlinin30 for the Berlin secrets locals don't tell you.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTips",
+   "Opera",
+   "BerlinOnABudget",
+   "LivingInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear in a tuxedo and top hat explains the ClassicCard: people under 30 pay 28 euros a year and get opera and ballet tickets in Berlin for 18 euros, or 13 euros from two hours before the show, less than a club night."
+ },
+ "sources": [
+  {
+   "name": "Staatsoper Unter den Linden – ClassicCard (under 30, €28/year, €18 / €13 opera + ballet, €16 / €11 concerts, houses)",
+   "url": "https://www.staatsoper-berlin.de/en/programme/subscription-cards/cards/ClassicCard/"
+  },
+  {
+   "name": "Komische Oper Berlin – ClassicCard (companion +€5, app)",
+   "url": "https://komische-oper-berlin.de/en/plan/tickets/classic-card"
+  },
+  {
+   "name": "Konzerthaus Berlin – ClassicCard",
+   "url": "https://konzerthaus.de/en/classiccard"
+  },
+  {
+   "name": "Techno Airlines – Berghain prices 2026 (about €25-30, citing Berliner Zeitung)",
+   "url": "https://www.technoairlines.com/blog/how-to-get-into-berghain"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's opera costs less than a club night. Just thirteen euros.",
+   "show": "Berlin's opera costs less than a club night. Just €13.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN SECRET",
+    "lines": [
+     "CHEAPER THAN",
+     "CLUBBING"
+    ],
+    "hot": [
+     "CLUBBING",
+     "€13"
+    ],
+    "lines2": [
+     "OPERA:",
+     "JUST €13"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "smug",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:Komische Oper Berlin interior Oct 2007.jpg",
+   "cut": {
+    "photo": "File:Staatsoper-Unter-den-Linden-Berlin-Blaue-Stunde-2026.jpg"
+   }
+  },
+  {
+   "say": "Berghain: around twenty-five to thirty euros. The Staatsoper, last minute: thirteen.",
+   "show": "Berghain: around €25 to €30. The Staatsoper, last minute: €13.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "Berghain",
+     "place": "Klubnacht, at the door",
+     "price": "~€25–30"
+    },
+    "bottom": {
+     "label": "Staatsoper",
+     "place": "under 30",
+     "price": "€13"
+    }
+   },
+   "emotion": "euro",
+   "move": "slide",
+   "photo": "File:Berghain in Berlin (2023).jpg",
+   "photo2": "File:Zuschauerraum Staatsoper 20171003.jpg"
+  },
+  {
+   "say": "The trick: the ClassicCard. Under thirty, twenty-eight euros a year.",
+   "show": "The trick: the ClassicCard. Under 30, €28 a year.",
+   "visual": {
+    "type": "number",
+    "label": "CLASSICCARD · UNDER 30",
+    "value": "€28",
+    "sub": "per year, in the app"
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "bounce",
+   "prop": "phone",
+   "photo": "File:Berlin State Opera, La fanciulla del West.jpg"
+  },
+  {
+   "say": "Opera or ballet: eighteen booked ahead, thirteen from two hours before.",
+   "show": "Opera or ballet: €18 booked ahead, €13 from 2 hours before.",
+   "visual": {
+    "type": "versus",
+    "left": {
+     "label": "BOOK AHEAD",
+     "value": "€18"
+    },
+    "right": {
+     "label": "2 HOURS BEFORE",
+     "value": "€13"
+    }
+   },
+   "emotion": "think",
+   "move": "bounce",
+   "prop": "ticket",
+   "photo": "File:Deutsche Oper Berlin, curtain call after Die Entführung aus dem Serail.jpg",
+   "lift": 0.3
+  },
+  {
+   "say": "It works at all three opera houses, the ballet, and the Philharmonie.",
+   "show": "It works at all 3 opera houses, the ballet, and the Philharmonie.",
+   "visual": {
+    "type": "headline",
+    "kicker": "WHERE IT WORKS",
+    "title": "3 OPERA HOUSES",
+    "sub": "+ ballet + Philharmonie · selected shows"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "spin",
+   "photo": "File:Berlin Deutsche Oper by night.jpg",
+   "photo_b": "File:2024-05-19-Philharmonie-Foyer.jpg"
+  },
+  {
+   "say": "Friend under thirty, no card? They pay just five euros more.",
+   "show": "Friend under 30, no card? They pay just €5 more.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "people",
+    "title": "BRING A FRIEND",
+    "pill": "UNDER 30 · +€5"
+   },
+   "pose": "neutral",
+   "emotion": "heart",
+   "move": "hop",
+   "photo": "File:Berlin Deutsche Oper Foyer.jpg"
+  },
+  {
+   "say": "Techno, or opera tonight? Follow for the secrets locals don't tell you!",
+   "show": "Techno, or opera tonight? Follow for the secrets locals don't tell you!",
+   "visual": {
+    "type": "cta",
+    "line1": "TECHNO, OR",
+    "line2": "OPERA TONIGHT?",
+    "verdict": "WORTH IT"
+   },
+   "pose": "point_down",
+   "emotion": "cool",
+   "move": "bounce",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "happy"
+   },
+   "photo": "File:Komische Oper Berlin interior Oct 2007.jpg"
+  }
+ ]
+}

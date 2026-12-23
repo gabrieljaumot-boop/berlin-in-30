@@ -9,7 +9,7 @@
  "teaser": {
   "text": "WAIT FOR BERGHAIN",
   "from": 1,
-  "to": 4
+  "to": 3
  },
  "german": [
   "Silvester",
@@ -23,7 +23,7 @@
   "b": "2 h max"
  },
  "caption": {
-  "text": "Berlin's biggest New Year party lasts 82 hours 🪩\n\nBerlin's New Year club marathons (Resident Advisor):\n• RSO 'Null Reset' @rso.berlin: Thu 31 Dec 23:59 → Mon 4 Jan 10:00 (82 h, the most popular NYE party on RA)\n• Renate: 31 Dec 22:00 → Sun 3 Jan 10:00 (60 h)\n• OXI: 60 h from 22:00\n• OST (GEGEN x PRNCPTL): 34 h from midnight\n\nAnd Berghain? Its Silvester Klubnacht only opens at 1 am on 1 January.\n\nTimes from Resident Advisor (checked 19 Dec). Ticket tiers change fast: check before you go.\n\nHow many hours would you last?\n\nFollow @berlinin30 for Berlin's best plans, every day.",
+  "text": "This Berlin party lasts 82 hours, and it's not Berghain 🪩\nNew Year's Eve parties in Berlin: the club marathons.\n\nBerlin's New Year club marathons (Resident Advisor):\n• RSO 'Null Reset' @rso.berlin: Thu 31 Dec 23:59 → Mon 4 Jan 10:00 (82 h, the most popular NYE party on RA)\n• Renate: 31 Dec 22:00 → Sun 3 Jan 10:00 (60 h)\n• OXI: 60 h from 22:00\n• OST (GEGEN x PRNCPTL): 34 h from midnight\n\nAnd Berghain? Its Silvester Klubnacht only opens at 1 am on 1 January.\n\nTimes from Resident Advisor (checked 19 Dec). Ticket tiers change fast: check before you go.\n\nHow many hours would you last?\n\nFollow @berlinin30 for Berlin's best plans, every day.",
   "hashtags": [
    "Berlin",
    "BerlinNightlife",
@@ -57,65 +57,37 @@
  ],
  "scenes": [
   {
-   "say": "Berlin's biggest New Year party lasts eighty-two hours. Nonstop.",
-   "show": "Berlin's biggest New Year party lasts 82 hours. Nonstop.",
+   "say": "This Berlin party lasts eighty-two hours. And it's not Berghain.",
+   "show": "This Berlin party lasts 82 hours. And it's not Berghain.",
    "visual": {
     "type": "hook",
-    "sticker": "BERLIN NYE",
+    "sticker": "31 DEC → 4 JAN",
     "lines": [
-     "NEW YEAR'S PARTY:",
-     "82 HOURS"
+     "82-HOUR",
+     "PARTY"
     ],
     "hot": [
-     "82",
-     "NONSTOP"
+     "82-HOUR",
+     "NOT"
     ],
     "lines2": [
-     "NONSTOP.",
-     "TILL MONDAY"
+     "NOT",
+     "BERGHAIN"
     ]
    },
-   "pose": "surprised",
-   "emotion": "shock",
-   "move": "shake",
-   "jump": true,
-   "photo": "File:1 Berlin Berghain NYE 03.jpg",
-   "cut": {
-    "photo": "File:Tresor Nightclub Berlin DJ 5.jpg"
-   },
-   "beat": 3.3
-  },
-  {
-   "say": "It's RSO's Null Reset, in an old brewery: from midnight on New Year's Eve to Monday, the fourth of January.",
-   "show": "RSO's Null Reset, in an old brewery: midnight on New Year's Eve to Monday, 4 January.",
-   "visual": {
-    "type": "number",
-    "label": "RSO · NULL RESET",
-    "value": "82 H",
-    "sub": "31 Dec 23:59 → Mon 4 Jan 10:00"
-   },
-   "pose": "explain",
-   "emotion": "think",
-   "move": "slide",
-   "photo": "File:BQuell 01.jpg"
-  },
-  {
-   "say": "Three and a half thousand people are interested on Resident Advisor. Number one in Berlin.",
-   "show": "3,500 people are interested on Resident Advisor. Number one in Berlin.",
-   "visual": {
-    "type": "number",
-    "label": "INTERESTED ON RESIDENT ADVISOR",
-    "value": "3.5K",
-    "sub": "#1 New Year party in Berlin"
-   },
    "pose": "celebrate",
-   "emotion": "star",
+   "emotion": "euro",
    "move": "hop",
-   "photo": "File:Rave is King - Flickr - kadluba.jpg"
+   "jump": true,
+   "photo": "File:BQuell 01.jpg",
+   "cut": {
+    "photo": "File:Berghain in Berlin (2023).jpg"
+   },
+   "beat": 3.4
   },
   {
-   "say": "Renate and OXI go sixty hours. OST goes thirty-four.",
-   "show": "Renate and OXI go 60 hours. OST goes 34.",
+   "say": "It's RSO. Renate and OXI go sixty hours, OST thirty-four. RSO goes eighty-two.",
+   "show": "It's RSO. Renate and OXI go 60 hours, OST 34. RSO goes 82.",
    "visual": {
     "type": "bars",
     "kicker": "NYE MARATHONS · HOURS",
@@ -148,45 +120,57 @@
    "pose": "explain",
    "emotion": "cool",
    "move": "dance",
-   "photo": "File:Wilde Renate Berlin Courtyard.jpg"
+   "photo": "File:Wilde Renate Berlin Courtyard.jpg",
+   "photo_b": "File:Tresor Nightclub Berlin DJ 5.jpg",
+   "full": false
   },
   {
-   "say": "And Berghain? When does it open on New Year's?",
-   "show": "And Berghain? When does it open on New Year's?",
+   "say": "In an old brewery, from midnight on New Year's Eve to Monday, the fourth.",
+   "show": "In an old brewery, from midnight on New Year's Eve to Monday, 4 January.",
    "visual": {
-    "type": "guess",
-    "kicker": "QUICK QUIZ",
-    "question": "Berghain opens at:",
-    "options": [
-     "8 PM",
-     "MIDNIGHT",
-     "1 AM"
-    ],
-    "answer": 2
+    "type": "number",
+    "label": "RSO · NULL RESET",
+    "value": "82 H",
+    "sub": "Thu 31 Dec 23:59 → Mon 4 Jan 10:00"
    },
-   "pose": "neutral",
-   "emotion": "think",
-   "move": "bounce",
-   "pause": 2.0,
-   "photo": "File:Berghain in Berlin (2023).jpg"
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Bärenquell-Brauerei, Schnellerstraße 136, Niederschöneweide, Treptow-Köpenick, Berlin, 2019, Bild 2.jpg",
+   "photo_b": "File:Bärenquell Maschinenhaus.JPG"
   },
   {
-   "say": "One am, on the first of January. Then it keeps going into the weekend.",
-   "show": "1 am, on 1 January. Then it keeps going into the weekend.",
+   "say": "Three and a half thousand people want in.",
+   "show": "3,500 people want in.",
+   "visual": {
+    "type": "number",
+    "label": "INTERESTED ON RESIDENT ADVISOR",
+    "value": "3.5K",
+    "sub": "#1 New Year party on Resident Advisor"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "spin",
+   "photo": "File:Rave is King - Flickr - kadluba.jpg"
+  },
+  {
+   "say": "And Berghain? It only opens at one am, on the first of January.",
+   "show": "And Berghain? It only opens at 1 am, on 1 January.",
    "visual": {
     "type": "headline",
     "kicker": "SILVESTER KLUBNACHT",
     "title": "BERGHAIN OPENS AT 1 AM",
     "sub": "Friday, 1 January"
    },
-   "pose": "surprised",
+   "pose": "neutral",
    "emotion": "laugh",
-   "move": "spin",
-   "photo": "File:1 Berlin Berghain NYE 01.jpg"
+   "move": "bounce",
+   "photo": "File:1 Berlin Berghain NYE 01.jpg",
+   "photo_b": "File:1 Berlin Berghain NYE 03.jpg"
   },
   {
-   "say": "Eighty-two hours: how many would you last? Follow Berlin in thirty for Berlin's best plans!",
-   "show": "82 hours: how many would you last? Follow Berlin in 30 for Berlin's best plans!",
+   "say": "Eighty-two hours: how long would you last? Follow for Berlin's best plans!",
+   "show": "82 hours: how long would you last? Follow for Berlin's best plans!",
    "visual": {
     "type": "cta",
     "line1": "82 HOURS:",
@@ -201,7 +185,8 @@
     "pose": "celebrate",
     "emotion": "happy"
    },
-   "photo": "File:1 Berlin Berghain NYE 03.jpg"
+   "photo": "File:BQuell 01.jpg"
   }
- ]
+ ],
+ "outfit": "party"
 }

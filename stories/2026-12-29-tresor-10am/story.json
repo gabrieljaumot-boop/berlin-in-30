@@ -1,0 +1,166 @@
+{
+  "tts": "barli",
+  "dim": 0.34,
+  "zoom": 0.16,
+  "slug": "tresor-10am",
+  "topic": "plans",
+  "seed": 1229,
+  "outfit": "nye",
+  "send_to": "the friend who never wants to go home",
+  "teaser": {
+    "text": "WAIT FOR THE COMBI TICKET",
+    "from": 1,
+    "to": 4
+  },
+  "german": [
+    "Tresor",
+    "Globus",
+    "Silvester"
+  ],
+  "pinned_comment": "Tresor's New Year's Eve 2026/27 (Resident Advisor, checked 20 Dec): Globus from 21:00, Tresor room from 22:00, Aurora Bar from 00:30, OHM Afters from 10:00 on 1 Jan. The night before: 'Final Knall' Wed 30 Dec 23:00-06:00 with Daniel Avery, Colin Benders (live), UFO95 (live). A reduced-price combi ticket for both nights is sold on the NYE event page on RA. Bring a charged phone with NFC on (lockers). How long would you last?",
+  "story_poll": {
+    "q": "Tresor until 10 am?",
+    "a": "Easy",
+    "b": "I'm in bed"
+  },
+  "caption": {
+    "text": "Berlin's Tresor opens a new room at 10 am on New Year's Day 🪩\nNew Year's Eve in Berlin: Tresor's techno night, room by room.\n\n@tresorberlin / Globus, Köpenicker Straße 70 (Resident Advisor):\n• 21:00 Globus\n• 22:00 Tresor room\n• 00:30 Aurora Bar\n• 10:00 on 1 Jan: OHM Afters\n\nThe night before: Final Knall, Wed 30 Dec, 23:00-06:00, with Daniel Avery.\nGoing both nights? There's a cheaper combi ticket on RA.\n\nTimes from Resident Advisor (checked 20 Dec): check before you go.\n\nHow far would you get?\n\nFollow @berlinin30 for Berlin's best plans.",
+    "hashtags": [
+      "Berlin",
+      "BerlinTechno",
+      "Tresor",
+      "Silvester",
+      "BerlinNightlife"
+    ],
+    "alt_text": "Animated Berlin bear in a party hat explains Tresor's New Year's Eve: Globus opens at 9 pm, the Tresor room at 10 pm, Aurora Bar at 12:30 am, and OHM afters at 10 am on 1 January, plus Final Knall on 30 December and a cheaper combi ticket."
+  },
+  "sources": [
+    {
+      "name": "Resident Advisor – Tresor: New Year's Eve 2026/27 (rooms + times, combi ticket)",
+      "url": "https://ra.co/events/2575632"
+    },
+    {
+      "name": "Resident Advisor – Tresor: Final Knall 2026 (30 Dec)",
+      "url": "https://ra.co/events/2575628"
+    }
+  ],
+  "scenes": [
+    {
+      "say": "Tresor still opens a new room at ten am. The morning after New Year's Eve.",
+      "show": "Tresor still opens a new room at 10 am. The morning after New Year's Eve.",
+      "visual": {
+        "type": "hook",
+        "sticker": "TRESOR · 31 DEC",
+        "lines": [
+          "NEW ROOM",
+          "AT 10 AM"
+        ],
+        "hot": [
+          "10 AM",
+          "AFTER"
+        ],
+        "lines2": [
+          "THE MORNING",
+          "AFTER NYE"
+        ]
+      },
+      "pose": "surprised",
+      "emotion": "party",
+      "move": "hop",
+      "jump": true,
+      "prop": "sparkler",
+      "photo": "File:Tresor Nightclub Berlin Entrance.jpg",
+      "cut": {
+        "photo": "File:Sonnenaufgang am Bode-Museum - Flickr - abbilder.jpg"
+      },
+      "beat": 3.0
+    },
+    {
+      "say": "Globus opens at nine pm. The Tresor room at ten. Aurora Bar at half past midnight.",
+      "show": "Globus opens at 9 pm. The Tresor room at 10. Aurora Bar at 12:30 am.",
+      "visual": {
+        "type": "list",
+        "kicker": "TRESOR · NEW YEAR'S EVE",
+        "items": [
+          "21:00 · GLOBUS",
+          "22:00 · TRESOR",
+          "00:30 · AURORA BAR"
+        ],
+        "icons": [
+          "music",
+          "music",
+          "music"
+        ]
+      },
+      "pose": "explain",
+      "emotion": "cool",
+      "move": "slide",
+      "photo": "File:Tresor Berlin 2008.jpg",
+      "photo_b": "File:Tresor Berlin 2008 Facade.jpg"
+    },
+    {
+      "say": "Then the OHM afters: ten am, Friday, the first of January.",
+      "show": "Then the OHM afters: 10 am, Friday, 1 January.",
+      "visual": {
+        "type": "number",
+        "label": "OHM AFTERS",
+        "value": "10 AM",
+        "sub": "Fri 1 Jan"
+      },
+      "pose": "neutral",
+      "emotion": "sleepy",
+      "move": "bounce",
+      "photo": "File:Sonnenaufgang am Bode-Museum - Flickr - abbilder.jpg"
+    },
+    {
+      "say": "The night before: Final Knall, on Wednesday, the thirtieth of December.",
+      "show": "The night before: Final Knall, on Wednesday, 30 December.",
+      "visual": {
+        "type": "headline",
+        "kicker": "WED 30 DEC · 23:00",
+        "title": "FINAL KNALL",
+        "sub": "Daniel Avery · Colin Benders (live)"
+      },
+      "pose": "celebrate",
+      "emotion": "star",
+      "move": "dance",
+      "photo": "File:Tresor Nightclub Berlin DJ 11.jpg",
+      "photo_b": "File:Tresor Berlin 2012.jpg"
+    },
+    {
+      "say": "Going both nights? Tresor sells a cheaper combi ticket.",
+      "show": "Going both nights? Tresor sells a cheaper combi ticket.",
+      "visual": {
+        "type": "icon_text",
+        "icon": "ticket",
+        "title": "COMBI TICKET",
+        "pill": "30 + 31 DEC"
+      },
+      "pose": "explain",
+      "emotion": "smug",
+      "move": "slide",
+      "prop": "ticket",
+      "photo": "File:Tresor Nightclub Berlin DJ 5.jpg"
+    },
+    {
+      "say": "Nine pm to ten am: how far would you get? Follow for Berlin's best plans!",
+      "show": "9 pm to 10 am: how far would you get? Follow for Berlin's best plans!",
+      "visual": {
+        "type": "cta",
+        "line1": "9 PM TO 10 AM:",
+        "line2": "HOW FAR WOULD YOU GET?",
+        "verdict": "GET THE COMBI"
+      },
+      "pose": "point_down",
+      "emotion": "wink",
+      "move": "hop",
+      "then": {
+        "at": 2.0,
+        "pose": "celebrate",
+        "emotion": "party"
+      },
+      "photo": "File:Tresor Nightclub Berlin Entrance.jpg"
+    }
+  ],
+  "hook_lift": 0.6
+}

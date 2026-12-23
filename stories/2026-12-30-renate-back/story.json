@@ -1,0 +1,180 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "renate-back",
+ "topic": "plans",
+ "seed": 1231,
+ "outfit": "party",
+ "prop": "sparkler",
+ "send_to": "the friend who still thinks Renate closed",
+ "teaser": {
+  "text": "WAIT FOR THE DOOR RULES",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Renate",
+  "Friedrichshain",
+  "Alt-Stralau"
+ ],
+ "pinned_comment": "Renate expected to close for good at the end of 2025 (rent more than doubled, lease ending). Days before, it got a new lease (reported as 10 years) and reopened in 2026 after a refurb. NYE 2026/27 (renate.cc + Resident Advisor, checked 21 Dec): 60 hours, Thu 31 Dec 22:00 to Sun 3 Jan 10:00, around 70 names incl. Skee Mask, Rachel Noon, Mattias El Mansouri, CEM and ferrari rot, plus showcases (Drift Kyiv, Daycare, casadephunk...). You get a stamp/wristband to come back in, it's fully cashless (card only), 21+ with ID, no photos inside. Tickets via RA; a ticket doesn't guarantee entry (refunded if you're turned away). How many of the 60 hours are you doing?",
+ "story_poll": {
+  "q": "Renate for NYE?",
+  "a": "60 hours, let's go",
+  "b": "One night is enough"
+ },
+ "caption": {
+  "text": "Berlin's Renate was supposed to close forever 😱 Now it's throwing a 60-hour New Year party 🪩\nNew Year's Eve parties in Berlin: Renate is back 🎉\n\n🔒 Renate expected to close at the end of 2025. Days before, it got a new lease and reopened in 2026 🙌\n\n🎆 NYE 2026/27 at Renate @renate.berlin:\n🕙 Thu 31 Dec 22:00 → Sun 3 Jan 10:00 (60 h)\n🎧 Skee Mask, Rachel Noon, Mattias El Mansouri, CEM, ferrari rot + ~70 names\n🔁 Come and go: you get a stamp to get back in\n💳 Card only, 21+ with ID\n\n🎟️ Tickets via Resident Advisor: check before you go.\n\n👯 Who are you taking for the full 60 hours?\n\n🐻 Follow @berlinin30 for Berlin's best plans.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNightlife",
+   "Silvester",
+   "BerlinTechno",
+   "NewYearsEve"
+  ],
+  "alt_text": "Animated Berlin bear in a black club outfit explains that the Berlin club Renate, which expected to close at the end of 2025, got a new lease and throws a 60-hour New Year's party from 31 December to Sunday 3 January, with re-entry stamps, card-only payment and entry from 21."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor – Renate NYE 60h",
+   "url": "https://ra.co/events/2498052"
+  },
+  {
+   "name": "Resident Advisor News – Renate to remain open in 2026",
+   "url": "https://ra.co/news/84228"
+  },
+  {
+   "name": "Mixmag – Wilde Renate to close in 2025 (rent doubled, opened 2007)",
+   "url": "https://mixmag.net/read/berlin-nightclub-wilde-renate-close-permanently-2025-news"
+  },
+  {
+   "name": "Renate blog – Time Machine (new lease, 10 years; reopening 2026)",
+   "url": "https://www.renate.cc/blog/4037/"
+  },
+  {
+   "name": "Entwicklungsstadt – Zehn Jahre gesichert",
+   "url": "https://www.entwicklungsstadt.de/zehn-jahre-gesichert-wie-es-mit-der-wilden-renate-in-friedrichshain-weitergeht/"
+  },
+  {
+   "name": "Renate – NYE 2026/27 (60h, FAQ: cashless, 21+, re-entry)",
+   "url": "https://www.renate.cc/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Renate was supposed to close forever. Now it's throwing a sixty-hour party.",
+   "show": "Renate was supposed to close forever. Now it's throwing a 60-hour party.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN NYE",
+    "lines": [
+     "RENATE",
+     "CLOSED FOREVER?"
+    ],
+    "hot": [
+     "FOREVER?",
+     "60-HOUR"
+    ],
+    "lines2": [
+     "60-HOUR",
+     "PARTY"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:Wilde Renate Berlin.jpg",
+   "cut": {
+    "photo": "File:Wilde Renate Open Air.jpg"
+   },
+   "beat": 2.35
+  },
+  {
+   "say": "It was meant to close at the end of twenty twenty-five. Days before: a new ten-year lease.",
+   "show": "It was meant to close at the end of 2025. Days before: a new 10-year lease.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "Plan",
+     "place": "close end of 2025",
+     "price": "CLOSED"
+    },
+    "bottom": {
+     "label": "New lease",
+     "place": "Renate stays",
+     "price": "10 YRS"
+    }
+   },
+   "emotion": "aww",
+   "move": "slide",
+   "photo": "File:Wilde Renate Berlin Corridor.jpg",
+   "photo2": "File:Wilde Renate Berlin Garden.jpg"
+  },
+  {
+   "say": "Open since two thousand seven, in Friedrichshain.",
+   "show": "Open since 2007, in Friedrichshain.",
+   "visual": {
+    "type": "number",
+    "label": "RENATE SINCE",
+    "value": "2007",
+    "sub": "Alt-Stralau, Friedrichshain"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "bounce",
+   "photo": "File:Wilde Renate Berlin Basement.jpg"
+  },
+  {
+   "say": "New Year's Eve, ten pm, until Sunday morning. Skee Mask and seventy more.",
+   "show": "New Year's Eve, 10 pm, until Sunday morning. Skee Mask and ~70 more.",
+   "visual": {
+    "type": "number",
+    "label": "RENATE · NYE",
+    "value": "60 H",
+    "sub": "Thu 31 Dec 22:00 → Sun 3 Jan 10:00"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Decorations at Wilde Renate Berlin.jpg",
+   "photo_b": "File:Wilde Renate Berlin Decoration.jpg"
+  },
+  {
+   "say": "Come and go all weekend with a re-entry stamp. Card only, twenty-one plus.",
+   "show": "Come and go all weekend with a re-entry stamp. Card only, 21+.",
+   "visual": {
+    "type": "headline",
+    "kicker": "RENATE · DOOR RULES",
+    "title": "COME AND GO ALL WEEKEND",
+    "sub": "Re-entry stamp · card only · 21+"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "bounce",
+   "prop": "ticket",
+   "photo": "File:Wilde Renate Berlin Bar Area.jpg",
+   "photo_b": "File:Peristal Singum.jpg"
+  },
+  {
+   "say": "Closed forever, or sixty hours? Follow for Berlin's best plans!",
+   "show": "Closed forever, or 60 hours? Follow for Berlin's best plans!",
+   "visual": {
+    "type": "cta",
+    "line1": "CLOSED FOREVER,",
+    "line2": "OR 60 HOURS?",
+    "verdict": "WELCOME BACK"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "party"
+   },
+   "photo": "File:Wilde Renate Berlin.jpg"
+  }
+ ]
+}
