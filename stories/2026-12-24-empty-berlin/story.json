@@ -1,0 +1,196 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "empty-berlin-christmas",
+ "topic": "city",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 1412,
+ "outfit": "puffer",
+ "send_to": "the friend who stayed in Berlin for Christmas (or the one who went home)",
+ "teaser": {
+  "text": "WAIT FOR THE CATCH",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Mitte"
+ ],
+ "pinned_comment": "The numbers: Berlin's 22 permanent bike counters logged 8,625 passes on 25 December 2025, the lowest day of that year. The 2025 average was 74,864 a day. That's bikes, not people: nobody counts how many Berliners leave, and cold weather plays a part too. The photos show quiet moments in Berlin from other days, not this Christmas. Did you stay or go home?",
+ "story_poll": {
+  "q": "Christmas in Berlin?",
+  "a": "I stayed",
+  "b": "I went home"
+ },
+ "caption": {
+  "text": "Most Berliners aren't from Berlin, and at Christmas the city empties 🎄🏙️\nBerlin at Christmas: how empty the city really gets 👀\n\n🚲 Average day: 74,864 bikes pass Berlin's 22 permanent counters\n🎄 25 December 2025: 8,625. The quietest day of the whole year\n📉 That's 88% fewer (the cold helps too 🥶)\n🧳 56% of Berliners moved here from somewhere else\n📍 In Mitte it's about 2 in 3\n\n🛒 The catch: most shops are shut on 25, 26 and 27 December. Back on Monday, 28 December\n🚉 Need food? Some supermarkets in big stations open on the holidays\n🚇 25 + 26 December: buses and trains run on the Sunday timetable\n\n👯 Who else stayed? Take them for a walk or a bike ride through the empty city 🚴\n\n🐻 Follow @berlinin30 for Berlin secrets, every day.",
+  "hashtags": [
+   "Berlin",
+   "ChristmasInBerlin",
+   "BerlinLife",
+   "ExpatsInBerlin",
+   "VisitBerlin"
+  ],
+  "alt_text": "Animated Berlin bear in a winter jacket shows how empty Berlin gets at Christmas: 74,864 bikes pass the city's counters on an average day, only 8,625 on 25 December 2025. 56 percent of Berliners moved to the city from somewhere else."
+ },
+ "sources": [
+  {
+   "name": "Radpuls Berlin 2025 (Senate bike counters: 25 Dec lowest day with 8,625, daily average 74,864, 22 counters)",
+   "url": "https://radpuls.cnedev.de/berlin/"
+  },
+  {
+   "name": "t-online / ZEIT, Nov 2025 (56% of Berlin residents moved there)",
+   "url": "https://berlin.t-online.de/region/berlin/id_101017962/berlin-mehr-als-jeder-zweite-einwohner-ist-zugezogen-neue-analyse.html"
+  },
+  {
+   "name": "Berliner Zeitung / rbb24, statistics office data of 31 Dec 2017 (Mitte: 65.7% not born in Berlin)",
+   "url": "https://www.berliner-zeitung.de/article/geburtsorte-ranking-hier-kommen-die-berliner-wirklich-her-64155"
+  },
+  {
+   "name": "t-online, Dec 2023 (barely a third in Mitte from Berlin or just outside; city empty for about a week)",
+   "url": "https://berlin.t-online.de/region/berlin/id_100305448/berlin-wird-an-weihnachten-zum-paradies-doch-dann-kommt-silvester.html"
+  },
+  {
+   "name": "tipBerlin (what to do in empty Berlin)",
+   "url": "https://www.tip-berlin.de/stadtleben/leeres-berlin-tipps-wenn-alle-weg-sind/"
+  },
+  {
+   "name": "in-berlin-brandenburg.com (shops shut until Monday 28 Dec 2026, station exceptions)",
+   "url": "https://www.in-berlin-brandenburg.com/Freizeit/Feiertage-Ferien/Feiertage/Weihnachten/Geschaefte-Weihnachten-offen.html"
+  },
+  {
+   "name": "netz-trends (Sunday timetable 25 + 26 Dec 2026)",
+   "url": "https://www.netz-trends.de/berliner-nahverkehr-weihnachten-2026/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Most Berliners aren't from Berlin. At Christmas, the city empties.",
+   "show": "Most Berliners aren't from Berlin. At Christmas, the city empties.",
+   "visual": {
+    "type": "hook",
+    "sticker": "EMPTY BERLIN",
+    "lines": [
+     "MOST AREN'T",
+     "FROM BERLIN"
+    ],
+    "hot": [
+     "AREN'T",
+     "EMPTIES"
+    ],
+    "lines2": [
+     "SO THE CITY",
+     "EMPTIES"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:Berlin Impressionen 2020-03-17 60.jpg",
+   "cut": {
+    "photo": "File:Berlin Impressionen 2020-03-17 86.jpg"
+   }
+  },
+  {
+   "say": "An average day: seventy-five thousand bikes at the counters. Christmas Day: under nine thousand.",
+   "show": "An average day: 75,000 bikes at the counters. Christmas Day: under 9,000.",
+   "visual": {
+    "type": "split",
+    "strike_at": 99,
+    "top": {
+     "label": "Average day",
+     "place": "Bikes counted",
+     "price": "74,864"
+    },
+    "bottom": {
+     "label": "25 December",
+     "place": "Bikes counted",
+     "price": "8,625"
+    }
+   },
+   "pose": "explain",
+   "emotion": "dizzy",
+   "move": "slide",
+   "photo": "File:Berlin Wilmersdorf bike counter.JPG",
+   "photo2": "File:PopupBikelaneBerlinFA2.jpeg"
+  },
+  {
+   "say": "Almost nine in ten, gone. The quietest day of the year.",
+   "show": "Almost 9 in 10, gone. The quietest day of the year.",
+   "visual": {
+    "type": "number",
+    "label": "25 DECEMBER 2025",
+    "value": "-88%",
+    "sub": "bikes vs an average day"
+   },
+   "pose": "worried",
+   "emotion": "cold",
+   "move": "shake",
+   "photo": "File:Kastanienallee, Berlin (IMG 20140504 174718 nopm ).jpg"
+  },
+  {
+   "say": "Why? Fifty-six percent of Berliners moved here. In Mitte, about two in three.",
+   "show": "Why? 56% of Berliners moved here. In Mitte, about 2 in 3.",
+   "visual": {
+    "type": "headline",
+    "kicker": "WHY SO EMPTY?",
+    "title": "56% MOVED HERE",
+    "sub": "In Mitte: about 2 in 3"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "bounce",
+   "photo": "File:Berlin Impressionen 2020-03-17 05.jpg",
+   "photo_b": "File:Berlin Impressionen 2020-03-17 77.jpg"
+  },
+  {
+   "say": "The catch? Most shops stay shut until Monday, the twenty-eighth of December.",
+   "show": "The catch? Most shops stay shut until Monday, 28 December.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "calendar",
+    "title": "SHOPS SHUT",
+    "pill": "UNTIL MON 28 DEC"
+   },
+   "pose": "worried",
+   "emotion": "grumpy",
+   "move": "peek",
+   "photo": "File:Geschlossen.jpg",
+   "photo_b": "File:Alexanderplatz Berlin Galeria Kaufhof.jpg"
+  },
+  {
+   "say": "But the streets? Yours. Grab whoever stayed, and go for a ride.",
+   "show": "But the streets? Yours. Grab whoever stayed, and go for a ride.",
+   "visual": {
+    "type": "headline",
+    "kicker": "IF YOU STAYED",
+    "title": "THE CITY IS YOURS",
+    "sub": "Grab whoever stayed"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "dance",
+   "photo": "File:Berlin Impressionen 2020-03-17 81.jpg"
+  },
+  {
+   "say": "Did you stay, or go home? Follow for Berlin secrets!",
+   "show": "Did you stay, or go home? Follow for Berlin secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "DID YOU STAY,",
+    "line2": "OR GO HOME?",
+    "verdict": "STAY"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Berlin Impressionen 2020-03-17 60.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "aww"
+   }
+  }
+ ]
+}
