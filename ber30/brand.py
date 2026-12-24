@@ -90,9 +90,9 @@ def tile(sz, tint=GREY, border=True):
     out.alpha_composite(col, (b, b)); return out
 
 @functools.lru_cache(maxsize=8)
-def badge(sz, topic_name, col=None):
+def badge(sz, topic_name, col=None, icon=None):
     """Topic tile with its icon (used next to the hook sticker)."""
-    c, ic = TOPICS.get(topic_name, TOPICS["news"]); c = tuple(col) if col else c
+    c, ic = TOPICS.get(topic_name, TOPICS["news"]); c = tuple(col) if col else c; ic = icon or ic
     t = tile(sz, c).copy()
     icol = (120, 70, 30) if ic == "poop" else WHITE
     paste(t, icons.ICONS[ic](int(sz * 0.62), icol, 0.5), t.width / 2, t.height / 2)

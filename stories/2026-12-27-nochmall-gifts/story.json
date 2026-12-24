@@ -17,14 +17,14 @@
   "NochMall",
   "Reinickendorf"
  ],
- "pinned_comment": "NochMall is run by the BSR, Berlin's city cleaning company. Regular hours: Mon-Sat from 10:00; its website and berlin.de disagree on the closing time (18:00 or 20:00), and we found no holiday hours, so check nochmall.de before you go. Donations: Mon-Sat 10:00-18:00. What's the worst gift you ever got?",
+ "pinned_comment": "NochMall is run by the BSR, Berlin's city cleaning company. Regular hours: Mon-Sat from 10:00; its website and berlin.de disagree on the closing time (18:00 or 20:00), and we found no holiday hours, so check nochmall.de before you go. Donations: Mon-Sat 10:00-18:00. The inside photos in the reel are from other second-hand shops. What's the worst gift you ever got?",
  "story_poll": {
   "q": "Bad Christmas gift?",
   "a": "Give it away",
   "b": "Hide it"
  },
  "caption": {
-  "text": "Berlin's bin company runs a department store, and nothing in it is new 🚛🛍️\nWhere to give away unwanted Christmas gifts in Berlin 🎁\n\n🏬 NochMall @nochmall, Auguste-Viktoria-Allee 99, Reinickendorf 📍\n📐 2,500 m² of second-hand: clothes 👕 books 📚 toys 🧸 dishes 🍽️ furniture 🛋️\n♻️ Run by the BSR. It covers its costs and makes no profit\n🎁 Unwanted gift? They take good, clean things Mon-Sat, 10:00-18:00\n🚛 Too far? Three BSR recycling yards take donations too: Gradestraße, Hegauer Weg, Lengeder Straße\n📅 Shops are shut until Monday, 28 December. Check the hours on nochmall.de first 🕙\n🚌 Bus M21 or 122\n\n👯 Who are you taking treasure hunting? 💎\n\n🐻 Follow @berlinin30 for Berlin secrets, every day.",
+  "text": "Berlin's bin company runs a department store, and nothing in it is new 🚛🛍️\nWhere to give away unwanted Christmas gifts in Berlin 🎁\n\n🏬 NochMall @nochmall, Auguste-Viktoria-Allee 99, Reinickendorf 📍\n📐 2,500 m² of second-hand: clothes 👕 books 📚 toys 🧸 dishes 🍽️ furniture 🛋️\n♻️ Run by the BSR. It covers its costs and makes no profit\n🎁 Unwanted gift? They take good, clean things Mon-Sat, 10:00-18:00\n🚛 Too far? Three BSR recycling yards take donations too: Gradestraße, Hegauer Weg, Lengeder Straße\n📅 Shops are shut until Monday, 28 December. Check the hours on nochmall.de first 🕙\n🚌 Bus M21 or 122\n📷 Inside photos: other second-hand shops, not NochMall\n\n👯 Who are you taking treasure hunting? 💎\n\n🐻 Follow @berlinin30 for Berlin secrets, every day.",
   "hashtags": [
    "Berlin",
    "SecondHandBerlin",
@@ -63,15 +63,16 @@
      "NOTHING IN IT",
      "IS NEW"
     ],
-    "icon": "euro"
+    "icon": "euro",
+    "badge_icon": "euro"
    },
    "pose": "surprised",
    "emotion": "shock",
    "move": "hop",
-   "photo": "File:NochMall.jpg",
    "jump": true,
+   "photo": "File:NochMall.jpg",
    "cut": {
-    "photo": "File:SECONDHAND1"
+    "photo": "File:Bielsko-Biała, wnętrze dawnego kina Apollo - ciucholand 04.jpg"
    }
   },
   {
@@ -86,7 +87,9 @@
    "pose": "explain",
    "emotion": "star",
    "move": "slide",
-   "photo": "File:SECONDHAND2"
+   "photo": "File:NochMall.jpg",
+   "focus": 0.95,
+   "photo_b": "File:Bielsko-Biała, wnętrze dawnego kina Apollo - ciucholand 01.jpg"
   },
   {
    "say": "Clothes, books, toys, sofas. All things Berliners gave away.",
@@ -100,7 +103,9 @@
    "pose": "celebrate",
    "emotion": "happy",
    "move": "bounce",
-   "photo": "File:SECONDHAND3"
+   "photo": "File:Bredevoort (NL), Antiquariat an der Landstraat -- 2016 -- 4151.jpg",
+   "photo_b": "File:Antique and second-hand furniture shop at Avenida São João 2115, São Paulo.jpg",
+   "focus_b": 0.12
   },
   {
    "say": "So that Christmas gift you'll never use? They take it, if it's in good shape.",
@@ -108,13 +113,14 @@
    "visual": {
     "type": "icon_text",
     "icon": "people",
-    "title": "BAD GIFT? BRING IT",
+    "title": "BRING BAD GIFTS",
     "pill": "IF IT IS IN GOOD SHAPE"
    },
    "pose": "neutral",
    "emotion": "cheeky",
    "move": "peek",
-   "photo": "File:GIFT"
+   "photo": "File:Couple sharing christmas presents.jpg",
+   "photo_b": "File:Christmas gifts or presents.jpg"
   },
   {
    "say": "Too far away? Three BSR recycling yards take donations too.",
@@ -128,7 +134,8 @@
    "pose": "explain",
    "emotion": "smug",
    "move": "slide",
-   "photo": "File:BSR"
+   "photo": "File:Wilmersdorf BSR Recyclinghof Berliner Straße.jpg",
+   "photo_b": "File:Heiligensee Am Dachsbau BSR Recyclinghof-001.jpg"
   },
   {
    "say": "But not this weekend: shops are shut until Monday, the twenty-eighth of December.",
@@ -142,7 +149,7 @@
    "pose": "worried",
    "emotion": "sleepy",
    "move": "shake",
-   "photo": "File:CLOSED"
+   "photo": "File:Berlin Impressionen 2020-03-17 77.jpg"
   },
   {
    "say": "What's the worst gift you got? Follow for Berlin secrets!",
@@ -156,12 +163,12 @@
    "pose": "point_down",
    "emotion": "laugh",
    "move": "hop",
-   "photo": "File:NochMall.jpg",
    "then": {
     "at": 2.0,
     "pose": "celebrate",
     "emotion": "wink"
-   }
+   },
+   "photo": "File:NochMall.jpg"
   }
  ]
 }

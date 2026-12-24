@@ -77,7 +77,8 @@
      "IT'S FROM",
      "BERLIN"
     ],
-    "icon": "music"
+    "icon": "music",
+    "badge_icon": "music"
    },
    "pose": "surprised",
    "emotion": "smug",
@@ -102,7 +103,8 @@
     "bottom": {
      "label": "The story",
      "place": "Berlin",
-     "price": "1816"
+     "price": "1816",
+     "size": 165
     }
    },
    "pose": "explain",
@@ -152,7 +154,9 @@
    "pose": "worried",
    "emotion": "grumpy",
    "move": "shake",
-   "photo": "File:OPER"
+   "photo": "File:Deutsche Oper Berlin.jpg",
+   "focus": 0.7,
+   "lift": 0.42
   },
   {
    "say": "But Hoffmann himself? You can visit his grave for free, in Kreuzberg.",

@@ -114,7 +114,8 @@
     "bottom": {
      "label": "The reality",
      "place": "Film shoot",
-     "price": "WINTER"
+     "price": "WINTER",
+     "size": 165
     }
    },
    "pose": "neutral",

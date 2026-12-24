@@ -62,7 +62,7 @@ def number(img, lt, dur, v, t, inst):
 
 def headline(img, lt, dur, v, t, inst):
     """v: kicker, title, sub, stamp, stamp_at, icon"""
-    if v.get("kicker"): text(img, v["kicker"].upper(), font(MONT, 44, "Black"), W / 2, 440, (170, 178, 195), alpha=1 if inst else ease_out(prog(lt, 0, 0.3)))
+    if v.get("kicker"): text(img, v["kicker"].upper(), font(MONT, 44, "Black"), W / 2, 440, (238, 241, 247), stroke=3, stroke_fill=NAVY, alpha=1 if inst else ease_out(prog(lt, 0, 0.3)))
     lines = wrap(v["title"].upper(), font(ANTON, 200), 960)
     size = 200 if len(lines) == 1 else 150
     lines = wrap(v["title"].upper(), font(ANTON, size), 960)[:2]
@@ -233,7 +233,7 @@ def hook(img, lt, dur, v, t, inst):
         pill(img, v["sticker"].upper(), W / 2 + 45, 430, tc, NAVY if dark_txt else WHITE, size=46, scale=_pop(lt, 0.0, inst))
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pill(lay, v["sticker"].upper(), 0, -999, tc, WHITE, size=46)
         tw = text_layer(v["sticker"].upper(), fit_font(v["sticker"].upper(), MONT, 46, 892, "Black", 28), WHITE).width + 68
-        paste(img, brand.badge(116, tn, tuple(tc)), W / 2 + 45 - tw / 2 - 62, 430, scale=_pop(lt, 0.0, inst), rot=-8 + 4 * math.sin(lt * 3))
+        paste(img, brand.badge(116, tn, tuple(tc), v.get("badge_icon")), W / 2 + 45 - tw / 2 - 62, 430, scale=_pop(lt, 0.0, inst), rot=-8 + 4 * math.sin(lt * 3))
     y = 560; shake = 12 * math.exp(-lt_l * 5) * math.sin(lt_l * 55)
     cm = v.get("comment")
     if cm:   # "Panot responds": a follower's real comment as a speech bubble above the hook lines (no Instagram branding)
@@ -389,7 +389,7 @@ def split(img, lt, dur, v, t, inst):
     if bt.get("label"): pill(img, bt["label"].upper(), W / 2, 1185, GREEN, NAVY, size=44, scale=b)
     if bt.get("place"): text(img, bt["place"].upper(), fit_font(bt["place"].upper(), MONT, 52, 900, "Black"), W / 2, 1270, WHITE, scale=b, stroke=4, stroke_fill=NAVY)
     if bt.get("price"):
-        f = fit_font(bt["price"], ANTON, 240, 700); text(img, bt["price"], f, W / 2, 1420, YEL, scale=b * (1 + 0.12 * math.exp(-6 * max(0, lt - ra))), stroke=7, stroke_fill=NAVY)
+        f = fit_font(bt["price"], ANTON, bt.get("size", 240), 700); text(img, bt["price"], f, W / 2, 1420, YEL, scale=b * (1 + 0.12 * math.exp(-6 * max(0, lt - ra))), stroke=7, stroke_fill=NAVY)
 
 TEMPLATES = {"split": split, "myth": myth, "rank": rank, "map": bcnmap, "guess": guess, "hook": hook, "number": number, "headline": headline, "question": question, "bars": bars,
              "icon_text": icon_text, "list": listing, "versus": versus, "cta": cta}

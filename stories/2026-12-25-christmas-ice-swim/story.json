@@ -68,7 +68,8 @@
      "THEY SWIM",
      "AT CHRISTMAS"
     ],
-    "icon": "drop"
+    "icon": "drop",
+    "badge_icon": "drop"
    },
    "pose": "surprised",
    "emotion": "cold",
