@@ -1,0 +1,199 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "turkish-breakfast",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 2251,
+ "outfit": "chef",
+ "send_to": "the friend who is always up for a long breakfast",
+ "teaser": {
+  "text": "WAIT FOR NUMBER 1",
+  "from": 1,
+  "to": 3
+ },
+ "german": [
+  "Kottbusser Damm",
+  "Neukölln",
+  "Kreuzberg"
+ ],
+ "pinned_comment": "The ranking is ours, built with Top10 Berlin's 2026 Turkish breakfast guide. Prices come from that guide (checked 24 December), so the menu at the table can differ, and holiday hours can change: call first. The simit toast on plate number 3 really is from La Femme in Berlin; the other food photos show the dishes, not these places. Honey and kaymak, or eggs and sucuk?",
+ "story_poll": {
+  "q": "Turkish breakfast:",
+  "a": "Honey + kaymak",
+  "b": "Eggs + sucuk"
+ },
+ "caption": {
+  "text": "Berlin's best breakfast isn't brunch. It's Turkish, and it fills the whole table 🇹🇷🍳\nBest Turkish breakfast in Berlin: where to eat kahvaltı 🫖\n\n🥇 Balkaymak Simit Evi, Gneisenaustr. 3, Kreuzberg 📍\n🍯 Order bal kaymak: honey and clotted cream, with fresh simit\n🍳 Menemen about €9.70, breakfast platters about €12-18 💶\n🥈 Uzun Masa @uzunmasaberlin, Sanderstr. 1, Neukölln 📍\n🧀 Serpme kahvaltı, the big shared spread: €18 each, from 2 people, black tea included 💶\n🥉 La Femme @lafemmekreuzberg, Kottbusser Damm 77, Kreuzberg 📍\n🥯 Warm simit, homemade jams, eggs with sucuk from the pan\n\n☕ Kahvaltı means \"before coffee\". That's why you drink tea with it\n🎄 Holiday hours can change: call before you go\n\n👯 Who are you taking? The spread is made for sharing\n\n🐻 Follow @berlinin30 for Berlin's best food.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "TurkishBreakfast",
+   "BerlinBreakfast",
+   "Kahvalti"
+  ],
+  "alt_text": "Animated Berlin bear in a chef outfit recommends Turkish breakfast at three Berlin places: Balkaymak Simit Evi in Kreuzberg, Uzun Masa in Neukölln with a shared spread for 18 euros each, and La Femme on Kottbusser Damm."
+ },
+ "sources": [
+  {
+   "name": "Top10 Berlin – Turkish breakfast ranking 2026",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/turkish-breakfast"
+  },
+  {
+   "name": "Top10 Berlin – Balkaymak Simit Evi (bal kaymak, prices, address)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/turkish-breakfast/balkaymak-simit-evi"
+  },
+  {
+   "name": "Top10 Berlin – Uzun Masa (Serpme Kahvaltı €18 per person, samovar tea)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/turkish-breakfast/uzun-masa-3"
+  },
+  {
+   "name": "Uzun Masa – official site (address, Instagram)",
+   "url": "https://www.uzunmasa.de/"
+  },
+  {
+   "name": "Top10 Berlin – La Femme Kahvaltı ve Simit Evi (warm simit with every dish, address)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/turkish-breakfast/la-femme-kahvalti-ve-simit-evi"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's best breakfast isn't brunch. It's Turkish, and it fills the whole table.",
+   "show": "Berlin's best breakfast isn't brunch. It's Turkish, and it fills the whole table.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FOOD",
+    "lines": [
+     "BEST BREAKFAST",
+     "ISN'T BRUNCH"
+    ],
+    "hot": [
+     "BRUNCH",
+     "TURKISH"
+    ],
+    "lines2": [
+     "IT'S",
+     "TURKISH"
+    ],
+    "flag_icon": "flag_tr",
+    "flags": [
+     [
+      190,
+      1180,
+      230,
+      -8
+     ]
+    ]
+   },
+   "pose": "excited",
+   "emotion": "star",
+   "move": "hop",
+   "photo": "File:Breakfast in Turkey.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Vankahvalti.jpg"
+   }
+  },
+  {
+   "say": "It's called kahvaltı: before coffee. So first, you drink tea.",
+   "show": "It's called kahvaltı: before coffee. So first, you drink tea.",
+   "visual": {
+    "type": "headline",
+    "kicker": "KAHVALTI MEANS",
+    "title": "BEFORE COFFEE",
+    "sub": "So you drink tea"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "slide",
+   "photo": "File:Turkish tea and simit.jpg",
+   "photo_b": "File:Çay ve simit.jpg"
+  },
+  {
+   "say": "Three: La Femme, on Kottbusser Damm. Every plate comes with warm simit.",
+   "show": "#3: La Femme, on Kottbusser Damm. Every plate comes with warm simit.",
+   "visual": {
+    "type": "headline",
+    "kicker": "#3 · KREUZBERG",
+    "title": "LA FEMME",
+    "sub": "warm simit"
+   },
+   "pose": "neutral",
+   "emotion": "happy",
+   "move": "peek",
+   "photo": "File:20240810 Simit Toast Restaurant La Femme Berlin anagoria.jpg",
+   "photo_b": "File:Simit.jpg"
+  },
+  {
+   "say": "Two: Uzun Masa, in Neukölln. The big spread: eighteen euros each, tea included.",
+   "show": "#2: Uzun Masa, in Neukölln. The big spread: €18 each, tea included.",
+   "visual": {
+    "type": "number",
+    "label": "#2 · UZUN MASA",
+    "value": "€18",
+    "sub": "per person, tea included"
+   },
+   "pose": "celebrate",
+   "emotion": "euro",
+   "move": "dance",
+   "photo": "File:Breakfast 1240765.jpg",
+   "photo_b": "File:Turkish Breakfast Spread.jpg",
+   "lift": 0.42
+  },
+  {
+   "say": "Number one: Balkaymak, in Kreuzberg. The name means honey and clotted cream.",
+   "show": "#1: Balkaymak, in Kreuzberg. The name means honey and clotted cream.",
+   "visual": {
+    "type": "rank",
+    "n": 1,
+    "of": 3,
+    "title": "BALKAYMAK",
+    "sub": "Kreuzberg · honey + cream"
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "spin",
+   "photo": "File:Kaymak in Turkey.jpg",
+   "photo_b": "File:Breakfast in Turkey5.jpg",
+   "jump": true,
+   "hat": "crown",
+   "say_tts": "Number one: <short pause> Balkaymak, in Kreuzberg. The name means honey and clotted cream."
+  },
+  {
+   "say": "Order exactly that. Then add eggs, from the pan.",
+   "show": "Order exactly that. Then add eggs, from the pan.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "sun",
+    "title": "HONEY + CREAM",
+    "pill": "THEN ADD EGGS"
+   },
+   "pose": "point_up",
+   "emotion": "yum",
+   "move": "bounce",
+   "photo": "File:Breakfast eggs 1240772.jpg",
+   "photo_b": "File:Turkish breakfast in Rumelihisarı.jpg"
+  },
+  {
+   "say": "Who are you taking for breakfast? Follow for Berlin's best food!",
+   "show": "Who are you taking for breakfast? Follow for Berlin's best food!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHO ARE YOU",
+    "line2": "TAKING?",
+    "verdict": "SKIP LUNCH",
+    "flag_icon": "flag_tr"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Breakfast in Turkey.jpg",
+   "then": {
+    "at": 2.0,
+    "pose": "celebrate",
+    "emotion": "yum"
+   }
+  }
+ ]
+}

@@ -196,4 +196,22 @@ def flag_ge(s, col=None, t=0.0):
         im.alpha_composite(fl.crop((x, 0, x + 1, h)), (int((s - w) / 2) + x, int((s - h) / 2 + dy)))
     return im
 
+def flag_tr(s, col=None, t=0.0):
+    """Turkish flag (full colour, waving; white crescent + star on red, official proportions). Ignores col."""
+    w, h = int(s * 0.92), int(s * 0.61); K = 3     # crescent + star are drawn at 3x, then scaled down
+    red, white = (227, 10, 23, 255), (255, 255, 255, 255)
+    big = Image.new("RGBA", (w * K, h * K), red); d = ImageDraw.Draw(big); G = h * K; cy = G / 2
+    disc = lambda cx, r, c: d.ellipse((cx * G - r * G, cy - r * G, cx * G + r * G, cy + r * G), fill=c)
+    disc(0.5, 0.25, white); disc(0.5625, 0.2, red)
+    sx, R = 0.8208 * G, 0.125 * G                  # one star point faces the crescent
+    d.polygon([(sx + (R if k % 2 == 0 else R * 0.382) * math.cos(math.pi + k * math.pi / 5),
+                cy + (R if k % 2 == 0 else R * 0.382) * math.sin(math.pi + k * math.pi / 5)) for k in range(10)], fill=white)
+    fl = big.resize((w, h), Image.LANCZOS); d = ImageDraw.Draw(fl)
+    d.rectangle((0, 0, w - 1, h - 1), outline=(0, 0, 0, 90), width=max(2, s // 90))
+    im, _ = _canvas(s); amp = s * 0.035
+    for x in range(w):
+        dy = amp * math.sin(x / w * 2 * math.pi * 1.2 - t * 7) * (x / w)
+        im.alpha_composite(fl.crop((x, 0, x + 1, h)), (int((s - w) / 2) + x, int((s - h) / 2 + dy)))
+    return im
+
 ICONS = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_")}
