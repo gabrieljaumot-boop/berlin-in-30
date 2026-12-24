@@ -93,7 +93,8 @@
    "jump": true,
    "cut": {
     "photo": "File:Vankahvalti.jpg"
-   }
+   },
+   "beat": 2.86
   },
   {
    "say": "It fills the whole table. The name, kahvaltı, means before coffee. So you drink tea.",
@@ -108,7 +109,9 @@
    "emotion": "smug",
    "move": "slide",
    "photo": "File:Turkish tea and simit.jpg",
-   "photo_b": "File:Çay ve simit.jpg"
+   "focus": 0.62,
+   "photo_b": "File:Çay ve simit.jpg",
+   "focus_b": 0.85
   },
   {
    "say": "Three: La Femme, on Kottbusser Damm. Every plate comes with warm simit.",

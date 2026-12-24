@@ -78,11 +78,13 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "shake",
-   "photo": "File:Kit-Kat Club 6453.jpg",
+   "photo": "File:KitKatClub Berlin 1.jpg",
+   "focus": 0.72,
    "jump": true,
    "cut": {
-    "photo": "File:KitKatClub Berlin 1.jpg"
-   }
+    "photo": "File:Kit-Kat club Berlin.JPG"
+   },
+   "beat": 2.48
   },
   {
    "say": "It's KitKat, in Mitte. On Saturdays, jeans are out. Costumes and glitter are in.",
@@ -119,8 +121,10 @@
    "pose": "worried",
    "emotion": "dizzy",
    "move": "shake",
-   "photo": "File:Kit-Kat Club 6455.jpg",
-   "photo_b": "File:Kit-Kat club Berlin.JPG"
+   "photo": "File:Kit-Kat Club 6453.jpg",
+   "focus": 0.12,
+   "photo_b": "File:Kit-Kat Club 6455.jpg",
+   "focus_b": 0.75
   },
   {
    "say": "On Mondays, a T-shirt is fine. A long-sleeve pullover isn't.",
@@ -160,7 +164,7 @@
    "visual": {
     "type": "headline",
     "kicker": "WHY KITKAT?",
-    "title": "CABARET",
+    "title": "FROM A MUSICAL",
     "sub": "Club open since 1994"
    },
    "pose": "celebrate",
@@ -168,6 +172,7 @@
    "move": "dance",
    "photo": "File:Cabaret at Teatro Rialto in Madrid.jpg",
    "photo_b": "File:Studio 54 New York Cabaret 3.jpg",
+   "full": false,
    "outfit": "fancy"
   },
   {
@@ -183,7 +188,8 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Kit-Kat Club 6453.jpg",
+   "photo": "File:KitKatClub Berlin 1.jpg",
+   "focus": 0.72,
    "then": {
     "at": 2.0,
     "pose": "celebrate",
