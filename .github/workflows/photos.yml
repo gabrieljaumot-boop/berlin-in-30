@@ -30,6 +30,6 @@ jobs:
           git add -A assets photo-requests ber30/geo
           if git diff --cached --quiet; then echo "::warning::nothing new to commit"; exit 0; fi
           git commit -m "photo bot: photos from Wikimedia Commons / map data from OpenStreetMap"
-          ok=0; for i in 1 2 3; do git pull --rebase && git push && ok=1 && break; sleep 5; done
+          ok=0; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; sleep 5; done
           if [ "$ok" != 1 ]; then echo "::error::push failed"; exit 1; fi
           echo "::notice::pushed $(git rev-parse --short HEAD): $(git show --stat --oneline HEAD | tail -1)"
