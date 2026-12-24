@@ -76,15 +76,16 @@
     "lines2": [
      "IT'S FROM",
      "BERLIN"
-    ]
+    ],
+    "icon": "music"
    },
    "pose": "surprised",
    "emotion": "smug",
    "move": "hop",
-   "photo": "File:Nussknacker in Seiffen, Erzgebirgskreis 2H1A4978WI.jpg",
    "jump": true,
+   "photo": "File:Nutcracker and Christmas Decorations in Ye Olde Friar’s Sweetie Shop in Keswick - geograph.org.uk - 8199789.jpg",
    "cut": {
-    "photo": "File:ETA Hoffmann Denkmal, Berlin.jpg"
+    "photo": "File:ETA Hoffmann bln.JPG"
    }
   },
   {
@@ -107,7 +108,7 @@
    "pose": "explain",
    "emotion": "think",
    "move": "slide",
-   "photo": "File:Nussknacker Weihnachtsdekoration, Österreich.jpg",
+   "photo": "File:Nussknacker, Weihnachtsdekoration.jpg",
    "photo2": "File:Weihnachtskitsch am Gendarmenmarkt.jpg"
   },
   {
@@ -126,8 +127,8 @@
    "photo_b": "File:Gedenktafel Charlottenstr 56 Ernst Theodor Amadeus Hoffmann.JPG"
   },
   {
-   "say": "Marie and Fritz, the kids in the story? He knew them. They have the names of his friend's children.",
-   "show": "Marie and Fritz, the kids in the story? He knew them. They have the names of his friend's children.",
+   "say": "Marie and Fritz, the kids in the story? They have the names of his friend's children.",
+   "show": "Marie and Fritz, the kids in the story? They have the names of his friend's children.",
    "visual": {
     "type": "headline",
     "kicker": "MARIE + FRITZ",
@@ -137,7 +138,7 @@
    "pose": "celebrate",
    "emotion": "aww",
    "move": "bounce",
-   "photo": "File:Weihnachtsbaum Spieluhr.jpg"
+   "photo": "File:Nutcracker christmas ornament.JPG"
   },
   {
    "say": "This year's ballet at the Deutsche Oper? Every listed date: sold out.",
@@ -151,7 +152,7 @@
    "pose": "worried",
    "emotion": "grumpy",
    "move": "shake",
-   "photo": "File:Deutsche Oper Berlin.jpg"
+   "photo": "File:OPER"
   },
   {
    "say": "But Hoffmann himself? You can visit his grave for free, in Kreuzberg.",
@@ -180,12 +181,12 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Nussknacker in Seiffen, Erzgebirgskreis 2H1A4978WI.jpg",
    "then": {
     "at": 2.0,
     "pose": "celebrate",
     "emotion": "party"
-   }
+   },
+   "photo": "File:Nutcracker and Christmas Decorations in Ye Olde Friar’s Sweetie Shop in Keswick - geograph.org.uk - 8199789.jpg"
   }
  ]
 }

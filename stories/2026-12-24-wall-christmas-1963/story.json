@@ -61,20 +61,22 @@
     "lines2": [
      "FOR",
      "CHRISTMAS"
-    ]
+    ],
+    "icon": "calendar"
    },
    "pose": "surprised",
    "emotion": "shock",
    "move": "hop",
-   "photo": "File:Berlin - Brandenburg Gate 1963.jpg",
    "jump": true,
+   "photo": "File:East Berlin from the Berlin Wall.jpg",
    "cut": {
-    "photo": "File:Bundesarchiv Bild 183-B1220-0002-002, Berlin, West-Berliner Besucher in Ostberlin.jpg"
+    "photo": "File:Bundesarchiv Bild 183-B1220-0002-002, Berlin, West-Berliner Besucher in Ostberlin.jpg",
+    "focus": 0.18
    }
   },
   {
-   "say": "For twenty-eight months, families couldn't meet. Then came a deal: visits until the fifth of January.",
-   "show": "For 28 months, families couldn't meet. Then came a deal: visits until 5 January.",
+   "say": "Families were split for twenty-eight months. Then, a deal: visits until the fifth of January.",
+   "show": "Families were split for 28 months. Then, a deal: visits until 5 January.",
    "visual": {
     "type": "number",
     "label": "FAMILIES SPLIT FOR",
@@ -84,12 +86,12 @@
    "pose": "worried",
    "emotion": "sad",
    "move": "slide",
-   "photo": "File:Berlinwall1963.jpg",
+   "photo": "File:Berlin - Bernauer Strasse (2506877182).jpg",
    "photo_b": "File:Bernauer Straße Januar 1964 Ecke Wolgaster Straße.jpg"
   },
   {
-   "say": "People queued for hours in the cold. For one small paper: the Passierschein.",
-   "show": "People queued for hours in the cold. For one small paper: the Passierschein.",
+   "say": "They queued for hours in the cold, for one paper: the Passierschein.",
+   "show": "They queued for hours in the cold, for one paper: the Passierschein.",
    "visual": {
     "type": "headline",
     "kicker": "THE GOLDEN TICKET",
@@ -99,8 +101,9 @@
    "pose": "explain",
    "emotion": "cold",
    "move": "shake",
-   "photo": "File:East Berlin near Checkpoint Charlie.jpg",
-   "photo_b": "File:Berlin - Bernauer Strasse (2506877182).jpg"
+   "photo": "File:Bundesarchiv Bild 183-B1217-0014-001, Passierschein-Abkommen, Protokollunterzeichnung.jpg",
+   "photo_b": "File:East Berlin near Checkpoint Charlie.jpg",
+   "full": false
   },
   {
    "say": "The catch? It only worked one way. East Berliners still couldn't leave.",
@@ -114,11 +117,12 @@
    "pose": "worried",
    "emotion": "sad",
    "move": "peek",
-   "photo": "File:East Berlin from the Berlin Wall.jpg"
+   "photo": "File:Berlin - Brandenburg Gate 1963.jpg",
+   "photo_b": "File:Gedenkstätte-Berliner-Mauer-Grenzanlage-mit-Wachturm-2026.jpg"
   },
   {
-   "say": "And still: around one point two million visits, in just over two weeks.",
-   "show": "And still: around 1.2 million visits, in just over two weeks.",
+   "say": "And still: around one point two million visits.",
+   "show": "And still: around 1.2 million visits.",
    "visual": {
     "type": "number",
     "label": "CHRISTMAS 1963/64",
@@ -156,12 +160,12 @@
    "pose": "point_down",
    "emotion": "heart",
    "move": "hop",
-   "photo": "File:Berlin - Brandenburg Gate 1963.jpg",
    "then": {
     "at": 2.0,
     "pose": "celebrate",
     "emotion": "aww"
-   }
+   },
+   "photo": "File:East Berlin from the Berlin Wall.jpg"
   }
  ]
 }

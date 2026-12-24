@@ -25,7 +25,7 @@
   "b": "Never"
  },
  "caption": {
-  "text": "This Berlin lake is almost frozen, and people swim in it on Christmas Day 🥶🏊\nIce swimming in Berlin: the Orankesee and the Berliner Seehunde 🦭\n\n📍 Orankesee, Alt-Hohenschönhausen (Lichtenberg)\n🎅 The club goes in every 25 December, whatever the weekday\n🌡️ Last year: 1.5°C water, with thin ice at the edges\n📅 They've met every winter Sunday since 1980\n🤫 The catch: Christmas is a club swim, not a public event\n👀 The one you can watch: Sat 9 January 2027, from 12:30, Strandbad Orankesee\n\n⚠️ Never try ice swimming alone or without practice\n\n👯 Who are you taking to watch on 9 January? ☕\n\n🐻 Follow @berlinin30 for Berlin secrets, every day.",
+  "text": "This Berlin lake is freezing, and people swim in it on Christmas Day 🥶🏊\nIce swimming in Berlin: the Orankesee and the Berliner Seehunde 🦭\n\n📍 Orankesee, Alt-Hohenschönhausen (Lichtenberg)\n🎅 The club goes in every 25 December, whatever the weekday\n🌡️ Last year: 1.5°C water, with thin ice at the edges\n📅 They've met every winter Sunday since 1980\n🤫 The catch: Christmas is a club swim, not a public event\n👀 The one you can watch: Sat 9 January 2027, from 12:30, Strandbad Orankesee\n\n⚠️ Never try ice swimming alone or without practice\n\n👯 Who are you taking to watch on 9 January? ☕\n\n🐻 Follow @berlinin30 for Berlin secrets, every day.",
   "hashtags": [
    "Berlin",
    "IceSwimming",
@@ -51,8 +51,8 @@
  ],
  "scenes": [
   {
-   "say": "This Berlin lake is almost frozen. On Christmas Day, people swim in it.",
-   "show": "This Berlin lake is almost frozen. On Christmas Day, people swim in it.",
+   "say": "This Berlin lake is freezing. People swim in it at Christmas.",
+   "show": "This Berlin lake is freezing. People swim in it at Christmas.",
    "visual": {
     "type": "hook",
     "sticker": "ICE SWIMMING",
@@ -67,15 +67,16 @@
     "lines2": [
      "THEY SWIM",
      "AT CHRISTMAS"
-    ]
+    ],
+    "icon": "drop"
    },
    "pose": "surprised",
    "emotion": "cold",
    "move": "shake",
-   "photo": "File:08 Winter am Orankesee.jpg",
    "jump": true,
+   "photo": "File:08 Winter am Orankesee.jpg",
    "cut": {
-    "photo": "File:Ahlbeck (Usedom), Winterbaden 2018-4.jpg"
+    "photo": "File:Icehole.jpg"
    }
   },
   {
@@ -90,8 +91,8 @@
    "pose": "explain",
    "emotion": "smug",
    "move": "slide",
-   "photo": "File:Orankebad Berlin 2021-02-20 1.jpg",
-   "photo_b": "File:Orankesee Berlin 2021-02-20 1.jpg"
+   "photo": "File:07 Winter am Orankesee.jpg",
+   "photo_b": "File:04 Winter am Orankesee.jpg"
   },
   {
    "say": "Last Christmas, the water was one point five degrees. With ice at the edges.",
@@ -105,21 +106,22 @@
    "pose": "worried",
    "emotion": "cold",
    "move": "shake",
-   "photo": "File:04 Winter am Orankesee.jpg"
+   "photo": "File:Orankesee Berlin 2021-02-20 1.jpg"
   },
   {
-   "say": "Some wear Santa hats. And they've met every winter Sunday since nineteen eighty.",
-   "show": "Some wear Santa hats. And they've met every winter Sunday since 1980.",
+   "say": "Some wear Santa hats. The club has done this since nineteen eighty.",
+   "show": "Some wear Santa hats. The club has done this since 1980.",
    "visual": {
     "type": "headline",
     "kicker": "EVERY WINTER SUNDAY",
     "title": "SINCE 1980",
-    "sub": "Santa hats at Christmas"
+    "sub": "And Santa hats at Christmas"
    },
    "pose": "celebrate",
    "emotion": "laugh",
    "move": "bounce",
-   "photo": "File:Ahlbeck (Usedom), Winterbaden 2018-5.jpg"
+   "photo": "File:Ahlbeck (Usedom), Winterbaden 2018-5.jpg",
+   "photo_b": "File:Ahlbeck (Usedom), Winterbaden 2018-4.jpg"
   },
   {
    "say": "But the Christmas swim is not a show. Let the seals swim in peace.",
@@ -133,7 +135,7 @@
    "pose": "neutral",
    "emotion": "shy",
    "move": "peek",
-   "photo": "File:07 Winter am Orankesee.jpg"
+   "photo": "File:Orankebad Berlin 2021-02-20 1.jpg"
   },
   {
    "say": "The one you can watch? Saturday, the ninth of January, from half past twelve.",
@@ -147,7 +149,10 @@
    "pose": "explain",
    "emotion": "star",
    "move": "dance",
-   "photo": "File:Strandbad Orankesee - panoramio.jpg"
+   "photo": "File:05 Winter am Orankesee.jpg",
+   "focus": 0.95,
+   "photo_b": "File:Strandbad Orankesee - panoramio.jpg",
+   "focus_b": 0.75
   },
   {
    "say": "Would you jump in? Follow for Berlin secrets!",
@@ -161,12 +166,12 @@
    "pose": "point_down",
    "emotion": "cheeky",
    "move": "hop",
-   "photo": "File:08 Winter am Orankesee.jpg",
    "then": {
     "at": 1.6,
     "pose": "celebrate",
     "emotion": "cold"
-   }
+   },
+   "photo": "File:08 Winter am Orankesee.jpg"
   }
  ]
 }

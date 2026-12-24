@@ -62,13 +62,17 @@
     "lines2": [
      "NOTHING IN IT",
      "IS NEW"
-    ]
+    ],
+    "icon": "euro"
    },
    "pose": "surprised",
    "emotion": "shock",
    "move": "hop",
    "photo": "File:NochMall.jpg",
-   "jump": true
+   "jump": true,
+   "cut": {
+    "photo": "File:SECONDHAND1"
+   }
   },
   {
    "say": "It's called NochMall, in Reinickendorf. Two thousand five hundred square metres of second-hand.",
@@ -81,7 +85,8 @@
    },
    "pose": "explain",
    "emotion": "star",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:SECONDHAND2"
   },
   {
    "say": "Clothes, books, toys, sofas. All things Berliners gave away.",
@@ -94,7 +99,8 @@
    },
    "pose": "celebrate",
    "emotion": "happy",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:SECONDHAND3"
   },
   {
    "say": "So that Christmas gift you'll never use? They take it, if it's in good shape.",
@@ -107,7 +113,8 @@
    },
    "pose": "neutral",
    "emotion": "cheeky",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:GIFT"
   },
   {
    "say": "Too far away? Three BSR recycling yards take donations too.",
@@ -120,7 +127,8 @@
    },
    "pose": "explain",
    "emotion": "smug",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:BSR"
   },
   {
    "say": "But not this weekend: shops are shut until Monday, the twenty-eighth of December.",
@@ -133,7 +141,8 @@
    },
    "pose": "worried",
    "emotion": "sleepy",
-   "move": "shake"
+   "move": "shake",
+   "photo": "File:CLOSED"
   },
   {
    "say": "What's the worst gift you got? Follow for Berlin secrets!",

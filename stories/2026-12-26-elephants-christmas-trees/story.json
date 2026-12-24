@@ -66,12 +66,17 @@
     "lines2": [
      "IT'S ELEPHANT",
      "DINNER"
-    ]
+    ],
+    "icon": "alert"
    },
    "pose": "surprised",
    "emotion": "yum",
    "move": "hop",
-   "jump": true
+   "photo": "File:ELEPHANT_HOOK",
+   "jump": true,
+   "cut": {
+    "photo": "File:ELEPHANT_CUT"
+   }
   },
   {
    "say": "The leftovers go to the Zoo. Last time: about two hundred trees.",
@@ -84,7 +89,8 @@
    },
    "pose": "explain",
    "emotion": "star",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:TREES"
   },
   {
    "say": "Reindeer and ibex eat them too. The pandas? They just play.",
@@ -97,7 +103,9 @@
    },
    "pose": "celebrate",
    "emotion": "laugh",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:REINDEER",
+   "photo_b": "File:PANDA"
   },
   {
    "say": "For an elephant, a tree is a snack, a toothpick, and a back scratcher.",
@@ -110,7 +118,8 @@
    },
    "pose": "neutral",
    "emotion": "cheeky",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:ELEPHANT_B"
   },
   {
    "say": "But not your tree. The Zoo only takes checked ones.",
@@ -123,7 +132,8 @@
    },
    "pose": "worried",
    "emotion": "shy",
-   "move": "shake"
+   "move": "shake",
+   "photo": "File:PRIVATE_TREE"
   },
   {
    "say": "Yours goes to the kerb in January. No tinsel, in one piece.",
@@ -136,7 +146,8 @@
    },
    "pose": "explain",
    "emotion": "happy",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:KERB"
   },
   {
    "say": "So when does your tree come down? Follow for Berlin secrets!",
@@ -150,6 +161,7 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
+   "photo": "File:ELEPHANT_HOOK",
    "then": {
     "at": 2.0,
     "pose": "celebrate",

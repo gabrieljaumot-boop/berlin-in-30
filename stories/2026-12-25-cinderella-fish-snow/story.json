@@ -26,7 +26,7 @@
   "b": "Home Alone"
  },
  "caption": {
-  "text": "The snow in Germany's Christmas Cinderella stank. It was fish 🐟❄️\nGerman Christmas films: when Drei Haselnüsse für Aschenbrödel is on TV 📺\n\n👸 A Czech and East German Cinderella from 1973. Germany watches it every Christmas\n🌷 It was planned for spring, but the DEFA studio in Babelsberg only had time in winter\n🏰 Shot at Schloss Moritzburg, near Dresden\n🐟 Too little snow? They used fish meal\n\n📺 Fri 25 December: Das Erste 15:25 · rbb 16:30\n📺 Sat 26 December: rbb 15:30 · MDR 17:25 · ONE 18:50\n📱 Any time: free in the ARD Mediathek (checked 24 December)\n🗣️ It's in German: good practice, and the story is easy to follow\n\n👯 Who's on the sofa with you? 🛋️🍪\n\n🐻 Follow @berlinin30 for German life, explained.",
+  "text": "Christmas in Berlin, on the sofa: the snow in this Cinderella stank. It was fish 🐟❄️\nWhat to watch in Germany at Christmas: Drei Haselnüsse für Aschenbrödel, TV times 📺\n\n👸 A Czech and East German Cinderella from 1973. Germany watches it every Christmas\n🌷 It was planned for spring, but the DEFA studio in Babelsberg only had time in winter\n🏰 Shot at Schloss Moritzburg, near Dresden\n🐟 Too little snow? They used fish meal\n\n📺 Fri 25 December: Das Erste 15:25 · rbb 16:30\n📺 Sat 26 December: rbb 15:30 · MDR 17:25 · ONE 18:50\n📱 Any time: free in the ARD Mediathek (checked 24 December)\n🗣️ It's in German: good practice, and the story is easy to follow\n\n👯 Who's on the sofa with you? 🛋️🍪\n\n🐻 Follow @berlinin30 for German life, explained.",
   "hashtags": [
    "Berlin",
    "GermanChristmas",
@@ -56,8 +56,8 @@
  ],
  "scenes": [
   {
-   "say": "The snow in this Cinderella stank. It was made of fish.",
-   "show": "The snow in this Cinderella stank. It was made of fish.",
+   "say": "This Cinderella's snow stank. It was fish.",
+   "show": "This Cinderella's snow stank. It was fish.",
    "visual": {
     "type": "hook",
     "sticker": "CINDERELLA",
@@ -72,20 +72,22 @@
     "lines2": [
      "IT WAS",
      "FISH"
-    ]
+    ],
+    "icon": "alert"
    },
    "pose": "surprised",
    "emotion": "shock",
    "move": "hop",
-   "photo": "File:Schloss Moritzburg im Winter 04.JPG",
    "jump": true,
+   "photo": "File:20060130030DR Moritzburg Barockschloß.jpg",
    "cut": {
     "photo": "File:Schuh zur 3 Haselnüsse für Aschenbrödel Ausstellung im Schloss Moritzburg 2009-11-31.jpg"
-   }
+   },
+   "focus": 0.3
   },
   {
-   "say": "It's Germany's Christmas film: Drei Haselnüsse für Aschenbrödel. Czech and East German, from nineteen seventy-three.",
-   "show": "It's Germany's Christmas film: Drei Haselnüsse für Aschenbrödel. Czech and East German, from 1973.",
+   "say": "Germany's Christmas classic, from nineteen seventy-three: Drei Haselnüsse für Aschenbrödel.",
+   "show": "Germany's Christmas classic, from 1973: Drei Haselnüsse für Aschenbrödel.",
    "visual": {
     "type": "headline",
     "kicker": "ON TV EVERY CHRISTMAS",
@@ -119,11 +121,12 @@
    "emotion": "think",
    "move": "peek",
    "photo": "File:2015 Moritzburg Castle in Saxony (1).JPG",
-   "photo2": "File:20060130010DR Moritzburg Barockschloß.jpg"
+   "photo2": "File:Moritzburger Schloss im Winter.jpg",
+   "lift": 0.42
   },
   {
-   "say": "So off to Schloss Moritzburg. Too little snow? They used fish meal.",
-   "show": "So off to Schloss Moritzburg. Too little snow? They used fish meal.",
+   "say": "So: Schloss Moritzburg, in the cold. Too little snow? They used fish meal.",
+   "show": "So: Schloss Moritzburg, in the cold. Too little snow? They used fish meal.",
    "visual": {
     "type": "icon_text",
     "icon": "alert",
@@ -133,12 +136,12 @@
    "pose": "worried",
    "emotion": "dizzy",
    "move": "shake",
-   "photo": "File:20060130030DR Moritzburg Barockschloß.jpg",
-   "photo_b": "File:20250211.Moritzburg Castle.-013.jpg"
+   "photo": "File:20060130010DR Moritzburg Barockschloß.jpg",
+   "focus": 0.6
   },
   {
-   "say": "Watch it on Friday, the twenty-fifth of December: Das Erste, three twenty-five. Or r b b, four thirty.",
-   "show": "Watch it on Friday, 25 December: Das Erste, 15:25. Or rbb, 16:30.",
+   "say": "Friday, the twenty-fifth of December: Das Erste, three twenty-five. Or r b b, four thirty.",
+   "show": "Friday, 25 December: Das Erste, 15:25. Or rbb, 16:30.",
    "visual": {
     "type": "number",
     "label": "FRI 25 DECEMBER",
@@ -148,11 +151,12 @@
    "pose": "explain",
    "emotion": "happy",
    "move": "bounce",
-   "photo": "File:Weihnachtsbaum im Schloss Moritzburg.JPG"
+   "photo": "File:Weihnachtsbaum im Schloss Moritzburg.JPG",
+   "photo_b": "File:Schloss Moritzburg im Winter 04.JPG"
   },
   {
-   "say": "Missed it? Saturday, r b b, three thirty. Or free in the ARD Mediathek.",
-   "show": "Missed it? Saturday, 26 December, rbb, 15:30. Or free in the ARD Mediathek.",
+   "say": "Saturday, the twenty-sixth of December: r b b, three thirty. Or free in the ARD Mediathek.",
+   "show": "Saturday, 26 December: rbb, 15:30. Or free in the ARD Mediathek.",
    "visual": {
     "type": "headline",
     "kicker": "SAT 26 DECEMBER",
@@ -162,7 +166,7 @@
    "pose": "celebrate",
    "emotion": "party",
    "move": "dance",
-   "photo": "File:Schloß Moritzburg 33.JPG"
+   "photo": "File:Tři oříšky pro Popelku – dekorativní oříšky (Moritzburg 2025).jpg"
   },
   {
    "say": "Cinderella, or Home Alone? Follow for German life, explained!",
@@ -176,12 +180,13 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Schloss Moritzburg im Winter 04.JPG",
    "then": {
     "at": 2.0,
     "pose": "celebrate",
     "emotion": "heart"
-   }
+   },
+   "photo": "File:20060130030DR Moritzburg Barockschloß.jpg",
+   "focus": 0.3
   }
  ]
 }
