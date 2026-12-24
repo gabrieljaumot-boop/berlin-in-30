@@ -23,7 +23,7 @@
   "b": "I only own jeans"
  },
  "caption": {
-  "text": "This Berlin club turns you away for wearing jeans, and it isn't Berghain 👖🚫\nKitKat club Berlin dress code: what to wear and what gets you refused 🪩\n\n📍 KitKatClub @kitkatclub.official, Köpenicker Str. 76, Mitte (U8 Heinrich-Heine-Straße)\n👖 Saturday (CarneBall Bizarre): no jeans, no sports shoes\n✨ What works: costumes, glamour, evening wear, leather, latex\n👕 Electric Monday is the relaxed one: T-shirts are fine, long-sleeve pullovers aren't\n📅 Nine different dress rules in a normal month, so check your night first\n📵 No photos inside. Take one and you have to leave\n🧥 There's a cloakroom, and many guests change there\n🎟️ A ticket does not guarantee entry\n🔞 Adults only. It's a sex-positive club: consent comes first\n🎭 The name comes from the Kit Kat Klub in the musical Cabaret. Open since 1994\n\n👯 Who are you taking, and what are they wearing?\n\n🐻 Follow @berlinin30 for Berlin club secrets.",
+  "text": "This Berlin club bans jeans, and it isn't Berghain 👖🚫\nKitKat club Berlin dress code: what to wear and what gets you refused 🪩\n\n📍 KitKatClub @kitkatclub.official, Köpenicker Str. 76, Mitte (U8 Heinrich-Heine-Straße)\n👖 Saturday (CarneBall Bizarre): no jeans, no sports shoes\n✨ What works: costumes, glamour, evening wear, leather, latex\n👕 Electric Monday is the relaxed one: T-shirts are fine, long-sleeve pullovers aren't\n📅 Nine different dress rules in a normal month, so check your night first\n📵 No photos inside. Take one and you have to leave\n🧥 There's a cloakroom, and many guests change there\n🎟️ A ticket does not guarantee entry\n🔞 Adults only. It's a sex-positive club: consent comes first\n🎭 The name comes from the Kit Kat Klub in the musical Cabaret. Open since 1994\n\n👯 Who are you taking, and what are they wearing?\n\n🐻 Follow @berlinin30 for Berlin club secrets.",
   "hashtags": [
    "Berlin",
    "KitKatClub",
@@ -57,8 +57,8 @@
  ],
  "scenes": [
   {
-   "say": "This Berlin club turns you away for wearing jeans. It isn't Berghain.",
-   "show": "This Berlin club turns you away for wearing jeans. It isn't Berghain.",
+   "say": "This Berlin club bans jeans. It isn't Berghain.",
+   "show": "This Berlin club bans jeans. It isn't Berghain.",
    "visual": {
     "type": "hook",
     "sticker": "BERLIN CLUBS",
@@ -135,7 +135,7 @@
    "emotion": "smug",
    "move": "peek",
    "photo": "File:KitKatClub Berlin 5.jpg",
-   "photo_b": "File:KitKatClub Berlin 3.jpg"
+   "photo_b": "File:KitKatClub Berlin 4.jpg"
   },
   {
    "say": "And never take a photo inside. One picture, and you're out.",
@@ -150,6 +150,8 @@
    "emotion": "angry",
    "move": "bounce",
    "photo": "File:Kein foto.jpg",
+   "photo_b": "File:No video No photo No mobile.JPG",
+   "full": false,
    "prop": "camera"
   },
   {

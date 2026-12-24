@@ -59,8 +59,8 @@
  ],
  "scenes": [
   {
-   "say": "Berlin's best breakfast isn't brunch. It's Turkish, and it fills the whole table.",
-   "show": "Berlin's best breakfast isn't brunch. It's Turkish, and it fills the whole table.",
+   "say": "Berlin's best breakfast isn't brunch. It's Turkish.",
+   "show": "Berlin's best breakfast isn't brunch. It's Turkish.",
    "visual": {
     "type": "hook",
     "sticker": "BERLIN FOOD",
@@ -96,8 +96,8 @@
    }
   },
   {
-   "say": "It's called kahvaltı: before coffee. So first, you drink tea.",
-   "show": "It's called kahvaltı: before coffee. So first, you drink tea.",
+   "say": "It fills the whole table. The name, kahvaltı, means before coffee. So you drink tea.",
+   "show": "It fills the whole table. The name, kahvaltı, means before coffee. So you drink tea.",
    "visual": {
     "type": "headline",
     "kicker": "KAHVALTI MEANS",
