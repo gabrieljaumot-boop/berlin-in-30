@@ -72,10 +72,10 @@
    "pose": "surprised",
    "emotion": "yum",
    "move": "hop",
-   "photo": "File:ELEPHANT_HOOK",
    "jump": true,
+   "photo": "File:Molenlaan discarded Christmas tree, Molenlaankwartier, Rotterdam (2022) 03.jpg",
    "cut": {
-    "photo": "File:ELEPHANT_CUT"
+    "photo": "File:Zwei Elefanten (Elephas maximus), Tierpark Berlin (015 15 2008).jpg"
    }
   },
   {
@@ -90,7 +90,8 @@
    "pose": "explain",
    "emotion": "star",
    "move": "slide",
-   "photo": "File:TREES"
+   "photo": "File:Christmas tree for sale.jpg",
+   "photo_b": "File:Weihnachtsbaumverkauf auf dem Twedter Plack (Flensburg-Mürwik 2014-12-25).jpg"
   },
   {
    "say": "Reindeer and ibex eat them too. The pandas? They just play.",
@@ -104,8 +105,9 @@
    "pose": "celebrate",
    "emotion": "laugh",
    "move": "bounce",
-   "photo": "File:REINDEER",
-   "photo_b": "File:PANDA"
+   "photo": "File:20070818-0001-strolling reindeer.jpg",
+   "focus": 0.55,
+   "photo_b": "File:Großer-Panda-Zoo-Berlin-2026.jpg"
   },
   {
    "say": "For an elephant, a tree is a snack, a toothpick, and a back scratcher.",
@@ -119,7 +121,10 @@
    "pose": "neutral",
    "emotion": "cheeky",
    "move": "peek",
-   "photo": "File:ELEPHANT_B"
+   "photo": "File:Tierpark Berlin Elefanten.jpg",
+   "focus": 0.6,
+   "photo_b": "File:Berlin- Elefanten - LABW - Staatsarchiv Freiburg W 134 Nr. 108241.jpg",
+   "lift": 0.42
   },
   {
    "say": "But not your tree. The Zoo only takes checked ones.",
@@ -133,7 +138,8 @@
    "pose": "worried",
    "emotion": "shy",
    "move": "shake",
-   "photo": "File:PRIVATE_TREE"
+   "photo": "File:Discarded Christmas tree, Hillegersberg, Rotterdam (2023) 03.jpg",
+   "lift": 0.42
   },
   {
    "say": "Yours goes to the kerb in January. No tinsel, in one piece.",
@@ -147,7 +153,8 @@
    "pose": "explain",
    "emotion": "happy",
    "move": "slide",
-   "photo": "File:KERB"
+   "photo": "File:Discarded Christmas tree, Hillegersberg, Rotterdam (2023) 09.jpg",
+   "lift": 0.42
   },
   {
    "say": "So when does your tree come down? Follow for Berlin secrets!",
@@ -156,17 +163,17 @@
     "type": "cta",
     "line1": "WHEN DOES YOUR",
     "line2": "TREE COME DOWN?",
-    "verdict": "FEED THE ELEPHANTS"
+    "verdict": "TO THE KERB"
    },
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:ELEPHANT_HOOK",
    "then": {
     "at": 2.0,
     "pose": "celebrate",
     "emotion": "yum"
-   }
+   },
+   "photo": "File:Molenlaan discarded Christmas tree, Molenlaankwartier, Rotterdam (2022) 03.jpg"
   }
  ]
 }
