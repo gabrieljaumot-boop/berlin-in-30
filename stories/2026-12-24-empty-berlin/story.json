@@ -23,7 +23,7 @@
   "b": "I went home"
  },
  "caption": {
-  "text": "Most Berliners aren't from Berlin, and at Christmas the city empties 🎄🏙️\nBerlin at Christmas: how empty the city really gets 👀\n\n🚲 Average day: 74,864 bikes pass Berlin's 22 permanent counters\n🎄 25 December 2025: 8,625. The quietest day of the whole year\n📉 That's 88% fewer (the cold helps too 🥶)\n🧳 56% of Berliners moved here from somewhere else\n📍 In Mitte it's about 2 in 3\n\n🛒 The catch: most shops are shut on 25, 26 and 27 December. Back on Monday, 28 December\n🚉 Need food? Some supermarkets in big stations open on the holidays\n🚇 25 + 26 December: buses and trains run on the Sunday timetable\n\n👯 Who else stayed? Take them for a walk or a bike ride through the empty city 🚴\n\n🐻 Follow @berlinin30 for Berlin secrets, every day.",
+  "text": "Most Berliners aren't from Berlin, and at Christmas the city empties 🎄🏙️\nBerlin at Christmas: how empty the city really gets 👀\n\n🚲 Average day: 74,864 bikes pass Berlin's 22 permanent counters\n🎄 25 December 2025: 8,625. The quietest day of the whole year\n📉 That's 88% fewer (the cold helps too 🥶)\n🧳 56% of Berliners moved here from somewhere else\n📍 In Mitte, about 2 in 3 weren't born in Berlin\n\n🛒 The catch: most shops are shut on 25, 26 and 27 December. Back on Monday, 28 December\n🚉 Need food? Some supermarkets in big stations open on the holidays\n🚇 25 + 26 December: buses and trains run on the Sunday timetable\n\n👯 Who else stayed? Take them for a walk or a bike ride through the empty city 🚴\n\n🐻 Follow @berlinin30 for Berlin secrets, every day.",
   "hashtags": [
    "Berlin",
    "ChristmasInBerlin",
@@ -89,7 +89,7 @@
    "jump": true,
    "photo": "File:Berlin Impressionen 2020-03-17 60.jpg",
    "cut": {
-    "photo": "File:Berlin Impressionen 2020-03-17 86.jpg"
+    "photo": "File:Berlin Impressionen 2020-03-17 35.jpg"
    }
   },
   {
@@ -109,11 +109,12 @@
      "price": "8,625"
     }
    },
-   "pose": "explain",
-   "emotion": "dizzy",
+   "pose": "neutral",
+   "emotion": "think",
    "move": "slide",
    "photo": "File:Berlin Wilmersdorf bike counter.JPG",
-   "photo2": "File:PopupBikelaneBerlinFA2.jpeg"
+   "photo2": "File:PopupBikelaneBerlinFA2.jpeg",
+   "focus": 0.88
   },
   {
    "say": "Almost nine in ten, gone. The quietest day of the year.",
@@ -157,7 +158,8 @@
    "emotion": "grumpy",
    "move": "peek",
    "photo": "File:Geschlossen.jpg",
-   "photo_b": "File:Alexanderplatz Berlin Galeria Kaufhof.jpg"
+   "photo_b": "File:Alexanderplatz Berlin Galeria Kaufhof.jpg",
+   "full": false
   },
   {
    "say": "But the streets? Yours. Grab whoever stayed, and go for a ride.",
@@ -171,7 +173,9 @@
    "pose": "celebrate",
    "emotion": "star",
    "move": "dance",
-   "photo": "File:Berlin Impressionen 2020-03-17 81.jpg"
+   "photo": "File:Berlin Impressionen 2020-03-17 81.jpg",
+   "photo_b": "File:Berlin Impressionen 2020-03-17 86.jpg",
+   "full": true
   },
   {
    "say": "Did you stay, or go home? Follow for Berlin secrets!",
