@@ -1,0 +1,172 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "christmas-ice-swim",
+ "topic": "city",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 1980,
+ "outfit": "lake",
+ "send_to": "the friend who says they love cold water",
+ "teaser": {
+  "text": "ONE YOU CAN WATCH",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Orankesee",
+  "Hohenschönhausen",
+  "Berliner Seehunde"
+ ],
+ "pinned_comment": "The club says its Christmas swim is not a public event, so please leave them in peace on the 25th. Spectators are invited on Saturday, 9 January 2027 from 12:30 at Strandbad Orankesee. Ice swimming is risky without practice: never go alone. The swimmer photos show ice bathing elsewhere, not this club. Would you go in?",
+ "story_poll": {
+  "q": "1.5°C water?",
+  "a": "I'm in",
+  "b": "Never"
+ },
+ "caption": {
+  "text": "This Berlin lake is almost frozen, and people swim in it on Christmas Day 🥶🏊\nIce swimming in Berlin: the Orankesee and the Berliner Seehunde 🦭\n\n📍 Orankesee, Alt-Hohenschönhausen (Lichtenberg)\n🎅 The club goes in every 25 December, whatever the weekday\n🌡️ Last year: 1.5°C water, with thin ice at the edges\n📅 They've met every winter Sunday since 1980\n🤫 The catch: Christmas is a club swim, not a public event\n👀 The one you can watch: Sat 9 January 2027, from 12:30, Strandbad Orankesee\n\n⚠️ Never try ice swimming alone or without practice\n\n👯 Who are you taking to watch on 9 January? ☕\n\n🐻 Follow @berlinin30 for Berlin secrets, every day.",
+  "hashtags": [
+   "Berlin",
+   "IceSwimming",
+   "Eisbaden",
+   "BerlinSecrets",
+   "BerlinWinter"
+  ],
+  "alt_text": "Animated Berlin bear by a frozen lake: the Berliner Seehunde club swims in the Orankesee every Christmas Day, last year in 1.5 degree water. Spectators are invited on 9 January 2027 from 12:30."
+ },
+ "sources": [
+  {
+   "name": "Berliner Seehunde: Christmas swim every 25 December",
+   "url": "https://www.berliner-seehunde-orankesee.de/wer-wir-sind/vereinsleben"
+  },
+  {
+   "name": "Berliner Seehunde: not a public event; spectators invited 9 January 2027, 12:30",
+   "url": "https://www.berliner-seehunde-orankesee.de/kalender/termine-berliner-seehunde/"
+  },
+  {
+   "name": "Tagesspiegel/dpa: 25 Dec 2025, 1.5°C, thin ice, Sundays since 1980",
+   "url": "https://www.tagesspiegel.de/gesellschaft/panorama/nichts-fur-warmduscher-dutzende-steigen-zum-weihnachtsschwimmen-in-berliner-orankesee-15081496.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin lake is almost frozen. On Christmas Day, people swim in it.",
+   "show": "This Berlin lake is almost frozen. On Christmas Day, people swim in it.",
+   "visual": {
+    "type": "hook",
+    "sticker": "ICE SWIMMING",
+    "lines": [
+     "THIS LAKE IS",
+     "FREEZING"
+    ],
+    "hot": [
+     "FREEZING",
+     "SWIM"
+    ],
+    "lines2": [
+     "THEY SWIM",
+     "AT CHRISTMAS"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "cold",
+   "move": "shake",
+   "photo": "File:08 Winter am Orankesee.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Ahlbeck (Usedom), Winterbaden 2018-4.jpg"
+   }
+  },
+  {
+   "say": "It's the Orankesee, in Hohenschönhausen. The swimmers? The Berliner Seehunde: the Berlin seals.",
+   "show": "It's the Orankesee, in Hohenschönhausen. The swimmers? The Berliner Seehunde: the Berlin seals.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ORANKESEE, HOHENSCHÖNHAUSEN",
+    "title": "THE BERLIN SEALS",
+    "sub": "Berliner Seehunde"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "slide",
+   "photo": "File:Orankebad Berlin 2021-02-20 1.jpg",
+   "photo_b": "File:Orankesee Berlin 2021-02-20 1.jpg"
+  },
+  {
+   "say": "Last Christmas, the water was one point five degrees. With ice at the edges.",
+   "show": "Last Christmas, the water was 1.5 degrees. With ice at the edges.",
+   "visual": {
+    "type": "number",
+    "label": "CHRISTMAS DAY 2025",
+    "value": "1.5°C",
+    "sub": "water, with ice at the edges"
+   },
+   "pose": "worried",
+   "emotion": "cold",
+   "move": "shake",
+   "photo": "File:04 Winter am Orankesee.jpg"
+  },
+  {
+   "say": "Some wear Santa hats. And they've met every winter Sunday since nineteen eighty.",
+   "show": "Some wear Santa hats. And they've met every winter Sunday since 1980.",
+   "visual": {
+    "type": "headline",
+    "kicker": "EVERY WINTER SUNDAY",
+    "title": "SINCE 1980",
+    "sub": "Santa hats at Christmas"
+   },
+   "pose": "celebrate",
+   "emotion": "laugh",
+   "move": "bounce",
+   "photo": "File:Ahlbeck (Usedom), Winterbaden 2018-5.jpg"
+  },
+  {
+   "say": "But the Christmas swim is not a show. Let the seals swim in peace.",
+   "show": "But the Christmas swim is not a show. Let the seals swim in peace.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "NOT A SHOW",
+    "pill": "CLUB SWIM ONLY"
+   },
+   "pose": "neutral",
+   "emotion": "shy",
+   "move": "peek",
+   "photo": "File:07 Winter am Orankesee.jpg"
+  },
+  {
+   "say": "The one you can watch? Saturday, the ninth of January, from half past twelve.",
+   "show": "The one you can watch? Saturday, 9 January, from 12:30.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "calendar",
+    "title": "COME AND WATCH",
+    "pill": "SAT 9 JAN · 12:30"
+   },
+   "pose": "explain",
+   "emotion": "star",
+   "move": "dance",
+   "photo": "File:Strandbad Orankesee - panoramio.jpg"
+  },
+  {
+   "say": "Would you jump in? Follow for Berlin secrets!",
+   "show": "Would you jump in? Follow for Berlin secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "WOULD YOU",
+    "line2": "JUMP IN?",
+    "verdict": "TOO COLD"
+   },
+   "pose": "point_down",
+   "emotion": "cheeky",
+   "move": "hop",
+   "photo": "File:08 Winter am Orankesee.jpg",
+   "then": {
+    "at": 1.6,
+    "pose": "celebrate",
+    "emotion": "cold"
+   }
+  }
+ ]
+}
