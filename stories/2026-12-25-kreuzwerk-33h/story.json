@@ -25,7 +25,7 @@
   "b": "Sunday 8 am"
  },
  "caption": {
-  "text": "This Berlin party starts on Saturday night and ends on Monday morning 🪩⏰\nTechno in Berlin this weekend: 33 hours at Kreuzwerk 🎧\n\n📅 Sat 26 December, 23:00 → Mon 28 December, 08:00\n📍 Kreuzwerk @kreuzwerk.berlin, Lobeckstraße 30-35, Kreuzberg 🚇 Moritzplatz\n🎧 Vault Sessions x Primal Instinct, 3 rooms\n🌙 Saturday: Stef Mendesidis (live), BENZA b2b Toobris, Lobster b2b Mac Declos\n☀️ Sunday from 08:00: Chlär, Glaskin, Hamy, Kameliia, Naomi and more\n🔞 18+, no cameras, lockers inside\n🎟️ Tickets: on Resident Advisor. Prices change, check before you go 💶\n📷 Party photos: other events, not Kreuzwerk\n\n👯 Who are you taking?\n\n🐻 Follow @berlinin30 for more Berlin nights.",
+  "text": "Berlin techno for 33 hours, in an old tap factory 🪩⏰\nTechno in Berlin this weekend: 33 hours at Kreuzwerk 🎧\n\n📅 Sat 26 December, 23:00 → Mon 28 December, 08:00\n📍 Kreuzwerk @kreuzwerk.berlin, Lobeckstraße 30-35, Kreuzberg 🚇 Moritzplatz\n🎧 Vault Sessions x Primal Instinct, 3 rooms\n🌙 Saturday: Stef Mendesidis (live), BENZA b2b Toobris, Lobster b2b Mac Declos\n☀️ Sunday from 08:00: Chlär, Glaskin, Hamy, Kameliia, Naomi and more\n🔞 18+, no cameras, lockers inside\n🎟️ Tickets: on Resident Advisor. Prices change, check before you go 💶\n📷 Party photos: other events, not Kreuzwerk\n\n👯 Who are you taking?\n\n🐻 Follow @berlinin30 for more Berlin nights.",
   "hashtags": [
    "Berlin",
    "BerlinTechno",
@@ -51,22 +51,22 @@
  ],
  "scenes": [
   {
-   "say": "This Berlin party starts on Saturday night. It ends on Monday morning.",
-   "show": "This Berlin party starts on Saturday night. It ends on Monday morning.",
+   "say": "Berlin techno, for thirty-three hours. In an old tap factory.",
+   "show": "Berlin techno, for 33 hours. In an old tap factory.",
    "visual": {
     "type": "hook",
     "sticker": "BERLIN CLUBS",
     "lines": [
-     "STARTS",
-     "SAT 26 DEC"
+     "33 HOURS",
+     "OF TECHNO"
     ],
     "lines2": [
-     "ENDS",
-     "MON 28 DEC"
+     "OLD TAP",
+     "FACTORY"
     ],
     "hot": [
-     "SAT 26 DEC",
-     "MON 28 DEC"
+     "33 HOURS",
+     "FACTORY"
     ]
    },
    "pose": "surprised",
@@ -79,17 +79,17 @@
    }
   },
   {
-   "say": "It's at Kreuzwerk, in Kreuzberg. Doors at eleven pm, on Saturday, 26 December. The end: Monday, eight am.",
-   "show": "It's at Kreuzwerk, in Kreuzberg. Doors at 11 pm, on Saturday, 26 December. The end: Monday, 8 am.",
+   "say": "It's Kreuzwerk, in Kreuzberg. From Saturday, the twenty-sixth of December, until Monday, the twenty-eighth of December, eight am.",
+   "show": "It's Kreuzwerk, in Kreuzberg. From Saturday, 26 December, until Monday, 28 December, 8 am.",
    "visual": {
     "type": "versus",
     "kicker": "KREUZWERK",
     "left": {
-     "label": "SAT",
+     "label": "SAT 26 DEC",
      "value": "23:00"
     },
     "right": {
-     "label": "MON",
+     "label": "MON 28 DEC",
      "value": "08:00"
     }
    },
@@ -100,13 +100,13 @@
    "photo_b": "File:Moritzplatz B Xberg 07 13.jpg"
   },
   {
-   "say": "That's thirty-three hours of techno, in three rooms.",
-   "show": "That's 33 hours of techno, in 3 rooms.",
+   "say": "Doors open at eleven pm. Three rooms, and no break.",
+   "show": "Doors open at 11 pm. 3 rooms, and no break.",
    "visual": {
     "type": "number",
     "label": "NON-STOP TECHNO",
     "value": "33 H",
-    "sub": "3 rooms"
+    "sub": "3 rooms, from 23:00"
    },
    "pose": "celebrate",
    "emotion": "shock",
@@ -114,8 +114,8 @@
    "photo": "File:Elektro-Party im Potsdamer Nuthe-Park (2025).jpg"
   },
   {
-   "say": "Not a night person? A second line-up takes over on Sunday, at eight am.",
-   "show": "Not a night person? A second line-up takes over on Sunday, at 8 am.",
+   "say": "Not a night person? A new line-up starts at eight in the morning.",
+   "show": "Not a night person? A new line-up starts at 8 in the morning.",
    "visual": {
     "type": "headline",
     "kicker": "THE LOCAL TRICK",
@@ -130,8 +130,8 @@
    "photo_b": "File:Berlin - U-Bahnhof Moritzplatz (7798298384).jpg"
   },
   {
-   "say": "The place is an old tap factory, from the eighteen nineties.",
-   "show": "The place is an old tap factory, from the 1890s.",
+   "say": "The house is from the eighteen nineties. They made water taps here.",
+   "show": "The house is from the 1890s. They made water taps here.",
    "visual": {
     "type": "icon_text",
     "icon": "drop",
@@ -162,12 +162,12 @@
    "photo_b": "File:Lockers in locker room 2.jpg"
   },
   {
-   "say": "Saturday night, or Sunday breakfast? Follow for more Berlin nights!",
-   "show": "Saturday night, or Sunday breakfast? Follow for more Berlin nights!",
+   "say": "At night, or after breakfast? Follow for more Berlin nights!",
+   "show": "At night, or after breakfast? Follow for more Berlin nights!",
    "visual": {
     "type": "cta",
-    "line1": "SATURDAY NIGHT, OR",
-    "line2": "SUNDAY BREAKFAST?",
+    "line1": "AT NIGHT, OR",
+    "line2": "AFTER BREAKFAST?",
     "verdict": "GO ON SUNDAY",
     "follow_reason": "BERLIN NIGHTS"
    },
