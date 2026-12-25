@@ -77,8 +77,8 @@
    "jump": true
   },
   {
-   "say": "It's Food Technique, near Zionskirche. One ramen kit costs sixteen euros, and you finish it at home.",
-   "show": "It's Food Technique, near Zionskirche. One ramen kit costs €16, and you finish it at home.",
+   "say": "It's Food Technique, near Zionskirche. Sixteen euros a kit, and you finish it at home.",
+   "show": "It's Food Technique, near Zionskirche. €16 a kit, and you finish it at home.",
    "visual": {
     "type": "number",
     "label": "FOOD TECHNIQUE",
@@ -90,8 +90,8 @@
    "move": "slide"
   },
   {
-   "say": "It started in the pandemic. The chef lowered soup to his neighbours, from the second floor.",
-   "show": "It started in the pandemic. The chef lowered soup to his neighbours, from the second floor.",
+   "say": "It started in the pandemic. The chef lowered soup to his neighbours.",
+   "show": "It started in the pandemic. The chef lowered soup to his neighbours.",
    "visual": {
     "type": "headline",
     "kicker": "HOW IT STARTED",
@@ -103,8 +103,8 @@
    "move": "peek"
   },
   {
-   "say": "Inside: soup, fresh noodles and toppings. Your bowl is ready in ten minutes.",
-   "show": "Inside: soup, fresh noodles and toppings. Your bowl is ready in 10 minutes.",
+   "say": "Soup, fresh noodles, toppings. Ready in ten minutes.",
+   "show": "Soup, fresh noodles, toppings. Ready in 10 minutes.",
    "visual": {
     "type": "list",
     "kicker": "IN THE KIT",
@@ -119,11 +119,11 @@
    "move": "bounce"
   },
   {
-   "say": "Not into meat? They make a mushroom shoyu and a mushroom tantanmen too.",
-   "show": "Not into meat? They make a mushroom shoyu and a mushroom tantanmen too.",
+   "say": "No meat? Take the mushroom ramen.",
+   "show": "No meat? Take the mushroom ramen.",
    "visual": {
     "type": "icon_text",
-    "icon": "alert",
+    "icon": "heart",
     "title": "MUSHROOM RAMEN",
     "pill": "NO MEAT? NO PROBLEM"
    },
@@ -132,8 +132,8 @@
    "move": "hop"
   },
   {
-   "say": "The catch: you can't just walk in. Order online first, then pick it up.",
-   "show": "The catch: you can't just walk in. Order online first, then pick it up.",
+   "say": "The catch: you can't walk in. Order online first.",
+   "show": "The catch: you can't walk in. Order online first.",
    "visual": {
     "type": "headline",
     "kicker": "THE CATCH",
@@ -145,8 +145,8 @@
    "move": "slide"
   },
   {
-   "say": "Restaurant, or ramen in your own kitchen? Follow for more Berlin food secrets!",
-   "show": "Restaurant, or ramen in your own kitchen? Follow for more Berlin food secrets!",
+   "say": "Restaurant, or your own kitchen? Follow for more Berlin food secrets!",
+   "show": "Restaurant, or your own kitchen? Follow for more Berlin food secrets!",
    "visual": {
     "type": "cta",
     "line1": "RESTAURANT, OR",

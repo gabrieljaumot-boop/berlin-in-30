@@ -74,8 +74,8 @@
    "jump": true
   },
   {
-   "say": "It's at Kreuzwerk, in Kreuzberg. Doors at eleven pm, on Saturday, 26 December. Lights on: Monday, eight am.",
-   "show": "It's at Kreuzwerk, in Kreuzberg. Doors at 11 pm, on Saturday, 26 December. Lights on: Monday, 8 am.",
+   "say": "It's at Kreuzwerk, in Kreuzberg. Doors at eleven pm, on Saturday, 26 December. The end: Monday, eight am.",
+   "show": "It's at Kreuzwerk, in Kreuzberg. Doors at 11 pm, on Saturday, 26 December. The end: Monday, 8 am.",
    "visual": {
     "type": "versus",
     "kicker": "KREUZWERK",
