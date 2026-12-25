@@ -1,0 +1,176 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "techno-inventor",
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 2724,
+ "outfit": "party",
+ "hat": "headphones",
+ "hook_lift": 0.45,
+ "send_to": "the friend who says they love techno",
+ "german": [
+  "Ostkreuz"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE AGE RULE",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "OXI NYE: Wiesenweg 1-4, Thu 31 December 22:00 to Sun 3 January 10:00. More than 30 acts: tINI, Kevin Saunderson, Demuja, Session Victim. The set times are not public yet, so check them before you go if you only want Saunderson. Resident Advisor lists €30 to €55, 20+. How many hours would you last?",
+ "story_poll": {
+  "q": "60 hours of techno?",
+  "a": "All of it",
+  "b": "3 hours max"
+ },
+ "caption": {
+  "text": "He helped invent techno in Detroit. Now he plays a 60-hour party in Berlin 🎛️🔥\nNew Year's Eve techno party in Berlin: Kevin Saunderson at OXI 🪩\n\n🎧 Kevin Saunderson: one of the Belleville Three, and the man behind Good Life and Big Fun 🎶\n🕙 Thu 31 December, 22:00 → Sun 3 January, 10:00\n📍 OXI, Wiesenweg 1-4 🚆 near S Ostkreuz\n🔁 Free re-entry with your stamp or wristband: sleep, eat, come back 😴\n🎟️ €30-55 on Resident Advisor 💶\n🔞 20+, no photos or videos 📵\n⏰ Set times are not public yet: check before you go\n📷 Party photos: other events\n\n👯 Who are you taking? The friend who says they love techno 😏\n\n🐻 Follow @berlinin30 for Berlin club secrets.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "KevinSaunderson",
+   "BerlinNYE",
+   "Techno"
+  ],
+  "alt_text": "Animated Berlin bear with headphones explains the 60-hour New Year's party at the club OXI in Berlin with Kevin Saunderson, one of the inventors of Detroit techno. From 31 December 22:00 to 3 January 10:00, free re-entry, tickets 30 to 55 euros, age 20 and over."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: OXI NYE 60 Hours (times, €30-55, 20+, free re-entry, line-up)",
+   "url": "https://ra.co/events/2522767"
+  },
+  {
+   "name": "Techno Airlines: Berlin NYE marathons (60 hours, free re-entry)",
+   "url": "https://www.technoairlines.com/blog/berlin-new-years-eve-2026-27-berghain-club-marathons"
+  },
+  {
+   "name": "Wikipedia: Kevin Saunderson (Belleville Three, Inner City, six million sold)",
+   "url": "https://en.wikipedia.org/wiki/Kevin_Saunderson"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "He helped invent techno. Now he plays Berlin, and the party lasts sixty hours.",
+   "show": "He helped invent techno. Now he plays Berlin, and the party lasts 60 hours.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "HE HELPED",
+     "INVENT TECHNO"
+    ],
+    "lines2": [
+     "NOW BERLIN:",
+     "60 HOURS"
+    ],
+    "hot": [
+     "INVENT TECHNO",
+     "60 HOURS"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "cool",
+   "move": "peek",
+   "photo": "File:Kevin Saunderson.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Tresor Nightclub Berlin DJ 5.jpg"
+   }
+  },
+  {
+   "say": "Kevin Saunderson plays at Oxi, near Ostkreuz. It starts on New Year's Eve.",
+   "show": "Kevin Saunderson plays at OXI, near Ostkreuz. It starts on New Year's Eve.",
+   "visual": {
+    "type": "versus",
+    "kicker": "KEVIN SAUNDERSON AT OXI",
+    "left": {
+     "label": "STARTS THU",
+     "value": "22:00"
+    },
+    "right": {
+     "label": "ENDS SUN",
+     "value": "10:00"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "bounce",
+   "photo": "File:Ksaunderson2.jpg"
+  },
+  {
+   "say": "You know his hits: Good Life and Big Fun.",
+   "show": "You know his hits: Good Life and Big Fun.",
+   "visual": {
+    "type": "list",
+    "kicker": "HIS HITS",
+    "items": [
+     "Good Life",
+     "Big Fun",
+     "Six million sold"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:DJ Set two SL-1200.jpg"
+  },
+  {
+   "say": "The party ends on Sunday, the third of January.",
+   "show": "The party ends on Sunday, 3 January.",
+   "visual": {
+    "type": "number",
+    "label": "OPEN UNTIL",
+    "value": "SUN 10:00",
+    "sub": "3 January"
+   },
+   "pose": "point_up",
+   "emotion": "sleepy",
+   "move": "slide",
+   "photo": "File:Tresor Nightclub Berlin DJ 11.jpg"
+  },
+  {
+   "say": "Tired? Go home, sleep, and come back in for free.",
+   "show": "Tired? Go home, sleep, and come back in for free.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "ticket",
+    "title": "FREE RE-ENTRY",
+    "pill": "SLEEP, THEN DANCE"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:Berlin S-Bahn Bhf Ostkreuz (S41 1246).jpg"
+  },
+  {
+   "say": "Tickets are thirty to fifty-five euros. You must be twenty or older.",
+   "show": "Tickets are €30 to €55. You must be 20 or older.",
+   "visual": {
+    "type": "number",
+    "label": "TICKETS",
+    "value": "€30-55",
+    "sub": "Age 20+, no photos"
+   },
+   "pose": "worried",
+   "emotion": "euro",
+   "move": "peek",
+   "photo": "File:Tresor Nightclub Berlin DJ Beatmatching.jpg"
+  },
+  {
+   "say": "Sixty hours: how long would you last? Follow for Berlin club secrets!",
+   "show": "60 hours: how long would you last? Follow for Berlin club secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "60 HOURS:",
+    "line2": "HOW LONG FOR YOU?",
+    "verdict": "PACK SNACKS",
+    "follow_reason": "CLUB SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Kevin Saunderson.jpg"
+  }
+ ]
+}

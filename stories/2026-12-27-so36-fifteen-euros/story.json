@@ -1,0 +1,180 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "so36-fifteen-euros",
+ "topic": "money",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 2723,
+ "outfit": "hoodie",
+ "hat": "beanie",
+ "send_to": "the friend who says every NYE party costs too much",
+ "german": [
+  "Kreuzberg"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE €15 TRICK",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Kreuzberg Calling, Silvester Sause: SO36, Oranienstraße 190, Thu 31 December, 22:00. €15 online or before 23:00, €20 at the door after that. For comparison: many clubs ask €30 to €60 that night. Which floor would you pick?",
+ "story_poll": {
+  "q": "SO36 on 31 December?",
+  "a": "Punk floor",
+  "b": "90s floor"
+ },
+ "caption": {
+  "text": "Berlin's legendary punk club costs just €15, even on New Year's Eve 🤘💸\nCheap New Year's Eve party in Berlin: Kreuzberg Calling at SO36 🎉\n\n📅 Thu 31 December, doors 22:00\n📍 SO36, Oranienstraße 190, Kreuzberg 🚇 U Kottbusser Tor\n🎟️ €15 online or before 23:00, then €20 💶\n🪩 Main floor: 80s, 90s and 00s hits\n🎸 Second floor: punk, ska, reggae, rock'n'roll\n🎁 Welcome shot, sparklers ✨, fortune cookies 🥠, confetti 🎊 and party hats\n⚽ And a table football table\n📷 Photos: SO36 at other events\n\n👯 Who are you taking? The friend who says NYE is too expensive 😏\n\n🎉 @so36_club\n🐻 Follow @berlinin30 for cheap Berlin nights.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNYE",
+   "Silvester",
+   "SO36",
+   "Kreuzberg"
+  ],
+  "alt_text": "Animated Berlin bear in a hoodie explains the New Year's Eve party Kreuzberg Calling at the club SO36 in Berlin: 15 euros online or before 23:00, then 20 euros, with an 80s to 2000s floor and a punk, ska and reggae floor."
+ },
+ "sources": [
+  {
+   "name": "SO36 shop: €15 until 23:00, then €20, floors, specials",
+   "url": "https://www.so36.com/produkte/102904-tickets-kreuzberg-calling-silvester-sause-so36-berlin-am-31-12-2026"
+  },
+  {
+   "name": "visitBerlin: Kreuzberg Calling New Year's Eve party",
+   "url": "https://www.visitberlin.de/en/event/kreuzberg-calling-new-years-eve-party"
+  },
+  {
+   "name": "visitBerlin: SO36 history, Dead Kennedys",
+   "url": "https://visitberlin.de/en/so36"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's legendary punk club costs just fifteen euros. Even on New Year's Eve.",
+   "show": "Berlin's legendary punk club costs just €15. Even on New Year's Eve.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "PUNK CLUB",
+     "JUST €15"
+    ],
+    "lines2": [
+     "EVEN ON",
+     "31 DECEMBER"
+    ],
+    "hot": [
+     "JUST €15",
+     "31 DECEMBER"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "move": "bounce",
+   "photo": "File:SO36 Nightclub Berlin Entrance.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Cock Sparrer @ SO36 (34886853615).jpg"
+   }
+  },
+  {
+   "say": "It's called SO thirty-six, in Kreuzberg. The Dead Kennedys played here.",
+   "show": "It's called SO36, in Kreuzberg. The Dead Kennedys played here.",
+   "visual": {
+    "type": "headline",
+    "kicker": "KREUZBERG",
+    "title": "SO36",
+    "sub": "Dead Kennedys played here"
+   },
+   "pose": "celebrate",
+   "emotion": "cool",
+   "move": "bounce",
+   "photo": "File:Rotfront 2011 SO36 02.jpg"
+  },
+  {
+   "say": "But this night isn't only punk. Main floor: hits from the eighties, nineties and two thousands.",
+   "show": "But this night isn't only punk. Main floor: hits from the 80s, 90s and 2000s.",
+   "visual": {
+    "type": "headline",
+    "kicker": "MAIN FLOOR",
+    "title": "80s, 90s, 00s",
+    "sub": "Hits all night"
+   },
+   "pose": "explain",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Ton Steine Scherben mit Gymmick und Gästen im SO36 in Berlin 2022.jpg",
+   "photo_b": "File:Tresor Nightclub Berlin DJ 17.jpg"
+  },
+  {
+   "say": "Second floor: punk, ska and reggae. Plus table football.",
+   "show": "Second floor: punk, ska and reggae. Plus table football.",
+   "visual": {
+    "type": "list",
+    "kicker": "SECOND FLOOR",
+    "items": [
+     "Punk",
+     "Ska + reggae",
+     "Table football"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "laugh",
+   "move": "hop",
+   "photo": "File:Canon Foosball Table.jpg"
+  },
+  {
+   "say": "You also get a welcome shot, sparklers and a fortune cookie.",
+   "show": "You also get a welcome shot, sparklers and a fortune cookie.",
+   "visual": {
+    "type": "list",
+    "kicker": "INCLUDED",
+    "items": [
+     "Welcome shot",
+     "Sparklers",
+     "Fortune cookie"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "yum",
+   "move": "slide",
+   "photo": "File:Sparkler 1.jpg",
+   "photo_b": "File:Fortune cookie.jpg"
+  },
+  {
+   "say": "Doors open at ten pm. After eleven, it costs twenty euros.",
+   "show": "Doors open at 10 pm. After 11 pm, it costs €20.",
+   "visual": {
+    "type": "versus",
+    "kicker": "AT THE DOOR",
+    "left": {
+     "label": "BEFORE 23:00",
+     "value": "€15"
+    },
+    "right": {
+     "label": "AFTER 23:00",
+     "value": "€20"
+    }
+   },
+   "pose": "worried",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 06.jpg"
+  },
+  {
+   "say": "Punk floor or nineties floor? Follow for cheap Berlin nights!",
+   "show": "Punk floor or 90s floor? Follow for cheap Berlin nights!",
+   "visual": {
+    "type": "cta",
+    "line1": "TWO FLOORS:",
+    "line2": "PUNK OR 90s?",
+    "verdict": "GO BEFORE 11",
+    "follow_reason": "CHEAP NIGHTS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:SO36 Nightclub Berlin Entrance.jpg"
+  }
+ ]
+}

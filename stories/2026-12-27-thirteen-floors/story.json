@@ -1,0 +1,177 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "thirteen-floors",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 2722,
+ "outfit": "nye",
+ "prop": "ticket",
+ "send_to": "the group chat where nobody likes the same music",
+ "german": [
+  "Kulturbrauerei",
+  "Prenzlauer Berg"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE ONE RULE",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Silvester in der Kulturbrauerei: Schönhauser Allee 36, Thu 31 December, from 20:00, 18+ with photo ID. The organiser says from €35 plus booking fees (berlin.de shows from €43.72). Box office tickets are limited. No re-entry: once you leave the grounds, the ticket is void. Which floor would you start on?",
+ "story_poll": {
+  "q": "First floor of the night?",
+  "a": "80s + 90s",
+  "b": "Latin"
+ },
+ "caption": {
+  "text": "One Berlin ticket, 13 dance floors, and techno is just one of them 🪩🎉\nNew Year's Eve party in Berlin for groups who never agree on music: Kulturbrauerei 🎶\n\n📅 Thu 31 December, doors 20:00\n📍 Kulturbrauerei, Schönhauser Allee 36 🚇 U2 Eberswalder Straße\n🎧 30 DJs + a live band: Latin, Afro house, R'n'B, 80s, 90s, rock, techno, après-ski ⛷️\n🎆 Countdown and fireworks in the courtyard\n🎟️ From €35 plus fees, box office tickets are limited 💶\n🔞 18+, bring photo ID\n🚫 No re-entry: if you leave, your ticket is over\n👟 No dress code\n📷 Photos: the Kulturbrauerei at other events\n\n👯 Who are you taking? Send in the whole group chat 💃🕺\n\n🎉 Info: @sodaclubberlin\n🐻 Follow @berlinin30 for more Berlin parties.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNYE",
+   "Silvester",
+   "Kulturbrauerei",
+   "BerlinParty"
+  ],
+  "alt_text": "Animated Berlin bear in party clothes explains the New Year's Eve party at Kulturbrauerei in Berlin on 31 December 2026: one ticket from 35 euros for 13 dance floors, 30 DJs, a live band and fireworks, with no re-entry."
+ },
+ "sources": [
+  {
+   "name": "Silvester in der Kulturbrauerei, organiser (13 floors, €35, no re-entry, 18+)",
+   "url": "https://silvester-kulturbrauerei.de/"
+  },
+  {
+   "name": "Soda Club: line-up per floor",
+   "url": "https://www.soda-berlin.de/events/silvester-in-der-kulturbrauerei-31-12-2026"
+  },
+  {
+   "name": "berlin.de tickets: from €43.72, 13 floors, 30 DJs",
+   "url": "https://www.berlin.de/en/tickets/party/die-groesste-indoor-silvester-party-berlins-in-der-kulturbrauerei/2026-12-31-silvesterparty-a4592922-597d-42c9-aba5-7ba033f6ab75/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "One Berlin ticket opens thirteen dance floors. And techno is just one of them.",
+   "show": "One Berlin ticket opens 13 dance floors. And techno is just one of them.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN PARTIES",
+    "lines": [
+     "ONE TICKET",
+     "13 FLOORS"
+    ],
+    "lines2": [
+     "TECHNO IS",
+     "JUST ONE"
+    ],
+    "hot": [
+     "13 FLOORS",
+     "JUST ONE"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "dance",
+   "photo": "File:Captain Beefheart's Magic Band im Kesselhaus (2012).JPG",
+   "jump": true,
+   "cut": {
+    "photo": "File:Riverside, Kesselhaus, Berlin, October 2018 - 01.jpg"
+   }
+  },
+  {
+   "say": "It's New Year's Eve at Kulturbrauerei, an old brewery in Prenzlauer Berg.",
+   "show": "It's New Year's Eve at Kulturbrauerei, an old brewery in Prenzlauer Berg.",
+   "visual": {
+    "type": "versus",
+    "kicker": "KULTURBRAUEREI",
+    "left": {
+     "label": "TICKETS",
+     "value": "1"
+    },
+    "right": {
+     "label": "DANCE FLOORS",
+     "value": "13"
+    }
+   },
+   "pose": "explain",
+   "emotion": "party",
+   "move": "bounce",
+   "photo": "File:Berlin - Kulturbrauerei Prenzlauer Berg.jpg"
+  },
+  {
+   "say": "One floor plays Latin. One plays the eighties. There's even an après-ski tent.",
+   "show": "One floor plays Latin. One plays the 80s. There's even an après-ski tent.",
+   "visual": {
+    "type": "list",
+    "kicker": "PICK YOUR FLOOR",
+    "items": [
+     "Latin + Afro house",
+     "80s + 90s",
+     "Après-ski tent"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "laugh",
+   "move": "dance",
+   "photo": "File:Mia Diekow live im Maschinenhaus (2012).JPG",
+   "photo_b": "File:DFC 5183 Hands-on mixing a DJ tweaks levels and cues glowing controls on a Pioneer DJ mixer under red club lights.jpg"
+  },
+  {
+   "say": "Thirty DJs, one live band. And at midnight, fireworks in the courtyard.",
+   "show": "30 DJs, one live band. And at midnight, fireworks in the courtyard.",
+   "visual": {
+    "type": "number",
+    "label": "ONE NIGHT",
+    "value": "30 DJs",
+    "sub": "+ fireworks in the courtyard"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "hop",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
+  },
+  {
+   "say": "Tickets start at thirty-five euros, plus fees. Doors open at eight.",
+   "show": "Tickets start at €35, plus fees. Doors open at 8 pm.",
+   "visual": {
+    "type": "number",
+    "label": "TICKETS FROM",
+    "value": "€35",
+    "sub": "Plus fees. Doors 20:00"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "slide",
+   "photo": "File:Kulturbrauerei 7861.jpg"
+  },
+  {
+   "say": "But careful: if you leave, you can't come back in.",
+   "show": "But careful: if you leave, you can't come back in.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "NO RE-ENTRY",
+    "pill": "LEAVE = GAME OVER"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "shake",
+   "photo": "File:Kulturbrauerei Berlin 04.jpg"
+  },
+  {
+   "say": "Which floor is yours? Follow for more Berlin parties!",
+   "show": "Which floor is yours? Follow for more Berlin parties!",
+   "visual": {
+    "type": "cta",
+    "line1": "13 FLOORS:",
+    "line2": "WHICH ONE?",
+    "verdict": "BRING EVERYONE",
+    "follow_reason": "BERLIN PARTIES"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Captain Beefheart's Magic Band im Kesselhaus (2012).JPG"
+  }
+ ]
+}
