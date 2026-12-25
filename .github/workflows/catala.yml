@@ -14,10 +14,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q soundfile scipy numpy pillow
+      - run: pip install -q soundfile scipy numpy pillow faster-whisper
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python catala/step.py
+      - run: python catala/check.py
+        continue-on-error: true
       - run: |
           git config user.name "berlin-in-30 voice bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
