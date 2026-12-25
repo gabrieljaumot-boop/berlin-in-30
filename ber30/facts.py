@@ -17,6 +17,10 @@ TRAPS = [
     (r"kulturpass", "KulturPass (EUR100 for 18-year-olds) was being wound down in 2025 (access only until 30 Nov per reports): check it exists before mentioning it", "2026-12-21"),
     (r"classic ?card", "ClassicCard (checked 21 Dec 2026, komische-oper-berlin.de): under 30, EUR28/year, advance EUR18 opera/ballet, EUR16 concerts; "
      "last minute (from 2 h before) EUR13 / EUR11; 11 Berlin houses incl. Staatsoper. Fine to use, re-check prices", "2026-12-21"),
+    (r"(rathaus|town hall).{0,40}kreuzberg.{0,60}(canteen|kantine)|(canteen|kantine).{0,60}(rathaus|town hall).{0,20}kreuzberg",
+     "Rathaus Kreuzberg's 10th-floor canteen is listed as permanently closed (checked 25 Dec 2026)", "2026-12-25"),
+    (r"letzten instanz.{0,120}(beleidigungsklage|zeugen-?aussage|legal names)",
+     "Zur letzten Instanz: the dishes with court names are not on the current menu extract (checked 25 Dec 2026)", "2026-12-25"),
 ]
 
 
