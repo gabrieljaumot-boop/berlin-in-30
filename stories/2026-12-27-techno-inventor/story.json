@@ -72,11 +72,12 @@
    "pose": "surprised",
    "emotion": "cool",
    "move": "peek",
-   "photo": "File:Kevin Saunderson.jpg",
+   "photo": "File:Ksaunderson2.jpg",
    "jump": true,
    "cut": {
     "photo": "File:Tresor Nightclub Berlin DJ 5.jpg"
-   }
+   },
+   "focus": 0.5
   },
   {
    "say": "Kevin Saunderson plays at Oxi, near Ostkreuz. It starts on New Year's Eve.",
@@ -96,7 +97,7 @@
    "pose": "celebrate",
    "emotion": "party",
    "move": "bounce",
-   "photo": "File:Ksaunderson2.jpg"
+   "photo": "File:Kevin Saunderson.jpg"
   },
   {
    "say": "You know his hits: Good Life and Big Fun.",
@@ -170,7 +171,7 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Kevin Saunderson.jpg"
+   "photo": "File:Ksaunderson2.jpg"
   }
  ]
 }

@@ -82,7 +82,8 @@
    "photo": "File:Charleston dancers at the California Dance Festival 2025 10 (cropped).jpg",
    "jump": true,
    "cut": {
-    "photo": "File:50 Millionen Reichsbank Berlin.jpg"
+    "photo": "File:50 Millionen Reichsbank Berlin (stack).jpg",
+    "focus": 0.5
    }
   },
   {
@@ -97,7 +98,7 @@
     },
     "right": {
      "label": "PLAY MONEY",
-     "value": "50 MIO"
+     "value": "50M"
     }
    },
    "pose": "celebrate",
@@ -123,7 +124,7 @@
    "pose": "explain",
    "emotion": "party",
    "move": "slide",
-   "photo": "File:Charleston dancers at the California Dance Festival 2025 05.jpg"
+   "photo": "File:Anthony & Stephanie Charleston dancer dancing pose.jpg"
   },
   {
    "say": "No jeans, no sneakers. Dress like it's nineteen twenty-six.",
@@ -140,7 +141,8 @@
    "pose": "worried",
    "emotion": "think",
    "move": "shake",
-   "photo": "File:Anthony & Stephanie Charleston dancer dancing pose.jpg"
+   "photo": "File:Charleston dancers at the California Dance Festival 2025 10 (cropped).jpg",
+   "focus": 0.95
   },
   {
    "say": "Can't dance? The night starts with a Charleston lesson.",

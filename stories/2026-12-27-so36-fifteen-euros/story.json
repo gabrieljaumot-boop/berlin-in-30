@@ -75,7 +75,8 @@
    "jump": true,
    "cut": {
     "photo": "File:Cock Sparrer @ SO36 (34886853615).jpg"
-   }
+   },
+   "focus": 0.93
   },
   {
    "say": "It's called SO thirty-six, in Kreuzberg. The Dead Kennedys played here.",
@@ -121,7 +122,8 @@
    "pose": "point_up",
    "emotion": "laugh",
    "move": "hop",
-   "photo": "File:Canon Foosball Table.jpg"
+   "photo": "File:Canon Foosball Table.jpg",
+   "focus": 0.4
   },
   {
    "say": "You also get a welcome shot, sparklers and a fortune cookie.",
@@ -174,7 +176,8 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:SO36 Nightclub Berlin Entrance.jpg"
+   "photo": "File:SO36 Nightclub Berlin Entrance.jpg",
+   "focus": 0.93
   }
  ]
 }

@@ -7,7 +7,6 @@
  "series": "BEST OF BERLIN",
  "seed": 2722,
  "outfit": "nye",
- "prop": "ticket",
  "send_to": "the group chat where nobody likes the same music",
  "german": [
   "Kulturbrauerei",
@@ -128,7 +127,8 @@
    "pose": "celebrate",
    "emotion": "star",
    "move": "hop",
-   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
+   "photo": "File:New year fireworks rockets.jpg",
+   "video": "File:Berlin-Mitte from Drachenberg during new year celebration 2023 01.webm"
   },
   {
    "say": "Tickets start at thirty-five euros, plus fees. Doors open at eight.",
