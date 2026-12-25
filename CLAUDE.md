@@ -27,6 +27,13 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
    (145-269 views, even 58% hold): Germany is with family. Don't spend good reels on 24 Dec evening or 31 Dec evening; post the NYE
    reels by 30 Dec. Followers 167 → 317 in 5 days (19-24 Dec). **Formula fatigue**: "Berlin's best X isn't Y" opened 6 reels in
    3 days and "...isn't Berghain" 3: the QA now warns when a hook template ran 2+ times within 7 days. Vary the sentence shape.
+   **Format rounds 439-458 (25 Dec, voice-clip lengths of the same 24 reels)**: the average viewer leaves at ~10 s (29% of a ~35 s
+   reel), during scene 2, so scenes 4-7 reach under a third of viewers. Scene 2 as background (what the name means, a year, "classic":
+   Cinderella, Turkish breakfast, Boxing Day, khachapuri) went with 4-7 s watch; scene 2 with the news itself (the name + fact/price/rule)
+   with 9-18 s. QA warns on background scene 2s. 37-42 s reels kept 10-24% watch vs 28-43% at 32-36 s: ~75-80 words. Hook length 5-5.4 s
+   did not hurt (82 h party): QA now warns only above 5.6 s. Best watch ever (Berghain tickets, 18 s) = a hook that opens a tension
+   ("tickets now, but the bouncer can still say no") and scenes that each answer one practical question about it; the flops' hooks
+   gave the payoff away in sentence 2 ("It was fish.") and left nothing to stay for. `rank` countdowns flopped again (khachapuri, Turkish).
 2. **Hook**: a statement, never a question or a count; the named thing (place, dish, object) in sentence 1; the season not in sentence 1;
    a twist ("isn't", "same", "still", "zero"). Run `python -m ber30.hooks "..."` on 3 drafts, keep the best (aim >= 61).
 3. **Hook picture**: the named thing, recognisable in one second, and BRIGHT (dark covers held ~45% vs ~59%; the build lifts dark

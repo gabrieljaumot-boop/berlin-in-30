@@ -67,6 +67,16 @@ def check(story_path):
     # round 5 (19 Dec 2026, 87 reels matched to their stories): reels with 70-80 spoken words broke out 67% (n=6), 80-90 40%, 90+ 36%
     tw = sum(len(re.findall(r"\w+", s_.get("say", ""))) for s_ in sc)
     if tw > 88: Wn.append(f"{tw} spoken words: reels with 70-80 words broke out 67% vs 36% at 90+. Cut to ~80 (one fact per scene)")
+    # round 440 (25 Dec 2026, 24 reels 19-24 Dec): the average viewer leaves at ~10 s (29% of a ~35 s reel), i.e. during scene 2.
+    # Scene 2 as background (what the name means, a year, "classic", history) went with 4-7 s watch (Cinderella, Turkish breakfast,
+    # Boxing Day, khachapuri); scene 2 with the news itself (the name + the fact/price/rule) with 9-18 s. Give the news in scene 2.
+    if len(sc) > 1:
+        s2_ = sc[1].get("say", "")
+        if re.search(r"(?i)\bmeans\b|\bclassic\b|\bhistory\b|\bthe name\b|\btradition|\b(in|from|since) (eighteen|nineteen)|\bwas (built|founded|planned|invented)\b", s2_):
+            Wn.append("scene 2 is background (meaning / history / 'classic'): viewers leave at ~10 s, and background scene 2s held 4-7 s "
+                      "vs 9-18 s for the news. Put the name + the fact/price/rule in scene 2, background later or cut")
+    # round 441: watch share fell with length: 37-42 s reels kept 10-24% of the reel (Berghain tickets the exception), 32-36 s 28-43%
+    if tw > 84: G.append(f"{tw} words ≈ {round(tw / 2.3 + 5)} s: 32-36 s reels kept 28-43% of viewers' watch, 37-42 s mostly 10-24%. ~75-80 words is the sweet spot")
     # round 5: quiz scenes didn't help (49 reels with a guess broke out 33% vs 50% without; within 3-7 Dec 30% vs 39%)
     if sum(s_["visual"]["type"] == "guess" for s_ in sc):
         G.append("guess quiz: no lift in the data so far (33% vs 50% breakout): keep it only if the answer is a real surprise")
@@ -95,7 +105,9 @@ def check(story_path):
         if still: Wn.append(f"scene(s) {', '.join(map(str, still))} hold one still for over 3.6 s: add a \"photo_b\" (second shot, soft cut mid-scene) or a \"video\"")
         nb = sum(1 for s_ in sc if s_.get("photo_b"))
         if nb: G.append(f"{nb} scene(s) with photo B")
-        if timing[0]["end"] - timing[0]["start"] > (4.2 if st.get("hook_style") == "full" else 3.4): Wn.append("hook line takes too long to say (v4 hook: keep it under ~4 s, beat by ~2 s)")
+        # round 443 (25 Dec 2026): 5.0-5.4 s hooks broke out (82 h party 14.8k, Renate, Dong Xuan, Tresor) while 3.8-4.5 s hooks flopped
+        # as often: hook length is not the problem below ~5.6 s, the beat by ~2 s is what counts
+        if timing[0]["end"] - timing[0]["start"] > (5.6 if st.get("hook_style") == "full" else 3.4): Wn.append("hook line takes too long to say (over ~5.6 s; keep the beat by ~2 s)")
 
     # ---- script rules
     for k, s in enumerate(sc):
