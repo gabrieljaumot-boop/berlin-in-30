@@ -1,0 +1,41 @@
+{
+ "query": "Klunkerkranich Neukölln",
+ "results": [
+  {
+   "title": "File:KlunkerkranichBerlin.jpg",
+   "author": "Lear 21",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 3791,
+   "h": 2404,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/KlunkerkranichBerlin.jpg/960px-KlunkerkranichBerlin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:KlunkerkranichBerlin.jpg",
+   "date": "2021-07-27",
+   "index": 1
+  },
+  {
+   "title": "File:Klunker Kranich auf dem Dach der Neukölln Arcaden, Berlin-Neukölln, 2024-07-05.jpeg",
+   "author": "Nylki",
+   "license": "CC0",
+   "ok": true,
+   "w": 4032,
+   "h": 3024,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Klunker_Kranich_auf_dem_Dach_der_Neuk%C3%B6lln_Arcaden%2C_Berlin-Neuk%C3%B6lln%2C_2024-07-05.jpeg/960px-Klunker_Kranich_auf_dem_Dach_der_Neuk%C3%B6lln_Arcaden%2C_Berlin-Neuk%C3%B6lln%2C_2024-07-05.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Klunker_Kranich_auf_dem_Dach_der_Neuk%C3%B6lln_Arcaden,_Berlin-Neuk%C3%B6lln,_2024-07-05.jpeg",
+   "date": "5 July 202",
+   "index": 2
+  },
+  {
+   "title": "File:Berlinklunkerkranich.jpg",
+   "author": "Mitch Altman",
+   "license": "CC BY-SA 2.0",
+   "ok": true,
+   "w": 2000,
+   "h": 1500,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Berlinklunkerkranich.jpg/960px-Berlinklunkerkranich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlinklunkerkranich.jpg",
+   "date": "2017-07-15",
+   "index": 3
+  }
+ ]
+}
