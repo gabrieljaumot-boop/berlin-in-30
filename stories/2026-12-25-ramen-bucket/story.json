@@ -74,7 +74,11 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "shake",
-   "jump": true
+   "jump": true,
+   "photo": "File:Shoyu Ramen with Sushi and Tempura.jpg",
+   "cut": {
+    "photo": "File:One red bucket.jpg"
+   }
   },
   {
    "say": "It's Food Technique, near Zionskirche. Sixteen euros a kit, and you finish it at home.",
@@ -87,7 +91,9 @@
    },
    "pose": "explain",
    "emotion": "euro",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Zionskirche, Berlin-Mitte, Kirchturm.jpg",
+   "photo_b": "File:Tokamachi Kaen Tantanmen.jpg"
   },
   {
    "say": "It started in the pandemic. The chef lowered soup to his neighbours.",
@@ -100,7 +106,9 @@
    },
    "pose": "point_up",
    "emotion": "aww",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:Berlin, Mitte, Schwedter Strasse 231, Predigerhaus der Zionskirche 01.jpg",
+   "photo_b": "File:Berlin-Mitte Aussicht von Zionskirche auf Zionskirchstr.jpg"
   },
   {
    "say": "Soup, fresh noodles, toppings. Ready in ten minutes.",
@@ -116,7 +124,8 @@
    },
    "pose": "celebrate",
    "emotion": "yum",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:Tantanmen @ Yatta ! Ramen (51928277558).jpg"
   },
   {
    "say": "No meat? Take the mushroom ramen.",
@@ -129,7 +138,8 @@
    },
    "pose": "explain",
    "emotion": "happy",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Funghi Shiitake.jpg"
   },
   {
    "say": "The catch: you can't walk in. Order online first.",
@@ -142,7 +152,8 @@
    },
    "pose": "worried",
    "emotion": "think",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Onomichi ramen and jiaozi by The Other View in Onomichi.jpg"
   },
   {
    "say": "Restaurant, or your own kitchen? Follow for more Berlin food secrets!",
@@ -156,7 +167,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Shoyu Ramen with Sushi and Tempura.jpg"
   }
  ]
 }

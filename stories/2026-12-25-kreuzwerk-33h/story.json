@@ -71,7 +71,11 @@
    "pose": "surprised",
    "emotion": "dizzy",
    "move": "shake",
-   "jump": true
+   "jump": true,
+   "photo": "File:Club Tigerheat Near the Dance Floor.jpg",
+   "cut": {
+    "photo": "File:Moritzplatz - panoramio.jpg"
+   }
   },
   {
    "say": "It's at Kreuzwerk, in Kreuzberg. Doors at eleven pm, on Saturday, 26 December. The end: Monday, eight am.",
@@ -90,7 +94,9 @@
    },
    "pose": "explain",
    "emotion": "party",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:2010-Aqua-Butzke-Lobeckstr-Berlin-Kreuzberg-B.jpg",
+   "photo_b": "File:Moritzplatz B Xberg 07 13.jpg"
   },
   {
    "say": "That's thirty-three hours of techno, in three rooms.",
@@ -103,7 +109,8 @@
    },
    "pose": "celebrate",
    "emotion": "shock",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:DFC 5183 Hands-on mixing a DJ tweaks levels and cues glowing controls on a Pioneer DJ mixer under red club lights.jpg"
   },
   {
    "say": "Not a night person? A second line-up takes over on Sunday, at eight am.",
@@ -117,7 +124,9 @@
    "pose": "point_up",
    "emotion": "smug",
    "move": "peek",
-   "hat": "headphones"
+   "hat": "headphones",
+   "photo": "File:Berlin-Kreuzberg Lobeckstraße.jpg",
+   "photo_b": "File:Elektro-Party im Potsdamer Nuthe-Park (2025).jpg"
   },
   {
    "say": "The place is an old tap factory, from the eighteen nineties.",
@@ -130,7 +139,8 @@
    },
    "pose": "explain",
    "emotion": "cheeky",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Sink and taps in the men's locker room 1.jpg"
   },
   {
    "say": "Bring your ID. It's over eighteens only, and there are no cameras inside.",
@@ -146,7 +156,9 @@
    },
    "pose": "worried",
    "emotion": "think",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Locker room - lockers closed.jpg",
+   "photo_b": "File:Lockers in locker room 2.jpg"
   },
   {
    "say": "Saturday night, or Sunday breakfast? Follow for more Berlin nights!",
@@ -160,7 +172,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "dance"
+   "move": "dance",
+   "photo": "File:Club Tigerheat Near the Dance Floor.jpg"
   }
  ]
 }
