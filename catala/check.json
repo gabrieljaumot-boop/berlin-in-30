@@ -1,0 +1,60 @@
+{
+ "catala/1-veu-del-barli.flac": {
+  "language": "ca",
+  "p": {
+   "ca": 0.996,
+   "es": 0.003,
+   "fr": 0.0,
+   "en": 0.0
+  },
+  "heard": "Saps quin és el dia més bonic de l'any a Barcelona? No és Nadal, és Sant Jordi. Cada 23 d'abril els carrers s'omplen de roses i de llibres. Passeja per la Rambla de Catalunya, tria una novel·la i regala-la a algú que estimis. I un consell, vés-hi al matí, que a la tarda no s'hi pot ni caminar.",
+  "unsure_words": []
+ },
+ "catala/2-achird-home.flac": {
+  "language": "ca",
+  "p": {
+   "ca": 0.994,
+   "es": 0.004,
+   "fr": 0.0,
+   "it": 0.0
+  },
+  "heard": "Saps quin és el dia més bonic de l'any a Barcelona? No és Nadal, és Sant Jordi. Cada 23 d'abril, els carrers s'omplen de roses i de llibres. Passeja per la Ramla de Catalunya, tria una novel·la i regala-la a algú que estimis. I un consell, vés-hi al matí, que a la tarda no s'hi pot ni caminar.",
+  "unsure_words": []
+ },
+ "catala/3-sulafat-dona.flac": {
+  "language": "ca",
+  "p": {
+   "ca": 0.995,
+   "es": 0.004,
+   "fr": 0.0,
+   "en": 0.0
+  },
+  "heard": "Saps quin és el dia més bonic de l'any a Barcelona? No és Nadal, és Sant Jordi. Cada 23 d'abril els carrers s'omplen de roses i de llibres. Passeja per la Rambla de Catalunya, tria una novel·la i regala-la a algú que estimis. I un consell, ves-hi al matí, que a la tarda no s'hi pot ni caminar.",
+  "unsure_words": [
+   [
+    " ves",
+    0.53
+   ]
+  ]
+ },
+ "catala/4-locutor-castella.flac": {
+  "language": "ca",
+  "p": {
+   "ca": 0.994,
+   "es": 0.004,
+   "fr": 0.0,
+   "en": 0.0
+  },
+  "heard": "Saps quin és el dia més bonic de l'any a Barcelona? No és Nadal, és Sant Jordi. Cada 23 d'abril els carrers s'omplen de roses i de llibres. Passeja per la Rambla de Catalunya, tria una novel·la i regala-la a algú que estimis. I un consell, ves-hi al matí, que a la tarda no s'hi pot ni caminar.",
+  "unsure_words": [
+   [
+    " i",
+    0.55
+   ],
+   [
+    " ves",
+    0.53
+   ]
+  ]
+ }
+}
