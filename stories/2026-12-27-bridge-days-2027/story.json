@@ -1,43 +1,42 @@
 {
- "voice": "am_michael",
- "speed": 1.2,
+ "tts": "barli",
  "dim": 0.34,
  "zoom": 0.16,
  "slug": "bridge-days-2027",
  "topic": "plans",
  "seed": 1227,
- "hook_style": "full",
+ "outfit": "office",
  "send_to": "partner or best friend you travel with, to block the 2027 dates now",
- "teaser": {
-  "text": "WAIT FOR EASTER: 4 → 10",
-  "from": 1,
-  "to": 3
- },
  "german": [],
- "pinned_comment": "2027 holidays in Berlin on a weekend: 1 May (Sat), 3 October (Sun), 25 + 26 December (Sat + Sun). Best bridges: Women's Day Mon 8 March (Berlin + Mecklenburg-Vorpommern only): 4 days off → 9 free (6-14 Mar). Easter: Good Friday 26 Mar + Easter Monday 29 Mar, take 30 Mar-2 Apr → 10 free (26 Mar-4 Apr). Ascension Thu 6 May: take Fri 7 May → 4 free. Whit Monday 17 May: 4 days off → 9 free (15-23 May). Which one are you booking first?",
+ "teaser": {
+  "text": "WAIT FOR EASTER",
+  "from": 1,
+  "to": 2
+ },
+ "pinned_comment": "2027 holidays in Berlin on a weekend: 1 May (Sat), 3 October (Sun), 25 + 26 December (Sat + Sun). Women's Day (Mon 8 March) is a holiday only in Berlin and Mecklenburg-Vorpommern. Easter: take 30 March to 2 April. Ascension: take Fri 7 May. Whit Monday: take 18 to 21 May. Which one are you booking first?",
  "story_poll": {
   "q": "First long break of 2027?",
   "a": "Easter: 10 days",
-  "b": "May: 4-day weekends"
+  "b": "May: 4 days"
  },
  "caption": {
-  "text": "Berlin bridge days 2027: 4 holidays fall on a weekend 📅\n\nOn a weekend in 2027: 1 May (Saturday), 3 October (Sunday), 25 + 26 December (Saturday + Sunday).\n\nHow to get the time back:\n• Women's Day, Monday 8 March (Berlin only*): 4 days off → 9 free (6-14 March)\n• Easter: 4 days off (30 March-2 April) → 10 free (26 March-4 April)\n• Ascension, Thursday 6 May: take Friday 7 May → 4 free\n• Whit Monday, 17 May: 4 days off → 9 free (15-23 May)\n\n*Also Mecklenburg-Vorpommern. Check your contract and team calendar before you book.\n\nWhich bridge are you taking first?\n\nFollow @berlinin30 for free Berlin, every day.",
+  "text": "2027 steals 4 of your holidays in Berlin. Here's how to get them back 📅✈️\nPublic holidays and bridge days in Berlin 2027 🗓️\n\n😩 On a weekend: 1 May, 3 October, 25 + 26 December\n\n🌷 Women's Day, Mon 8 March: 4 days off → 9 free (6-14 March)\n🐣 Easter: 4 days off (30 March-2 April) → 10 free (26 March-4 April)\n🚲 Ascension, Thu 6 May: take Fri 7 May → 4 free\n🌳 Whit Monday, 17 May: 4 days off → 9 free (15-23 May)\n\n☝️ Women's Day is a holiday only in Berlin and Mecklenburg-Vorpommern\n\n👯 Which friend are you travelling with? 🧳\n\n🐻 Follow @berlinin30 for Berlin tips, every day.",
   "hashtags": [
    "Berlin",
-   "Brueckentage",
-   "Feiertage2027",
-   "BerlinTips",
-   "Urlaub"
+   "BridgeDays",
+   "LivingInBerlin",
+   "Travel2027",
+   "GermanLife"
   ],
-  "alt_text": "Animated Berlin bear mascot explains that four German public holidays fall on a weekend in 2027 and shows how to use bridge days at Women's Day, Easter, Ascension and Whitsun to get more days off."
+  "alt_text": "Animated Berlin bear explains how to use the 2027 public holidays in Berlin: Women's Day, Easter, Ascension and Whit Monday, with the days off needed for each long break."
  },
  "sources": [
   {
-   "name": "ADAC – Feiertage und Brückentage 2027 (weekdays of all holidays, Ascension 1 → 4, Whitsun 4 → 9)",
+   "name": "ADAC: Feiertage und Brückentage 2027",
    "url": "https://www.adac.de/news/reise-feiertage-brueckentage-2027/"
   },
   {
-   "name": "Berliner Kurier – Brückentage 2027 in Berlin (Women's Day 4 → 9, Easter 4 → 10, holidays on weekends)",
+   "name": "Berliner Kurier: Brückentage 2027 in Berlin",
    "url": "https://www.berliner-kurier.de/article/brueckentage-2027-urlaubstage-berlin-10459761"
   }
  ],
@@ -52,104 +51,82 @@
      "2027 STEALS",
      "4 HOLIDAYS"
     ],
-    "hot": [
-     "4",
-     "BACK"
-    ],
     "lines2": [
      "GET THEM",
+     "BACK"
+    ],
+    "hot": [
+     "4 HOLIDAYS",
      "BACK"
     ]
    },
    "pose": "surprised",
    "emotion": "shock",
-   "move": "shake",
+   "move": "bounce",
+   "photo": "File:30 Jahre ICE, Berlin (IMG 20230515 102332).jpg",
    "jump": true,
-   "photo": "File:Berlin 20260627 Hauptbahnhof ICE 542.jpg",
-   "video": "File:Airplane takeoff at Naples Int'I Airport from cabin.webm",
    "cut": {
-    "photo": "File:Strandbad Wannsee 09.04.2016 16-29-40.jpg"
-   },
-   "video_start": 3.5,
-   "video_speed": 1.0,
-   "prop": "phone"
+    "photo": "File:Tempelhofer Feld May 2021.jpg"
+   }
   },
   {
-   "say": "May Day is a Saturday. Unity Day, a Sunday. And Christmas? A whole weekend.",
-   "show": "1 May: Saturday. 3 October: Sunday. Christmas: a whole weekend.",
+   "say": "May Day is a Saturday. Unity Day, a Sunday. Christmas? A whole weekend.",
+   "show": "May Day is a Saturday. Unity Day, a Sunday. Christmas? A whole weekend.",
    "visual": {
     "type": "list",
     "kicker": "ON A WEEKEND",
     "items": [
-     "1 MAY · SATURDAY",
-     "3 OCT · SUNDAY",
-     "25 + 26 DEC · WEEKEND"
-    ],
-    "icons": [
-     "calendar",
-     "calendar",
-     "calendar"
+     "1 May: Saturday",
+     "3 October: Sunday",
+     "25 + 26 December"
     ]
    },
-   "pose": "shrug",
-   "emotion": "sad",
+   "pose": "worried",
+   "emotion": "worried",
    "move": "slide",
    "photo": "File:Tempelhofer Feld May 2021.jpg"
   },
   {
-   "say": "Berlin bonus: Women's Day, Monday the eighth of March. Four days off, nine free.",
-   "show": "Berlin bonus: Women's Day, Monday 8 March. 4 days off → 9 free.",
+   "say": "Women's Day, the eighth of March. Take four days off, and you get nine.",
+   "show": "Women's Day, 8 March. Take 4 days off, and you get 9.",
    "visual": {
     "type": "number",
-    "label": "BERLIN BONUS · 8 MARCH",
+    "label": "8 MARCH: DAYS OFF → FREE",
     "value": "4 → 9",
-    "sub": "days off → days free"
+    "sub": "6-14 March"
    },
-   "pose": "celebrate",
+   "pose": "explain",
    "emotion": "happy",
    "move": "hop",
-   "photo": "File:Berlin Tiergarten Springtime Scilla.jpg"
+   "photo": "File:Berlin Tiergarten Springtime Scilla.jpg",
+   "photo_b": "Berlin spring blue flowers Großer Tiergarten 20090402 01.jpg"
   },
   {
-   "say": "Now Easter. Take four days off. How many days free?",
-   "show": "Easter: take 4 days off. How many days free?",
+   "say": "Easter is even better. Four days off, ten days free.",
+   "show": "Easter is even better. 4 days off, 10 days free.",
    "visual": {
-    "type": "guess",
-    "kicker": "QUICK QUIZ",
-    "question": "Easter: 4 days off =",
-    "options": [
-     "6 free",
-     "8 free",
-     "10 free"
-    ],
-    "answer": 2
-   },
-   "pose": "neutral",
-   "emotion": "think",
-   "move": "bounce",
-   "pause": 2.0,
-   "photo": "File:Cherry Blossom In Berlin (150040451).jpeg"
-  },
-  {
-   "say": "Ten! Good Friday to Sunday, the fourth of April.",
-   "show": "10 days: Good Friday → Sunday 4 April.",
-   "visual": {
-    "type": "number",
-    "label": "EASTER",
-    "value": "4 → 10",
-    "sub": "26 March – 4 April"
+    "type": "versus",
+    "kicker": "EASTER: 26 MARCH - 4 APRIL",
+    "left": {
+     "label": "DAYS OFF",
+     "value": "4"
+    },
+    "right": {
+     "label": "DAYS FREE",
+     "value": "10"
+    }
    },
    "pose": "celebrate",
    "emotion": "star",
-   "move": "dance",
-   "photo": "File:30 Jahre ICE, Berlin (IMG 20230515 102332).jpg"
+   "move": "bounce",
+   "photo": "File:Cherry Blossom In Berlin (150040451).jpeg"
   },
   {
-   "say": "Ascension, Thursday the sixth of May. Take Friday the seventh off: four days free.",
-   "show": "Ascension: Thursday 6 May. Take Friday off: 4 days free.",
+   "say": "Ascension Day, the sixth of May. Take one day off, and you have four.",
+   "show": "Ascension Day, 6 May. Take 1 day off, and you have 4.",
    "visual": {
     "type": "versus",
-    "kicker": "ASCENSION DAY",
+    "kicker": "ASCENSION: 6-9 MAY",
     "left": {
      "label": "DAYS OFF",
      "value": "1"
@@ -157,48 +134,41 @@
     "right": {
      "label": "DAYS FREE",
      "value": "4"
-    },
-    "change": "6–9 MAY",
-    "change_color": "green"
+    }
    },
    "pose": "point_up",
-   "emotion": "cool",
-   "move": "slide",
+   "emotion": "smug",
+   "move": "peek",
    "photo": "File:Berlin Grosser Tiergarten Bellevueallee 20090402.jpg"
   },
   {
-   "say": "Whit Monday, the seventeenth of May: four days off, nine free.",
-   "show": "Whit Monday, 17 May: 4 days off → 9 free.",
+   "say": "Whit Monday, the seventeenth of May. Again: four days off, nine free.",
+   "show": "Whit Monday, 17 May. Again: 4 days off, 9 free.",
    "visual": {
-    "type": "headline",
-    "kicker": "WHIT MONDAY · 17 MAY",
-    "title": "4 → 9",
-    "sub": "15 – 23 May"
+    "type": "number",
+    "label": "WHIT MONDAY: OFF → FREE",
+    "value": "4 → 9",
+    "sub": "15-23 May"
    },
    "pose": "explain",
-   "emotion": "wink",
-   "move": "peek",
+   "emotion": "cool",
+   "move": "hop",
    "photo": "File:Kirschblüte. Cherry Blossom - Flickr - abbilder.jpg"
   },
   {
-   "say": "Which bridge first? Follow Berlin in thirty for free Berlin, every day!",
-   "show": "Which bridge first? Follow Berlin in 30 for free Berlin, every day!",
+   "say": "Which one do you take first? Follow for more Berlin tips!",
+   "show": "Which one do you take first? Follow for more Berlin tips!",
    "visual": {
     "type": "cta",
-    "line1": "WHICH BRIDGE",
+    "line1": "WHICH ONE",
     "line2": "FIRST?",
-    "bubble": "SAVE THIS!"
+    "verdict": "ASK YOUR BOSS NOW",
+    "follow_reason": "BERLIN TIPS"
    },
    "pose": "point_down",
-   "emotion": "laugh",
+   "emotion": "wink",
    "move": "hop",
-   "photo": "File:Berlin spring blue flowers Großer Tiergarten 20090402 01.jpg",
-   "then": {
-    "at": 2.0,
-    "pose": "celebrate",
-    "emotion": "happy"
-   }
+   "photo": "File:30 Jahre ICE, Berlin (IMG 20230515 102332).jpg"
   }
- ],
- "outfit": "office"
+ ]
 }
