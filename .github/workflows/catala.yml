@@ -7,21 +7,23 @@ on:
 permissions:
   contents: write
 jobs:
-  run:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {script: check, pip: "faster-whisper"}
+          - {script: phones, pip: "torch transformers huggingface_hub --extra-index-url https://download.pytorch.org/whl/cpu"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q soundfile scipy numpy pillow faster-whisper
-      - env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python catala/step.py
-      - run: python catala/check.py
-        continue-on-error: true
+      - run: pip install -q soundfile scipy numpy ${{ matrix.pip }}
+      - run: python catala/${{ matrix.script }}.py
       - run: |
           git config user.name "berlin-in-30 voice bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A catala; git diff --cached --quiet && exit 0
-          git commit -qm "catala: results"; git pull -q --rebase; git push -q
+          git add catala/*.json; git commit -qm "catala: ${{ matrix.script }}"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
