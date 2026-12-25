@@ -1,0 +1,749 @@
+{
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "zz",
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 2513,
+ "outfit": "party",
+ "hat": "headphones",
+ "hook_lift": 0.5,
+ "send_to": "the friend who dances without checking the line-up",
+ "german": [
+  "Ostkreuz"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE PRICE",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Faceless Trance by Sachsentrance: Sat 26 Dec 23:00 to Sun 27 Dec 07:00 at ://about blank, Markgrafendamm 24c. Resident Advisor lists €12 to €15; the cheapest tier was sold out on 16 December. In their words: \"No headliners. No hierarchy.\" Would you buy a ticket without a line-up?",
+ "story_poll": {
+  "q": "A party with no line-up?",
+  "a": "I'm in",
+  "b": "I need names"
+ },
+ "caption": {
+  "text": "This Berlin party has zero big names, and won't tell you who's playing 🤫🎧\nBerlin party on 26 December: trance and techno with no line-up 🪩\n\n🎭 Faceless Trance, by the Sachsentrance collective\n📅 Sat 26 December, 23:00 → Sun 27 December, 07:00\n💸 Every artist is paid the same. No headliners\n📍 ://about blank, Markgrafendamm 24c 🚆 S Ostkreuz\n🎟️ About €15 on Resident Advisor. Check the price before you go 💶\n🔞 18+, no photos, no strict dress code\n📷 Party photos: other events\n\n👯 Who are you taking? Perfect for friends who trust the music\n\n🐻 Follow @berlinin30 for more Berlin nights.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "Trance",
+   "BerlinNightlife",
+   "BerlinParty"
+  ],
+  "alt_text": "Animated Berlin bear with headphones explains Faceless Trance, a party at about blank in Berlin on Saturday 26 December from 23:00 to 07:00 that keeps its line-up secret and pays every artist the same."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: Faceless Trance, 26 December 2026 (times, price, same pay, no line-up)",
+   "url": "https://ra.co/events/2573864"
+  },
+  {
+   "name": "technobeatscloud: event page (rules, price, S Ostkreuz)",
+   "url": "https://technobeatscloud.com/en/events/event/faceless-trance-about-blank-2026-12-26"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Richie Hawtin.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Schlesisches Tor.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Berlin-Kreuzberg Oberbaumstraße.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Cheeseburger (4).jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Flickr XP-ert 489502412--Cheeseburgers on grill.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Cheeseburger and Potatoes.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Biang Biang Mian.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:腰帯麺（ビャンビャン麺）リフティング.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Biáng Biáng Miàn noodles with its Hanzi.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Biang Biang Noodles at Qintangyizhan, Tianzhu, Beijing (20200412133323).jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Berlin, Mitte, Waisenstraße 14, Zur letzten Instanz.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Bundesarchiv Bild 183-U1219-028, Berlin, Waisenstraße, Gaststätte, Nacht.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Bundesarchiv Bild 183-P0718-0316, Berlin, Gaststätte \"Zur letzten Instanz\", Schankraum.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Bundesarchiv Bild 183-1987-0324-017, Berlin, Gaststätte \"Zur letzten Instanz\".jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:2022-11-13 Königsberger Klopse Restaurant Dicke Paula Berlin anagoria.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Königsberger Klopse (4109471923).jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:RAW Berlin Entrance at night.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Berlin Raw Gelände (202209859).jpeg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Dance blur (200552472).jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Dancers (200549329).jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Dancing girl (200547299).jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Fuego Dance Crew at California Dance Festival 2025 03.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Berlin AmerikaGedenkBibliothek 2.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:AGB 06 13.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:LG, IFA 2018, Berlin (P1070255).jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Karaoke Night at DPTA (7091526).jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Pan-Pot Party 06.jpg",
+   "jump": true
+  },
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Pan-Pot Party 21.jpg",
+   "jump": true
+  }
+ ]
+}
