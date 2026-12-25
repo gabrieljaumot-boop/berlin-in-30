@@ -62,7 +62,7 @@
    },
    "pose": "point_up",
    "emotion": "cool",
-   "move": "peek",
+   "move": "hop",
    "jump": true,
    "photo": "File:U-Bahnhof Kurfürstendamm Berlin (Fahrschein-Entwerter).jpg",
    "cut": {
@@ -132,7 +132,7 @@
    "pose": "explain",
    "emotion": "think",
    "move": "peek",
-   "photo": "File:Berlin Ticket Mashine S and U bahn.JPG"
+   "photo": "File:U-Bahnhof Unter den Linden Ticketmaschine.jpg"
   },
   {
    "say": "One rule: don't stamp it at home. Only when you ride.",

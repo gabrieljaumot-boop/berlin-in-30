@@ -74,7 +74,7 @@
    "jump": true,
    "photo": "File:Berlin 2536.jpg",
    "cut": {
-    "photo": "File:Stadtbad neukoelln.jpg"
+    "photo": "File:Berlin 2474.jpg"
    }
   },
   {
@@ -111,7 +111,7 @@
    "pose": "point_up",
    "emotion": "aww",
    "move": "bounce",
-   "photo": "File:Berlin 2474.jpg"
+   "photo": "File:Stadtbad Neukölln Eingang.jpg"
   },
   {
    "say": "Today it's closed. It opens again tomorrow, Saturday, the second of January, at ten am.",
@@ -125,8 +125,7 @@
    "pose": "worried",
    "emotion": "sleepy",
    "move": "peek",
-   "photo": "File:Berlin 2550.jpg",
-   "photo_b": "File:Stadtbad Neukölln Eingang.jpg"
+   "photo": "File:Berlin 2550.jpg"
   },
   {
    "say": "Want to sweat? The sauna is twenty euros, for three hours.",
