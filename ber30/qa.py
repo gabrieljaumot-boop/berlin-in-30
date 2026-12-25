@@ -205,6 +205,26 @@ def check(story_path):
             common = mine_ & names_(" ".join(x.get("say", "") for x in o_[:2]))
             if common: hits_.append(f"{n_} ({', '.join(sorted(common))})")
         if hits_: Wn.append("hook names something used in the last 14 days: " + "; ".join(hits_[:3]) + ". Check it's a new angle")
+        # round 425 (25 Dec 2026): formula fatigue. "Berlin's best X isn't Y" opened 6 reels in 3 days and "...isn't Berghain" 3:
+        # followers see the same sentence shape again and scroll on. Warn when this hook's template ran 2+ times in the 7 days around it.
+        tpl_ = [(r"(?i)\bbest\b[^.]*\b(isn't|is not|aren't)\b", "Berlin's best X isn't Y"),
+                (r"(?i)(isn't|not) berghain", "...isn't Berghain"), (r"(?i)^tourists pay", "Tourists pay X. Locals pay Y"),
+                (r"(?i)^this berlin (club|party)", "This Berlin club/party..."), (r"(?i)^never\b", "Never...")]
+        for rx_, lab_ in tpl_:
+            if not re.search(rx_, say0): continue
+            same_ = []
+            for p_ in glob.glob(os.path.join(os.path.dirname(base_), "*", "story.json")):
+                n_ = os.path.basename(os.path.dirname(p_))
+                if n_ == me_: continue
+                try: dd = datetime.date.fromisoformat(n_[:10])
+                except ValueError: continue
+                if abs((d0_ - dd).days) > 7: continue
+                try: h_ = json.load(open(p_))["scenes"][0].get("say", "")
+                except Exception: continue
+                if re.search(rx_, h_): same_.append(n_)
+            if len(same_) >= 2:
+                Wn.append(f"hook formula '{lab_}' already opens {len(same_)} reels within 7 days ({', '.join(sorted(same_)[:3])}): "
+                          "vary the sentence shape (a number, a 'never', an odd fact) so followers don't scroll past a pattern")
     except (ValueError, OSError): pass
     # round 34: cover variety. The last 14 hooks were all shock/euro + shake in the same corner: on the grid every cover looks alike
     try:

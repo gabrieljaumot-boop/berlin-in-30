@@ -18,9 +18,15 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
    **Nightlife is the new #1 (21 Dec, rounds 399-418)**: NYE club reels broke out 4 of 5: 82-hour party 11,211 views + 384 shares
    (3.4% sends, the record by far), free re-entry 4,469 (83 shares), Tresor 2,018, Renate 1,304; followers +77 that day (the best day ever).
    Formula: ONE named club + hours / door / re-entry facts + "who are you taking?". Ravers send to their crew: sends beat saves 4:1.
-   **Stack topics, not angles**: 3 NYE reels on 20 Dec all broke out, but the second "60 hours" reel in a row (Kater after Renate,
-   21 Dec) got 349. Same topic on one day is fine; the same angle/number twice is not. `ideas` scores club hooks at 80%; the season
-   word in a club hook costs little (the party IS the season), elsewhere the season-first warning stays.
+   **Stacking is fine**: 3 NYE reels on 20 Dec all broke out, and Kater (2nd "60 hours" reel in a row, 349 views after 11 h) reached
+   1,369 by 25 Dec. Judge a reel after 24 h, never after a few hours. `ideas` scores club hooks at 80%; the season word in a club hook
+   costs little (the party IS the season), elsewhere the season-first warning stays.
+   **Rounds 419-438 (25 Dec, 24 reels 19-24 Dec)**: nightlife 6 of 7 broke out (Berghain tickets 5,731 views, 66.9% hold, 18 s watch =
+   best watch ever; 82 h party now 14,823 / 542 shares, re-entry 6,597); food 4 of 4 on 21-23 Dec (döner 2,833, 58 shares);
+   culture/history/TV 0 of 3 (Boxing Day 194, Wall 1963 269, Cinderella 145). **24 December is a dead day**: all 5 reels flopped
+   (145-269 views, even 58% hold): Germany is with family. Don't spend good reels on 24 Dec evening or 31 Dec evening; post the NYE
+   reels by 30 Dec. Followers 167 → 317 in 5 days (19-24 Dec). **Formula fatigue**: "Berlin's best X isn't Y" opened 6 reels in
+   3 days and "...isn't Berghain" 3: the QA now warns when a hook template ran 2+ times within 7 days. Vary the sentence shape.
 2. **Hook**: a statement, never a question or a count; the named thing (place, dish, object) in sentence 1; the season not in sentence 1;
    a twist ("isn't", "same", "still", "zero"). Run `python -m ber30.hooks "..."` on 3 drafts, keep the best (aim >= 61).
 3. **Hook picture**: the named thing, recognisable in one second, and BRIGHT (dark covers held ~45% vs ~59%; the build lifts dark
