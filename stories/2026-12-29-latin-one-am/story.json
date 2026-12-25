@@ -67,7 +67,7 @@
    "pose": "surprised",
    "emotion": "party",
    "move": "dance",
-   "photo": "File:Fuego Dance Crew at California Dance Festival 2025 03.jpg",
+   "photo": "File:Cookies Nightclub Berlin Dancing.jpg",
    "jump": true,
    "cut": {
     "photo": "File:Friedrichshain by night, Berlin, July 10th, 2025 - 10 RAW Gelände Nightclub.jpg"
@@ -91,7 +91,7 @@
    "pose": "celebrate",
    "emotion": "happy",
    "move": "bounce",
-   "photo": "File:RAW Berlin Entrance at night.jpg"
+   "photo": "File:RAW Berlin Tor1.jpg"
   },
   {
    "say": "Floor one: reggaeton. Floor two: cumbia.",
@@ -111,7 +111,7 @@
    "pose": "point_up",
    "emotion": "cool",
    "move": "dance",
-   "photo": "File:Dancing girl (200547299).jpg"
+   "photo": "File:Baile de cumbia en Fiestas de independencia de Colombia, Mompox, Bolivar.jpg"
   },
   {
    "say": "At the bar: pisco and Fernet, like in Santiago or Buenos Aires.",
@@ -127,8 +127,7 @@
    "pose": "explain",
    "emotion": "yum",
    "move": "hop",
-   "photo": "File:Pisco Sour Cocktail.jpg",
-   "photo_b": "File:Pisco Sour 2.jpg"
+   "photo": "File:Pisco Sour Cocktail.jpg"
   },
   {
    "say": "Tickets start at around twenty-one euros.",
@@ -142,7 +141,7 @@
    "pose": "explain",
    "emotion": "euro",
    "move": "slide",
-   "photo": "File:RAW Berlin Tor1.jpg"
+   "photo": "File:Pisco Sour 2.jpg"
   },
   {
    "say": "And if you want techno later? You're on RAW, with clubs right next door.",
@@ -171,7 +170,7 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Fuego Dance Crew at California Dance Festival 2025 03.jpg"
+   "photo": "File:Cookies Nightclub Berlin Dancing.jpg"
   }
  ]
 }

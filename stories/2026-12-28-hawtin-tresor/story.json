@@ -100,7 +100,8 @@
    "pose": "celebrate",
    "emotion": "party",
    "move": "bounce",
-   "photo": "File:Richie Hawtin @ Fabric.JPG"
+   "photo": "File:Richie Hawtin Ikarus2018.jpg",
+   "focus": 0.25
   },
   {
    "say": "You may know him as Plastikman. He grew up across the river from Detroit.",
@@ -159,7 +160,7 @@
    "pose": "celebrate",
    "emotion": "happy",
    "move": "dance",
-   "photo": "File:The Spoiled, Tresor, Berlin, 2026.jpg"
+   "photo": "File:Tresor Nightclub Berlin DJ 10.jpg"
   },
   {
    "say": "Work the next day, or Hawtin? Follow for Berlin club secrets!",

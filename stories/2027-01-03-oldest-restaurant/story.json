@@ -75,8 +75,9 @@
    "photo": "File:Mitte Waisenstraße Zur letzten Instanz.jpg",
    "jump": true,
    "cut": {
-    "photo": "File:Königsberger Klopse (4109471923).jpg"
-   }
+    "photo": "File:2022-11-13 Königsberger Klopse Restaurant Dicke Paula Berlin anagoria.jpg"
+   },
+   "focus": 0.85
   },
   {
    "say": "It's Zur letzten Instanz, in Mitte. The first pub here opened in sixteen twenty-one.",
@@ -110,7 +111,7 @@
    "pose": "explain",
    "emotion": "yum",
    "move": "hop",
-   "photo": "File:2022-11-13 Königsberger Klopse Restaurant Dicke Paula Berlin anagoria.jpg"
+   "photo": "File:Königsberger Klopse (4109471923).jpg"
   },
   {
    "say": "Charlie Chaplin ate here. Jack Nicholson too.",
@@ -169,7 +170,8 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Mitte Waisenstraße Zur letzten Instanz.jpg"
+   "photo": "File:Mitte Waisenstraße Zur letzten Instanz.jpg",
+   "focus": 0.85
   }
  ]
 }
