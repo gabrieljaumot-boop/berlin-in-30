@@ -72,7 +72,7 @@
    "emotion": "dizzy",
    "move": "shake",
    "jump": true,
-   "photo": "File:Club Tigerheat Near the Dance Floor.jpg",
+   "photo": "File:DFC 5183 Hands-on mixing a DJ tweaks levels and cues glowing controls on a Pioneer DJ mixer under red club lights.jpg",
    "cut": {
     "photo": "File:Moritzplatz - panoramio.jpg"
    }
@@ -110,7 +110,7 @@
    "pose": "celebrate",
    "emotion": "shock",
    "move": "bounce",
-   "photo": "File:DFC 5183 Hands-on mixing a DJ tweaks levels and cues glowing controls on a Pioneer DJ mixer under red club lights.jpg"
+   "photo": "File:Elektro-Party im Potsdamer Nuthe-Park (2025).jpg"
   },
   {
    "say": "Not a night person? A second line-up takes over on Sunday, at eight am.",
@@ -125,8 +125,7 @@
    "emotion": "smug",
    "move": "peek",
    "hat": "headphones",
-   "photo": "File:Berlin-Kreuzberg Lobeckstraße.jpg",
-   "photo_b": "File:Elektro-Party im Potsdamer Nuthe-Park (2025).jpg"
+   "photo": "File:Berlin-Kreuzberg Lobeckstraße.jpg"
   },
   {
    "say": "The place is an old tap factory, from the eighteen nineties.",
@@ -173,7 +172,7 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "dance",
-   "photo": "File:Club Tigerheat Near the Dance Floor.jpg"
+   "photo": "File:DFC 5183 Hands-on mixing a DJ tweaks levels and cues glowing controls on a Pioneer DJ mixer under red club lights.jpg"
   }
  ]
 }
