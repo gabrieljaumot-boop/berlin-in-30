@@ -70,11 +70,11 @@
     ],
     "hot": [
      "€18",
-     "ALONE"
+     "ONE"
     ],
     "lines2": [
      "NOT FOR",
-     "ALONE"
+     "ONE"
     ],
     "flag_icon": "flag_tr",
     "flags": [
@@ -135,7 +135,7 @@
    "say": "Balkaymak, in Kreuzberg, serves it with warm simit. Plates from about twelve euros.",
    "visual": {
     "type": "versus",
-    "kicker": "BREAKFAST FOR ONE",
+    "kicker": "PER PERSON",
     "left": {
      "label": "SPREAD",
      "value": "€18"
