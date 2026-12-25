@@ -1,0 +1,166 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "rooftop-vs-hill",
+ "topic": "plans",
+ "series": "TOURIST vs LOCAL",
+ "seed": 2912,
+ "outfit": "puffer",
+ "send_to": "the friends who don't want to pay for New Year's Eve",
+ "german": [
+  "Klunkerkranich",
+  "Drachenberg",
+  "Teufelsberg",
+  "Oberbaumbrücke",
+  "Spree"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE BRIDGE",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Klunkerkranich: from €45 plus fees, presale only, entry 19:00-21:00, party until about 07:00 with DJs on several floors. Drachenberg and the Oberbaumbrücke are public places, no ticket. Come early, dress warm, take your rubbish home. Rooftop or hill?",
+ "story_poll": {
+  "q": "Midnight on 31 December:",
+  "a": "Rooftop €45",
+  "b": "Hill €0"
+ },
+ "caption": {
+  "text": "Berlin fireworks: €45 on this rooftop, or €0 on this hill 🎆⛰️\nWhere to watch the New Year's Eve fireworks in Berlin for free 👀\n\n🏙️ ROOFTOP: Klunkerkranich @klunkerkranich, Neukölln, from €45 plus fees 💶\n🕘 Last entry 21:00, presale only, party until about 07:00\n⛰️ HILL: Drachenberg, next to Teufelsberg, €0 🚆 S Heerstraße\n🌉 No climbing: Oberbaumbrücke, €0 🚇 Warschauer Straße\n🧣 No bar on the hill: bring tea, a blanket and a torch 🔦\n🗑️ Take your rubbish home\n\n👯 Who are you watching with?\n\n🐻 Follow @berlinin30 for free Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "Silvester",
+   "BerlinFireworks",
+   "FreeBerlin",
+   "BerlinNYE"
+  ],
+  "alt_text": "Animated Berlin bear in a winter jacket compares New Year's Eve fireworks from the Klunkerkranich rooftop, from 45 euros, with the free Drachenberg hill and the Oberbaumbrücke."
+ },
+ "sources": [
+  {
+   "name": "Klunkerkranich: Skyline Bling (from €45, entry 19-21, no refund)",
+   "url": "https://klunkerkranich.org/events/2026-12-31-skyline-bling-silvester-auf-dem-klunkerkranich-w-baerbel-b2b-lisa-luka-ciao-3lla-b2b-francis-ff-elizen-the-emperor-francesca-carlo-bonanza-silvi-knallt-emel-white-fat-lip-robin-schellenber/"
+  },
+  {
+   "name": "berlin.de: viewpoints for the New Year's Eve fireworks",
+   "url": "https://www.berlin.de/tourismus/insidertipps/berlin-abenteuer/7195471-3972743-aussichtspunkte-fuer-das-silvesterfeuerw.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This rooftop charges forty-five euros for the fireworks. This hill charges zero.",
+   "show": "This rooftop charges €45 for the fireworks. This hill charges €0.",
+   "visual": {
+    "type": "hook",
+    "sticker": "NEW YEAR'S EVE",
+    "lines": [
+     "ROOFTOP:",
+     "€45"
+    ],
+    "lines2": [
+     "HILL:",
+     "€0"
+    ],
+    "hot": [
+     "€45",
+     "€0"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "Rooftop: Klunkerkranich, from forty-five euros. Hill: Drachenberg, zero.",
+   "show": "Rooftop: Klunkerkranich, from €45. Hill: Drachenberg, €0.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "Rooftop",
+     "place": "Klunkerkranich",
+     "price": "€45"
+    },
+    "bottom": {
+     "label": "Hill",
+     "place": "Drachenberg",
+     "price": "€0"
+    }
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "slide"
+  },
+  {
+   "say": "The hill is right next to Teufelsberg. You can see far across the city.",
+   "show": "The hill is right next to Teufelsberg. You can see far across the city.",
+   "visual": {
+    "type": "headline",
+    "kicker": "DRACHENBERG",
+    "title": "THE WHOLE CITY",
+    "sub": "Next to Teufelsberg"
+   },
+   "pose": "point_up",
+   "emotion": "star",
+   "move": "bounce"
+  },
+  {
+   "say": "But there's no bar up there. Bring tea, a blanket and a torch.",
+   "show": "But there's no bar up there. Bring tea, a blanket and a torch.",
+   "visual": {
+    "type": "list",
+    "kicker": "PACK THIS",
+    "items": [
+     "Tea",
+     "A blanket",
+     "A torch"
+    ]
+   },
+   "pose": "worried",
+   "emotion": "cold",
+   "move": "peek",
+   "hat": "beanie"
+  },
+  {
+   "say": "Don't want to climb? On the Oberbaumbrücke, the fireworks reflect in the Spree.",
+   "show": "Don't want to climb? On the Oberbaumbrücke, the fireworks reflect in the Spree.",
+   "visual": {
+    "type": "headline",
+    "kicker": "NO CLIMBING",
+    "title": "OBERBAUMBRÜCKE",
+    "sub": "Fireworks on the water"
+   },
+   "pose": "explain",
+   "emotion": "aww",
+   "move": "hop"
+  },
+  {
+   "say": "And if you book the rooftop: last entry is at nine pm. After that, no refund.",
+   "show": "And if you book the rooftop: last entry is at 9 pm. After that, no refund.",
+   "visual": {
+    "type": "number",
+    "label": "ROOFTOP: LAST ENTRY",
+    "value": "21:00",
+    "sub": "Late = no refund"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "slide"
+  },
+  {
+   "say": "Rooftop, or hill? Follow for free Berlin!",
+   "show": "Rooftop, or hill? Follow for free Berlin!",
+   "visual": {
+    "type": "cta",
+    "line1": "ROOFTOP, OR",
+    "line2": "HILL?",
+    "verdict": "GO FOR €0",
+    "follow_reason": "FREE BERLIN"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

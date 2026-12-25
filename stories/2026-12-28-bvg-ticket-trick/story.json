@@ -1,0 +1,158 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "bvg-ticket-trick",
+ "topic": "money",
+ "seed": 2811,
+ "outfit": "office",
+ "send_to": "the friend who still buys single tickets",
+ "german": [],
+ "teaser": {
+  "text": "WAIT FOR THE ONE RULE",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "VBB prices from 1 January 2027: four-trip ticket Berlin AB €12.40 → €13.20, monthly AB €81.30 → €84.30, short trip €2.80 → €2.90, single AB stays €4.00. Old tickets that you stamp yourself, and whose price changes, are valid until 30 June 2027. How many are you buying?",
+ "story_poll": {
+  "q": "4-trip ticket stock?",
+  "a": "Buying 5",
+  "b": "I have a pass"
+ },
+ "caption": {
+  "text": "This Berlin BVG ticket gets more expensive on Friday. Buy it now, use it until June 🎟️💶\nBerlin public transport prices 2027: what goes up 🚇\n\n🎟️ 4-trip ticket AB: €12.40 → €13.20 (from 1 January)\n✅ Old ones stay valid until 30 June 2027\n🧮 Buy 5 now = save €4\n🚌 Short trip: €2.80 → €2.90\n📅 Monthly pass AB: €81.30 → €84.30\n😌 Single ticket AB: still €4.00\n☝️ Don't stamp it at home, only when you ride\n\n👯 Who still buys single tickets?\n\n🐻 Follow @berlinin30 for Berlin money tips.",
+  "hashtags": [
+   "Berlin",
+   "BVG",
+   "BerlinTips",
+   "SaveMoney",
+   "LivingInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear explains that the BVG four-trip ticket for zones AB rises from 12.40 to 13.20 euros on 1 January 2027 and that old tickets stay valid until 30 June 2027."
+ },
+ "sources": [
+  {
+   "name": "VBB: new fares from 1 January 2027 (old tickets valid until 30 June 2027)",
+   "url": "https://www.vbb.de/news/neue-fahrpreise-im-vbb-zum-1-januar-2027/"
+  },
+  {
+   "name": "berlin.de: VBB to increase ticket prices from 2027",
+   "url": "https://www.berlin.de/en/news/10659631-5559700-vbb-to-increase-ticket-prices-from-2027-.en.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This BVG ticket gets more expensive on Friday. Buy it now, use it until June.",
+   "show": "This BVG ticket gets more expensive on Friday. Buy it now, use it until June.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN MONEY",
+    "lines": [
+     "THIS TICKET",
+     "GOES UP"
+    ],
+    "lines2": [
+     "BUY IT",
+     "NOW"
+    ],
+    "hot": [
+     "GOES UP",
+     "NOW"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "It's the four-trip ticket, for zones A and B. Twelve forty now, thirteen twenty from 1 January.",
+   "show": "It's the 4-trip ticket, for zones A and B. €12.40 now, €13.20 from 1 January.",
+   "visual": {
+    "type": "versus",
+    "kicker": "4-TRIP TICKET AB",
+    "left": {
+     "label": "NOW",
+     "value": "€12.40"
+    },
+    "right": {
+     "label": "1 JAN",
+     "value": "€13.20"
+    },
+    "change": "+80 CENTS"
+   },
+   "pose": "explain",
+   "emotion": "shock",
+   "move": "slide",
+   "say_tts": "It's the four-trip ticket, for zones A and B. Twelve euros forty now, thirteen euros twenty from the first of January."
+  },
+  {
+   "say": "The good news: old tickets stay valid until 30 June 2027.",
+   "show": "The good news: old tickets stay valid until 30 June 2027.",
+   "visual": {
+    "type": "headline",
+    "kicker": "OLD TICKETS",
+    "title": "VALID UNTIL 30 JUNE",
+    "sub": "2027"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "bounce",
+   "say_tts": "The good news: old tickets stay valid until the thirtieth of June."
+  },
+  {
+   "say": "Buy five of them now, and you save four euros.",
+   "show": "Buy 5 of them now, and you save €4.",
+   "visual": {
+    "type": "number",
+    "label": "BUY FIVE NOW",
+    "value": "SAVE €4",
+    "sub": "5 x 80 cents"
+   },
+   "pose": "point_up",
+   "emotion": "smug",
+   "move": "hop",
+   "prop": "money"
+  },
+  {
+   "say": "The single ticket doesn't change. It stays at four euros.",
+   "show": "The single ticket doesn't change. It stays at €4.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "ticket",
+    "title": "SINGLE TICKET: €4",
+    "pill": "NO CHANGE"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "peek"
+  },
+  {
+   "say": "One rule: don't stamp it at home. Only when you ride.",
+   "show": "One rule: don't stamp it at home. Only when you ride.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ONE RULE",
+    "title": "STAMP IT LATER",
+    "sub": "Only when you ride"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "slide"
+  },
+  {
+   "say": "Stock up, or pay more on Friday? Follow for more money tips!",
+   "show": "Stock up, or pay more on Friday? Follow for more money tips!",
+   "visual": {
+    "type": "cta",
+    "line1": "STOCK UP, OR",
+    "line2": "PAY MORE?",
+    "verdict": "BUY IT NOW",
+    "follow_reason": "MONEY TIPS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

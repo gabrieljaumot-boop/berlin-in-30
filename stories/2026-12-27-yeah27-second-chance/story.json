@@ -1,0 +1,159 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "yeah27-second-chance",
+ "topic": "plans",
+ "series": "FREE BERLIN",
+ "seed": 2711,
+ "outfit": "nye",
+ "send_to": "the group chat that still has no plan for New Year's Eve",
+ "german": [
+  "Brandenburger Tor"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE TICKET TIP",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Yeah 27! at the Brandenburger Tor (Platz des 18. März): more free tickets on Mon 28 December at 10:00, via kulturprojekte.berlin. Entry from 20:00, party from 21:00, Dr. Motte plays until 01:00. Personal ticket + ID. Did you get one in the first round?",
+ "story_poll": {
+  "q": "Alarm for 9:55?",
+  "a": "It's set",
+  "b": "I have a ticket"
+ },
+ "caption": {
+  "text": "Berlin's New Year party at the Brandenburger Tor is free, and new tickets drop tomorrow 🎆🎟️\nFree New Year's Eve party in Berlin: how to get a ticket 🥳\n\n⏰ More free tickets: Mon 28 December, 10:00\n🖥️ Via kulturprojekte.berlin (search: Yeah 27)\n🪪 One ticket per person, with your name. Bring your ID\n🚪 Thu 31 December: doors 20:00, party from 21:00\n🎆 Midnight: fireworks over the gate\n🎧 Gloria Viagra, Karacho Rabaukin, Meg10 and Dr. Motte, until 01:00\n📍 Platz des 18. März 🚆 Brandenburger Tor\n\n👯 Who are you waking up at 10?\n\n🐻 Follow @berlinin30 for free Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "Silvester",
+   "BrandenburgerTor",
+   "FreeBerlin",
+   "BerlinNYE"
+  ],
+  "alt_text": "Animated Berlin bear announces more free tickets for the New Year's Eve party at the Brandenburg Gate on Monday 28 December at 10:00."
+ },
+ "sources": [
+  {
+   "name": "Kulturprojekte Berlin: Yeah 27 (second ticket release, times, programme)",
+   "url": "https://kulturprojekte.berlin/en/projects/yeah-27/"
+  },
+  {
+   "name": "Berlin Events Weekly: ticket in your name, photo ID",
+   "url": "https://www.berlineventsweekly.com/p/berlin-events-guide-dec-26jan-3-new"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "The party at the Brandenburger Tor costs zero euros. New tickets drop tomorrow.",
+   "show": "The party at the Brandenburger Tor costs €0. New tickets drop tomorrow.",
+   "visual": {
+    "type": "hook",
+    "sticker": "FREE BERLIN",
+    "lines": [
+     "THIS PARTY",
+     "COSTS €0"
+    ],
+    "lines2": [
+     "NEW TICKETS",
+     "TOMORROW"
+    ],
+    "hot": [
+     "COSTS €0",
+     "TOMORROW"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "Monday, 28 December, ten am sharp. That's when more free tickets go online.",
+   "show": "Monday, 28 December, 10 am sharp. That's when more free tickets go online.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SECOND CHANCE",
+    "title": "MON 28 DEC, 10:00",
+    "sub": "Free tickets online"
+   },
+   "pose": "explain",
+   "emotion": "shock",
+   "move": "slide"
+  },
+  {
+   "say": "Everybody needs a ticket with their own name. And an ID.",
+   "show": "Everybody needs a ticket with their own name. And an ID.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "ticket",
+    "title": "YOUR NAME ON IT",
+    "pill": "BRING YOUR ID"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "bounce",
+   "prop": "ticket"
+  },
+  {
+   "say": "Doors open at eight pm. The party starts at nine.",
+   "show": "Doors open at 8 pm. The party starts at 9.",
+   "visual": {
+    "type": "versus",
+    "kicker": "31 DECEMBER",
+    "left": {
+     "label": "DOORS",
+     "value": "20:00"
+    },
+    "right": {
+     "label": "PARTY",
+     "value": "21:00"
+    }
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "hop"
+  },
+  {
+   "say": "At midnight, there are fireworks over the gate. Then Dr. Motte plays until one.",
+   "show": "At midnight, there are fireworks over the gate. Then Dr. Motte plays until 1.",
+   "visual": {
+    "type": "headline",
+    "kicker": "MIDNIGHT",
+    "title": "FIREWORKS",
+    "sub": "Then Dr. Motte, until 01:00"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance"
+  },
+  {
+   "say": "Be online at nine fifty-five, and tell your friends to do the same.",
+   "show": "Be online at 9:55, and tell your friends to do the same.",
+   "visual": {
+    "type": "number",
+    "label": "BE ONLINE AT",
+    "value": "9:55",
+    "sub": "Monday morning"
+   },
+   "pose": "point_up",
+   "emotion": "smug",
+   "move": "slide",
+   "prop": "phone"
+  },
+  {
+   "say": "Who are you waking up tomorrow? Follow for free Berlin!",
+   "show": "Who are you waking up tomorrow? Follow for free Berlin!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHO ARE YOU",
+    "line2": "WAKING UP?",
+    "verdict": "SET AN ALARM",
+    "follow_reason": "FREE BERLIN"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

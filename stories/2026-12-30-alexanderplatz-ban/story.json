@@ -1,0 +1,166 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "alexanderplatz-ban",
+ "topic": "rules",
+ "seed": 3011,
+ "outfit": "hiviz",
+ "send_to": "the friend who already bought a bag of rockets",
+ "german": [
+  "Alexanderplatz",
+  "Sonnenallee",
+  "Märkisches Viertel"
+ ],
+ "teaser": {
+  "text": "WAIT FOR WHAT'S ALLOWED",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Police zones, 31 December 18:00 to 1 January 06:00: Alexanderplatz, parts of Sonnenallee / Reuterstraße / Pannierstraße, parts of the Märkisches Viertel. Some districts add their own rules (Friedrichshain-Kreuzberg, Spandau), so check berlin.de before you light anything. Near churches, hospitals and care homes it's always banned. Rockets or sparklers?",
+ "story_poll": {
+  "q": "New Year's Eve:",
+  "a": "Rockets",
+  "b": "Sparklers"
+ },
+ "caption": {
+  "text": "At Berlin's Alexanderplatz, firework rockets are banned tomorrow night, even in your bag 🚫🎆\nBerlin fireworks ban zones on New Year's Eve 2026 🗺️\n\n🕕 Thu 31 December, 18:00 → Fri 1 January, 06:00\n📍 Alexanderplatz (Mitte)\n📍 Part of Sonnenallee, Reuterstraße and Pannierstraße (Neukölln)\n📍 Part of the Märkisches Viertel (Reinickendorf)\n🔪 Knives are banned there too, even pocket knives\n✨ Sparklers are allowed\n🔞 Elsewhere: rockets only 18+, from 18:00 on 31 December\n⚠️ Some districts have extra rules: check berlin.de\n\n👯 Who bought too many rockets?\n\n🐻 Follow @berlinin30 for Berlin tips, every day.",
+  "hashtags": [
+   "Berlin",
+   "Silvester",
+   "Alexanderplatz",
+   "BerlinNYE",
+   "Feuerwerk"
+  ],
+  "alt_text": "Animated Berlin bear in a hi-vis vest explains Berlin's three fireworks ban zones on New Year's Eve: Alexanderplatz, part of Sonnenallee and part of the Märkisches Viertel. Sparklers are allowed."
+ },
+ "sources": [
+  {
+   "name": "Berliner Kurier, 23 December 2026: three zones, sparklers allowed, knives banned",
+   "url": "https://www.berliner-kurier.de/article/silvester-2026-berlin-boellerverbotszonen-maerkisches-viertel-10732007"
+  },
+  {
+   "name": "Berliner Zeitung, 24 December 2026: zones and times",
+   "url": "https://www.berliner-zeitung.de/article/silvester-berlin-drei-boellerverbotszonen-10733271"
+  },
+  {
+   "name": "Berlin Police: fireworks rules (18+, from 18:00)",
+   "url": "https://www.berlin.de/polizei/aufgaben/praevention/artikel.1375537.php"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "At Alexanderplatz, a firework rocket is banned tomorrow night. Even in your bag.",
+   "show": "At Alexanderplatz, a firework rocket is banned tomorrow night. Even in your bag.",
+   "visual": {
+    "type": "hook",
+    "sticker": "NEW YEAR'S EVE",
+    "lines": [
+     "ROCKETS:",
+     "BANNED"
+    ],
+    "lines2": [
+     "EVEN IN",
+     "YOUR BAG"
+    ],
+    "hot": [
+     "BANNED",
+     "YOUR BAG"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "The ban starts on Thursday, 31 December, at six pm. It ends at six in the morning.",
+   "show": "The ban starts on Thursday, 31 December, at 6 pm. It ends at 6 in the morning.",
+   "visual": {
+    "type": "versus",
+    "kicker": "THE BAN",
+    "left": {
+     "label": "FROM",
+     "value": "18:00"
+    },
+    "right": {
+     "label": "UNTIL",
+     "value": "06:00"
+    }
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide"
+  },
+  {
+   "say": "There are three zones: Alexanderplatz, part of Sonnenallee, and part of the Märkisches Viertel.",
+   "show": "There are 3 zones: Alexanderplatz, part of Sonnenallee, and part of the Märkisches Viertel.",
+   "visual": {
+    "type": "list",
+    "kicker": "THREE ZONES",
+    "items": [
+     "Alexanderplatz",
+     "Sonnenallee (part)",
+     "Märkisches Viertel (part)"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "worried",
+   "move": "bounce"
+  },
+  {
+   "say": "Knives are banned there too. Even a small pocket knife.",
+   "show": "Knives are banned there too. Even a small pocket knife.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "NO KNIVES",
+    "pill": "NOT EVEN A POCKET KNIFE"
+   },
+   "pose": "worried",
+   "emotion": "angry",
+   "move": "peek"
+  },
+  {
+   "say": "The good news? Sparklers are fine, even inside the zones.",
+   "show": "The good news? Sparklers are fine, even inside the zones.",
+   "visual": {
+    "type": "headline",
+    "kicker": "GOOD NEWS",
+    "title": "SPARKLERS: YES",
+    "sub": "Even in the zones"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "hop",
+   "prop": "sparkler"
+  },
+  {
+   "say": "Anywhere else, rockets are for over eighteens. And only from six pm.",
+   "show": "Anywhere else, rockets are for over 18s. And only from 6 pm.",
+   "visual": {
+    "type": "number",
+    "label": "ROCKETS",
+    "value": "18+",
+    "sub": "31 December, from 18:00"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "slide"
+  },
+  {
+   "say": "Rocket, or sparkler? Follow for more Berlin tips!",
+   "show": "Rocket, or sparkler? Follow for more Berlin tips!",
+   "visual": {
+    "type": "cta",
+    "line1": "ROCKET, OR",
+    "line2": "SPARKLER?",
+    "verdict": "TAKE A SPARKLER",
+    "follow_reason": "BERLIN TIPS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

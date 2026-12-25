@@ -1,0 +1,160 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "mustard-pfannkuchen",
+ "topic": "wtf",
+ "series": "WTF GERMANY",
+ "seed": 2911,
+ "outfit": "chef",
+ "send_to": "the friend who is hosting New Year's Eve",
+ "german": [
+  "Pfannkuchen",
+  "Bäckerei Siebert",
+  "Prenzlauer Berg"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE BAKERIES",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Bäckerei Siebert, Schönfließer Str. 12: Tue-Fri from 6:00. Big Berliner, Hiddenseer Str. 13: Tue-Sat 11:00-18:00, from €3.80. New Year's Eve hours can be shorter, so order early. Filling one yourself? Use a small spoon of mild mustard. Did you ever get the mustard one?",
+ "story_poll": {
+  "q": "The mustard one is:",
+  "a": "Good luck",
+  "b": "Bad luck"
+ },
+ "caption": {
+  "text": "One of these Berlin doughnuts is full of mustard, and every Berliner knows why 🍩🌭\nGerman New Year's Eve tradition: the mustard Pfannkuchen 🎆\n\n🍩 One Pfannkuchen in the box gets mustard instead of jam\n🍀 Good luck or bad luck? It depends on the family\n🗣️ In Berlin, say Pfannkuchen, never Berliner\n🥇 Bäckerei Siebert, Schönfließer Str. 12, Prenzlauer Berg 📍 since 1906\n🐘 Big Berliner, Hiddenseer Str. 13, Prenzlauer Berg 📍 from €3.80 💶\n🕙 Hours can change on 31 December: buy or order early\n📷 Photos show the pastry, not these exact bakeries\n\n👯 Who gets the mustard one? 😈\n\n🐻 Follow @berlinin30 for German life, explained.",
+  "hashtags": [
+   "Berlin",
+   "Pfannkuchen",
+   "Silvester",
+   "GermanLife",
+   "BerlinFood"
+  ],
+  "alt_text": "Animated Berlin bear in a chef hat explains the German New Year's Eve game: one doughnut, called Pfannkuchen in Berlin, is filled with mustard instead of jam."
+ },
+ "sources": [
+  {
+   "name": "Typisch Berlin: Berliner Pfannkuchen (name, mustard tradition)",
+   "url": "https://typischberlin.de/ratgeber/berliner-pfannkuchen-geschichte"
+  },
+  {
+   "name": "Mit Vergnügen: 11 bakeries for good Pfannkuchen",
+   "url": "https://mitvergnuegen.com/2025/pfannkuchen-berlin-silvester-fasching/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "One of these doughnuts is full of mustard. And every Berliner knows why.",
+   "show": "One of these doughnuts is full of mustard. And every Berliner knows why.",
+   "visual": {
+    "type": "hook",
+    "sticker": "GERMAN LIFE",
+    "lines": [
+     "ONE IS FULL",
+     "OF MUSTARD"
+    ],
+    "lines2": [
+     "BERLINERS",
+     "KNOW WHY"
+    ],
+    "hot": [
+     "OF MUSTARD",
+     "KNOW WHY"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "It's the New Year's Eve game. One Pfannkuchen in the box gets mustard, not jam.",
+   "show": "It's the New Year's Eve game. 1 Pfannkuchen in the box gets mustard, not jam.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE NYE GAME",
+    "title": "1 GETS MUSTARD",
+    "sub": "The others get jam"
+   },
+   "pose": "explain",
+   "emotion": "cheeky",
+   "move": "slide"
+  },
+  {
+   "say": "Whoever bites it has bad luck. Or good luck, it depends on the family.",
+   "show": "Whoever bites it has bad luck. Or good luck, it depends on the family.",
+   "visual": {
+    "type": "versus",
+    "kicker": "THE MUSTARD ONE",
+    "left": {
+     "label": "LUCK?",
+     "value": "GOOD"
+    },
+    "right": {
+     "label": "OR",
+     "value": "BAD"
+    }
+   },
+   "pose": "worried",
+   "emotion": "dizzy",
+   "move": "bounce"
+  },
+  {
+   "say": "And never order a Berliner here. In Berlin, it's called a Pfannkuchen.",
+   "show": "And never order a Berliner here. In Berlin, it's called a Pfannkuchen.",
+   "visual": {
+    "type": "headline",
+    "kicker": "IN BERLIN",
+    "title": "SAY PFANNKUCHEN",
+    "sub": "Not Berliner"
+   },
+   "pose": "point_up",
+   "emotion": "grumpy",
+   "move": "peek"
+  },
+  {
+   "say": "Try Bäckerei Siebert in Prenzlauer Berg, open since 1906.",
+   "show": "Try Bäckerei Siebert in Prenzlauer Berg, open since 1906.",
+   "visual": {
+    "type": "headline",
+    "kicker": "OLD SCHOOL",
+    "title": "BÄCKEREI SIEBERT",
+    "sub": "Since 1906"
+   },
+   "pose": "explain",
+   "emotion": "yum",
+   "move": "hop",
+   "say_tts": "Try Bäckerei Siebert in Prenzlauer Berg, open since nineteen-oh-six."
+  },
+  {
+   "say": "Or go huge, at Big Berliner. Plum jam, from three euros eighty.",
+   "show": "Or go huge, at Big Berliner. Plum jam, from €3.80.",
+   "visual": {
+    "type": "number",
+    "label": "BIG BERLINER",
+    "value": "€3.80",
+    "sub": "Plum, rosehip, apricot"
+   },
+   "pose": "celebrate",
+   "emotion": "euro",
+   "move": "slide"
+  },
+  {
+   "say": "Who gets the mustard one? Follow for more German life!",
+   "show": "Who gets the mustard one? Follow for more German life!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHO GETS THE",
+    "line2": "MUSTARD ONE?",
+    "verdict": "TELL NOBODY",
+    "follow_reason": "GERMAN LIFE"
+   },
+   "pose": "point_down",
+   "emotion": "cheeky",
+   "move": "hop"
+  }
+ ]
+}

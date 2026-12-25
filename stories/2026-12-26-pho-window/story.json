@@ -1,0 +1,151 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "pho-window",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 2613,
+ "outfit": "chef",
+ "send_to": "the friend who fixes every hangover with soup",
+ "german": [
+  "Kantstraße"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE HIDDEN ONE",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Madame Ngo, Kantstr. 30: Mon-Sat 12:00-16:30 and 18:00-22:00, Sun until 21:30. Prices from Top10 Berlin: phở €15 to €24. The 12-hour broth comes from tip Berlin. Viet Phở is in hall 2 of the Dong Xuan Center, closed on Tuesdays. Holiday hours can differ. Where's your favourite phở?",
+ "story_poll": {
+  "q": "Phở team:",
+  "a": "Beef",
+  "b": "Veggie"
+ },
+ "caption": {
+  "text": "This Berlin phở cooks for 12 hours, and you can watch the pot from the street 🍜👀\nBest pho in Berlin: where to go 🇻🇳\n\n🥇 Madame Ngo, Kantstraße 30, Charlottenburg 📍 S Savignyplatz\n🥩 Phở with beef brisket €15, house special €19\n🌱 Veggie phở with tofu and shiitake €17\n🕧 Closed every day from 16:30 to 18:00\n🤫 Hidden one: Viet Phở, hall 2, Dong Xuan Center, Lichtenberg 📍 (closed Tuesdays)\n🎄 Holiday hours can change: call before you go\n📷 Food photos show the dish, not these exact places\n\n👯 Who needs a soup today?\n\n🐻 Follow @berlinin30 for Berlin's best food.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "Pho",
+   "VietnameseFood",
+   "BerlinEats"
+  ],
+  "alt_text": "Animated Berlin bear in a chef hat presents the pho at Madame Ngo on Kantstraße, cooked for 12 hours, from 15 euros, and Viet Pho in the Dong Xuan Center."
+ },
+ "sources": [
+  {
+   "name": "Top10 Berlin: Madame Ngo (prices, hours, pots in the window)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/soup-bars-and-soup-shops/madame-ngo"
+  },
+  {
+   "name": "tip Berlin: Vietnamese restaurants (12-hour broth, 100-litre pot, Viet Pho)",
+   "url": "https://www.tip-berlin.de/essen-trinken/restaurants/vietnamesische-restaurants-berlin/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin phở cooks for twelve hours. You can watch the pot from the street.",
+   "show": "This Berlin phở cooks for 12 hours. You can watch the pot from the street.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FOOD",
+    "lines": [
+     "COOKED FOR",
+     "12 HOURS"
+    ],
+    "lines2": [
+     "WATCH IT",
+     "COOK"
+    ],
+    "hot": [
+     "12 HOURS",
+     "COOK"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "yum",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "It's at Madame Ngo, on Kantstraße. A bowl with beef brisket costs fifteen euros.",
+   "show": "It's at Madame Ngo, on Kantstraße. A bowl with beef brisket costs €15.",
+   "visual": {
+    "type": "number",
+    "label": "MADAME NGO",
+    "value": "€15",
+    "sub": "Phở with beef brisket"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "slide"
+  },
+  {
+   "say": "Very hungry? The house special comes with raw beef, brisket and meatballs.",
+   "show": "Very hungry? The house special comes with raw beef, brisket and meatballs.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE HOUSE SPECIAL",
+    "title": "BEEF, 3 WAYS",
+    "sub": "€19"
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "move": "bounce"
+  },
+  {
+   "say": "No meat? There's a veggie phở, with tofu and shiitake.",
+   "show": "No meat? There's a veggie phở, with tofu and shiitake.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "heart",
+    "title": "VEGGIE PHỞ",
+    "pill": "€17"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "hop"
+  },
+  {
+   "say": "Careful with the time. The kitchen closes from half past four until six.",
+   "show": "Careful with the time. The kitchen closes from half past four until six.",
+   "visual": {
+    "type": "headline",
+    "kicker": "CAREFUL",
+    "title": "CLOSED 16:30-18:00",
+    "sub": "Every day"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "peek"
+  },
+  {
+   "say": "Want a hidden one? Viet Phở, in hall two of the Dong Xuan Center.",
+   "show": "Want a hidden one? Viet Phở, in hall 2 of the Dong Xuan Center.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE HIDDEN ONE",
+    "title": "VIET PHỞ",
+    "sub": "Dong Xuan Center, hall 2"
+   },
+   "pose": "point_up",
+   "emotion": "smug",
+   "move": "slide"
+  },
+  {
+   "say": "Kantstraße, or hall two? Follow for Berlin's best food!",
+   "show": "Kantstraße, or hall 2? Follow for Berlin's best food!",
+   "visual": {
+    "type": "cta",
+    "line1": "KANTSTRASSE,",
+    "line2": "OR HALL 2?",
+    "verdict": "GO HUNGRY",
+    "follow_reason": "BERLIN FOOD"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

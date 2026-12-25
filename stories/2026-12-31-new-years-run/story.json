@@ -1,0 +1,153 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "new-years-run",
+ "topic": "plans",
+ "series": "FREE BERLIN",
+ "seed": 3111,
+ "outfit": "tracksuit",
+ "send_to": "the friend who wants to start running in January",
+ "german": [
+  "Brandenburger Tor",
+  "Unter den Linden",
+  "Berliner Dom"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE PACE",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Berliner Neujahrslauf: Fri 1 January 2027, 12:00, start and finish at the Brandenburger Tor, 4 km, no fee, no registration, no timing. The organiser names the Björn Schulz foundation for donations; another site says UNICEF. Are you running or sleeping?",
+ "story_poll": {
+  "q": "1 January, 12:00:",
+  "a": "Running",
+  "b": "In bed"
+ },
+ "caption": {
+  "text": "Berlin's first run of the year costs €0, and nobody checks your time 🏃‍♀️🎉\nFree things to do in Berlin on New Year's Day ☀️\n\n📅 Fri 1 January, 12:00\n📍 Brandenburger Tor (start and finish)\n🛣️ 4 km: Unter den Linden → Berliner Dom → back\n✅ No fee, no registration, no timing\n🐢 Easy pace: just follow the runners with flags 🚩\n❤️ Donations are welcome\n\n👯 Who are you dragging out of bed?\n\n🐻 Follow @berlinin30 for free Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinRunning",
+   "Neujahrslauf",
+   "FreeBerlin",
+   "NewYearsDay"
+  ],
+  "alt_text": "Animated Berlin bear in a tracksuit announces the free Berlin New Year's run: 4 kilometres from the Brandenburg Gate on 1 January 2027 at noon, without registration."
+ },
+ "sources": [
+  {
+   "name": "Berliner Neujahrslauf: about the event (noon, 4 km, free, no registration)",
+   "url": "https://www.berliner-neujahrslauf.de/en/event/about-the-event"
+  },
+  {
+   "name": "visitBerlin: New Year's run 1 January 2027",
+   "url": "https://www.visitberlin.de/en/event/berlin-new-years-run"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's first run of the year costs zero euros. And nobody checks your time.",
+   "show": "Berlin's first run of the year costs €0. And nobody checks your time.",
+   "visual": {
+    "type": "hook",
+    "sticker": "FREE BERLIN",
+    "lines": [
+     "FIRST RUN",
+     "COSTS €0"
+    ],
+    "lines2": [
+     "NOBODY",
+     "TIMES YOU"
+    ],
+    "hot": [
+     "COSTS €0",
+     "TIMES YOU"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "happy",
+   "move": "hop",
+   "jump": true
+  },
+  {
+   "say": "It's tomorrow: Friday, 1 January, twelve noon, at the Brandenburger Tor.",
+   "show": "It's tomorrow: Friday, 1 January, 12 noon, at the Brandenburger Tor.",
+   "visual": {
+    "type": "headline",
+    "kicker": "NEW YEAR'S RUN",
+    "title": "FRI 1 JAN, 12:00",
+    "sub": "Brandenburger Tor"
+   },
+   "pose": "explain",
+   "emotion": "shock",
+   "move": "slide"
+  },
+  {
+   "say": "Four kilometres. Down Unter den Linden, around the Berliner Dom, and back.",
+   "show": "4 kilometres. Down Unter den Linden, around the Berliner Dom, and back.",
+   "visual": {
+    "type": "number",
+    "label": "THE ROUTE",
+    "value": "4 KM",
+    "sub": "Gate → Dom → Gate"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "bounce"
+  },
+  {
+   "say": "No registration, no fee. You just show up.",
+   "show": "No registration, no fee. You just show up.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "ticket",
+    "title": "JUST SHOW UP",
+    "pill": "NO REGISTRATION"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "hop"
+  },
+  {
+   "say": "And it's slow. Runners with flags set an easy pace for everybody.",
+   "show": "And it's slow. Runners with flags set an easy pace for everybody.",
+   "visual": {
+    "type": "headline",
+    "kicker": "EASY PACE",
+    "title": "SLOW IS FINE",
+    "sub": "Follow the flags"
+   },
+   "pose": "explain",
+   "emotion": "sleepy",
+   "move": "peek"
+  },
+  {
+   "say": "If you like, you can donate. The money goes to the Björn Schulz foundation.",
+   "show": "If you like, you can donate. The money goes to the Björn Schulz foundation.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "heart",
+    "title": "DONATE IF YOU LIKE",
+    "pill": "BJÖRN SCHULZ FOUNDATION"
+   },
+   "pose": "explain",
+   "emotion": "heart",
+   "move": "slide"
+  },
+  {
+   "say": "Run, or stay in bed? Follow for free Berlin!",
+   "show": "Run, or stay in bed? Follow for free Berlin!",
+   "visual": {
+    "type": "cta",
+    "line1": "RUN, OR",
+    "line2": "STAY IN BED?",
+    "verdict": "GO FOR €0",
+    "follow_reason": "FREE BERLIN"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

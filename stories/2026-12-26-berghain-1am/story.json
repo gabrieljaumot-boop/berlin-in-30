@@ -1,0 +1,163 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "berghain-1am",
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 2612,
+ "outfit": "nye",
+ "send_to": "the friend who wants to try Berghain this New Year",
+ "german": [
+  "Silvester",
+  "Klubnacht"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE QUEUE TRICK",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Berghain's programme: Silvester Klubnacht from Fri 1 Jan 01:00, then Erste Klubnacht from Sat 2 Jan 23:59, until Monday morning. No New Year price is published: €25-30 is what guides report for a normal Klubnacht. The daytime tip comes from guides about normal weekends. The door can always say no. Would you queue?",
+ "story_poll": {
+  "q": "Berghain on New Year?",
+  "a": "At 1 am",
+  "b": "After breakfast"
+ },
+ "caption": {
+  "text": "Berghain in Berlin skips midnight this New Year: doors open at 1 am 🖤⏰\nBerghain New Year's Eve 2026/27: times, tickets and queue 🪩\n\n🕐 Silvester Klubnacht: Fri 1 January, from 01:00\n🌀 It runs into the next Klubnacht, until Monday morning\n🎧 Luke Slater, Rødhåd, Radio Slave, Kittin & The Hacker and many more, on 4 floors\n🚫 No presale: you pay at the door\n💶 A normal Klubnacht is about €25-30. No New Year price is published. Bring cash\n☀️ Tip: guides say daytime queues are shorter\n🚪 The bouncer can always say no\n📍 Am Wriezener Bahnhof, Friedrichshain 🚆 Ostbahnhof\n\n👯 Who are you queuing with?\n\n🐻 Follow @berlinin30 for the Berlin secrets locals don't tell you.",
+  "hashtags": [
+   "Berlin",
+   "Berghain",
+   "BerlinTechno",
+   "Silvester",
+   "BerlinNightlife"
+  ],
+  "alt_text": "Animated Berlin bear in New Year party clothes explains that Berghain's New Year party opens at 1 am on 1 January 2027 and runs until Monday morning, with no presale."
+ },
+ "sources": [
+  {
+   "name": "Berghain: Silvester Klubnacht (01:00, floors, until Monday morning)",
+   "url": "https://www.berghain.berlin/en/event/80808/"
+  },
+  {
+   "name": "technobeatscloud: no advance tickets for these Klubnächte",
+   "url": "https://technobeatscloud.com/en/magazine/berghain-carteles-silvester-ano-nuevo-22-aniversario"
+  },
+  {
+   "name": "technoairlines: price range, cash, queue times",
+   "url": "https://www.technoairlines.com/blog/how-to-get-into-berghain"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berghain skips midnight this New Year. The doors open at one am.",
+   "show": "Berghain skips midnight this New Year. The doors open at 1 am.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "BERGHAIN",
+     "SKIPS MIDNIGHT"
+    ],
+    "lines2": [
+     "DOORS OPEN",
+     "AT 1 AM"
+    ],
+    "hot": [
+     "SKIPS MIDNIGHT",
+     "AT 1 AM"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "Silvester Klubnacht starts on Friday, 1 January, at one am. Four floors are open.",
+   "show": "Silvester Klubnacht starts on Friday, 1 January, at 1 am. Four floors are open.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SILVESTER KLUBNACHT",
+    "title": "FRI 1 JAN, 01:00",
+    "sub": "Four floors"
+   },
+   "pose": "explain",
+   "emotion": "party",
+   "move": "slide"
+  },
+  {
+   "say": "Then it runs straight into the next party, until Monday morning.",
+   "show": "Then it runs straight into the next party, until Monday morning.",
+   "visual": {
+    "type": "versus",
+    "kicker": "ONE LONG WEEKEND",
+    "left": {
+     "label": "FRI",
+     "value": "01:00"
+    },
+    "right": {
+     "label": "MON",
+     "value": "MORNING"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "dizzy",
+   "move": "bounce"
+  },
+  {
+   "say": "There's no presale for Klubnacht. You pay at the door, so bring cash.",
+   "show": "There's no presale for Klubnacht. You pay at the door, so bring cash.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "euro",
+    "title": "BRING CASH",
+    "pill": "NO PRESALE"
+   },
+   "pose": "worried",
+   "emotion": "think",
+   "move": "peek",
+   "prop": "money"
+  },
+  {
+   "say": "How much? A normal Klubnacht is about twenty-five to thirty euros.",
+   "show": "How much? A normal Klubnacht is about €25 to €30.",
+   "visual": {
+    "type": "number",
+    "label": "NORMAL KLUBNACHT",
+    "value": "€25-30",
+    "sub": "New Year price: not published"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "hop"
+  },
+  {
+   "say": "The trick: don't go at one. In the daytime, the queue is shorter.",
+   "show": "The trick: don't go at 1. In the daytime, the queue is shorter.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE LOCAL TRICK",
+    "title": "GO IN DAYLIGHT",
+    "sub": "Shorter queue"
+   },
+   "pose": "point_up",
+   "emotion": "smug",
+   "move": "slide"
+  },
+  {
+   "say": "One am, or after breakfast? Follow for more Berlin secrets!",
+   "show": "1 am, or after breakfast? Follow for more Berlin secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "1 AM, OR",
+    "line2": "AFTER BREAKFAST?",
+    "verdict": "GO IN DAYLIGHT",
+    "follow_reason": "BERLIN SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

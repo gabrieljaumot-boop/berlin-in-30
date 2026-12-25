@@ -1,0 +1,164 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "roman-pool",
+ "topic": "plans",
+ "series": "TOURIST vs LOCAL",
+ "seed": 1011,
+ "outfit": "lake",
+ "hat": "none",
+ "send_to": "the friend who wants a cheap spa day in January",
+ "german": [
+  "Stadtbad Neukölln"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE SAUNA PRICE",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Stadtbad Neukölln, Ganghoferstr. 3: 90 minutes €6 (reduced €3.70), 150 minutes €7, day ticket €11.50. Sauna: 3 hours €20, plus a €10 deposit in cash. Sat 2 + Sun 3 January 10:00-22:30. Mondays: women only. vabali: €27.50 for 2 hours on weekdays, €29.50 at weekends and holidays (November 2026). Pool or spa?",
+ "story_poll": {
+  "q": "January plan:",
+  "a": "Pool €6",
+  "b": "Spa €29.50"
+ },
+ "caption": {
+  "text": "This Berlin pool looks like a Roman temple, and it costs €6 🏛️🏊\nCheap spa and swimming pool in Berlin: Stadtbad Neukölln 💦\n\n🧖 TOURIST: vabali spa, €29.50 for 2 hours at weekends\n🏊 LOCAL: Stadtbad Neukölln, €6 for 90 minutes (reduced €3.70) 💶\n🏛️ Open since 1914, inspired by ancient Roman baths\n🔥 Sauna: €20 for 3 hours\n🗓️ Closed today. Open Sat 2 + Sun 3 January, 10:00-22:30\n👩 Mondays: women only\n📍 Ganghoferstraße 3 🚇 Rathaus Neukölln\n\n👯 Who are you taking?\n\n🐻 Follow @berlinin30 for local prices, every day.",
+  "hashtags": [
+   "Berlin",
+   "Neukölln",
+   "StadtbadNeukölln",
+   "BerlinTips",
+   "BerlinWinter"
+  ],
+  "alt_text": "Animated Berlin bear in swimwear compares vabali spa, 29.50 euros for two hours, with the historic Stadtbad Neukölln, 6 euros for 90 minutes, a pool from 1914 inspired by Roman baths."
+ },
+ "sources": [
+  {
+   "name": "Berliner Bäder: Stadtbad Neukölln (prices, holiday hours)",
+   "url": "https://www.berlinerbaeder.de/baeder/detail/stadtbad-neukoelln/"
+  },
+  {
+   "name": "Walk of Berlin: sauna guide (vabali prices, checked 22 November 2026)",
+   "url": "https://www.walkofberlin.com/post/berlin-sauna-guide"
+  },
+  {
+   "name": "Berlin Echo: Stadtbad Neukölln (1914, Roman baths)",
+   "url": "https://berlinecho.de/stadtbad-neukoelln/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin pool looks like a Roman temple. It costs six euros.",
+   "show": "This Berlin pool looks like a Roman temple. It costs €6.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN WINTER",
+    "lines": [
+     "A ROMAN",
+     "TEMPLE?"
+    ],
+    "lines2": [
+     "A POOL",
+     "FOR €6"
+    ],
+    "hot": [
+     "TEMPLE?",
+     "FOR €6"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "Tourist: vabali spa, twenty-nine fifty for two hours. Local: Stadtbad Neukölln, six euros for ninety minutes.",
+   "show": "Tourist: vabali spa, €29.50 for 2 hours. Local: Stadtbad Neukölln, €6 for 90 minutes.",
+   "visual": {
+    "type": "split",
+    "top": {
+     "label": "Tourist",
+     "place": "vabali spa, 2 hours",
+     "price": "€29.50"
+    },
+    "bottom": {
+     "label": "Local",
+     "place": "Stadtbad Neukölln, 90 min",
+     "price": "€6"
+    }
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "slide"
+  },
+  {
+   "say": "It opened in 1914, and the idea came from ancient Roman baths.",
+   "show": "It opened in 1914, and the idea came from ancient Roman baths.",
+   "visual": {
+    "type": "headline",
+    "kicker": "OPEN SINCE",
+    "title": "1914",
+    "sub": "Like an ancient bath"
+   },
+   "pose": "point_up",
+   "emotion": "aww",
+   "move": "bounce",
+   "say_tts": "It opened in nineteen fourteen, and the idea came from ancient Roman baths."
+  },
+  {
+   "say": "Today it's closed. It opens again tomorrow, Saturday, 2 January, at ten am.",
+   "show": "Today it's closed. It opens again tomorrow, Saturday, 2 January, at 10 am.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "calendar",
+    "title": "OPEN TOMORROW",
+    "pill": "SAT 2 JAN, 10:00"
+   },
+   "pose": "worried",
+   "emotion": "sleepy",
+   "move": "peek"
+  },
+  {
+   "say": "Want to sweat? The sauna is twenty euros, for three hours.",
+   "show": "Want to sweat? The sauna is €20, for 3 hours.",
+   "visual": {
+    "type": "number",
+    "label": "SAUNA",
+    "value": "€20",
+    "sub": "3 hours"
+   },
+   "pose": "celebrate",
+   "emotion": "dizzy",
+   "move": "hop"
+  },
+  {
+   "say": "And remember: Mondays are for women only.",
+   "show": "And remember: Mondays are for women only.",
+   "visual": {
+    "type": "headline",
+    "kicker": "GOOD TO KNOW",
+    "title": "MONDAY = WOMEN",
+    "sub": "All other days: mixed"
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "slide"
+  },
+  {
+   "say": "Spa, or temple? Follow for local prices!",
+   "show": "Spa, or temple? Follow for local prices!",
+   "visual": {
+    "type": "cta",
+    "line1": "SPA, OR",
+    "line2": "TEMPLE?",
+    "verdict": "GO FOR €6",
+    "follow_reason": "LOCAL PRICES"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

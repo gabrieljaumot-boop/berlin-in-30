@@ -1,0 +1,169 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "money-factory-rave",
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 2812,
+ "outfit": "nye",
+ "send_to": "the friend who only listens to hard techno",
+ "german": [
+  "Münze",
+  "Molkenmarkt"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE DOOR RULE",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "BCCO x 240KMH at MUENZE, Molkenmarkt 2: Wed 30 Dec 22:00-09:00, then Thu 31 Dec 21:00 non-stop to Sat 2 Jan 06:00. Age 20+ on Resident Advisor. Entry is selected at the door, refused = ticket refunded. The mint worked here until 2005, then it moved to Reinickendorf. Would you go?",
+ "story_poll": {
+  "q": "33 hours of hard techno?",
+  "a": "I'm in",
+  "b": "My poor ears"
+ },
+ "caption": {
+  "text": "Berlin's old money factory is now a 33-hour New Year rave 🪙🪩\nTechno in Berlin on New Year's Eve: Münze at Molkenmarkt 🎧\n\n🕘 Thu 31 December, 21:00 → Sat 2 January, 06:00\n🔊 BCCO x 240KMH: hard and fast techno, 2 halls\n🌙 Warm-up: Wed 30 December, 22:00-09:00\n🪙 East German marks, D-Marks and euros were made here, until 2005\n🔞 20+, bring your ID 🪪\n🎟️ Tickets on Resident Advisor. The door still decides: refused = refund 💶\n📍 Molkenmarkt 2, Mitte 🚇 Klosterstraße\n📷 Party photos: other events\n\n👯 Who are you taking?\n\n🐻 Follow @berlinin30 for more Berlin nights.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "HardTechno",
+   "Silvester",
+   "BerlinNightlife"
+  ],
+  "alt_text": "Animated Berlin bear in New Year party clothes presents a 33-hour techno party at Münze, Berlin's former state mint at Molkenmarkt, from 31 December 21:00 to 2 January 06:00."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: BCCO x 240KMH at MUENZE (times, 20+, door rules)",
+   "url": "https://ra.co/events/2393223"
+  },
+  {
+   "name": "Groove: Berlin club marathons 2026/27",
+   "url": "https://groove.de/2026/11/26/berliner-club-marathons-zum-jahreswechsel-2026-27-die-line-ups-im-ueberblick/"
+  },
+  {
+   "name": "Alte Münze: history (GDR coins, D-Mark, euro 2002-2005)",
+   "url": "https://alte-muenze-neu-gepraegt.de/geschichte-des-ortes/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's old money factory is now a rave. For thirty-three hours.",
+   "show": "Berlin's old money factory is now a rave. For 33 hours.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "OLD MONEY",
+     "FACTORY"
+    ],
+    "lines2": [
+     "33-HOUR",
+     "RAVE"
+    ],
+    "hot": [
+     "FACTORY",
+     "RAVE"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "It's Münze, at Molkenmarkt. It starts on Thursday, 31 December, nine pm, and ends on Saturday, six am.",
+   "show": "It's Münze, at Molkenmarkt. It starts on Thursday, 31 December, 9 pm, and ends on Saturday, 6 am.",
+   "visual": {
+    "type": "versus",
+    "kicker": "MÜNZE",
+    "left": {
+     "label": "THU",
+     "value": "21:00"
+    },
+    "right": {
+     "label": "SAT",
+     "value": "06:00"
+    }
+   },
+   "pose": "explain",
+   "emotion": "party",
+   "move": "slide"
+  },
+  {
+   "say": "They made East German coins here. Then D-Marks. Then euros, until 2005.",
+   "show": "They made East German coins here. Then D-Marks. Then euros, until 2005.",
+   "visual": {
+    "type": "list",
+    "kicker": "MADE HERE",
+    "items": [
+     "East German marks",
+     "D-Marks",
+     "Euros"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "euro",
+   "move": "bounce",
+   "say_tts": "They made East German coins here. Then D-Marks. Then euros, until two thousand and five.",
+   "prop": "money"
+  },
+  {
+   "say": "Now it's BCCO and 240 KMH: hard, fast techno, in two halls.",
+   "show": "Now it's BCCO and 240 KMH: hard, fast techno, in two halls.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BCCO x 240KMH",
+    "title": "HARD + FAST",
+    "sub": "Two halls"
+   },
+   "pose": "celebrate",
+   "emotion": "dizzy",
+   "move": "dance",
+   "say_tts": "Now it's B C C O and two-forty K M H: hard, fast techno, in two halls."
+  },
+  {
+   "say": "Careful: the door can still say no. Then you get your money back.",
+   "show": "Careful: the door can still say no. Then you get your money back.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "ticket",
+    "title": "DOOR SAYS NO?",
+    "pill": "MONEY BACK"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "peek",
+   "prop": "ticket"
+  },
+  {
+   "say": "And you have to be twenty or older.",
+   "show": "And you have to be 20 or older.",
+   "visual": {
+    "type": "number",
+    "label": "MINIMUM AGE",
+    "value": "20+",
+    "sub": "Bring your ID"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "hop"
+  },
+  {
+   "say": "Would you dance in a money factory? Follow for more Berlin nights!",
+   "show": "Would you dance in a money factory? Follow for more Berlin nights!",
+   "visual": {
+    "type": "cta",
+    "line1": "DANCE IN A",
+    "line2": "MONEY FACTORY?",
+    "verdict": "WORTH A TRY",
+    "follow_reason": "BERLIN NIGHTS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "dance"
+  }
+ ]
+}

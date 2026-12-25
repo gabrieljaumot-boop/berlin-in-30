@@ -1,0 +1,153 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "eat-the-plate",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 2611,
+ "outfit": "chef",
+ "send_to": "the friend you share every dish with",
+ "german": [
+  "Schöneberg",
+  "Kreuzberg"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE COFFEE",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Bejte Ethiopia has served Ethiopian food since May 2000: Zietenstr. 8, Mon-Fri from 16:00, Sat-Sun from 14:00. Tzom is Eritrean: Dieffenbachstr. 69, closed on Mondays. Prices come from Top10 Berlin and can differ. Holiday hours too: call first. Have you tried injera?",
+ "story_poll": {
+  "q": "Dinner with your hands?",
+  "a": "Always",
+  "b": "Fork, please"
+ },
+ "caption": {
+  "text": "In this Berlin restaurant you eat the plate, and your hands are the fork 🫓🤲\nBest Ethiopian and Eritrean food in Berlin 🍛\n\n🫓 The plate is injera, a soft and sour flatbread. The stew goes on top\n🇪🇹 Bejte Ethiopia, Zietenstr. 8, Schöneberg 📍 U Nollendorfplatz\n💶 Mains about €12, mixed platter for two about €32\n☕ Traditional coffee ceremony every evening\n🇪🇷 Tzom, Dieffenbachstr. 69, Kreuzberg 📍 Eritrean, about €10-20, closed Mondays\n🌱 Both have plenty of vegetarian dishes\n🎄 Holiday hours can change: call before you go\n📷 Photos show the dishes, not these exact places\n\n👯 Who are you sharing a plate with?\n\n🐻 Follow @berlinin30 for Berlin's best food.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "EthiopianFood",
+   "Injera",
+   "BerlinEats"
+  ],
+  "alt_text": "Animated Berlin bear in a chef hat explains injera, the flatbread that is both plate and cutlery, at Bejte Ethiopia in Schöneberg and Tzom in Kreuzberg."
+ },
+ "sources": [
+  {
+   "name": "Top10 Berlin: Bejte Ethiopia (prices, coffee ceremony, hours)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/restaurants-with-african-cuisine/bejte-ethiopia"
+  },
+  {
+   "name": "Top10 Berlin: Tzom",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/restaurants-with-african-cuisine/tzom-eritrean"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "In this Berlin restaurant, you eat the plate. And your hands are the fork.",
+   "show": "In this Berlin restaurant, you eat the plate. And your hands are the fork.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FOOD",
+    "lines": [
+     "YOU EAT",
+     "THE PLATE"
+    ],
+    "lines2": [
+     "HANDS =",
+     "FORK"
+    ],
+    "hot": [
+     "THE PLATE",
+     "FORK"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "The plate is injera, a soft, sour flatbread. At Bejte Ethiopia, in Schöneberg, mains cost about twelve euros.",
+   "show": "The plate is injera, a soft, sour flatbread. At Bejte Ethiopia, in Schöneberg, mains cost about €12.",
+   "visual": {
+    "type": "number",
+    "label": "BEJTE ETHIOPIA",
+    "value": "≈ €12",
+    "sub": "A main course"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "slide"
+  },
+  {
+   "say": "You tear off a piece, and pick up the stew with it.",
+   "show": "You tear off a piece, and pick up the stew with it.",
+   "visual": {
+    "type": "headline",
+    "kicker": "HOW TO EAT IT",
+    "title": "TEAR + SCOOP",
+    "sub": "No cutlery"
+   },
+   "pose": "point_up",
+   "emotion": "yum",
+   "move": "bounce"
+  },
+  {
+   "say": "Bring a friend. The mixed platter for two is about thirty-two euros.",
+   "show": "Bring a friend. The mixed platter for two is about €32.",
+   "visual": {
+    "type": "number",
+    "label": "PLATTER FOR TWO",
+    "value": "≈ €32",
+    "sub": "One plate, four hands"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "hop"
+  },
+  {
+   "say": "Then stay for the coffee ceremony. They do it every evening.",
+   "show": "Then stay for the coffee ceremony. They do it every evening.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "drop",
+    "title": "COFFEE CEREMONY",
+    "pill": "EVERY EVENING"
+   },
+   "pose": "explain",
+   "emotion": "aww",
+   "move": "peek",
+   "prop": "coffee"
+  },
+  {
+   "say": "In Kreuzberg, try Tzom. It's Eritrean, and the owners come from Asmara.",
+   "show": "In Kreuzberg, try Tzom. It's Eritrean, and the owners come from Asmara.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ALSO TRY",
+    "title": "TZOM",
+    "sub": "Eritrean, in Kreuzberg"
+   },
+   "pose": "point_up",
+   "emotion": "cheeky",
+   "move": "slide"
+  },
+  {
+   "say": "Fork, or fingers? Follow for Berlin's best food!",
+   "show": "Fork, or fingers? Follow for Berlin's best food!",
+   "visual": {
+    "type": "cta",
+    "line1": "FORK, OR",
+    "line2": "FINGERS?",
+    "verdict": "USE YOUR HANDS",
+    "follow_reason": "BERLIN FOOD"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

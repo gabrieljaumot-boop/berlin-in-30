@@ -1,0 +1,157 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "michelin-brunch",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 2712,
+ "outfit": "fancy",
+ "send_to": "the friend whose birthday you still have to plan",
+ "german": [
+  "Schöneberg"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE TRICK",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Bonvivant, Goltzstr. 32: one Michelin star in the 2026 guide, fully plant-based. Brunch Fri-Sun 9:00-15:00, small plates €7 to €17 (Top10 Berlin). €€€€ is the guide's price class for the restaurant. We couldn't confirm holiday hours, so book first. Who would you take?",
+ "story_poll": {
+  "q": "Michelin star for you?",
+  "a": "Brunch €7+",
+  "b": "Dinner €€€€"
+ },
+ "caption": {
+  "text": "This Berlin brunch has a Michelin star, and small plates start at €7 ⭐🥐\nCheap Michelin star restaurant in Berlin: go for brunch 🍽️\n\n⭐ Bonvivant, Goltzstraße 32, Schöneberg 📍\n🌱 One Michelin star (2026 guide), 100% plant-based\n🍞 House-baked sourdough €7\n🍄 Crispy mushroom toast €17\n🗓️ Brunch: Fri to Sun, 9:00-15:00\n💶 The guide's price class for the restaurant: €€€€\n📞 Book first, and check the holiday hours\n📷 Food photos show similar dishes, not theirs\n\n👯 Who are you taking to brunch?\n\n🐻 Follow @berlinin30 for Berlin's best food.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "BerlinBrunch",
+   "MichelinStar",
+   "VeganBerlin"
+  ],
+  "alt_text": "Animated Berlin bear in a tuxedo presents the brunch at Bonvivant in Schöneberg, a vegan restaurant with one Michelin star, with small plates from 7 to 17 euros."
+ },
+ "sources": [
+  {
+   "name": "Michelin Guide: Bonvivant (one star, €€€€, address)",
+   "url": "https://guide.michelin.com/us/en/berlin-region/berlin/restaurant/bonvivant-1197308"
+  },
+  {
+   "name": "Top10 Berlin: brunch at Bonvivant (€7-17, hours)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/special-brunch-2227/brunch-at-bonvivant"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin brunch has a Michelin star. Small plates start at seven euros.",
+   "show": "This Berlin brunch has a Michelin star. Small plates start at €7.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FOOD",
+    "lines": [
+     "MICHELIN",
+     "STAR BRUNCH"
+    ],
+    "lines2": [
+     "PLATES",
+     "FROM €7"
+    ],
+    "hot": [
+     "STAR BRUNCH",
+     "FROM €7"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "It's Bonvivant, in Schöneberg. One star, and the whole kitchen is vegan.",
+   "show": "It's Bonvivant, in Schöneberg. 1 star, and the whole kitchen is vegan.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BONVIVANT",
+    "title": "1 STAR, 100% VEGAN",
+    "sub": "Goltzstraße, Schöneberg"
+   },
+   "pose": "explain",
+   "emotion": "shock",
+   "move": "slide"
+  },
+  {
+   "say": "Seven euros is the house-baked bread. The mushroom toast is seventeen.",
+   "show": "€7 is the house-baked bread. The mushroom toast is €17.",
+   "visual": {
+    "type": "versus",
+    "kicker": "SMALL PLATES",
+    "left": {
+     "label": "BREAD",
+     "value": "€7"
+    },
+    "right": {
+     "label": "TOAST",
+     "value": "€17"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "yum",
+   "move": "bounce"
+  },
+  {
+   "say": "For dinner, the Michelin guide gives it four euro signs. That's the top price class.",
+   "show": "For dinner, the Michelin guide gives it €€€€. That's the top price class.",
+   "visual": {
+    "type": "number",
+    "label": "PRICE CLASS",
+    "value": "€€€€",
+    "sub": "Michelin Guide"
+   },
+   "pose": "worried",
+   "emotion": "euro",
+   "move": "hop"
+  },
+  {
+   "say": "Brunch is only from Friday to Sunday, nine am to three pm.",
+   "show": "Brunch is only from Friday to Sunday, 9 am to 3 pm.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "calendar",
+    "title": "FRI TO SUN",
+    "pill": "09:00-15:00"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "peek"
+  },
+  {
+   "say": "Order two or three plates, and share them. That's the idea.",
+   "show": "Order 2 or 3 plates, and share them. That's the idea.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE TRICK",
+    "title": "SHARE THEM",
+    "sub": "2-3 plates each table"
+   },
+   "pose": "point_up",
+   "emotion": "smug",
+   "move": "slide"
+  },
+  {
+   "say": "Dinner, or brunch? Follow for Berlin's best food!",
+   "show": "Dinner, or brunch? Follow for Berlin's best food!",
+   "visual": {
+    "type": "cta",
+    "line1": "DINNER, OR",
+    "line2": "BRUNCH?",
+    "verdict": "GO FOR BRUNCH",
+    "follow_reason": "BERLIN FOOD"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}
