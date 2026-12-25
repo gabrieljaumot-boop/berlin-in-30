@@ -1,0 +1,184 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "party-train",
+ "topic": "transport",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 2911,
+ "outfit": "nye",
+ "send_to": "the friend who loves trains more than clubs",
+ "german": [
+  "Silvesterzug",
+  "Friedrichstraße",
+  "Hauptbahnhof",
+  "Ostbahnhof",
+  "Pfannkuchen"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE TOILET BREAK",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Silvesterzug by the association Historische S-Bahn: Thu 31 December, about 21:05 from Ostbahnhof, platform 10, back about 00:55. Adults €89 (3rd class) or €109 (2nd class), children 3 to 13 €39. Advance sale only, through Reservix: check there if seats are left. Would you ride it?",
+ "story_poll": {
+  "q": "Midnight on a train?",
+  "a": "Yes please",
+  "b": "No toilet, no me"
+ },
+ "caption": {
+  "text": "This Berlin S-Bahn is a party: drinks on board, but zero toilets 🚆🥂\nNew Year's Eve in Berlin on a historic train: the Silvesterzug 🎆\n\n📅 Thu 31 December, about 21:05 → 00:55\n📍 Ostbahnhof, platform 10 🚉\n🎇 Around midnight: on the Stadtbahn between Friedrichstraße and Hauptbahnhof\n🎟️ €89 in 3rd class, €109 in 2nd class, children 3-13 €39 💶\n🍾 Welcome drink + midnight drink, cold buffet and a Pfannkuchen 🍩\n🚽 No toilets on board: there is a break at Ostbahnhof\n💻 Advance sale only (Reservix): check if seats are left ⚠️\n📷 Photos: historic Berlin S-Bahn trains\n\n👯 Who are you taking? The friend who loves trains more than clubs 🤓\n\n🐻 Follow @berlinin30 for Berlin secrets.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNYE",
+   "Silvester",
+   "SBahnBerlin",
+   "Silvesterzug"
+  ],
+  "alt_text": "Animated Berlin bear explains the Silvesterzug, a historic S-Bahn party train in Berlin on 31 December 2026 from 21:05 to 00:55, from 89 euros with drinks and buffet but without toilets on board."
+ },
+ "sources": [
+  {
+   "name": "Historische S-Bahn e.V.: Silvesterzug (prices, route, included)",
+   "url": "https://www.hisb.de/"
+  },
+  {
+   "name": "berlin.de tickets: Silvesterzug 2026/2027",
+   "url": "https://www.berlin.de/en/tickets/leisure/silvesterzug-2026-2027/2026-12-31-silvesterzug-2026-2027-unsere-s-bahn-party-ins-neue-jahr-137c60fc-a79e-4641-9e43-709be7e924c4/"
+  },
+  {
+   "name": "t-online: route, no toilets, prices",
+   "url": "https://berlin.t-online.de/region/berlin/id_101575924/silvesterzug-berlin-2026-tickets-preise-und-strecke.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This S-Bahn is a party. Drinks on board, but zero toilets.",
+   "show": "This S-Bahn is a party. Drinks on board, but zero toilets.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN PARTIES",
+    "lines": [
+     "THIS S-BAHN",
+     "IS A PARTY"
+    ],
+    "lines2": [
+     "DRINKS: YES",
+     "TOILETS: NO"
+    ],
+    "hot": [
+     "PARTY",
+     "TOILETS: NO"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Christmas train of S-Bahn Berlin 20261213 02.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:S-Bahn ET165 1984 Innenraum.jpg"
+   }
+  },
+  {
+   "say": "It's the Silvesterzug: a museum train that rides around Berlin on New Year's Eve.",
+   "show": "It's the Silvesterzug: a museum train that rides around Berlin on New Year's Eve.",
+   "visual": {
+    "type": "versus",
+    "kicker": "THE SILVESTERZUG",
+    "left": {
+     "label": "THU 31 DEC",
+     "value": "21:05"
+    },
+    "right": {
+     "label": "BACK AT",
+     "value": "00:55"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:Historischer Zug der S-Bahn Berlin in Gesundbrunnen 1.jpg"
+  },
+  {
+   "say": "At midnight, you're between Friedrichstraße and Hauptbahnhof, with fireworks in the windows.",
+   "show": "At midnight, you're between Friedrichstraße and Hauptbahnhof, with fireworks in the windows.",
+   "visual": {
+    "type": "headline",
+    "kicker": "AT MIDNIGHT",
+    "title": "FIREWORKS",
+    "sub": "From your train window"
+   },
+   "pose": "point_up",
+   "emotion": "aww",
+   "move": "slide",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
+  },
+  {
+   "say": "Third class costs eighty-nine euros. Yes, this train still has third class.",
+   "show": "Third class costs €89. Yes, this train still has third class.",
+   "visual": {
+    "type": "versus",
+    "kicker": "TICKETS",
+    "left": {
+     "label": "3RD CLASS",
+     "value": "€89"
+    },
+    "right": {
+     "label": "2ND CLASS",
+     "value": "€109"
+    }
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "hop",
+   "photo": "File:S-Bahn-Museum Potsdam img07.jpg"
+  },
+  {
+   "say": "You get two drinks, a cold buffet and a Pfannkuchen.",
+   "show": "You get 2 drinks, a cold buffet and a Pfannkuchen.",
+   "visual": {
+    "type": "list",
+    "kicker": "INCLUDED",
+    "items": [
+     "2 drinks",
+     "Cold buffet",
+     "A Pfannkuchen"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "yum",
+   "move": "bounce",
+   "photo": "File:Berliner Pfannkuchen 5.jpg"
+  },
+  {
+   "say": "And the toilets? One break, at Ostbahnhof. So drink slowly.",
+   "show": "And the toilets? One break, at Ostbahnhof. So drink slowly.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "ONE TOILET BREAK",
+    "pill": "AT OSTBAHNHOF"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "shake",
+   "photo": "File:Clp 20070602 275 959-5 Twh Erkner.jpg"
+  },
+  {
+   "say": "Train or club on the thirty-first? Follow for Berlin secrets!",
+   "show": "Train or club on the 31st? Follow for Berlin secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "31 DECEMBER:",
+    "line2": "TRAIN OR CLUB?",
+    "verdict": "GO BEFORE",
+    "follow_reason": "BERLIN SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Christmas train of S-Bahn Berlin 20261213 02.jpg"
+  }
+ ]
+}

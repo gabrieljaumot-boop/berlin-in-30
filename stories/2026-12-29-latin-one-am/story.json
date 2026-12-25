@@ -1,0 +1,177 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "latin-one-am",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 2912,
+ "outfit": "party",
+ "hat": "party",
+ "send_to": "the Latin American friend who is tired of techno",
+ "german": [
+  "Badehaus"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE PRICE",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Fiesta Fin de Año at Badehaus: RAW-Gelände, Revaler Str. 99, Fri 1 January, 01:00 to 07:00 (the night after New Year's Eve dinner). Ticket shops show from about €21, so check the final price. Reggaeton or cumbia?",
+ "story_poll": {
+  "q": "First floor?",
+  "a": "Reggaeton",
+  "b": "Cumbia"
+ },
+ "caption": {
+  "text": "This Berlin party opens at 1 am, and there is zero techno 💃🕺\nLatin New Year's party in Berlin: Fiesta Fin de Año at Badehaus 🎉\n\n📅 Night of 31 December: Fri 1 January, 01:00 → 07:00\n📍 Badehaus, RAW-Gelände, Revaler Str. 99 🚆 S+U Warschauer Straße\n🔥 Floor 1: reggaeton\n🪗 Floor 2: cumbia\n🍸 Pisco and Fernet at the bar\n🎟️ From about €21, check the final price 💶\n🎆 Watch the fireworks first, dance after\n📷 Photos: Latin dancers and RAW on other nights\n\n👯 Who are you taking? The friend who is tired of techno 😏\n\n🎉 @badehaus_berlin\n🐻 Follow @berlinin30 for more Berlin parties.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNYE",
+   "Reggaeton",
+   "Cumbia",
+   "LatinBerlin"
+  ],
+  "alt_text": "Animated Berlin bear dances and explains Fiesta Fin de Año, a Latin New Year's party at Badehaus in Berlin on 1 January 2027 from 01:00 to 07:00, with a reggaeton floor and a cumbia floor, tickets from about 21 euros."
+ },
+ "sources": [
+  {
+   "name": "Badehaus Berlin: events",
+   "url": "https://badehaus-berlin.com/en/events"
+  },
+  {
+   "name": "prinz.de: Silvester in Berlin",
+   "url": "https://prinz.de"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "No techno here. This Latin party in Berlin opens at one am.",
+   "show": "No techno here. This Latin party in Berlin opens at 1 am.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN PARTIES",
+    "lines": [
+     "NO TECHNO",
+     "HERE"
+    ],
+    "lines2": [
+     "LATIN PARTY",
+     "FROM 1 AM"
+    ],
+    "hot": [
+     "NO TECHNO",
+     "1 AM"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Fuego Dance Crew at California Dance Festival 2025 03.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Friedrichshain by night, Berlin, July 10th, 2025 - 10 RAW Gelände Nightclub.jpg"
+   }
+  },
+  {
+   "say": "It's Fiesta Fin de Año at Badehaus: first your fireworks, then reggaeton.",
+   "show": "It's Fiesta Fin de Año at Badehaus: first your fireworks, then reggaeton.",
+   "visual": {
+    "type": "versus",
+    "kicker": "FIESTA FIN DE AÑO",
+    "left": {
+     "label": "1 JANUARY",
+     "value": "01:00"
+    },
+    "right": {
+     "label": "UNTIL",
+     "value": "07:00"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "bounce",
+   "photo": "File:RAW Berlin Entrance at night.jpg"
+  },
+  {
+   "say": "Floor one: reggaeton. Floor two: cumbia.",
+   "show": "Floor 1: reggaeton. Floor 2: cumbia.",
+   "visual": {
+    "type": "versus",
+    "kicker": "TWO FLOORS",
+    "left": {
+     "label": "FLOOR 1",
+     "value": "REGGAETON"
+    },
+    "right": {
+     "label": "FLOOR 2",
+     "value": "CUMBIA"
+    }
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:Dancing girl (200547299).jpg"
+  },
+  {
+   "say": "At the bar: pisco and Fernet, like in Santiago or Buenos Aires.",
+   "show": "At the bar: pisco and Fernet, like in Santiago or Buenos Aires.",
+   "visual": {
+    "type": "list",
+    "kicker": "AT THE BAR",
+    "items": [
+     "Pisco",
+     "Fernet"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "yum",
+   "move": "hop",
+   "photo": "File:Pisco Sour Cocktail.jpg",
+   "photo_b": "File:Pisco Sour 2.jpg"
+  },
+  {
+   "say": "Tickets start at around twenty-one euros.",
+   "show": "Tickets start at around €21.",
+   "visual": {
+    "type": "number",
+    "label": "TICKETS FROM",
+    "value": "ca. €21",
+    "sub": "Check the final price"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "slide",
+   "photo": "File:RAW Berlin Tor1.jpg"
+  },
+  {
+   "say": "And if you want techno later? You're on RAW, with clubs right next door.",
+   "show": "And if you want techno later? You're on RAW, with clubs right next door.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "music",
+    "title": "YOU'RE ON RAW",
+    "pill": "CLUBS NEXT DOOR"
+   },
+   "pose": "celebrate",
+   "emotion": "smug",
+   "move": "peek",
+   "photo": "File:Friedrichshain by night, Berlin, July 10th, 2025 - 7 RAW Gelände Youth.jpg"
+  },
+  {
+   "say": "Reggaeton or cumbia first? Follow for more Berlin parties!",
+   "show": "Reggaeton or cumbia first? Follow for more Berlin parties!",
+   "visual": {
+    "type": "cta",
+    "line1": "FIRST DANCE:",
+    "line2": "REGGAETON OR CUMBIA?",
+    "verdict": "NAP, THEN GO",
+    "follow_reason": "BERLIN PARTIES"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Fuego Dance Crew at California Dance Festival 2025 03.jpg"
+  }
+ ]
+}

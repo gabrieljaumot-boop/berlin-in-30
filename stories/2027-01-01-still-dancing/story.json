@@ -1,0 +1,182 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "still-dancing",
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 10111,
+ "outfit": "pyjamas",
+ "send_to": "the friend who went to bed at 1 am",
+ "german": [
+  "Renate",
+  "Kater"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE RE-ENTRY PRICE",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Still open: RSO until Mon 4 January 10:00 (Schnellerstr. 137), Renate, Kater and OXI until Sun 3 January 10:00. Kater re-entry €5, OXI free with your stamp or wristband. Check the clubs' pages before you go: door times and tickets can change. Where are you now?",
+ "story_poll": {
+  "q": "Today?",
+  "a": "Sofa",
+  "b": "Still dancing"
+ },
+ "caption": {
+  "text": "Berlin's New Year party still isn't over: one club closes on Monday 🪩😴\nClubs open in Berlin on 1, 2 and 3 January 2027 🎧\n\n🏭 RSO: until Mon 4 January, 10:00\n🌊 Kater: until Sun 3 January, 10:00\n🏚️ Renate: until Sun 3 January, 10:00\n🚆 OXI: until Sun 3 January, 10:00\n🔁 Coming back in: Kater €5, OXI €0 💶\n🎟️ Tickets and door rules can change: check the club first ⚠️\n📷 Photos: the clubs on other days\n\n👯 Who are you taking? The friend who went to bed at 1 am 🛌\n\n🎉 @rso.berlin @kater.berlin @renate.berlin\n🐻 Follow @berlinin30 for Berlin club secrets.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "BerlinClubs",
+   "BerlinNightlife",
+   "NewYearsDay"
+  ],
+  "alt_text": "Animated Berlin bear in pyjamas explains which Berlin clubs are still open after New Year's Eve: RSO until Monday 4 January 2027 at 10:00, and Kater, Renate and OXI until Sunday 3 January at 10:00."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: RSO Null Reset",
+   "url": "https://ra.co/events/2487282"
+  },
+  {
+   "name": "Resident Advisor: OXI NYE 60 hours",
+   "url": "https://ra.co/events/2522767"
+  },
+  {
+   "name": "Techno Airlines: Berlin NYE marathons",
+   "url": "https://www.technoairlines.com/blog/berlin-new-years-eve-2026-27-berghain-club-marathons"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's New Year party still isn't over. One club closes on the fourth of January.",
+   "show": "Berlin's New Year party still isn't over. One club closes on 4 January.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "THE PARTY",
+     "ISN'T OVER"
+    ],
+    "lines2": [
+     "OPEN UNTIL",
+     "4 JANUARY"
+    ],
+    "hot": [
+     "ISN'T OVER",
+     "4 JANUARY"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "sleepy",
+   "move": "peek",
+   "photo": "File:BQuell 02.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Berliner baerenquell-brauerei von sueden 2013.jpg"
+   }
+  },
+  {
+   "say": "That's RSO, in an old brewery. Ten am is closing time.",
+   "show": "That's RSO, in an old brewery. 10 am is closing time.",
+   "visual": {
+    "type": "versus",
+    "kicker": "OPEN NOW",
+    "left": {
+     "label": "RSO UNTIL",
+     "value": "MON 10:00"
+    },
+    "right": {
+     "label": "RENATE UNTIL",
+     "value": "SUN 10:00"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "move": "bounce",
+   "photo": "File:Bärenquell brauerei.jpg"
+  },
+  {
+   "say": "Kater and Renate run until Sunday, the third of January.",
+   "show": "Kater and Renate run until Sunday, 3 January.",
+   "visual": {
+    "type": "list",
+    "kicker": "UNTIL SUNDAY 10:00",
+    "items": [
+     "Kater",
+     "Renate",
+     "OXI"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Berlin - Kater Club (Kater Blau) from the water 01.jpg",
+   "photo_b": "File:Wilde Renate Berlin Garden.jpg"
+  },
+  {
+   "say": "So sleep first, eat something, and still catch two nights.",
+   "show": "So sleep first, eat something, and still catch two nights.",
+   "visual": {
+    "type": "headline",
+    "kicker": "NO HURRY",
+    "title": "SLEEP FIRST",
+    "sub": "Then go dancing"
+   },
+   "pose": "point_up",
+   "emotion": "sleepy",
+   "move": "slide",
+   "photo": "File:Kater Blau Berlin Outdoor Area Crowd.jpg"
+  },
+  {
+   "say": "Already have a stamp? Kater asks five euros to come back in. Oxi: zero.",
+   "show": "Already have a stamp? Kater asks €5 to come back in. OXI: €0.",
+   "visual": {
+    "type": "versus",
+    "kicker": "COMING BACK IN",
+    "left": {
+     "label": "KATER",
+     "value": "€5"
+    },
+    "right": {
+     "label": "OXI",
+     "value": "€0"
+    }
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "hop",
+   "photo": "File:Kater Blau Berlin Gate.jpg"
+  },
+  {
+   "say": "One tip: check the club's Instagram first. Door rules can change.",
+   "show": "One tip: check the club's Instagram first. Door rules can change.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "CHECK FIRST",
+    "pill": "DOOR RULES CAN CHANGE"
+   },
+   "pose": "celebrate",
+   "emotion": "smug",
+   "move": "peek",
+   "photo": "File:Kater Blau Berlin Neon Sign.jpg"
+  },
+  {
+   "say": "Sofa or dance floor today? Follow for Berlin club secrets!",
+   "show": "Sofa or dance floor today? Follow for Berlin club secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "1 JANUARY:",
+    "line2": "SOFA OR DANCE?",
+    "verdict": "NAP, THEN DANCE",
+    "follow_reason": "CLUB SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:BQuell 02.jpg"
+  }
+ ]
+}

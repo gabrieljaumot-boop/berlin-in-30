@@ -1,0 +1,175 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "oldest-restaurant",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 10312,
+ "outfit": "fancy",
+ "hat": "none",
+ "send_to": "the friend whose parents are visiting",
+ "german": [
+  "Zur letzten Instanz",
+  "Königsberger Klopse"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE FAMOUS GUESTS",
+  "from": 1,
+  "to": 2
+ },
+ "pinned_comment": "Zur letzten Instanz, Waisenstr. 14-16, near U Klosterstraße. There has been a pub here since 1621, and the restaurant has had its name since 1924. Closed on Sundays, so book ahead. Klopse or pork knuckle?",
+ "story_poll": {
+  "q": "What do you order?",
+  "a": "Klopse",
+  "b": "Pork knuckle"
+ },
+ "caption": {
+  "text": "This Berlin restaurant is older than the United States, and you can still book a table 🍽️🕯️\nTraditional German food in Berlin: Zur letzten Instanz 🥔\n\n📍 Waisenstr. 14-16, Mitte 🚇 U2 Klosterstraße\n📜 A pub on this spot since 1621, this name since 1924\n🍽️ Königsberger Klopse: meatballs in caper sauce\n🍖 Pork knuckle with red cabbage, 🥚 eggs in mustard sauce\n🎬 Guests: Charlie Chaplin, Jack Nicholson\n⚖️ The name means \"the last court\": a courthouse is around the corner\n🚫 Closed on Sundays\n📞 Book ahead for dinner\n\n👯 Who are you taking? Your parents, when they visit 👨‍👩‍👧\n\n🍴 @zurletzteninstanz\n🐻 Follow @berlinin30 for Berlin food secrets.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "GermanFood",
+   "BerlinRestaurants",
+   "BerlinMitte"
+  ],
+  "alt_text": "Animated Berlin bear in a tuxedo explains Zur letzten Instanz in Berlin-Mitte, a restaurant on a spot with a pub since 1621, with Königsberger Klopse on the menu, closed on Sundays."
+ },
+ "sources": [
+  {
+   "name": "Zur letzten Instanz: history and guests",
+   "url": "https://zurletzteninstanz.com/en/about-en/"
+  },
+  {
+   "name": "Zur letzten Instanz: menu",
+   "url": "https://zurletzteninstanz.com/en/menu/"
+  },
+  {
+   "name": "Essence of Berlin: hours, name",
+   "url": "https://www.essenceofberlin.com/blog/28-berlins-oldest-restaurant-zur-letzten-instanz"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin restaurant is older than the United States. You can still book a table.",
+   "show": "This Berlin restaurant is older than the United States. You can still book a table.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FOOD",
+    "lines": [
+     "OLDER THAN",
+     "THE USA"
+    ],
+    "lines2": [
+     "YOU CAN STILL",
+     "BOOK A TABLE"
+    ],
+    "hot": [
+     "OLDER",
+     "STILL"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "peek",
+   "photo": "File:Mitte Waisenstraße Zur letzten Instanz.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Königsberger Klopse (4109471923).jpg"
+   }
+  },
+  {
+   "say": "It's Zur letzten Instanz, in Mitte. The first pub here opened in sixteen twenty-one.",
+   "show": "It's Zur letzten Instanz, in Mitte. The first pub here opened in 1621.",
+   "visual": {
+    "type": "versus",
+    "kicker": "ZUR LETZTEN INSTANZ",
+    "left": {
+     "label": "OPENED",
+     "value": "1621"
+    },
+    "right": {
+     "label": "THE USA",
+     "value": "1776"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:Zur Letzten Instanz.jpg"
+  },
+  {
+   "say": "Order the Königsberger Klopse: meatballs with a creamy caper sauce.",
+   "show": "Order the Königsberger Klopse: meatballs with a creamy caper sauce.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "star",
+    "title": "KÖNIGSBERGER KLOPSE",
+    "pill": "MEATBALLS + CAPERS"
+   },
+   "pose": "explain",
+   "emotion": "yum",
+   "move": "hop",
+   "photo": "File:2022-11-13 Königsberger Klopse Restaurant Dicke Paula Berlin anagoria.jpg"
+  },
+  {
+   "say": "Charlie Chaplin ate here. Jack Nicholson too.",
+   "show": "Charlie Chaplin ate here. Jack Nicholson too.",
+   "visual": {
+    "type": "list",
+    "kicker": "GUESTS",
+    "items": [
+     "Charlie Chaplin",
+     "Jack Nicholson"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:Bundesarchiv Bild 183-P0718-0316, Berlin, Gaststätte \"Zur letzten Instanz\", Schankraum.jpg"
+  },
+  {
+   "say": "The name means the last court. There's a real courthouse around the corner.",
+   "show": "The name means the last court. There's a real courthouse around the corner.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE NAME MEANS",
+    "title": "THE LAST COURT",
+    "sub": "The court is next door"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "peek",
+   "photo": "File:Berlin, Mitte, Waisenstraße 14, Zur letzten Instanz.jpg"
+  },
+  {
+   "say": "It's closed one day a week, so book first.",
+   "show": "It's closed one day a week, so book first.",
+   "visual": {
+    "type": "number",
+    "label": "CLOSED ON",
+    "value": "SUNDAYS",
+    "sub": "Dinner Mon-Sat, book first"
+   },
+   "pose": "worried",
+   "emotion": "think",
+   "move": "shake",
+   "photo": "File:Bundesarchiv Bild 183-U1219-028, Berlin, Waisenstraße, Gaststätte, Nacht.jpg"
+  },
+  {
+   "say": "Who are you taking? Follow for Berlin food secrets!",
+   "show": "Who are you taking? Follow for Berlin food secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "400 YEARS OLD:",
+    "line2": "WHO COMES WITH YOU?",
+    "verdict": "BOOK IT",
+    "follow_reason": "FOOD SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Mitte Waisenstraße Zur letzten Instanz.jpg"
+  }
+ ]
+}

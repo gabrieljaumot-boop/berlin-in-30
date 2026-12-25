@@ -1,0 +1,175 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "biang-noodles",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 10212,
+ "outfit": "chef",
+ "hat": "toque",
+ "send_to": "the friend who puts chili on everything",
+ "german": [
+  "Prenzlauer Berg"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE LOCAL TIP",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Wen Cheng: Schönhauser Allee 65 is the original, and there are more branches (Schönhauser Allee 10, Simon-Dach-Str. 22, Spreewaldplatz 5). Bowls are about €16.50 to €18 on delivery apps. Holiday hours can be different, so check first. Mild or very spicy?",
+ "story_poll": {
+  "q": "Chili level?",
+  "a": "Mild",
+  "b": "Set me on fire"
+ },
+ "caption": {
+  "text": "These Berlin noodles get slapped on the table, and each one is as wide as a belt 🍜💥\nBest hand-pulled noodles in Berlin: biang biang at Wen Cheng 🌶️\n\n📍 Schönhauser Allee 65, Prenzlauer Berg 🚇 U2 Schönhauser Allee\n🏠 Also: Schönhauser Allee 10, Simon-Dach-Str. 22, Spreewaldplatz 5\n🇨🇳 A dish from Xi'an, in the province of Shaanxi\n👐 The dough is pulled and slapped by hand\n💶 Around €17 a bowl\n⏳ No booking: come right when it opens\n🌶️ Start with less chili than you think\n📷 Photos: biang biang noodles, not from this restaurant\n\n👯 Who are you taking? The friend who puts chili on everything 🔥\n\n🐻 Follow @berlinin30 for Berlin's best food.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "BiangBiang",
+   "Noodles",
+   "PrenzlauerBerg"
+  ],
+  "alt_text": "Animated Berlin bear in a chef hat explains the biang biang noodles at Wen Cheng in Berlin-Prenzlauer Berg: wide noodles from Xi'an, pulled by hand, around 17 euros a bowl, no booking."
+ },
+ "sources": [
+  {
+   "name": "The Infatuation: Wen Cheng (walk-in only, queue)",
+   "url": "https://theinfatuation.com/berlin/reviews/wen-cheng"
+  },
+  {
+   "name": "tip Berlin: Wen Cheng, Xi'an style",
+   "url": "https://www.tip-berlin.de/essen-trinken/wen-cheng-handpulled-noodles-berlin/"
+  },
+  {
+   "name": "Wikipedia: Biangbiang noodles",
+   "url": "https://en.wikipedia.org/wiki/Biangbiang_noodles"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "These Berlin noodles get slapped on the table. Each one is as wide as a belt.",
+   "show": "These Berlin noodles get slapped on the table. Each one is as wide as a belt.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FOOD",
+    "lines": [
+     "NOODLES GET",
+     "SLAPPED"
+    ],
+    "lines2": [
+     "WIDE AS",
+     "A BELT"
+    ],
+    "hot": [
+     "SLAPPED",
+     "BELT"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "yum",
+   "move": "bounce",
+   "photo": "File:Biang Biang Mian.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:202403 Hand-Pulling Noodles of Yafan, Jinhua.jpg"
+   }
+  },
+  {
+   "say": "They're biang biang noodles, at Wen Cheng in Prenzlauer Berg.",
+   "show": "They're biang biang noodles, at Wen Cheng in Prenzlauer Berg.",
+   "visual": {
+    "type": "versus",
+    "kicker": "WEN CHENG",
+    "left": {
+     "label": "WHAT",
+     "value": "BIANG BIANG"
+    },
+    "right": {
+     "label": "WHERE",
+     "value": "SCHÖNHAUSER 65"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:Biang Biang noodles, May 2019.jpg"
+  },
+  {
+   "say": "They come from Xi'an, in China. The cook pulls the dough by hand.",
+   "show": "They come from Xi'an, in China. The cook pulls the dough by hand.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FROM XI'AN",
+    "title": "PULLED BY HAND",
+    "sub": "One bowl at a time"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Dalian Liaoning China Noodlemaker-01.jpg"
+  },
+  {
+   "say": "The name? People say it's the sound of the dough hitting the table.",
+   "show": "The name? People say it's the sound of the dough hitting the table.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "music",
+    "title": "BIANG! BIANG!",
+    "pill": "THE SOUND OF DOUGH"
+   },
+   "pose": "point_up",
+   "emotion": "laugh",
+   "move": "shake",
+   "photo": "File:Biáng Biáng Miàn noodles with its Hanzi.jpg"
+  },
+  {
+   "say": "A bowl costs around seventeen euros. And it's big.",
+   "show": "A bowl costs around €17. And it's big.",
+   "visual": {
+    "type": "number",
+    "label": "ONE BOWL",
+    "value": "ca. €17",
+    "sub": "Prices can change"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "hop",
+   "photo": "File:Biang Biang Noodles at Qintangyizhan, Tianzhu, Beijing (20200412133323).jpg"
+  },
+  {
+   "say": "You can't book, so come right when it opens.",
+   "show": "You can't book, so come right when it opens.",
+   "visual": {
+    "type": "list",
+    "kicker": "LOCAL TIPS",
+    "items": [
+     "No booking",
+     "Come at opening",
+     "Start with less chili"
+    ]
+   },
+   "pose": "worried",
+   "emotion": "dizzy",
+   "move": "peek",
+   "photo": "File:腰帯麺（ビャンビャン麺）リフティング.jpg"
+  },
+  {
+   "say": "How spicy do you go? Follow for Berlin's best food!",
+   "show": "How spicy do you go? Follow for Berlin's best food!",
+   "visual": {
+    "type": "cta",
+    "line1": "CHILI LEVEL:",
+    "line2": "HOW SPICY?",
+    "verdict": "WORTH THE QUEUE",
+    "follow_reason": "BERLIN FOOD"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Biang Biang Mian.jpg"
+  }
+ ]
+}

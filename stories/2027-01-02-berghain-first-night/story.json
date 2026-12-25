@@ -1,0 +1,175 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "berghain-first-night",
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 10211,
+ "outfit": "party",
+ "hat": "none",
+ "hook_lift": 0.45,
+ "send_to": "the friend who has never got in",
+ "german": [
+  "Klubnacht"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE STICKER RULE",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Berghain, Am Wriezener Bahnhof: Erste Klubnacht, Sat 2 January 23:59 to Mon 4 January 06:00. Resident Advisor doesn't list a price, and the door team decides who gets in. Would you go at midnight or on Sunday?",
+ "story_poll": {
+  "q": "Best time for Berghain?",
+  "a": "Midnight",
+  "b": "Sunday"
+ },
+ "caption": {
+  "text": "Berghain, Berlin: open tonight, and it doesn't close for 30 hours 🖤⏰\nTechno in Berlin this weekend: first Berghain Klubnacht of 2027, times and line-up 🎧\n\n🕛 Sat 2 January, 23:59 → Mon 4 January, 06:00\n📍 Am Wriezener Bahnhof 🚆 near Ostbahnhof\n🪩 Panorama Bar: Gerd Janson, Cinthie, Ian Pooley, Ryan Elliott, Fadi Mohem\n🔊 Berghain: Steffi, Amotik, Phase Fatale, GiGi FM, Rene Wise\n📵 No photos: your phone camera gets a sticker\n🚪 The door team decides who gets in\n💶 No price published on Resident Advisor\n\n👯 Who are you taking? The friend who has never got in 😬\n\n🐻 Follow @berlinin30 for Berlin club secrets.",
+  "hashtags": [
+   "Berlin",
+   "Berghain",
+   "BerlinTechno",
+   "PanoramaBar",
+   "BerlinNightlife"
+  ],
+  "alt_text": "Animated Berlin bear explains Berghain's first Klubnacht of 2027 in Berlin: from Saturday 2 January 23:59 to Monday 4 January 06:00, with Panorama Bar and Berghain line-ups."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: Erste Klubnacht (times, line-up)",
+   "url": "https://ra.co/events/2574690"
+  },
+  {
+   "name": "prinz.de",
+   "url": "https://prinz.de"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berghain opens tonight and doesn't close for thirty hours. Nobody needs to queue at midnight.",
+   "show": "Berghain opens tonight and doesn't close for 30 hours. Nobody needs to queue at midnight.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "BERGHAIN",
+     "30 HOURS"
+    ],
+    "lines2": [
+     "DON'T QUEUE",
+     "AT MIDNIGHT"
+    ],
+    "hot": [
+     "30 HOURS",
+     "MIDNIGHT"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "hop",
+   "photo": "File:Berghain Berlin Southeast View.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:2023 ehemaliges Heizkraftwerk Friedrichshain.jpg"
+   }
+  },
+  {
+   "say": "It's the first Klubnacht of the year, from Saturday, the second of January.",
+   "show": "It's the first Klubnacht of the year, from Saturday, 2 January.",
+   "visual": {
+    "type": "versus",
+    "kicker": "ERSTE KLUBNACHT",
+    "left": {
+     "label": "SAT 2 JAN",
+     "value": "23:59"
+    },
+    "right": {
+     "label": "MON 4 JAN",
+     "value": "06:00"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:Berghain IMG 0627.jpg"
+  },
+  {
+   "say": "Many regulars come on Sunday, the third of January, after breakfast.",
+   "show": "Many regulars come on Sunday, 3 January, after breakfast.",
+   "visual": {
+    "type": "headline",
+    "kicker": "LOCALS GO LATER",
+    "title": "AFTER BREAKFAST",
+    "sub": "Sunday, 3 January"
+   },
+   "pose": "point_up",
+   "emotion": "smug",
+   "move": "peek",
+   "photo": "File:Berghain Berlin Southeast Side 3.jpg"
+  },
+  {
+   "say": "Upstairs, in Panorama Bar: Gerd Janson, Cinthie and Ian Pooley play house.",
+   "show": "Upstairs, in Panorama Bar: Gerd Janson, Cinthie and Ian Pooley play house.",
+   "visual": {
+    "type": "list",
+    "kicker": "PANORAMA BAR",
+    "items": [
+     "Gerd Janson",
+     "Cinthie",
+     "Ian Pooley"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "dance",
+   "photo": "File:Berghain - Panorama Bar 2017.jpg"
+  },
+  {
+   "say": "On the big floor: Steffi, Amotik and Phase Fatale. That's harder techno.",
+   "show": "On the big floor: Steffi, Amotik and Phase Fatale. That's harder techno.",
+   "visual": {
+    "type": "list",
+    "kicker": "BERGHAIN FLOOR",
+    "items": [
+     "Steffi",
+     "Amotik",
+     "Phase Fatale"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "party",
+   "move": "shake",
+   "photo": "File:Berghain Berlin Concert.jpg"
+  },
+  {
+   "say": "One rule never changes: your phone camera gets a sticker.",
+   "show": "One rule never changes: your phone camera gets a sticker.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "NO PHOTOS",
+    "pill": "STICKER ON YOUR PHONE"
+   },
+   "pose": "worried",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:2023 ehemaliges Heizkraftwerk Friedrichshain.jpg"
+  },
+  {
+   "say": "Midnight, or after breakfast? Follow for Berlin club secrets!",
+   "show": "Midnight, or after breakfast? Follow for Berlin club secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHEN DO YOU GO?",
+    "line2": "NIGHT OR BRUNCH?",
+    "verdict": "SLEEP FIRST",
+    "follow_reason": "CLUB SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Berghain Berlin Southeast View.jpg"
+  }
+ ]
+}

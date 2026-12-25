@@ -1,0 +1,178 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "sbahn-all-night",
+ "topic": "transport",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 3012,
+ "outfit": "nye",
+ "hat": "beanie",
+ "send_to": "the friend who always pays for a taxi",
+ "german": [
+  "Ringbahn",
+  "Brandenburger Tor",
+  "Friedrichstraße",
+  "Potsdamer Platz",
+  "Deutschlandticket"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE STATION TO AVOID",
+  "from": 1,
+  "to": 2
+ },
+ "pinned_comment": "S-Bahn on 31 December: Saturday timetable until about 21:00, then trains all night. Ringbahn S41/S42 every 10 minutes, most other lines every 20 minutes. From about 9:00 on 1 January it's the Sunday timetable. Check the app before you leave. Which line takes you home?",
+ "story_poll": {
+  "q": "How do you get home?",
+  "a": "S-Bahn",
+  "b": "Taxi"
+ },
+ "caption": {
+  "text": "Forget the taxi: Berlin's S-Bahn runs all night on 31 December 🚆🌙\nPublic transport in Berlin on New Year's Eve 🎆\n\n🔄 Ringbahn S41/S42: every 10 minutes, all night\n🚆 S1, S2, S25, S3, S5, S7, S9, S46 and more: every 20 minutes\n🕘 Until about 21:00: Saturday timetable\n☀️ From about 9:00 on 1 January: Sunday timetable\n⚠️ Brandenburger Tor station can be crowded or closed: use Friedrichstraße or Potsdamer Platz\n🎟️ Deutschlandticket is valid, so €0 extra 💶\n📱 Check the app before you leave\n\n👯 For the friend who always pays for a taxi 🚕\n\n🐻 Follow @berlinin30 for Berlin tips.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNYE",
+   "SBahnBerlin",
+   "Ringbahn",
+   "Silvester"
+  ],
+  "alt_text": "Animated Berlin bear explains that the Berlin S-Bahn runs all night on 31 December 2026: the Ringbahn every 10 minutes and most other lines every 20 minutes."
+ },
+ "sources": [
+  {
+   "name": "punkt3 (S-Bahn Berlin): holiday timetable",
+   "url": "https://punkt3.de/so-fahren-die-s-bahnen-rund-um-die-feiertage"
+  },
+  {
+   "name": "ick-bin-berliner: BVG and S-Bahn on NYE",
+   "url": "https://ick-bin-berliner.de/blogs/berlin-insider/bvg-s-bahn-silvester-berlin-2026-2027"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Forget the taxi. Berlin's S-Bahn runs all night on the thirty-first.",
+   "show": "Forget the taxi. Berlin's S-Bahn runs all night on the 31st.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN BY TRAIN",
+    "lines": [
+     "FORGET",
+     "THE TAXI"
+    ],
+    "lines2": [
+     "S-BAHN",
+     "ALL NIGHT"
+    ],
+    "hot": [
+     "TAXI",
+     "ALL NIGHT"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Berlin S-Bahn Bhf Warschauer Straße (S07 1044).jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Berlin Friedrichstraße station S3 20230729 02.jpg"
+   }
+  },
+  {
+   "say": "The Ringbahn comes every ten minutes. All night, on New Year's Eve.",
+   "show": "The Ringbahn comes every 10 minutes. All night, on New Year's Eve.",
+   "visual": {
+    "type": "versus",
+    "kicker": "ALL NIGHT",
+    "left": {
+     "label": "RINGBAHN",
+     "value": "10 MIN"
+    },
+    "right": {
+     "label": "MOST LINES",
+     "value": "20 MIN"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:Berlin- Bahnhof Westkreuz- Richtung Nord- S-Bahn Berlin DBAG-Baureihe 481 10.8.2009.jpg"
+  },
+  {
+   "say": "Most other lines come every twenty minutes: also the S1, S3, S5 and S7.",
+   "show": "Most other lines come every 20 minutes: also the S1, S3, S5 and S7.",
+   "visual": {
+    "type": "list",
+    "kicker": "EVERY 20 MINUTES",
+    "items": [
+     "S1 + S2 + S25",
+     "S3 + S5 + S7",
+     "S9 + S46"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Berlin S-Bahn Bhf Nordbahnhof (S01 0633).jpg",
+   "photo_b": "File:Berlin S-Bahn Bhf Charlottenburg (S07 2097).jpg"
+  },
+  {
+   "say": "One warning: Brandenburger Tor station can be full or closed around midnight.",
+   "show": "One warning: Brandenburger Tor station can be full or closed around midnight.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "AVOID THIS STOP",
+    "pill": "BRANDENBURGER TOR"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "shake",
+   "photo": "File:Brandenburger Tor nachts.jpg"
+  },
+  {
+   "say": "Use Friedrichstraße or Potsdamer Platz instead.",
+   "show": "Use Friedrichstraße or Potsdamer Platz instead.",
+   "visual": {
+    "type": "list",
+    "kicker": "GET OFF HERE",
+    "items": [
+     "Friedrichstraße",
+     "Potsdamer Platz"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "wink",
+   "move": "slide",
+   "photo": "File:Berliner S-Bahn S3 480 Berlin Warschauer Straße 11 25.jpg"
+  },
+  {
+   "say": "Your Deutschlandticket works all night, so the way home costs zero extra.",
+   "show": "Your Deutschlandticket works all night, so the way home costs zero extra.",
+   "visual": {
+    "type": "number",
+    "label": "WITH DEUTSCHLANDTICKET",
+    "value": "€0",
+    "sub": "Extra to get home"
+   },
+   "pose": "celebrate",
+   "emotion": "euro",
+   "move": "dance",
+   "photo": "File:S-Bahn at Hauptbahnhof Berlin.JPG"
+  },
+  {
+   "say": "Who always misses the last train? Not this time. Follow for Berlin tips!",
+   "show": "Who always misses the last train? Not this time. Follow for Berlin tips!",
+   "visual": {
+    "type": "cta",
+    "line1": "NO LAST TRAIN",
+    "line2": "THIS NIGHT",
+    "verdict": "SKIP THE TAXI",
+    "follow_reason": "BERLIN TIPS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Berlin S-Bahn Bhf Warschauer Straße (S07 1044).jpg"
+  }
+ ]
+}

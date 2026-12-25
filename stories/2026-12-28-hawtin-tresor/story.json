@@ -1,0 +1,180 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "hawtin-tresor",
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 2811,
+ "outfit": "party",
+ "hat": "headphones",
+ "hook_lift": 0.3,
+ "send_to": "the friend who owns too many techno records",
+ "german": [
+  "Köpenicker"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE LINE-UP",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Tresor invites Richie Hawtin: Minus+, Tue 29 December, from 23:00, Tresor and Globus, Köpenicker Str. 70. We could not find a published price, so check Tresor's own page before you go. Which floor would you pick?",
+ "story_poll": {
+  "q": "Hawtin on a Tuesday?",
+  "a": "I'm there",
+  "b": "I have work"
+ },
+ "caption": {
+  "text": "A techno legend plays Berlin on a Tuesday, inside an old power plant 🎛️⚡\nTechno in Berlin between the holidays: Richie Hawtin at Tresor 🖤\n\n🎧 Richie Hawtin, also known as Plastikman\n🎹 With Marc Houle live, Nadia Struiwigh, Salbany and more\n📅 Tue 29 December, from 23:00\n📍 Tresor + Globus, Köpenicker Str. 70 🚇 U8 Heinrich-Heine-Straße\n🎟️ Price: check Tresor's website 💶\n🏭 The club is inside a former power plant\n📷 Photos: Hawtin and Tresor on other nights\n\n👯 Who are you taking? The friend with too many techno records 💿\n\n🎉 @tresorberlin\n🐻 Follow @berlinin30 for Berlin club secrets.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "RichieHawtin",
+   "Tresor",
+   "BerlinNightlife"
+  ],
+  "alt_text": "Animated Berlin bear with headphones explains that techno legend Richie Hawtin plays at Tresor in Berlin on Tuesday 29 December 2026 from 23:00, on the floors Tresor and Globus."
+ },
+ "sources": [
+  {
+   "name": "Tresor: club events (Tresor invites Richie Hawtin: Minus+)",
+   "url": "https://tresorberlin.com/club/events"
+  },
+  {
+   "name": "Resident Advisor: event page",
+   "url": "https://ra.co/events/2576874"
+  },
+  {
+   "name": "Wikipedia: Richie Hawtin (LaSalle, Plastikman, Guggenheim 2013)",
+   "url": "https://en.wikipedia.org/wiki/Richie_Hawtin"
+  },
+  {
+   "name": "Wikipedia: Tresor (club), 1991, power plant",
+   "url": "https://en.wikipedia.org/wiki/Tresor_(club)"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Techno legend Richie Hawtin plays Berlin. Inside an old power plant.",
+   "show": "Techno legend Richie Hawtin plays Berlin. Inside an old power plant.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "RICHIE HAWTIN",
+     "IN BERLIN"
+    ],
+    "lines2": [
+     "OLD POWER",
+     "PLANT"
+    ],
+    "hot": [
+     "HAWTIN",
+     "PLANT"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "hop",
+   "photo": "File:Richie Hawtin-SMS-2018-1.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:2025-06-02-Heizkraftwerk-Berlin-Mitte.jpg"
+   }
+  },
+  {
+   "say": "The club is Tresor, on Tuesday, the twenty-ninth of December.",
+   "show": "The club is Tresor, on Tuesday, 29 December.",
+   "visual": {
+    "type": "versus",
+    "kicker": "RICHIE HAWTIN AT TRESOR",
+    "left": {
+     "label": "TUE 29 DEC",
+     "value": "23:00"
+    },
+    "right": {
+     "label": "ENTRANCE",
+     "value": "KÖPENICKER 70"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "bounce",
+   "photo": "File:Richie Hawtin @ Fabric.JPG"
+  },
+  {
+   "say": "You may know him as Plastikman. He grew up across the river from Detroit.",
+   "show": "You may know him as Plastikman. He grew up across the river from Detroit.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ALSO KNOWN AS",
+    "title": "PLASTIKMAN",
+    "sub": "Raised next to Detroit"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:Plastikman.jpg"
+  },
+  {
+   "say": "He even played the Guggenheim Museum in New York.",
+   "show": "He even played the Guggenheim Museum in New York.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "music",
+    "title": "THE GUGGENHEIM",
+    "pill": "NEW YORK, 2013"
+   },
+   "pose": "point_up",
+   "emotion": "shock",
+   "move": "hop",
+   "photo": "File:Richie Hawtin-SMS-2018-3.jpg"
+  },
+  {
+   "say": "Tresor opened in nineteen ninety-one. Its label released Detroit's best.",
+   "show": "Tresor opened in 1991. Its label released Detroit's best.",
+   "visual": {
+    "type": "number",
+    "label": "TRESOR SINCE",
+    "value": "1991",
+    "sub": "Label: Detroit legends"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "peek",
+   "photo": "File:2024-08-21-Heizkraftwerk-Mitte-1.jpg"
+  },
+  {
+   "say": "Two floors that night: Tresor and Globus. Marc Houle plays live.",
+   "show": "Two floors that night: Tresor and Globus. Marc Houle plays live.",
+   "visual": {
+    "type": "list",
+    "kicker": "THAT NIGHT",
+    "items": [
+     "Tresor + Globus",
+     "Marc Houle live",
+     "Nadia Struiwigh"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "dance",
+   "photo": "File:The Spoiled, Tresor, Berlin, 2026.jpg"
+  },
+  {
+   "say": "Work the next day, or Hawtin? Follow for Berlin club secrets!",
+   "show": "Work the next day, or Hawtin? Follow for Berlin club secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "29 DECEMBER:",
+    "line2": "WORK OR HAWTIN?",
+    "verdict": "CALL IN DANCING",
+    "follow_reason": "CLUB SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Richie Hawtin-SMS-2018-1.jpg"
+  }
+ ]
+}

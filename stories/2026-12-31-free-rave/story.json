@@ -1,0 +1,174 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "free-rave",
+ "topic": "plans",
+ "series": "FREE BERLIN",
+ "seed": 3111,
+ "outfit": "tracksuit",
+ "hat": "headphones",
+ "send_to": "the friend who spent everything on the 31st",
+ "german": [
+  "Ostkreuz"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE CATCH",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "New Year's Free Party at VOID Club & Hall: Wiesenweg 5-9, near Ostkreuz, Fri 1 January, 23:00 to 07:00. Get the free ticket on Resident Advisor, but it doesn't guarantee entry. Techno or drum and bass?",
+ "story_poll": {
+  "q": "Friday 1 January?",
+  "a": "Free rave",
+  "b": "Sofa"
+ },
+ "caption": {
+  "text": "This Berlin rave costs €0, and it starts on 1 January 💸🔊\nFree party in Berlin on New Year's Day: VOID Club & Hall 🪩\n\n📅 Fri 1 January, 23:00 → 07:00\n📍 VOID, Wiesenweg 5-9 🚆 near S Ostkreuz\n🎧 Techno + drum & bass, with a chill-out area\n🎟️ €0, donations welcome 🙏\n⚠️ The free ticket (Resident Advisor) doesn't guarantee entry: come early\n🔞 18+\n📵 No photos\n👟 No dress code\n📷 Photos: other parties\n\n👯 Who are you taking? The friend who spent everything on the 31st 😅\n\n🎉 @void_club @void_hall\n🐻 Follow @berlinin30 for free Berlin nights.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "FreeBerlin",
+   "DrumAndBass",
+   "BerlinNightlife"
+  ],
+  "alt_text": "Animated Berlin bear with headphones explains a free techno and drum and bass party at VOID Club and Hall in Berlin on Friday 1 January 2027 from 23:00 to 07:00."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: New Year's Free Party",
+   "url": "https://ra.co/events/2613648"
+  },
+  {
+   "name": "VOID Club: programme",
+   "url": "https://www.void-club.de/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "A Berlin rave for zero euros. All night, right after New Year's Eve.",
+   "show": "A Berlin rave for €0. All night, right after New Year's Eve.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "A RAVE",
+     "FOR €0"
+    ],
+    "lines2": [
+     "ALL NIGHT",
+     "1 JANUARY"
+    ],
+    "hot": [
+     "€0",
+     "1 JANUARY"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "euro",
+   "move": "bounce",
+   "photo": "File:Pan-Pot Party 12.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:DFC 5183 Hands-on mixing a DJ tweaks levels and cues glowing controls on a Pioneer DJ mixer under red club lights.jpg"
+   }
+  },
+  {
+   "say": "It's at Void: Friday, the first of January, eleven pm to seven am.",
+   "show": "It's at Void: Friday, 1 January, 11 pm to 7 am.",
+   "visual": {
+    "type": "versus",
+    "kicker": "VOID CLUB + HALL",
+    "left": {
+     "label": "FRI 1 JAN",
+     "value": "23:00"
+    },
+    "right": {
+     "label": "UNTIL",
+     "value": "07:00"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Pan-Pot Party 30.jpg"
+  },
+  {
+   "say": "Expect techno and drum and bass, plus a chill-out room.",
+   "show": "Expect techno and drum and bass, plus a chill-out room.",
+   "visual": {
+    "type": "list",
+    "kicker": "INSIDE",
+    "items": [
+     "Techno",
+     "Drum + bass",
+     "Chill-out room"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "bounce",
+   "photo": "File:Pan-Pot Party 06.jpg"
+  },
+  {
+   "say": "Why free? The club only asks for a donation, if you want.",
+   "show": "Why free? The club only asks for a donation, if you want.",
+   "visual": {
+    "type": "number",
+    "label": "ENTRY",
+    "value": "€0",
+    "sub": "Donations welcome"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Pan-Pot Party 21.jpg"
+  },
+  {
+   "say": "There's no dress code. But it's eighteen plus, and no photos.",
+   "show": "There's no dress code. But it's 18+, and no photos.",
+   "visual": {
+    "type": "list",
+    "kicker": "THE RULES",
+    "items": [
+     "No dress code",
+     "18+",
+     "No photos"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "slide",
+   "photo": "File:Club Tigerheat Near the Dance Floor.jpg"
+  },
+  {
+   "say": "Careful: the free ticket doesn't guarantee entry. So come early.",
+   "show": "Careful: the free ticket doesn't guarantee entry. So come early.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "NO GUARANTEE",
+    "pill": "COME EARLY"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "shake",
+   "photo": "File:Berlin S-Bahn Bhf Ostkreuz (S41 1246).jpg"
+  },
+  {
+   "say": "Still have energy after the thirty-first? Follow for free Berlin nights!",
+   "show": "Still have energy after the 31st? Follow for free Berlin nights!",
+   "visual": {
+    "type": "cta",
+    "line1": "FRIDAY NIGHT:",
+    "line2": "STILL ALIVE?",
+    "verdict": "GO FOR €0",
+    "follow_reason": "FREE NIGHTS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Pan-Pot Party 12.jpg"
+  }
+ ]
+}

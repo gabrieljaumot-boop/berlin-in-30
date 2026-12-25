@@ -1,0 +1,172 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "burger-toilet",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 3011,
+ "outfit": "chef",
+ "send_to": "the friend who is always hungry at 3 am",
+ "german": [
+  "Burgermeister",
+  "Schlesisches Tor"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE OPENING HOURS",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Burgermeister, Oberbaumstr. 8, under the U-Bahn at Schlesisches Tor. Opened in 2006 in a former public toilet. Holiday hours can be different, so check before you go on 31 December or 1 January. What do you order: classic or chili cheese?",
+ "story_poll": {
+  "q": "Burger in an old toilet?",
+  "a": "Sure!",
+  "b": "No thanks"
+ },
+ "caption": {
+  "text": "This famous Berlin burger comes from a former public toilet 🍔🚽\nWhere to eat late at night in Berlin: Burgermeister at Schlesisches Tor 🌙\n\n📍 Oberbaumstr. 8, under the train tracks 🚇 U1/U3 Schlesisches Tor\n🚽 A public toilet before, a burger shop since 2006\n📝 It took about 3 years to get the permits\n🏛️ The building is protected\n💶 Burger + fries: around €10-12\n🕓 Open late: until 4 am on weekends (holiday hours can change)\n📷 Burger photos: symbolic pictures\n\n👯 Who are you taking? The friend who is always hungry at 3 am 😋\n\n🍔 @burgermeister.official\n🐻 Follow @berlinin30 for Berlin food secrets.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "Burgermeister",
+   "Kreuzberg",
+   "LateNightFood"
+  ],
+  "alt_text": "Animated Berlin bear in a chef hat explains Burgermeister in Berlin-Kreuzberg, a burger shop in a former public toilet under the U-Bahn tracks at Schlesisches Tor, open since 2006 and until 4 am on weekends."
+ },
+ "sources": [
+  {
+   "name": "Burgermeister: our story",
+   "url": "https://burgermeister.com/our-story"
+  },
+  {
+   "name": "visitBerlin: Burgermeister (former toilet, 2006, three years)",
+   "url": "https://www.visitberlin.de/en/burgermeister"
+  },
+  {
+   "name": "Time Out: Burgermeister Schlesisches Tor",
+   "url": "https://www.timeout.com/berlin/restaurants/burgermeister-schlesisches-tor"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This famous Berlin burger comes from a former public toilet. And people still queue.",
+   "show": "This famous Berlin burger comes from a former public toilet. And people still queue.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FOOD",
+    "lines": [
+     "THIS BURGER",
+     "SHOP..."
+    ],
+    "lines2": [
+     "WAS A PUBLIC",
+     "TOILET"
+    ],
+    "hot": [
+     "BURGER",
+     "TOILET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "yum",
+   "move": "hop",
+   "photo": "File:Homemade cheeseburger.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Burgermeister-Schlesisches-Tor.jpg"
+   }
+  },
+  {
+   "say": "It's Burgermeister, under the train tracks at Schlesisches Tor.",
+   "show": "It's Burgermeister, under the train tracks at Schlesisches Tor.",
+   "visual": {
+    "type": "versus",
+    "kicker": "BURGERMEISTER",
+    "left": {
+     "label": "BEFORE 2006",
+     "value": "A TOILET"
+    },
+    "right": {
+     "label": "NOW",
+     "value": "BURGERS"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "yum",
+   "move": "bounce",
+   "photo": "File:Burgermeister-Schlesisches-Tor.jpg"
+  },
+  {
+   "say": "The founder needed three years to get the permits. For a toilet!",
+   "show": "The founder needed 3 years to get the permits. For a toilet!",
+   "visual": {
+    "type": "number",
+    "label": "PERMITS",
+    "value": "3 YEARS",
+    "sub": "Classic Berlin"
+   },
+   "pose": "explain",
+   "emotion": "grumpy",
+   "move": "shake",
+   "photo": "File:Schlesisches Tor November 2013 01.jpg"
+  },
+  {
+   "say": "The little building is protected, so the outside had to stay the same.",
+   "show": "The little building is protected, so the outside had to stay the same.",
+   "visual": {
+    "type": "headline",
+    "kicker": "LISTED BUILDING",
+    "title": "CAN'T BE TORN DOWN",
+    "sub": "Even as a toilet"
+   },
+   "pose": "point_up",
+   "emotion": "smug",
+   "move": "slide",
+   "photo": "File:U1 zur Uhlandstrasse fährt in den Bahnhof Schlesisches Tor ein (2019).jpg"
+  },
+  {
+   "say": "A burger with fries costs around ten to twelve euros.",
+   "show": "A burger with fries costs around €10 to €12.",
+   "visual": {
+    "type": "number",
+    "label": "BURGER + FRIES",
+    "value": "ca. €10-12",
+    "sub": "Prices can change"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "hop",
+   "photo": "File:Burger mit Pommes 160316 AW.jpg"
+  },
+  {
+   "say": "And on weekends, it's open until four am. Perfect after a club.",
+   "show": "And on weekends, it's open until 4 am. Perfect after a club.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "moon",
+    "title": "UNTIL 4 AM",
+    "pill": "FRIDAY + SATURDAY"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Signature Burger.jpg"
+  },
+  {
+   "say": "Would you eat in an old toilet? Follow for Berlin food secrets!",
+   "show": "Would you eat in an old toilet? Follow for Berlin food secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "OLD TOILET:",
+    "line2": "WOULD YOU EAT?",
+    "verdict": "WORTH IT",
+    "follow_reason": "FOOD SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Homemade cheeseburger.jpg"
+  }
+ ]
+}

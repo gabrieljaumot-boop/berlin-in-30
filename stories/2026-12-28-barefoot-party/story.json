@@ -1,0 +1,175 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "barefoot-party",
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 2812,
+ "outfit": "pyjamas",
+ "hat": "party",
+ "send_to": "the friend whose feet always hurt after the club",
+ "german": [
+  "Beate Uwe",
+  "Alexanderplatz"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE BALL PIT",
+  "from": 1,
+  "to": 1
+ },
+ "pinned_comment": "Slowester at Beate Uwe: Schillingstr. 31, Thu 31 December, 21:00 to 09:00, €30, 21+. Barefoot dancefloor, socks are fine. Door tickets are limited and the bar takes card only. Barefoot or socks?",
+ "story_poll": {
+  "q": "Barefoot party?",
+  "a": "Shoes off!",
+  "b": "Never"
+ },
+ "caption": {
+  "text": "Leave your shoes at the door: this Berlin party is barefoot until 9 am 🦶🪩\nA different New Year's Eve party in Berlin: Slowester at Beate Uwe 🎉\n\n📅 Thu 31 December, 21:00 → 09:00\n📍 Beate Uwe, Schillingstr. 31 🚇 U5 Schillingstraße\n🧦 Barefoot dancefloor, socks are allowed\n🎈 There is a ball pit for adults\n🥂 Champagne welcome + snack buffet 🥨\n🎟️ €30, only a few tickets at the door 💶\n💳 Card only at the bar\n🔞 21+\n📵 No photos, 🚭 no smoking inside\n📷 Photos: symbolic pictures, not this party\n\n👯 Who are you taking? The friend whose feet always hurt 😅\n\n🎉 @beateuwe_official\n🐻 Follow @berlinin30 for Berlin's strangest parties.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNYE",
+   "Silvester",
+   "BeateUwe",
+   "BerlinParty"
+  ],
+  "alt_text": "Animated Berlin bear in pyjamas explains Slowester, a barefoot New Year's Eve party at Beate Uwe in Berlin on 31 December 2026 from 21:00 to 09:00, with a ball pit, champagne and snacks for 30 euros, 21 and over."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: Slowester at Beate Uwe (times, €30, rules)",
+   "url": "https://ra.co/events/2589810"
+  },
+  {
+   "name": "Beate Uwe",
+   "url": "https://beate-uwe.de/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Leave your shoes at the door. This Berlin party is barefoot, until nine am.",
+   "show": "Leave your shoes at the door. This Berlin party is barefoot, until 9 am.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN PARTIES",
+    "lines": [
+     "SHOES OFF",
+     "AT THE DOOR"
+    ],
+    "lines2": [
+     "BAREFOOT",
+     "UNTIL 9 AM"
+    ],
+    "hot": [
+     "SHOES OFF",
+     "BAREFOOT"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "laugh",
+   "move": "dance",
+   "photo": "File:Das Schuhregal (14639392554).jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Dancers (200549329).jpg"
+   }
+  },
+  {
+   "say": "It's called Slowester, at Beate Uwe near Alexanderplatz. Socks are allowed.",
+   "show": "It's called Slowester, at Beate Uwe near Alexanderplatz. Socks are allowed.",
+   "visual": {
+    "type": "versus",
+    "kicker": "SLOWESTER AT BEATE UWE",
+    "left": {
+     "label": "THU 31 DEC",
+     "value": "21:00"
+    },
+    "right": {
+     "label": "UNTIL",
+     "value": "09:00"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "bounce",
+   "photo": "File:Dance blur (200552472).jpg"
+  },
+  {
+   "say": "There's a ball pit. For adults. On New Year's Eve.",
+   "show": "There's a ball pit. For adults. On New Year's Eve.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "star",
+    "title": "A BALL PIT",
+    "pill": "FOR ADULTS"
+   },
+   "pose": "point_up",
+   "emotion": "star",
+   "move": "hop",
+   "photo": "File:Balls & Colors.JPG"
+  },
+  {
+   "say": "There's also a snack buffet, and a glass of champagne when you arrive.",
+   "show": "There's also a snack buffet, and a glass of champagne when you arrive.",
+   "visual": {
+    "type": "list",
+    "kicker": "INCLUDED",
+    "items": [
+     "Champagne welcome",
+     "Snack buffet",
+     "Ball pit"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "yum",
+   "move": "slide",
+   "photo": "File:Champagne-glasses-1940262 1920.jpg"
+  },
+  {
+   "say": "It costs thirty euros, and you must be twenty-one or older.",
+   "show": "It costs €30, and you must be 21 or older.",
+   "visual": {
+    "type": "number",
+    "label": "TICKETS",
+    "value": "€30",
+    "sub": "Age 21+"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "hop",
+   "photo": "File:Alexanderplatz Berlin at night 2024-01-21 03.jpg"
+  },
+  {
+   "say": "Two rules: no photos, and no smoking inside.",
+   "show": "Two rules: no photos, and no smoking inside.",
+   "visual": {
+    "type": "list",
+    "kicker": "THE RULES",
+    "items": [
+     "No shoes",
+     "No photos",
+     "No smoking"
+    ]
+   },
+   "pose": "worried",
+   "emotion": "think",
+   "move": "shake",
+   "photo": "File:Color balls 2.jpg"
+  },
+  {
+   "say": "Barefoot or fun socks? Follow for Berlin's strangest parties!",
+   "show": "Barefoot or fun socks? Follow for Berlin's strangest parties!",
+   "visual": {
+    "type": "cta",
+    "line1": "BAREFOOT",
+    "line2": "OR FUN SOCKS?",
+    "verdict": "WASH YOUR FEET",
+    "follow_reason": "STRANGE PARTIES"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Das Schuhregal (14639392554).jpg"
+  }
+ ]
+}

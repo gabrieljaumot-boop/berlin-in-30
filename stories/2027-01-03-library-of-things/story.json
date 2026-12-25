@@ -1,0 +1,177 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "library-of-things",
+ "topic": "money",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 10311,
+ "outfit": "hoodie",
+ "hat": "none",
+ "send_to": "the flatmate who wants to buy everything",
+ "german": [
+  "Bibliothek der Dinge",
+  "Tempelhof-Schöneberg"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE KARAOKE RULE",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Bibliothek der Dinge in Tempelhof-Schöneberg: Nintendo Switch 2, karaoke machine, disco ball, speakers, drill, tool box, Polaroid camera and more. 4 weeks, pick up at that library, some items have an age limit. Search voebb.de. A library card costs €10 a year (€5 reduced). What would you borrow?",
+ "story_poll": {
+  "q": "Borrow first?",
+  "a": "Nintendo Switch",
+  "b": "Karaoke machine"
+ },
+ "caption": {
+  "text": "Berlin lends you a Nintendo Switch, free with a library card 🎮📚\nFree things to do in Berlin with a library card: the Bibliothek der Dinge 🐻\n\n💳 Library card: €10 a year, €5 reduced\n🎮 Nintendo Switch 2\n🎤 Karaoke machine, 🪩 disco ball, 🔊 speakers\n🔧 Drill, jigsaw, tool box\n📸 Polaroid camera, ring light\n📅 4 weeks, and you can renew if nobody is waiting\n📍 These items: Tempelhof-Schöneberg libraries. Other districts have their own list\n💻 Search on voebb.de: \"Bibliothek der Dinge\"\n🔞 Some items have an age limit\n📷 Photos: symbolic pictures\n\n👯 For the flatmate who wants to buy everything 🛒\n\n🐻 Follow @berlinin30 for more Berlin secrets.",
+  "hashtags": [
+   "Berlin",
+   "FreeBerlin",
+   "BerlinTips",
+   "ExpatsInBerlin",
+   "Library"
+  ],
+  "alt_text": "Animated Berlin bear explains the Bibliothek der Dinge, where people with a Berlin library card can borrow a Nintendo Switch 2, a karaoke machine, a disco ball or a drill for four weeks at no extra cost."
+ },
+ "sources": [
+  {
+   "name": "District office Tempelhof-Schöneberg: Bibliothek der Dinge (items, 4 weeks)",
+   "url": "https://www.berlin.de/ba-tempelhof-schoeneberg/aktuelles/pressemitteilungen/2025/pressemitteilung.1603010.php"
+  },
+  {
+   "name": "Stadtbibliothek Friedrichshain-Kreuzberg: free with a library card",
+   "url": "https://www.berlin.de/stadtbibliothek-friedrichshain-kreuzberg/angebote/highlights/bibliothek-der-dinge-931531.php"
+  },
+  {
+   "name": "Walk of Berlin: €10 card",
+   "url": "https://www.walkofberlin.com/post/berlin-public-libraries"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin lends you a Nintendo Switch. It's free with a library card.",
+   "show": "Berlin lends you a Nintendo Switch. It's free with a library card.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN SECRETS",
+    "lines": [
+     "BERLIN LENDS",
+     "YOU A SWITCH"
+    ],
+    "lines2": [
+     "FREE WITH A",
+     "LIBRARY CARD"
+    ],
+    "hot": [
+     "SWITCH",
+     "FREE"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "shake",
+   "photo": "File:Nintendo Switch 2 in Handheld Mode.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Berlin AmerikaGedenkBibliothek 2.jpg"
+   }
+  },
+  {
+   "say": "It's the Bibliothek der Dinge: the library of things. The card: ten euros a year.",
+   "show": "It's the Bibliothek der Dinge: the library of things. The card: €10 a year.",
+   "visual": {
+    "type": "versus",
+    "kicker": "LIBRARY OF THINGS",
+    "left": {
+     "label": "CARD",
+     "value": "€10 / YEAR"
+    },
+    "right": {
+     "label": "BORROWING",
+     "value": "€0"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "euro",
+   "move": "bounce",
+   "photo": "File:Berlin Stadtbibliothek 1.jpg"
+  },
+  {
+   "say": "They also have a karaoke machine, a disco ball and speakers.",
+   "show": "They also have a karaoke machine, a disco ball and speakers.",
+   "visual": {
+    "type": "list",
+    "kicker": "FOR YOUR PARTY",
+    "items": [
+     "Karaoke machine",
+     "Disco ball",
+     "Speakers"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Karaoke (12685579434).jpg",
+   "photo_b": "File:Disco Ball Club 64 Dresden.jpg"
+  },
+  {
+   "say": "New flat? Borrow the drill. You don't need to buy one.",
+   "show": "New flat? Borrow the drill. You don't need to buy one.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "house",
+    "title": "BORROW A DRILL",
+    "pill": "DON'T BUY ONE"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "hop",
+   "photo": "File:Cordless electric (screw) drill.jpg"
+  },
+  {
+   "say": "You keep each thing for four weeks. That's twenty-eight days of karaoke.",
+   "show": "You keep each thing for 4 weeks. That's 28 days of karaoke.",
+   "visual": {
+    "type": "number",
+    "label": "LOAN TIME",
+    "value": "4 WEEKS",
+    "sub": "Sorry, neighbours"
+   },
+   "pose": "point_up",
+   "emotion": "laugh",
+   "move": "bounce",
+   "photo": "File:Karaoke Night at DPTA (7091526).jpg"
+  },
+  {
+   "say": "These are in Tempelhof-Schöneberg. Other districts have others.",
+   "show": "These are in Tempelhof-Schöneberg. Other districts have others.",
+   "visual": {
+    "type": "headline",
+    "kicker": "CHECK VOEBB.DE",
+    "title": "EACH DISTRICT",
+    "sub": "Has its own things"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Berlin Stadtbibliothek 2.jpg"
+  },
+  {
+   "say": "What would you borrow first? Follow for more Berlin secrets!",
+   "show": "What would you borrow first? Follow for more Berlin secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "BORROW FIRST:",
+    "line2": "SWITCH OR KARAOKE?",
+    "verdict": "GET THE CARD",
+    "follow_reason": "BERLIN SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Nintendo Switch 2 in Handheld Mode.jpg"
+  }
+ ]
+}
