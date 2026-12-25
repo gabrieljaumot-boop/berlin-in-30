@@ -108,7 +108,8 @@
    "pose": "explain",
    "emotion": "cool",
    "move": "bounce",
-   "photo": "File:Pan-Pot Party 06.jpg"
+   "photo": "File:Pan-Pot Party 21.jpg",
+   "focus": 0.45
   },
   {
    "say": "Why free? The club only asks for a donation, if you want.",
@@ -122,7 +123,8 @@
    "pose": "point_up",
    "emotion": "think",
    "move": "peek",
-   "photo": "File:Pan-Pot Party 21.jpg"
+   "photo": "File:Cookies Nightclub Berlin Dancing.jpg",
+   "lift": 0.42
   },
   {
    "say": "There's no dress code. But it's eighteen plus, and no photos.",

@@ -111,7 +111,9 @@
    "pose": "explain",
    "emotion": "yum",
    "move": "hop",
-   "photo": "File:Königsberger Klopse (4109471923).jpg"
+   "photo": "File:Königsberger Klopse (4109471923).jpg",
+   "focus": 0.05,
+   "lift": 0.4
   },
   {
    "say": "Charlie Chaplin ate here. Jack Nicholson too.",

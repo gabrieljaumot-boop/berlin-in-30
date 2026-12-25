@@ -74,7 +74,7 @@
    "photo": "File:BQuell 02.jpg",
    "jump": true,
    "cut": {
-    "photo": "File:Berliner baerenquell-brauerei von sueden 2013.jpg"
+    "photo": "File:Bärenquell brauerei.jpg"
    }
   },
   {
@@ -95,7 +95,7 @@
    "pose": "celebrate",
    "emotion": "shock",
    "move": "bounce",
-   "photo": "File:Bärenquell brauerei.jpg"
+   "photo": "File:Bärenquell-Brauerei, Schnellerstraße 136, Niederschöneweide, Treptow-Köpenick, Berlin, 2019, Bild 2.jpg"
   },
   {
    "say": "Kater and Renate run until Sunday, the third of January.",
@@ -112,8 +112,7 @@
    "pose": "explain",
    "emotion": "party",
    "move": "dance",
-   "photo": "File:Berlin - Kater Club (Kater Blau) from the water 01.jpg",
-   "photo_b": "File:Wilde Renate Berlin Garden.jpg"
+   "photo": "File:Wilde Renate Berlin Garden.jpg"
   },
   {
    "say": "So sleep first, eat something, and still catch two nights.",
@@ -147,7 +146,7 @@
    "pose": "explain",
    "emotion": "euro",
    "move": "hop",
-   "photo": "File:Kater Blau Berlin Gate.jpg"
+   "photo": "File:Berlin - Kater Club (Kater Blau) from the water 01.jpg"
   },
   {
    "say": "One tip: check the club's Instagram first. Door rules can change.",

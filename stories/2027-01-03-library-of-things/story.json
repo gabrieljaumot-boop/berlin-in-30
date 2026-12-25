@@ -72,7 +72,7 @@
    "pose": "surprised",
    "emotion": "star",
    "move": "shake",
-   "photo": "File:Nintendo Switch 2 in Handheld Mode.jpg",
+   "photo": "File:Nintendo Switch 2 in Handheld Mode (stack).jpg",
    "jump": true,
    "cut": {
     "photo": "File:2020-08-09-Amerika-Gedenkbibliothek-Bluecherplatz-Berlin-Kreuzberg.jpg"
@@ -113,8 +113,7 @@
    "pose": "celebrate",
    "emotion": "party",
    "move": "dance",
-   "photo": "File:Karaoke (12685579434).jpg",
-   "photo_b": "File:Disco Ball Club 64 Dresden.jpg"
+   "photo": "File:Disco Ball Club 64 Dresden.jpg"
   },
   {
    "say": "New flat? Borrow the drill. You don't need to buy one.",
@@ -171,7 +170,7 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Nintendo Switch 2 in Handheld Mode.jpg"
+   "photo": "File:Nintendo Switch 2 in Handheld Mode (stack).jpg"
   }
  ]
 }

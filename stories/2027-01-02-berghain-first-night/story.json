@@ -68,10 +68,10 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "hop",
-   "photo": "File:Berghain Berlin Southeast View.jpg",
+   "photo": "File:2023 ehemaliges Heizkraftwerk Friedrichshain.jpg",
    "jump": true,
    "cut": {
-    "photo": "File:2023 ehemaliges Heizkraftwerk Friedrichshain.jpg"
+    "photo": "File:Berghain - Panorama Bar 2017.jpg"
    }
   },
   {
@@ -92,7 +92,8 @@
    "pose": "celebrate",
    "emotion": "star",
    "move": "bounce",
-   "photo": "File:Berghain IMG 0627.jpg"
+   "photo": "File:Berghain IMG 0627.jpg",
+   "lift": 0.35
   },
   {
    "say": "Many regulars come on Sunday, the third of January, after breakfast.",
@@ -123,7 +124,7 @@
    "pose": "explain",
    "emotion": "cool",
    "move": "dance",
-   "photo": "File:Berghain - Panorama Bar 2017.jpg"
+   "photo": "File:Berghain Berlin Southeast View.jpg"
   },
   {
    "say": "On the big floor: Steffi, Amotik and Phase Fatale. That's harder techno.",
@@ -140,7 +141,8 @@
    "pose": "explain",
    "emotion": "party",
    "move": "shake",
-   "photo": "File:Berghain Berlin Concert.jpg"
+   "photo": "File:Berghain Berlin Concert.jpg",
+   "lift": 0.42
   },
   {
    "say": "One rule never changes: your phone camera gets a sticker.",
@@ -154,7 +156,7 @@
    "pose": "worried",
    "emotion": "think",
    "move": "slide",
-   "photo": "File:2023 ehemaliges Heizkraftwerk Friedrichshain.jpg"
+   "photo": "File:2024-08-08-Heizkraftwerk-Friedrichshain-Berghain-Eingang.jpg"
   },
   {
    "say": "Midnight, or after breakfast? Follow for Berlin club secrets!",
@@ -169,7 +171,7 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Berghain Berlin Southeast View.jpg"
+   "photo": "File:2023 ehemaliges Heizkraftwerk Friedrichshain.jpg"
   }
  ]
 }

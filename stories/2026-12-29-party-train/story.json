@@ -74,7 +74,7 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "shake",
-   "photo": "File:Christmas train of S-Bahn Berlin 20261213 02.jpg",
+   "photo": "File:Clp 20070602 275 959-5 Twh Erkner.jpg",
    "jump": true,
    "cut": {
     "photo": "File:S-Bahn ET165 1984 Innenraum.jpg"
@@ -98,7 +98,7 @@
    "pose": "celebrate",
    "emotion": "star",
    "move": "bounce",
-   "photo": "File:Historischer Zug der S-Bahn Berlin in Gesundbrunnen 1.jpg"
+   "photo": "File:Christmas train of S-Bahn Berlin 20261213 02.jpg"
   },
   {
    "say": "At midnight, you're between Friedrichstraße and Hauptbahnhof, with fireworks in the windows.",
@@ -112,7 +112,8 @@
    "pose": "point_up",
    "emotion": "aww",
    "move": "slide",
-   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg"
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg",
+   "lift": 0.42
   },
   {
    "say": "Third class costs eighty-nine euros. Yes, this train still has third class.",
@@ -163,7 +164,8 @@
    "pose": "worried",
    "emotion": "worried",
    "move": "shake",
-   "photo": "File:Clp 20070602 275 959-5 Twh Erkner.jpg"
+   "photo": "File:Historischer Zug der S-Bahn Berlin in Gesundbrunnen 1.jpg",
+   "full": false
   },
   {
    "say": "Train or club on the thirty-first? Follow for Berlin secrets!",
@@ -178,7 +180,7 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Christmas train of S-Bahn Berlin 20261213 02.jpg"
+   "photo": "File:Clp 20070602 275 959-5 Twh Erkner.jpg"
   }
  ]
 }

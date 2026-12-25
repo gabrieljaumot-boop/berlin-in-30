@@ -71,8 +71,9 @@
    "photo": "File:Please remove your shoes (4760670164).jpg",
    "jump": true,
    "cut": {
-    "photo": "File:Dancers (200549329).jpg"
-   }
+    "photo": "File:Color balls 2.jpg"
+   },
+   "focus": 0.2
   },
   {
    "say": "It's called Slowester, at Beate Uwe near Alexanderplatz. Socks are allowed.",
@@ -154,7 +155,7 @@
    "pose": "worried",
    "emotion": "think",
    "move": "shake",
-   "photo": "File:Color balls 2.jpg"
+   "photo": "File:Alexanderplatz at night with blurred moving tram.jpg"
   },
   {
    "say": "Barefoot or fun socks? Follow for Berlin's strangest parties!",
@@ -169,7 +170,8 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Please remove your shoes (4760670164).jpg"
+   "photo": "File:Please remove your shoes (4760670164).jpg",
+   "focus": 0.2
   }
  ]
 }

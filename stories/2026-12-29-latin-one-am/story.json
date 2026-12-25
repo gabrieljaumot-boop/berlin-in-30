@@ -67,10 +67,10 @@
    "pose": "surprised",
    "emotion": "party",
    "move": "dance",
-   "photo": "File:Cookies Nightclub Berlin Dancing.jpg",
+   "photo": "File:Pisco Sour Cocktail.jpg",
    "jump": true,
    "cut": {
-    "photo": "File:Friedrichshain by night, Berlin, July 10th, 2025 - 10 RAW Gelände Nightclub.jpg"
+    "photo": "File:Baile de cumbia Mompox (left).jpg"
    }
   },
   {
@@ -111,7 +111,7 @@
    "pose": "point_up",
    "emotion": "cool",
    "move": "dance",
-   "photo": "File:Baile de cumbia en Fiestas de independencia de Colombia, Mompox, Bolivar.jpg"
+   "photo": "File:Baile de cumbia Mompox (right).jpg"
   },
   {
    "say": "At the bar: pisco and Fernet, like in Santiago or Buenos Aires.",
@@ -127,7 +127,7 @@
    "pose": "explain",
    "emotion": "yum",
    "move": "hop",
-   "photo": "File:Pisco Sour Cocktail.jpg"
+   "photo": "File:Pisco Sour 2.jpg"
   },
   {
    "say": "Tickets start at around twenty-one euros.",
@@ -141,7 +141,8 @@
    "pose": "explain",
    "emotion": "euro",
    "move": "slide",
-   "photo": "File:Pisco Sour 2.jpg"
+   "photo": "File:Friedrichshain by night, Berlin, July 10th, 2025 - 10 RAW Gelände Nightclub.jpg",
+   "lift": 0.3
   },
   {
    "say": "And if you want techno later? You're on RAW, with clubs right next door.",
@@ -170,7 +171,7 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Cookies Nightclub Berlin Dancing.jpg"
+   "photo": "File:Pisco Sour Cocktail.jpg"
   }
  ]
 }
