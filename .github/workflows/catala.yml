@@ -1,0 +1,25 @@
+# Test only: does Gemini TTS speak real Catalan? Never merge.
+name: catala
+on:
+  push:
+    branches: [test-veu-catala]
+    paths: ["catala/**.py", ".github/workflows/catala.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q soundfile scipy numpy pillow
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python catala/step.py
+      - run: |
+          git config user.name "berlin-in-30 voice bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A catala; git diff --cached --quiet && exit 0
+          git commit -qm "catala: results"; git pull -q --rebase; git push -q
