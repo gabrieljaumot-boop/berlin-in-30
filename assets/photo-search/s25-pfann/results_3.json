@@ -1,0 +1,29 @@
+{
+ "query": "Pfannkuchen Bäckerei Berlin",
+ "results": [
+  {
+   "title": "File:10BerlinerPfannis.jpg",
+   "author": "Lear 21",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 1934,
+   "h": 842,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/10BerlinerPfannis.jpg/960px-10BerlinerPfannis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:10BerlinerPfannis.jpg",
+   "date": "2022-04-07",
+   "index": 1
+  },
+  {
+   "title": "File:MiniBerliner.jpg",
+   "author": "Lear 21",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 4032,
+   "h": 3024,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/MiniBerliner.jpg/960px-MiniBerliner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:MiniBerliner.jpg",
+   "date": "2020-05-10",
+   "index": 2
+  }
+ ]
+}
