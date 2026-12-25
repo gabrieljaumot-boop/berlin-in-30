@@ -524,6 +524,19 @@ class Renderer:
             img.alpha_composite(sh, (int((W - W * GS) / 2), GOY + 6 + (55 if tz_on else 0)))
         img.alpha_composite(sl, (int((W - W * GS) / 2), GOY + (55 if tz_on else 0)))
         self.mascot.draw(img, t)
+        rh = sc.get("rehook")
+        if rh and not getattr(self, "_still", False):           # re-hook (25 Dec 2026): a "BUT..." sticker slides in at ~10 s, where viewers leave
+            p_ = prog(lt, rh.get("at", 0.08), 0.28); out_ = prog(lt, rh.get("hold", 1.7), 0.3)
+            if p_ > 0 and out_ < 1:
+                s_ = rh.get("text", "BUT…").upper(); col_ = tuple(rh.get("color", YEL))
+                tl_ = text_layer(s_, font(ANTON, 118), NAVY)
+                bw_, bh_ = tl_.width + 90, tl_.height + 56
+                lay_ = Image.new("RGBA", (bw_ + 20, bh_ + 20), (0, 0, 0, 0)); d_ = ImageDraw.Draw(lay_)
+                d_.rounded_rectangle((14, 16, bw_ + 14, bh_ + 16), radius=30, fill=(0, 0, 0, 110))      # drop shadow
+                d_.rounded_rectangle((4, 4, bw_ + 4, bh_ + 4), radius=30, fill=col_ + (255,), outline=WHITE + (255,), width=8)
+                lay_.alpha_composite(tl_, (4 + (bw_ - tl_.width) // 2, 4 + (bh_ - tl_.height) // 2 - 6))
+                x_ = W / 2 + 140 + (W * 0.9) * (1 - ease_back(p_)) + 260 * ease_out(out_)    # slides in from the right, no zoom
+                paste(img, lay_, x_, rh.get("y", 455), alpha=1 - out_, rot=rh.get("rot", -7))
         if i == len(self.starts) - 1 and vis["type"] == "cta":
             brand.end_stamp(img, lt, vis.get("follow_at", max(1.6, (e - s) - 1.8)), self.tcol, self.story.get("topic") in ("money", "plans"))
         if getattr(self, "_still", False): return img.convert("RGB")

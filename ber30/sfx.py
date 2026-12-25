@@ -99,6 +99,7 @@ def events_for(story, starts, ends):
         if typ == "cta" and v.get("verdict"): ev.append((s + v.get("verdict_at", min(1.0, dur * 0.3)) + 0.2, "thud"))
         if typ == "cta": fa = v.get("follow_at", max(1.6, dur - 1.8)); ev += [(s + fa - 0.2, "jingle"), (s + fa + 0.25, "thud"), (s + fa + 0.27, "clack")]
         if sc.get("then"): ev.append((s + sc["then"]["at"], "boing"))
+        if sc.get("rehook"): a_ = sc["rehook"].get("at", 0.08); ev += [(s + a_ - 0.05, "whoosh"), (s + a_ + 0.22, "thud")]
     return sorted(ev)
 
 def make(T, events, path):

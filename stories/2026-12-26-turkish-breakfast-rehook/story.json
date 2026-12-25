@@ -1,0 +1,183 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "outfit": "chef",
+ "german": [
+  "Kottbusser Damm",
+  "Neukölln",
+  "Kreuzberg"
+ ],
+ "story_poll": {
+  "q": "Turkish breakfast:",
+  "a": "Honey + kaymak",
+  "b": "Eggs + sucuk"
+ },
+ "sources": [
+  {
+   "name": "Top10 Berlin – Turkish breakfast ranking 2026",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/turkish-breakfast"
+  },
+  {
+   "name": "Top10 Berlin – Balkaymak Simit Evi (bal kaymak, prices, address)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/turkish-breakfast/balkaymak-simit-evi"
+  },
+  {
+   "name": "Top10 Berlin – Uzun Masa (Serpme Kahvaltı €18 per person, samovar tea)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/turkish-breakfast/uzun-masa-3"
+  },
+  {
+   "name": "Uzun Masa – official site (address, Instagram)",
+   "url": "https://www.uzunmasa.de/"
+  },
+  {
+   "name": "Top10 Berlin – La Femme Kahvaltı ve Simit Evi (warm simit with every dish, address)",
+   "url": "https://www.top10berlin.de/en/cat/eating-257/turkish-breakfast/la-femme-kahvalti-ve-simit-evi"
+  }
+ ],
+ "slug": "turkish-breakfast-rehook",
+ "seed": 2263,
+ "trial": true,
+ "send_to": "the friend you always do long breakfasts with",
+ "teaser": {
+  "text": "WAIT FOR OUR NUMBER 1",
+  "from": 1,
+  "to": 1
+ },
+ "pinned_comment": "Our ranking, built with Top10 Berlin's 2026 Turkish breakfast guide (prices checked 24 December, menus can differ). Holiday hours can change: call first. The food photos show the dishes, not these exact places. Spread for two, or honey and kaymak?",
+ "caption": {
+  "text": "Berlin's biggest breakfast costs €18, and you can't order it alone 🇹🇷🍳\nBest Turkish breakfast in Berlin: where to eat kahvaltı 🫖\n\n🧀 Serpme kahvaltı at Uzun Masa @uzunmasaberlin, Sanderstr. 1, Neukölln 📍\n💶 €18 each, from 2 people, black tea included 🫖\n🥇 Our number 1: Balkaymak Simit Evi, Gneisenaustr. 3, Kreuzberg 📍\n🍯 Bal kaymak = honey + clotted cream, with warm simit 🥯\n💶 Breakfast plates from about €12\n🥉 La Femme @lafemmekreuzberg, Kottbusser Damm 77, Kreuzberg 📍\n🍳 Eggs and sucuk, straight from the pan\n🎄 Holiday hours can change: call before you go\n\n👯 Who are you taking? The spread needs two\n\n🐻 Follow @berlinin30 for Berlin's best food.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "TurkishBreakfast",
+   "BerlinBreakfast",
+   "Kahvalti"
+  ],
+  "alt_text": "Animated Berlin bear in a chef outfit shows Turkish breakfast in Berlin: the 18-euro shared spread at Uzun Masa in Neukölln, honey and clotted cream at Balkaymak in Kreuzberg, and eggs from the pan at La Femme."
+ },
+ "scenes": [
+  {
+   "say": "This Turkish breakfast costs eighteen euros. And you can't order it alone.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FOOD",
+    "lines": [
+     "€18",
+     "BREAKFAST"
+    ],
+    "hot": [
+     "€18",
+     "ALONE"
+    ],
+    "lines2": [
+     "NOT FOR",
+     "ALONE"
+    ],
+    "flag_icon": "flag_tr",
+    "flags": [
+     [
+      190,
+      1180,
+      230,
+      -8
+     ]
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Vankahvalti.jpg",
+   "cut": {
+    "photo": "File:Turkish Breakfast Spread.jpg"
+   },
+   "show": "This Turkish breakfast costs eighteen euros. And you can't order it alone."
+  },
+  {
+   "say": "It's the serpme spread at Uzun Masa, in Neukölln. Two people minimum, tea included.",
+   "visual": {
+    "type": "headline",
+    "kicker": "NEUKÖLLN · €18 EACH",
+    "title": "UZUN MASA",
+    "sub": "tea included",
+    "stamp": "MIN. 2 PEOPLE",
+    "stamp_at": 2.6
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "slide",
+   "photo": "File:Breakfast 1240765.jpg",
+   "photo_b": "File:Breakfast in Turkey.jpg",
+   "lift": 0.42,
+   "show": "It's the serpme spread at Uzun Masa, in Neukölln. Two people minimum, tea included."
+  },
+  {
+   "say": "But our number one is just two things. Honey and clotted cream.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "drop",
+    "title": "HONEY + CLOTTED CREAM",
+    "pill": "#1 · BAL KAYMAK"
+   },
+   "rehook": {
+    "text": "BUT…"
+   },
+   "pose": "surprised",
+   "emotion": "aww",
+   "move": "peek",
+   "photo": "File:Kaymak in Turkey.jpg",
+   "photo_b": "File:Breakfast in Turkey5.jpg",
+   "show": "But our number one is just two things. Honey and clotted cream."
+  },
+  {
+   "say": "Balkaymak, in Kreuzberg, serves it with warm simit. Plates from about twelve euros.",
+   "visual": {
+    "type": "versus",
+    "kicker": "BREAKFAST FOR ONE",
+    "left": {
+     "label": "SPREAD",
+     "value": "€18"
+    },
+    "right": {
+     "label": "BALKAYMAK",
+     "value": "€12+"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "yum",
+   "move": "bounce",
+   "photo": "File:Turkish tea and simit.jpg",
+   "photo_b": "File:Simit.jpg",
+   "show": "Balkaymak, in Kreuzberg, serves it with warm simit. Plates from about twelve euros."
+  },
+  {
+   "say": "Third: La Femme, on Kottbusser Damm. Eggs and sucuk, straight from the pan.",
+   "visual": {
+    "type": "headline",
+    "kicker": "#3 · KOTTBUSSER DAMM",
+    "title": "LA FEMME",
+    "sub": "eggs + sucuk from the pan"
+   },
+   "pose": "neutral",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:20240810 Simit Toast Restaurant La Femme Berlin anagoria.jpg",
+   "photo_b": "File:Breakfast eggs 1240772.jpg",
+   "show": "Third: La Femme, on Kottbusser Damm. Eggs and sucuk, straight from the pan."
+  },
+  {
+   "say": "Spread or honey? Who are you taking? Follow for Berlin's best food!",
+   "visual": {
+    "type": "cta",
+    "verdict": "GO AS TWO"
+   },
+   "pose": "excited",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Vankahvalti.jpg",
+   "show": "Spread or honey? Who are you taking? Follow for Berlin's best food!"
+  }
+ ]
+}
