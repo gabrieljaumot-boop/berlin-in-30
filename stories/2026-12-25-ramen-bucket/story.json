@@ -1,0 +1,162 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "ramen-bucket",
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 2512,
+ "outfit": "chef",
+ "send_to": "the flatmate you cook with on cold Sundays",
+ "teaser": {
+  "text": "WAIT FOR THE CATCH",
+  "from": 1,
+  "to": 4
+ },
+ "german": [
+  "Zionskirche"
+ ],
+ "pinned_comment": "Food Technique Berlin is run by Christopher Selig. The red bucket began in the pandemic, and The Berliner still described it in 2025. Pick-up days change, and we found no dates for this Christmas week, so check foodtechniqueberlin.de or their Instagram. Would you eat ramen from a bucket?",
+ "story_poll": {
+  "q": "Ramen from a bucket?",
+  "a": "Yes, now",
+  "b": "Only in a bowl"
+ },
+ "caption": {
+  "text": "This Berlin ramen came out of a window, in a red bucket 🍜🪣\nSecret ramen in Berlin: how to get it 🤫\n\n👨‍🍳 Food Technique Berlin @foodtechniqueberlin, near Zionskirche 📍\n💶 €16 per ramen kit (one bowl)\n🍜 Soup, fresh noodles and toppings, ready in 5-10 minutes\n🍄 No meat? Mushroom shoyu or mushroom tantanmen\n🪣 It began in the pandemic: soup for the neighbours, from the second floor\n🖥️ Order online first, then pick it up\n📅 Pick-up days change: check their Instagram before you go\n📷 Photos show the dishes, not this exact kitchen\n\n👯 Who are you cooking for?\n\n🐻 Follow @berlinin30 for Berlin food secrets.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "Ramen",
+   "BerlinEats",
+   "PrenzlauerBerg"
+  ],
+  "alt_text": "Animated Berlin bear in a chef hat explains Food Technique Berlin, a ramen maker near Zionskirche who lowered soup to neighbours from a window in a red bucket. A ramen kit costs 16 euros and must be ordered online first."
+ },
+ "sources": [
+  {
+   "name": "Food Technique Berlin: shop (€16 per kit, varieties)",
+   "url": "https://www.foodtechniqueberlin.de/shop"
+  },
+  {
+   "name": "Food Technique Berlin: FAQ (5-10 minutes, order first)",
+   "url": "https://www.foodtechniqueberlin.de/faq"
+  },
+  {
+   "name": "muxmäuschenwild, 21 April 2026: the red bucket, pandemic, second floor",
+   "url": "https://www.muxmaeuschenwild.de/magazin/ramen-kreationen-aus-dem-wohnzimmerfenster/"
+  },
+  {
+   "name": "Cee Cee: ramen from the red bucket",
+   "url": "https://ceecee.cc/en/ramen-aus-dem-roten-eimer-die-ramen-kits-fuer-zuhause-von-food-technique-berlin/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin ramen came out of a window. In a red bucket.",
+   "show": "This Berlin ramen came out of a window. In a red bucket.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FOOD",
+    "lines": [
+     "RAMEN FROM",
+     "A WINDOW"
+    ],
+    "lines2": [
+     "IN A RED",
+     "BUCKET"
+    ],
+    "hot": [
+     "A WINDOW",
+     "BUCKET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "It's Food Technique, near Zionskirche. One ramen kit costs sixteen euros, and you finish it at home.",
+   "show": "It's Food Technique, near Zionskirche. One ramen kit costs €16, and you finish it at home.",
+   "visual": {
+    "type": "number",
+    "label": "FOOD TECHNIQUE",
+    "value": "€16",
+    "sub": "One kit = one bowl"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "slide"
+  },
+  {
+   "say": "It started in the pandemic. The chef lowered soup to his neighbours, from the second floor.",
+   "show": "It started in the pandemic. The chef lowered soup to his neighbours, from the second floor.",
+   "visual": {
+    "type": "headline",
+    "kicker": "HOW IT STARTED",
+    "title": "SOUP FOR THE NEIGHBOURS",
+    "sub": "By bucket"
+   },
+   "pose": "point_up",
+   "emotion": "aww",
+   "move": "peek"
+  },
+  {
+   "say": "Inside: soup, fresh noodles and toppings. Your bowl is ready in ten minutes.",
+   "show": "Inside: soup, fresh noodles and toppings. Your bowl is ready in 10 minutes.",
+   "visual": {
+    "type": "list",
+    "kicker": "IN THE KIT",
+    "items": [
+     "Soup",
+     "Fresh noodles",
+     "Toppings"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "yum",
+   "move": "bounce"
+  },
+  {
+   "say": "Not into meat? They make a mushroom shoyu and a mushroom tantanmen too.",
+   "show": "Not into meat? They make a mushroom shoyu and a mushroom tantanmen too.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "MUSHROOM RAMEN",
+    "pill": "NO MEAT? NO PROBLEM"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "hop"
+  },
+  {
+   "say": "The catch: you can't just walk in. Order online first, then pick it up.",
+   "show": "The catch: you can't just walk in. Order online first, then pick it up.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE CATCH",
+    "title": "ORDER FIRST",
+    "sub": "Online, then pick it up"
+   },
+   "pose": "worried",
+   "emotion": "think",
+   "move": "slide"
+  },
+  {
+   "say": "Restaurant, or ramen in your own kitchen? Follow for more Berlin food secrets!",
+   "show": "Restaurant, or ramen in your own kitchen? Follow for more Berlin food secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "RESTAURANT, OR",
+    "line2": "YOUR OWN KITCHEN?",
+    "verdict": "TRY THE BUCKET",
+    "follow_reason": "FOOD SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}
