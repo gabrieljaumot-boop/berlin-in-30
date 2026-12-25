@@ -1,0 +1,26 @@
+{
+ "text": "Saps quin és el dia més bonic de l'any a Barcelona? <short pause> No és Nadal. És Sant Jordi! Cada vint-i-tres d'abril, els carrers s'omplen de roses i de llibres. Passeja per la Rambla de Catalunya, tria una novel·la, i regala-la a algú que estimis. I un consell: vés-hi al matí, que a la tarda no s'hi pot ni caminar!",
+ "style": "Native Catalan speaker from Barcelona, speaking Central Catalan (català central), NOT Spanish: neutral vowels (vocal neutra), open and closed e and o, voiced s, Catalan ll and ny. Friendly local hosting an Instagram reel, brisk, warm, a smile in the voice, every word clear.",
+ "takes": [
+  [
+   "1-veu-del-barli",
+   "gemini-3.8-flash-tts",
+   17.6
+  ],
+  [
+   "2-achird-home",
+   "gemini-3.8-flash-tts",
+   18.0
+  ],
+  [
+   "3-sulafat-dona",
+   "gemini-3.8-flash-lite-tts",
+   19.9
+  ],
+  [
+   "4-locutor-castella",
+   "gemini-3.8-flash-lite-tts",
+   18.1
+  ]
+ ]
+}
