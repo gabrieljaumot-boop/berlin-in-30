@@ -1,0 +1,159 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "no-lineup",
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 2513,
+ "outfit": "party",
+ "hat": "headphones",
+ "hook_lift": 0.5,
+ "send_to": "the friend who dances without checking the line-up",
+ "german": [
+  "Ostkreuz"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE PRICE",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Faceless Trance by Sachsentrance: Sat 26 Dec 23:00 to Sun 27 Dec 07:00 at ://about blank, Markgrafendamm 24c. Resident Advisor lists €12 to €15; the cheapest tier was sold out on 16 December. In their words: \"No headliners. No hierarchy.\" Would you buy a ticket without a line-up?",
+ "story_poll": {
+  "q": "A party with no line-up?",
+  "a": "I'm in",
+  "b": "I need names"
+ },
+ "caption": {
+  "text": "This Berlin party has zero big names, and won't tell you who's playing 🤫🎧\nBerlin party on 26 December: trance and techno with no line-up 🪩\n\n🎭 Faceless Trance, by the Sachsentrance collective\n📅 Sat 26 December, 23:00 → Sun 27 December, 07:00\n💸 Every artist is paid the same. No headliners\n📍 ://about blank, Markgrafendamm 24c 🚆 S Ostkreuz\n🎟️ About €15 on Resident Advisor. Check the price before you go 💶\n🔞 18+, no photos, no strict dress code\n📷 Party photos: other events\n\n👯 Who are you taking? Perfect for friends who trust the music\n\n🐻 Follow @berlinin30 for more Berlin nights.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "Trance",
+   "BerlinNightlife",
+   "BerlinParty"
+  ],
+  "alt_text": "Animated Berlin bear with headphones explains Faceless Trance, a party at about blank in Berlin on Saturday 26 December from 23:00 to 07:00 that keeps its line-up secret and pays every artist the same."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: Faceless Trance, 26 December 2026 (times, price, same pay, no line-up)",
+   "url": "https://ra.co/events/2573864"
+  },
+  {
+   "name": "technobeatscloud: event page (rules, price, S Ostkreuz)",
+   "url": "https://technobeatscloud.com/en/events/event/faceless-trance-about-blank-2026-12-26"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "show": "This Berlin party has zero big names. It won't even tell you who's playing.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "ZERO",
+     "BIG NAMES"
+    ],
+    "lines2": [
+     "WHO'S PLAYING?",
+     "IT'S SECRET"
+    ],
+    "hot": [
+     "ZERO",
+     "IT'S SECRET"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Rave is King - Flickr - kadluba.jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Techno-Club About Blank Markgrafendamm Berlin.jpg"
+   }
+  },
+  {
+   "say": "It's Faceless Trance, tomorrow, Saturday, the twenty-sixth of December. From eleven pm to seven am.",
+   "show": "It's Faceless Trance, tomorrow, Saturday, 26 December. From 11 pm to 7 am.",
+   "visual": {
+    "type": "versus",
+    "kicker": "SAT 26 DECEMBER",
+    "left": {
+     "label": "DOORS",
+     "value": "23:00"
+    },
+    "right": {
+     "label": "UNTIL",
+     "value": "07:00"
+    }
+   },
+   "pose": "explain",
+   "emotion": "party",
+   "move": "slide",
+   "photo": "File:Techno-Club About Blank Markgrafendamm Berlin.jpg"
+  },
+  {
+   "say": "Every DJ gets the same money. No headliners, no stars.",
+   "show": "Every DJ gets the same money. No headliners, no stars.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE IDEA",
+    "title": "SAME PAY FOR ALL",
+    "sub": "No headliners"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:Hey, Mister DJ (2008-01-20 20.07.34 by christina rutz).jpg"
+  },
+  {
+   "say": "It's at about blank, near Ostkreuz station. Tickets are about fifteen euros.",
+   "show": "It's at ://about blank, near S Ostkreuz. Tickets are about €15.",
+   "visual": {
+    "type": "number",
+    "label": "://ABOUT BLANK",
+    "value": "≈ €15",
+    "sub": "Near S Ostkreuz"
+   },
+   "pose": "point_up",
+   "emotion": "euro",
+   "move": "hop",
+   "photo": "File:2020-03-25 - About Blank.jpg",
+   "photo_b": "File:Bahnhof Ostkreuz Flickr 02.jpg"
+  },
+  {
+   "say": "Leave the camera in your pocket. Photos are not allowed on the dance floor.",
+   "show": "Leave the camera in your pocket. Photos are not allowed on the dance floor.",
+   "visual": {
+    "type": "list",
+    "kicker": "BEFORE YOU GO",
+    "items": [
+     "18+ only",
+     "No photos",
+     "No dress code"
+    ]
+   },
+   "pose": "worried",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:Oskreuz baustelle markgrafendamm ecke hauptstr 2023-09-03.png"
+  },
+  {
+   "say": "Would you go without a line-up? Follow for more Berlin nights!",
+   "show": "Would you go without a line-up? Follow for more Berlin nights!",
+   "visual": {
+    "type": "cta",
+    "line1": "NO LINE-UP:",
+    "line2": "WOULD YOU GO?",
+    "verdict": "TRUST THE MUSIC",
+    "follow_reason": "BERLIN NIGHTS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Rave is King - Flickr - kadluba.jpg"
+  }
+ ]
+}

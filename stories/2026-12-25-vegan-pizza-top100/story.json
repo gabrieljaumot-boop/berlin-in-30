@@ -1,0 +1,161 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "vegan-pizza-top100",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 2514,
+ "outfit": "chef",
+ "send_to": "the friend who says vegan pizza isn't pizza",
+ "german": [
+  "Prenzlauer Berg",
+  "Helmholtzplatz"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE PRICE",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "50 Top Pizza Europe 2026 ranks pizzerias outside Italy. Germany has five on the list, and Gemello (no. 57) is the only one in Berlin. Pizza prices: a menu from 26 November, €13 to €18. Guides disagree about Mondays, so check gemello.berlin before you go. Vegan cheese: yes or never?",
+ "story_poll": {
+  "q": "Vegan pizza?",
+  "a": "Yes please",
+  "b": "Never"
+ },
+ "caption": {
+  "text": "Berlin's highest-ranked pizza isn't classic: it's vegan, with zero milk 🍕🌱\nBest pizza in Berlin: Gemello, the only Berlin pizzeria in 50 Top Pizza Europe 2026, no. 57 🏆\n\n🍕 Gemello @gemello.berlin, Lettestraße 6, Prenzlauer Berg 📍 Helmholtzplatz\n🌱 100% vegan, with homemade plant cheese\n💶 Pizzas about €13-18\n📞 Book first: 50 Top Pizza says you need a reservation\n🕔 Open from 17:00, Sat + Sun from 14:00\n🎄 Holiday and Monday hours can differ: check before you go\n📷 Photos show pizza in general, not Gemello\n\n👯 Who are you taking? Bring the one who says vegan pizza isn't pizza 😏\n\n🐻 Follow @berlinin30 for Berlin's best food.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "VeganBerlin",
+   "Pizza",
+   "BerlinEats"
+  ],
+  "alt_text": "Animated Berlin bear in a chef hat explains Gemello, a vegan pizzeria in Prenzlauer Berg, the only Berlin pizzeria in the 50 Top Pizza Europe 2026 ranking, at number 57. Pizzas cost about 13 to 18 euros."
+ },
+ "sources": [
+  {
+   "name": "50 Top Pizza Europe 2026 (no. 57, only one in Berlin)",
+   "url": "https://www.50toppizza.it/50-top-pizza-europa-2026/"
+  },
+  {
+   "name": "50 Top Pizza: Gemello (reservation, address)",
+   "url": "https://www.50toppizza.it/referenza/gemello/"
+  },
+  {
+   "name": "The Berliner, September 2026: all-vegan",
+   "url": "https://www.the-berliner.com/food/best-pizza-berlin/"
+  },
+  {
+   "name": "Eat This: Gemello (homemade vegan cheese, hours)",
+   "url": "https://www.eatthisdot.com/en/restaurant/gemello"
+  },
+  {
+   "name": "coolibri: menu prices of 26 November",
+   "url": "https://coolibri.de/restaurant/gemello-berlin/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's highest-ranked pizza isn't classic. It's vegan, with zero milk.",
+   "show": "Berlin's highest-ranked pizza isn't classic. It's vegan, with zero milk.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FOOD",
+    "lines": [
+     "BERLIN'S TOP",
+     "RANKED PIZZA"
+    ],
+    "lines2": [
+     "ZERO MILK",
+     "IT'S VEGAN"
+    ],
+    "hot": [
+     "RANKED PIZZA",
+     "IT'S VEGAN"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Neapolitan pizza at Trappica (48701940197).jpg",
+   "jump": true,
+   "cut": {
+    "photo": "File:Pizza marinara (Napoli).jpg"
+   }
+  },
+  {
+   "say": "Gemello, in Prenzlauer Berg, is the only Berlin pizzeria on the list. Number fifty-seven in Europe, outside Italy.",
+   "show": "Gemello, in Prenzlauer Berg, is the only Berlin pizzeria on the list. Number 57 in Europe, outside Italy.",
+   "visual": {
+    "type": "number",
+    "label": "50 TOP PIZZA EUROPE 2026",
+    "value": "NO. 57",
+    "sub": "Gemello, Berlin"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:Pizza-napoletana.jpg"
+  },
+  {
+   "say": "No milk, no meat. They make their own cheese, from plants.",
+   "show": "No milk, no meat. They make their own cheese, from plants.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE SECRET",
+    "title": "HOMEMADE CHEESE",
+    "sub": "100% plants"
+   },
+   "pose": "point_up",
+   "emotion": "yum",
+   "move": "slide",
+   "photo": "File:Neapolitan pizza.jpg",
+   "photo_b": "File:Pizza marinara (Napoli).jpg"
+  },
+  {
+   "say": "A pizza costs about thirteen to eighteen euros.",
+   "show": "A pizza costs about €13 to €18.",
+   "visual": {
+    "type": "number",
+    "label": "ONE PIZZA",
+    "value": "€13-18",
+    "sub": "Prices from November"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "hop",
+   "photo": "File:Wood Fired Pizza Oven @ Via Farina - Omaha, NE.jpg"
+  },
+  {
+   "say": "Book a table first. You find it at Helmholtzplatz.",
+   "show": "Book a table first. You find it at Helmholtzplatz.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "calendar",
+    "title": "BOOK FIRST",
+    "pill": "HELMHOLTZPLATZ"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "peek",
+   "photo": "File:PrenzlauerBergLettestraße.jpg"
+  },
+  {
+   "say": "Vegan cheese: yes, or never? Follow for Berlin's best food!",
+   "show": "Vegan cheese: yes, or never? Follow for Berlin's best food!",
+   "visual": {
+    "type": "cta",
+    "line1": "VEGAN CHEESE:",
+    "line2": "YES OR NEVER?",
+    "verdict": "TRY IT ONCE",
+    "follow_reason": "BERLIN FOOD"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Neapolitan pizza at Trappica (48701940197).jpg"
+  }
+ ]
+}
