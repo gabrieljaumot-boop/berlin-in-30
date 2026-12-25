@@ -23,7 +23,7 @@
   "b": "Veggie"
  },
  "caption": {
-  "text": "This Berlin phở cooks for 12 hours, and you can watch the pot from the street 🍜👀\nBest pho in Berlin: where to go 🇻🇳\n\n🥇 Madame Ngo, Kantstraße 30, Charlottenburg 📍 S Savignyplatz\n🥩 Phở with beef brisket €15, house special €19\n🌱 Veggie phở with tofu and shiitake €17\n🕧 Closed every day from 16:30 to 18:00\n🤫 Hidden one: Viet Phở, hall 2, Dong Xuan Center, Lichtenberg 📍 (closed Tuesdays)\n🎄 Holiday hours can change: call before you go\n📷 Food photos show the dish, not these exact places\n\n👯 Who needs a soup today?\n\n🐻 Follow @berlinin30 for Berlin's best food.",
+  "text": "This Berlin phở cooks for 12 hours, and you can watch the pot from the street 🍜👀\nBest pho in Berlin: where to go 🇻🇳\n\n🥇 Madame Ngo, Kantstraße 30, Charlottenburg 📍 S Savignyplatz\n🥩 Phở with beef brisket €15, house special €19\n🌱 Veggie phở with tofu and shiitake €17\n🕧 Closed every day from 16:30 to 18:00\n🤫 Hidden one: Viet Phở, hall 2, Dong Xuan Center, Lichtenberg 📍 (closed Tuesdays)\n🎄 Holiday hours can change: call before you go\n📷 Food photos show the dish, not these exact places\n\n👯 Which friend needs a soup today?\n\n🐻 Follow @berlinin30 for Berlin's best food.",
   "hashtags": [
    "Berlin",
    "BerlinFood",
@@ -66,7 +66,11 @@
    "pose": "surprised",
    "emotion": "yum",
    "move": "shake",
-   "jump": true
+   "jump": true,
+   "photo": "File:First bite of the pho in The Big Bowl.jpg",
+   "cut": {
+    "photo": "File:Pho on the window table.jpg"
+   }
   },
   {
    "say": "It's at Madame Ngo, on Kantstraße. A bowl with beef brisket costs fifteen euros.",
@@ -79,7 +83,9 @@
    },
    "pose": "explain",
    "emotion": "euro",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Charlottenburg Kantstraße 30 Good Friends 2022.jpg",
+   "photo_b": "File:Phở bò, Cầu Giấy, Hà Nội.jpg"
   },
   {
    "say": "Very hungry? The house special comes with raw beef, brisket and meatballs.",
@@ -92,7 +98,9 @@
    },
    "pose": "celebrate",
    "emotion": "shock",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:The Big Bowl - The Big Bowl 2024-12-18.jpg",
+   "photo_b": "File:Pho on the window table.jpg"
   },
   {
    "say": "No meat? There's a veggie phở, with tofu and shiitake.",
@@ -105,7 +113,8 @@
    },
    "pose": "explain",
    "emotion": "happy",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Tofu noodle soup (Phở chay) - Pho Hanoi Authentic 2024-12-01.jpg"
   },
   {
    "say": "Careful with the time. The kitchen closes from half past four until six.",
@@ -118,7 +127,9 @@
    },
    "pose": "worried",
    "emotion": "worried",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:Kantstraße bei Nacht.jpg",
+   "photo_b": "File:Berlin-Charlottenburg, the junction Kantstraße-Fasanenstraße.JPG"
   },
   {
    "say": "Want a hidden one? Viet Phở, in hall two of the Dong Xuan Center.",
@@ -131,7 +142,8 @@
    },
    "pose": "point_up",
    "emotion": "smug",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Pho Bo Ga - Pho Dzung AUD8.50 small.jpg"
   },
   {
    "say": "Kantstraße, or hall two? Follow for Berlin's best food!",
@@ -145,7 +157,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:First bite of the pho in The Big Bowl.jpg"
   }
  ]
 }

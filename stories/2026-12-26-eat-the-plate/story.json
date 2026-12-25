@@ -64,10 +64,14 @@
      "FORK"
     ]
    },
-   "pose": "surprised",
-   "emotion": "shock",
-   "move": "shake",
-   "jump": true
+   "pose": "celebrate",
+   "emotion": "yum",
+   "move": "bounce",
+   "jump": true,
+   "photo": "File:Injera, Fasting Food, Ethiopia (11286899826).jpg",
+   "cut": {
+    "photo": "File:Eating Injera, Ethiopia (14683490675).jpg"
+   }
   },
   {
    "say": "The plate is injera, a soft, sour flatbread. At Bejte Ethiopia, in Schöneberg, mains cost about twelve euros.",
@@ -80,7 +84,9 @@
    },
    "pose": "explain",
    "emotion": "euro",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Injera, Ethiopian's traditional food.JPG",
+   "photo_b": "File:Injera texture.jpg"
   },
   {
    "say": "You tear off a piece, and pick up the stew with it.",
@@ -93,7 +99,8 @@
    },
    "pose": "point_up",
    "emotion": "yum",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:Ethiopian meal called Injera with veggies and meat.jpg"
   },
   {
    "say": "Bring a friend. The mixed platter for two is about thirty-two euros.",
@@ -106,7 +113,8 @@
    },
    "pose": "celebrate",
    "emotion": "happy",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Injera and traditional platter in Ethopia 2.jpg"
   },
   {
    "say": "Then stay for the coffee ceremony. They do it every evening.",
@@ -120,7 +128,9 @@
    "pose": "explain",
    "emotion": "aww",
    "move": "peek",
-   "prop": "coffee"
+   "prop": "coffee",
+   "photo": "File:Ethiopian coffee ceremony jebena and finjan.jpg",
+   "photo_b": "File:Coffee ceremony of Ethiopia and Eritrea 4.jpg"
   },
   {
    "say": "In Kreuzberg, try Tzom. It's Eritrean, and the owners come from Asmara.",
@@ -133,7 +143,9 @@
    },
    "pose": "point_up",
    "emotion": "cheeky",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Ethiopian fasting platter.jpg",
+   "photo_b": "File:Ethiopian vegetarian food plate at a restaurant, Paris, December 2024.jpg"
   },
   {
    "say": "Fork, or fingers? Follow for Berlin's best food!",
@@ -147,7 +159,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Injera, Fasting Food, Ethiopia (11286899826).jpg"
   }
  ]
 }

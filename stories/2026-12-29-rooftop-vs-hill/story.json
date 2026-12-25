@@ -27,7 +27,7 @@
   "b": "Hill €0"
  },
  "caption": {
-  "text": "Berlin fireworks: €45 on this rooftop, or €0 on this hill 🎆⛰️\nWhere to watch the New Year's Eve fireworks in Berlin for free 👀\n\n🏙️ ROOFTOP: Klunkerkranich @klunkerkranich, Neukölln, from €45 plus fees 💶\n🕘 Last entry 21:00, presale only, party until about 07:00\n⛰️ HILL: Drachenberg, next to Teufelsberg, €0 🚆 S Heerstraße\n🌉 No climbing: Oberbaumbrücke, €0 🚇 Warschauer Straße\n🧣 No bar on the hill: bring tea, a blanket and a torch 🔦\n🗑️ Take your rubbish home\n\n👯 Who are you watching with?\n\n🐻 Follow @berlinin30 for free Berlin, every day.",
+  "text": "Berlin fireworks: €45 on this rooftop, or €0 on this hill 🎆⛰️\nWhere to watch the New Year's Eve fireworks in Berlin for free 👀\n\n🏙️ ROOFTOP: Klunkerkranich @klunkerkranich, Neukölln, from €45 plus fees 💶\n🕘 Last entry 21:00, presale only, party until about 07:00\n⛰️ HILL: Drachenberg, next to Teufelsberg, €0 🚆 S Heerstraße\n🌉 No climbing: Oberbaumbrücke, €0 🚇 Warschauer Straße\n🧣 No bar on the hill: bring tea, a blanket and a torch 🔦\n🗑️ Take your rubbish home\n\n👯 Which friends are you watching with?\n\n🐻 Follow @berlinin30 for free Berlin, every day.",
   "hashtags": [
    "Berlin",
    "Silvester",
@@ -70,7 +70,11 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "shake",
-   "jump": true
+   "jump": true,
+   "photo": "File:Berlinklunkerkranich.jpg",
+   "cut": {
+    "photo": "File:New year celebration 2023 on Drachenberg Berlin 05.jpg"
+   }
   },
   {
    "say": "Rooftop: Klunkerkranich, from forty-five euros. Hill: Drachenberg, zero.",
@@ -90,7 +94,9 @@
    },
    "pose": "explain",
    "emotion": "euro",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:KlunkerkranichBerlin.jpg",
+   "photo_b": "File:New year celebration 2023 on Drachenberg Berlin 01.jpg"
   },
   {
    "say": "The hill is right next to Teufelsberg. You can see far across the city.",
@@ -103,7 +109,9 @@
    },
    "pose": "point_up",
    "emotion": "star",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:Berlin-Mitte from Drachenberg during new year celebration 2023 28.jpg",
+   "photo_b": "File:Berlin from Drachenberg during new year celebration 2023 25.jpg"
   },
   {
    "say": "But there's no bar up there. Bring tea, a blanket and a torch.",
@@ -120,7 +128,8 @@
    "pose": "worried",
    "emotion": "cold",
    "move": "peek",
-   "hat": "beanie"
+   "hat": "beanie",
+   "photo": "File:New year celebration 2023 on Drachenberg Berlin 03.jpg"
   },
   {
    "say": "Don't want to climb? On the Oberbaumbrücke, the fireworks reflect in the Spree.",
@@ -133,7 +142,8 @@
    },
    "pose": "explain",
    "emotion": "aww",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:New Year Berlin.jpg"
   },
   {
    "say": "And if you book the rooftop: last entry is at nine pm. After that, no refund.",
@@ -146,7 +156,8 @@
    },
    "pose": "worried",
    "emotion": "worried",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Klunker Kranich auf dem Dach der Neukölln Arcaden, Berlin-Neukölln, 2024-07-05.jpeg"
   },
   {
    "say": "Rooftop, or hill? Follow for free Berlin!",
@@ -160,7 +171,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:New year celebration 2023 on Drachenberg Berlin 05.jpg"
   }
  ]
 }

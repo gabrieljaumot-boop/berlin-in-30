@@ -25,7 +25,7 @@
   "b": "Bad luck"
  },
  "caption": {
-  "text": "One of these Berlin doughnuts is full of mustard, and every Berliner knows why 🍩🌭\nGerman New Year's Eve tradition: the mustard Pfannkuchen 🎆\n\n🍩 One Pfannkuchen in the box gets mustard instead of jam\n🍀 Good luck or bad luck? It depends on the family\n🗣️ In Berlin, say Pfannkuchen, never Berliner\n🥇 Bäckerei Siebert, Schönfließer Str. 12, Prenzlauer Berg 📍 since 1906\n🐘 Big Berliner, Hiddenseer Str. 13, Prenzlauer Berg 📍 from €3.80 💶\n🕙 Hours can change on 31 December: buy or order early\n📷 Photos show the pastry, not these exact bakeries\n\n👯 Who gets the mustard one? 😈\n\n🐻 Follow @berlinin30 for German life, explained.",
+  "text": "One of these Berlin doughnuts is full of mustard, and every Berliner knows why 🍩🌭\nGerman New Year's Eve traditions in Berlin: the mustard Pfannkuchen 🎆\n\n🍩 One Pfannkuchen in the box gets mustard instead of jam\n🍀 Good luck or bad luck? It depends on the family\n🗣️ In Berlin, say Pfannkuchen, never Berliner\n🥇 Bäckerei Siebert, Schönfließer Str. 12, Prenzlauer Berg 📍 since 1906\n🐘 Big Berliner, Hiddenseer Str. 13, Prenzlauer Berg 📍 from €3.80 💶\n🕙 Hours can change on 31 December: buy or order early\n📷 Photos show the pastry, not these exact bakeries\n\n👯 Who gets the mustard one? 😈\n\n🐻 Follow @berlinin30 for German life, explained.",
   "hashtags": [
    "Berlin",
    "Pfannkuchen",
@@ -68,20 +68,32 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "shake",
-   "jump": true
+   "jump": true,
+   "photo": "File:10BerlinerPfannis.jpg",
+   "cut": {
+    "photo": "File:Loewensenf Extra.jpg"
+   }
   },
   {
    "say": "It's the New Year's Eve game. One Pfannkuchen in the box gets mustard, not jam.",
    "show": "It's the New Year's Eve game. 1 Pfannkuchen in the box gets mustard, not jam.",
    "visual": {
-    "type": "headline",
+    "type": "versus",
     "kicker": "THE NYE GAME",
-    "title": "1 GETS MUSTARD",
-    "sub": "The others get jam"
+    "left": {
+     "label": "THE OTHERS",
+     "value": "JAM"
+    },
+    "right": {
+     "label": "ONE",
+     "value": "MUSTARD"
+    }
    },
    "pose": "explain",
    "emotion": "cheeky",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Food homemade Krapfen doughnuts 001 (53611076778).jpg",
+   "photo_b": "File:Food homemade Krapfen doughnuts 002 (53611198649).jpg"
   },
   {
    "say": "Whoever bites it has bad luck. Or good luck, it depends on the family.",
@@ -100,7 +112,8 @@
    },
    "pose": "worried",
    "emotion": "dizzy",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:Food homemade Krapfen doughnuts 003 (53610860436).jpg"
   },
   {
    "say": "And never order a Berliner here. In Berlin, it's called a Pfannkuchen.",
@@ -113,10 +126,12 @@
    },
    "pose": "point_up",
    "emotion": "grumpy",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:Berliner Pfannkuchen 2.jpg",
+   "photo_b": "File:MiniBerliner.jpg"
   },
   {
-   "say": "Try Bäckerei Siebert in Prenzlauer Berg, open since 1906.",
+   "say": "Try Bäckerei Siebert in Prenzlauer Berg, open since nineteen oh six.",
    "show": "Try Bäckerei Siebert in Prenzlauer Berg, open since 1906.",
    "visual": {
     "type": "headline",
@@ -127,7 +142,7 @@
    "pose": "explain",
    "emotion": "yum",
    "move": "hop",
-   "say_tts": "Try Bäckerei Siebert in Prenzlauer Berg, open since nineteen-oh-six."
+   "photo": "File:Food homemade Krapfen doughnuts 005 (53611198619).jpg"
   },
   {
    "say": "Or go huge, at Big Berliner. Plum jam, from three euros eighty.",
@@ -140,7 +155,8 @@
    },
    "pose": "celebrate",
    "emotion": "euro",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Faschingskrapfen 1.jpg"
   },
   {
    "say": "Who gets the mustard one? Follow for more German life!",
@@ -154,7 +170,8 @@
    },
    "pose": "point_down",
    "emotion": "cheeky",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:10BerlinerPfannis.jpg"
   }
  ]
 }

@@ -25,7 +25,7 @@
   "b": "In bed"
  },
  "caption": {
-  "text": "Berlin's first run of the year costs €0, and nobody checks your time 🏃‍♀️🎉\nFree things to do in Berlin on New Year's Day ☀️\n\n📅 Fri 1 January, 12:00\n📍 Brandenburger Tor (start and finish)\n🛣️ 4 km: Unter den Linden → Berliner Dom → back\n✅ No fee, no registration, no timing\n🐢 Easy pace: just follow the runners with flags 🚩\n❤️ Donations are welcome\n\n👯 Who are you dragging out of bed?\n\n🐻 Follow @berlinin30 for free Berlin, every day.",
+  "text": "Berlin's first run of the year costs €0, and nobody checks your time 🏃‍♀️🎉\nFree things to do in Berlin on New Year's Day ☀️\n\n📅 Fri 1 January, 12:00\n📍 Brandenburger Tor (start and finish)\n🛣️ 4 km: Unter den Linden → Berliner Dom → back\n✅ No fee, no registration, no timing\n🐢 Easy pace: just follow the runners with flags 🚩\n❤️ Donations are welcome\n\n👯 Which friend are you dragging out of bed?\n\n🐻 Follow @berlinin30 for free Berlin, every day.",
   "hashtags": [
    "Berlin",
    "BerlinRunning",
@@ -68,20 +68,32 @@
    "pose": "surprised",
    "emotion": "happy",
    "move": "hop",
-   "jump": true
+   "jump": true,
+   "photo": "File:Berlin-Marathon 25. September 2022 am Friedrich-Wilhelm-Platz Foto 10.jpg",
+   "cut": {
+    "photo": "File:Berlin - Brandenburger Tor 2018 01.jpg"
+   }
   },
   {
    "say": "It's tomorrow: Friday, 1 January, twelve noon, at the Brandenburger Tor.",
    "show": "It's tomorrow: Friday, 1 January, 12 noon, at the Brandenburger Tor.",
    "visual": {
-    "type": "headline",
-    "kicker": "NEW YEAR'S RUN",
-    "title": "FRI 1 JAN, 12:00",
-    "sub": "Brandenburger Tor"
+    "type": "versus",
+    "kicker": "FRIDAY, 1 JANUARY",
+    "left": {
+     "label": "START",
+     "value": "12:00"
+    },
+    "right": {
+     "label": "FEE",
+     "value": "€0"
+    }
    },
    "pose": "explain",
    "emotion": "shock",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Brandenburg Gate (8331820044).jpg",
+   "photo_b": "File:Brandenburger Tor from Pariser Platz at night 2023-02-25 02.jpg"
   },
   {
    "say": "Four kilometres. Down Unter den Linden, around the Berliner Dom, and back.",
@@ -94,7 +106,9 @@
    },
    "pose": "point_up",
    "emotion": "cool",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:Promenade Unter den Linden Berlin 2021-10-29 05.jpg",
+   "photo_b": "File:Berliner Dom im Winter.JPG"
   },
   {
    "say": "No registration, no fee. You just show up.",
@@ -107,7 +121,8 @@
    },
    "pose": "celebrate",
    "emotion": "star",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Berlin-Marathon 25. September 2022 am Friedrich-Wilhelm-Platz Foto 14.jpg"
   },
   {
    "say": "And it's slow. Runners with flags set an easy pace for everybody.",
@@ -120,7 +135,9 @@
    },
    "pose": "explain",
    "emotion": "sleepy",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:Berlin-Marathon 25. September 2022 am Friedrich-Wilhelm-Platz Foto 23.jpg",
+   "photo_b": "File:Berlin-Marathon 25. September 2022 am Friedrich-Wilhelm-Platz Foto 30.jpg"
   },
   {
    "say": "If you like, you can donate. The money goes to the Björn Schulz foundation.",
@@ -133,7 +150,8 @@
    },
    "pose": "explain",
    "emotion": "heart",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Berlin-Marathon 25. September 2022 am Friedrich-Wilhelm-Platz Foto 36.jpg"
   },
   {
    "say": "Run, or stay in bed? Follow for free Berlin!",
@@ -147,7 +165,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Berlin-Marathon 25. September 2022 am Friedrich-Wilhelm-Platz Foto 10.jpg"
   }
  ]
 }

@@ -24,7 +24,7 @@
   "b": "After breakfast"
  },
  "caption": {
-  "text": "Berghain in Berlin skips midnight this New Year: doors open at 1 am 🖤⏰\nBerghain New Year's Eve 2026/27: times, tickets and queue 🪩\n\n🕐 Silvester Klubnacht: Fri 1 January, from 01:00\n🌀 It runs into the next Klubnacht, until Monday morning\n🎧 Luke Slater, Rødhåd, Radio Slave, Kittin & The Hacker and many more, on 4 floors\n🚫 No presale: you pay at the door\n💶 A normal Klubnacht is about €25-30. No New Year price is published. Bring cash\n☀️ Tip: guides say daytime queues are shorter\n🚪 The bouncer can always say no\n📍 Am Wriezener Bahnhof, Friedrichshain 🚆 Ostbahnhof\n\n👯 Who are you queuing with?\n\n🐻 Follow @berlinin30 for the Berlin secrets locals don't tell you.",
+  "text": "Berghain in Berlin skips midnight this New Year: doors open at 1 am 🖤⏰\nNew Year's Eve at Berghain in Berlin: times, tickets and queue 🪩\n\n🕐 Silvester Klubnacht: Fri 1 January, from 01:00\n🌀 It runs into the next Klubnacht, until Monday morning\n🎧 Luke Slater, Rødhåd, Radio Slave, Kittin & The Hacker and many more, on 4 floors\n🚫 No presale: you pay at the door\n💶 A normal Klubnacht is about €25-30. No New Year price is published. Bring cash\n☀️ Tip: guides say daytime queues are shorter\n🚪 The bouncer can always say no\n📍 Am Wriezener Bahnhof, Friedrichshain 🚆 Ostbahnhof\n\n👯 Which friends are you queuing with?\n\n🐻 Follow @berlinin30 for the Berlin secrets locals don't tell you.",
   "hashtags": [
    "Berlin",
    "Berghain",
@@ -71,20 +71,32 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "shake",
-   "jump": true
+   "jump": true,
+   "photo": "File:1 Berlin Berghain NYE 04.jpg",
+   "cut": {
+    "photo": "File:Berghain at night.jpg"
+   }
   },
   {
    "say": "Silvester Klubnacht starts on Friday, 1 January, at one am. Four floors are open.",
    "show": "Silvester Klubnacht starts on Friday, 1 January, at 1 am. Four floors are open.",
    "visual": {
-    "type": "headline",
-    "kicker": "SILVESTER KLUBNACHT",
-    "title": "FRI 1 JAN, 01:00",
-    "sub": "Four floors"
+    "type": "versus",
+    "kicker": "FRIDAY, 1 JANUARY",
+    "left": {
+     "label": "MIDNIGHT",
+     "value": "SHUT"
+    },
+    "right": {
+     "label": "1 AM",
+     "value": "OPEN"
+    }
    },
    "pose": "explain",
    "emotion": "party",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Berghain Berlin DJ Booth.jpg",
+   "photo_b": "File:Berghain at night.jpg"
   },
   {
    "say": "Then it runs straight into the next party, until Monday morning.",
@@ -103,7 +115,8 @@
    },
    "pose": "celebrate",
    "emotion": "dizzy",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:Berghain Berlin Winter Night.jpg"
   },
   {
    "say": "There's no presale for Klubnacht. You pay at the door, so bring cash.",
@@ -117,7 +130,9 @@
    "pose": "worried",
    "emotion": "think",
    "move": "peek",
-   "prop": "money"
+   "prop": "money",
+   "photo": "File:Berghain Berlin Entrance Queue Area.jpg",
+   "photo_b": "File:Berghain Berlin Winter Lights.jpg"
   },
   {
    "say": "How much? A normal Klubnacht is about twenty-five to thirty euros.",
@@ -130,7 +145,9 @@
    },
    "pose": "explain",
    "emotion": "euro",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Berghain Berlin Facade Detail.jpg",
+   "photo_b": "File:Berghain Berlin Bar Counter.jpg"
   },
   {
    "say": "The trick: don't go at one. In the daytime, the queue is shorter.",
@@ -143,7 +160,9 @@
    },
    "pose": "point_up",
    "emotion": "smug",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Berghain in October 2014.jpg",
+   "photo_b": "File:Berghain Berlin Facade.jpg"
   },
   {
    "say": "One am, or after breakfast? Follow for more Berlin secrets!",
@@ -157,7 +176,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:1 Berlin Berghain NYE 04.jpg"
   }
  ]
 }

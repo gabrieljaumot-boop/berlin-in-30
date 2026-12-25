@@ -42,8 +42,8 @@
  ],
  "scenes": [
   {
-   "say": "This BVG ticket gets more expensive on Friday. Buy it now, use it until June.",
-   "show": "This BVG ticket gets more expensive on Friday. Buy it now, use it until June.",
+   "say": "This BVG ticket costs more in January. Buy it now, use it until June.",
+   "show": "This BVG ticket costs more in January. Buy it now, use it until June.",
    "visual": {
     "type": "hook",
     "sticker": "BERLIN MONEY",
@@ -60,14 +60,18 @@
      "NOW"
     ]
    },
-   "pose": "surprised",
-   "emotion": "euro",
-   "move": "shake",
-   "jump": true
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "peek",
+   "jump": true,
+   "photo": "File:U-Bahnhof Kurfürstendamm Berlin (Fahrschein-Entwerter).jpg",
+   "cut": {
+    "photo": "File:2021-01-02 U-Bahnhof Heidelberger Platz 02.jpg"
+   }
   },
   {
-   "say": "It's the four-trip ticket, for zones A and B. Twelve forty now, thirteen twenty from 1 January.",
-   "show": "It's the 4-trip ticket, for zones A and B. €12.40 now, €13.20 from 1 January.",
+   "say": "It's the four-trip ticket, for zones A and B. Twelve euros forty now, then thirteen twenty.",
+   "show": "It's the 4-trip ticket, for zones A and B. €12.40 now, then €13.20.",
    "visual": {
     "type": "versus",
     "kicker": "4-TRIP TICKET AB",
@@ -84,11 +88,12 @@
    "pose": "explain",
    "emotion": "shock",
    "move": "slide",
-   "say_tts": "It's the four-trip ticket, for zones A and B. Twelve euros forty now, thirteen euros twenty from the first of January."
+   "photo": "File:U-Bahn Berlin Brandenburger Tor Bahnsteig.jpg",
+   "photo_b": "File:Bahnsteig U-Bahn-Klosterstraße Berlin 3.jpg"
   },
   {
-   "say": "The good news: old tickets stay valid until 30 June 2027.",
-   "show": "The good news: old tickets stay valid until 30 June 2027.",
+   "say": "The good news: old tickets stay valid until the end of June.",
+   "show": "The good news: old tickets stay valid until the end of June.",
    "visual": {
     "type": "headline",
     "kicker": "OLD TICKETS",
@@ -98,7 +103,7 @@
    "pose": "celebrate",
    "emotion": "happy",
    "move": "bounce",
-   "say_tts": "The good news: old tickets stay valid until the thirtieth of June."
+   "photo": "File:Berlin U-Bahn Gleisdreieck Bahnsteig.JPG"
   },
   {
    "say": "Buy five of them now, and you save four euros.",
@@ -112,7 +117,8 @@
    "pose": "point_up",
    "emotion": "smug",
    "move": "hop",
-   "prop": "money"
+   "prop": "money",
+   "photo": "File:Euro coins (02).jpg"
   },
   {
    "say": "The single ticket doesn't change. It stays at four euros.",
@@ -125,7 +131,8 @@
    },
    "pose": "explain",
    "emotion": "think",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:Berlin Ticket Mashine S and U bahn.JPG"
   },
   {
    "say": "One rule: don't stamp it at home. Only when you ride.",
@@ -138,11 +145,12 @@
    },
    "pose": "worried",
    "emotion": "worried",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Bahnsteig Klosterstraße U-Bahn-Berlin 1.jpg"
   },
   {
-   "say": "Stock up, or pay more on Friday? Follow for more money tips!",
-   "show": "Stock up, or pay more on Friday? Follow for more money tips!",
+   "say": "Stock up, or pay more? Follow for more money tips!",
+   "show": "Stock up, or pay more? Follow for more money tips!",
    "visual": {
     "type": "cta",
     "line1": "STOCK UP, OR",
@@ -152,7 +160,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:U-Bahnhof Kurfürstendamm Berlin (Fahrschein-Entwerter).jpg"
   }
  ]
 }

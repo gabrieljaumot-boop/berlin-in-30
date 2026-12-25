@@ -6,6 +6,7 @@
  "topic": "plans",
  "series": "LOCALS DON'T TELL YOU",
  "seed": 2511,
+ "hook_lift": 0.5,
  "outfit": "party",
  "hat": "headphones",
  "send_to": "the friend who never wants the weekend to end",
@@ -57,15 +58,15 @@
     "sticker": "BERLIN CLUBS",
     "lines": [
      "STARTS",
-     "SATURDAY"
+     "SAT 26 DEC"
     ],
     "lines2": [
-     "ENDS ON",
-     "MONDAY"
+     "ENDS",
+     "MON 28 DEC"
     ],
     "hot": [
-     "SATURDAY",
-     "MONDAY"
+     "SAT 26 DEC",
+     "MON 28 DEC"
     ]
    },
    "pose": "surprised",
@@ -119,13 +120,14 @@
     "type": "headline",
     "kicker": "THE LOCAL TRICK",
     "title": "GO ON SUNDAY",
-    "sub": "New line-up from 08:00"
+    "sub": "27 Dec, from 08:00"
    },
    "pose": "point_up",
    "emotion": "smug",
    "move": "peek",
    "hat": "headphones",
-   "photo": "File:Berlin-Kreuzberg Lobeckstraße.jpg"
+   "photo": "File:Berlin-Kreuzberg Lobeckstraße.jpg",
+   "photo_b": "File:Berlin - U-Bahnhof Moritzplatz (7798298384).jpg"
   },
   {
    "say": "The place is an old tap factory, from the eighteen nineties.",

@@ -71,30 +71,36 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "shake",
-   "jump": true
+   "jump": true,
+   "photo": "File:Münzprägeanstalt der Alten Münze Berlin-Mitte.jpg",
+   "cut": {
+    "photo": "File:Tresor Nightclub Berlin DJ 3 (cropped).jpg"
+   }
   },
   {
-   "say": "It's Münze, at Molkenmarkt. It starts on Thursday, 31 December, nine pm, and ends on Saturday, six am.",
-   "show": "It's Münze, at Molkenmarkt. It starts on Thursday, 31 December, 9 pm, and ends on Saturday, 6 am.",
+   "say": "It's Münze, at Molkenmarkt. From New Year's Eve, nine pm, until Saturday, the second of January.",
+   "show": "It's Münze, at Molkenmarkt. From New Year's Eve, 9 pm, until Saturday, 2 January.",
    "visual": {
     "type": "versus",
     "kicker": "MÜNZE",
     "left": {
-     "label": "THU",
+     "label": "31 DEC",
      "value": "21:00"
     },
     "right": {
-     "label": "SAT",
+     "label": "2 JAN",
      "value": "06:00"
     }
    },
    "pose": "explain",
    "emotion": "party",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Berlin, Mitte, Molkenmarkt, Münze 01.jpg",
+   "photo_b": "File:Berlin, Mitte, Molkenmarkt, Münze 02.jpg"
   },
   {
-   "say": "They made East German coins here. Then D-Marks. Then euros, until 2005.",
-   "show": "They made East German coins here. Then D-Marks. Then euros, until 2005.",
+   "say": "They made East German coins here. Then D-Marks. Then euros.",
+   "show": "They made East German coins here. Then D-Marks. Then euros.",
    "visual": {
     "type": "list",
     "kicker": "MADE HERE",
@@ -107,12 +113,13 @@
    "pose": "point_up",
    "emotion": "euro",
    "move": "bounce",
-   "say_tts": "They made East German coins here. Then D-Marks. Then euros, until two thousand and five.",
-   "prop": "money"
+   "prop": "money",
+   "photo": "File:1 Deutsche Mark DDR Wertseite.JPG",
+   "photo_b": "File:Euro coins (09).jpg"
   },
   {
-   "say": "Now it's BCCO and 240 KMH: hard, fast techno, in two halls.",
-   "show": "Now it's BCCO and 240 KMH: hard, fast techno, in two halls.",
+   "say": "Now it's hard, fast techno, in two halls.",
+   "show": "Now it's hard, fast techno, in 2 halls.",
    "visual": {
     "type": "headline",
     "kicker": "BCCO x 240KMH",
@@ -122,11 +129,12 @@
    "pose": "celebrate",
    "emotion": "dizzy",
    "move": "dance",
-   "say_tts": "Now it's B C C O and two-forty K M H: hard, fast techno, in two halls."
+   "photo": "File:Tresor Nightclub Berlin DJ 10.jpg",
+   "photo_b": "File:Tresor Nightclub Berlin DJ Beatmatching.jpg"
   },
   {
-   "say": "Careful: the door can still say no. Then you get your money back.",
-   "show": "Careful: the door can still say no. Then you get your money back.",
+   "say": "The door can still say no. Then you get your money back.",
+   "show": "The door can still say no. Then you get your money back.",
    "visual": {
     "type": "icon_text",
     "icon": "ticket",
@@ -136,7 +144,8 @@
    "pose": "worried",
    "emotion": "worried",
    "move": "peek",
-   "prop": "ticket"
+   "prop": "ticket",
+   "photo": "File:Berlin, Münze am Molkenmarkt 2014-07.jpg"
   },
   {
    "say": "And you have to be twenty or older.",
@@ -149,7 +158,8 @@
    },
    "pose": "explain",
    "emotion": "think",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Tresor Nightclub Berlin DJ 17.jpg"
   },
   {
    "say": "Would you dance in a money factory? Follow for more Berlin nights!",
@@ -163,7 +173,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "dance"
+   "move": "dance",
+   "photo": "File:Münzprägeanstalt der Alten Münze Berlin-Mitte.jpg"
   }
  ]
 }

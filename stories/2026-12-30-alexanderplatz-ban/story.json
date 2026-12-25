@@ -71,7 +71,11 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "shake",
-   "jump": true
+   "jump": true,
+   "photo": "File:New year fireworks rockets.jpg",
+   "cut": {
+    "photo": "File:Alexanderplatz Berlin at night 2024-01-21 01.jpg"
+   }
   },
   {
    "say": "The ban starts on Thursday, 31 December, at six pm. It ends at six in the morning.",
@@ -90,7 +94,9 @@
    },
    "pose": "explain",
    "emotion": "think",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Alexanderplatz at night with blurred moving tram.jpg",
+   "photo_b": "File:Alexanderplatz Berlin at night 2024-01-21 03.jpg"
   },
   {
    "say": "There are three zones: Alexanderplatz, part of Sonnenallee, and part of the Märkisches Viertel.",
@@ -106,7 +112,9 @@
    },
    "pose": "point_up",
    "emotion": "worried",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:Alexanderplatz Berlin at night 2024-01-21 04.jpg",
+   "photo_b": "File:Berlin - Sonnenallee 330 - New Year's Day 2023 (1).jpg"
   },
   {
    "say": "Knives are banned there too. Even a small pocket knife.",
@@ -119,7 +127,8 @@
    },
    "pose": "worried",
    "emotion": "angry",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:Victorinox Swiss Army Classic (8383355167).jpg"
   },
   {
    "say": "The good news? Sparklers are fine, even inside the zones.",
@@ -133,7 +142,9 @@
    "pose": "celebrate",
    "emotion": "party",
    "move": "hop",
-   "prop": "sparkler"
+   "prop": "sparkler",
+   "photo": "File:2012-12-31 Wunderkerze Silvester 01.jpg",
+   "photo_b": "File:Sparkler 1.jpg"
   },
   {
    "say": "Anywhere else, rockets are for over eighteens. And only from six pm.",
@@ -146,7 +157,9 @@
    },
    "pose": "explain",
    "emotion": "cool",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Silvesterrakete(n).jpg",
+   "photo_b": "File:Feuerwerksraketenstart 30122011 1.JPG"
   },
   {
    "say": "Rocket, or sparkler? Follow for more Berlin tips!",
@@ -160,7 +173,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:New year fireworks rockets.jpg"
   }
  ]
 }
