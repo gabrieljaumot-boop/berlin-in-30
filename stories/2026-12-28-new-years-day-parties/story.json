@@ -77,10 +77,19 @@
    "move": "hop",
    "jump": true,
    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg",
-   "cut": {
-    "photo": "File:Kater Blau Berlin Spree Holzmarkt.jpg"
+   "prop": "sparkler",
+   "toon": {
+    "set": "llit",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "focs": true,
+    "day": 0,
+    "hora": "0:00",
+    "seed": 5
    },
-   "prop": "sparkler"
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Power Dance Club at Kreuzwerk: Friday, the first of January, from two pm. For thirty hours.",
@@ -94,7 +103,7 @@
    "pose": "explain",
    "emotion": "think",
    "move": "slide",
-   "photo": "File:Hey, Mister DJ (2008-01-20 20.07.34 by christina rutz).jpg"
+   "photo": "File:Tresor Nightclub Berlin DJ 3 (cropped).jpg"
   },
   {
    "say": "Two thousand four hundred people are interested. Only one New Year's Eve party has more.",
@@ -116,13 +125,19 @@
    "visual": {
     "type": "headline",
     "kicker": "CLIMATE · BACKSTEINBOOT",
-    "title": "STARTS 5 PM, GOES 27 H",
-    "sub": "Friday, 1 January"
+    "title": "STARTS 5 PM, GOES 27 H"
    },
    "pose": "explain",
    "emotion": "cool",
    "move": "dance",
-   "photo": "File:Kater Blau Berlin Acidbogen Stage.jpg"
+   "toon": {
+    "set": "marato",
+    "nits": 2,
+    "hores": 27,
+    "until": "@hours"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "And who plays Zenner on New Year's Day?",
@@ -156,8 +171,7 @@
    "pose": "celebrate",
    "emotion": "laugh",
    "move": "spin",
-   "photo": "File:Haus Zenner Insel der Jugend.jpg",
-   "full": false
+   "photo": "File:Tresor Nightclub Berlin DJ 11.jpg"
   },
   {
    "say": "Midnight, or sleep and go on the first? Follow Berlin in thirty for Berlin's best plans!",

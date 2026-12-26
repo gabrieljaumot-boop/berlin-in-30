@@ -70,10 +70,16 @@
    "move": "dance",
    "photo": "File:Please remove your shoes (4760670164).jpg",
    "jump": true,
-   "cut": {
-    "photo": "File:Color balls 2.jpg"
+   "focus": 0.2,
+   "toon": {
+    "set": "sabates",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "photo_lift": 0.45
    },
-   "focus": 0.2
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's called Slowester, at Beate Uwe near Alexanderplatz. Socks are allowed.",
@@ -100,13 +106,21 @@
    "show": "There's a ball pit. For adults. On New Year's Eve.",
    "visual": {
     "type": "icon_text",
-    "icon": "star",
     "title": "A BALL PIT",
     "pill": "FOR ADULTS"
    },
    "pose": "point_up",
    "emotion": "star",
    "move": "hop",
+   "toon": {
+    "set": "boles",
+    "at": "@adults",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@adults"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
    "photo": "File:Balls & Colors.JPG"
   },
   {

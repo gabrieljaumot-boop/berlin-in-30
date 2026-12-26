@@ -81,10 +81,17 @@
    "move": "hop",
    "photo": "File:Charleston dancers at the California Dance Festival 2025 10 (cropped).jpg",
    "jump": true,
-   "cut": {
-    "photo": "File:50 Millionen Reichsbank Berlin (stack).jpg",
-    "focus": 0.5
-   }
+   "toon": {
+    "set": "casino",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "at": "@beat",
+    "pluja": "@50",
+    "photo_dy": 470
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's play money for the casino: blackjack, roulette and poker.",
@@ -104,7 +111,12 @@
    "pose": "celebrate",
    "emotion": "star",
    "move": "bounce",
-   "photo": "File:Roulette casino.JPG"
+   "toon": {
+    "set": "casino",
+    "mode": "roulette"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's a nineteen-twenties ball, on New Year's Eve, until four am.",
@@ -130,19 +142,28 @@
    "say": "No jeans, no sneakers. Dress like it's nineteen twenty-six.",
    "show": "No jeans, no sneakers. Dress like it's 1926.",
    "visual": {
-    "type": "list",
+    "type": "headline",
     "kicker": "DRESS CODE",
-    "items": [
-     "No jeans",
-     "No sneakers",
-     "No T-shirts"
-    ]
+    "title": "NO JEANS"
    },
    "pose": "worried",
    "emotion": "think",
    "move": "shake",
-   "photo": "File:Charleston dancers at the California Dance Festival 2025 10 (cropped).jpg",
-   "focus": 0.95
+   "focus": 0.95,
+   "toon": {
+    "set": "porta",
+    "mode": "roba",
+    "no": "@No",
+    "ok": "@Dress",
+    "wall": [
+     96,
+     30,
+     46
+    ],
+    "c": 4
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Can't dance? The night starts with a Charleston lesson.",

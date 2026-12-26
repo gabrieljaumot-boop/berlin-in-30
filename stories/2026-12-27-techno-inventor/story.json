@@ -74,10 +74,18 @@
    "move": "peek",
    "photo": "File:Ksaunderson2.jpg",
    "jump": true,
-   "cut": {
-    "photo": "File:Tresor Nightclub Berlin DJ 5.jpg"
+   "focus": 0.5,
+   "toon": {
+    "set": "marato",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "nits": 3,
+    "hores": 60,
+    "until": "@hours"
    },
-   "focus": 0.5
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Kevin Saunderson plays at Oxi, near Ostkreuz. It starts on New Year's Eve.",
@@ -135,14 +143,23 @@
    "show": "Tired? Go home, sleep, and come back in for free.",
    "visual": {
     "type": "icon_text",
-    "icon": "ticket",
     "title": "FREE RE-ENTRY",
     "pill": "SLEEP, THEN DANCE"
    },
    "pose": "celebrate",
    "emotion": "happy",
    "move": "hop",
-   "photo": "File:Berlin S-Bahn Bhf Ostkreuz (S41 1246).jpg"
+   "toon": {
+    "set": "llit",
+    "focs": false,
+    "wake": "@back",
+    "hora0": "11:00",
+    "hora": "20:00",
+    "day": 0,
+    "seed": 5
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Tickets are thirty to fifty-five euros. You must be twenty or older.",

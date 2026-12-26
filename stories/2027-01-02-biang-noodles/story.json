@@ -73,9 +73,16 @@
    "move": "bounce",
    "photo": "File:Biang Biang Mian.jpg",
    "jump": true,
-   "cut": {
-    "photo": "File:腰帯麺（ビャンビャン麺）リフティング.jpg"
-   }
+   "toon": {
+    "set": "biang",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "mode": "cinturo",
+    "at": "@belt"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "They're biang biang noodles, at Wen Cheng in Prenzlauer Berg.",
@@ -115,14 +122,25 @@
    "say": "The name? People say it's the sound of the dough hitting the table.",
    "show": "The name? People say it's the sound of the dough hitting the table.",
    "visual": {
-    "type": "icon_text",
-    "icon": "music",
-    "title": "BIANG! BIANG!",
-    "pill": "THE SOUND OF DOUGH"
+    "type": "headline",
+    "kicker": "THE SOUND OF DOUGH",
+    "title": "BIANG! BIANG!"
    },
    "pose": "point_up",
    "emotion": "laugh",
    "move": "shake",
+   "toon": {
+    "set": "biang",
+    "cops": [
+     "@sound",
+     "@hitting"
+    ],
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@sound"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
    "photo": "File:Biáng Biáng Miàn noodles with its Hanzi.jpg"
   },
   {
@@ -137,24 +155,32 @@
    "pose": "explain",
    "emotion": "euro",
    "move": "hop",
-   "photo": "File:Biang Biang Noodles at Qintangyizhan, Tianzhu, Beijing (20200412133323).jpg"
+   "photo": "File:Biang Biang Noodles at Qintangyizhan, Tianzhu, Beijing (20200412133323).jpg",
+   "photo_b": "File:腰帯麺（ビャンビャン麺）リフティング.jpg"
   },
   {
    "say": "You can't book, so come right when it opens.",
    "show": "You can't book, so come right when it opens.",
    "visual": {
-    "type": "list",
-    "kicker": "LOCAL TIPS",
-    "items": [
-     "No booking",
-     "Come at opening",
-     "Start with less chili"
-    ]
+    "type": "headline",
+    "kicker": "NO BOOKING",
+    "title": "COME AT OPENING"
    },
    "pose": "worried",
    "emotion": "dizzy",
    "move": "peek",
-   "photo": "File:202403 Hand-Pulling Noodles of Yafan, Jinhua.jpg"
+   "toon": {
+    "set": "tancat",
+    "mode": "obre",
+    "at": "@opens",
+    "col": [
+     196,
+     70,
+     56
+    ]
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "How spicy do you go? Follow for Berlin's best food!",

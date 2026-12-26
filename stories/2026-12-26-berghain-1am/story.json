@@ -73,9 +73,19 @@
    "move": "shake",
    "jump": true,
    "photo": "File:1 Berlin Berghain NYE 04.jpg",
-   "cut": {
-    "photo": "File:Berghain at night.jpg"
-   }
+   "toon": {
+    "set": "club_ext",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "focs": true,
+    "from_": 0,
+    "to": 1,
+    "at": "@1",
+    "obre": "@1"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Silvester Klubnacht starts on Friday, 1 January, at one am. Four floors are open.",
@@ -95,7 +105,7 @@
    "pose": "explain",
    "emotion": "party",
    "move": "slide",
-   "photo": "File:Berghain Berlin DJ Booth.jpg",
+   "photo": "File:Berghain Berlin Dance Floor.jpg",
    "photo_b": "File:Berghain at night.jpg"
   },
   {
@@ -116,14 +126,19 @@
    "pose": "celebrate",
    "emotion": "dizzy",
    "move": "bounce",
-   "photo": "File:Berghain Berlin Winter Night.jpg"
+   "toon": {
+    "set": "marato",
+    "nits": 3,
+    "until": "@morning"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "There's no presale for Klubnacht. You pay at the door, so bring cash.",
    "show": "There's no presale for Klubnacht. You pay at the door, so bring cash.",
    "visual": {
     "type": "icon_text",
-    "icon": "euro",
     "title": "BRING CASH",
     "pill": "NO PRESALE"
    },
@@ -131,8 +146,14 @@
    "emotion": "think",
    "move": "peek",
    "prop": "money",
-   "photo": "File:Berghain Berlin Entrance Queue Area.jpg",
-   "photo_b": "File:Berghain Berlin Winter Lights.jpg"
+   "toon": {
+    "set": "porta",
+    "mode": "cash",
+    "no": "@pay",
+    "ok": "@cash"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "How much? A normal Klubnacht is about twenty-five to thirty euros.",
@@ -146,8 +167,9 @@
    "pose": "explain",
    "emotion": "euro",
    "move": "hop",
-   "photo": "File:Berghain Berlin Facade Detail.jpg",
-   "photo_b": "File:Berghain Berlin Bar Counter.jpg"
+   "photo": "File:Euro coins and banknotes (cropped).jpg",
+   "photo_b": "File:Berghain Berlin Entrance Queue.jpg",
+   "full": true
   },
   {
    "say": "The trick: don't go at one. In the daytime, the queue is shorter.",

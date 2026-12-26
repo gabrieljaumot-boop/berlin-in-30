@@ -7,7 +7,6 @@
  "series": "LOCALS DON'T TELL YOU",
  "seed": 3012,
  "outfit": "nye",
- "hat": "beanie",
  "send_to": "the friend who always pays for a taxi",
  "german": [
   "Ringbahn",
@@ -73,9 +72,16 @@
    "move": "slide",
    "photo": "File:Berlin S-Bahn Bhf Warschauer Straße (S07 1044).jpg",
    "jump": true,
-   "cut": {
-    "photo": "File:Berlin Friedrichstraße station S3 20230729 02.jpg"
-   }
+   "toon": {
+    "set": "sbahn_nit",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "mode": "taxi",
+    "no": 9
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "The Ringbahn comes every ten minutes. All night, on New Year's Eve.",
@@ -95,6 +101,18 @@
    "pose": "celebrate",
    "emotion": "star",
    "move": "bounce",
+   "toon": {
+    "set": "sbahn_nit",
+    "mode": "anell",
+    "shade": 0.45,
+    "cada": "EVERY 10 MIN",
+    "at": "@10",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@10"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
    "photo": "File:Berlin- Bahnhof Westkreuz- Richtung Nord- S-Bahn Berlin DBAG-Baureihe 481 10.8.2009.jpg"
   },
   {
@@ -120,14 +138,19 @@
    "show": "One warning: Brandenburger Tor station can be full or closed around midnight.",
    "visual": {
     "type": "icon_text",
-    "icon": "alert",
     "title": "AVOID THIS STOP",
     "pill": "BRANDENBURGER TOR"
    },
    "pose": "worried",
    "emotion": "worried",
    "move": "shake",
-   "photo": "File:Brandenburger Tor nachts.jpg"
+   "toon": {
+    "set": "tor",
+    "mode": "ple",
+    "no": "@closed"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Use Friedrichstraße or Potsdamer Platz instead.",

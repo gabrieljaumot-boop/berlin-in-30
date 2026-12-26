@@ -70,9 +70,17 @@
    "move": "hop",
    "photo": "File:2023 ehemaliges Heizkraftwerk Friedrichshain.jpg",
    "jump": true,
-   "cut": {
-    "photo": "File:Berghain - Panorama Bar 2017.jpg"
-   }
+   "toon": {
+    "set": "club_ext",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "queue": 5,
+    "open": 1,
+    "clock": false
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's the first Klubnacht of the year, from Saturday, the second of January.",
@@ -101,13 +109,23 @@
    "visual": {
     "type": "headline",
     "kicker": "LOCALS GO LATER",
-    "title": "AFTER BREAKFAST",
-    "sub": "Sunday, 3 January"
+    "title": "AFTER BREAKFAST"
    },
    "pose": "point_up",
    "emotion": "smug",
    "move": "peek",
-   "photo": "File:Berghain Berlin Southeast Side 3.jpg"
+   "toon": {
+    "set": "club_ext",
+    "dia": "@Sunday",
+    "from_": 0,
+    "to": 10,
+    "at": "@breakfast",
+    "open": 1,
+    "queue": 6,
+    "cafe": true
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Upstairs, in Panorama Bar: Gerd Janson, Cinthie and Ian Pooley play house.",
@@ -124,7 +142,8 @@
    "pose": "explain",
    "emotion": "cool",
    "move": "dance",
-   "photo": "File:Berghain Berlin Southeast View.jpg"
+   "photo": "File:Berghain Berlin Southeast View.jpg",
+   "full": true
   },
   {
    "say": "On the big floor: Steffi, Amotik and Phase Fatale. That's harder techno.",
@@ -141,7 +160,7 @@
    "pose": "explain",
    "emotion": "party",
    "move": "shake",
-   "photo": "File:Berghain Berlin Concert.jpg",
+   "photo": "File:Berghain Berlin Dance Floor.jpg",
    "lift": 0.42
   },
   {
@@ -149,14 +168,24 @@
    "show": "One rule never changes: your phone camera gets a sticker.",
    "visual": {
     "type": "icon_text",
-    "icon": "alert",
     "title": "NO PHOTOS",
     "pill": "STICKER ON YOUR PHONE"
    },
    "pose": "worried",
    "emotion": "think",
    "move": "slide",
-   "photo": "File:2024-08-08-Heizkraftwerk-Friedrichshain-Berghain-Eingang.jpg"
+   "toon": {
+    "set": "porta",
+    "mode": "adhesiu",
+    "at": "@sticker",
+    "wall": [
+     84,
+     80,
+     90
+    ]
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Midnight, or after breakfast? Follow for Berlin club secrets!",

@@ -70,9 +70,16 @@
    "move": "hop",
    "jump": true,
    "photo": "File:Berlin-Marathon 25. September 2022 am Friedrich-Wilhelm-Platz Foto 10.jpg",
-   "cut": {
-    "photo": "File:Berlin - Brandenburger Tor 2018 01.jpg"
-   }
+   "toon": {
+    "set": "tor",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "mode": "correr",
+    "flag": false
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's tomorrow: Friday, 1 January, twelve noon, at the Brandenburger Tor.",
@@ -130,14 +137,17 @@
    "visual": {
     "type": "headline",
     "kicker": "EASY PACE",
-    "title": "SLOW IS FINE",
-    "sub": "Follow the flags"
+    "title": "SLOW IS FINE"
    },
    "pose": "explain",
    "emotion": "sleepy",
    "move": "peek",
-   "photo": "File:Berlin-Marathon 25. September 2022 am Friedrich-Wilhelm-Platz Foto 23.jpg",
-   "photo_b": "File:Berlin-Marathon 25. September 2022 am Friedrich-Wilhelm-Platz Foto 30.jpg"
+   "toon": {
+    "set": "tor",
+    "mode": "correr"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "If you like, you can donate. The money goes to the Björn Schulz foundation.",

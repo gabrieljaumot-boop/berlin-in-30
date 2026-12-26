@@ -7,7 +7,6 @@
  "series": "LOCALS DON'T TELL YOU",
  "seed": 2723,
  "outfit": "hoodie",
- "hat": "beanie",
  "send_to": "the friend who says every NYE party costs too much",
  "german": [
   "Kreuzberg"
@@ -73,10 +72,16 @@
    "move": "bounce",
    "photo": "File:SO36 Nightclub Berlin Entrance.jpg",
    "jump": true,
-   "cut": {
-    "photo": "File:Cock Sparrer @ SO36 (34886853615).jpg"
+   "focus": 0.93,
+   "toon": {
+    "set": "punks",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "at": "@beat"
    },
-   "focus": 0.93
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's called SO thirty-six, in Kreuzberg. The Dead Kennedys played here.",
@@ -111,19 +116,39 @@
    "say": "Second floor: punk, ska and reggae. Plus table football.",
    "show": "Second floor: punk, ska and reggae. Plus table football.",
    "visual": {
-    "type": "list",
+    "type": "headline",
     "kicker": "SECOND FLOOR",
-    "items": [
-     "Punk",
-     "Ska + reggae",
-     "Table football"
-    ]
+    "title": "PUNK + SKA"
    },
    "pose": "point_up",
    "emotion": "laugh",
    "move": "hop",
-   "photo": "File:Canon Foosball Table.jpg",
-   "focus": 0.4
+   "focus": 0.4,
+   "toon": {
+    "set": "pisos",
+    "rooms": [
+     [
+      [
+       "punk",
+       "PUNK + SKA"
+      ]
+     ],
+     [
+      [
+       "disco",
+       "80s · 90s · 00s"
+      ]
+     ]
+    ],
+    "focus": [
+     0,
+     0
+    ],
+    "at": 0.3,
+    "until": 0.2
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "You also get a welcome shot, sparklers and a fortune cookie.",
@@ -161,7 +186,16 @@
    "pose": "worried",
    "emotion": "think",
    "move": "peek",
-   "photo": "File:Kreuzberg by night, Berlin, May 14th, 2025 - 06.jpg"
+   "toon": {
+    "set": "porta",
+    "mode": "preu",
+    "a": "€15",
+    "b": "€20",
+    "flip": "@After",
+    "c": 0
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Punk floor or nineties floor? Follow for cheap Berlin nights!",

@@ -68,9 +68,15 @@
    "move": "shake",
    "jump": true,
    "photo": "File:First bite of the pho in The Big Bowl.jpg",
-   "cut": {
-    "photo": "File:Pho on the window table.jpg"
-   }
+   "toon": {
+    "set": "olla",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "at": "@watch"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's at Madame Ngo, on Kantstraße. A bowl with beef brisket costs fifteen euros.",
@@ -85,7 +91,8 @@
    "emotion": "euro",
    "move": "slide",
    "photo": "File:Charlottenburg Kantstraße 30 Good Friends 2022.jpg",
-   "photo_b": "File:Phở bò, Cầu Giấy, Hà Nội.jpg"
+   "photo_b": "File:Phở bò, Cầu Giấy, Hà Nội.jpg",
+   "full": true
   },
   {
    "say": "Very hungry? The house special comes with raw beef, brisket and meatballs.",
@@ -122,14 +129,18 @@
    "visual": {
     "type": "headline",
     "kicker": "CAREFUL",
-    "title": "CLOSED 16:30-18:00",
-    "sub": "Every day"
+    "title": "CLOSED 16:30-18:00"
    },
    "pose": "worried",
    "emotion": "worried",
    "move": "peek",
-   "photo": "File:Kantstraße bei Nacht.jpg",
-   "photo_b": "File:Berlin-Charlottenburg, the junction Kantstraße-Fasanenstraße.JPG"
+   "toon": {
+    "set": "tancat",
+    "a": "16:30-18:00",
+    "at": "@closes"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Want a hidden one? Viet Phở, in hall two of the Dong Xuan Center.",

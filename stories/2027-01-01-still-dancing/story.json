@@ -73,9 +73,16 @@
    "move": "peek",
    "photo": "File:BQuell 02.jpg",
    "jump": true,
-   "cut": {
-    "photo": "File:Bärenquell brauerei.jpg"
-   }
+   "toon": {
+    "set": "marato",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "nits": 4,
+    "until": 5
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "That's RSO, in an old brewery. Ten am is closing time.",
@@ -120,13 +127,22 @@
    "visual": {
     "type": "headline",
     "kicker": "NO HURRY",
-    "title": "SLEEP FIRST",
-    "sub": "Then go dancing"
+    "title": "SLEEP FIRST"
    },
    "pose": "point_up",
    "emotion": "sleepy",
    "move": "slide",
-   "photo": "File:Kater Blau Berlin Outdoor Area Crowd.jpg"
+   "toon": {
+    "set": "llit",
+    "focs": false,
+    "day": 0,
+    "wake": "@still",
+    "hora0": "14:00",
+    "hora": "22:00",
+    "seed": 3
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Already have a stamp? Kater asks five euros to come back in. Oxi: zero.",
@@ -146,7 +162,17 @@
    "pose": "explain",
    "emotion": "euro",
    "move": "hop",
-   "photo": "File:Berlin - Kater Club (Kater Blau) from the water 01.jpg"
+   "toon": {
+    "set": "porta",
+    "mode": "segell",
+    "a": "KATER €5",
+    "b": "OXI €0",
+    "at": "@Kater",
+    "at2": "@€0",
+    "c": 0
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "One tip: check the club's Instagram first. Door rules can change.",

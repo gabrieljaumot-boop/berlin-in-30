@@ -118,14 +118,19 @@
    "show": "Today it's closed. It opens again tomorrow, Saturday, 2 January, at 10 am.",
    "visual": {
     "type": "icon_text",
-    "icon": "calendar",
     "title": "OPEN TOMORROW",
     "pill": "SAT 2 JAN, 10:00"
    },
    "pose": "worried",
    "emotion": "sleepy",
    "move": "peek",
-   "photo": "File:Berlin 2550.jpg"
+   "toon": {
+    "set": "piscina",
+    "tancat": "@closed",
+    "obre": "@again"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Want to sweat? The sauna is twenty euros, for three hours.",

@@ -73,9 +73,16 @@
    "move": "shake",
    "jump": true,
    "photo": "File:Münzprägeanstalt der Alten Münze Berlin-Mitte.jpg",
-   "cut": {
-    "photo": "File:Tresor Nightclub Berlin DJ 3 (cropped).jpg"
-   }
+   "toon": {
+    "set": "premsa",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "mode": "rave",
+    "at": "@beat"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's Münze, at Molkenmarkt. From New Year's Eve, nine pm, until Saturday, the second of January.",
@@ -102,20 +109,30 @@
    "say": "They made East German coins here. Then D-Marks. Then euros.",
    "show": "They made East German coins here. Then D-Marks. Then euros.",
    "visual": {
-    "type": "list",
+    "type": "headline",
     "kicker": "MADE HERE",
-    "items": [
-     "East German marks",
-     "D-Marks",
-     "Euros"
-    ]
+    "title": "REAL COINS"
    },
    "pose": "point_up",
    "emotion": "euro",
    "move": "bounce",
    "prop": "money",
-   "photo": "File:1 Deutsche Mark DDR Wertseite.JPG",
-   "photo_b": "File:Euro coins (09).jpg"
+   "toon": {
+    "set": "premsa",
+    "mode": "monedes",
+    "at": [
+     "@East",
+     "@D-Marks",
+     "@euros"
+    ],
+    "txt": [
+     "M",
+     "DM",
+     "€"
+    ]
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Now it's hard, fast techno, in two halls.",
@@ -137,7 +154,6 @@
    "show": "The door can still say no. Then you get your money back.",
    "visual": {
     "type": "icon_text",
-    "icon": "ticket",
     "title": "DOOR SAYS NO?",
     "pill": "MONEY BACK"
    },
@@ -145,7 +161,20 @@
    "emotion": "worried",
    "move": "peek",
    "prop": "ticket",
-   "photo": "File:Berlin, Münze am Molkenmarkt 2014-07.jpg"
+   "toon": {
+    "set": "porta",
+    "mode": "no",
+    "no": "@no",
+    "ok": "@money",
+    "wall": [
+     104,
+     74,
+     60
+    ],
+    "c": 4
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "And you have to be twenty or older.",

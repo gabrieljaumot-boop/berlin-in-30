@@ -65,26 +65,39 @@
    "move": "bounce",
    "photo": "File:30 Jahre ICE, Berlin (IMG 20230515 102332).jpg",
    "jump": true,
-   "cut": {
-    "photo": "File:Tempelhofer Feld May 2021.jpg"
-   }
+   "toon": {
+    "set": "calendari",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "mode": "cau",
+    "at": "@back"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "May Day is a Saturday. Unity Day, a Sunday. Christmas? A whole weekend.",
    "show": "May Day is a Saturday. Unity Day, a Sunday. Christmas? A whole weekend.",
    "visual": {
-    "type": "list",
+    "type": "headline",
     "kicker": "ON A WEEKEND",
-    "items": [
-     "1 May: Saturday",
-     "3 October: Sunday",
-     "25 + 26 December"
-    ]
+    "title": "4 LOST DAYS"
    },
    "pose": "worried",
    "emotion": "worried",
    "move": "slide",
-   "photo": "File:Tempelhofer Feld May 2021.jpg"
+   "toon": {
+    "set": "calendari",
+    "mode": "cap",
+    "at": [
+     "@May",
+     "@Unity",
+     "@Christmas"
+    ]
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Women's Day, the eighth of March. Take four days off, and you get nine.",
@@ -99,7 +112,7 @@
    "emotion": "happy",
    "move": "hop",
    "photo": "File:Berlin Tiergarten Springtime Scilla.jpg",
-   "photo_b": "Berlin spring blue flowers Großer Tiergarten 20090402 01.jpg"
+   "photo_b": "File:Berlin spring blue flowers Großer Tiergarten 20090402 01.jpg"
   },
   {
    "say": "Easter is even better. Four days off, ten days free.",

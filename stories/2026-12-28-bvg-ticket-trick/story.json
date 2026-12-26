@@ -65,9 +65,17 @@
    "move": "hop",
    "jump": true,
    "photo": "File:U-Bahnhof Kurfürstendamm Berlin (Fahrschein-Entwerter).jpg",
-   "cut": {
-    "photo": "File:2021-01-02 U-Bahnhof Heidelberger Platz 02.jpg"
-   }
+   "toon": {
+    "set": "bitllet",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "mode": "esquirol",
+    "at": "@Buy",
+    "n": 5
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's the four-trip ticket, for zones A and B. Twelve euros forty now, then thirteen twenty.",
@@ -88,8 +96,15 @@
    "pose": "explain",
    "emotion": "shock",
    "move": "slide",
-   "photo": "File:U-Bahn Berlin Brandenburger Tor Bahnsteig.jpg",
-   "photo_b": "File:Bahnsteig U-Bahn-Klosterstraße Berlin 3.jpg"
+   "toon": {
+    "set": "bitllet",
+    "mode": "puja",
+    "a": "€12.40",
+    "b": "€13.20",
+    "at": "@€13.20"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "The good news: old tickets stay valid until the end of June.",
@@ -140,13 +155,19 @@
    "visual": {
     "type": "headline",
     "kicker": "ONE RULE",
-    "title": "STAMP IT LATER",
-    "sub": "Only when you ride"
+    "title": "STAMP IT LATER"
    },
    "pose": "worried",
    "emotion": "worried",
    "move": "slide",
-   "photo": "File:Bahnsteig Klosterstraße U-Bahn-Berlin 1.jpg"
+   "toon": {
+    "set": "bitllet",
+    "mode": "segell",
+    "no": "@home",
+    "ok": "@ride"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Stock up, or pay more? Follow for more money tips!",

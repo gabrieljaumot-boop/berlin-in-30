@@ -72,9 +72,15 @@
    "move": "shake",
    "jump": true,
    "photo": "File:Berlinklunkerkranich.jpg",
-   "cut": {
-    "photo": "File:New year celebration 2023 on Drachenberg Berlin 05.jpg"
-   }
+   "toon": {
+    "set": "turo",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "zero": "@€0"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Rooftop: Klunkerkranich, from forty-five euros. Hill: Drachenberg, zero.",
@@ -96,7 +102,8 @@
    "emotion": "euro",
    "move": "slide",
    "photo": "File:KlunkerkranichBerlin.jpg",
-   "photo_b": "File:New year celebration 2023 on Drachenberg Berlin 01.jpg"
+   "photo_b": "File:New year celebration 2023 on Drachenberg Berlin 01.jpg",
+   "focus": 0.12
   },
   {
    "say": "The hill is right next to Teufelsberg. You can see far across the city.",
@@ -117,19 +124,24 @@
    "say": "But there's no bar up there. Bring tea, a blanket and a torch.",
    "show": "But there's no bar up there. Bring tea, a blanket and a torch.",
    "visual": {
-    "type": "list",
+    "type": "headline",
     "kicker": "PACK THIS",
-    "items": [
-     "Tea",
-     "A blanket",
-     "A torch"
-    ]
+    "title": "NO BAR UP THERE"
    },
    "pose": "worried",
    "emotion": "cold",
    "move": "peek",
    "hat": "beanie",
-   "photo": "File:New year celebration 2023 on Drachenberg Berlin 03.jpg"
+   "toon": {
+    "set": "turo",
+    "pack": [
+     "@tea",
+     "@blanket",
+     "@torch"
+    ]
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Don't want to climb? On the Oberbaumbrücke, the fireworks reflect in the Spree.",
@@ -157,7 +169,16 @@
    "pose": "worried",
    "emotion": "worried",
    "move": "slide",
-   "photo": "File:Klunker Kranich auf dem Dach der Neukölln Arcaden, Berlin-Neukölln, 2024-07-05.jpeg"
+   "toon": {
+    "set": "porta",
+    "mode": "tard",
+    "a": "21:00",
+    "b": "21:01",
+    "at": "@After",
+    "c": 1
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Rooftop, or hill? Follow for free Berlin!",

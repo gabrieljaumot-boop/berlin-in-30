@@ -184,18 +184,10 @@
    "emotion": "party",
    "move": "dance",
    "photo": "File:Signature Burger.jpg",
-   "toon": {
-    "set": "kiosk",
-    "mode": "nacht",
-    "uhr": 1.2,
-    "train": 0.3,
-    "photo_full": true,
-    "photo_at": 2.3,
-    "photo_until": 9
-   },
    "outfit": "party",
    "bear_x": 125,
-   "bear_size": 185
+   "bear_size": 185,
+   "full": true
   },
   {
    "say": "Would you eat in an old toilet? Follow for Berlin food secrets!",

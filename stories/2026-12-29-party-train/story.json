@@ -76,9 +76,17 @@
    "move": "shake",
    "photo": "File:Clp 20070602 275 959-5 Twh Erkner.jpg",
    "jump": true,
-   "cut": {
-    "photo": "File:S-Bahn ET165 1984 Innenraum.jpg"
-   }
+   "toon": {
+    "set": "tren_vell",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "mode": "wc",
+    "no": "@toilets",
+    "focs": true
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's the Silvesterzug: a museum train that rides around Berlin on New Year's Eve.",
@@ -106,14 +114,17 @@
    "visual": {
     "type": "headline",
     "kicker": "AT MIDNIGHT",
-    "title": "FIREWORKS",
-    "sub": "From your train window"
+    "title": "FIREWORKS"
    },
    "pose": "point_up",
    "emotion": "aww",
    "move": "slide",
-   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 20.jpg",
-   "lift": 0.42
+   "toon": {
+    "set": "tren_vell",
+    "mode": "brindis"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Third class costs eighty-nine euros. Yes, this train still has third class.",
@@ -150,22 +161,29 @@
    "pose": "celebrate",
    "emotion": "yum",
    "move": "bounce",
-   "photo": "File:Berliner Pfannkuchen 5.jpg"
+   "photo": "File:Berliner Pfannkuchen 5.jpg",
+   "full": true
   },
   {
    "say": "And the toilets? One break, at Ostbahnhof. So drink slowly.",
    "show": "And the toilets? One break, at Ostbahnhof. So drink slowly.",
    "visual": {
     "type": "icon_text",
-    "icon": "alert",
     "title": "ONE TOILET BREAK",
     "pill": "AT OSTBAHNHOF"
    },
    "pose": "worried",
    "emotion": "worried",
    "move": "shake",
-   "photo": "File:Historischer Zug der S-Bahn Berlin in Gesundbrunnen 1.jpg",
-   "full": false
+   "full": false,
+   "toon": {
+    "set": "tren_vell",
+    "mode": "wc2",
+    "at": "@break",
+    "focs": false
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Train or club on the thirty-first? Follow for Berlin secrets!",

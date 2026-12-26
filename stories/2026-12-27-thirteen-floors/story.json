@@ -24,7 +24,7 @@
   "b": "Latin"
  },
  "caption": {
-  "text": "One Berlin ticket, 13 dance floors, and techno is just one of them 🪩🎉\nNew Year's Eve party in Berlin for groups who never agree on music: Kulturbrauerei 🎶\n\n📅 Thu 31 December, doors 20:00\n📍 Kulturbrauerei, Schönhauser Allee 36 🚇 U2 Eberswalder Straße\n🎧 30 DJs + a live band: Latin, Afro house, R'n'B, 80s, 90s, rock, techno, après-ski ⛷️\n🎆 Countdown and fireworks in the courtyard\n🎟️ From €35 plus fees, box office tickets are limited 💶\n🔞 18+, bring photo ID\n🚫 No re-entry: if you leave, your ticket is over\n👟 No dress code\n📷 Photos: the Kulturbrauerei at other events\n\n👯 Who are you taking? Send in the whole group chat 💃🕺\n\n🎉 Info: @sodaclubberlin\n🐻 Follow @berlinin30 for more Berlin parties.",
+  "text": "One Berlin ticket, 13 dance floors, and techno is just one of them 🪩🎉\nNew Year's Eve party in Berlin for groups who never agree on music: Kulturbrauerei 🎶\n\n📅 Thu 31 December, doors 20:00\n📍 Kulturbrauerei, Schönhauser Allee 36 🚇 U2 Eberswalder Straße\n🎧 30 DJs + a live band: Latin, Afro house, R'n'B, 80s, 90s, rock, techno, après-ski ⛷️\n🎆 Countdown and fireworks in the courtyard\n🎟️ From €35 plus fees, box office tickets are limited 💶\n🔞 18+, bring photo ID\n🚫 No re-entry: if you leave, your ticket is over\n👟 No dress code\n📷 Concert and fireworks photos: other events\n\n👯 Who are you taking? Send in the whole group chat 💃🕺\n\n🎉 Info: @sodaclubberlin\n🐻 Follow @berlinin30 for more Berlin parties.",
   "hashtags": [
    "Berlin",
    "BerlinNYE",
@@ -73,9 +73,76 @@
    "move": "dance",
    "photo": "File:Captain Beefheart's Magic Band im Kesselhaus (2012).JPG",
    "jump": true,
-   "cut": {
-    "photo": "File:Riverside, Kesselhaus, Berlin, October 2018 - 01.jpg"
-   }
+   "toon": {
+    "set": "pisos",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "y0": 900,
+    "until": 3.4,
+    "rooms": [
+     [
+      [
+       "techno",
+       "TECHNO"
+      ],
+      [
+       "latin",
+       ""
+      ],
+      [
+       "disco",
+       ""
+      ]
+     ],
+     [
+      [
+       "ski",
+       ""
+      ],
+      [
+       "house",
+       ""
+      ],
+      [
+       "live",
+       ""
+      ],
+      [
+       "techno",
+       ""
+      ],
+      [
+       "disco",
+       ""
+      ]
+     ],
+     [
+      [
+       "latin",
+       ""
+      ],
+      [
+       "dnb",
+       ""
+      ],
+      [
+       "punk",
+       ""
+      ],
+      [
+       "house",
+       ""
+      ],
+      [
+       "chill",
+       ""
+      ]
+     ]
+    ]
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's New Year's Eve at Kulturbrauerei, an old brewery in Prenzlauer Berg.",
@@ -101,19 +168,37 @@
    "say": "One floor plays Latin. One plays the eighties. There's even an après-ski tent.",
    "show": "One floor plays Latin. One plays the 80s. There's even an après-ski tent.",
    "visual": {
-    "type": "list",
+    "type": "headline",
     "kicker": "PICK YOUR FLOOR",
-    "items": [
-     "Latin + Afro house",
-     "80s + 90s",
-     "Après-ski tent"
-    ]
+    "title": "LATIN? 80s? SKI?"
    },
    "pose": "point_up",
    "emotion": "laugh",
    "move": "dance",
-   "photo": "File:Mia Diekow live im Maschinenhaus (2012).JPG",
-   "photo_b": "File:DFC 5183 Hands-on mixing a DJ tweaks levels and cues glowing controls on a Pioneer DJ mixer under red club lights.jpg"
+   "toon": {
+    "set": "pisos",
+    "rooms": [
+     [
+      [
+       "latin",
+       "LATIN"
+      ]
+     ],
+     [
+      [
+       "disco",
+       "80s"
+      ],
+      [
+       "ski",
+       "APRÈS-SKI"
+      ]
+     ]
+    ],
+    "until": 3.2
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Thirty DJs, one live band. And at midnight, fireworks in the courtyard.",
@@ -127,8 +212,9 @@
    "pose": "celebrate",
    "emotion": "star",
    "move": "hop",
-   "photo": "File:New year fireworks rockets.jpg",
-   "video": "File:Berlin-Mitte from Drachenberg during new year celebration 2023 01.webm"
+   "photo": "File:Mia Diekow live im Maschinenhaus (2012).JPG",
+   "focus": 0.25,
+   "photo_b": "File:New Year Berlin.jpg"
   },
   {
    "say": "Tickets start at thirty-five euros, plus fees. Doors open at eight.",
@@ -149,14 +235,25 @@
    "show": "But careful: if you leave, you can't come back in.",
    "visual": {
     "type": "icon_text",
-    "icon": "alert",
     "title": "NO RE-ENTRY",
     "pill": "LEAVE = GAME OVER"
    },
    "pose": "worried",
    "emotion": "worried",
    "move": "shake",
-   "photo": "File:Kulturbrauerei Berlin 04.jpg"
+   "toon": {
+    "set": "porta",
+    "mode": "surt",
+    "no": "@back",
+    "c": 3,
+    "wall": [
+     104,
+     62,
+     56
+    ]
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Which floor is yours? Follow for more Berlin parties!",

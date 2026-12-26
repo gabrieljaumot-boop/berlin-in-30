@@ -143,24 +143,49 @@
    "pose": "explain",
    "emotion": "smug",
    "move": "peek",
-   "photo": "File:2024-08-21-Heizkraftwerk-Mitte-1.jpg"
+   "toon": {
+    "set": "club_ext",
+    "style": "kraftwerk",
+    "boom": true,
+    "open": 1,
+    "clock": false,
+    "bouncer": false,
+    "queue": 4
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Two floors that night: Tresor and Globus. Marc Houle plays live.",
    "show": "Two floors that night: Tresor and Globus. Marc Houle plays live.",
    "visual": {
-    "type": "list",
+    "type": "headline",
     "kicker": "THAT NIGHT",
-    "items": [
-     "Tresor + Globus",
-     "Marc Houle live",
-     "Nadia Struiwigh"
-    ]
+    "title": "TWO FLOORS"
    },
    "pose": "celebrate",
    "emotion": "happy",
    "move": "dance",
-   "photo": "File:Tresor Nightclub Berlin DJ 10.jpg"
+   "toon": {
+    "set": "pisos",
+    "rooms": [
+     [
+      [
+       "house",
+       "GLOBUS"
+      ]
+     ],
+     [
+      [
+       "techno",
+       "TRESOR"
+      ]
+     ]
+    ],
+    "until": 1.0
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Work the next day, or Hawtin? Follow for Berlin club secrets!",

@@ -73,9 +73,16 @@
    "move": "shake",
    "jump": true,
    "photo": "File:New year fireworks rockets.jpg",
-   "cut": {
-    "photo": "File:Alexanderplatz Berlin at night 2024-01-21 01.jpg"
-   }
+   "toon": {
+    "set": "alex",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "mode": "bossa",
+    "no": "@bag"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "The ban starts on Thursday, 31 December, at six pm. It ends at six in the morning.",
@@ -95,8 +102,13 @@
    "pose": "explain",
    "emotion": "think",
    "move": "slide",
-   "photo": "File:Alexanderplatz at night with blurred moving tram.jpg",
-   "photo_b": "File:Alexanderplatz Berlin at night 2024-01-21 03.jpg"
+   "toon": {
+    "set": "alex",
+    "mode": "hores",
+    "at": 0.5
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "There are three zones: Alexanderplatz, part of Sonnenallee, and part of the Märkisches Viertel.",
@@ -158,8 +170,13 @@
    "pose": "explain",
    "emotion": "cool",
    "move": "slide",
-   "photo": "File:Silvesterrakete(n).jpg",
-   "photo_b": "File:Feuerwerksraketenstart 30122011 1.JPG"
+   "toon": {
+    "set": "alex",
+    "mode": "edat",
+    "at": "@over"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Rocket, or sparkler? Follow for more Berlin tips!",

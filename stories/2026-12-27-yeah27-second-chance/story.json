@@ -68,9 +68,17 @@
    "move": "shake",
    "jump": true,
    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 27.jpg",
-   "cut": {
-    "photo": "File:Brandenburg gate Berlin at night 2022-12-09 02.jpg"
-   }
+   "toon": {
+    "set": "mobil",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "at": "@drop",
+    "hora0": "9:59",
+    "dia": "MON 28 DEC"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Monday, the twenty-eighth of December, ten am sharp. That's when more free tickets go online.",
@@ -134,14 +142,17 @@
    "visual": {
     "type": "headline",
     "kicker": "MIDNIGHT",
-    "title": "FIREWORKS",
-    "sub": "Then Dr. Motte, until 01:00"
+    "title": "FIREWORKS"
    },
    "pose": "celebrate",
    "emotion": "party",
    "move": "dance",
-   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 18.jpg",
-   "photo_b": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 09.jpg"
+   "toon": {
+    "set": "tor",
+    "mode": "festa"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Be online at nine fifty-five, and tell your friends to do the same.",
@@ -156,8 +167,15 @@
    "emotion": "smug",
    "move": "slide",
    "prop": "phone",
-   "photo": "File:1538 Vorbereitung digitales Silvester vor dem Brandenburger Tor.jpg",
-   "photo_b": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 36.jpg"
+   "toon": {
+    "set": "llit",
+    "wake": "@9:55",
+    "hora0": "9:54",
+    "hora": "9:55",
+    "day": 1
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Who are you waking up tomorrow? Follow for free Berlin!",

@@ -70,9 +70,15 @@
    "move": "shake",
    "jump": true,
    "photo": "File:10BerlinerPfannis.jpg",
-   "cut": {
-    "photo": "File:Loewensenf Extra.jpg"
-   }
+   "toon": {
+    "set": "mostassa",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "at": "@Berliner"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's the New Year's Eve game. One Pfannkuchen in the box gets mustard, not jam.",
@@ -113,7 +119,16 @@
    "pose": "worried",
    "emotion": "dizzy",
    "move": "bounce",
-   "photo": "File:Food homemade Krapfen doughnuts 003 (53610860436).jpg"
+   "toon": {
+    "set": "mostassa",
+    "at": "@bites",
+    "sort": [
+     "@good+.05",
+     "@bad"
+    ]
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "And never order a Berliner here. In Berlin, it's called a Pfannkuchen.",
@@ -121,14 +136,18 @@
    "visual": {
     "type": "headline",
     "kicker": "IN BERLIN",
-    "title": "SAY PFANNKUCHEN",
-    "sub": "Not Berliner"
+    "title": "SAY PFANNKUCHEN"
    },
    "pose": "point_up",
    "emotion": "grumpy",
    "move": "peek",
-   "photo": "File:Berliner Pfannkuchen 2.jpg",
-   "photo_b": "File:MiniBerliner.jpg"
+   "toon": {
+    "set": "forn",
+    "no": "@Berliner",
+    "ok": "@Pfannkuchen"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Try Bäckerei Siebert in Prenzlauer Berg, open since nineteen oh six.",
@@ -142,7 +161,8 @@
    "pose": "explain",
    "emotion": "yum",
    "move": "hop",
-   "photo": "File:Food homemade Krapfen doughnuts 005 (53611198619).jpg"
+   "photo": "File:Food homemade Krapfen doughnuts 005 (53611198619).jpg",
+   "full": true
   },
   {
    "say": "Or go huge, at Big Berliner. Plum jam, from three euros eighty.",

@@ -69,9 +69,29 @@
    "move": "dance",
    "photo": "File:Pisco Sour Cocktail.jpg",
    "jump": true,
-   "cut": {
-    "photo": "File:Baile de cumbia Mompox (left).jpg"
-   }
+   "toon": {
+    "set": "pisos",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "rooms": [
+     [
+      [
+       "latin",
+       "LATIN PARTY"
+      ]
+     ],
+     [
+      [
+       "latin",
+       "FROM 1 AM"
+      ]
+     ]
+    ],
+    "until": 2.6
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's Fiesta Fin de Año at Badehaus: first your fireworks, then reggaeton.",
@@ -111,6 +131,29 @@
    "pose": "point_up",
    "emotion": "cool",
    "move": "dance",
+   "toon": {
+    "set": "pisos",
+    "rooms": [
+     [
+      [
+       "latin",
+       "REGGAETON"
+      ]
+     ],
+     [
+      [
+       "disco",
+       "CUMBIA"
+      ]
+     ]
+    ],
+    "until": 3.2,
+    "photo_full": true,
+    "photo_at": "@2:",
+    "photo_until": 99
+   },
+   "bear_x": 112,
+   "bear_size": 180,
    "photo": "File:Baile de cumbia Mompox (right).jpg"
   },
   {

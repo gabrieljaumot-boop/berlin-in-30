@@ -90,7 +90,13 @@
    "pose": "explain",
    "emotion": "shock",
    "move": "slide",
-   "photo": "File:Veggie mushroom toast - 17 GRAMS 2024-02-05.jpg"
+   "toon": {
+    "set": "compartir",
+    "mode": "estrella",
+    "at": "@star"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Seven euros is the house-baked bread. The mushroom toast is seventeen.",
@@ -148,13 +154,17 @@
    "visual": {
     "type": "headline",
     "kicker": "THE TRICK",
-    "title": "SHARE THEM",
-    "sub": "2-3 plates each table"
+    "title": "SHARE THEM"
    },
    "pose": "point_up",
    "emotion": "smug",
    "move": "slide",
-   "photo": "File:TAHINI & LEMON MUSHROOMS ON TOAST - 17 GRAMS 2026-10-12.jpg"
+   "toon": {
+    "set": "compartir",
+    "at": "@share"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Dinner, or brunch? Follow for Berlin's best food!",

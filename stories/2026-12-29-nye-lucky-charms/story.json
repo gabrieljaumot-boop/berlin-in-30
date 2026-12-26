@@ -73,12 +73,16 @@
    "move": "peek",
    "jump": true,
    "photo": "File:New Year Berlin.jpg",
-   "video": "File:Berlin-Mitte from Drachenberg during new year celebration 2023 01.webm",
-   "video_speed": 1.0,
-   "cut": {
-    "photo": "File:Bleigiessen-Set.jpg"
+   "prop": "magnifier",
+   "toon": {
+    "set": "plom",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "at": "@toxic"
    },
-   "prop": "magnifier"
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Bleigießen: melt lead, drop it in cold water, read your future in the shape.",
@@ -126,20 +130,30 @@
    "emotion": "think",
    "move": "bounce",
    "pause": 2.0,
-   "photo": "File:Berlin 50 Pfennig 1921 Tiergarten.jpg"
+   "photo": "File:Berlin 50 Pfennig 1921 Tiergarten.jpg",
+   "full": false
   },
   {
    "say": "A fish scale! From the New Year's carp, so money never runs out.",
    "show": "A fish scale! From the New Year's carp, so money never runs out.",
    "visual": {
     "type": "icon_text",
-    "icon": "euro",
     "title": "CARP SCALE = MONEY",
     "pill": "ALL YEAR"
    },
    "pose": "celebrate",
    "emotion": "euro",
    "move": "dance",
+   "toon": {
+    "set": "plom",
+    "mode": "carpa",
+    "at": "@money",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@From"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
    "photo": "File:Cyprinus carpio 2021 G2.jpg"
   },
   {

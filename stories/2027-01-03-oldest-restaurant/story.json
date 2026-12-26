@@ -74,10 +74,16 @@
    "move": "peek",
    "photo": "File:Mitte Waisenstraße Zur letzten Instanz.jpg",
    "jump": true,
-   "cut": {
-    "photo": "File:2022-11-13 Königsberger Klopse Restaurant Dicke Paula Berlin anagoria.jpg"
+   "focus": 0.85,
+   "toon": {
+    "set": "taverna",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "at": "@book"
    },
-   "focus": 0.85
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's Zur letzten Instanz, in Mitte. The first pub here opened in sixteen twenty-one.",
@@ -97,7 +103,18 @@
    "pose": "celebrate",
    "emotion": "star",
    "move": "bounce",
-   "photo": "File:Zur Letzten Instanz.jpg"
+   "toon": {
+    "set": "taverna",
+    "cake": true,
+    "at": 0.2,
+    "anys": [
+     1621,
+     2026
+    ],
+    "fins": 3.2
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "Order the Königsberger Klopse: meatballs with a creamy caper sauce.",
@@ -111,8 +128,8 @@
    "pose": "explain",
    "emotion": "yum",
    "move": "hop",
-   "photo": "File:Königsberger Klopse (4109471923).jpg",
-   "focus": 0.05,
+   "photo": "File:2022-11-13 Königsberger Klopse Restaurant Dicke Paula Berlin anagoria.jpg",
+   "focus": 0.95,
    "lift": 0.4
   },
   {
@@ -137,13 +154,17 @@
    "visual": {
     "type": "headline",
     "kicker": "THE NAME MEANS",
-    "title": "THE LAST COURT",
-    "sub": "The court is next door"
+    "title": "THE LAST COURT"
    },
    "pose": "explain",
    "emotion": "smug",
    "move": "peek",
-   "photo": "File:Berlin, Mitte, Waisenstraße 14, Zur letzten Instanz.jpg"
+   "toon": {
+    "set": "jutge",
+    "at": "@court"
+   },
+   "bear_x": 112,
+   "bear_size": 180
   },
   {
    "say": "It's closed one day a week, so book first.",
