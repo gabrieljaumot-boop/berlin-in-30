@@ -1,0 +1,186 @@
+{
+ "slug": "dog-ticket",
+ "date": "2027-01-04",
+ "tts": "barli",
+ "topic": "money",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 2741,
+ "dim": 0.34,
+ "zoom": 0.12,
+ "cover": "left",
+ "outfit": "puffer",
+ "send_to": "the friend with a dog",
+ "german": [
+  "Deutschlandticket",
+  "Brandenburg"
+ ],
+ "punches": false,
+ "teaser": {
+  "text": "HOW DOGS RIDE FREE",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Small print 🐶 One dog is free with a day ticket, a monthly pass or the Deutschlandticket (inside Berlin and Brandenburg). A second dog needs a reduced ticket. Assistance dogs always ride free. What's your dog's name?",
+ "story_poll": {
+  "q": "Did you know dogs need a U-Bahn ticket?",
+  "a": "Of course",
+  "b": "Oh no..."
+ },
+ "scenes": [
+  {
+   "say": "This dog needs a U-Bahn ticket. The cat rides free!",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN U-BAHN",
+    "lines": [
+     "THIS DOG",
+     "NEEDS A TICKET"
+    ],
+    "lines2": [
+     "THE CAT",
+     "RIDES FREE"
+    ],
+    "hot": [
+     "TICKET",
+     "FREE"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true,
+   "toon": {
+    "set": "ubahn",
+    "mode": "control"
+   },
+   "bear_x": 205,
+   "bear_size": 200
+  },
+  {
+   "say": "A single ticket for a dog costs two euros fifty. That's the reduced fare.",
+   "visual": {
+    "type": "number",
+    "label": "SINGLE TICKET, ZONE AB",
+    "value": "€2.50"
+   },
+   "show": "A single ticket for a dog costs €2.50. That's the reduced fare.",
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "slide",
+   "toon": {
+    "set": "automat"
+   },
+   "bear_x": 175,
+   "bear_size": 185
+  },
+  {
+   "say": "But a pet the size of a cat, in a closed bag? Zero. Small dogs too!",
+   "visual": {
+    "type": "number",
+    "label": "CAT-SIZED, IN A CLOSED BAG",
+    "value": "€0"
+   },
+   "show": "But a pet the size of a cat, in a closed bag? €0. Small dogs too!",
+   "pose": "celebrate",
+   "emotion": "laugh",
+   "move": "hop",
+   "toon": {
+    "set": "tasche"
+   },
+   "bear_x": 175,
+   "bear_size": 185
+  },
+  {
+   "say": "No bag? Then your dog needs a leash and a muzzle. And no paws on the seats.",
+   "visual": {
+    "type": "headline",
+    "kicker": "NO BAG?",
+    "title": "LEASH + MUZZLE"
+   },
+   "pose": "point_up",
+   "emotion": "grumpy",
+   "move": "slide",
+   "toon": {
+    "set": "maulkorb"
+   },
+   "bear_x": 905,
+   "bear_size": 185
+  },
+  {
+   "say": "Now the trick. With a monthly pass or a day ticket, one dog rides free.",
+   "visual": {
+    "type": "headline",
+    "kicker": "MONTHLY PASS OR DAY TICKET",
+    "title": "1 DOG RIDES FREE"
+   },
+   "show": "Now the trick. With a monthly pass or a day ticket, 1 dog rides free.",
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "toon": {
+    "set": "ubahn",
+    "mode": "party"
+   },
+   "bear_x": 175,
+   "bear_size": 185
+  },
+  {
+   "say": "The Deutschlandticket works too. But only in Berlin and Brandenburg!",
+   "visual": {
+    "type": "headline",
+    "kicker": "DEUTSCHLANDTICKET",
+    "title": "FREE DOG, BUT ONLY HERE"
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "hop",
+   "toon": {
+    "set": "grenze"
+   },
+   "bear_x": 175,
+   "bear_size": 185
+  },
+  {
+   "say": "Did your dog ever pay? Follow Berlin in thirty, and remember…",
+   "visual": {
+    "type": "cta",
+    "line1": "DID YOUR DOG",
+    "line2": "EVER PAY?"
+   },
+   "show": "Did your dog ever pay? Follow Berlin in 30, and remember…",
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "toon": {
+    "set": "ubahn",
+    "mode": "control",
+    "final": true
+   }
+  }
+ ],
+ "sources": [
+  {
+   "name": "VBB: taking dogs, bikes and luggage",
+   "url": "https://www.vbb.de/tickets/tarifinformationen-services/mitnahmemoeglichkeiten/"
+  },
+  {
+   "name": "VBB: Deutschlandticket",
+   "url": "https://www.vbb.de/abonnements/deutschlandticket/wissenswertes-rund-um-mitnahme-1-klasse-und-mehr/"
+  },
+  {
+   "name": "BVG prices 2027",
+   "url": "https://www.bvg.de/dam/jcr:222a1091-b48d-4efe-abdc-f86b21bcff43/preise-2027.pdf"
+  }
+ ],
+ "caption": {
+  "text": "Your dog needs a ticket for the Berlin U-Bahn. The cat rides free 🐶🎟️🐱\nTaking a dog on public transport in Berlin: the rules 🚇\n\n💶 Dog, single ticket AB: €2.50 (reduced fare)\n🐱 Cat-sized pets in a closed bag or box: €0, small dogs too\n🦮 No bag: leash + muzzle, and no paws on the seats\n✅ Day ticket or monthly pass: one dog rides free\n🇩🇪 Deutschlandticket: one dog free too, but only in Berlin and Brandenburg\n🐕‍🦺 Assistance dogs: always free\n\n✏️ Our own drawings.\n\n👯 Which friend with a dog needs to know this?\n\n🐻 Follow @berlinin30 for the Berlin rules nobody tells you.",
+  "hashtags": [
+   "Berlin",
+   "BVG",
+   "BerlinDogs",
+   "LivingInBerlin",
+   "BerlinTips"
+  ],
+  "alt_text": "Animated drawing: a big shaggy dog on a yellow Berlin U-Bahn is asked for its ticket, while a cat in a carrier rides for free. Bärli the bear explains the rules for dogs on Berlin public transport."
+ }
+}
