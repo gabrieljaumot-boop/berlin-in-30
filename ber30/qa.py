@@ -100,8 +100,8 @@ def check(story_path):
             d = seg["end"] - seg["start"]; words = len(sc[k].get("say", "").split())
             if d > 0 and words / d > 3.9: Wn.append(f"scene {k + 1} speaks {words / d:.1f} words/s: too fast to follow")
         # v7 (19 Dec 2026): average watch is ~10 s of ~30 s and zooms are off (Gabriel), so a long scene needs a second picture
-        still = [k + 1 for k, seg in enumerate(timing) if k > 0 and seg["end"] - seg["start"] > 3.6 and not sc[k].get("video") and not sc[k].get("toon")
-                 and not sc[k].get("photo_b") and sc[k]["visual"]["type"] not in ("map", "guess", "split", "cta")]
+        still = [k + 1 for k, seg in enumerate(timing) if k > 0 and seg["end"] - seg["start"] > 3.6 and not sc[k].get("video") and not sc[k].get("toon") and not sc[k].get("map")
+                 and not sc[k].get("photo_b") and sc[k]["visual"]["type"] not in ("map", "citymap", "guess", "split", "cta")]
         if still: Wn.append(f"scene(s) {', '.join(map(str, still))} hold one still for over 3.6 s: add a \"photo_b\" (second shot, soft cut mid-scene) or a \"video\"")
         nb = sum(1 for s_ in sc if s_.get("photo_b"))
         if nb: G.append(f"{nb} scene(s) with photo B")
@@ -134,7 +134,7 @@ def check(story_path):
     for k, s in enumerate(sc):
         ph = s.get("photo")
         if not ph:
-            if not s.get("toon"): B.append(f"scene {k + 1} has no real photo")   # drawn scenes (26 Dec 2026) only need photos somewhere in the reel, checked below
+            if not s.get("toon") and not s.get("map") and s["visual"]["type"] != "citymap": B.append(f"scene {k + 1} has no real photo")   # drawn scenes (26 Dec 2026) only need photos somewhere in the reel, checked below
             continue
         loop_end = k == len(sc) - 1 and k > 0 and st.get("loop") and ph == sc[0].get("photo")   # loop: the ending shows the hook photo again on purpose
         if loop_end: G.append("loop: the ending returns to the hook photo"); continue

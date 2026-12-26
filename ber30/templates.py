@@ -364,6 +364,10 @@ def bcnmap(img, lt, dur, v, t, inst):
     from . import citymap
     citymap.draw(img, lt, dur, v, inst, PLACES, v.get("_hot"))
 
+def citymap(img, lt, dur, v, t, inst):
+    """Kicker of a big-map scene. The map itself, its pins and labels are the full-screen background (see bigmap.py)."""
+    if v.get("kicker"): pill(img, v["kicker"].upper(), W / 2, 432, _col(v, "_hot", "yellow"), NAVY, size=50, scale=_pop(lt, 0.0, inst))
+
 def split(img, lt, dur, v, t, inst):
     """Split screen (TOURIST vs LOCAL): photo on top, photo2 below (drawn by the renderer).
     v: top{label, place, price}, bottom{label, place, price}, strike_at, reveal_at. Top price gets a red strike, bottom price pops."""
@@ -391,7 +395,7 @@ def split(img, lt, dur, v, t, inst):
     if bt.get("price"):
         f = fit_font(bt["price"], ANTON, bt.get("size", 240), 700); text(img, bt["price"], f, W / 2, 1420, YEL, scale=b * (1 + 0.12 * math.exp(-6 * max(0, lt - ra))), stroke=7, stroke_fill=NAVY)
 
-TEMPLATES = {"split": split, "myth": myth, "rank": rank, "map": bcnmap, "guess": guess, "hook": hook, "number": number, "headline": headline, "question": question, "bars": bars,
+TEMPLATES = {"split": split, "myth": myth, "rank": rank, "map": bcnmap, "citymap": citymap, "guess": guess, "hook": hook, "number": number, "headline": headline, "question": question, "bars": bars,
              "icon_text": icon_text, "list": listing, "versus": versus, "cta": cta}
 
 # Mascot pose presets: list of (lt, left_arm, right_arm, brows, look_x, look_y); 'dur' resolved at runtime

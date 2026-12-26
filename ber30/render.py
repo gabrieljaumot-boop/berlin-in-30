@@ -7,11 +7,18 @@ from .common import *
 from .templates import TEMPLATES, pose_keys
 from .mascot import draw_panot
 from . import fx as emofx
-from . import brand, cartoon
+from . import brand, cartoon, bigmap
 
 GS, GOY = 0.92, -22   # graphics layer below the Instagram top bar (safe zone: top 220 px, bottom 340 px, right 120 px)   # graphics layer scale / y offset
 
 # ---------- backgrounds ----------
+def map_spec(sc):
+    """The big illustrated map as background: a scene of type `citymap`, or any other template with a `map` block behind it."""
+    return sc["visual"] if sc["visual"]["type"] == "citymap" else sc.get("map")
+def map_t0(sc):
+    """Second at which the map takes over: 0, or the hook beat ("map": {"after_beat": true} = photo first, then the map)."""
+    m = map_spec(sc); return (sc.get("_beat") or 0.0) if m and m.get("after_beat") else 0.0
+
 def gradient_bg(seed=3):
     h2 = H
     y = np.linspace(0, 1, h2)[:, None]; x = np.linspace(0, 1, W)[None, :]
@@ -175,7 +182,10 @@ class Backgrounds:
     def at(self, i, lt, dur, raw=False):
         sc = self.scenes[i]
         if cartoon.spec(sc): return cartoon.frame(cartoon.spec(sc), lt, dur, i == 0)      # illustrated scene: our own drawing instead of a photo
-        if not raw and sc.get("_beat") is not None and lt >= sc["_beat"]:
+        m = map_spec(sc); cut_ = not raw and sc.get("_beat") is not None and lt >= sc["_beat"]; c_ = sc.get("cut") or {}
+        if m and lt >= map_t0(sc) and not (cut_ and (c_.get("photo_path") or c_.get("video_path"))):      # the big flying map
+            t0 = map_t0(sc); return bigmap.frame(m, lt - t0, dur - t0, i == 0 and not t0, dim=0.0 if m is sc["visual"] else m.get("dim", 0.16))
+        if cut_:
             return self.cut(i, lt - sc["_beat"], dur - sc["_beat"])
         a = sc.get("_alt")
         if not raw and a is not None and lt >= a - ALT_FADE / 2:   # photo B: soft cut to a second still mid-scene (no zoom jump)
@@ -346,7 +356,7 @@ class Mascot:
         if k > 0: size, crot, cyo = 250, 0, 0
         if k == 0 and sc["visual"].get("_full"):             # hook v4: Bärli reacts from the corner, the footage gets the frame
             spots[0], size, crot, cyo = sc.get("bear_x", 770 if sc.get("prop", self.story.get("prop")) else 820), 250, -6, 90   # round 140: a paw prop needs room on the right
-        if k > 0 and (sc["visual"]["type"] in ("map", "split") or sc.get("_card") or sc.get("_fullbg")): size = 205   # map / photo-card scenes: smaller Bärli, the picture gets the room
+        if k > 0 and (sc["visual"]["type"] in ("map", "split") or map_spec(sc) or sc.get("_card") or sc.get("_fullbg")): size = 205   # map / photo-card scenes: smaller Bärli, the picture gets the room
         size = sc.get("bear_size", size)
         last = len(self.starts) - 1
         if self.story["scenes"][last]["visual"]["type"] == "cta":
@@ -355,7 +365,7 @@ class Mascot:
         for j, sj in enumerate(self.story["scenes"]):          # photo-card scenes: Bärli steps to the side so the card + its label stay clear
             if j > 0 and (sj.get("_card") or sj.get("_fullbg") or sj["visual"]["type"] == "split"): spots[j % len(spots)] = 905 if j % 2 == 0 else 175
         for j, sj in enumerate(self.story["scenes"]):          # "bear_x" on any illustrated scene: keep him off the joke
-            if j > 0 and cartoon.spec(sj) and sj.get("bear_x") is not None: spots[j % len(spots)] = sj["bear_x"]
+            if j > 0 and (cartoon.spec(sj) or map_spec(sj)) and sj.get("bear_x") is not None: spots[j % len(spots)] = sj["bear_x"]
         cur = spots[k % len(spots)]; prev = spots[(k - 1) % len(spots)] if k > 0 else cur
         u = ease_out(prog(lt, 0.0, 0.55)); hop = math.sin(math.pi * clamp(lt / 0.55)) if prev != cur else 0
         xpos = prev + (cur - prev) * u
@@ -373,7 +383,7 @@ class Mascot:
         if move == "shake": xpos += 9 * math.sin(t * 55) * (lt < 0.9)
         peek = (1 - ease_back(prog(lt, 0.0, 0.5))) * 520 if move == "peek" else 0
         rot += crot
-        low = {"guess": 190, "list": 120, "versus": 70, "map": 200, "rank": 70, "bars": 180}.get(sc["visual"]["type"], 0)
+        low = {"guess": 190, "list": 120, "versus": 70, "map": 200, "citymap": 200, "rank": 70, "bars": 180}.get(sc["visual"]["type"], 0)
         if sc.get("_card"): low = 240 if sc.get("where") else 200
         if sc["visual"]["type"] == "split": low = 230
         if sc.get("_fullbg"): low = max(low, 150) + (90 if sc["visual"]["type"] in ("guess", "list", "rank") else 0)   # photo card (+ label): Panot steps down + aside
@@ -431,9 +441,13 @@ class Renderer:
             if not tn_: continue
             cartoon.check(tn_); tn_["_photo"] = sc_.get("photo_path"); sc_["_card"] = False; self.floor_scenes.discard(k_)
             if k_ > 0: sc_["_fullbg"] = True
+        for k_, sc_ in enumerate(story["scenes"]):   # big map scenes: the map is the picture
+            if not map_spec(sc_): continue
+            sc_["_card"] = False; self.floor_scenes.discard(k_); sc_["_fullbg"] = k_ > 0 and sc_["visual"]["type"] != "citymap"
+        bigmap.warm([(map_spec(sc_), self.ends[k_] - self.starts[k_] - map_t0(sc_), k_ == 0 and not map_t0(sc_)) for k_, sc_ in enumerate(story["scenes"]) if map_spec(sc_)])
         for k_, sc_ in enumerate(story["scenes"]):   # photo B (Dec 2026 v7): a second still at a word boundary near the middle of the scene
             d_ = self.ends[k_] - self.starts[k_]; sc_.pop("_alt", None)
-            if k_ == 0 or not sc_.get("photo_b_path") or not sc_.get("photo_path") or sc_.get("video_path") \
+            if k_ == 0 or not sc_.get("photo_b_path") or map_spec(sc_) or not sc_.get("photo_path") or sc_.get("video_path") \
                     or sc_["visual"]["type"] in ("map", "guess", "cta", "split") or d_ < 2.6: continue
             if "b_at" in sc_: sc_["_alt"] = float(sc_["b_at"]); continue
             mid = self.starts[k_] + d_ * 0.5
@@ -465,7 +479,7 @@ class Renderer:
         self.tcol, _ = brand.topic(story)
         v0 = story["scenes"][0]["visual"]; v0.setdefault("_topic", story.get("topic", "news"))
         for sc_ in story["scenes"]:
-            if sc_["visual"]["type"] in ("myth", "rank", "map", "split"): sc_["visual"]["_hot"] = brand.hot_colour(story)
+            if sc_["visual"]["type"] in ("myth", "rank", "map", "citymap", "split"): sc_["visual"]["_hot"] = brand.hot_colour(story)
             if sc_["visual"]["type"] == "guess": sc_["visual"]["_cd"] = sc_.get("pause", 2.0); sc_["visual"]["_hot"] = brand.hot_colour(story)
         v0["_tcol"] = self.tcol; v0["_hot"] = brand.hot_colour(story)
         if story["scenes"][-1]["visual"]["type"] == "cta" and story.get("follow_reasons", True):
@@ -490,6 +504,8 @@ class Renderer:
         if cu and (cu.get("vcredit") or cu.get("pcredit")): cr = cu.get("vcredit") or cu.get("pcredit")
         if sc_.get("_alt") is not None and sc_.get("credit_b") and t - self.starts[i] >= sc_["_alt"]: cr = sc_["credit_b"]
         if sc_["visual"]["type"] == "split" and sc_.get("credit2") and t - self.starts[i] > (self.ends[i] - self.starts[i]) / 2: cr = sc_["credit2"]
+        if map_spec(sc_) and t - self.starts[i] >= map_t0(sc_) and not (cu and (cu.get("photo_path") or cu.get("video_path"))):
+            s = bigmap.CREDIT; f = font(MONT, 22, "SemiBold"); text(img, s, f, W - 150 - text_layer(s, f, WHITE).width / 2, 290, (230, 236, 246), stroke=2, stroke_fill=NAVY); cr = None
         if cr:
             import re as _re
             a, _, l = cr.partition(" · "); a = _re.split(r" from |\(|,| at | \d{1,2}:\d\d", a)[0].strip()[:28]
@@ -515,7 +531,7 @@ class Renderer:
         if i is None: i = max(k for k, s in enumerate(self.starts) if s <= t)
         s, e = self.starts[i], self.ends[i]; lt = t - s
         bgi = self.bg.at(i, lt, e - s)
-        if self.story["scenes"][i].get("photo_path") or self.story["scenes"][i].get("video_path"): bgi = brand.grain(bgi, round(t * FPS))
+        if (self.story["scenes"][i].get("photo_path") or self.story["scenes"][i].get("video_path")) and not map_spec(self.story["scenes"][i]): bgi = brand.grain(bgi, round(t * FPS))
         img = bgi.convert("RGBA")
         fmode = self.story.get("floor", "ends")      # "ends" (hook + ending only, default) | "all" | "none"
         if i in self.floor_scenes:

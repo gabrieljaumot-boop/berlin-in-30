@@ -93,6 +93,10 @@ def events_for(story, starts, ends):
         if typ == "hook": ev += [(s + 0.02, "thud")] + [(s + 0.12 * j, "pop") for j in range(1, len(v["lines"][:4]))]
         if typ == "myth": ev.append((s + v.get("verdict_at", min(1.8, dur * 0.55)), "thud"))
         if typ == "rank": ev += [(s + 0.05, "thud")]
+        mp = v if typ == "citymap" else sc.get("map")
+        if mp:
+            from . import bigmap; from .render import map_t0
+            t0 = map_t0(sc); ev += [(s + t0 + q + 0.3, "pop") for q in bigmap.pin_times(mp, dur - t0, k == 0 and not t0)]
         if typ == "map": ev += [(s + 0.25 + j * (dur * 0.55) / max(1, len(v.get("pins", []))), "pop") for j in range(len(v.get("pins", [])))]
         if typ == "guess":
             cd = sc.get("pause", 2.0); t_cd = dur - cd; t_rev = dur - 0.55

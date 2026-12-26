@@ -58,6 +58,7 @@ def caption_text(story, credits):
     if pn and not parts[0].upper().startswith("PART"): parts[0] = f"PART {pn}/{ptot} · " + parts[0]
     if story.get("sources"): parts.append("Source: " + ", ".join(s["name"] for s in story["sources"]))
     if credits: parts.append("📸 Photos: " + ", ".join(f"{a} ({l})" for a, l in credits) + " via Wikimedia Commons")
+    if any(sc["visual"]["type"] == "citymap" or sc.get("map") for sc in story["scenes"]): parts.append("🗺️ Map: © OpenStreetMap contributors, Overture Maps")
     if c.get("hashtags"): parts.append(" ".join("#" + h.lstrip("#") for h in c["hashtags"][:5]))
     alt = c.get("alt_text")
     out = "\n\n".join(p for p in parts if p)

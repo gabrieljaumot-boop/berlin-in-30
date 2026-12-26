@@ -124,7 +124,7 @@ def suggest(story_path, n=3, min_words=9):
     out = {}
     for i, sc in enumerate(st["scenes"]):
         t = sc["visual"]["type"]
-        if t in ("hook", "cta", "split", "map", "guess") or sc.get("photo_b") or sc.get("video"): continue
+        if t in ("hook", "cta", "split", "map", "citymap", "guess") or sc.get("photo_b") or sc.get("video"): continue
         if len(sc.get("say", "").split()) < min_words: continue          # ~2.3 words/s: under ~3.6 s needs no second still
         key = set(re.findall(r"[a-zäöüß]{3,}", (sc.get("photo", "") + " " + sc.get("say", "")).lower())) - _STOP
         ranked = sorted(((round(sum(idf[w] for w in key & hay), 1), r["title"]) for r, hay in lib if key & hay), reverse=True)[:n]

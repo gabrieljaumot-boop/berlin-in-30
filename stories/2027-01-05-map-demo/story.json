@@ -1,0 +1,183 @@
+{
+ "slug": "map-demo",
+ "date": "2027-01-05",
+ "tts": "barli",
+ "topic": "plans",
+ "series": "TOURIST VS LOCAL",
+ "seed": 2805,
+ "dim": 0.34,
+ "zoom": 0.12,
+ "cover": "left",
+ "outfit": "tourist",
+ "send_to": "the friend visiting Berlin",
+ "german": [
+  "Viktoriapark",
+  "Ringbahn",
+  "Mauerpark",
+  "Markthalle",
+  "Tempelhofer Feld",
+  "Neukölln"
+ ],
+ "punches": false,
+ "scenes": [
+  {
+   "say": "Tourists pay twenty euros for this tower. I know a free view!",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN VIEWS",
+    "lines": [
+     "TOURISTS",
+     "PAY €20"
+    ],
+    "lines2": [
+     "LOCALS",
+     "PAY €0"
+    ],
+    "hot": [
+     "€20",
+     "€0"
+    ]
+   },
+   "emotion": "shock",
+   "pose": "surprised",
+   "show": "Tourists pay €20 for this tower. I know a free view!",
+   "jump": true,
+   "move": "shake",
+   "map": {
+    "pins": [
+     {
+      "place": "fernsehturm",
+      "label": "Fernsehturm",
+      "sub": "from €20",
+      "at": 1.5
+     }
+    ],
+    "fly": 1.9
+   }
+  },
+  {
+   "say": "The hill in Viktoriapark. Same skyline, zero euros.",
+   "visual": {
+    "type": "citymap",
+    "kicker": "Same skyline",
+    "pins": [
+     {
+      "place": "fernsehturm",
+      "label": "Fernsehturm",
+      "sub": "from €20",
+      "icon": "ticket"
+     },
+     {
+      "place": "viktoriapark",
+      "label": "Viktoriapark",
+      "sub": "€0",
+      "color": "green"
+     }
+    ]
+   },
+   "emotion": "happy",
+   "pose": "explain",
+   "show": "The hill in Viktoriapark. Same skyline, €0.",
+   "move": "hop"
+  },
+  {
+   "say": "At night, the lights go on. Hello, Berghain.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "Berlin at night",
+    "pins": [
+     {
+      "place": "berghain",
+      "label": "Berghain",
+      "sub": "Friedrichshain",
+      "color": "purple",
+      "icon": "music"
+     }
+    ]
+   },
+   "emotion": "cool",
+   "pose": "explain",
+   "move": "dance",
+   "outfit": "party"
+  },
+  {
+   "say": "The Ringbahn. Twenty-seven stations, one full circle in sixty minutes.",
+   "visual": {
+    "type": "citymap",
+    "kicker": "The Ring: 60 minutes",
+    "lines": [
+     "Ring"
+    ]
+   },
+   "emotion": "star",
+   "pose": "celebrate",
+   "show": "The Ringbahn. 27 stations, one full circle in 60 minutes.",
+   "outfit": "conductor"
+  },
+  {
+   "say": "Three free afternoons. Mauerpark. Then Markthalle Neun. Then Tempelhofer Feld.",
+   "visual": {
+    "type": "citymap",
+    "view": "tour",
+    "numbers": true,
+    "pins": [
+     {
+      "place": "mauerpark",
+      "label": "Mauerpark",
+      "color": "green"
+     },
+     {
+      "place": "markthalle neun",
+      "label": "Markthalle Neun",
+      "color": "orange"
+     },
+     {
+      "place": "tempelhofer feld",
+      "label": "Tempelhofer Feld",
+      "color": "blue"
+     }
+    ]
+   },
+   "emotion": "heart",
+   "pose": "point_up",
+   "show": "3 free afternoons. Mauerpark. Then Markthalle Neun. Then Tempelhofer Feld."
+  },
+  {
+   "say": "Tower or hill, what are you picking? Follow Berlin in thirty!",
+   "visual": {
+    "type": "cta",
+    "line1": "€20 TOWER",
+    "line2": "OR FREE HILL?",
+    "verdict": "GO FOR €0"
+   },
+   "emotion": "wink",
+   "pose": "point_down",
+   "show": "Tower or hill, what are you picking? Follow Berlin in 30!",
+   "map": {
+    "view": "city"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "name": "visitBerlin: TV Tower tickets",
+   "url": "https://www.visitberlin.de/en/tickets-berlin-tv-tower-and-restaurant-sphere"
+  },
+  {
+   "name": "tip Berlin: Ringbahn",
+   "url": "https://www.tip-berlin.de/berlin-besucher/nahverkehr/ringbahn-berlin-s41-s42-strecke/"
+  }
+ ],
+ "caption": {
+  "text": "Berlin views: €20 for the TV Tower or €0 from the hill in Viktoriapark? 🗼💶\nFree things to do in Berlin, seen from above 🗺️\n\n🗼 Fernsehturm: from €20\n🌳 Viktoriapark hill in Kreuzberg: €0\n🚇 Ringbahn: 27 stations, about 60 minutes for the full circle\n\n👯 Who are you taking up the hill?\n\n🐻 Follow @berlinin30 for local prices.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTips",
+   "FreeBerlin",
+   "VisitBerlin",
+   "LivingInBerlin"
+  ],
+  "alt_text": "Animated 3D map of Berlin: the camera flies from the whole city to the TV Tower, Viktoriapark, Berghain at night and along the Ringbahn."
+ }
+}
