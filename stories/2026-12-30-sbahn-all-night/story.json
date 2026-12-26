@@ -87,33 +87,18 @@
    "say": "The Ringbahn comes every ten minutes. All night, on New Year's Eve.",
    "show": "The Ringbahn comes every 10 minutes. All night, on New Year's Eve.",
    "visual": {
-    "type": "versus",
-    "kicker": "ALL NIGHT",
-    "left": {
-     "label": "RINGBAHN",
-     "value": "10 MIN"
-    },
-    "right": {
-     "label": "MOST LINES",
-     "value": "20 MIN"
-    }
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "Ringbahn: every 10 min",
+    "lines": [
+     "Ring"
+    ],
+    "lines_at": 0.0
    },
    "pose": "celebrate",
    "emotion": "star",
    "move": "bounce",
-   "toon": {
-    "set": "sbahn_nit",
-    "mode": "anell",
-    "shade": 0.45,
-    "cada": "EVERY 10 MIN",
-    "at": "@10",
-    "photo_full": true,
-    "photo_at": -1,
-    "photo_until": "@10"
-   },
-   "bear_x": 112,
-   "bear_size": 180,
-   "photo": "File:Berlin- Bahnhof Westkreuz- Richtung Nord- S-Bahn Berlin DBAG-Baureihe 481 10.8.2009.jpg"
+   "bear_x": 180
   },
   {
    "say": "Most other lines come every twenty minutes: also the S1, S3, S5 and S7.",
@@ -156,17 +141,29 @@
    "say": "Use Friedrichstraße or Potsdamer Platz instead.",
    "show": "Use Friedrichstraße or Potsdamer Platz instead.",
    "visual": {
-    "type": "list",
-    "kicker": "GET OFF HERE",
-    "items": [
-     "Friedrichstraße",
-     "Potsdamer Platz"
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "Get off here",
+    "from": "near",
+    "pins": [
+     {
+      "place": "friedrichstraße",
+      "label": "Friedrichstraße",
+      "icon": "train",
+      "color": "green"
+     },
+     {
+      "place": "potsdamer platz",
+      "label": "Potsdamer Platz",
+      "icon": "train",
+      "color": "green"
+     }
     ]
    },
    "pose": "point_up",
    "emotion": "wink",
    "move": "slide",
-   "photo": "File:Berliner S-Bahn S3 480 Berlin Warschauer Straße 11 25.jpg"
+   "bear_x": 900
   },
   {
    "say": "Your Deutschlandticket works all night, so the way home costs zero extra.",

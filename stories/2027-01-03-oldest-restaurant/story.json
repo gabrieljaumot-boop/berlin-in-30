@@ -152,19 +152,28 @@
    "say": "The name means the last court. There's a real courthouse around the corner.",
    "show": "The name means the last court. There's a real courthouse around the corner.",
    "visual": {
-    "type": "headline",
-    "kicker": "THE NAME MEANS",
-    "title": "THE LAST COURT"
+    "type": "citymap",
+    "kicker": "The last court",
+    "width": 450,
+    "pins": [
+     {
+      "place": "zur letzten instanz",
+      "label": "Zur letzten Instanz",
+      "sub": "pub since 1621"
+     },
+     {
+      "lat": 52.51874,
+      "lon": 13.41365,
+      "label": "Courthouse",
+      "sub": "Littenstraße",
+      "color": "blue"
+     }
+    ]
    },
    "pose": "explain",
    "emotion": "smug",
    "move": "peek",
-   "toon": {
-    "set": "jutge",
-    "at": "@court"
-   },
-   "bear_x": 112,
-   "bear_size": 180
+   "bear_x": 900
   },
   {
    "say": "It's closed one day a week, so book first.",

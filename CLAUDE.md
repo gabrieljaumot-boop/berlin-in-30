@@ -317,7 +317,7 @@ Templates: `hook`, `number`, `headline`, `question`, `bars`, `icon_text`, `list`
 
 ## The big Berlin map (`citymap`, 26 Dec 2026)
 Full-screen illustrated 3D map like Barcelona's: 440,000 real buildings with height, streets, trees, Spree, lakes, U-Bahn, S-Bahn, 93 Ortsteile, 12 drawn landmarks, flying camera, north up.
-Engine `ber30/bigmap.py`, landmarks `ber30/landmarks.py` (drawn from photos), data `ber30/geo/berlin_city.npz`. Example with every option: `stories/2027-01-05-map-demo`. **Sample sent to Gabriel 26 Dec: use it in published reels once he approves (then delete this line).** No photo needed in that scene.
+Engine `ber30/bigmap.py`, landmarks `ber30/landmarks.py` (drawn from photos), data `ber30/geo/berlin_city.npz`. Example with every option: `stories/2027-01-05-map-demo`. Approved by Gabriel 26 Dec 2026 ("aqurt mapa es la ostia"): use it in every reel where the location matters, without replacing strong photos. No photo needed in that scene.
 - One place: `"visual": {"type": "citymap", "kicker": "WHERE?", "pins": [{"place": "berghain", "label": "Berghain", "sub": "Friedrichshain", "icon": "music", "color": "purple"}]}` flies from the whole city down to it.
 - `place`: a spot in `PLACES`, any U/S-Bahn station or an Ortsteil; else `lat`/`lon`. `python -m ber30.geodata find "Name"` gives coordinates, but CHECK THE ADDRESS it prints (it lists a false "Berghain" in Mitte) and the street name on the map.
 - Several pins: one view with prices in `sub`; `"view": "tour"` flies from one to the next (~2.5 s each); `"numbers": true`; `"route": "walk"` follows real streets (never quote its distance).

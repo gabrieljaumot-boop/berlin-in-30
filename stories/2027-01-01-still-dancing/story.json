@@ -108,18 +108,35 @@
    "say": "Kater and Renate run until Sunday, the third of January.",
    "show": "Kater and Renate run until Sunday, 3 January.",
    "visual": {
-    "type": "list",
-    "kicker": "UNTIL SUNDAY 10:00",
-    "items": [
-     "Kater",
-     "Renate",
-     "OXI"
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "Until Sunday 10:00",
+    "from": "near",
+    "pins": [
+     {
+      "place": "kater",
+      "label": "Kater",
+      "icon": "music",
+      "color": "purple"
+     },
+     {
+      "place": "renate",
+      "label": "Renate",
+      "icon": "music",
+      "color": "pink"
+     },
+     {
+      "place": "oxi",
+      "label": "OXI",
+      "icon": "music",
+      "color": "orange"
+     }
     ]
    },
    "pose": "explain",
    "emotion": "party",
    "move": "dance",
-   "photo": "File:Wilde Renate Berlin Garden.jpg"
+   "bear_x": 900
   },
   {
    "say": "So sleep first, eat something, and still catch two nights.",
