@@ -11,6 +11,7 @@ from PIL import Image, ImageFilter, ImageOps
 from .common import W, H, clamp, ease_out, ease_back, prog
 from . import toonkit
 from .toonkit import *
+from . import decor
 
 SR = random.Random
 def _img(pil):
@@ -102,11 +103,21 @@ def shows_photo(v, lt):
     """Is the scene's real photo on screen inside the drawing at this moment? (then its credit must be too)"""
     return bool(v.get("_photo")) and lt >= v.get("photo_at", 0) and lt < v.get("photo_until", 1e9)
 _surf = {}
+# depth per set: wet = the floor mirrors what stands above this y (a = strength), night = coloured lights near the lens, heads = dark crowd in front of the camera
+DEPTH = {"club_ext": dict(wet=1420, night=True), "porta": dict(wet=1440, night=True), "marato": dict(wet=1440, a=.4, night=True, heads=1730), "punks": dict(night=True), "sbahn_nit": dict(wet=1440, night=True), "tor": dict(wet=1452, a=.22, night=True),
+         "alex": dict(wet=1440, night=True), "turo": dict(night=True), "pisos": dict(night=True), "premsa": dict(night=True), "casino": dict(night=True), "piscina": dict(bokeh=0), "calendari": dict(bokeh=0)}
 def frame(v, lt, dur, first=False, t=None):
     """One full-screen frame (PIL RGB). v["shade"] 0..1: darkens the area behind the text."""
     check(v); toonkit.SHIFT[0] = v.get("_shift", 0)
     if "s" not in _surf: _surf["s"] = skia.Surface(W, H)
-    s = _surf["s"]; c = s.getCanvas(); c.resetMatrix(); c.clear(0xff101020); p = Pen(c); SETS[v["set"]](p, lt, dur, v, lt if t is None else t, first)
+    s = _surf["s"]; c = s.getCanvas(); c.resetMatrix(); c.clear(0xff101020); p = Pen(c); T = lt if t is None else t
+    full = v.get("_photo") and v.get("photo_full") and v.get("photo_at", 0) + .16 <= lt < v.get("photo_until", 1e9) - .16      # the photo hides the drawing completely
+    if not full:
+        k = 1 + .04 * clamp(lt / max(1, dur)); c.save(); c.translate(540, 1240); c.scale(k, k); c.translate(-540, -1240)                # slow, even push-in
+        SETS[v["set"]](p, lt, dur, v, T, first); fx = DEPTH.get(v["set"], {}); c.restore()
+        if fx.get("wet"): decor.reflect(p, s, 1240 + (fx["wet"] - 1240) * k, fx.get("a", .32))
+        if fx.get("heads"): decor.heads(p, T, fx["heads"])
+        if fx.get("bokeh", 1): decor.bokeh(p, T, night=fx.get("night", False), n=9)
     if v.get("_photo") and v.get("photo_full"):       # the real place, full screen, for a moment (photo_at .. photo_until)
         q = prog(lt, v.get("photo_at", 0), .16) * (1 - prog(lt, v.get("photo_until", 1e9) - .16, .16))
         if q > 0: p.image(_photo_full(v["_photo"], v.get("focus", .5), tuple(v["box"]) if v.get("box") else None, v.get("photo_dy", 0), v.get("photo_lift", 0)), a=q)

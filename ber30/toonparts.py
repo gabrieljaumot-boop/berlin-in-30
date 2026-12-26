@@ -3,6 +3,7 @@ import functools, math
 from .common import W, H, clamp, ease_out, ease_back, prog
 from .toonkit import *
 from .cartoon import _seed, _cloud
+from . import decor
 
 NEON = [(255, 70, 160), (70, 200, 255), (160, 100, 255), (90, 255, 170), (255, 190, 60)]
 def shadow(p, x, y, rx, ry=16, a=.45): p.ell(x, y, rx, ry, (10, 6, 24), None, a=a, blur=ry * .7)
@@ -26,9 +27,7 @@ def firework(p, x, y, lt, r=190, seed=0, period=1.5):
 def fireworks(p, lt, n=4, y0=180, y1=520, r=190):
     s = _seed(77); [firework(p, 120 + 840 * ((k * .618) % 1), y0 + (y1 - y0) * s.random(), lt, r * (.7 + .5 * s.random()), k) for k in range(n)]
 def ground(p, y=1236, day=0.0, warm=False):
-    c = mix((60, 52, 86), (172, 166, 168), day); p.rr(-20, y, W + 20, H, 0, grad(y, H, c, dark(c, .45)), dark(c, .5), 5); r = _seed(3)
-    for j in range(10):
-        for i in range(-1, 12): x, yy = i * 104 + (j % 2) * 52, y + 34 + j * 64; q = mix(dark(c, .12), light(c, .06), r.random()); p.rr(x, yy, x + 98, yy + 57, 12, q, dark(q, .3), 3)
+    p.image(decor.cobbles(0.0), 0, y); (p.image(decor.cobbles(1.0), 0, y, a=day) if day > 0 else None)
 def clock(p, x, y, r, hours, digital=False):
     with p.at(x, y, r / 100):
         p.ell(0, 0, 100, None, (250, 248, 240), INK, 12); [p.line([(76 * math.sin(k * math.pi / 6), -76 * math.cos(k * math.pi / 6)), (87 * math.sin(k * math.pi / 6), -87 * math.cos(k * math.pi / 6))], INK, 8 if k % 3 == 0 else 4) for k in range(12)]
@@ -60,17 +59,10 @@ def tv_tower(p, x, y, s=1.0, ni=True):
         if ni: p.ell(0, -802, 6, None, (255, 70, 70), None); p.glow(0, -802, 50, (255, 70, 70), .8)
 @functools.lru_cache(4)
 def skyline(ni=True, tower=True):
-    """Low line of Berlin roofs with the TV tower, 1080 x 520."""
-    c = (44, 36, 78) if ni else (150, 160, 186)
+    """Berlin roofs with the TV tower, 1080 x 520."""
     def d(p):
-        r = _seed(21); x = -10
-        while x < W + 20:
-            w, h = 60 + 90 * r.random(), 90 + 150 * r.random(); q = mix(c, light(c, .14), r.random()); p.rr(x, 520 - h, x + w, 530, 2, q, None)
-            for a in range(int(x + 12), int(x + w - 16), 24):
-                for b in range(int(520 - h + 14), 510, 30):
-                    if r.random() < .5: p.rr(a, b, a + 11, b + 15, 1, (255, 214, 120) if ni else (210, 224, 236), None, a=.85)
-            x += w
-        if tower: tv_tower(p, 760, 520, .62, ni)
+        if tower: tv_tower(p, 760, 440, .54, ni)
+        p.image(decor.city(ni), 0, -100)
     return layer(W, 530, d)
 def phone(q, x, y, col=(150, 226, 255), s=1.0): q.rr(x - 22 * s, y - 58 * s, x + 24 * s, y + 26 * s, 9, (30, 28, 44), (12, 10, 24), 4); q.rr(x - 16 * s, y - 50 * s, x + 18 * s, y + 17 * s, 5, col, None)
 def glass(q, x, y, c=(255, 226, 130)): q.line([(x, y), (x, y - 30)], (220, 230, 245), 5); q.poly([(x - 13, y - 84), (x + 13, y - 84), (x + 8, y - 30), (x - 8, y - 30)], c, (210, 220, 240), 4)

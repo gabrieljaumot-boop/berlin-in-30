@@ -4,10 +4,11 @@ import skia
 from .common import W, H, clamp, ease_out, ease_back, prog
 from .toonkit import *
 from .toonparts import *
+from . import decor
 from .cartoon import _seed, _cloud, confetti
 
 def bouncer(p, x, y, t, s=1.2, no=False, flip=False, **k):
-    shadow(p, x, y, 84); person(p, x, y, s, seed=4, t=t * .5, flip=flip, arms=k.get("arms", (-70, 62 if no else -70)), face="flat", brow=1.0, cut="jacket", top=(34, 32, 46), legs_col=(28, 26, 38), style="bald", beard=True, glasses=False, hold=k.get("hold"))
+    shadow(p, x, y, 84); person(p, x, y, s, seed=4, t=t * .5, flip=flip, arms=k.get("arms", (-70, 62 if no else -70)), face="flat", brow=1.0, cut="jacket", top=(34, 32, 46), legs_col=(28, 26, 38), style="bald", beard=True, glasses=False, extra=9, hold=k.get("hold"))
 def crowd(p, xs, y, t, s=.9, walk=0.0, seed=0, flip=True, party=False, look=(.6, -.2)):
     for k, x in enumerate(xs):
         j = 22 * abs(math.sin(t * 6.4 + k)) if party else 0; shadow(p, x, y, 60 * s); person(p, x, y - j, s, seed=seed + k * 5 + 1, t=t + k * .7, walk=walk, flip=flip, arms=((66, 72) if k % 2 else (20, 70)) if party else ((-60, -50), (-58, -20), (-66, -62))[k % 3], face="open" if party or k % 3 == 1 else "smile", eyes_="happy" if party and k % 2 else "open", look=look)
@@ -22,7 +23,8 @@ def facade(style, day):
                 x = 164 + k * 88; lit = lambda q: (255, 206, 110) if day < .5 and (k * 7 + q) % 4 == 0 else mix((34, 30, 56), (120, 132, 140), day)
                 p.rr(x, 104, x + 34, 144, 2, lit(1), o, 3); p.rr(x - 9, 190, x + 43, 560, 0, light(c, .1), None, a=.6); p.rr(x, 200, x + 34, 540, 2, lit(2), o, 4); [p.line([(x, y), (x + 34, y)], o, 3) for y in range(250, 540, 48)]; p.line([(x + 17, 200), (x + 17, 540)], o, 3)
                 p.rr(x, 610, x + 34, 690, 2, lit(3), o, 4)
-            p.rr(120, 575, 960, 590, 0, light(c, .16), None)
+            p.rr(120, 575, 960, 590, 0, light(c, .16), None); decor.weather(p, 124, 150, 956, 896, c, 1)
+            for k in range(9): x = 164 + k * 88; p.poly([(x + 5, 206), (x + 24, 206), (x + 5, 330)], WHITE, None, a=.10); p.rr(x - 5, 540, x + 39, 548, 1, light(c, .3), o, 2.5); p.rr(x - 4, 690, x + 38, 697, 1, light(c, .3), o, 2.5)
         elif style == "kraftwerk":                                                 # power plant with three thin chimneys
             c = mix((92, 84, 112), (176, 160, 150), day); o = ol(c)
             for x, h in ((250, 0), (390, 20), (770, 120)):
@@ -30,6 +32,7 @@ def facade(style, day):
             p.rr(90, 480, 560, 900, 0, grad(480, 900, light(c, .1), dark(c, .1)), o, 6); p.rr(560, 420, 860, 900, 0, dark(c, .1), o, 6); p.rr(860, 560, 1010, 900, 0, c, o, 6)
             for k in range(8): p.rr(118 + 54 * k, 520, 152 + 54 * k, 690, 2, (255, 206, 110) if day < .5 and k % 3 == 0 else mix((40, 36, 64), (130, 146, 156), day), o, 4)
             for j in range(6): p.line([(570, 460 + 44 * j), (850, 460 + 44 * j)], light(c, .12), 8)
+            decor.weather(p, 94, 500, 1006, 896, c, 5); p.limb([(590, 896), (590, 740), (840, 740), (840, 600)], mix((120, 112, 140), c, .3), 20, o, 5); [p.rr(700 + 40 * k, 780, 726 + 40 * k, 850, 2, (255, 206, 110) if day < .5 else (130, 146, 156), o, 3) for k in range(3)]
         elif style == "brick":                                                     # old brewery: red/yellow brick, stepped gable, chimney
             c = mix((126, 70, 72), (206, 136, 84), day); o = ol(c); q = dark(c, .15); p.poly([(840, 560), (852, 60), (900, 60), (912, 560)], q, ol(q), 5); p.rr(844, 60, 908, 84, 3, light(q, .2), ol(q), 4)
             p.poly([(80, 330), (330, 200), (580, 330), (580, 900), (80, 900)], c, o, 6); p.rr(580, 430, 1010, 900, 0, dark(c, .08), o, 6); r = _seed(4)
@@ -40,13 +43,15 @@ def facade(style, day):
         else:                                                                      # plain concrete hall covered in posters
             c = mix((74, 68, 98), (166, 164, 170), day); o = ol(c); p.rr(40, 380, 1040, 900, 0, grad(380, 900, light(c, .08), dark(c, .12)), o, 6); p.rr(26, 360, 1054, 396, 3, dark(c, .2), o, 5); r = _seed(8)
             for k in range(26): x, y, q = 60 + 920 * r.random(), 640 + 150 * r.random(), NEON[k % 5]; p.rr(x, y, x + 54, y + 74, 2, mix(q, c, .45), dark(c, .3), 3)
+            decor.weather(p, 44, 400, 1036, 896, c, 7); decor.stickers(p, 380, 700, 700, 880, 16, 3, c)
             for k in range(5): p.rr(90 + 190 * k, 440, 220 + 190 * k, 500, 2, (255, 206, 110) if day < .5 and k == 3 else mix((40, 36, 64), (130, 146, 156), day), o, 4)
     return layer(W, 906, d)
 def _door(p, x, y, open_, c=(150, 90, 255), t=0.0, w=92, h=230):
     """Heavy steel door; open_ 0..1 lets the club light out."""
     p.rr(x - w - 14, y - h - 14, x + w + 14, y, 4, (46, 42, 60), INK, 6); p.rr(x - w, y - h, x + w, y, 0, mix((20, 16, 36), light(c, .2), open_), None)
+    if open_ > .2: decor.club_inside(p, x - w, y - h, x + w, y, t, c)
     if open_ > 0:
-        p.glow(x, y - h * .4, 420, c, .7 * open_ * (.75 + .25 * abs(math.sin(t * 6.4)))); p.c.drawPath(poly([(x - w, y), (x + w, y), (x + w + 190, y + 190), (x - w - 190, y + 190)]), p.paint(grad(y, y + 190, (*c, 150), (*c, 0)), .8 * open_, blur=8, mode="Screen"))
+        p.glow(x, y - h * .4, 420, c, .45 * open_ * (.75 + .25 * abs(math.sin(t * 6.4)))); p.c.drawPath(poly([(x - w, y), (x + w, y), (x + w + 190, y + 190), (x - w - 190, y + 190)]), p.paint(grad(y, y + 190, (*c, 150), (*c, 0)), .8 * open_, blur=8, mode="Screen"))
     for sd in (-1, 1): q = w * (1 - .82 * open_); p.rr(min(x + sd * w, x + sd * (w - q)), y - h, max(x + sd * w, x + sd * (w - q)), y, 0, (98, 94, 116), INK, 5); p.ell(x + sd * (w - q + 14), y - h * .46, 7, None, (210, 206, 220), None) if open_ < .5 else None
 
 def club_ext(p, lt, dur, v, t, first):
@@ -76,10 +81,7 @@ def _coffee(q, x, y): q.poly([(x - 18, y - 54), (x + 18, y - 54), (x + 13, y + 2
 
 def _hall(p, name, c, open_=.55, t=0.0, wall=(58, 50, 84)):
     """Entrance from close by: brick wall, door, rope, lamp."""
-    p.rr(0, 0, W, 1240, 0, grad(0, 1240, dark(wall, .5), light(wall, .06)), None); r = _seed(6)
-    for j in range(36):
-        for i in range(-1, 12): x, y = i * 106 + (j % 2) * 53, j * 35; q = mix(dark(wall, .28), light(wall, .1), r.random()); p.rr(x + 2, y + 2, x + 104, y + 33, 4, q, None, a=.8)
-    p.glow(320, 760, 620, c, .5); p.rr(-20, 1236, W + 20, H, 0, grad(1236, H, (64, 58, 84), (24, 20, 40)), INK, 5); _door(p, 320, 1240, open_, c, t, 130, 330)
+    p.image(decor.brick_wall(tuple(wall)), 0, 0); p.glow(320, 760, 620, c, .45); p.image(decor.cobbles(0.0), 0, 1236); _door(p, 320, 1240, open_, c, t, 130, 330); decor.lamp(p, 320, 846, c, t) if not name else None
     if name: neon(p, 320, 850, name, c, 66, t, 420)
     p.line([(560, 1240), (560, 1330)], (200, 170, 90), 14)
 def _rope(p, t):

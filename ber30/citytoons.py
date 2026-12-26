@@ -5,6 +5,7 @@ import skia
 from .common import W, H, clamp, ease_out, ease_back, prog
 from .toonkit import *
 from .toonparts import *
+from . import decor
 from .cartoon import _seed, _cloud, confetti
 from .berlintoons import ubahn_side, sbahn_side, machine, _platform
 from .nighttoons import crowd, bouncer, NEON
@@ -120,11 +121,18 @@ def sbahn_nit(p, lt, dur, v, t, first):
     if m == "taxi":
         taxi(p, 210, 1420, .95); taxi(p, 600, 1420, .95); taxi(p, 985, 1420, .95); shadow(p, 420, 1470, 60); person(p, 420, 1476, .92, seed=9, t=t, arms=(-50, 74), face="open", look=(.2, -1)); n = pop(lt, v.get("no", 1.0)); cross(p, 760, 1330, 74, n)
     elif m == "anell": clock(p, 540, 1130, 108, 11 + 6 * clamp(lt / max(1, dur - .6))); board(p, 540, 1330, v.get("cada", "EVERY 10 MIN"), 1.0, (255, 206, 60), INK, pop(lt, v.get("at", .8))); crowd(p, [150, 270], 1440, t, .9, party=True); crowd(p, [830, 950], 1440, t, .9, party=True, seed=6)
+@functools.lru_cache(1)
+def _wagon():
+    """Fittings of the old carriage: roof ribs, luggage nets, leather straps, small enamel plates, wood grain."""
+    def d(p):
+        c = (214, 214, 190); [p.line([(x, 0), (x, 600)], dark(c, .22), 7, .7) for x in range(20, W, 130)]; [p.line([(x + 6, 0), (x + 6, 600)], WHITE, 3, .5) for x in range(20, W, 130)]; [p.ell(20 + 130 * i, 60 + 90 * j, 4, None, dark(c, .4), None) for i in range(9) for j in range(6)]
+        p.line([(-10, 470), (W, 470)], INK, 14); p.line([(-10, 470), (W, 470)], (214, 180, 100), 8); [(p.line([(x, 470), (x, 548)], (120, 74, 50), 9), p.path(soft([(x - 24, 548), (x + 24, 548), (x + 16, 594), (x - 16, 594)], 9), None, (90, 56, 44), 9)) for x in range(90, W, 180)]
+    return layer(W, 700, d)
 def tren_vell(p, lt, dur, v, t, first):
     """Inside the old class 165 train (wooden walls, green benches, round lamps): a toast, fireworks in the windows, nobody mentions the toilet. mode "brindis" | "wc": everybody crosses their legs, WC sign crossed (no) | "wc2": the break: a dash to the door (at)."""
     m = v.get("mode", "brindis"); jig = 3 * math.sin(t * 15) + 2 * math.sin(t * 26); WD = (150, 88, 56); o = ol(WD); beat = abs(math.sin(t * 6))
     with p.at(0, jig):
-        p.rr(-20, -20, W + 20, H, 0, grad(0, 900, (196, 206, 184), (236, 232, 206)), None); [(p.ell(150 + 260 * k, 330, 54, 26, (255, 246, 206), (150, 150, 130), 5), p.glow(150 + 260 * k, 350, 240, (255, 236, 170), .4)) for k in range(4)]; p.rr(-20, 600, W + 20, 1240, 0, grad(600, 1240, light(WD, .12), dark(WD, .1)), None); [p.line([(q * 72, 600), (q * 72, 1240)], dark(WD, .25), 3, .5) for q in range(16)]
+        p.rr(-20, -20, W + 20, H, 0, grad(0, 900, (196, 206, 184), (236, 232, 206)), None); p.image(_wagon(), 0, 0); [(p.ell(150 + 260 * k, 330, 54, 26, (255, 246, 206), (150, 150, 130), 5), p.glow(150 + 260 * k, 350, 240, (255, 236, 170), .4)) for k in range(4)]; p.rr(-20, 600, W + 20, 1240, 0, grad(600, 1240, light(WD, .12), dark(WD, .1)), None); p.image(_panels(WD), 0, 600)
         for k in range(3):
             x0, x1 = 50 + 340 * k, 350 + 340 * k; g = soft([(x0, 660), (x1, 660), (x1, 1000), (x0, 1000)], 26); p.path(g, grad(660, 1000, (18, 16, 48), (66, 46, 104)), None)
             with inside(p, g):
@@ -142,7 +150,12 @@ def tren_vell(p, lt, dur, v, t, first):
 
 # ------------------------------------------------------------------ home, phone, office
 def _room(p, day=0.0, c=(96, 84, 140)):
-    q = mix(c, (236, 214, 180), day); p.rr(0, 0, W, 1250, 0, grad(0, 1250, dark(q, .25), light(q, .08)), None); [p.line([(k * 90 + 45, 0), (k * 90 + 45, 1240)], light(q, .1), 5, .5) for k in range(12)]; p.rr(0, 1240, W, H, 0, grad(1240, H, mix((90, 64, 80), (190, 140, 100), day), mix((36, 24, 46), (110, 74, 60), day)), None); p.rr(0, 1224, W, 1248, 0, light(q, .3), ol(q), 4)
+    q = tuple(int(z) for z in mix(c, (236, 214, 180), day)); p.image(decor.room_wall(q, round(day, 1)), 0, 0)
+@functools.lru_cache(3)
+def _panels(c):
+    def d(p):
+        decor.grain(p, 0, 0, W, 640, c, 60, 7); [(p.line([(q * 72, 0), (q * 72, 640)], dark(c, .4), 4, .7), p.line([(q * 72 + 4, 0), (q * 72 + 4, 640)], light(c, .3), 2.5, .5)) for q in range(16)]
+    return layer(W, 640, d)
 def _window(p, x, y, w, h, lt, t, day=0.0, focs=False):
     p.rr(x, y, x + w, y + h, 8, grad(y, y + h, mix((16, 16, 50), (120, 186, 236), day), mix((70, 48, 110), (236, 240, 232), day)), None)
     with inside(p, poly([(x, y), (x + w, y), (x + w, y + h), (x, y + h)])):
@@ -153,17 +166,17 @@ def _window(p, x, y, w, h, lt, t, day=0.0, focs=False):
 def fireworks_box(p, lt, x, y, w, h): [firework(p, x + w * (.2 + .3 * k), y + h * (.3 + .18 * (k % 2)), lt, min(w, h) * .3, k, 1.3) for k in range(3)]
 def llit(p, lt, dur, v, t, first):
     """In bed while the others party. focs: fireworks in the window; wake: second the alarm rings (hora = text on the clock), then out of bed and dancing (`ball`); dormir only: no wake."""
-    w = v.get("wake"); up = w is not None and lt > w; day = float(v.get("day", 0)) if w is None else ease_out(prog(lt, w - .4, .6)) * float(v.get("day", 1)); _room(p, day); _window(p, 660, 760, 300, 330, lt, t, day, v.get("focs", False) and not up); B = (120, 80, 66); beat = abs(math.sin(t * 6.4))
+    w = v.get("wake"); up = w is not None and lt > w; day = float(v.get("day", 0)) if w is None else ease_out(prog(lt, w - .4, .6)) * float(v.get("day", 1)); _room(p, day); decor.furnish(p, t, 'bed'); _window(p, 660, 760, 300, 330, lt, t, day, v.get("focs", False) and not up); B = (120, 80, 66); beat = abs(math.sin(t * 6.4))
     p.rr(90, 1040, 130, 1440, 8, B, ol(B), 5); p.rr(90, 1250, 800, 1330, 8, B, ol(B), 6); p.rr(760, 1240, 800, 1440, 8, B, ol(B), 5); p.path(soft([(126, 1160), (780, 1160), (786, 1262), (126, 1262)], 30), (240, 236, 246), (170, 160, 190), 5); p.path(soft([(140, 1100), (330, 1100), (336, 1178), (136, 1178)], 36), WHITE, (170, 160, 190), 5); Q = (90, 120, 210)
     if not up:
-        br = 7 * math.sin(t * 2.2); person(p, 238, 1310, .92, seed=v.get("seed", 9), t=0, legs=False, arms=(-80, -80), face="smile", eyes_="closed", cut="tee", top=(180, 190, 230)); p.path(spline([(300, 1262), (310, 1150 - br), (420, 1112 - br), (600, 1120 - br), (760, 1140), (800, 1262), (790, 1320), (300, 1320)], True), Q, ol(Q), 6); [p.star(400 + 110 * k, 1200 + 40 * (k % 2), 17, light(Q, .5)) for k in range(4)]; zzz(p, 330, 1000, t)
+        br = 7 * math.sin(t * 2.2); person(p, 238, 1310, .92, seed=v.get("seed", 9), extra=9, t=0, legs=False, arms=(-80, -80), face="smile", eyes_="closed", cut="tee", top=(180, 190, 230)); p.path(spline([(300, 1262), (310, 1150 - br), (420, 1112 - br), (600, 1120 - br), (760, 1140), (800, 1262), (790, 1320), (300, 1320)], True), Q, ol(Q), 6); [p.star(400 + 110 * k, 1200 + 40 * (k % 2), 17, light(Q, .5)) for k in range(4)]; [p.curve([(360 + 120 * k, 1140 - br), (380 + 118 * k, 1220), (352 + 124 * k, 1306)], None, dark(Q, .35), 6, .5) for k in range(4)]; p.path(spline([(300, 1262), (306, 1170 - br), (400, 1118 - br), (470, 1112 - br), (400, 1190), (372, 1300), (310, 1310)], True), light(Q, .45), ol(Q), 5); zzz(p, 330, 1000, t)
     else:
         p.path(spline([(420, 1262), (440, 1190), (560, 1160), (700, 1180), (790, 1262), (780, 1330), (430, 1320)], True), Q, ol(Q), 6); j = 26 * beat if v.get("ball", True) else 0; shadow(p, 560, 1450, 80); person(p, 560, 1450 - j, 1.14, seed=v.get("seed", 9), t=t, arms=(60, 74), face="open", eyes_="happy", cut="tee", top=(255, 90, 160), hold=v.get("_h")); notes(p, t, 560, 1030, 4, 250) if v.get("ball", True) else None
     x, y = 905, 1290; p.rr(840, 1310, 990, 1440, 8, B, ol(B), 6); r = 9 * math.sin(t * 60) if up and lt < w + .9 else 0
     with p.at(x + r, y - 10): digits(p, 0, -26, v.get("hora", "9:55") if up or w is None else v.get("hora0", "3:00"), .62, (255, 80, 60)); [p.line([(sd * 88, -60), (sd * 118, -84)], YEL, 8) for sd in (-1, 1)] if r else None
 def mobil(p, lt, dur, v, t, first):
     """Friends on the sofa all staring at one giant phone. The counter hits the hour (`at`), tickets rain down. hora, dia (small text on the screen)."""
-    a = v.get("at", 1.8); go = lt > a; _room(p, .35, (70, 90, 150)); S = (190, 84, 90); beat = abs(math.sin(t * 7))
+    a = v.get("at", 1.8); go = lt > a; _room(p, .35, (70, 90, 150)); decor.furnish(p, t, 'sofa'); S = (190, 84, 90); beat = abs(math.sin(t * 7))
     with p.at(540, 1060, 1.0, rot=2 * math.sin(t * 1.6) + (6 * math.sin(t * 40) if 0 < lt - a < .35 else 0)):
         p.rr(-170, -170, 170, 330, 36, (24, 22, 34), INK, 8); p.rr(-150, -146, 150, 310, 22, grad(-146, 310, (120, 70, 200), (240, 90, 150)) if go else grad(-146, 310, (50, 60, 110), (90, 80, 150)), None); p.rr(-46, -160, 46, -140, 10, (10, 8, 18), None); p.text(0, -86, v.get("dia", "MON 28 DEC"), 44, WHITE, max_w=260); p.text(0, 10, v.get("hora", "10:00") if go else v.get("hora0", "9:59"), 110, WHITE, max_w=260); k = 1 + .06 * beat if go else 1
         with p.at(0, 130, k): p.rr(-120, -44, 120, 44, 22, (110, 230, 150) if go else (120, 116, 150), INK, 5); p.text(0, 0, "GET TICKET", 42, INK if go else (190, 186, 210), max_w=200)
@@ -230,8 +243,9 @@ def squirrel(p, x, y, s, t):
 # ------------------------------------------------------------------ money factory, court, library, pool, shoes
 def premsa(p, lt, dur, v, t, first):
     """The coin press. mode "rave": the coins become mirror discs and dance (at) · "monedes": three kinds of coins roll out in turn (at: [s, s, s], txt: [..])."""
-    m = v.get("mode", "rave"); a = v.get("at", 1.6); c = (92, 104, 128); o = ol(c); rv = m == "rave" and lt > a; B = abs(math.sin(t * 7)); p.rr(0, 0, W, 1240, 0, grad(0, 1240, (60, 48, 84), (120, 90, 96)) if not rv else grad(0, 1240, (30, 14, 66), (110, 30, 120)), None); [p.rr(60 + 340 * k, 560, 300 + 340 * k, 900, 6, (255, 210, 130) if not rv else NEON[(k + int(t * 3)) % 5], (50, 40, 60), 8, a=.7) for k in range(3)]; ground(p, 1236, .1)
+    m = v.get("mode", "rave"); a = v.get("at", 1.6); c = (92, 104, 128); o = ol(c); rv = m == "rave" and lt > a; B = abs(math.sin(t * 7)); p.image(decor.factory(rv), 0, 0); decor.beams(p, t) if rv else None; ground(p, 1236, .1)
     pr = clamp(math.sin(t * 7)) * 60; p.rr(120, 900, 180, 1420, 6, c, o, 6); p.rr(440, 900, 500, 1420, 6, c, o, 6); p.rr(90, 860, 530, 940, 14, light(c, .15), o, 7); p.rr(260, 930, 360, 1100 + pr, 6, (170, 176, 190), o, 5); p.rr(216, 1090 + pr, 404, 1150 + pr, 10, light(c, .25), o, 6); p.rr(100, 1250, 520, 1420, 10, c, o, 7); p.rr(200, 1214, 420, 1254, 8, (180, 184, 196), o, 5); p.ell(310, 900, 22, None, (255, 80, 60), INK, 5); p.ell(150, 1330, 34, None, (240, 200, 80), INK, 5)
+    [p.ell(x, y, 7, None, light(c, .3), o, 3) for x in (112, 508) for y in (880, 920)]; [p.ell(x, y, 7, None, light(c, .35), o, 3) for x in (122, 498) for y in (1272, 1398)]; [p.line([(136, y), (136, y + 60)], light(c, .4), 6, .5) for y in (960, 1080)]; p.rr(240, 1300, 470, 1380, 6, (40, 44, 60), INK, 5); [p.ell(276 + 52 * k, 1340, 17, None, (240, 238, 226), INK, 4) for k in range(4)]; [p.line([(276 + 52 * k, 1340), (276 + 52 * k + 11 * math.cos(t * 5 + k), 1340 - 11 * abs(math.sin(t * 5 + k)))], (220, 50, 50), 4) for k in range(4)]
     if pr > 50: p.glow(310, 1215, 200, (255, 230, 150), .8)
     p.poly([(520, 1290), (980, 1410), (980, 1440), (520, 1330)], (130, 134, 150), o, 5)
     if m == "monedes":
@@ -246,7 +260,7 @@ def premsa(p, lt, dur, v, t, first):
             notes(p, t, 760, 1080, 4, 200)
 def jutge(p, lt, dur, v, t, first):
     """A judge at the last court: the gavel falls (at) and the evidence is a plate of meatballs."""
-    a = v.get("at", 1.4); WD = (120, 74, 56); o = ol(WD); p.rr(0, 0, W, H, 0, grad(0, 1300, (74, 50, 60), (150, 104, 84)), None); [p.rr(40 + 210 * k, 420, 200 + 210 * k, 1180, 8, None, dark(WD, .25), 8) for k in range(5)]; g = (214, 180, 90)
+    a = v.get("at", 1.4); WD = (120, 74, 56); o = ol(WD); p.rr(0, 0, W, H, 0, dark(WD, .3), None); p.image(decor.court(), 0, 0); p.glow(540, 760, 520, (255, 220, 150), .45); g = (214, 180, 90)
     p.line([(540, 640), (540, 900)], g, 10); w = 10 * math.sin(t * 1.6); p.line([(380, 700 + w), (700, 700 - w)], g, 12); [(p.line([(x - 50, y + 90), (x, y), (x + 50, y + 90)], g, 5), p.poly([(x - 62, y + 90), (x + 62, y + 90), (x + 34, y + 120), (x - 34, y + 120)], g, ol(g), 4)) for x, y in ((380, 700 + w), (700, 700 - w))]
     person(p, 540, 1290, 1.2, seed=13, t=t, legs=False, arms=(-50, 60 - 84 * ease_out(prog(lt, a - .12, .12))), face="open" if lt > a else "flat", brow=.8, glasses=True, cut="jacket", top=(30, 26, 38), style="bald", beard=False, hold=lambda q, x, y: (q.line([(x, y + 6), (x + 60, y - 50)], (150, 96, 60), 12), q.rr(x + 30, y - 96, x + 96, y - 40, 10, (150, 96, 60), INK, 5)))
     hy = 1290 - 318 * 1.2; [p.ell(540 + sd * (62 + (q % 2) * 10), hy - 34 + 32 * q, 27, None, (240, 238, 232), (170, 164, 170), 4) for sd in (-1, 1) for q in range(5)]; [p.ell(540 + 32 * q, hy - 78 - 12 * (1 - abs(q) / 3), 27, None, (240, 238, 232), (170, 164, 170), 4) for q in range(-2, 3)]
@@ -258,7 +272,7 @@ def biblio(p, lt, dur, v, t, first):
     """The library of things: instead of books the shelves hold a drill, a disco ball, a karaoke machine... mode "taulell": the librarian hands over a game console (at) · "festa": the reading room turns into a party (at) · "karaoke": somebody sings, the neighbour upstairs suffers."""
     m = v.get("mode", "taulell"); a = v.get("at", 1.4)
     if m == "karaoke":
-        B = abs(math.sin(t * 6)); p.rr(0, 0, W, H, 0, (60, 52, 80), None); p.rr(40, 560, 1040, 960, 0, grad(560, 960, (110, 124, 170), (150, 160, 196)), INK, 8); p.rr(40, 990, 1040, 1460, 0, grad(990, 1460, (170, 70, 130), (240, 130, 110)), INK, 8); sh = 5 * math.sin(t * 40) * B
+        B = abs(math.sin(t * 6)); p.rr(0, 0, W, H, 0, (60, 52, 80), None); p.image(decor.brick_plain((92, 78, 104)), 0, 0); p.rr(0, 1200, W, H, 0, (40, 34, 58), None); [(p.c.save(), p.c.clipRect(skia.Rect.MakeLTRB(40, a_, 1040, b_)), p.image(decor.room_wall(q_, d_, s_), 0, b_ - 1316), p.c.restore(), p.rr(40, a_, 1040, b_, 0, None, INK, 10)) for a_, b_, q_, d_, s_ in ((560, 960, (110, 124, 170), .2, 6), (990, 1460, (196, 84, 124), .4, 7))]; decor.frame_pic(p, 100, 610, 130, 150, 3); decor.frame_pic(p, 90, 1040, 140, 120, 1); decor.plant(p, 960, 1000 - 44, .7, t); [p.c.drawPath(poly([(X_, 994), (X_ + 160 * math.sin(t * 2 + X_), 1450), (X_ + 160 * math.sin(t * 2 + X_) + 130, 1450)]), p.paint(NEON[int(X_) % 5], .28, mode="Screen", blur=6)) for X_ in (300, 541, 782)]; sh = 5 * math.sin(t * 40) * B
         p.rr(300, 880, 820, 960, 10, (150, 100, 76), INK, 6); person(p, 480 + sh, 1000, .9, seed=13, t=t, legs=False, arms=(96, 82), face="sad", brow=1.2, eyes_="open"); p.rr(300, 900, 820, 990, 10, (90, 120, 200), INK, 6); [p.line([(560 + 40 * k, 990), (545 + 40 * k + sh, 972)], WHITE, 6, .8) for k in range(5)]; digits(p, 910, 800, "3:12", .55)
         shadow(p, 520, 1440, 80); person(p, 520, 1440 - 16 * B, 1.06, seed=1, t=t, arms=(60, 34), face="open", eyes_="happy", talk=B, hold=lambda q, x, y: (q.line([(x, y + 10), (x - 16, y - 40)], INK, 14), q.ell(x - 20, y - 54, 19, None, (170, 176, 190), INK, 5))); p.rr(800, 1230, 980, 1440, 12, (50, 46, 66), INK, 6); [p.ell(890, y, r, None, (90, 86, 110), INK, 5) for y, r in ((1290, 34 + 4 * B), (1380, 44 + 4 * B))]; notes(p, t, 560, 1200, 5, 330); [p.star(150 + 60 * k, 1130 + 90 * (k % 2), 18, YEL) for k in range(3)]; return
     on = m == "festa" and lt > a; W1 = (150, 100, 70); p.rr(0, 0, W, H, 0, grad(0, 1240, (212, 196, 170), (240, 226, 200)) if not on else grad(0, 1240, (40, 20, 80), (120, 40, 130)), None)
@@ -310,7 +324,7 @@ def piscina(p, lt, dur, v, t, first):
         with p.at(540, 1190, max(.01, a), rot=3 * math.sin(t * 2)): p.line([(-150, -60), (0, -170), (150, -60)], INK, 7); p.c.scale(1, k); p.rr(-210, -72, 210, 72, 16, (70, 180, 110) if q else (214, 50, 50), WHITE, 9); p.text(0, 0, "OPEN SAT" if q else "CLOSED", 100, WHITE, max_w=360)
 def sabates(p, lt, dur, v, t, first):
     """The entrance where all shoes stay: a wall of shoes, people dance barefoot."""
-    _room(p, .3, (150, 80, 140)); W1 = (150, 104, 76); r = _seed(6)
+    _room(p, .3, (150, 80, 140)); decor.furnish(p, t, 'hall'); W1 = (150, 104, 76); r = _seed(6)
     for j in range(3):
         y = 960 + 112 * j; p.rr(40, y, 1040, y + 16, 3, W1, ol(W1), 4)
         for k in range(9): x = 60 + 110 * k + 16 * r.random(); c = [(230, 70, 80), (70, 140, 220), (50, 46, 60), (250, 200, 80), (90, 180, 130), (240, 240, 236)][int(6 * r.random())]; [(p.path(spline([(x + a, y - 2), (x + a, y - 40), (x + a + 22, y - 44), (x + a + 40, y - 22), (x + a + 62, y - 14), (x + a + 62, y - 2)], True), c, ol(c), 4), p.rr(x + a - 2, y - 8, x + a + 64, y, 3, WHITE, INK, 2)) for a in (14, 0)]
@@ -318,7 +332,7 @@ def sabates(p, lt, dur, v, t, first):
         b = abs(math.sin(t * 6 + k)); shadow(p, x, 1452, 70); person(p, x, 1452 - 20 * b, 1.06, seed=sd, t=t + k, arms=(60, 70) if k != 1 else (20, 74), face="open", eyes_="happy" if k % 2 else "open", bare=True)
 def boles(p, lt, dur, v, t, first):
     """A ball pit for grown-ups: somebody jumps in (at) and the balls fly."""
-    a = v.get("at", 1.2); C = [(240, 70, 80), (80, 160, 240), (255, 206, 60), (100, 210, 130), (250, 140, 190)]; B = abs(math.sin(t * 6.4)); p.rr(0, 0, W, H, 0, grad(0, 1240, (60, 24, 90), (170, 60, 130)), None); [p.glow(140 + 200 * k, 500 + 60 * math.sin(t * 2 + k), 320, NEON[(k + int(t * 2)) % 5], .4) for k in range(5)]; neon(p, 540, 960, "", NEON[1]) if False else None
+    a = v.get("at", 1.2); C = [(240, 70, 80), (80, 160, 240), (255, 206, 60), (100, 210, 130), (250, 140, 190)]; B = abs(math.sin(t * 6.4)); p.rr(0, 0, W, H, 0, grad(0, 1240, (60, 24, 90), (170, 60, 130)), None); [p.glow(140 + 200 * k, 500 + 60 * math.sin(t * 2 + k), 320, NEON[(k + int(t * 2)) % 5], .4) for k in range(5)]; decor.beams(p, t); decor.fairy(p, 700, t, sag=60); decor.balloons(p, t, ((80, 820), (180, 900), (930, 830), (1010, 930)))
     for k, (x, sd) in enumerate(((220, 9), (430, 3), (880, 11))): person(p, x, 1440 - 12 * B * (k % 2), 1.02, seed=sd, t=t + k, legs=False, arms=(60, 72), face="open", eyes_="happy" if k % 2 == 0 else "open", hold=(lambda c: lambda q, X, Y: q.ell(X, Y - 26, 26, None, c, ol(c), 4))(C[k]))
     u = clamp((lt - a + .55) / .55); y = 700 + 700 * u * u
     if lt > a - .55 and u < 1:

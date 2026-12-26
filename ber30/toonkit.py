@@ -142,6 +142,7 @@ SKINS = [(255, 216, 182), (242, 192, 152), (208, 150, 110), (156, 104, 72), (118
 HAIRS = [(66, 44, 44), (128, 78, 46), (228, 174, 88), (44, 40, 54), (200, 98, 52), (190, 190, 202)]
 TOPS = [(226, 78, 80), (56, 126, 206), (246, 182, 64), (66, 164, 124), (146, 96, 198), (236, 130, 70), (236, 232, 226), (40, 150, 166)]
 STYLES = ["short", "bun", "long", "curly", "cap", "bald", "pony", "beanie"]; CUTS = ["hoodie", "stripes", "jacket", "tee", "shirt", "knit"]
+RIM = [(255, 170, 220)]          # colour of the back light on people
 SHIFT = [0]          # per-reel offset, so each reel gets its own faces
 def look_of(seed):
     q = int(seed); st = STYLES[q % 8]
@@ -197,6 +198,8 @@ def person(p, x, y, s=1.0, seed=0, t=0.0, walk=0.0, arms=(-60, -60), face="smile
                 for k in range(-2, 3): p.line([(k * 24, -260 + yb), (k * 24, -100 + yb)], light(tp, .4), 4, .7)
                 for k in range(5): p.line([(-64, -236 + yb + k * 28), (64, -236 + yb + k * 28)], dark(tp, .22), 4, .5)
             p.path(spline([(18, -264 + yb), (34, -190 + yb), (24, -100 + yb), (80, -96 + yb), (80, -264 + yb)], True), dark(tp, .5), None, a=.30, blur=5); p.ell(-30, -214 + yb, 16, 34, light(tp, .5), None, a=.35, blur=9); p.ell(0, -252 + yb, 52, 20, dark(tp, .7), None, a=.35, blur=6)
+            for q in ([(-50, -150 + yb), (-22, -138 + yb), (-6, -146 + yb)], [(52, -168 + yb), (28, -152 + yb), (10, -156 + yb)], [(-46, -128 + yb), (-10, -118 + yb), (30, -126 + yb)], [(-44, -214 + yb), (-34, -196 + yb), (-38, -178 + yb)]): p.curve(q, None, dark(tp, .45), 4, .5)
+            p.curve([(-50, -240 + yb), (-55, -180 + yb), (-50, -114 + yb)], None, light(tp, .65), 6, .65); p.curve([(52, -236 + yb), (56, -180 + yb), (52, -116 + yb)], None, RIM[0], 7, .55)
         p.path(B, None, to, 5)
         if cut == "hoodie":
             p.curve([(-46, -248 + yb), (0, -222 + yb), (46, -248 + yb), (34, -268 + yb), (0, -256 + yb), (-34, -268 + yb)], light(tp, .14), to, 4.5, close=True); p.path(spline([(-30, -142 + yb), (30, -142 + yb), (40, -112 + yb), (-40, -112 + yb)], True), light(tp, .12), to, 4)
@@ -209,11 +212,23 @@ def person(p, x, y, s=1.0, seed=0, t=0.0, walk=0.0, arms=(-60, -60), face="smile
             for sd in (-1, 1): p.poly([(0, -244 + yb), (sd * 26, -260 + yb), (sd * 30, -232 + yb)], light(tp, .4), to, 4)
         elif cut in ("tee", "stripes", "knit"): p.curve([(-24, -254 + yb), (0, -238 + yb), (24, -254 + yb)], None, light(tp, .35), 7); 
         if cut == "tee": p.star(0, -186 + yb, 20, light(tp, .75))
+        # what they carry: chosen by the look number, so a person always has the same things
+        ex_ = L.get("extra", (int(seed + SHIFT[0]) * 7 + 3) % 6)
+        if ex_ == 0:                                                               # crossbody bag
+            bc = [(60, 48, 60), (150, 90, 60), (210, 80, 90), (60, 120, 130)][int(seed) % 4]; p.line([(-34, -250 + yb), (44, -138 + yb)], ol(bc), 13); p.line([(-34, -250 + yb), (44, -138 + yb)], bc, 7); p.rr(20, -152 + yb, 66, -112 + yb, 8, bc, ol(bc), 4.5); p.rr(20, -152 + yb, 66, -136 + yb, 7, light(bc, .2), ol(bc), 3.5); p.ell(43, -136 + yb, 4, None, (244, 214, 120), None)
+        elif ex_ == 1 and cut != "hoodie":                                         # scarf
+            q = [(224, 96, 80), (240, 190, 80), (90, 160, 190), (150, 110, 190)][int(seed) % 4]; p.path(spline([(-44, -262 + yb), (0, -242 + yb), (44, -262 + yb), (46, -236 + yb), (0, -216 + yb), (-46, -236 + yb)], True), q, ol(q), 4.5); p.path(soft([(8, -230 + yb), (36, -236 + yb), (38, -172 + yb), (14, -168 + yb)], 5), dark(q, .08), ol(q), 4.5); [p.line([(16 + 6 * k, -168 + yb), (16 + 6 * k, -158 + yb)], q, 4) for k in range(4)]; [p.line([(12, -214 + 14 * k + yb), (36, -218 + 14 * k + yb)], light(q, .5), 4) for k in range(3)]
+        elif ex_ == 2:                                                             # chain with a pendant
+            p.curve([(-22, -250 + yb), (0, -214 + yb), (22, -250 + yb)], None, (150, 110, 40), 5.5); p.curve([(-22, -250 + yb), (0, -214 + yb), (22, -250 + yb)], None, (250, 214, 110), 3); p.ell(0, -210 + yb, 7, None, (250, 214, 110), (150, 110, 40), 2.5)
+        elif ex_ == 3:                                                             # headphones round the neck
+            q = (52, 48, 66); p.curve([(-42, -246 + yb), (0, -228 + yb), (42, -246 + yb)], None, q, 10); [(p.rr(sd * 40 - 13, -262 + yb, sd * 40 + 13, -226 + yb, 8, light(q, .15), INK, 4), p.rr(sd * 40 - 6, -254 + yb, sd * 40 + 6, -234 + yb, 4, (255, 90, 150), None)) for sd in (-1, 1)]
+        elif ex_ == 4 and cut in ("jacket", "shirt", "hoodie"):                    # button badges
+            for k, q in enumerate(((255, 206, 60), (90, 200, 220), (255, 100, 150))): p.ell(-38 + 13 * (k % 2), -206 + 15 * k + yb, 7, None, q, INK, 2.5)
         # head
         for sd in (-1, 1): p.ell(hx + sd * 59, hy + 8, 11, 14, sk, so, 4); p.ell(hx + sd * 60, hy + 9, 5, 7, dark(sk, .2), None)
         F = spline([(hx - 58, hy - 8), (hx - 46, hy - 50), (hx, hy - 66), (hx + 46, hy - 50), (hx + 58, hy - 8), (hx + 48, hy + 38), (hx, hy + 62), (hx - 48, hy + 38)], True); p.path(F, sk, None)
         with inside(p, F):
-            p.ell(hx + 66, hy + 14, 44, 74, dark(sk, .5), None, a=.26, blur=9); p.ell(hx, hy - 58, 62, 30, dark(sk, .6), None, a=.24, blur=6); p.ell(hx - 22, hy + 6, 20, 28, WHITE, None, a=.18, blur=9)
+            p.ell(hx + 66, hy + 14, 44, 74, dark(sk, .5), None, a=.26, blur=9); p.ell(hx, hy - 58, 62, 30, dark(sk, .6), None, a=.24, blur=6); p.ell(hx - 22, hy + 6, 20, 28, WHITE, None, a=.18, blur=9); p.curve([(hx + 40, hy - 44), (hx + 56, hy - 6), (hx + 45, hy + 38), (hx + 8, hy + 58)], None, RIM[0], 6, .55); p.ell(hx, hy + 50, 26, 9, dark(sk, .5), None, a=.25, blur=4)
             for sd in (-1, 1): p.ell(hx + sd * 37 + look[0] * 4, hy + 24, 13, 9, (240, 86, 100), None, a=.42, blur=4)
             if L["beard"]:
                 p.path(spline([(hx - 66, hy + 2), (hx - 48, hy + 22), (hx - 24, hy + 18), (hx, hy + 14), (hx + 24, hy + 18), (hx + 48, hy + 22), (hx + 66, hy + 2), (hx + 60, hy + 74), (hx - 60, hy + 74)], True), hr, None); [p.line([(hx - 40 + 16 * k, hy + 38), (hx - 38 + 15 * k, hy + 50)], light(hr, .25), 3, .7) for k in range(6)]
@@ -224,6 +239,8 @@ def person(p, x, y, s=1.0, seed=0, t=0.0, walk=0.0, arms=(-60, -60), face="smile
         if L["glasses"]:
             for sd in (-1, 1): p.ell(ex + sd * 23, hy + 1, 20, 19, (190, 226, 255), None, a=.25); p.ell(ex + sd * 23, hy + 1, 20, 19, None, (60, 40, 60), 5); p.line([(ex + sd * 23 - 9, hy - 6), (ex + sd * 23 - 3, hy - 11)], WHITE, 4, .8)
             p.curve([(ex - 5, hy - 1), (ex, hy - 4), (ex + 5, hy - 1)], None, (60, 40, 60), 5)
+        p.ell(ex + 1, hy + 12, 5, 4, WHITE, None, a=.45)                              # light on the nose
+        if L["style"] in ("bun", "long", "pony", "curly") and int(seed) % 2: [(p.ell(hx + sd * 60, hy + 27, 7, None, None, (180, 130, 40), 5), p.ell(hx + sd * 60, hy + 27, 7, None, None, (255, 220, 120), 2.6)) for sd in (-1, 1)]
         mouth(p, ex, hy + 34, 14, face, talk)
         if arms[0] >= 40: arm(-1, arms[0])
         x2, y2 = arm(1, arms[1])

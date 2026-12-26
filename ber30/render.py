@@ -385,6 +385,8 @@ class Mascot:
         emofx.draw(img, fxemo, px, py - 230 * size / 250, lt + (0.3 if k == 0 else 0), t, size=size)
 
 # ---------- frames ----------
+_SELF = None
+def _render_scene(i, outdir): return _SELF.render_scene(i, outdir)
 class Renderer:
     def __init__(self, story, timing, vo_path):
         self.story, self.timing = story, timing
@@ -599,8 +601,9 @@ class Renderer:
     def render(self, outdir):
         os.makedirs(outdir, exist_ok=True)
         import multiprocessing as mp                      # scenes are independent: render them on all cores
+        global _SELF; _SELF = self                         # the forked workers inherit it: nothing has to be pickled
         with mp.get_context("fork").Pool(min(len(self.starts), os.cpu_count() or 1)) as pool:
-            files = pool.starmap(self.render_scene, [(i, outdir) for i in range(len(self.starts))], chunksize=1)
+            files = pool.starmap(_render_scene, [(i, outdir) for i in range(len(self.starts))], chunksize=1)
         return self.concat(files, f"{outdir}/video_only.mp4")
     @staticmethod
     def safe_overlay(im):
