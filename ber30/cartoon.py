@@ -9,6 +9,7 @@ import numpy as np
 import skia
 from PIL import Image, ImageFilter, ImageOps
 from .common import W, H, clamp, ease_out, ease_back, prog
+from . import toonkit
 from .toonkit import *
 
 SR = random.Random
@@ -62,9 +63,11 @@ def _photo(path, w, h, focus, box):
 
 
 SETS = {"club": club}
+def _mods():
+    from . import berlintoons, kiosktoons, nighttoons, citytoons, foodtoons
+    return berlintoons, kiosktoons, nighttoons, citytoons, foodtoons
 def _load():
-    from . import berlintoons, kiosktoons
-    for m in (berlintoons, kiosktoons):
+    for m in _mods():
         for k, f in m.SETS.items(): SETS.setdefault(k, f)
 
 # ------------------------------------------------------------------ engine
@@ -83,13 +86,25 @@ def spec(sc):
 def check(v):
     _load()
     if v.get("set") not in SETS: raise SystemExit(f"ERROR: unknown toon set '{v.get('set')}'. Choose from: {', '.join(SETS)}")
+def cue(v, words, beat=None):
+    """Turn "@word", "@word+0.3" and "@beat" into seconds of the scene (words = [(second, caption word)])."""
+    norm = lambda s: "".join(c for c in s.lower() if c.isalnum() or c in "€-")
+    def one(x):
+        if isinstance(x, list): return [one(y) for y in x]
+        if not isinstance(x, str) or not x.startswith("@"): return x
+        w, _, d = x[1:].partition("+"); d = float(d or 0)
+        if w == "beat": return (beat or 2.0) + d
+        t = next((a for a, b in words if norm(b) == norm(w)), None)
+        if t is None: raise SystemExit(f"ERROR: toon cue '{x}': no such word in the caption: {' '.join(b for _, b in words)}")
+        return max(0, t) + d
+    for k in list(v): v[k] = one(v[k])
 def shows_photo(v, lt):
     """Is the scene's real photo on screen inside the drawing at this moment? (then its credit must be too)"""
     return bool(v.get("_photo")) and lt >= v.get("photo_at", 0) and lt < v.get("photo_until", 1e9)
 _surf = {}
 def frame(v, lt, dur, first=False, t=None):
     """One full-screen frame (PIL RGB). v["shade"] 0..1: darkens the area behind the text."""
-    check(v)
+    check(v); toonkit.SHIFT[0] = v.get("_shift", 0)
     if "s" not in _surf: _surf["s"] = skia.Surface(W, H)
     s = _surf["s"]; c = s.getCanvas(); c.resetMatrix(); c.clear(0xff101020); p = Pen(c); SETS[v["set"]](p, lt, dur, v, lt if t is None else t, first)
     if v.get("_photo") and v.get("photo_full"):       # the real place, full screen, for a moment (photo_at .. photo_until)
@@ -111,8 +126,7 @@ def finish(a, n):
 
 def events(v, dur, first=False):
     """Sound effects of the set: (seconds, name)."""
-    from . import berlintoons, kiosktoons
-    f = {**berlintoons.EVENTS, **kiosktoons.EVENTS}.get(v["set"]); return f(v, dur, first) if f else []
+    f = {k: g for m in _mods() for k, g in m.EVENTS.items()}.get(v["set"]); return f(v, dur, first) if f else []
 
 if __name__ == "__main__":
     _v = json.loads(sys.argv[1]); from ber30 import cartoon as _c; _ts = [float(x) for x in sys.argv[3:]] or [2.0]

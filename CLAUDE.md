@@ -364,6 +364,12 @@ Animated drawings carry the story and most of the screen time, about 20% stays r
 - Scene `"toon": {"set": "...", ...}` draws the whole background (skia; `ber30/cartoon.py` engine, `ber30/berlintoons.py` Berlin cast + sets, `ber30/toonkit.py` shared kit,
   copied unchanged from bcn30). Sets: `ubahn` (mode control / party, `final`) · `automat` · `tasche` · `maulkorb` · `grenze` · `club`. Reusable parts: `dog`, `carrier`,
   `ubahn_side`, `ubahn_front`, `sbahn_side`, `machine`, `_platform`, `_altbau`, `person` (toonkit).
+- **Cues**: any toon value can be `"@word"`, `"@word+0.3"` or `"@beat"` (also inside lists): it becomes the second that caption word (`show` text) is said. Usual hook: real photo first,
+  drawing at the beat: `"photo_full": true, "photo_at": -1, "photo_until": "@beat"` (-1 so the cover shows the photo).
+- More sets (26 Dec 2026, options in each docstring): `ber30/nighttoons.py` clubs (`club_ext` · `porta` door rules/prices · `marato` hours · `pisos` floors · `punks`),
+  `ber30/citytoons.py` city (`tor` · `turo` · `pont` · `alex` · `sbahn_nit` · `tren_vell` · `llit` · `mobil` · `calendari` · `bitllet` · `premsa` · `jutge` · `biblio` · `piscina` · `sabates` · `boles`),
+  `ber30/foodtoons.py` (`olla` · `tancat` · `mostassa` · `forn` · `biang` · `compartir` · `taverna` · `plom` · `casino`). Small parts: `ber30/toonparts.py`.
+- With `pisos`, `biang`, `biblio` and other tall drawings use a short `headline`: `list` and `icon_text` sit on top of the drawing. Faces change per reel with the story `seed`.
 - Real photo inside a drawn scene: scene `"photo"` + toon `"photo_full": true, "photo_at", "photo_until"` (seconds), `"photo_dy"` (moves it down, clear of the headline),
   `"photo_lift"` (brightens), `"focus"`. The credit shows only while the photo does.
 - **City things are drawn from a real photo, never from memory** (Gabriel rejected a metro that looked like a commuter train): open the photo first. U-Bahn: yellow, wide double doors.

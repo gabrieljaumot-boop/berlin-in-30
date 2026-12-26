@@ -412,6 +412,9 @@ class Renderer:
                 b = None if k_ is None else max(0.7, min(2.6, ws[k_ + 1][0] - 0.04))
             if b is not None and cartoon.spec(s0): cartoon.spec(s0).setdefault("_beat", float(b))
             if b is not None: s0["_beat"] = s0["visual"]["_beat"] = float(b)
+        for k_, sc_ in enumerate(story["scenes"]):               # drawn scenes: "@word" (+0.3) in the toon = the moment that caption word is said, "@beat" = the hook beat
+            tn_ = cartoon.spec(sc_)
+            if tn_: tn_["_shift"] = int(story.get("seed", 0)) % 97; cartoon.cue(tn_, [(w[0] - self.starts[k_], w[2]) for ch in self.chunks for w in ch if self.starts[k_] - .01 <= w[0] < self.ends[k_]], s0.get("_beat"))
         for k_, sc_ in enumerate(story["scenes"]):               # per-scene exposure lift for a dark photo ("lift": 0.42); off by default
             if k_ > 0 and sc_.get("lift"): self.bg.lifts[k_] = float(sc_["lift"])
         CARD_OK = {"headline": lambda v: not v.get("stamp"), "number": lambda v: not v.get("after"), "icon_text": lambda v: not v.get("progress")}

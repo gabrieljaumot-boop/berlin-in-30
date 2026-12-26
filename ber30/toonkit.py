@@ -142,6 +142,7 @@ SKINS = [(255, 216, 182), (242, 192, 152), (208, 150, 110), (156, 104, 72), (118
 HAIRS = [(66, 44, 44), (128, 78, 46), (228, 174, 88), (44, 40, 54), (200, 98, 52), (190, 190, 202)]
 TOPS = [(226, 78, 80), (56, 126, 206), (246, 182, 64), (66, 164, 124), (146, 96, 198), (236, 130, 70), (236, 232, 226), (40, 150, 166)]
 STYLES = ["short", "bun", "long", "curly", "cap", "bald", "pony", "beanie"]; CUTS = ["hoodie", "stripes", "jacket", "tee", "shirt", "knit"]
+SHIFT = [0]          # per-reel offset, so each reel gets its own faces
 def look_of(seed):
     q = int(seed); st = STYLES[q % 8]
     return dict(skin=SKINS[(q * 5 + q // 6) % 6], hair=HAIRS[(q * 7 + 1 + q // 5) % 6], top=TOPS[(q * 3 + q // 8) % 8], legs=[(58, 78, 128), (74, 74, 92), (124, 96, 74), (44, 48, 70)][(q * 3 + 1) % 4],
@@ -155,9 +156,11 @@ def _hand(p, x, y, b, sd, sk):
 def person(p, x, y, s=1.0, seed=0, t=0.0, walk=0.0, arms=(-60, -60), face="smile", eyes_="open", look=(0, 0), flip=False, sit=False, hold=None, legs=True, talk=0.0, brow=0.0, **over):
     """A cartoon neighbour. arms: angle of (left, right) arm, -90 = hanging, 0 = straight out, 90 = up. walk: 0..1 stride. hold: function(p, x, y) drawn in the right hand. brow: >0 cross, <0 worried.
     Appearance comes from `seed`; override with skin, hair, top, legs_col, style, beard, glasses, cut (hoodie, stripes, jacket, tee, shirt, knit)."""
-    L = look_of(seed); L.update({k: v for k, v in over.items() if v is not None}); sk, hr, tp, cut = L["skin"], L["hair"], L["top"], L["cut"]; lg = L.get("legs_col", L["legs"]); so, to, lo = ol(sk), ol(tp), ol(lg)
+    L = dict(look_of(seed + SHIFT[0])); L.update({k: v for k, v in over.items() if v is not None}); sk, hr, tp, cut = L["skin"], L["hair"], L["top"], L["cut"]; lg = L.get("legs_col", L["legs"]); so, to, lo = ol(sk), ol(tp), ol(lg)
     st = math.sin(t * 9 + seed); bob = abs(st) * 10 * walk + 2.5 * math.sin(t * 2.6 + seed * 1.7); short = cut == "tee"
     def shoe(cx, cy):
+        if L.get("bare"):
+            sk = L["skin"]; p.path(spline([(cx - 20, cy), (cx - 21, cy - 24), (cx - 2, cy - 27), (cx + 16, cy - 15), (cx + 36, cy - 10), (cx + 38, cy)], True), sk, ol(sk), 4.5); [p.line([(cx + 22 + 6 * z, cy - 10), (cx + 23 + 6 * z, cy - 3)], ol(sk), 2) for z in range(2)]; return
         p.path(spline([(cx - 22, cy - 2), (cx - 22, cy - 24), (cx - 2, cy - 28), (cx + 16, cy - 16), (cx + 33, cy - 9), (cx + 34, cy - 3)], True), L["shoe"], ol(L["shoe"]), 4.5); p.rr(cx - 24, cy - 6, cx + 37, cy + 2, 4, WHITE, INK, 3.5)
         for k in range(2): p.line([(cx + 2 + k * 8, cy - 24 + k * 6), (cx + 10 + k * 8, cy - 19 + k * 5)], INK, 2.6, .7)
     with p.at(x, y, s, sx=-1 if flip else 1):
@@ -229,7 +232,7 @@ def _hair(p, x, y, c, style, top):
     o = ol(c)
     if style == "bald": p.curve([(x - 30, y - 46), (x - 12, y - 53)], None, WHITE, 6, .6); return
     if style in ("cap", "beanie"):
-        q = dark(top, .3) if style == "cap" else light(top, .25); qo = ol(q)
+        q = dark(top, .3) if style == "cap" else [(92, 104, 132), (74, 128, 140), (150, 116, 168)][int(sum(top)) % 3]; qo = ol(q)
         for sd in (-1, 1): p.curve([(x + sd * 58, y - 26), (x + sd * 62, y - 2), (x + sd * 52, y - 6)], c, o, 4, close=True)
         d = spline([(x - 63, y - 18), (x - 56, y - 56), (x, y - 84), (x + 56, y - 56), (x + 63, y - 18), (x, y - 26)], True); p.path(d, q, None)
         with inside(p, d):
@@ -238,9 +241,7 @@ def _hair(p, x, y, c, style, top):
         p.path(d, None, qo, 5)
         if style == "cap": p.path(spline([(x + 2, y - 28), (x + 50, y - 34), (x + 104, y - 18), (x + 98, y - 8), (x + 40, y - 14)], True), dark(q, .15), qo, 5); p.ell(x, y - 82, 6, None, q, qo, 4)
         else:
-            p.rr(x - 66, y - 36, x + 66, y - 10, 11, light(q, .4), qo, 5); [p.line([(x - 54 + 12 * k, y - 32), (x - 54 + 12 * k, y - 14)], qo, 2.6, .5) for k in range(10)]
-            for k in range(9): a = k * .7; p.ell(x + 10 * math.cos(a), y - 92 + 10 * math.sin(a), 9, None, WHITE, qo, 3)
-            p.ell(x, y - 92, 13, None, WHITE, None)
+            p.rr(x - 66, y - 36, x + 66, y - 10, 11, dark(q, .15), qo, 5); [p.line([(x - 54 + 12 * k, y - 32), (x - 54 + 12 * k, y - 14)], qo, 2.6, .5) for k in range(10)]
         return
     if style == "curly":
         P = [(x + 57 * math.cos(math.radians(184 + k * 19.6)), y - 10 + 57 * math.sin(math.radians(184 + k * 19.6)), 21 + 4 * (k % 2)) for k in range(10)] + [(x - 26, y - 46, 20), (x + 4, y - 52, 22), (x + 32, y - 44, 19)]
