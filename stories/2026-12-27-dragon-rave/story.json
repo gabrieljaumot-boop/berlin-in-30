@@ -111,13 +111,7 @@
    "show": "The dragon follows the drums, to chase the old spirits away.",
    "visual": {
     "type": "headline",
-    "lines": [
-     "OUT WITH THE",
-     "OLD SPIRITS"
-    ],
-    "hot": [
-     "OLD SPIRITS"
-    ]
+    "title": "Out with the old spirits"
    },
    "pose": "explain",
    "emotion": "laugh",

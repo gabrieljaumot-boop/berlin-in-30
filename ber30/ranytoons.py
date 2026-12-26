@@ -175,7 +175,7 @@ def burgerdj(p, lt, dur, v, t, first):
     else:
         for x, s in ((270, .8), (400, .68), (720, .74)): burger(p, x, 1192, s)
         p.rr(800, 1100, 912, 1192, 8, (54, 50, 66), INK, 5); p.rr(812, 1112, 900, 1152, 4, (130, 230, 170), None); p.text(856, 1133, "€", 34, (20, 60, 40))
-    crowd(p, [130, 330, 760, 950], 1470, t, .76, seed=2, party=dj, walk=0)
+    crowd(p, [345, 620, 780, 950], 1470, t, .76, seed=2, party=dj, walk=0)
     if dj: p.glow(540, 1100, 640, NEON[int(t * 2) % 5], .2); notes(p, t, 540, 960, 5, 330)
     p.rr(0, 0, W, H, 0, WHITE, None, a=.45 * max(0, 1 - abs(lt - g - .22) / .2))
 

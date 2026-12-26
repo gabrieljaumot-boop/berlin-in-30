@@ -101,20 +101,15 @@
    },
    "pose": "celebrate",
    "emotion": "party",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:Berlin Alt-Treptow Zenner Garten.JPG"
   },
   {
    "say": "So you can sleep first, and still start the year dancing.",
    "show": "So you can sleep first, and still start the year dancing.",
    "visual": {
     "type": "headline",
-    "lines": [
-     "SLEEP FIRST,",
-     "DANCE LATER"
-    ],
-    "hot": [
-     "DANCE LATER"
-    ]
+    "title": "Sleep first, dance later"
    },
    "pose": "explain",
    "emotion": "sleepy",
