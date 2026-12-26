@@ -232,14 +232,15 @@ Line names (U7, S41) are read "U seven", "S forty-one" automatically. English ha
   Moves: `shake` `hop` `dance` `spin` `peek` `slide` `bounce`.
 - **Wardrobe (Gabriel, 20 Dec 2026: Bärli dresses for each video; "adapt it to the particular video")**. Story OR scene keys:
   `"outfit"` clothes: `indian` (kurta + marigold garland) · `party` (black club look, glow sticks, bum bag) · `nye` (party + cone hat) · `chef` ·
-  `office` (blazer, tie, glasses: paperwork) · `puffer` (green, + red beanie) · `football` · `xmas` (Christmas jumper) · `tourist` (flower shirt,
+  `office` (blazer, tie, glasses: paperwork) · `conductor` (train staff uniform + peaked `cap`: tickets, U-Bahn, S-Bahn, strikes) · `puffer` (orange, + charcoal beanie) · `football` · `xmas` (Christmas jumper) · `tourist` (flower shirt,
   camera, bucket hat: TOURIST vs LOCAL) · `rain` (yellow raincoat + rain hat) · `hiviz` (vest + hard hat: closures, Baustelle) · `pyjamas`
   (+ nightcap: Sundays, Ruhezeit) · `detective` (trench + fedora: secrets, LOCALS DON'T TELL YOU) · `fancy` (tux + top hat: opera, gala) ·
   `hoodie` (students, WG) · `tracksuit` (red/white) · `lake` (striped shirt + straw hat).
-  `"hat"`: `santa` `beanie` `summer` `toque` `party` `hardhat` `nightcap` `tophat` `souwester` `bucket` `fedora` `crown` (#1 reveal) `headphones` `none`.
+  `"hat"`: `santa` `beanie` `summer` `toque` `party` `hardhat` `nightcap` `tophat` `souwester` `bucket` `fedora` `crown` (#1 reveal) `headphones` `cap` `none`.
   `"prop"` (held in his right paw): `doener` `currywurst` `pretzel` `pizza` `coffee` `gluehwein` `icecream` `sparkler` `umbrella` `magnifier`
   `phone` `ticket` `gift` `bag` `book` `money` `balloon` `camera`. `"outfit_colour": [r, g, b]` recolours the clothes for one reel.
-  Each outfit brings its own hat, but 1–26 December the Santa hat stays on whatever the clothes (only an explicit `"hat"` replaces it).
+  Each outfit brings its own hat, but 1–25 December the Santa hat stays on whatever the clothes (only an explicit `"hat"` replaces it).
+  **Nothing Christmassy after Christmas (Gabriel, 26 Dec 2026)**: no Santa hat, no `xmas` jumper, and nothing that only looks like it (red + white hat with a pompom, green + red clothes).
   Old `"outfit": "beanie"/"summer"/"santa"` still work (read as hats). NO blue + yellow together (Gabriel: reads as the Ukrainian flag).
   Change outfit/prop per scene when the topic changes inside the reel. New pieces: `mascot.WEAR` / `mascot._prop` / `fx.outfit`.
 - **Signature ending** (automatic): jingle, the logo slab slams onto the pavement, Bärli winks and salutes.

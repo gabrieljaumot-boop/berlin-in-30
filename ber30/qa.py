@@ -324,9 +324,10 @@ def check(story_path):
                 "detective + magnifier" if ser_l == "LOCALS DON'T TELL YOU" else
                 "office + phone/book" if ser_l == "BUREAUCRACY HACKS" or top_l == "rules" else
                 "nye/party + sparkler" if re.search(r"new year|silvester|party|club", txt_l) else
-                "puffer or xmas + gluehwein" if re.search(r"christmas|winter|snow|ice", txt_l) else
+                "conductor + ticket (uniform + peaked cap)" if top_l == "transport" or re.search(r"u-bahn|s-bahn|train", txt_l) else
+                "puffer + coffee" if re.search(r"winter|snow", txt_l) else
                 "tourist look on the Selfie-Stick side, ticket/money prop" if ser_l == "TOURIST VS LOCAL" else
-                "money / ticket / bag prop" if top_l in ("money", "transport") else "an outfit or prop that fits the topic")
+                "money / ticket / bag prop" if top_l == "money" else "an outfit or prop that fits the topic")
         Wn.append(f"Bärli wears nothing for this video: Gabriel wants him dressed for each reel (\"outfit\" / \"prop\"). Idea: {tip_}")
     else:
         G.append("Bärli dressed for the topic")

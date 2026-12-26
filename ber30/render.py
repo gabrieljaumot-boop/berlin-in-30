@@ -277,13 +277,13 @@ class Mascot:
         if c in cls.COVERS: return c
         import zlib
         return cls.ORDER[zlib.crc32(story.get("slug", "x").encode()) % len(cls.ORDER)]
-    HATS = ("santa", "beanie", "summer", "toque", "party", "hardhat", "nightcap", "tophat", "souwester", "bucket", "fedora", "crown", "headphones", "none")
-    OWN_HAT = {"chef": "toque", "puffer": "beanie", "tourist": "bucket", "rain": "souwester", "hiviz": "hardhat", "pyjamas": "nightcap",
+    HATS = ("santa", "beanie", "summer", "toque", "party", "hardhat", "nightcap", "tophat", "souwester", "bucket", "fedora", "crown", "headphones", "cap", "none")
+    OWN_HAT = {"conductor": "cap", "chef": "toque", "puffer": "beanie", "tourist": "bucket", "rain": "souwester", "hiviz": "hardhat", "pyjamas": "nightcap",
                "detective": "fedora", "fancy": "tophat", "lake": "summer"}      # hat that comes with an outfit (outside the Santa season)
     def outfit(self, sc):
-        """(clothes, hat) for a scene. Story/scene "outfit" = clothes (indian, party, chef, office, puffer, football)
+        """(clothes, hat) for a scene. Story/scene "outfit" = clothes (indian, party, chef, office, conductor, puffer...)
         or a hat name (old stories); "hat" = santa · beanie · summer · toque · party · none.
-        1-26 Dec the Santa hat stays on whatever the clothes, unless "hat" is set explicitly (Gabriel, 8 Dec 2026)."""
+        1-25 Dec the Santa hat stays on whatever the clothes, unless "hat" is set explicitly (Gabriel, 8 Dec 2026)."""
         o = sc.get("outfit", self.story.get("outfit")); hat = sc.get("hat", self.story.get("hat"))
         from .mascot import WEAR
         if o in self.HATS and o not in WEAR: hat, o = (hat or o), None
@@ -292,7 +292,7 @@ class Mascot:
             import datetime
             try: dd = datetime.date.fromisoformat(self.story.get("date", "")[:10])
             except Exception: dd = datetime.date.today()
-            hat = "santa" if (dd.month == 12 and dd.day <= 26) else self.OWN_HAT.get(o)
+            hat = "santa" if (dd.month == 12 and dd.day <= 25) else self.OWN_HAT.get(o)
         return o, (None if hat == "none" else hat)
     def outfit_extra(self, sc):
         """per-reel outfit colour + the thing Bärli holds (story or scene "outfit_colour", "prop")"""
@@ -489,7 +489,7 @@ class Renderer:
             import re as _re
             a, _, l = cr.partition(" · "); a = _re.split(r" from |\(|,| at | \d{1,2}:\d\d", a)[0].strip()[:28]
             if not _re.search(r"[A-Za-zÀ-ÿ]{2}", a): a = "Wikimedia Commons user"
-            s = ("Video: " if (cr is sc_.get("vcredit") or (cu and cr is cu.get("vcredit"))) else "Photo: ") + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 560, "SemiBold", 18)
+            s = ("Video: " if (cr is sc_.get("vcredit") or (cu and cr is cu.get("vcredit"))) else "Photo: ") + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 480, "SemiBold", 18)
             text(img, s, f, W - 150 - text_layer(s, f, WHITE).width / 2, 290, (220, 225, 235))
         d = ImageDraw.Draw(img)
         if not getattr(self, "_still", False):                   # story-style segmented progress: one segment per scene

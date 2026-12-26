@@ -12,7 +12,8 @@ WEAR = {
     "party":    dict(body=(22, 22, 28), long=0.55, cuff=None, scarf=False),          # all-black Berlin club look
     "chef":     dict(body=(250, 250, 250), long=1, cuff=(220, 220, 225), scarf=False),
     "office":   dict(body=(32, 52, 104), long=1, cuff=WHITE, scarf=False),           # blazer, shirt + tie, glasses
-    "puffer":   dict(body=(46, 112, 78), long=1, cuff=(28, 74, 50), scarf=True),     # forest-green puffer (+ red scarf)
+    "puffer":   dict(body=(232, 112, 44), long=1, cuff=(120, 52, 22), scarf=True),   # orange puffer (was green + red: read as Christmas, Gabriel 26 Dec 2026)
+    "conductor": dict(body=(58, 66, 86), long=1, cuff=(190, 36, 44), scarf=False),   # U-Bahn / S-Bahn staff uniform + peaked cap (tickets, trains, strikes)
     "football": dict(body=(240, 240, 240), long=0.55, cuff=RED, scarf=True),
     "xmas":     dict(body=(36, 128, 72), long=1, cuff=WHITE, scarf=False),           # Christmas jumper
     "tourist":  dict(body=(40, 170, 170), long=0.55, cuff=None, scarf=False),        # flower shirt + camera
@@ -330,7 +331,7 @@ def _clothes(d, wear, cx, T, B, tw, th, sc, W=None):
     elif wear == "puffer":    # quilted stripes + zip
         for k in range(1, 4):
             y = top + k * th * 0.075
-            d.arc((cx - tw * 0.42, y - th * 0.06, cx + tw * 0.42, y + th * 0.06), 10, 170, fill=(150, 20, 28), width=int(4 * sc))
+            d.arc((cx - tw * 0.42, y - th * 0.06, cx + tw * 0.42, y + th * 0.06), 10, 170, fill=(170, 74, 24), width=int(4 * sc))
         d.line((cx, top, cx, bot - th * 0.05), fill=(240, 240, 240), width=int(5 * sc))
     elif wear == "football":  # white jersey, red stripe + number
         d.line((cx - tw * 0.42, top + th * 0.07, cx + tw * 0.42, top + th * 0.07), fill=RED, width=int(14 * sc))
@@ -423,6 +424,14 @@ def _clothes_more(d, wear, cx, T, B, tw, th, sc, W):
             for off in (0.0, 0.035):
                 pts = [(cx + side * (_ell_x(cx, bcy, a, b, y) - tw * (0.05 + off)), y) for y in [top + th * (k * 0.04) for k in range(9)]]
                 d.line(pts, fill=WHITE, width=int(5 * u))
+    elif wear == "conductor": # uniform jacket: lapels, red tie, brass buttons, shoulder tabs, ticket punch strap
+        d.polygon([(cx - tw * 0.13, top - th * 0.03), (cx + tw * 0.13, top - th * 0.03), (cx, top + th * 0.15)], fill=WHITE, outline=INK)
+        d.polygon([(cx - tw * 0.025, top - th * 0.01), (cx + tw * 0.025, top - th * 0.01), (cx + tw * 0.04, top + th * 0.10), (cx, top + th * 0.145), (cx - tw * 0.04, top + th * 0.10)], fill=RED, outline=INK)
+        for side in (-1, 1):
+            d.polygon([(cx + side * tw * 0.12, top - th * 0.05), (cx + side * tw * 0.21, top - th * 0.03), (cx + side * tw * 0.16, top + th * 0.08), (cx, top + th * 0.17)], fill=(40, 46, 64), outline=INK)
+            d.line((cx + side * tw * 0.30, top + th * 0.01, cx + side * tw * 0.37, top + th * 0.04), fill=GOLD, width=int(9 * u))
+            for k in range(2): x, y = cx + side * tw * 0.07, top + th * (0.20 + 0.07 * k); d.ellipse((x - 5 * u, y - 5 * u, x + 5 * u, y + 5 * u), fill=GOLD, outline=(140, 90, 0))
+        d.rounded_rectangle((cx + tw * 0.17, top + th * 0.12, cx + tw * 0.30, top + th * 0.165), radius=int(3 * u), fill=WHITE, outline=INK, width=int(2 * u))
     elif wear == "lake":      # red-white Breton stripes (lakes, summer)
         _stripes(d, cx, bcy, a, b, [top + th * (0.02 + 0.07 * k) for k in range(5)], RED, int(10 * u))
 
