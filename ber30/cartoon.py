@@ -63,8 +63,9 @@ def _photo(path, w, h, focus, box):
 
 SETS = {"club": club}
 def _load():
-    from . import berlintoons
-    for k, f in berlintoons.SETS.items(): SETS.setdefault(k, f)
+    from . import berlintoons, kiosktoons
+    for m in (berlintoons, kiosktoons):
+        for k, f in m.SETS.items(): SETS.setdefault(k, f)
 
 # ------------------------------------------------------------------ engine
 @functools.lru_cache(8)
@@ -110,8 +111,8 @@ def finish(a, n):
 
 def events(v, dur, first=False):
     """Sound effects of the set: (seconds, name)."""
-    from . import berlintoons
-    f = berlintoons.EVENTS.get(v["set"]); return f(v, dur, first) if f else []
+    from . import berlintoons, kiosktoons
+    f = {**berlintoons.EVENTS, **kiosktoons.EVENTS}.get(v["set"]); return f(v, dur, first) if f else []
 
 if __name__ == "__main__":
     _v = json.loads(sys.argv[1]); from ber30 import cartoon as _c; _ts = [float(x) for x in sys.argv[3:]] or [2.0]

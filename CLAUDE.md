@@ -360,6 +360,7 @@ Known gap: parks and lakes in `geo/berlin.json` are coarse (Wannsee/Müggelsee a
 ## Illustrated scenes (`toon`, 26 Dec 2026, ported from BCN in 30)
 Gabriel likes BCN in 30's drawn reels and wants Berlin's to look like that. Prototype: `stories/2027-01-04-dog-ticket` (check with him before making it the default).
 Animated drawings carry the story and most of the screen time, about 20% stays real photos. In illustrated reels this replaces "every scene has a real photo".
+- **MIX in every reel (Gabriel, 26 Dec 2026)**: "si hi ha menjar, que surti menjar de debò, i discos de debò, però fica-hi parts de dibuixets també". Food = real photos of the food, clubs = the real club, the story/joke/rule = drawn. Example: `stories/2026-12-30-burger-toilet-mix` (about half and half; sets `kiosk` and `amt` in `ber30/kiosktoons.py`).
 - Scene `"toon": {"set": "...", ...}` draws the whole background (skia; `ber30/cartoon.py` engine, `ber30/berlintoons.py` Berlin cast + sets, `ber30/toonkit.py` shared kit,
   copied unchanged from bcn30). Sets: `ubahn` (mode control / party, `final`) · `automat` · `tasche` · `maulkorb` · `grenze` · `club`. Reusable parts: `dog`, `carrier`,
   `ubahn_side`, `ubahn_front`, `sbahn_side`, `machine`, `_platform`, `_altbau`, `person` (toonkit).
