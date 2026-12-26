@@ -1,0 +1,196 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "hook_lift": 0.3,
+ "slug": "burger-king-rave",
+ "seed": 2738,
+ "outfit": "party",
+ "hat": "headphones",
+ "send_to": "the friend who loves minimal techno",
+ "german": [
+  "Zenner",
+  "Treptower"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE AGE RULE",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "ЯETURN at ZENNER: Alt-Treptow 15, Fri 1 January, doors 18:00 (two hours earlier than first announced), until Saturday morning. Ricardo Villalobos, Richard Akingbehin, Barbara Preisinger, Dorian Paic, Federico Molinari, SOLANA, Volkan Akin live. 21+. Did you ever eat a burger there?",
+ "story_poll": {
+  "q": "Zenner: best era?",
+  "a": "Burgers",
+  "b": "Bass"
+ },
+ "caption": {
+  "text": "This Berlin dance hall had a Burger King. On 1 January, Ricardo Villalobos plays there 🍔➡️🎧\nNew Year's Day party in Berlin: ЯETURN at Zenner, Treptower Park 🪩\n\n📅 Fri 1 January, doors 18:00, until Saturday morning\n📍 Zenner, Alt-Treptow 15, by the Spree 🌊 🚆 S Treptower Park\n🎧 Ricardo Villalobos, Richard Akingbehin, Barbara Preisinger, Dorian Paic, Federico Molinari, SOLANA, Volkan Akin live\n🔞 21+, bring your ID 🪪\n🎟️ Tickets: Resident Advisor\n🏛️ The house opened in 1955, built by Hermann Henselmann, the man behind the towers at Frankfurter Tor\n🍔 The Burger King closed in 2019, Zenner reopened in 2021\n📷 Party photos: other events\n\n👯 Who are you taking? The friend who loves minimal 😏\n\n🐻 Follow @berlinin30 for Berlin club secrets.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "RicardoVillalobos",
+   "BerlinNYE",
+   "Treptow"
+  ],
+  "alt_text": "Animated Berlin bear with headphones explains the New Year's Day party at Zenner in Treptower Park, Berlin, with Ricardo Villalobos on 1 January 2027 from 18:00, age 21 and over. The 1955 building had a Burger King until 2019."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: ЯETURN at ZENNER (doors 18:00, line-up, 21+)",
+   "url": "https://ra.co/events/2496632"
+  },
+  {
+   "name": "Resident Advisor news: Villalobos at ZENNER, GDR-era ballroom",
+   "url": "https://ra.co/news/86208"
+  },
+  {
+   "name": "taz: Zenner reopens (Henselmann, 1955, Burger King until 2019)",
+   "url": "https://taz.de/Traditionslokal-oeffnet-wieder/!5774455/"
+  },
+  {
+   "name": "tip Berlin: Haus Zenner, Burger King, reopening 2021",
+   "url": "https://www.tip-berlin.de/stadtleben/haus-zenner-im-treptower-park-ist-zurueck-biergarten-und-clubkultur/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin dance hall had a Burger King. Now a techno legend plays there.",
+   "show": "This Berlin dance hall had a Burger King. Now a techno legend plays there.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "THIS CLUB HAD",
+     "A BURGER KING"
+    ],
+    "lines2": [
+     "NOW A TECHNO",
+     "LEGEND PLAYS"
+    ],
+    "hot": [
+     "A BURGER KING",
+     "LEGEND PLAYS"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "peek",
+   "photo": "File:Haus Zenner Puschkinallee (tall).jpg",
+   "jump": true,
+   "focus": 0.5,
+   "toon": {
+    "set": "burgerdj",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "gira": "@techno"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "Ricardo Villalobos, at Zenner, in Treptower Park. New Year's Day, from six pm.",
+   "show": "Ricardo Villalobos, at Zenner, in Treptower Park. New Year's Day, from 6 pm.",
+   "visual": {
+    "type": "number",
+    "label": "RICARDO VILLALOBOS",
+    "value": "6 PM",
+    "sub": "Friday, 1 January"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "bounce"
+  },
+  {
+   "say": "So you can sleep first, and still start the year dancing.",
+   "show": "So you can sleep first, and still start the year dancing.",
+   "visual": {
+    "type": "headline",
+    "lines": [
+     "SLEEP FIRST,",
+     "DANCE LATER"
+    ],
+    "hot": [
+     "DANCE LATER"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "sleepy",
+   "move": "slide",
+   "toon": {
+    "set": "llit",
+    "focs": false,
+    "wake": "@still",
+    "hora0": "13:00",
+    "hora": "18:00",
+    "day": 0,
+    "seed": 8
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "The house is from nineteen fifty-five, by the architect of the towers at Frankfurter Tor.",
+   "show": "The house is from 1955, by the architect of the towers at Frankfurter Tor.",
+   "visual": {
+    "type": "number",
+    "label": "EAST BERLIN DANCE HALL",
+    "value": "1955",
+    "sub": "by Hermann Henselmann"
+   },
+   "pose": "point_up",
+   "emotion": "smug",
+   "move": "peek"
+  },
+  {
+   "say": "The burgers left in twenty nineteen. Two years later, Zenner came back with DJs.",
+   "show": "The burgers left in 2019. Two years later, Zenner came back with DJs.",
+   "visual": {
+    "type": "versus",
+    "kicker": "SAME HOUSE",
+    "left": {
+     "label": "2019",
+     "value": "BURGERS OUT"
+    },
+    "right": {
+     "label": "2021",
+     "value": "DJS IN"
+    }
+   },
+   "pose": "explain",
+   "emotion": "yum",
+   "move": "hop",
+   "photo": "File:Bacon cheeseburger made in Germany (26605290237).jpg"
+  },
+  {
+   "say": "Careful: you must be twenty-one to get in.",
+   "show": "Careful: you must be 21 to get in.",
+   "visual": {
+    "type": "number",
+    "label": "AGE",
+    "value": "21+",
+    "sub": "Bring your ID"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "peek"
+  },
+  {
+   "say": "Burgers or bass? Follow for Berlin club secrets!",
+   "show": "Burgers or bass? Follow for Berlin club secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "BURGERS",
+    "line2": "OR BASS?",
+    "verdict": "BASS. NO FRIES.",
+    "follow_reason": "CLUB SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Haus Zenner Puschkinallee (tall).jpg"
+  }
+ ]
+}

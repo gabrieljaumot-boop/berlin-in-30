@@ -65,8 +65,8 @@ def _photo(path, w, h, focus, box):
 
 SETS = {"club": club}
 def _mods():
-    from . import berlintoons, kiosktoons, nighttoons, citytoons, foodtoons
-    return berlintoons, kiosktoons, nighttoons, citytoons, foodtoons
+    from . import berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons
+    return berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons
 def _load():
     for m in _mods():
         for k, f in m.SETS.items(): SETS.setdefault(k, f)

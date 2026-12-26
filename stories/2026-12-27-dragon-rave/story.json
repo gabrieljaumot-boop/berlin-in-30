@@ -1,0 +1,185 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "hook_lift": 0.3,
+ "slug": "dragon-rave",
+ "seed": 2731,
+ "outfit": "party",
+ "hat": "headphones",
+ "send_to": "the friend who is still awake on 1 January",
+ "german": [
+  "Eiswerder",
+  "Spandau",
+  "Backsteinboot"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE ROCKETS",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Climate 27 hours: Backsteinboot, Eiswerderstraße 18, Spandau. Fri 1 January 17:00 to Sat 2 January 20:00. Friday Early Entry tickets only work between 17:00 and 20:00, Saturday Day tickets from 08:00, Regular tickets any time. Re-entry is free with all of them. Which hour would you pick?",
+ "story_poll": {
+  "q": "A dragon at a rave?",
+  "a": "I'm in",
+  "b": "I'm asleep"
+ },
+ "caption": {
+  "text": "A dragon dances through this Berlin rave, on an island that once built secret rockets 🐉🚀\nNew Year's Day techno party in Berlin: Climate at Backsteinboot 🪩\n\n🕔 Fri 1 January, 17:00 → Sat 2 January, 20:00 (27 hours)\n📍 Backsteinboot, Eiswerderstraße 18, on Eiswerder island in Spandau 🏝️\n🐉 A dragon dance with drums to chase away the old spirits 👻\n🎧 Bitter Babe, Konduku b2b Naone, XDB, Lola Haro, Piezo live\n🎟️ Early Entry ticket: arrive between 17:00 and 20:00 ⏰\n🔁 Free re-entry with every ticket 😴\n⭐ Official Resident Advisor pick\n🚀 In 1829 Prussia moved its secret rocket lab to this island\n📷 Dragon and party photos: other events\n\n👯 Who are you taking? The friend who never sleeps 😏\n\n🐻 Follow @berlinin30 for Berlin club secrets.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "BerlinNYE",
+   "Spandau",
+   "Techno"
+  ],
+  "alt_text": "Animated Berlin bear with headphones explains Climate, a 27-hour techno party with a dragon dance at Backsteinboot on Eiswerder island in Berlin-Spandau, from 1 January 17:00 to 2 January 20:00. The island was home to a secret Prussian rocket laboratory from 1829."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: Climate 27 hours (times, dragon, tickets, free re-entry, RA pick)",
+   "url": "https://ra.co/events/2563961"
+  },
+  {
+   "name": "Groove: Berlin club marathons 2026/27",
+   "url": "https://groove.de/2026/11/26/berliner-club-marathons-zum-jahreswechsel-2026-27-die-line-ups-im-ueberblick/"
+  },
+  {
+   "name": "Reiseland Brandenburg: Eiswerder (secret rocket lab, 1829)",
+   "url": "https://www.reiseland-brandenburg.de/poi/berlin/industriekultur/eiswerder/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "A dragon dances through this Berlin rave. On an island that built secret rockets.",
+   "show": "A dragon dances through this Berlin rave. On an island that built secret rockets.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "A DRAGON",
+     "AT A RAVE"
+    ],
+    "lines2": [
+     "ON A SECRET",
+     "ROCKET ISLAND"
+    ],
+    "hot": [
+     "A DRAGON",
+     "ROCKET ISLAND"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "peek",
+   "jump": true,
+   "focus": 0.5,
+   "toon": {
+    "set": "coets",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "foc": "@secret",
+    "secret": "@secret"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "It's Climate at Backsteinboot, in Spandau. Twenty-seven hours, from New Year's Day.",
+   "show": "It's Climate at Backsteinboot, in Spandau. 27 hours, from New Year's Day.",
+   "visual": {
+    "type": "versus",
+    "kicker": "27 HOURS OF TECHNO",
+    "left": {
+     "label": "STARTS FRI",
+     "value": "17:00"
+    },
+    "right": {
+     "label": "ENDS SAT",
+     "value": "20:00"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "bounce"
+  },
+  {
+   "say": "The dragon follows the drums, to chase the old spirits away.",
+   "show": "The dragon follows the drums, to chase the old spirits away.",
+   "visual": {
+    "type": "headline",
+    "lines": [
+     "OUT WITH THE",
+     "OLD SPIRITS"
+    ],
+    "hot": [
+     "OLD SPIRITS"
+    ]
+   },
+   "pose": "explain",
+   "emotion": "laugh",
+   "move": "dance",
+   "toon": {
+    "set": "drac",
+    "fuig": "@chase"
+   },
+   "bear_x": 112,
+   "bear_size": 170
+  },
+  {
+   "say": "And the island? In eighteen twenty-nine, Prussia moved its secret rocket lab to Eiswerder.",
+   "show": "And the island? In 1829, Prussia moved its secret rocket lab to Eiswerder.",
+   "visual": {
+    "type": "number",
+    "label": "SECRET ROCKET LAB",
+    "value": "1829",
+    "sub": "Eiswerder island"
+   },
+   "pose": "point_up",
+   "emotion": "smug",
+   "move": "slide"
+  },
+  {
+   "say": "Early entry ticket? Then arrive between five and eight pm.",
+   "show": "Early Entry ticket? Then arrive between 5 and 8 pm.",
+   "visual": {
+    "type": "number",
+    "label": "EARLY ENTRY TICKET",
+    "value": "5-8 PM",
+    "sub": "Friday, 1 January"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "peek"
+  },
+  {
+   "say": "Tired? Go home, sleep, and come back. Re-entry is free.",
+   "show": "Tired? Go home, sleep, and come back. Re-entry is free.",
+   "visual": {
+    "type": "icon_text",
+    "title": "FREE RE-ENTRY",
+    "pill": "SLEEP, THEN DANCE"
+   },
+   "pose": "celebrate",
+   "emotion": "sleepy",
+   "move": "hop"
+  },
+  {
+   "say": "Would you start the year with a dragon? Follow for Berlin club secrets!",
+   "show": "Would you start the year with a dragon? Follow for Berlin club secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "START THE YEAR",
+    "line2": "WITH A DRAGON?",
+    "verdict": "FOLLOW THE DRUMS",
+    "follow_reason": "CLUB SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}
