@@ -71,7 +71,8 @@
     "set": "automat"
    },
    "bear_x": 175,
-   "bear_size": 185
+   "bear_size": 185,
+   "photo": "File:U-Bahnhof Unter den Linden Ticketmaschine.jpg"
   },
   {
    "say": "But a pet the size of a cat, in a closed bag? Zero. Small dogs too!",
@@ -104,7 +105,8 @@
     "set": "maulkorb"
    },
    "bear_x": 905,
-   "bear_size": 185
+   "bear_size": 185,
+   "photo": "File:BVG-Baureihe IK Innenraum.jpg"
   },
   {
    "say": "Now the trick. With a monthly pass or a day ticket, one dog rides free.",
@@ -138,7 +140,8 @@
     "set": "grenze"
    },
    "bear_x": 175,
-   "bear_size": 185
+   "bear_size": 185,
+   "photo": "File:Baureihe 483-484 der S-Bahn Berlin.jpg"
   },
   {
    "say": "Did your dog ever pay? Follow Berlin in thirty, and remember…",

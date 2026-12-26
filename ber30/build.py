@@ -118,8 +118,9 @@ def lint(story):
     txt = " ".join([s.get("say", "") + " " + s.get("show", "") for s in sc] + [story.get("caption", {}).get("text", "")]).lower()
     for p in BAIT:
         if p in txt: w.append(f"engagement bait phrase '{p}' (Instagram demotes it)")
-    nop = [str(k + 1) for k, s_ in enumerate(sc) if not s_.get("photo")]
+    nop = [str(k + 1) for k, s_ in enumerate(sc) if not s_.get("photo") and not s_.get("toon")]
     if nop: w.append(f"scene(s) {', '.join(nop)} without a real photo (Gabriel's rule: every scene of every reel has a real image)")
+    if any(s_.get("toon") for s_ in sc) and not any(s_.get("photo") or s_.get("video") for s_ in sc): w.append("illustrated reel without any real photo (Gabriel wants about 20% real photos mixed in)")
     for x in w: print("   ! " + x)
     return w
 
@@ -152,7 +153,7 @@ def main(path, preview_only=False):
     pn, ptot = brand.part_of(story)
     if pn: story["scenes"][0]["visual"]["sticker"] = f"{(story.get('series') or 'BERLIN').upper()} · PART {pn}/{ptot}"
     print("1/5 photos"); credits = resolve_photos(story)
-    miss = [str(k + 1) for k, s_ in enumerate(story["scenes"]) if not s_.get("photo_path")]
+    miss = [str(k + 1) for k, s_ in enumerate(story["scenes"]) if not s_.get("photo_path") and not s_.get("toon")]
     if miss: print(f"   ! NO REAL PHOTO in scene(s) {', '.join(miss)}: get them via the photo bot (photo-requests/) before delivering")
     print("2/5 voice"); vo = os.path.join(work, "vo.wav")
     timing = voice.narrate(story, base, vo)

@@ -7,7 +7,7 @@ from .common import *
 from .templates import TEMPLATES, pose_keys
 from .mascot import draw_panot
 from . import fx as emofx
-from . import brand
+from . import brand, cartoon
 
 GS, GOY = 0.92, -22   # graphics layer below the Instagram top bar (safe zone: top 220 px, bottom 340 px, right 120 px)   # graphics layer scale / y offset
 
@@ -174,6 +174,7 @@ class Backgrounds:
         return self.alt(i).photo(0)
     def at(self, i, lt, dur, raw=False):
         sc = self.scenes[i]
+        if cartoon.spec(sc): return cartoon.frame(cartoon.spec(sc), lt, dur, i == 0)      # illustrated scene: our own drawing instead of a photo
         if not raw and sc.get("_beat") is not None and lt >= sc["_beat"]:
             return self.cut(i, lt - sc["_beat"], dur - sc["_beat"])
         a = sc.get("_alt")
@@ -346,12 +347,15 @@ class Mascot:
         if k == 0 and sc["visual"].get("_full"):             # hook v4: Bärli reacts from the corner, the footage gets the frame
             spots[0], size, crot, cyo = sc.get("bear_x", 770 if sc.get("prop", self.story.get("prop")) else 820), 250, -6, 90   # round 140: a paw prop needs room on the right
         if k > 0 and (sc["visual"]["type"] in ("map", "split") or sc.get("_card") or sc.get("_fullbg")): size = 205   # map / photo-card scenes: smaller Bärli, the picture gets the room
+        size = sc.get("bear_size", size)
         last = len(self.starts) - 1
         if self.story["scenes"][last]["visual"]["type"] == "cta":
             spots[last % len(spots)] = 720            # ending: Panot right of centre, logo tile lands on the left
             if abs(spots[(last - 1) % len(spots)] - 720) < 100: spots[(last - 1) % len(spots)] = 360
         for j, sj in enumerate(self.story["scenes"]):          # photo-card scenes: Bärli steps to the side so the card + its label stay clear
             if j > 0 and (sj.get("_card") or sj.get("_fullbg") or sj["visual"]["type"] == "split"): spots[j % len(spots)] = 905 if j % 2 == 0 else 175
+        for j, sj in enumerate(self.story["scenes"]):          # "bear_x" on any illustrated scene: keep him off the joke
+            if j > 0 and cartoon.spec(sj) and sj.get("bear_x") is not None: spots[j % len(spots)] = sj["bear_x"]
         cur = spots[k % len(spots)]; prev = spots[(k - 1) % len(spots)] if k > 0 else cur
         u = ease_out(prog(lt, 0.0, 0.55)); hop = math.sin(math.pi * clamp(lt / 0.55)) if prev != cur else 0
         xpos = prev + (cur - prev) * u
@@ -373,6 +377,7 @@ class Mascot:
         if sc.get("_card"): low = 240 if sc.get("where") else 200
         if sc["visual"]["type"] == "split": low = 230
         if sc.get("_fullbg"): low = max(low, 150) + (90 if sc["visual"]["type"] in ("guess", "list", "rank") else 0)   # photo card (+ label): Panot steps down + aside
+        low += sc.get("bear_dy", 0)
         px, py = xpos + sway * (size == 250), 1250 + cyo + 5 * math.sin(t * 3.2) - 90 * max(jump, hop * 0.8) - bounce + peek + low
         emofx.speed_lines(img, px, py - 40, 1 if cur > prev else -1, hop)
         paste(img, lay, px, py, rot=rot)
@@ -393,7 +398,7 @@ class Renderer:
         self.bg.accent = brand.topic(story)[0]; self.bg.floor_scenes = self.floor_scenes
         # ---- hook v4 ("hook_style": "full", Dec 2026 analytics pass): real footage full-bleed on the hook, no pavement /
         # sunburst over it, Bärli small in the corner, and a BEAT (cut + flash + punch-in + second text) when the 2nd sentence starts.
-        s0 = story["scenes"][0]; self.hook_full = story.get("hook_style") == "full" and bool(s0.get("photo_path") or s0.get("video_path"))
+        s0 = story["scenes"][0]; self.hook_full = story.get("hook_style") == "full" and bool(s0.get("photo_path") or s0.get("video_path") or cartoon.spec(s0))
         if self.hook_full:
             self.bg.snap = story.get("snap", not s0.get("video_path"))
             self.floor_scenes.discard(0); self.bg.dims[0] = story.get("hook_dim", 0.06)
@@ -405,6 +410,7 @@ class Renderer:
                 ws = [w for ch in self.chunks for w in ch if w[0] < self.ends[0]]   # word timings of the hook line (same as captions)
                 k_ = next((j for j, w in enumerate(ws[:-1]) if re.search(r"[.?!…:]$", w[2])), None)
                 b = None if k_ is None else max(0.7, min(2.6, ws[k_ + 1][0] - 0.04))
+            if b is not None and cartoon.spec(s0): cartoon.spec(s0).setdefault("_beat", float(b))
             if b is not None: s0["_beat"] = s0["visual"]["_beat"] = float(b)
         for k_, sc_ in enumerate(story["scenes"]):               # per-scene exposure lift for a dark photo ("lift": 0.42); off by default
             if k_ > 0 and sc_.get("lift"): self.bg.lifts[k_] = float(sc_["lift"])
@@ -415,6 +421,11 @@ class Renderer:
             if story.get("scene_style") == "full" and k_ > 0 and sc_.get("photo_path") and not sc_.get("video_path") \
                     and sc_["visual"]["type"] not in ("map", "cta", "split") and sc_.get("full", not photo_too_busy(sc_["photo_path"])):
                 sc_["_card"] = False; sc_["_fullbg"] = True; self.bg.dims[k_] = sc_.get("dim", story.get("scene_dim", 0.14))
+        for k_, sc_ in enumerate(story["scenes"]):   # illustrated scenes: no photo treatment, no pavement; the text halo and the small Bärli of the full-bleed look
+            tn_ = cartoon.spec(sc_)
+            if not tn_: continue
+            cartoon.check(tn_); tn_["_photo"] = sc_.get("photo_path"); sc_["_card"] = False; self.floor_scenes.discard(k_)
+            if k_ > 0: sc_["_fullbg"] = True
         for k_, sc_ in enumerate(story["scenes"]):   # photo B (Dec 2026 v7): a second still at a word boundary near the middle of the scene
             d_ = self.ends[k_] - self.starts[k_]; sc_.pop("_alt", None)
             if k_ == 0 or not sc_.get("photo_b_path") or not sc_.get("photo_path") or sc_.get("video_path") \
@@ -469,6 +480,7 @@ class Renderer:
             img.alpha_composite(tl, (150, 295))
         sc_ = self.story["scenes"][i]
         cr = sc_.get("vcredit") if sc_.get("video_path") and not sc_.get("_card") and sc_["visual"]["type"] != "map" else sc_.get("credit")
+        if cartoon.spec(sc_) and not cartoon.shows_photo(cartoon.spec(sc_), t - self.starts[i]): cr = None
         cu = sc_.get("cut") if i == 0 and sc_.get("_beat") is not None and t >= sc_["_beat"] else None
         if cu and (cu.get("vcredit") or cu.get("pcredit")): cr = cu.get("vcredit") or cu.get("pcredit")
         if sc_.get("_alt") is not None and sc_.get("credit_b") and t - self.starts[i] >= sc_["_alt"]: cr = sc_["credit_b"]
@@ -583,7 +595,9 @@ class Renderer:
         return out
     def render(self, outdir):
         os.makedirs(outdir, exist_ok=True)
-        files = [self.render_scene(i, outdir) for i in range(len(self.starts))]
+        import multiprocessing as mp                      # scenes are independent: render them on all cores
+        with mp.get_context("fork").Pool(min(len(self.starts), os.cpu_count() or 1)) as pool:
+            files = pool.starmap(self.render_scene, [(i, outdir) for i in range(len(self.starts))], chunksize=1)
         return self.concat(files, f"{outdir}/video_only.mp4")
     @staticmethod
     def safe_overlay(im):

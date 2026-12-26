@@ -73,6 +73,9 @@ def events_for(story, starts, ends):
         if k > 0:
             if story.get("transition") == "tiles": ev += [(s + 0.0, "clack"), (s + 0.12, "clack")]
             elif story.get("transition") != "cut": ev.append((s - 0.1, "whoosh"))
+        if sc.get("toon"):                                     # illustrated scene: the drawing's own sounds
+            from . import cartoon
+            ev += [(s + max(0, q), n) for q, n in cartoon.events(sc["toon"], dur, k == 0) if n in SOUNDS]
         val = str(v.get("value", "")) + str(v.get("title", ""))
         if "€" in val or sc.get("emotion") == "euro": ev.append((s + 0.35, "cash"))
         if typ == "number" and "count" in v and k > 0:

@@ -1,0 +1,106 @@
+"""Illustrated scenes ("toons"): full-screen animated drawings made by us, used instead of a photo (ported from BCN in 30, 26 Dec 2026).
+In story.json:  "toon": {"set": "ubahn", ...options}  next to any `visual`.
+Each set is a function set(p, lt, dur, v, t, first): p = Pen (toonkit.py), lt = seconds into the scene, v = the options (v["_beat"] = the hook beat, if any).
+Sets live in berlintoons.py; add new ones to its SETS. Layout: text at y 380-900, characters' feet near y 1400, subtitles at y 1495, nothing important below 1580.
+Try one:  python -m ber30.cartoon '{"set": "ubahn"}' out.jpg [seconds]"""
+import functools, json, math, random, sys
+import cv2
+import numpy as np
+import skia
+from PIL import Image
+from .common import W, H, clamp, ease_out, ease_back, prog
+from .toonkit import *
+
+SR = random.Random
+def _img(pil):
+    a = np.asarray(pil.convert("RGBA")); return skia.Image.fromarray(a.copy(), colorType=skia.kRGBA_8888_ColorType, copy=True)
+def _seed(k): return SR(k * 101 + 7)
+
+def confetti(p, t, n=46):
+    for k in range(n):
+        r = _seed(k); x = r.random() * W + 26 * math.sin(t * 2 + k); y = (r.random() * 1500 + t * (150 + 130 * r.random())) % 1500; q = math.cos(t * 6 + k)
+        p.poly([(x + a * 12, y + b * 9 * q) for a, b in ((-1, -1), (1, -.6), (1, 1), (-1, .6))], [RED, YEL, (80, 200, 230), (120, 220, 130), (240, 120, 200)][k % 5], None)
+
+def _cloud(p, x, y, s=1.0, a=.95):
+    for c, dy in (((214, 230, 246), 10), (WHITE, 0)):
+        for dx, r in ((-70, 34), (-24, 52), (34, 44), (78, 28)): p.ell(x + dx * s, y + dy * s - r * .3 * s, r * s, None, c, None, a=a)
+        p.rr(x - 100 * s, y + (dy - 12) * s, x + 104 * s, y + (dy + 22) * s, 17 * s, c, None, a=a)
+def club(p, lt, dur, v, t, first):
+    """Club: DJ, lasers, mirror ball, a crowd that jumps to the beat. name: neon sign · confetti: bool · people: 0-14"""
+    beat = abs(math.sin(t * 6.6)); N = [(255, 60, 160), (70, 200, 255), (150, 90, 255), (90, 255, 170)]
+    p.rr(0, 0, W, H, 0, grad(0, 1300, (18, 10, 44), (64, 22, 96)), None)
+    for k in range(8):
+        a = math.radians(90 + 52 * math.sin(t * (0.9 + .13 * k) + k * 1.3)); x0 = 100 + k * 126; L = 1500; q = p.paint(skia.GradientShader.MakeRadial((x0, 90), L, [rgba(N[k % 4], .75), rgba(N[k % 4], 0)]), .55, mode="Screen")
+        p.c.drawPath(poly([(x0, 90), (x0 + L * math.cos(a - .05), 90 + L * math.sin(a - .05)), (x0 + L * math.cos(a + .05), 90 + L * math.sin(a + .05))]), q)
+    p.line([(540, 0), (540, 330)], INK, 8); p.ell(540, 410, 92, None, (176, 190, 222), INK, 8); c = p.c; c.save(); c.clipPath(skia.Path().addCircle(540, 410, 88), True)
+    for j in range(9):
+        for i in range(-6, 7): r = _seed(j * 20 + i + int(t * 6)); p.rr(540 + (i + (t * 1.4) % 1) * 24 - 11, 322 + j * 21, 540 + (i + (t * 1.4) % 1) * 24 + 11, 341 + j * 21, 2, mix((120, 130, 180), WHITE, r.random()), None)
+    c.restore(); p.ell(540, 410, 92, None, None, INK, 8)
+    for sx in (90, 990):
+        p.rr(sx - 84, 700, sx + 84, 1150, 12, (40, 32, 62), INK, 8)
+        for y, r in ((800, 58), (980, 68)): p.ell(sx, y, r + 6 * beat, None, (86, 76, 120), INK, 7); p.ell(sx, y, (r + 6 * beat) * .4, None, INK, None)
+    if v.get("name"): p.text(540, 640, v["name"], 100, WHITE, out=N[0], ow=14, max_w=700); p.glow(540, 640, 420, N[0], .35 + .3 * beat)
+    person(p, 540, 1130 - 14 * beat, .95, seed=v.get("dj", 4), t=t, legs=False, arms=(-30, 60 + 24 * beat), face="open", eyes_="happy")
+    p.rr(270, 950, 810, 1130, 18, (52, 40, 84), INK, 8); p.rr(288, 968, 792, 1112, 10, None, N[int(t * 2) % 4], 6)
+    for x in (390, 690): p.ell(x, 942, 86, 20, (30, 26, 44), INK, 6); p.ell(x, 942, 26, 7, YEL, None)
+    for k in range(9): h = 20 + 64 * abs(math.sin(t * (7 + k * .7) + k)); p.rr(384 + k * 36, 1098 - h, 408 + k * 36, 1098, 4, N[k % 4], None)
+    p.rr(-20, 1230, W + 20, H, 0, grad(1230, H, (96, 40, 130), (22, 12, 48)), None)
+    for k in range(v.get("people", 9)):
+        row = k % 2; x = 60 + k * 122 + 14 * math.sin(k * 5); j = abs(math.sin(t * 6.6 + (k % 3) * .5)) * 46; up = 70 if (k + int(t * 1.6)) % 3 else 20
+        person(p, x, 1400 + row * 60 - j, .78, seed=k + v.get("seed", 0), t=t, arms=(up, 75 if k % 2 else up), face="open", eyes_="happy" if k % 3 else "open", talk=beat)
+    p.rr(0, 0, W, H, 0, N[int(t * 2.1) % 4], None, a=.05 + .07 * beat)
+    if v.get("confetti"): confetti(p, t)
+
+
+def photo(path, w, h, focus=.5, box=None): return _photo(path, int(w), int(h), focus, tuple(box) if box else None)
+@functools.lru_cache(8)
+def _photo(path, w, h, focus, box):
+    """A real photo cropped to w x h as a skia image. box: x0, y0, x1, y1 fractions to crop first."""
+    im = Image.open(path).convert("RGB")
+    if box: im = im.crop((int(box[0] * im.width), int(box[1] * im.height), int(box[2] * im.width), int(box[3] * im.height)))
+    k = max(w / im.width, h / im.height); im = im.resize((math.ceil(im.width * k), math.ceil(im.height * k)), Image.LANCZOS); x = int((im.width - w) * focus); y = (im.height - h) // 2; return _img(im.crop((x, y, x + w, y + h)))
+
+
+SETS = {"club": club}
+def _load():
+    from . import berlintoons
+    for k, f in berlintoons.SETS.items(): SETS.setdefault(k, f)
+
+# ------------------------------------------------------------------ engine
+def spec(sc):
+    """The toon of a scene, if any."""
+    return sc.get("toon")
+def check(v):
+    _load()
+    if v.get("set") not in SETS: raise SystemExit(f"ERROR: unknown toon set '{v.get('set')}'. Choose from: {', '.join(SETS)}")
+def shows_photo(v, lt):
+    """Is the scene's real photo on screen inside the drawing at this moment? (then its credit must be too)"""
+    return bool(v.get("_photo")) and lt >= v.get("photo_at", 0) and lt < v.get("photo_until", 1e9)
+_surf = {}
+def frame(v, lt, dur, first=False, t=None):
+    """One full-screen frame (PIL RGB). v["shade"] 0..1: darkens the area behind the text."""
+    check(v)
+    if "s" not in _surf: _surf["s"] = skia.Surface(W, H)
+    s = _surf["s"]; c = s.getCanvas(); c.resetMatrix(); c.clear(0xff101020); p = Pen(c); SETS[v["set"]](p, lt, dur, v, lt if t is None else t, first)
+    k = v.get("shade", .35)
+    if k: p.rr(0, 0, W, 960, 0, grad(0, 960, (12, 10, 32, 255), (12, 10, 32, 190), (12, 10, 32, 0)), None, a=k)
+    p.rr(0, 1380, W, H, 0, grad(1380, H, (12, 10, 32, 0), (12, 10, 32, 210)), None, a=.8)
+    return Image.fromarray(finish(s.toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3], int(lt * 30)))
+@functools.lru_cache(1)
+def _finish_maps():
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.hypot((xx - W / 2) / (W * .78), (yy - H * .47) / (H * .62)); vig = np.clip(1.03 - .34 * np.clip(d - .45, 0, 1) ** 1.6, 0, 1)
+    g = [cv2.GaussianBlur(np.random.default_rng(k).normal(0, 5, (H, W)).astype(np.float32), (0, 0), .8) for k in range(4)]
+    return cv2.merge([(vig * 255).astype(np.uint8)] * 3), [cv2.merge([np.clip(128 + q, 0, 255).astype(np.uint8)] * 3) for q in g]
+def finish(a, n):
+    """Film look: highlights bloom, corners fall off, light grain."""
+    vig, grain = _finish_maps(); a = np.ascontiguousarray(a); lo = cv2.resize(a, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hi = cv2.GaussianBlur(cv2.subtract(lo, (168, 168, 168, 0)), (0, 0), 9)
+    a = cv2.addWeighted(a, 1, cv2.resize(hi, (W, H)), .75, 0); a = cv2.multiply(a, vig, scale=1 / 255); g = cv2.cvtColor(cv2.cvtColor(a, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB); a = cv2.addWeighted(a, 1.16, g, -.16, 2); return cv2.addWeighted(a, 1, grain[(n // 2) % 4], 1, -128)
+
+def events(v, dur, first=False):
+    """Sound effects of the set: (seconds, name)."""
+    from . import berlintoons
+    f = berlintoons.EVENTS.get(v["set"]); return f(v, dur, first) if f else []
+
+if __name__ == "__main__":
+    _v = json.loads(sys.argv[1]); from ber30 import cartoon as _c; _ts = [float(x) for x in sys.argv[3:]] or [2.0]
+    _f = [_c.frame(_v, x, 5.0, _v.get("first", False)) for x in _ts]; _g = Image.new("RGB", (W * len(_f), H)); [_g.paste(im, (W * k, 0)) for k, im in enumerate(_f)]; _g.resize((_g.width // 2, H // 2)).save(sys.argv[2], quality=90)
