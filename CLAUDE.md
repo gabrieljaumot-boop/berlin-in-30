@@ -315,6 +315,20 @@ Templates: `hook`, `number`, `headline`, `question`, `bars`, `icon_text`, `list`
 `guess`, `versus`, `cta`. Icons: poop bike bolt house euro train calendar alert music sun drop plane ticket people arrow_up arrow_down flag_cl (no poop icon, ever).
 `hook` and `cta` also take `"flags": [[x, y, size, rot], ...]` for extra waving flags (`flag_icon`, default `flag_cl`).
 
+## The big Berlin map (`citymap`, 26 Dec 2026)
+Full-screen illustrated 3D map like Barcelona's: 440,000 real buildings with height, streets, trees, Spree, lakes, U-Bahn, S-Bahn, 93 Ortsteile, 12 drawn landmarks, flying camera, north up.
+Engine `ber30/bigmap.py`, landmarks `ber30/landmarks.py` (drawn from photos), data `ber30/geo/berlin_city.npz`. Example with every option: `stories/2027-01-05-map-demo`. **Sample sent to Gabriel 26 Dec: use it in published reels once he approves (then delete this line).** No photo needed in that scene.
+- One place: `"visual": {"type": "citymap", "kicker": "WHERE?", "pins": [{"place": "berghain", "label": "Berghain", "sub": "Friedrichshain", "icon": "music", "color": "purple"}]}` flies from the whole city down to it.
+- `place`: a spot in `PLACES`, any U/S-Bahn station or an Ortsteil; else `lat`/`lon`. `python -m ber30.geodata find "Name"` gives coordinates, but CHECK THE ADDRESS it prints (it lists a false "Berghain" in Mitte) and the street name on the map.
+- Several pins: one view with prices in `sub`; `"view": "tour"` flies from one to the next (~2.5 s each); `"numbers": true`; `"route": "walk"` follows real streets (never quote its distance).
+- `"areas": [{"name": "Neukölln", "label": "Neukölln", "sub": "€900"}]` lights up Ortsteile (`"bezirk Neukölln"` = the whole district).
+- `"lines": ["Ring", {"name": "U8", "closed": ["Moritzplatz"]}]`: U1-U9, S1-S9, S25, S41 / Ring, S46, S47, S75, S8, S9, station by station. It draws the usual stops, not live service: check closures at BVG / S-Bahn.
+- Options: `"theme": "night"` (clubs), `"from"`: `city` | `near` | `none` | a place, `"width"` metres seen (1100), `"view": "city"`, `"landmarks": false`, `"fly"` seconds, pin `"at"`.
+- Behind any template (hook, number, cta...): scene `"map": {...same options...}`. On a hook the place lands below the title (`"fy"`); keep Bärli off the label with `"bear_x": 190`. `"after_beat": true` = hook photo first, the map from the beat on.
+- The older `map` template stays only for `highlight` (a stretch of a line with a moving train). Quick look: `python -m ber30.bigmap '{"pins": [...]}' out.jpg`.
+- The "© OpenStreetMap · Overture Maps" credit on screen and in the caption is automatic and must stay (ODbL).
+- Refresh the data once a year: `pip install pyarrow shapely requests && python -m ber30.geodata` (2 min).
+
 ## Maps (Skip's rule: always the detailed version)
 Whenever a reel has a map, use the detailed `map` template (`ber30/citymap.py`, v2), never a plain schematic. It draws: districts, water, parks,
 the **real S-Bahn + U-Bahn network** (U lines in their line colours with U-badges, S-Bahn green, Ringbahn emphasised; `ber30/geo/transit.json`,

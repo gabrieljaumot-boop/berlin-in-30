@@ -410,7 +410,8 @@ class Renderer:
         self.bg.accent = brand.topic(story)[0]; self.bg.floor_scenes = self.floor_scenes
         # ---- hook v4 ("hook_style": "full", Dec 2026 analytics pass): real footage full-bleed on the hook, no pavement /
         # sunburst over it, Bärli small in the corner, and a BEAT (cut + flash + punch-in + second text) when the 2nd sentence starts.
-        s0 = story["scenes"][0]; self.hook_full = story.get("hook_style") == "full" and bool(s0.get("photo_path") or s0.get("video_path") or cartoon.spec(s0))
+        s0 = story["scenes"][0]; self.hook_full = story.get("hook_style") == "full" and bool(s0.get("photo_path") or s0.get("video_path") or cartoon.spec(s0) or map_spec(s0))
+        if s0.get("map"): s0["map"].setdefault("fy", 1010)          # hook title on top: the place lands below it
         if self.hook_full:
             self.bg.snap = story.get("snap", not s0.get("video_path"))
             self.floor_scenes.discard(0); self.bg.dims[0] = story.get("hook_dim", 0.06)
