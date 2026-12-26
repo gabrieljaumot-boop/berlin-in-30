@@ -72,8 +72,9 @@
     ]
    },
    "pose": "surprised",
-   "emotion": "shock",
-   "move": "peek",
+   "emotion": "star",
+   "move": "hop",
+   "photo": "File:Chinese New Year celebrations in Melbourne's Chinatown (tall).jpg",
    "jump": true,
    "focus": 0.5,
    "toon": {
@@ -81,7 +82,7 @@
     "photo_full": true,
     "photo_at": -1,
     "photo_until": "@beat",
-    "foc": "@secret",
+    "foc": "@built",
     "secret": "@secret"
    },
    "bear_x": 112,
@@ -104,7 +105,10 @@
    },
    "pose": "celebrate",
    "emotion": "party",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:Dragon dance at China 1 (tall).jpg",
+   "photo_b": "File:Club Tigerheat Near the Dance Floor.jpg",
+   "focus_b": 0.3
   },
   {
    "say": "The dragon follows the drums, to chase the old spirits away.",
@@ -134,7 +138,12 @@
    },
    "pose": "point_up",
    "emotion": "smug",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Berlin-eiswerder 1 denis-apel.jpg",
+   "focus": 0.5,
+   "photo_b": "File:Bln-Spandau Feuerwerkslaboratorium Eiswerder.JPG",
+   "focus_b": 0.62,
+   "full": true
   },
   {
    "say": "Early entry ticket? Then arrive between five and eight pm.",
@@ -147,7 +156,11 @@
    },
    "pose": "worried",
    "emotion": "worried",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:DJ turntable in close-up (Unsplash).jpg",
+   "focus": 0.7,
+   "lift": 0.42,
+   "full": true
   },
   {
    "say": "Tired? Go home, sleep, and come back. Re-entry is free.",
@@ -159,7 +172,10 @@
    },
    "pose": "celebrate",
    "emotion": "sleepy",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:19861027a Eiswerder.jpg",
+   "focus": 0.7,
+   "full": true
   },
   {
    "say": "Would you start the year with a dragon? Follow for Berlin club secrets!",
@@ -173,7 +189,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Chinese New Year celebrations in Melbourne's Chinatown (tall).jpg"
   }
  ]
 }

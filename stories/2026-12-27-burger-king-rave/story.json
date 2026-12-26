@@ -102,7 +102,11 @@
    "pose": "celebrate",
    "emotion": "party",
    "move": "bounce",
-   "photo": "File:Berlin Alt-Treptow Zenner Garten.JPG"
+   "photo": "File:Ricardo Villalobos on the decks (tall).jpg",
+   "focus": 0.5,
+   "lift": 0.3,
+   "full": true,
+   "photo_b": "File:Berlin - S-Bahnhof Treptower Park (7612211622).jpg"
   },
   {
    "say": "So you can sleep first, and still start the year dancing.",
@@ -137,7 +141,11 @@
    },
    "pose": "point_up",
    "emotion": "smug",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:Berlin Alt-Treptow Zenner Garten.JPG",
+   "photo_b": "File:Frankfurter Tor (Karl-Marx-Allee, Berlin) (6074753128).jpg",
+   "focus_b": 0.66,
+   "full": true
   },
   {
    "say": "The burgers left in twenty nineteen. Two years later, Zenner came back with DJs.",
@@ -157,7 +165,9 @@
    "pose": "explain",
    "emotion": "yum",
    "move": "hop",
-   "photo": "File:Bacon cheeseburger made in Germany (26605290237).jpg"
+   "photo": "File:Bacon cheeseburger made in Germany (26605290237).jpg",
+   "photo_b": "File:Pan-Pot Party 30.jpg",
+   "focus_b": 0.25
   },
   {
    "say": "Careful: you must be twenty-one to get in.",
@@ -170,7 +180,11 @@
    },
    "pose": "worried",
    "emotion": "worried",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:Cookies Nightclub Berlin Dancing.jpg",
+   "focus": 0.7,
+   "lift": 0.42,
+   "full": true
   },
   {
    "say": "Burgers or bass? Follow for Berlin club secrets!",
