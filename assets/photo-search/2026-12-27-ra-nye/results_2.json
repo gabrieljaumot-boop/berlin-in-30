@@ -1,0 +1,53 @@
+{
+ "query": "Haus Zenner Treptow",
+ "results": [
+  {
+   "title": "File:Alt-Treptow - Haus Zenner - geo.hlipp.de - 28366.jpg",
+   "author": "Colin Smith on geo.hlipp.de",
+   "license": "CC BY-SA 2.0",
+   "ok": true,
+   "w": 640,
+   "h": 480,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Alt-Treptow_-_Haus_Zenner_-_geo.hlipp.de_-_28366.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Alt-Treptow_-_Haus_Zenner_-_geo.hlipp.de_-_28366.jpg",
+   "date": "Taken on 2",
+   "index": 1
+  },
+  {
+   "title": "File:Haus Zenner Puschkinallee.jpg",
+   "author": "Clemensfranz",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 3600,
+   "h": 1552,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Haus_Zenner_Puschkinallee.jpg/960px-Haus_Zenner_Puschkinallee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Haus_Zenner_Puschkinallee.jpg",
+   "date": "2012-02-26",
+   "index": 2
+  },
+  {
+   "title": "File:Haus Zenner Insel der Jugend.jpg",
+   "author": "Clemensfranz",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 5000,
+   "h": 1470,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Haus_Zenner_Insel_der_Jugend.jpg/960px-Haus_Zenner_Insel_der_Jugend.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Haus_Zenner_Insel_der_Jugend.jpg",
+   "date": "2012-02-26",
+   "index": 3
+  },
+  {
+   "title": "File:Die Insel der Jugend in der Dämmerung - Flickr - abbilder.jpg",
+   "author": "abbilder",
+   "license": "CC BY 4.0",
+   "ok": true,
+   "w": 6240,
+   "h": 4160,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Die_Insel_der_Jugend_in_der_D%C3%A4mmerung_-_Flickr_-_abbilder.jpg/960px-Die_Insel_der_Jugend_in_der_D%C3%A4mmerung_-_Flickr_-_abbilder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Die_Insel_der_Jugend_in_der_D%C3%A4mmerung_-_Flickr_-_abbilder.jpg",
+   "date": "Taken on 4",
+   "index": 4
+  }
+ ]
+}
