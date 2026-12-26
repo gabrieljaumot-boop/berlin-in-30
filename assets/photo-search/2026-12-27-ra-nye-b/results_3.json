@@ -1,4 +1,53 @@
 {
  "query": "Karl-Marx-Allee Frankfurter Tor night",
- "results": []
+ "results": [
+  {
+   "title": "File:Frankfurter Tor night.jpg",
+   "author": "Tobi85",
+   "license": "Public domain",
+   "ok": true,
+   "w": 1024,
+   "h": 768,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Frankfurter_Tor_night.jpg/960px-Frankfurter_Tor_night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Frankfurter_Tor_night.jpg",
+   "date": "7 December",
+   "index": 1
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-60191-0001, Berlin, Frankfurter Tor, Möbelgeschäft, Nacht.jpg",
+   "author": "Weiß",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 600,
+   "h": 800,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Bundesarchiv_Bild_183-60191-0001%2C_Berlin%2C_Frankfurter_Tor%2C_M%C3%B6belgesch%C3%A4ft%2C_Nacht.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-60191-0001,_Berlin,_Frankfurter_Tor,_M%C3%B6belgesch%C3%A4ft,_Nacht.jpg",
+   "date": "21 Novembe",
+   "index": 2
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-60191-0002, Berlin, Frankfurter Tor, Möbelgeschäft, Nacht.jpg",
+   "author": "Weiß",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 800,
+   "h": 586,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Bundesarchiv_Bild_183-60191-0002%2C_Berlin%2C_Frankfurter_Tor%2C_M%C3%B6belgesch%C3%A4ft%2C_Nacht.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-60191-0002,_Berlin,_Frankfurter_Tor,_M%C3%B6belgesch%C3%A4ft,_Nacht.jpg",
+   "date": "21 Novembe",
+   "index": 3
+  },
+  {
+   "title": "File:Der Himmel Am Tor (134908599).jpeg",
+   "author": "André Beier",
+   "license": "CC BY 3.0",
+   "ok": true,
+   "w": 1920,
+   "h": 1080,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Der_Himmel_Am_Tor_%28134908599%29.jpeg/960px-Der_Himmel_Am_Tor_%28134908599%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Der_Himmel_Am_Tor_(134908599).jpeg",
+   "date": "15 August ",
+   "index": 4
+  }
+ ]
 }
