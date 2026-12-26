@@ -551,7 +551,7 @@ class Renderer:
                 x_ = rh.get("x", 400) - (W * 0.9) * (1 - ease_back(p_)) - 260 * ease_out(out_)
                 paste(img, lay_, x_, rh.get("y", 1325), alpha=1 - out_, rot=rh.get("rot", -7))
         if i == len(self.starts) - 1 and vis["type"] == "cta":
-            brand.end_stamp(img, lt, vis.get("follow_at", max(1.6, (e - s) - 1.8)), self.tcol, self.story.get("topic") in ("money", "plans"))
+            brand.end_stamp(img, lt, vis.get("follow_at", max(1.6, (e - s) - 1.8)), self.tcol, self.story.get("topic") in ("money", "plans") and not cartoon.spec(sc))
         if getattr(self, "_still", False): return img.convert("RGB")
         if tz_on:
             brand.teaser(img, tz["text"].upper(), W / 2, 362, brand.hot_colour(self.story), t, ease_back(prog(t, self.starts[tz.get("from", 1)], 0.35)))

@@ -144,14 +144,14 @@ def ubahn_side(cars=2):
     return layer(cars * 1200, 432, d)
 @functools.lru_cache(2)
 def sbahn_side(cars=2):
-    """Side of the S-Bahn series 481: crimson body, ochre band around the windows, dark window glass, grey roof. 1200 px per car."""
+    """Side of the new S-Bahn (class 483, drawn from a photo): ochre body, bright red skirt, black doors, dark glass and a black front. 1200 px per car."""
     def d(p):
         for q in range(cars):
             x = q * 1200 + 8; nose = q == cars - 1; X1 = x + 1184
-            B = soft([(x, 28), (X1 - (66 if nose else 0), 28), (X1 - (16 if nose else 0), 120), (X1, 250), (X1, 398), (x, 398)], 18); p.path(B, grad(28, 398, light(SR_, .10), SR_, dark(SR_, .25)), None)
+            B = soft([(x, 28), (X1 - (66 if nose else 0), 28), (X1 - (16 if nose else 0), 120), (X1, 250), (X1, 398), (x, 398)], 18); R4 = (214, 24, 40); K4 = (44, 44, 54); p.path(B, grad(28, 398, light(SO, .35), SO, dark(SO, .12)), None)
             with inside(p, B):
-                p.rr(x - 5, 84, X1 + 5, 236, 0, grad(84, 236, light(SO, .25), SO), None); p.rr(x - 5, 24, X1 + 5, 48, 0, (146, 142, 150), None); p.rr(x - 5, 372, X1 + 5, 400, 0, (62, 56, 66), None)
-                if nose: p.poly([(X1 - 104, 24), (X1 + 10, 24), (X1 + 10, 260), (X1 - 84, 260)], grad(24, 260, light(SO, .3), SO), None)
+                p.rr(x - 5, 268, X1 + 5, 380, 0, grad(268, 380, light(R4, .12), dark(R4, .12)), None); p.rr(x - 5, 24, X1 + 5, 42, 0, (176, 170, 160), None); p.rr(x - 5, 372, X1 + 5, 400, 0, (62, 56, 66), None)
+                if nose: p.poly([(X1 - 40, 60), (X1 + 10, 60), (X1 + 10, 300), (X1 - 26, 300)], K4, None)
             def win(a, b, k):
                 g = soft([(a, 98), (b, 98), (b, 214), (a, 214)], 12); p.path(g, grad(98, 214, (70, 84, 104), (150, 170, 184)), None)
                 with inside(p, g):
@@ -159,11 +159,11 @@ def sbahn_side(cars=2):
                     p.poly([(a + 8, 220), (a + 46, 92), (a + 70, 92), (a + 32, 220)], WHITE, None, a=.25)
                 p.path(g, None, (34, 26, 36), 5)
             for k in range(3):
-                a = x + 130 + k * 350; p.rr(a, 62, a + 140, 370, 8, grad(62, 370, light(SR_, .22), SR_), dark(SR_, .5), 5); p.line([(a + 70, 64), (a + 70, 368)], dark(SR_, .6), 5); win(a + 12, a + 60, None); win(a + 80, a + 128, None)
+                a = x + 130 + k * 350; p.rr(a, 62, a + 140, 370, 8, grad(62, 370, light(K4, .16), K4), dark(K4, .5), 5); p.line([(a + 70, 64), (a + 70, 368)], dark(K4, .6), 5); [p.ell(a + 70 + sd * 12, 262, 5, None, (110, 230, 140), None) for sd in (-1, 1)]; win(a + 12, a + 60, None); win(a + 80, a + 128, None)
                 if k < 2 : win(a + 156, a + 332, None if (nose and k == 1) else k + q * 2 + 1)
             if nose:
-                g = soft([(X1 - 62, 74), (X1 - 32, 74), (X1 - 10, 190), (X1 - 58, 196)], 10); p.path(g, grad(74, 196, (40, 46, 60), (110, 130, 150)), (20, 16, 26), 5); p.rr(X1 - 34, 262, X1 - 4, 288, 7, (255, 250, 224), (60, 20, 30), 4)
-            p.path(B, None, ol(SR_), 6); p.rr(x + 40, 398, x + 1140, 418, 0, (40, 36, 46), None)
+                g = soft([(X1 - 62, 74), (X1 - 32, 74), (X1 - 10, 190), (X1 - 58, 196)], 10); p.path(g, grad(74, 196, (40, 46, 60), (110, 130, 150)), (20, 16, 26), 5); p.rr(X1 - 30, 240, X1 - 4, 262, 7, (255, 250, 224), (60, 20, 30), 4)
+            p.path(B, None, ol(SO), 6); p.rr(x + 40, 398, x + 1140, 418, 0, (40, 36, 46), None)
             for c in (190, 300, 880, 990): p.ell(x + c, 424, 34, None, (70, 66, 78), (24, 20, 30), 6); p.ell(x + c, 424, 11, None, (160, 160, 172), None)
     return layer(cars * 1200, 464, d)
 
@@ -217,7 +217,7 @@ def ubahn(p, lt, dur, v, t, first):
         shadow(p, 560, 1424, 170, 20); dog(p, 560, 1424 - 16 * beat, 1.04, t, "happy", shades=ease_back(prog(lt, .35, .4)), wag=2.0, talk=beat, tilt=8 * math.sin(t * 6.4))
         q = ease_back(prog(lt, v.get("at", 1.6), .4))
         if q > 0:
-            with p.at(815, 1010 + 8 * math.sin(t * 3), q * 1.0, rot=8 + 3 * math.sin(t * 2.4)): p.rr(-150, -92, 156, 100, 20, (0, 0, 0), None, a=.4, blur=12); p.rr(-150, -94, 150, 94, 20, grad(-94, 94, light(UY, .25), UY), WHITE, 9); p.text(0, -52, "MONTHLY PASS", 38, INK, max_w=260); p.line([(-124, -22), (124, -22)], INK, 4, .5); p.text(-28, 32, "+ 1 DOG", 62, INK, max_w=170); p.ell(92, 44, 21, 17, INK, None); [p.ell(92 + z, 20 + abs(z) * .3, 8, 10, INK, None) for z in (-23, -8, 8, 23)]
+            with p.at(815, 880 + 8 * math.sin(t * 3), q * 1.0, rot=8 + 3 * math.sin(t * 2.4)): p.rr(-150, -92, 156, 100, 20, (0, 0, 0), None, a=.4, blur=12); p.rr(-150, -94, 150, 94, 20, grad(-94, 94, light(UY, .25), UY), WHITE, 9); p.text(0, -52, "MONTHLY PASS", 38, INK, max_w=260); p.line([(-124, -22), (124, -22)], INK, 4, .5); p.text(-28, 32, "+ 1 DOG", 62, INK, max_w=170); p.ell(92, 44, 21, 17, INK, None); [p.ell(92 + z, 20 + abs(z) * .3, 8, 10, INK, None) for z in (-23, -8, 8, 23)]
         confetti(p, t, 56); _pole(p, 40)
         return
     b = 0.0 if fin else ease_out(prog(lt, bt, .18)); ptk = ease_back(prog(lt, .35, .35)) if fin else 0
@@ -227,11 +227,11 @@ def ubahn(p, lt, dur, v, t, first):
     # inspector leans in from the right in scene part one
     ins = 1 - ease_out(prog(lt, bt, .3)) if not fin else 1
     if ins > 0:
-        def dev(q, x, y): q.rr(x - 30, y - 92, x + 34, y + 22, 10, (52, 50, 66), (16, 14, 24), 5); q.rr(x - 20, y - 80, x + 24, y - 34, 5, (255, 90, 90) if math.sin(t * 14) > -.3 and not fin else (110, 240, 150), None); q.glow(x, y - 56, 70, (255, 90, 90) if not fin else (110, 240, 150), .5); [q.ell(x - 10 + 12 * k, y - 14, 4, None, (200, 200, 214), None) for k in range(3)]
+        def dev(q, x, y): q.rr(x - 30, y - 92, x + 34, y + 22, 10, (52, 50, 66), (16, 14, 24), 5); q.rr(x - 20, y - 80, x + 24, y - 34, 5, ((255, 90, 90) if math.sin(t * 14) > -.3 else (120, 30, 40)) if not fin else (110, 240, 150), None); q.glow(x, y - 56, 70, (255, 90, 90) if not fin else (110, 240, 150), .5); [q.ell(x - 10 + 12 * k, y - 14, 4, None, (200, 200, 214), None) for k in range(3)]
         ix = 905 + 420 * (1 - ins); shadow(p, ix, 1392, 80); person(p, ix, 1392, 1.22, seed=8, t=t, flip=True, arms=(-55, 6 + 8 * math.sin(t * 9)), hold=dev, face="smile" if fin else "open", talk=abs(math.sin(t * 10)), brow=0 if fin else -1.2, look=(.8, .4), cut="jacket", top=(58, 70, 104), hair=(60, 44, 40), style="short", glasses=False, beard=False, skin=(242, 192, 152))
     k = 1.0 if not first or lt > 0 else 1
     shadow(p, dx, 1420, 170, 20); dog(p, dx - 40 * b, 1420, 1.12 - .16 * b, t, "happy" if fin else ("shock" if lt < bt or b < 1 else "sad"), look=(.7, -.1), wag=.4 if not fin else 1.6, tilt=-5 if not fin else 6 * math.sin(t * 5), ticket=ptk > .5, talk=.5)
-    if fin: carrier(p, 715, 1432, .60, t, 1.0)
+    if fin: carrier(p, 690, 1436, .60, t, 1.0)
     if not fin and lt < bt: p.line([(dx + 120, 760 + 100), (dx + 120, 861)], WHITE, 1, .01); [p.ell(dx + sd * (120 + 10 * j) , 990 + 26 * j + (t * 130 + 40 * j) % 60, 8, 12, (150, 214, 250), ol((110, 180, 230)), 3, a=.95) for sd in (-1, 1) for j in range(2)]      # sweat
     if b > 0:
         q = ease_back(prog(lt, bt, .32)); cx = 775
@@ -282,18 +282,18 @@ def automat(p, lt, dur, v, t, first):
 def tasche(p, lt, dur, v, t, first):
     """Who counts as small: the cat in its box, a sausage dog in a tote bag, and a huge dog that squeezes into a handbag until it bursts. dachs / big: seconds when they pop up."""
     p.image(_platform("x")); im = ubahn_side(2); p.c.save(); p.c.translate(-1300 + 60 * lt, 852); p.image(im); p.c.restore(); p.rr(-20, 1282, W + 20, 1308, 0, (240, 236, 226), (90, 80, 88), 4)
-    a, b = v.get("dachs", 3.0), v.get("big", 3.9)
-    carrier(p, 400, 1410, .98, t, 1.0); tag(p, 456, 1040, "€0", (40, 170, 100), .74 * ease_back(prog(lt, v.get("tag", 1.9), .3)), 7)
+    a, b = v.get("dachs", 3.0), v.get("big")          # no "big" = only cat and sausage dog, larger
+    cx = 400 if b else 450; carrier(p, cx, 1410, .98, t, 1.0); tag(p, cx + 56, 1040, "€0", (40, 170, 100), .74 * ease_back(prog(lt, v.get("tag", 1.9), .3)), 7)
     q = ease_back(prog(lt, a, .35)); col = (122, 72, 52); o = ol(col)
     if q > 0:
-        with p.at(660, 1412, q):
+        with p.at(660 if b else 775, 1412, q * (1 if b else 1.3)):
             shadow(p, 0, 0, 110, 13)
             up = 10 * abs(math.sin(t * 5)); p.path(spline([(-48, -150), (-38, -250 - up), (0, -276 - up), (38, -250 - up), (48, -150)], True), col, o, 5)
             for sd in (-1, 1): p.path(spline([(sd * 36, -262 - up), (sd * 74, -250 - up), (sd * 82, -190 - up), (sd * 58, -176 - up), (sd * 42, -214 - up)], True), dark(col, .3), o, 5)
             p.path(spline([(-32, -200 - up), (0, -214 - up), (32, -200 - up), (24, -162 - up), (0, -152 - up), (-24, -162 - up)], True), (222, 156, 100), o, 4.5); p.ell(0, -192 - up, 13, 10, INK, None); p.ell(-4, -195 - up, 4, 3, WHITE, None); eyes(p, 0, -234 - up, 20, 11, (0, 0), 0, "open", (110, 66, 36)); mouth(p, 0, -172 - up, 12, "open", .3)
             [p.curve([(sd * 66, -140), (sd * 58, -210), (sd * 30, -226)], None, (150, 60, 90), 9) for sd in (-1, 1)]
             p.path(soft([(-88, -152), (88, -152), (74, -2), (-74, -2)], 12), grad(-152, 0, (246, 130, 150), (206, 74, 110)), ol((206, 74, 110)), 6); p.star(0, -76, 34, (255, 236, 190)); [p.ell(sd * 40, -150, 18, 13, (222, 156, 100), o, 4) for sd in (-1, 1)]
-    q = ease_back(prog(lt, b, .35))
+    q = ease_back(prog(lt, b, .35)) if b else 0
     if q > 0:
         pop = prog(lt, b + .75, .2); wob = 4 * math.sin(t * 34) * (1 - pop)
         with p.at(890 + wob, 1416, q * .92):
@@ -332,12 +332,12 @@ def maulkorb(p, lt, dur, v, t, first):
         for k in range(8): x = (k * 190 - 40 * t) % 1500 - 200; p.rr(x, 690, x + 22, 1090, 0, WHITE, None, a=.12)
         p.poly([(200, 1090), (400, 690), (500, 690), (300, 1090)], WHITE, None, a=.14)
     p.line([(540, 690), (540, 1090)], (60, 56, 70), 16); p.line([(0, 664), (W, 664)], (130, 90, 10), 20); p.line([(0, 664), (W, 664)], UY, 14)
-    shadow(p, 330, 1400, 80); person(p, 330, 1400, 1.15, seed=1, t=t, arms=(-60, -20), face="smile", look=(.6, .3), cut="stripes", hair=(128, 78, 46), hold=lambda q, x, y: q.ell(x, y, 13, None, None, (214, 60, 66), 8))
-    on = lt >= m; sn = ease_out(prog(lt, nx - .5, .35)) * (1 - ease_out(prog(lt, nx + .35, .3))); shadow(p, 640, 1424, 170, 20)
-    dog(p, 640, 1424, 1.08, t, "grumpy" if on else "happy", look=(.5 * sn, .1), muzzle=on, leash=(486, 1150) if lt > v.get("leash", 1.0) else None, wag=.4 if on else 1.4, paw=10 + 30 * sn if sn > .02 else None, tilt=-4)
-    if on and lt < m + .25: p.glow(640, 1080, 260, WHITE, .8 * (1 - (lt - m) / .25))
-    cross(p, 838, 1236, 60, ease_back(prog(lt, nx, .25)))
-    if v.get("_photo"):
+    shadow(p, 235, 1400, 80); person(p, 235, 1400, 1.15, seed=1, t=t, arms=(-60, -20), face="smile", look=(.6, .3), cut="stripes", hair=(128, 78, 46), hold=lambda q, x, y: q.ell(x, y, 13, None, None, (214, 60, 66), 8))
+    on = lt >= m; sn = ease_out(prog(lt, nx - .5, .35)) * (1 - ease_out(prog(lt, nx + .35, .3))); shadow(p, 545, 1424, 170, 20)
+    dog(p, 545, 1424, 1.08, t, "grumpy" if on else "happy", look=(.5 * sn, .1), muzzle=on, leash=(391, 1150) if lt > v.get("leash", 1.0) else None, wag=.4 if on else 1.4, paw=10 + 30 * sn if sn > .02 else None, tilt=-4)
+    if on and lt < m + .25: p.glow(545, 1080, 260, WHITE, .8 * (1 - (lt - m) / .25))
+    cross(p, 748, 1225, 64, ease_back(prog(lt, nx, .25)))
+    if v.get("_photo") and not v.get("photo_full"):
         a = v.get("photo_at", 1.9); q = ease_back(prog(lt, a, .4)); u = v.get("photo_until", 1e9); q *= 1 - ease_out(prog(lt, u - .25, .25))
         if q > 0:
             with p.at(815, 1010, q, rot=6 + 1.5 * math.sin(t * 1.6)): p.rr(-178, -190, 190, 214, 6, (0, 0, 0), None, a=.5, blur=14); p.rr(-184, -196, 184, 206, 6, (252, 248, 240), (120, 110, 110), 3); p.image(photo(v["_photo"], 344, 316, v.get("focus", .5), v.get("box")), -172, -184); p.text(0, 168, v.get("peu", "REAL PHOTO"), 34, (60, 44, 60), max_w=320)
@@ -378,7 +378,7 @@ def grenze(p, lt, dur, v, t, first):
     [p.ell(wx + q, wy + 1, 26, 17, CRM, ol(FUR), 4.5) for q in (-48, 48)]
     for q in range(6): spd > .1 and p.line([((q * 230 - t * 1600) % 1400 - 200, 1010 + q * 46), ((q * 230 - t * 1600) % 1400 - 60, 1010 + q * 46)], WHITE, 5, .4 * spd)
     # barrier
-    q = ease_back(prog(lt, at - .15, .35)); bx = 1010 + 260 * (1 - ease_out(prog(lt, at - .7, .55)))
+    q = ease_back(prog(lt, at - .15, .35)); bx = 940 + 330 * (1 - ease_out(prog(lt, at - .7, .55)))
     if lt > at - .8:
         p.rr(bx - 20, 1130, bx + 20, G + 60, 6, (220, 222, 230), (60, 58, 74), 5)
         with p.at(bx, 1168, rot=78 * (1 - q)):
@@ -393,6 +393,6 @@ def _ev_ubahn(v, d, f):
     if v.get("final"): return [(.4, "pop")]
     b = v.get("_beat", 2.2); return [(.05, "boing"), (b - .5, "riser"), (b, "thud"), (b + .7, "cash")]
 EVENTS = {"ubahn": _ev_ubahn, "automat": lambda v, d, f: [(v.get("at", 2.3), "cash"), (v.get("at", 2.3) + .75, "pop")],
-          "tasche": lambda v, d, f: [(v.get("tag", 1.9), "cash"), (v.get("dachs", 3.0), "pop"), (v.get("big", 3.9), "boing"), (v.get("big", 3.9) + .8, "thud")],
-          "maulkorb": lambda v, d, f: [(v.get("at", 1.4), "clack"), (v.get("nix", 3.9), "thud")] + ([(v.get("photo_at", 1.9), "whoosh")] if v.get("_photo") else []),
+          "tasche": lambda v, d, f: [(v.get("tag", 1.9), "cash"), (v.get("dachs", 3.0), "pop"), *([(v["big"], "boing"), (v["big"] + .8, "thud")] if v.get("big") else [])],
+          "maulkorb": lambda v, d, f: [(v.get("at", 1.4), "clack"), (v.get("nix", 3.9), "thud")] + ([(v.get("photo_at", 1.9), "whoosh")] if v.get("_photo") and not v.get("photo_full") else []),
           "grenze": lambda v, d, f: [(v.get("at", d - 1.5), "thud"), (v.get("at", d - 1.5) + .2, "boing")]}

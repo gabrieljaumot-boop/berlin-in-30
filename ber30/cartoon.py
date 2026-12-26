@@ -7,7 +7,7 @@ import functools, json, math, random, sys
 import cv2
 import numpy as np
 import skia
-from PIL import Image
+from PIL import Image, ImageFilter, ImageOps
 from .common import W, H, clamp, ease_out, ease_back, prog
 from .toonkit import *
 
@@ -67,6 +67,15 @@ def _load():
     for k, f in berlintoons.SETS.items(): SETS.setdefault(k, f)
 
 # ------------------------------------------------------------------ engine
+@functools.lru_cache(8)
+def _photo_full(path, focus, box, dy, lift=0):
+    """A real photo as a full-screen shot, moved down by dy px so its subject sits below the headline (the gap on top is its own soft mirror image). lift: 0..1 brightens a dark photo."""
+    im = Image.fromarray(_photo(path, W, H, focus, box).toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3])
+    if lift: im = im.point([round(255 * (k / 255) ** (1 - .6 * lift)) for k in range(256)] * 3)
+    if dy > 0:
+        out = Image.new("RGB", (W, H)); out.paste(im, (0, dy)); top = ImageOps.flip(im.crop((0, 0, W, dy + 60))).filter(ImageFilter.GaussianBlur(26))
+        out.paste(top, (0, 0), Image.fromarray(np.repeat(np.clip((dy + 60 - np.arange(dy + 60)) * 255 / 60, 0, 255).astype(np.uint8)[:, None], W, 1))); im = out
+    return _img(im)
 def spec(sc):
     """The toon of a scene, if any."""
     return sc.get("toon")
@@ -82,6 +91,9 @@ def frame(v, lt, dur, first=False, t=None):
     check(v)
     if "s" not in _surf: _surf["s"] = skia.Surface(W, H)
     s = _surf["s"]; c = s.getCanvas(); c.resetMatrix(); c.clear(0xff101020); p = Pen(c); SETS[v["set"]](p, lt, dur, v, lt if t is None else t, first)
+    if v.get("_photo") and v.get("photo_full"):       # the real place, full screen, for a moment (photo_at .. photo_until)
+        q = prog(lt, v.get("photo_at", 0), .16) * (1 - prog(lt, v.get("photo_until", 1e9) - .16, .16))
+        if q > 0: p.image(_photo_full(v["_photo"], v.get("focus", .5), tuple(v["box"]) if v.get("box") else None, v.get("photo_dy", 0), v.get("photo_lift", 0)), a=q)
     k = v.get("shade", .35)
     if k: p.rr(0, 0, W, 960, 0, grad(0, 960, (12, 10, 32, 255), (12, 10, 32, 190), (12, 10, 32, 0)), None, a=k)
     p.rr(0, 1380, W, H, 0, grad(1380, H, (12, 10, 32, 0), (12, 10, 32, 210)), None, a=.8)

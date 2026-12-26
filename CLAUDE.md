@@ -356,6 +356,21 @@ Known gap: parks and lakes in `geo/berlin.json` are coarse (Wannsee/Müggelsee a
   photo card and the header credit reads "Video: ...". Keep `"photo"` on the scene too (fallback + map/card scenes). Best on the hook
   (motion stops the scroll) and 1–2 more scenes; check the clip shows what the scene says.
 
+## Illustrated scenes (`toon`, 26 Dec 2026, ported from BCN in 30)
+Gabriel likes BCN in 30's drawn reels and wants Berlin's to look like that. Prototype: `stories/2027-01-04-dog-ticket` (check with him before making it the default).
+Animated drawings carry the story and most of the screen time, about 20% stays real photos. In illustrated reels this replaces "every scene has a real photo".
+- Scene `"toon": {"set": "...", ...}` draws the whole background (skia; `ber30/cartoon.py` engine, `ber30/berlintoons.py` Berlin cast + sets, `ber30/toonkit.py` shared kit,
+  copied unchanged from bcn30). Sets: `ubahn` (mode control / party, `final`) · `automat` · `tasche` · `maulkorb` · `grenze` · `club`. Reusable parts: `dog`, `carrier`,
+  `ubahn_side`, `ubahn_front`, `sbahn_side`, `machine`, `_platform`, `_altbau`, `person` (toonkit).
+- Real photo inside a drawn scene: scene `"photo"` + toon `"photo_full": true, "photo_at", "photo_until"` (seconds), `"photo_dy"` (moves it down, clear of the headline),
+  `"photo_lift"` (brightens), `"focus"`. The credit shows only while the photo does.
+- **City things are drawn from a real photo, never from memory** (Gabriel rejected a metro that looked like a commuter train): open the photo first. U-Bahn: yellow, wide double doors.
+  S-Bahn 483: ochre body, red skirt, black doors and front. No BVG / S-Bahn logo.
+- Every event in the drawing (`at`, `tag`, `nix`...) lands on its spoken word: get the pauses with ffmpeg `silencedetect` on `voice/*.flac` (the clip's leading silence is trimmed).
+- Layout: headline y 380-900, feet at y ~1400, captions at y ~1495, nothing important right of x 960 below y 900. Bärli: scene `"bear_x"`, `"bear_size"` (~185).
+- Test one set: `python -m ber30.cartoon '{"set": "ubahn"}' out.jpg 0 1.5 3`. New set = a function `(p, lt, dur, v, t, first)` in `SETS`, its sounds in `EVENTS`.
+- Wikimedia answers 429 on upload.wikimedia.org; the `thumb.wikimedia.org` address in `results_<k>.json` (change 960px to 1920px) downloads fine from cloud sessions.
+
 ## Quality over quantity (Gabriel, 8 Dec 2026 — standing priority)
 Fewer, better reels. Time goes into polish, not volume. A reel is delivered only when:
 - `python -m ber30.qa stories/<dir>/story.json` (also printed at the end of every build) says **ready: score >= 85, no BLOCKER**.
