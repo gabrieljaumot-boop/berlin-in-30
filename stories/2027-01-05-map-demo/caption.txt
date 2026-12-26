@@ -20,4 +20,7 @@ ALT TEXT (Advanced settings → Accessibility):
 Animated 3D map of Berlin: the camera flies from the whole city to the TV Tower, Viktoriapark, Berghain at night and along the Ringbahn.
 
 ---
+PINNED COMMENT (post it yourself right after publishing, then pin it):
+Bonus: the hill in Viktoriapark has a waterfall too. Which view do you pick?
+
 COVER: in 'Edit cover' pick the first frame (also saved as cover.jpg). It is already 3:4-grid safe.
