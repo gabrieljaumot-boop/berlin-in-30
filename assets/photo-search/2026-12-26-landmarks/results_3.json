@@ -1,4 +1,41 @@
 {
  "query": "Olympiastadion Berlin Osttor",
- "results": []
+ "results": [
+  {
+   "title": "File:Marathontor Olympiastadion Berlin.jpg",
+   "author": "KK nationsonline",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 3649,
+   "h": 2160,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Marathontor_Olympiastadion_Berlin.jpg/960px-Marathontor_Olympiastadion_Berlin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Marathontor_Olympiastadion_Berlin.jpg",
+   "date": "2017-09-24",
+   "index": 1
+  },
+  {
+   "title": "File:Berlin- Reichssportfeld; Durchblick von der Galerie auf Große Arena; vom Osttor - LABW - Staatsarchiv Freiburg W 134 Nr. 008395.jpeg",
+   "author": "Willy Pragher",
+   "license": "CC BY 4.0",
+   "ok": true,
+   "w": 1320,
+   "h": 945,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Berlin-_Reichssportfeld%3B_Durchblick_von_der_Galerie_auf_Gro%C3%9Fe_Arena%3B_vom_Osttor_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._008395.jpeg/960px-Berlin-_Reichssportfeld%3B_Durchblick_von_der_Galerie_auf_Gro%C3%9Fe_Arena%3B_vom_Osttor_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._008395.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin-_Reichssportfeld;_Durchblick_von_der_Galerie_auf_Gro%C3%9Fe_Arena;_vom_Osttor_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._008395.jpeg",
+   "date": "21 January",
+   "index": 2
+  },
+  {
+   "title": "File:Olympiastadion-msu-2020-3053.jpg",
+   "author": "Matthias Süßen",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 5473,
+   "h": 3706,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Olympiastadion-msu-2020-3053.jpg/960px-Olympiastadion-msu-2020-3053.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Olympiastadion-msu-2020-3053.jpg",
+   "date": "2020-05-09",
+   "index": 3
+  }
+ ]
 }
