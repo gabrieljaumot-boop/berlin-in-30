@@ -74,7 +74,7 @@
    "emotion": "star",
    "move": "hop",
    "jump": true,
-   "photo": "File:BQuell 01.jpg",
+   "photo": "File:BQuell 02.jpg",
    "focus": 0.3,
    "toon": {
     "set": "club_ext",
@@ -94,8 +94,8 @@
    "bear_size": 180
   },
   {
-   "say": "Number one is RSO. Eighty-two hours! And four and a half thousand people are interested on Resident Advisor.",
-   "show": "Number 1 is RSO. 82 hours! And 4,500 people are interested on Resident Advisor.",
+   "say": "It's RSO. Eighty-two hours! Forty-five hundred people are interested on Resident Advisor.",
+   "show": "It's RSO. 82 hours! 4,500 people are interested on Resident Advisor.",
    "visual": {
     "type": "number",
     "label": "1. RSO",
@@ -105,14 +105,14 @@
    "pose": "celebrate",
    "emotion": "shock",
    "move": "bounce",
-   "photo": "File:Bärenquell Maschinenhaus.JPG",
+   "photo": "File:Bärenquell brauerei.jpg",
    "photo_b": "File:Great Cookies Nightclub Berlin.jpg",
    "lift": 0.3,
    "full": true
   },
   {
-   "say": "Two: Power Dance Club at Kreuzwerk. New Year's Day, two pm, for thirty hours.",
-   "show": "2: Power Dance Club at Kreuzwerk. New Year's Day, 2 pm, for 30 hours.",
+   "say": "Two: Power Dance Club at Kreuzwerk. Thirty hours, from two pm on New Year's Day.",
+   "show": "2: Power Dance Club at Kreuzwerk. 30 hours, from 2 pm on New Year's Day.",
    "visual": {
     "type": "versus",
     "kicker": "2. POWER DANCE CLUB",
@@ -129,14 +129,14 @@
    "emotion": "cool",
    "move": "slide",
    "photo": "File:2010-Aqua-Butzke-Lobeckstr-Berlin-Kreuzberg-B.jpg",
-   "photo_b": "File:Tresor Nightclub Berlin DJ 11.jpg",
+   "photo_b": "File:DFC 5183 Hands-on mixing a DJ tweaks levels and cues glowing controls on a Pioneer DJ mixer under red club lights.jpg",
    "focus": 0.75,
    "focus_b": 0.6,
    "full": true
   },
   {
-   "say": "Three: GEGEN, at OST. Streetwear? No chance. Think latex and leather.",
-   "show": "3: GEGEN, at OST. Streetwear? No chance. Think latex and leather.",
+   "say": "Three: GEGEN, at OST. Streetwear? No. Think latex and leather.",
+   "show": "3: GEGEN, at OST. Streetwear? No. Think latex and leather.",
    "visual": {
     "type": "headline",
     "title": "3. GEGEN at OST"
@@ -148,7 +148,7 @@
     "set": "porta",
     "mode": "roba",
     "look": "leather",
-    "no": "@chance",
+    "no": "@No",
     "ok": "@latex",
     "c": 0
    },
@@ -168,8 +168,14 @@
    "emotion": "party",
    "move": "dance",
    "photo": "File:Berlin-eiswerder 1 denis-apel.jpg",
-   "photo_b": "File:Dragon dance at China 1 (tall).jpg",
-   "full": true
+   "toon": {
+    "set": "drac",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@with-0.1"
+   },
+   "bear_x": 112,
+   "bear_size": 170
   },
   {
    "say": "Five: Renate. Sixty hours, right next door to number three.",
@@ -215,7 +221,7 @@
    "move": "hop"
   },
   {
-   "say": "Which one are you dancing at? Follow for Berlin club secrets!",
+   "say": "Which one is yours? Follow for Berlin club secrets!",
    "visual": {
     "type": "cta",
     "line1": "ONE TO FIVE:",
@@ -226,7 +232,7 @@
    "pose": "point_down",
    "emotion": "happy",
    "move": "hop",
-   "photo": "File:BQuell 01.jpg",
+   "photo": "File:BQuell 02.jpg",
    "focus": 0.3
   }
  ]

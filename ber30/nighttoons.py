@@ -91,7 +91,7 @@ def porta(p, lt, dur, v, t, first):
     """At the club door. mode:
     "cash": a card is refused (no), cash gets in (ok) · "no": the bouncer says no (no), the money flies back (ok) · "surt": someone steps out for air, the door slams (no) · "preu": the price board flips a -> b at `flip`
     "tard": someone runs in too late (at) · "segell": stamp on the hand, price tag a / b (at, at2) · "gratis": the till shows EUR 0, a jar for donations · "ple": early birds are in, latecomers wait (at) · "adhesiu": sticker on the phone camera (at)
-    "roba": jeans and sneakers are out (no), a 1920s look is in (ok) · "edat": age sign `a`."""
+    "roba": jeans and sneakers are out (no), a 1920s look is in (ok; `look`: "leather" = black leather and a cap) · "edat": age sign `a`."""
     m = v.get("mode", "cash"); c = NEON[v.get("c", 2)]; no, ok = v.get("no", 1.2), v.get("ok", 2.2); wall = tuple(v["wall"]) if v.get("wall") else (58, 50, 84); n1, k1 = pop(lt, no), pop(lt, ok); beat = abs(math.sin(t * 6.4))
     shut = m == "surt" and lt > no; _hall(p, v.get("name"), c, (0 if shut else .9) if m == "surt" else (.0 if m == "tard" else .75), t, wall)
     if m == "cash":
@@ -135,6 +135,10 @@ def porta(p, lt, dur, v, t, first):
     elif m == "roba":
         q = lt > ok; bouncer(p, 500, 1410, t, 1.16, no=no < lt < ok, arms=(-70, 60) if no < lt < ok else (-70, -60)); x = 800; shadow(p, x, 1424, 74)
         if not q: person(p, x, 1424, 1.12, seed=1, t=t, flip=True, arms=(-60, -20), cut="tee", top=(110, 170, 230), legs_col=(70, 110, 180), face="flat" if lt > no else "smile", brow=-1 if lt > no else 0); cross(p, x, 1330, 66, n1); cross(p, x + 6, 1412, 40, pop(lt, no + .5))
+        elif v.get("look") == "leather":
+            j = 18 * beat; y = 1424 - j; person(p, x, y, 1.12, seed=1, t=t, flip=True, arms=(30, 70), cut="jacket", top=(34, 30, 44), legs_col=(24, 22, 32), shoe=(24, 22, 32), glasses=False, face="open", eyes_="happy", hold=glass)
+            p.poly([(x - 84, y - 414), (x - 66, y - 480), (x + 66, y - 480), (x + 84, y - 414)], (34, 30, 44), INK, 6); p.rr(x - 86, y - 424, x + 86, y - 398, 8, (20, 18, 28), INK, 5); p.line([(x - 70, y - 411), (x + 70, y - 411)], (214, 218, 230), 5); [p.ell(x + 36 * k, y - 446, 6, None, (214, 218, 230), INK, 3) for k in (-1, 0, 1)]
+            [p.star(x + a, 1010 + b, 18 + 6 * math.sin(t * 6 + a), YEL) for a, b in ((-130, 40), (130, 0), (-110, 240), (140, 220))]
         else: j = 18 * beat; person(p, x, 1424 - j, 1.12, seed=1, t=t, flip=True, arms=(30, 70), cut="jacket", top=(26, 24, 36), legs_col=(26, 24, 36), face="open", eyes_="happy", hold=glass); p.rr(x - 74, 1424 - j - 436, x + 74, 1424 - j - 418, 6, (30, 28, 40), INK, 4); p.rr(x - 46, 1424 - j - 520, x + 46, 1424 - j - 424, 6, (30, 28, 40), INK, 4); p.rr(x - 46, 1424 - j - 448, x + 46, 1424 - j - 432, 0, (190, 40, 60), None); [p.star(x + a, 1010 + b, 18 + 6 * math.sin(t * 6 + a), YEL) for a, b in ((-130, 40), (130, 0), (-110, 240), (140, 220))]
     elif m == "edat":
         bouncer(p, 520, 1410, t, 1.18, arms=(-70, 40), hold=lambda z, a, b: (z.rr(a - 44, b - 50, a + 40, b + 4, 8, (190, 220, 240), INK, 4), z.ell(a - 24, b - 24, 11, None, (240, 190, 150), None), z.line([(a - 4, b - 34), (a + 28, b - 34)], INK, 4), z.line([(a - 4, b - 18), (a + 20, b - 18)], INK, 4))); shadow(p, 830, 1424, 66)
