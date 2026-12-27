@@ -191,6 +191,10 @@
       "lon": 13.5056,
       "label": "1. RSO",
       "sub": "82 h",
+      "label_at": [
+       0,
+       72
+      ],
       "at": 0.1,
       "color": "red"
      },
@@ -199,14 +203,28 @@
       "lon": 13.4073,
       "label": "2. Power Dance",
       "sub": "30 h",
+      "label_at": [
+       -170,
+       -245
+      ],
       "at": 0.5,
       "color": "orange"
      },
      {
       "lat": 52.4972,
       "lon": 13.4651,
-      "label": "3 + 5",
-      "sub": "NEXT DOOR",
+      "label": "3. GEGEN",
+      "sub": "34 h",
+      "more": [
+       [
+        "5. Renate",
+        "60 h"
+       ]
+      ],
+      "label_at": [
+       20,
+       -300
+      ],
       "at": 2.0,
       "color": "purple"
      },
