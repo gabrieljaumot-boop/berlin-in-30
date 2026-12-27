@@ -80,16 +80,9 @@
    "jump": true,
    "photo": "File:New Year Berlin.jpg",
    "focus": 0.45,
-   "toon": {
-    "set": "llit",
-    "focs": "all",
-    "hora0": "23:30",
-    "hora": "23:59",
-    "wake": "@beat",
-    "day": 0,
-    "photo_full": true,
-    "photo_at": -1,
-    "photo_until": 1.2
+   "cut": {
+    "photo": "File:Berghain Berlin Dance Floor.jpg",
+    "focus": 0.55
    },
    "bear_x": 112,
    "bear_size": 175
