@@ -24,13 +24,13 @@ def ground(x, y):
     return x * CA - y * SA, -(x * SA + y * CA) * TILT
 
 THEMES = {
-    "day": dict(sea=(54, 160, 214), shallow=(96, 194, 226), foam=(226, 246, 250), water=(96, 190, 226), land=(244, 234, 214), urban=(238, 223, 200), farm=(222, 222, 160),
+    "day": dict(sea=(54, 160, 214), shallow=(96, 194, 226), foam=(226, 246, 250), water=(96, 190, 226), land=(244, 234, 214), urban=(238, 223, 200), farm=(234, 228, 190),
                 forest=(120, 178, 104), green=(160, 208, 122), sand=(250, 226, 160), plaza=(250, 243, 228), pitch=(136, 196, 128),
                 road=(255, 255, 255), case=(214, 196, 168), big=(255, 205, 92), bigcase=(222, 160, 60), path=(236, 224, 196), rail=(176, 168, 164), sbahn=(64, 150, 92), ring=(176, 74, 44), shore=(178, 222, 236),
                 roofs=[(240, 172, 130), (246, 196, 152), (250, 214, 176), (234, 162, 126), (248, 226, 200), (228, 150, 116), (244, 234, 218), (240, 200, 168)], tower=(214, 226, 236),
                 wall=0.80, wall2=0.64, edge=1.08, shadow=(60, 50, 90), sha=0.26, tree=(88, 158, 84), tree2=(120, 186, 102), pier=(232, 220, 200),
                 ink=(13, 18, 34), halo=(255, 255, 255), sealab=(232, 248, 255), haze=(200, 226, 240)),
-    "night": dict(sea=(12, 26, 66), shallow=(20, 44, 96), foam=(66, 104, 168), water=(18, 40, 90), land=(28, 32, 62), urban=(33, 37, 70), farm=(30, 40, 62),
+    "night": dict(sea=(12, 26, 66), shallow=(20, 44, 96), foam=(66, 104, 168), water=(18, 40, 90), land=(33, 37, 70), urban=(33, 37, 70), farm=(32, 38, 68),
                   forest=(18, 44, 52), green=(26, 62, 62), sand=(84, 74, 88), plaza=(50, 52, 88), pitch=(28, 72, 72),
                   road=(255, 190, 96), case=(120, 74, 60), big=(255, 226, 150), bigcase=(190, 110, 60), path=(84, 74, 100), rail=(70, 72, 110), sbahn=(70, 150, 120), ring=(226, 112, 70), shore=(34, 62, 118),
                   roofs=[(62, 68, 120), (70, 76, 132), (56, 60, 110), (78, 80, 138), (66, 62, 120), (86, 84, 142)], tower=(110, 130, 190),
@@ -147,7 +147,11 @@ PLACENAMES = [("GRUNEWALD", 52.4760, 13.2300, 0, 2, 30, "hill"), ("TEGELER FORST
               ("TREPTOWER PARK", 52.4880, 13.4700, 1, 3, 20, "hill"), ("HASENHEIDE", 52.4825, 13.4150, 2, 3, 24, "hill"), ("VOLKSPARK FRIEDRICHSHAIN", 52.5278, 13.4350, 2, 3, 20, "hill"), ("MAUERPARK", 52.5430, 13.4025, 2, 4, 22, "hill"),
               ("GÖRLITZER PARK", 52.4968, 13.4370, 2, 4, 22, "hill"), ("WUHLHEIDE", 52.4590, 13.5500, 0, 2, 24, "hill"), ("WANNSEE", 52.4300, 13.1720, 0, 2, 24, "sea"), ("TEGELER SEE", 52.5780, 13.2520, 0, 2, 20, "sea"),
               ("MÜGGELSEE", 52.4360, 13.6480, 0, 2, 26, "sea"), ("HAVEL", 52.4740, 13.1930, 0, 2, 22, "sea"), ("POTSDAM", 52.3980, 13.0600, 0, 1, 26, "town"), ("SCHÖNEFELD", 52.3850, 13.5100, 0, 1, 24, "town"),
-              ("FALKENSEE", 52.5600, 13.0900, 0, 1, 22, "town"), ("HENNIGSDORF", 52.6370, 13.2050, 0, 1, 22, "town"), ("BERNAU", 52.6790, 13.5870, 0, 1, 22, "town"), ("TELTOW", 52.4020, 13.2700, 0, 1, 22, "town")]
+              ("FALKENSEE", 52.5600, 13.0900, 0, 1, 22, "town"), ("HENNIGSDORF", 52.6370, 13.2050, 0, 1, 22, "town"), ("BERNAU", 52.6790, 13.5870, 0, 1, 22, "town"), ("TELTOW", 52.4020, 13.2700, 0, 1, 22, "town"),
+              ("ORANIENBURG", 52.7540, 13.2420, 0, 1, 22, "town"), ("KÖNIGS WUSTERHAUSEN", 52.2970, 13.6270, 0, 1, 20, "town"), ("STRAUSBERG", 52.5800, 13.8850, 0, 1, 22, "town"), ("LUDWIGSFELDE", 52.3020, 13.2580, 0, 1, 22, "town"),
+              ("ERKNER", 52.4240, 13.7530, 0, 1, 22, "town"), ("NAUEN", 52.6060, 12.8770, 0, 1, 22, "town"), ("HOPPEGARTEN", 52.5170, 13.6720, 0, 1, 20, "town"), ("BLANKENFELDE", 52.3370, 13.4000, 0, 1, 20, "town"),
+              ("HOHEN NEUENDORF", 52.6720, 13.2840, 0, 1, 20, "town"), ("WERDER", 52.3780, 12.9350, 0, 1, 22, "town"), ("ZOSSEN", 52.2170, 13.4490, 0, 1, 22, "town"), ("RÜDERSDORF", 52.4720, 13.7850, 0, 1, 20, "town"),
+              ("WANDLITZ", 52.7420, 13.4580, 0, 1, 20, "town"), ("VELTEN", 52.6880, 13.1780, 0, 1, 20, "town"), ("GROSSBEEREN", 52.3570, 13.3080, 0, 1, 20, "town")]
 FIRST = ("Mitte", "Kreuzberg", "Neukölln", "Friedrichshain", "Prenzlauer Berg", "Charlottenburg", "Schöneberg", "Wedding", "Moabit", "Spandau", "Pankow", "Lichtenberg", "Steglitz", "Köpenick", "Wilmersdorf", "Marzahn", "Tempelhof",
          "Zehlendorf", "Dahlem", "Reinickendorf", "Tegel", "Weißensee", "Treptow", "Alt-Treptow", "Gesundbrunnen", "Rudow", "Britz", "Hellersdorf")
 
@@ -206,7 +210,7 @@ def bake_labels(im, lv, ox, oy, T):
     for s, size, kind, sp, u, v, ang, r in labels(lv):
         if r[2] < x0 or r[0] > x0 + TS or r[3] < y0 or r[1] > y0 + TS: continue
         pil = pil or Image.fromarray(im).convert("RGBA")
-        col, halo, al = {"sea": (T["sealab"], T["sea"], .6), "hill": ((44, 96, 44) if day else (130, 190, 150), T["forest"], .9), "town": ((120, 104, 92) if day else (150, 156, 200), T["urban"], .9),
+        col, halo, al = {"sea": (T["sealab"], T["sea"], .6), "hill": ((44, 96, 44) if day else (130, 190, 150), T["forest"], .9), "town": ((96, 40, 30) if day else (236, 238, 255), T["halo"] if day else (20, 24, 50), .92),
                          "dist": ((96, 40, 30) if day else (236, 238, 255), T["halo"] if day else (20, 24, 50), .92), "street": ((92, 84, 92) if day else (255, 224, 170), T["halo"] if day else (30, 30, 56), .95)}[kind]
         l = _txt(s, size, col, halo, "Black" if kind != "street" else "Bold", sp)
         if abs(ang) > .01: l = l.rotate(-math.degrees(ang), Image.BICUBIC, expand=True)
@@ -462,14 +466,30 @@ def _pin(col, icon, num):
     return _pm(im)
 
 @functools.lru_cache(None)
-def _tag(label, sub, col, size):
-    """White label card with an optional second line in the pin colour."""
-    a = text_layer(label, fit_font(label, MONT, size, 560, "Black", 26), NAVY); b = text_layer(sub, fit_font(sub, ANTON, int(size * 1.25), 560, None, 30), tuple(col)) if sub else None
+def _tag(label, sub, col, size, more=()):
+    """White label card with an optional second line in the pin colour. more: further (label, sub) pairs on the same card."""
+    if more:
+        c = [_tag(l, s, col, size) for l, s in ((label, sub),) + more]; m = 14; w = max(q.shape[1] for q in c); body = [q[m + 8:q.shape[0] - m - 14] for q in c]
+        im = Image.new("RGBA", (w, sum(q.shape[0] for q in body) + 2 * m + 22), (0, 0, 0, 0)); ImageDraw.Draw(im).rounded_rectangle((m, m + 6, w - m, im.height - m), 24, fill=(13, 18, 34, 110))
+        im = im.filter(ImageFilter.GaussianBlur(5)); d = ImageDraw.Draw(im); d.rounded_rectangle((m, m, w - m, im.height - m - 6), 24, fill=WHITE + (255,)); y = m + 8
+        for i, (l, s) in enumerate(((label, sub),) + more):
+            a, b = _tag_lines(l, s, col, size); im.alpha_composite(a, ((w - a.width) // 2, y + 9))
+            if b: im.alpha_composite(b, ((w - b.width) // 2, y + 21 + a.height))
+            y += body[i].shape[0]
+        return _pm(im)
+    a, b = _tag_lines(label, sub, col, size)
     w = max(a.width, b.width if b else 0) + 48; h = a.height + (b.height + 12 if b else 0) + 34; m = 14; im = Image.new("RGBA", (w + 2 * m, h + 2 * m + 6), (0, 0, 0, 0))
     ImageDraw.Draw(im).rounded_rectangle((m, m + 6, m + w, m + h + 6), 24, fill=(13, 18, 34, 110)); im = im.filter(ImageFilter.GaussianBlur(5)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((m, m, m + w, m + h), 24, fill=WHITE + (255,)); im.alpha_composite(a, (m + (w - a.width) // 2, m + 17))
     if b: im.alpha_composite(b, (m + (w - b.width) // 2, m + 17 + a.height + 12))
     return _pm(im)
+
+def _tag_lines(label, sub, col, size):
+    return text_layer(label, fit_font(label, MONT, size, 560, "Black", 26), NAVY), text_layer(sub, fit_font(sub, ANTON, int(size * 1.25), 560, None, 30), tuple(col)) if sub else None
+
+def _pin_tag(p, v, n):
+    """The label card of one pin. "more": [["Renate", "60 h"]] adds a neighbour that shares the pin."""
+    return _tag(p["label"], p.get("sub"), colour(p.get("color"), colour(v.get("color"), RED)), 44 if n <= 2 else 38 if n <= 4 else 32, tuple(tuple(q) for q in p.get("more", ())))
 
 def _poly(im, pts, col, wd, closed=False, alpha=1.0):
     q = [np.round(np.stack(p, 1) * 16).astype(np.int32) for p in pts]
@@ -584,7 +604,7 @@ def _pins(im, pl, c, lt, first):
         p, (x, y), at = pl["pins"][i], xy[i], pl["at"][i]; f = 1.0 if at <= -1 else ease_back(prog(lt, at + 0.28, 0.32))
         if not p.get("label") or f <= 0: continue
         if tour: a = prog(abs(x - FX) + max(0, abs(y - 860) - 200), 420, 160); f *= 1 - a
-        sp = _tag(p["label"], p.get("sub"), colour(p.get("color"), colour(v.get("color"), RED)), 44 if n <= 2 else 38 if n <= 4 else 32); h, w = sp.shape[:2]; dx, dy = lay[i] if lay else (0, h / 2 + 14)
+        sp = _pin_tag(p, v, n); h, w = sp.shape[:2]; dx, dy = lay[i] if lay else (0, h / 2 + 14)
         cx = min(max(x + dx, 24 + w / 2), 1056 - w / 2); blit(im, sp, w / 2, h / 2, cx, y + dy, f)
     for a in pl["areas"]:                                               # neighbourhood labels
         if a.get("label"):
@@ -612,8 +632,10 @@ def _layout(pl, cam, k0):
     for i in sorted(range(n), key=lambda i: xy[i][1]):
         p, (x, y) = pl["pins"][i], xy[i]
         if not p.get("label"): out[i] = (0, 0); continue
-        h, w = _tag(p["label"], p.get("sub"), colour(p.get("color"), colour(v.get("color"), RED)), 44 if n <= 2 else 38 if n <= 4 else 32).shape[:2]; best = None
+        h, w = _pin_tag(p, v, n).shape[:2]; best = None
         top = -226 * k0 - lift[i]
+        if p.get("label_at"):                                           # by hand: label centre, px from the pin tip
+            dx, dy = p["label_at"]; used.append((x + dx - w / 2, y + dy - h / 2, x + dx + w / 2, y + dy + h / 2)); out[i] = (dx, dy); continue
         for rank, (dx, dy) in enumerate(((0, h / 2 + 10), (0, top - h / 2 + 6), (w / 2 + 62 * k0, -140 * k0), (-w / 2 - 62 * k0, -140 * k0), (w / 2 + 30, -20), (-w / 2 - 30, -20), (0, h / 2 + 70), (0, top - h - 20))):
             cx = min(max(x + dx, 24 + w / 2), 1056 - w / 2); r = (cx - w / 2 + 12, y + dy - h / 2 + 12, cx + w / 2 - 12, y + dy + h / 2 - 12)
             cost = rank * 300 + 6 * sum(over(r, q) for q in used) + 4 * sum(over(r, q) for j, q in enumerate(heads)) + 700 * int(((way[:, 0] > r[0]) & (way[:, 0] < r[2]) & (way[:, 1] > r[1]) & (way[:, 1] < r[3])).sum()) + (0 if SAFE[1] - 40 < r[1] - low and r[3] - low < 1130 else 40000)

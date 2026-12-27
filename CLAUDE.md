@@ -326,6 +326,8 @@ Engine `ber30/bigmap.py`, landmarks `ber30/landmarks.py` (drawn from photos), da
 - Options: `"theme": "night"` (clubs), `"from"`: `city` | `near` | `none` | a place, `"width"` metres seen (1100), `"view": "city"`, `"landmarks": false`, `"fly"` seconds, pin `"at"`.
 - Behind any template (hook, number, cta...): scene `"map": {...same options...}`. On a hook the place lands below the title (`"fy"`); keep Bärli off the label with `"bear_x": 190`. `"after_beat": true` = hook photo first, the map from the beat on.
 - The older `map` template stays only for `highlight` (a stretch of a line with a moving train). Quick look: `python -m ber30.bigmap '{"pins": [...]}' out.jpg`.
+- **Brandenburg must look exactly like Berlin (Gabriel, 27 Dec 2026)**: buildings, streets, fields and towns are drawn with the same detail and colours from Nauen to Strausberg and from Zossen to Oranienburg (`WIDE` in `geodata.py`). No visible city edge, ever. After a data or theme change, look at a zoomed-out frame, day and night.
+- Two places at the same spot: one pin with `"more": [["5. Renate", "60 h"]]` (a second name on its card), never "3 + 5 / NEXT DOOR". Every label names its place and sits by its own pin; `"label_at": [dx, dy]` places it by hand (px from the pin tip).
 - The "© OpenStreetMap · Overture Maps" credit on screen and in the caption is automatic and must stay (ODbL).
 - Refresh the data once a year: `pip install pyarrow shapely requests && python -m ber30.geodata` (2 min).
 

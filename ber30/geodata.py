@@ -9,8 +9,8 @@ from .common import ROOT, CACHE
 
 OUT = os.path.join(ROOT, "ber30/geo/berlin_city.npz")
 S3 = "https://overturemaps-us-west-2.s3.amazonaws.com/"
-CITY = (13.12, 52.41, 13.64, 52.61)      # full detail
-WIDE = (12.90, 52.25, 13.95, 52.78)   # lakes, forests, towns and main roads only
+CITY = (13.12, 52.41, 13.64, 52.61)      # full detail: trees, footpaths
+WIDE = (12.80, 52.08, 14.00, 52.93)   # Brandenburg around it: every street, building, lake and field too, only drawn a little simpler (Gabriel, 27 Dec 2026: no visible difference to Berlin)
 LON0, LAT0 = 13.40, 52.515
 KX, KY = 111320 * math.cos(math.radians(LAT0)), 111270.0      # metres per degree
 Q = 0.5                                                       # coordinates are stored in half metres
@@ -149,7 +149,7 @@ def build(rel, CITY=CITY, WIDE=WIDE, OUT=OUT):
         def save(s, key):
             q = np.round(np.concatenate(s.xy or [np.zeros((0, 2))]) / Q).astype(np.int32)
             out[key + "_xy"] = np.diff(q, axis=0, prepend=np.zeros((1, 2), np.int32)).T.copy()     # deltas compress far better
-            out[key + "_n"] = np.array(s.n, np.int32); out[key + "_r"] = np.array(s.r, np.int16); out[key + "_at"] = np.array(s.at, np.int16)
+            out[key + "_n"] = np.array(s.n, np.int32); out[key + "_r"] = np.array(s.r, np.int16); out[key + "_at"] = np.array(s.at, np.int32 if key == "road" else np.int16)
             print(f"  -> {key}: {len(s.r)} shapes, {len(q)} points")
     def clean(g, tol, clip):
         g = shapely.make_valid(g); g = g.intersection(clip) if not clip.contains(g) else g
@@ -160,8 +160,8 @@ def build(rel, CITY=CITY, WIDE=WIDE, OUT=OUT):
         g = G(r)
         if g.area == 0 or r["class"] in ("swimming_pool", "wastewater", "sewage", "water_storage", "ditch", "drain") or (g.area < 150): continue
         salt = r["subtype"] in ("ocean", "physical") and g.area > 1e6
-        for p in polys(clean(g, 3 if not city.intersects(g) else 1, wide)):
-            if p.area > (150 if city.intersects(p) else 8000): (sea.append(p) if salt else W.poly(p, 1))
+        for p in polys(clean(g, 4 if not city.intersects(g) else 1, wide)):
+            if p.area > (150 if city.intersects(p) else 1500): (sea.append(p) if salt else W.poly(p, 1))
     for p in (polys(shapely.union_all(sea)) if sea else []): W.poly(p, 0)
     # --- land use / land cover
     A = Bag()
@@ -176,8 +176,8 @@ def build(rel, CITY=CITY, WIDE=WIDE, OUT=OUT):
         if r["class"] in ("bunker", "fairway", "rough"): k = "green"
         if not k or g.area < 200: continue
         inside = city.intersects(g)
-        if not inside and g.area < 20000: continue
-        for p in polys(clean(g, 1.2 if inside else 12, wide)):
+        if not inside and g.area < 2500: continue
+        for p in polys(clean(g, 1.2 if inside else 5, wide)):
             if p.area > 200: items.append((KINDS.index(k), p))
     for k, p in sorted(items, key=lambda q: (q[0], -q[1].area)): A.poly(p, k)
     A.save("area"); W.save("water")
@@ -199,10 +199,10 @@ def build(rel, CITY=CITY, WIDE=WIDE, OUT=OUT):
                 for l in lines(clean(g, 2, wide)): rail.line(l, {"tram": 1, "light_rail": 2}.get(r["class"], 0))
             continue
         c = ROAD.get(r["class"])
-        if c is None or (c > 1 and not inside) or r.get("subclass") in ("sidewalk", "crosswalk", "parking_aisle", "driveway"): continue
+        if c is None or (c > 5 and not inside) or r.get("subclass") in ("sidewalk", "crosswalk", "parking_aisle", "driveway"): continue
         fl = [f for f in (r.get("road_flags") or []) if "is_tunnel" in (f.get("values") or [])]
         if any(not f.get("between") for f in fl): continue                                  # fully underground
-        for l in lines(joints(g, r["connectors"]) if inside and g.geom_type == "LineString" else clean(g, 8, wide)):
+        for l in lines(joints(g, r["connectors"]) if inside and g.geom_type == "LineString" else clean(g, 3, wide)):
             for f in fl:                                                                     # cut out the tunnel part
                 a, b = f["between"]; l = [shapely.ops.substring(l, 0, a, True), shapely.ops.substring(l, b, 1, True)][0 if a > 1 - b else 1]
             if l.geom_type != "LineString" or l.length < 3: continue
@@ -212,11 +212,11 @@ def build(rel, CITY=CITY, WIDE=WIDE, OUT=OUT):
     R.save("road"); rail.save("rail"); out["road_names"] = np.array(names)
     # --- buildings: footprint + height
     B = Bag()
-    for r in fetch("buildings", "building", CITY, rel, ["names", "class", "subtype", "height", "num_floors", "geometry"]):
-        g = G(r)
-        if g.area < 25: continue
+    for r in fetch("buildings", "building", WIDE, rel, ["height", "num_floors", "geometry"]):
+        g = G(r); inside = city.intersects(g)
+        if g.area < (25 if inside else 45): continue
         h = r["height"] or (r["num_floors"] or 0) * 3.2 or (5 if g.area < 90 else 10)
-        for p in polys(clean(g, 0.8, city)):
+        for p in polys(clean(g, 0.8 if inside else 1.6, wide)):
             if p.area > 25: B.poly(p, int(min(300, h) * 10))
     B.save("bldg")
     # --- piers
