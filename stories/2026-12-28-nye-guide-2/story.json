@@ -1,0 +1,253 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "part": [
+  2,
+  4
+ ],
+ "hook_lift": 0.3,
+ "slug": "nye-guide-2",
+ "seed": 31,
+ "outfit": "nye",
+ "cover": "left",
+ "send_to": "the friend who still has no New Year plan",
+ "german": [
+  "Spandau",
+  "Renate",
+  "Zenner",
+  "Kater"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE DRAGON",
+  "from": 2,
+  "to": 5
+ },
+ "pinned_comment": "Numbers from 27 December (people interested on Resident Advisor): ONYX 1.4K, Climate 1.1K, Renate 1.1K, Zenner 926, Kater 816. Part 1 on our profile has the top 5. Which one is yours?",
+ "story_poll": {
+  "q": "New Year in Berlin?",
+  "a": "60 hours",
+  "b": "One night"
+ },
+ "caption": {
+  "text": "No plans for New Year's Eve in Berlin yet? The club guide goes on 🪩🔥\nNew Year's Eve parties in Berlin 2026/27: numbers 6 to 10 on Resident Advisor 🎆\n\n🔟 Kater, 60 hours 🐱 right on the Spree\n🕙 Thu 31 Dec, 22:00 → Sun 3 Jan, 10:00 · 👀 816\n9️⃣ ЯETURN at Zenner: Ricardo Villalobos 🎧 (21+)\n🕕 Fri 1 Jan, from 18:00 · 👀 926\n8️⃣ Renate, 60 hours 🏚️\n🕙 Thu 31 Dec, 22:00 → Sun 3 Jan, 10:00 · 👀 1.1K\n7️⃣ Climate at Backsteinboot, 27 hours 🐉\n🕔 Fri 1 Jan, 17:00 → Sat 2 Jan, 20:00 · 👀 1.1K\n6️⃣ ONYX \"New Era\" at DSTRKT ⚡ trance + techno, 3 floors\n🕗 Thu 31 Dec, 20:00 → Fri 1 Jan, 10:00 · 👀 1.4K\n\n📊 Numbers from 27 December: 👀 = people interested on Resident Advisor\n🎟️ Check tickets and age limits there before you go 🪪\n📷 Party photos: other events\n\n👯 Who are you taking? The friend who never sleeps 😏\n\n🎉 @kater.berlin @renate.berlin\n🐻 Follow @berlinin30 for part 3: Berghain, KitKat and more.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "BerlinNYE",
+   "Silvester",
+   "BerlinNightlife"
+  ],
+  "alt_text": "Animated Berlin bear in party clothes counts down numbers ten to six of the New Year parties in Berlin with the most interest on Resident Advisor on 27 December 2026: Kater, Zenner, Renate, Climate and ONYX at DSTRKT, with a map."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: Berlin events, most popular (27 December 2026)",
+   "url": "https://ra.co/events/de/berlin?week=2026-12-30"
+  },
+  {
+   "name": "Resident Advisor: ONYX NYE",
+   "url": "https://ra.co/events/2510425"
+  },
+  {
+   "name": "Resident Advisor: ЯETURN at Zenner",
+   "url": "https://ra.co/events/2496632"
+  },
+  {
+   "name": "Techno Airlines: Berlin club marathons 2026/27 (hours)",
+   "url": "https://www.technoairlines.com/blog/berlin-new-years-eve-2026-27-berghain-club-marathons"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "No plans for New Year's Eve yet? This is part two of your ultimate club guide.",
+   "visual": {
+    "type": "hook",
+    "sticker": "NYE GUIDE",
+    "lines": [
+     "NO NYE",
+     "PLANS YET?"
+    ],
+    "lines2": [
+     "ULTIMATE GUIDE:",
+     "PART 2"
+    ],
+    "hot": [
+     "PLANS YET?",
+     "PART 2"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg",
+   "focus": 0.42,
+   "cut": {
+    "photo": "File:Kater Blau Berlin Interior.jpg",
+    "focus": 0.5
+   },
+   "bear_x": 112,
+   "bear_size": 175
+  },
+  {
+   "say": "Numbers ten to six on Resident Advisor, counted on the twenty-seventh of December.",
+   "show": "Numbers 10 to 6 on Resident Advisor, counted on 27 December.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "RESIDENT ADVISOR, 27 DEC",
+    "from": "none",
+    "fy": 900,
+    "pins": [
+     {
+      "label": "10. Kater",
+      "sub": "816",
+      "color": "blue",
+      "at": 0.4,
+      "place": "kater"
+     },
+     {
+      "label": "9. Zenner",
+      "sub": "926",
+      "color": "orange",
+      "at": 0.8,
+      "lat": 52.48793,
+      "lon": 13.47747
+     },
+     {
+      "label": "8. Renate",
+      "sub": "1.1K",
+      "color": "purple",
+      "at": 1.1,
+      "place": "renate"
+     },
+     {
+      "label": "7. Climate",
+      "sub": "1.1K",
+      "color": "green",
+      "at": 1.5,
+      "lat": 52.548,
+      "lon": 13.2198
+     },
+     {
+      "label": "6. ONYX",
+      "sub": "1.4K",
+      "color": "red",
+      "at": 1.9,
+      "lat": 52.53546,
+      "lon": 13.45279
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "hop"
+  },
+  {
+   "say": "Ten: Kater, right on the river. Sixty hours, four floors.",
+   "show": "10: Kater, right on the river. 60 hours, 4 floors.",
+   "visual": {
+    "type": "number",
+    "label": "10. KATER",
+    "value": "60 HOURS",
+    "sub": "from Thu 31 Dec, 22:00"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:Kater Blau Berlin Acidbogen Stage.jpg",
+   "photo_b": "File:Kater Blau Berlin Neon Sign.jpg",
+   "full": true
+  },
+  {
+   "say": "Nine: Zenner, with Ricardo Villalobos. On New Year's Day, from six pm.",
+   "show": "9: Zenner, with Ricardo Villalobos. On New Year's Day, from 6 pm.",
+   "visual": {
+    "type": "headline",
+    "kicker": "9. ZENNER",
+    "title": "VILLALOBOS",
+    "sub": "Fri 1 Jan, from 18:00 · 21+"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:Haus Zenner Puschkinallee (tall).jpg",
+   "photo_b": "File:Ricardo Villalobos on the decks (tall).jpg",
+   "full": true
+  },
+  {
+   "say": "Eight: Renate. Sixty hours in an old apartment house.",
+   "show": "8: Renate. 60 hours in an old apartment house.",
+   "visual": {
+    "type": "number",
+    "label": "8. RENATE",
+    "value": "60 HOURS",
+    "sub": "until Sun 3 Jan, 10:00"
+   },
+   "pose": "point_up",
+   "emotion": "heart",
+   "move": "hop",
+   "photo": "File:Wilde Renate Berlin Garden.jpg",
+   "photo_b": "File:Wilde Renate Berlin Decoration.jpg",
+   "focus": 0.7,
+   "lift": 0.4,
+   "full": true
+  },
+  {
+   "say": "Seven: Climate. Twenty-seven hours on an island in Spandau, with a dragon!",
+   "show": "7: Climate. 27 hours on an island in Spandau, with a dragon!",
+   "visual": {
+    "type": "headline",
+    "kicker": "7. CLIMATE",
+    "title": "27 HOURS",
+    "sub": "from Fri 1 Jan, 17:00"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Berlin-eiswerder 1 denis-apel.jpg",
+   "toon": {
+    "set": "drac",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@with"
+   },
+   "bear_x": 112,
+   "bear_size": 170
+  },
+  {
+   "say": "And six: ONYX, at District. Three floors of trance and techno, from eight pm.",
+   "show": "And 6: ONYX, at DSTRKT. 3 floors of trance and techno, from 8 pm.",
+   "visual": {
+    "type": "number",
+    "label": "6. ONYX",
+    "value": "3 FLOORS",
+    "sub": "Thu 31 Dec, 20:00 to 10:00"
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:Rave is King - Flickr - kadluba.jpg",
+   "full": true,
+   "lift": 0.35
+  },
+  {
+   "say": "Found your party? Follow for part three: Berghain and KitKat!",
+   "show": "Found your party? Follow for part 3: Berghain and KitKat!",
+   "visual": {
+    "type": "cta",
+    "line1": "PART 3:",
+    "line2": "BERGHAIN + KITKAT",
+    "verdict": "PACK SNACKS"
+   },
+   "emotion": "happy",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg",
+   "focus": 0.42,
+   "pose": "point_down",
+   "move": "hop"
+  }
+ ]
+}

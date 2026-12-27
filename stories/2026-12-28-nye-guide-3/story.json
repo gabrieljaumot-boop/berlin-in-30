@@ -1,0 +1,252 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "part": [
+  3,
+  4
+ ],
+ "hook_lift": 0.3,
+ "slug": "nye-guide-3",
+ "seed": 77,
+ "outfit": "nye",
+ "cover": "left",
+ "send_to": "the friend who still has no New Year plan",
+ "german": [
+  "Kreuzberg",
+  "Ostkreuz"
+ ],
+ "teaser": {
+  "text": "WAIT FOR BERGHAIN",
+  "from": 2,
+  "to": 5
+ },
+ "pinned_comment": "Interested on Resident Advisor on 27 December: OXI 809, Prince Charles 792, Tresor 735, Four Play at KitKat 584. Berghain has no number there. Parts 1 and 2 on our profile have the top 10. Which door would you try?",
+ "story_poll": {
+  "q": "Which door?",
+  "a": "Berghain",
+  "b": "KitKat"
+ },
+ "caption": {
+  "text": "No plans for New Year's Eve in Berlin yet? 5 more famous clubs 🪩🔥\nNew Year's Eve in Berlin: Berghain, KitKat, Tresor, OXI and Prince Charles 🎆\n\n🔁 OXI, 60 hours, free re-entry (20+)\n🕙 Thu 31 Dec, 22:00 → Sun 3 Jan, 10:00 · 👀 809\n🏊 Prince Charles: house in an old swimming pool (21+)\n🕙 Thu 31 Dec, 22:00 → Fri 1 Jan, 09:00 · 👀 792\n🔊 Tresor / Globus\n🕘 Thu 31 Dec, from 21:00, OHM afters from 10:00 · 👀 735\n✨ Four Play at KitKat: no jeans (18+)\n🕙 Fri 1 Jan, 22:00 → 09:00 · 👀 584\n🖤 Berghain: no presale, pay at the door\n🕐 Fri 1 Jan, from 01:00\n\n📊 Numbers from 27 December: 👀 = people interested on Resident Advisor (Berghain has no number there)\n🎟️ Check tickets, prices and dress codes before you go 🪪\n📷 Some party photos: other events\n\n👯 Who are you taking? The friend who owns glitter ✨\n\n🎉 @tresorberlin @kitkatclub.official\n🐻 Follow @berlinin30 for part 4: a free rave and a barefoot party.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "BerlinNYE",
+   "Silvester",
+   "BerlinNightlife"
+  ],
+  "alt_text": "Animated Berlin bear in party clothes shows five famous Berlin clubs open at New Year 2026/27: OXI, Prince Charles, Tresor, KitKat and Berghain, with a map."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: Berlin events, most popular (27 December 2026)",
+   "url": "https://ra.co/events/de/berlin?week=2026-12-30"
+  },
+  {
+   "name": "Resident Advisor: OXI NYE",
+   "url": "https://ra.co/events/2522767"
+  },
+  {
+   "name": "Resident Advisor: Tresor NYE",
+   "url": "https://ra.co/events/2575632"
+  },
+  {
+   "name": "Resident Advisor: Four Play at KitKatClub",
+   "url": "https://ra.co/events/2595965"
+  },
+  {
+   "name": "Berghain: Silvester Klubnacht",
+   "url": "https://www.berghain.berlin/en/event/80808/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "No plans for New Year's Eve yet? This is part three of your ultimate club guide.",
+   "visual": {
+    "type": "hook",
+    "sticker": "NYE GUIDE",
+    "lines": [
+     "NO NYE",
+     "PLANS YET?"
+    ],
+    "lines2": [
+     "ULTIMATE GUIDE:",
+     "PART 3"
+    ],
+    "hot": [
+     "PLANS YET?",
+     "PART 3"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 10.jpg",
+   "focus": 0.45,
+   "cut": {
+    "photo": "File:Tresor Nightclub Berlin DJ 11.jpg",
+    "focus": 0.62
+   },
+   "bear_x": 112,
+   "bear_size": 175
+  },
+  {
+   "say": "Five more famous clubs, from Kreuzberg to Ostkreuz.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "5 FAMOUS CLUBS",
+    "from": "none",
+    "fy": 900,
+    "pins": [
+     {
+      "label": "OXI",
+      "sub": "60 h",
+      "color": "purple",
+      "at": 0.2,
+      "place": "oxi"
+     },
+     {
+      "label": "Prince Charles",
+      "sub": "11 h",
+      "color": "orange",
+      "at": 0.5,
+      "lat": 52.50315,
+      "lon": 13.40921
+     },
+     {
+      "label": "Tresor",
+      "sub": "21:00",
+      "color": "blue",
+      "at": 0.8,
+      "place": "tresor",
+      "label_at": [
+       -150,
+       -250
+      ]
+     },
+     {
+      "label": "KitKat",
+      "sub": "1 Jan",
+      "color": "pink",
+      "at": 1.1,
+      "place": "kitkat",
+      "label_at": [
+       -190,
+       -90
+      ]
+     },
+     {
+      "label": "Berghain",
+      "sub": "01:00",
+      "color": "red",
+      "at": 1.4,
+      "place": "berghain"
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "hop"
+  },
+  {
+   "say": "OXI: sixty hours. Go home, sleep, and come back in for free.",
+   "show": "OXI: 60 hours. Go home, sleep, and come back in for free.",
+   "visual": {
+    "type": "number",
+    "label": "OXI",
+    "value": "60 HOURS",
+    "sub": "free re-entry · 20+"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:DJ Set two SL-1200.jpg",
+   "full": true
+  },
+  {
+   "say": "Prince Charles: house music in a piano factory's old swimming pool.",
+   "visual": {
+    "type": "headline",
+    "kicker": "PRINCE CHARLES",
+    "title": "OLD POOL",
+    "sub": "Thu 31 Dec, 22:00 to 09:00 · 21+"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:Aufbau-Verlag-Haus.Moritzplatz.Berlin.JPG",
+   "photo_b": "File:Berlin, Kreuzberg, Prinzenstrasse 85, Aufbau-Haus.jpg",
+   "full": true
+  },
+  {
+   "say": "Tresor: one more room opens at ten in the morning.",
+   "show": "Tresor: one more room opens at 10 in the morning.",
+   "visual": {
+    "type": "number",
+    "label": "TRESOR",
+    "value": "21:00",
+    "sub": "last room opens at 10:00"
+   },
+   "pose": "point_up",
+   "emotion": "shock",
+   "move": "hop",
+   "photo": "File:Tresor Nightclub Berlin DJ 17.jpg",
+   "photo_b": "File:Tresor Nightclub Berlin Entrance.jpg",
+   "focus": 0.7,
+   "full": true,
+   "lift": 0.35
+  },
+  {
+   "say": "KitKat, on New Year's Day: no jeans. Costumes, latex or glitter.",
+   "visual": {
+    "type": "headline",
+    "kicker": "KITKAT",
+    "title": "NO JEANS",
+    "sub": "Fri 1 Jan, 22:00 to 09:00"
+   },
+   "pose": "celebrate",
+   "emotion": "cheeky",
+   "move": "dance",
+   "photo": "File:KitKatClub Berlin 1.jpg",
+   "photo_b": "File:Glitter close up.jpg",
+   "full": true
+  },
+  {
+   "say": "And Berghain: it skips midnight. The doors open at one am.",
+   "show": "And Berghain: it skips midnight. The doors open at 1 am.",
+   "visual": {
+    "type": "number",
+    "label": "BERGHAIN",
+    "value": "1 AM",
+    "sub": "Fri 1 Jan, no presale"
+   },
+   "pose": "celebrate",
+   "emotion": "smug",
+   "move": "shake",
+   "photo": "File:1 Berlin Berghain NYE 04.jpg",
+   "photo_b": "File:Berghain Berlin.jpg",
+   "full": true,
+   "lift": 0.35
+  },
+  {
+   "say": "Found your club? Follow for part four: a free rave and a barefoot party!",
+   "show": "Found your club? Follow for part 4: a free rave and a barefoot party!",
+   "visual": {
+    "type": "cta",
+    "line1": "PART 4:",
+    "line2": "A FREE RAVE",
+    "verdict": "BRING CASH"
+   },
+   "emotion": "happy",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 10.jpg",
+   "focus": 0.45,
+   "pose": "point_down",
+   "move": "hop"
+  }
+ ]
+}

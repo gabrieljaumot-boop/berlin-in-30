@@ -1,0 +1,243 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "part": [
+  4,
+  4
+ ],
+ "hook_lift": 0.3,
+ "slug": "nye-guide-4",
+ "seed": 5,
+ "outfit": "nye",
+ "cover": "left",
+ "send_to": "the friend who still has no New Year plan",
+ "german": [
+  "Kulturbrauerei"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE €0 RAVE",
+  "from": 2,
+  "to": 5
+ },
+ "pinned_comment": "This part is our own pick, not a ranking. Parts 1 and 2 have the 10 most popular parties on Resident Advisor (27 December), part 3 has Berghain, KitKat, Tresor, OXI and Prince Charles. Which of the 20 is yours?",
+ "story_poll": {
+  "q": "New Year in Berlin?",
+  "a": "Barefoot party",
+  "b": "Free rave"
+ },
+ "caption": {
+  "text": "Still no plans for New Year's Eve in Berlin? 5 wild cards, one costs €0 🪩💸\nUnusual New Year's Eve parties in Berlin 2026/27 🎆\n\n🌙 ://about blank, 57 hours (18+)\n🕚 Thu 31 Dec, 23:00 → Sun 3 Jan, 08:00\n🎶 Kulturbrauerei: 13 dance floors, from €35 plus fees (18+)\n🕗 Thu 31 Dec, from 20:00\n🎩 Bohème Sauvage: 1920s ball, no phones, €73, strict dress code\n🕘 Thu 31 Dec, 21:00 → 04:00, Festsaal Kreuzberg\n🦶 Slowester at Beate Uwe: barefoot, €30 (21+)\n🕘 Thu 31 Dec, 21:00 → 09:00\n💸 VOID: free rave, techno + drum & bass (18+)\n🕚 Fri 1 Jan, 23:00 → 07:00 (a free ticket doesn't guarantee entry)\n\n📅 Checked on 27 December. This part is our own pick, not a ranking\n🎟️ Check tickets before you go 🪪\n📷 Party photos: other events\n\n👯 Who are you taking? The friend who hates queues 😏\n\n🎉 @sodaclubberlin @bohemesauvageofficial @beateuwe_official @void_club\n🐻 Follow @berlinin30 for Berlin club secrets.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "BerlinNYE",
+   "Silvester",
+   "BerlinNightlife"
+  ],
+  "alt_text": "Animated Berlin bear in party clothes shows five unusual New Year parties in Berlin 2026/27: about blank, Kulturbrauerei, Bohème Sauvage, Slowester at Beate Uwe and the free rave at VOID, with a map."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: Blank After Tomorrow",
+   "url": "https://ra.co/events/2544818"
+  },
+  {
+   "name": "Silvester in der Kulturbrauerei",
+   "url": "https://silvester-kulturbrauerei.de/"
+  },
+  {
+   "name": "Bohème Sauvage: Silvesterball",
+   "url": "https://www.boheme-sauvage.com/events/boheme-sauvage-berlin-n-143-silvesterball"
+  },
+  {
+   "name": "Resident Advisor: Slowester",
+   "url": "https://ra.co/events/2589810"
+  },
+  {
+   "name": "Resident Advisor: VOID free party",
+   "url": "https://ra.co/events/2613648"
+  },
+  {
+   "name": "Techno Airlines: Berlin club marathons 2026/27 (hours)",
+   "url": "https://www.technoairlines.com/blog/berlin-new-years-eve-2026-27-berghain-club-marathons"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "No plans for New Year's Eve yet? This is the last part of your ultimate club guide.",
+   "visual": {
+    "type": "hook",
+    "sticker": "NYE GUIDE",
+    "lines": [
+     "NO NYE",
+     "PLANS YET?"
+    ],
+    "lines2": [
+     "ULTIMATE GUIDE:",
+     "LAST PART"
+    ],
+    "hot": [
+     "PLANS YET?",
+     "LAST PART"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 27.jpg",
+   "focus": 0.45,
+   "cut": {
+    "photo": "File:Kater Blau Berlin Neon Sign.jpg",
+    "focus": 0.5
+   },
+   "bear_x": 112,
+   "bear_size": 175
+  },
+  {
+   "say": "Five wild cards. And the last one costs zero euros.",
+   "show": "5 wild cards. And the last one costs €0.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "5 WILD CARDS",
+    "from": "none",
+    "fy": 900,
+    "pins": [
+     {
+      "label": "about blank",
+      "sub": "57 h",
+      "color": "purple",
+      "at": 0.2,
+      "place": "about blank"
+     },
+     {
+      "label": "Kulturbrauerei",
+      "sub": "13 floors",
+      "color": "orange",
+      "at": 0.5,
+      "place": "kulturbrauerei"
+     },
+     {
+      "label": "Bohème Sauvage",
+      "sub": "1920s",
+      "color": "blue",
+      "at": 0.8,
+      "lat": 52.4968,
+      "lon": 13.4522
+     },
+     {
+      "label": "Slowester",
+      "sub": "barefoot",
+      "color": "pink",
+      "at": 1.1,
+      "place": "beate uwe"
+     },
+     {
+      "label": "VOID",
+      "sub": "€0",
+      "color": "green",
+      "at": 1.5,
+      "place": "void"
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "hop"
+  },
+  {
+   "say": "About Blank: fifty-seven hours, until Sunday morning.",
+   "show": "about blank: 57 hours, until Sunday morning.",
+   "visual": {
+    "type": "number",
+    "label": "ABOUT BLANK",
+    "value": "57 HOURS",
+    "sub": "from Thu 31 Dec, 23:00"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "photo": "File:Techno-Club About Blank Markgrafendamm Berlin.jpg",
+   "full": true
+  },
+  {
+   "say": "Kulturbrauerei: one ticket, thirteen dance floors.",
+   "show": "Kulturbrauerei: 1 ticket, 13 dance floors.",
+   "visual": {
+    "type": "number",
+    "label": "KULTURBRAUEREI",
+    "value": "13 FLOORS",
+    "sub": "Thu 31 Dec, from 20:00"
+   },
+   "pose": "explain",
+   "emotion": "shock",
+   "move": "slide",
+   "photo": "File:Christmas market Lucia Kulturbrauerei Berlin-Prenzlauer Berg 2024-12-22 04.jpg",
+   "full": true
+  },
+  {
+   "say": "Bohème Sauvage: a nineteen-twenties ball. And phones are banned.",
+   "show": "Bohème Sauvage: a 1920s ball. And phones are banned.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BOHÈME SAUVAGE",
+    "title": "NO PHONES",
+    "sub": "Thu 31 Dec, 21:00 to 04:00"
+   },
+   "pose": "point_up",
+   "emotion": "cheeky",
+   "move": "dance",
+   "photo": "File:Charleston dancers at the California Dance Festival 2025 10 (cropped).jpg",
+   "full": true
+  },
+  {
+   "say": "Slowester: leave your shoes at the door. There's a ball pit, for adults!",
+   "visual": {
+    "type": "headline",
+    "kicker": "SLOWESTER",
+    "title": "BAREFOOT",
+    "sub": "Thu 31 Dec, 21:00 to 09:00"
+   },
+   "pose": "celebrate",
+   "emotion": "laugh",
+   "move": "hop",
+   "photo": "File:Please remove your shoes (4760670164).jpg",
+   "photo_b": "File:Balls & Colors.JPG",
+   "full": true
+  },
+  {
+   "say": "And VOID: a free rave on New Year's Day, from eleven pm.",
+   "show": "And VOID: a free rave on New Year's Day, from 11 pm.",
+   "visual": {
+    "type": "number",
+    "label": "VOID CLUB",
+    "value": "€0",
+    "sub": "Fri 1 Jan, 23:00 to 07:00"
+   },
+   "pose": "celebrate",
+   "emotion": "euro",
+   "move": "shake",
+   "photo": "File:Pan-Pot Party 30.jpg",
+   "full": true
+  },
+  {
+   "say": "So, which party is yours? Follow for more Berlin club secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "20 PARTIES:",
+    "line2": "WHICH ONE IS YOURS?",
+    "verdict": "SEE YOU IN 2027",
+    "follow_reason": "CLUB SECRETS"
+   },
+   "emotion": "party",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 27.jpg",
+   "focus": 0.45,
+   "pose": "point_down",
+   "move": "hop"
+  }
+ ]
+}

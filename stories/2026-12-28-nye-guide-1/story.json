@@ -15,23 +15,21 @@
  "cover": "left",
  "send_to": "the friend who still has no New Year plan",
  "german": [
-  "Kreuzwerk",
-  "Spandau",
-  "Renate"
+  "Münze"
  ],
  "teaser": {
   "text": "WAIT FOR NO. 1",
   "from": 2,
   "to": 5
  },
- "pinned_comment": "Numbers from 27 December (people interested on Resident Advisor): RSO 4.5K, Power Dance Club 3.2K, GEGEN x Pornceptual 1.4K, Climate 1.1K, Renate 1.1K. Check tickets there before you go. Part 2: numbers 6 to 10. Which one is yours so far?",
+ "pinned_comment": "Numbers from 27 December (people interested on Resident Advisor): BCCO x 240KMH 4.7K, RSO 4.5K, Polyamor x SESH 3.5K, Power Dance Club 3.2K, GEGEN x Pornceptual 1.4K. Check tickets there before you go. Part 2: numbers 6 to 10. Which one is yours so far?",
  "story_poll": {
   "q": "New Year in Berlin?",
   "a": "82 hours",
   "b": "Still no plan"
  },
  "caption": {
-  "text": "No plans for New Year's Eve in Berlin yet? Your ultimate club guide 🪩🔥\nBest New Year's Eve parties in Berlin 2026/27: the 5 most popular on Resident Advisor 🎆\n\n5️⃣ Renate, 60 hours 🏚️\n🕙 Thu 31 Dec, 22:00 → Sun 3 Jan, 10:00 · 👀 1.1K\n4️⃣ Climate at Backsteinboot, 27 hours 🐉\n🕔 Fri 1 Jan, 17:00 → Sat 2 Jan, 20:00 · 👀 1.1K\n3️⃣ GEGEN x Pornceptual at OST, 34 hours 🖤 fetish dress code\n🕛 Thu 31 Dec, 23:59 → Sat 2 Jan, 10:00 · 👀 1.4K\n2️⃣ Power Dance Club at Kreuzwerk, 30 hours 🕺\n🕑 Fri 1 Jan, 14:00 → Sat 2 Jan, 20:00 · 👀 3.2K\n1️⃣ RSO: Null Reset, 82 hours 🍺 in an old brewery\n🕛 Thu 31 Dec, 23:59 → Mon 4 Jan, 10:00 · 👀 4.5K\n\n📊 Numbers from 27 December: 👀 = people interested on Resident Advisor\n🎟️ Check tickets and age limits there before you go 🪪\n📷 Party photos: other events\n\n👯 Who are you taking? The friend who still has no plan 😏\n\n🎉 @rso.berlin @power_dance_club @kreuzwerk.berlin @club.ost @renate.berlin\n🐻 Follow @berlinin30 for part 2: numbers 6 to 10.",
+  "text": "No plans for New Year's Eve in Berlin yet? Your ultimate club guide 🪩🔥\nBest New Year's Eve parties in Berlin 2026/27: the 5 most popular on Resident Advisor 🎆\n\n5️⃣ GEGEN x Pornceptual at OST, 34 hours 🖤 fetish dress code\n🕛 Thu 31 Dec, 23:59 → Sat 2 Jan, 10:00 · 👀 1.4K\n4️⃣ Power Dance Club at Kreuzwerk, 30 hours 🕺\n🕑 Fri 1 Jan, 14:00 → Sat 2 Jan, 20:00 · 👀 3.2K\n3️⃣ Polyamor x SESH at Lokschuppen + Astra 🚂\n🕘 Thu 31 Dec, 21:00 → Sat 2 Jan, 08:00 · 👀 3.5K\n2️⃣ RSO: Null Reset, 82 hours 🍺\n🕛 Thu 31 Dec, 23:59 → Mon 4 Jan, 10:00 · 👀 4.5K\n1️⃣ BCCO x 240KMH at Münze 🪙 (20+)\n🕘 Thu 31 Dec, 21:00 → Sat 2 Jan, 06:00 · 👀 4.7K\n\n🌙 Numbers 1 and 3 also open on Wed 30 Dec, 22:00\n📊 Numbers from 27 December: 👀 = people interested on Resident Advisor\n🎟️ Check tickets and age limits there before you go 🪪\n📷 Party photos: other events\n\n👯 Who are you taking? The friend who still has no plan 😏\n\n🎉 @rso.berlin @power_dance_club @kreuzwerk.berlin @club.ost\n🐻 Follow @berlinin30 for part 2: numbers 6 to 10.",
   "hashtags": [
    "Berlin",
    "BerlinTechno",
@@ -39,20 +37,24 @@
    "Silvester",
    "BerlinNightlife"
   ],
-  "alt_text": "Animated Berlin bear in party clothes counts down the five New Year parties in Berlin with the most interest on Resident Advisor on 27 December 2026: Renate, Climate at Backsteinboot, GEGEN x Pornceptual at OST, Power Dance Club at Kreuzwerk and RSO, with a map of all five."
+  "alt_text": "Animated Berlin bear in party clothes counts down the five New Year parties in Berlin with the most interest on Resident Advisor on 27 December 2026: GEGEN, Power Dance Club, Polyamor x SESH, RSO and BCCO x 240KMH, with a map."
  },
  "sources": [
   {
    "name": "Resident Advisor: Berlin events, most popular (27 December 2026)",
-   "url": "https://ra.co/events/de/berlin?week=2026-12-31"
+   "url": "https://ra.co/events/de/berlin?week=2026-12-30"
+  },
+  {
+   "name": "Resident Advisor: BCCO x 240KMH",
+   "url": "https://ra.co/events/2393223"
+  },
+  {
+   "name": "Resident Advisor: Polyamor x SESH",
+   "url": "https://ra.co/events/2446798"
   },
   {
    "name": "Techno Airlines: Berlin club marathons 2026/27 (hours)",
    "url": "https://www.technoairlines.com/blog/berlin-new-years-eve-2026-27-berghain-club-marathons"
-  },
-  {
-   "name": "visitBerlin: Club OST, next to Renate",
-   "url": "https://www.visitberlin.de/en/club-ost"
   }
  ],
  "scenes": [
@@ -60,7 +62,7 @@
    "say": "No plans for New Year's Eve yet? This is your ultimate guide to Berlin's clubs.",
    "visual": {
     "type": "hook",
-    "sticker": "NYE GUIDE · PART 1",
+    "sticker": "NYE GUIDE",
     "lines": [
      "NO NYE",
      "PLANS YET?"
@@ -94,58 +96,46 @@
     "type": "citymap",
     "theme": "night",
     "kicker": "RESIDENT ADVISOR, 27 DEC",
-    "fy": 900,
     "from": "none",
+    "fy": 900,
     "pins": [
      {
-      "lat": 52.4972,
-      "lon": 13.4651,
-      "label": "3. GEGEN",
+      "label": "5. GEGEN",
       "sub": "1.4K",
-      "more": [
-       [
-        "5. Renate",
-        "1.1K"
-       ]
-      ],
-      "label_at": [
-       20,
-       -300
-      ],
+      "color": "purple",
       "at": 0.5,
-      "color": "purple"
+      "lat": 52.4972,
+      "lon": 13.4651
      },
      {
-      "lat": 52.548,
-      "lon": 13.2198,
-      "label": "4. Climate",
-      "sub": "1.1K",
-      "at": 0.9,
-      "color": "green"
-     },
-     {
-      "lat": 52.503,
-      "lon": 13.4073,
-      "label": "2. Power Dance",
+      "label": "4. Power Dance",
       "sub": "3.2K",
-      "label_at": [
-       -170,
-       -245
-      ],
-      "at": 1.4,
-      "color": "orange"
+      "color": "orange",
+      "at": 0.8,
+      "lat": 52.503,
+      "lon": 13.4073
      },
      {
-      "lat": 52.45968,
-      "lon": 13.5056,
-      "label": "1. RSO",
+      "label": "3. Polyamor",
+      "sub": "3.5K",
+      "color": "green",
+      "at": 1.1,
+      "place": "raw"
+     },
+     {
+      "label": "2. RSO",
       "sub": "4.5K",
-      "label_at": [
-       0,
-       72
-      ],
+      "color": "blue",
+      "at": 1.5,
+      "lat": 52.45968,
+      "lon": 13.5056
+     },
+     {
+      "label": "1. BCCO",
+      "sub": "4.7K",
+      "color": "red",
       "at": 1.9,
-      "color": "red"
+      "place": "alte münze"
      }
     ]
    },
@@ -154,51 +144,11 @@
    "move": "hop"
   },
   {
-   "say": "Five: Renate. Sixty hours in an old apartment house.",
-   "show": "5: Renate. 60 hours in an old apartment house.",
-   "visual": {
-    "type": "number",
-    "label": "5. RENATE",
-    "value": "60 HOURS",
-    "sub": "from Thu 31 Dec, 22:00"
-   },
-   "pose": "celebrate",
-   "emotion": "star",
-   "move": "bounce",
-   "photo": "File:Wilde Renate Berlin Garden.jpg",
-   "photo_b": "File:Wilde Renate Berlin Decoration.jpg",
-   "focus": 0.7,
-   "lift": 0.4,
-   "full": true
-  },
-  {
-   "say": "Four: Climate. Twenty-seven hours on an island in Spandau, with a dragon!",
-   "show": "4: Climate. 27 hours on an island in Spandau, with a dragon!",
+   "say": "Five: GEGEN, at OST. Streetwear? No. Think latex and leather.",
+   "show": "5: GEGEN, at OST. Streetwear? No. Think latex and leather.",
    "visual": {
     "type": "headline",
-    "kicker": "4. CLIMATE",
-    "title": "27 HOURS",
-    "sub": "from Fri 1 Jan, 17:00"
-   },
-   "pose": "celebrate",
-   "emotion": "party",
-   "move": "dance",
-   "photo": "File:Berlin-eiswerder 1 denis-apel.jpg",
-   "toon": {
-    "set": "drac",
-    "photo_full": true,
-    "photo_at": -1,
-    "photo_until": "@with"
-   },
-   "bear_x": 112,
-   "bear_size": 170
-  },
-  {
-   "say": "Three: GEGEN, at OST. Streetwear? No. Think latex and leather.",
-   "show": "3: GEGEN, at OST. Streetwear? No. Think latex and leather.",
-   "visual": {
-    "type": "headline",
-    "kicker": "3. GEGEN",
+    "kicker": "5. GEGEN",
     "title": "34 HOURS",
     "sub": "from Thu 31 Dec, 23:59"
    },
@@ -217,11 +167,11 @@
    "bear_size": 170
   },
   {
-   "say": "Two: Power Dance Club. It starts on New Year's Day, at two in the afternoon.",
-   "show": "2: Power Dance Club. It starts on New Year's Day, at 2 in the afternoon.",
+   "say": "Four: Power Dance Club. It starts on New Year's Day, at two in the afternoon.",
+   "show": "4: Power Dance Club. It starts on New Year's Day, at 2 in the afternoon.",
    "visual": {
     "type": "versus",
-    "kicker": "2. POWER DANCE CLUB: 30 H",
+    "kicker": "4. POWER DANCE CLUB: 30 H",
     "left": {
      "label": "STARTS FRI",
      "value": "14:00"
@@ -241,21 +191,54 @@
    "full": true
   },
   {
-   "say": "And number one: RSO. Eighty-two hours, in an old brewery!",
-   "show": "And number 1: RSO. 82 hours, in an old brewery!",
+   "say": "Three: Polyamor and SESH. One party in two halls, until Saturday morning.",
+   "show": "3: Polyamor x SESH. One party in 2 halls, until Saturday morning.",
    "visual": {
     "type": "number",
-    "label": "1. RSO",
+    "label": "3. POLYAMOR X SESH",
+    "value": "35 HOURS",
+    "sub": "from Thu 31 Dec, 21:00"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:RAW Berlin Entrance at night.jpg",
+   "photo_b": "File:Friedrichshain by night (Berlin, July 10th, 2025) - 10 RAW Gelände Nightclub.jpg",
+   "full": true,
+   "lift": 0.35
+  },
+  {
+   "say": "Two: RSO. Eighty-two hours, in an old brewery!",
+   "show": "2: RSO. 82 hours, in an old brewery!",
+   "visual": {
+    "type": "number",
+    "label": "2. RSO",
     "value": "82 HOURS",
     "sub": "until Mon 4 Jan, 10:00"
    },
    "pose": "celebrate",
-   "emotion": "euro",
+   "emotion": "shock",
    "move": "shake",
    "photo": "File:BQuell 01.jpg",
    "photo_b": "File:Bärenquell Maschinenhaus.JPG",
    "focus": 0.3,
    "lift": 0.35,
+   "full": true
+  },
+  {
+   "say": "And number one: BCCO, at Münze. A rave in Berlin's old money factory!",
+   "show": "And number 1: BCCO, at Münze. A rave in Berlin's old money factory!",
+   "visual": {
+    "type": "number",
+    "label": "1. BCCO X 240KMH",
+    "value": "33 HOURS",
+    "sub": "from Thu 31 Dec, 21:00"
+   },
+   "pose": "celebrate",
+   "emotion": "euro",
+   "move": "bounce",
+   "photo": "File:Münzprägeanstalt der Alten Münze Berlin-Mitte.jpg",
+   "photo_b": "File:Berlin, Mitte, Molkenmarkt, Münze 01.jpg",
    "full": true
   },
   {
@@ -267,11 +250,11 @@
     "line2": "NUMBERS 6 TO 10",
     "verdict": "SLEEP IN 2027"
    },
-   "pose": "point_down",
    "emotion": "happy",
-   "move": "hop",
    "photo": "File:New Year Berlin.jpg",
-   "focus": 0.45
+   "focus": 0.45,
+   "pose": "point_down",
+   "move": "hop"
   }
  ]
 }
