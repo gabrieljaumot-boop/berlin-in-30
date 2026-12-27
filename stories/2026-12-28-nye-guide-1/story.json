@@ -82,14 +82,14 @@
    "focus": 0.45,
    "toon": {
     "set": "llit",
-    "focs": true,
+    "focs": "all",
     "hora0": "23:30",
     "hora": "23:59",
     "wake": "@beat",
     "day": 0,
     "photo_full": true,
     "photo_at": -1,
-    "photo_until": 0.9
+    "photo_until": 1.2
    },
    "bear_x": 112,
    "bear_size": 175
@@ -100,7 +100,8 @@
    "visual": {
     "type": "citymap",
     "theme": "night",
-    "kicker": "TOP 5 ON RA, 27 DEC",
+    "kicker": "RESIDENT ADVISOR, 27 DEC",
+    "fy": 900,
     "from": "none",
     "pins": [
      {
@@ -174,6 +175,7 @@
    "photo": "File:Wilde Renate Berlin Garden.jpg",
    "photo_b": "File:Wilde Renate Berlin Decoration.jpg",
    "focus": 0.7,
+   "lift": 0.4,
    "full": true
   },
   {
@@ -181,7 +183,9 @@
    "show": "4: Climate. 27 hours on an island in Spandau, with a dragon!",
    "visual": {
     "type": "headline",
-    "title": "4. CLIMATE: 27 HOURS"
+    "kicker": "4. CLIMATE",
+    "title": "27 HOURS",
+    "sub": "from Fri 1 Jan, 17:00"
    },
    "pose": "celebrate",
    "emotion": "party",
@@ -201,7 +205,9 @@
    "show": "3: GEGEN, at OST. Streetwear? No. Think latex and leather.",
    "visual": {
     "type": "headline",
-    "title": "3. GEGEN: 34 HOURS"
+    "kicker": "3. GEGEN",
+    "title": "34 HOURS",
+    "sub": "from Thu 31 Dec, 23:59"
    },
    "pose": "point_up",
    "emotion": "cheeky",
@@ -222,7 +228,7 @@
    "show": "2: Power Dance Club. It starts on New Year's Day, at 2 in the afternoon.",
    "visual": {
     "type": "versus",
-    "kicker": "2. POWER DANCE CLUB",
+    "kicker": "2. POWER DANCE CLUB: 30 H",
     "left": {
      "label": "STARTS FRI",
      "value": "14:00"
@@ -254,8 +260,9 @@
    "emotion": "euro",
    "move": "shake",
    "photo": "File:BQuell 01.jpg",
-   "photo_b": "File:Bärenquell brauerei.jpg",
+   "photo_b": "File:Bärenquell Maschinenhaus.JPG",
    "focus": 0.3,
+   "lift": 0.35,
    "full": true
   },
   {
