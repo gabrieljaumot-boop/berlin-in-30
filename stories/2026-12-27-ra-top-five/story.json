@@ -1,0 +1,233 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "hook_lift": 0.2,
+ "slug": "ra-top-five",
+ "seed": 2741,
+ "outfit": "nye",
+ "cover": "left",
+ "send_to": "the friend who still has no New Year plan",
+ "german": [
+  "Kreuzwerk",
+  "Spandau",
+  "Renate"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE DRAGON",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Interested on Resident Advisor on 27 December: RSO 4.5K, Power Dance Club 3.2K, GEGEN x Pornceptual 1.4K, Climate 1.1K, Renate 1.1K. Check tickets on Resident Advisor before you go. Which one is yours: 1, 2, 3, 4 or 5?",
+ "story_poll": {
+  "q": "New Year in Berlin?",
+  "a": "82 hours",
+  "b": "In bed by 1"
+ },
+ "caption": {
+  "text": "Berlin's 5 most wanted New Year parties, ranked by Resident Advisor 🪩🔥\nBest techno parties in Berlin for New Year's Eve 2026/27 🎆\n\n1️⃣ RSO: Null Reset, 82 hours 🍺 in an old brewery\n🕛 Thu 31 Dec, 23:59 → Mon 4 Jan, 10:00 · 👀 4.5K\n2️⃣ Power Dance Club at Kreuzwerk, 30 hours 🥪\n🕑 Fri 1 Jan, 14:00 → Sat 2 Jan, 20:00 · 👀 3.2K\n3️⃣ GEGEN x Pornceptual at OST, 34 hours 🖤 fetish dress code\n🕛 Thu 31 Dec, 23:59 → Sat 2 Jan, 10:00 · 👀 1.4K\n4️⃣ Climate at Backsteinboot, 27 hours 🐉\n🕔 Fri 1 Jan, 17:00 → Sat 2 Jan, 20:00 · 👀 1.1K\n5️⃣ Renate, 60 hours 🏚️\n🕙 Thu 31 Dec, 22:00 → Sun 3 Jan, 10:00 · 👀 1.1K\n\n👀 = people interested on Resident Advisor, 27 December\n🎟️ Check tickets and age limits there before you go 🪪\n📷 Party and dragon photos: other events\n\n👯 Who are you taking? The friend who still has no plan 😏\n\n🎉 @rso.berlin @power_dance_club @kreuzwerk.berlin @club.ost @renate.berlin\n🐻 Follow @berlinin30 for Berlin club secrets.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "BerlinNYE",
+   "Silvester",
+   "BerlinNightlife"
+  ],
+  "alt_text": "Animated Berlin bear in party clothes ranks the five Berlin New Year parties with the most interest on Resident Advisor on 27 December 2026: RSO, Power Dance Club at Kreuzwerk, GEGEN x Pornceptual at OST, Climate at Backsteinboot and Renate, with a map of all five."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: Berlin events, most popular (27 December 2026)",
+   "url": "https://ra.co/events/de/berlin?week=2026-12-31"
+  },
+  {
+   "name": "Techno Airlines: Berlin club marathons 2026/27 (hours)",
+   "url": "https://www.technoairlines.com/blog/berlin-new-years-eve-2026-27-berghain-club-marathons"
+  },
+  {
+   "name": "visitBerlin: Club OST, next to Renate",
+   "url": "https://www.visitberlin.de/en/club-ost"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's most wanted party is in an old brewery. Number two starts after lunch.",
+   "visual": {
+    "type": "hook",
+    "sticker": "NEW YEAR TOP 5",
+    "lines": [
+     "BERLIN'S MOST",
+     "WANTED PARTY"
+    ],
+    "lines2": [
+     "NUMBER 2 STARTS",
+     "AFTER LUNCH"
+    ],
+    "hot": [
+     "WANTED PARTY",
+     "AFTER LUNCH"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "hop",
+   "jump": true,
+   "photo": "File:BQuell 01.jpg",
+   "focus": 0.3,
+   "toon": {
+    "set": "club_ext",
+    "style": "plain",
+    "day": 1,
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "from_": 0,
+    "to": 14,
+    "at": "@lunch",
+    "obre": "@starts",
+    "queue": 4,
+    "bouncer": true
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "Number one is RSO. Eighty-two hours! And four and a half thousand people are interested on Resident Advisor.",
+   "show": "Number 1 is RSO. 82 hours! And 4,500 people are interested on Resident Advisor.",
+   "visual": {
+    "type": "number",
+    "label": "1. RSO",
+    "value": "82 HOURS",
+    "sub": "4.5K interested"
+   },
+   "pose": "celebrate",
+   "emotion": "shock",
+   "move": "bounce",
+   "photo": "File:Bärenquell Maschinenhaus.JPG",
+   "photo_b": "File:Great Cookies Nightclub Berlin.jpg",
+   "lift": 0.3,
+   "full": true
+  },
+  {
+   "say": "Two: Power Dance Club at Kreuzwerk. New Year's Day, two pm, for thirty hours.",
+   "show": "2: Power Dance Club at Kreuzwerk. New Year's Day, 2 pm, for 30 hours.",
+   "visual": {
+    "type": "versus",
+    "kicker": "2. POWER DANCE CLUB",
+    "left": {
+     "label": "STARTS FRI",
+     "value": "14:00"
+    },
+    "right": {
+     "label": "ENDS SAT",
+     "value": "20:00"
+    }
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:2010-Aqua-Butzke-Lobeckstr-Berlin-Kreuzberg-B.jpg",
+   "photo_b": "File:Tresor Nightclub Berlin DJ 11.jpg",
+   "focus": 0.75,
+   "focus_b": 0.6,
+   "full": true
+  },
+  {
+   "say": "Three: GEGEN, at OST. Streetwear? No chance. Think latex and leather.",
+   "show": "3: GEGEN, at OST. Streetwear? No chance. Think latex and leather.",
+   "visual": {
+    "type": "headline",
+    "title": "3. GEGEN at OST"
+   },
+   "pose": "point_up",
+   "emotion": "cheeky",
+   "move": "peek",
+   "toon": {
+    "set": "porta",
+    "mode": "roba",
+    "look": "leather",
+    "no": "@chance",
+    "ok": "@latex",
+    "c": 0
+   },
+   "bear_x": 112,
+   "bear_size": 170
+  },
+  {
+   "say": "Four: Climate, on an island in Spandau. Twenty-seven hours, with a dragon!",
+   "show": "4: Climate, on an island in Spandau. 27 hours, with a dragon!",
+   "visual": {
+    "type": "number",
+    "label": "4. CLIMATE",
+    "value": "27 HOURS",
+    "sub": "Friday, 1 January"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Berlin-eiswerder 1 denis-apel.jpg",
+   "photo_b": "File:Dragon dance at China 1 (tall).jpg",
+   "full": true
+  },
+  {
+   "say": "Five: Renate. Sixty hours, right next door to number three.",
+   "show": "5: Renate. 60 hours, right next door to number 3.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "All 5 on one map",
+    "width": 30000,
+    "pins": [
+     {
+      "lat": 52.45968,
+      "lon": 13.5056,
+      "label": "1. RSO",
+      "sub": "82 h",
+      "color": "red"
+     },
+     {
+      "lat": 52.503,
+      "lon": 13.4073,
+      "label": "2. Power Dance",
+      "sub": "30 h",
+      "color": "orange"
+     },
+     {
+      "lat": 52.4972,
+      "lon": 13.4651,
+      "label": "3. GEGEN + 5. Renate",
+      "sub": "34 h + 60 h",
+      "color": "purple"
+     },
+     {
+      "lat": 52.548,
+      "lon": 13.2198,
+      "label": "4. Climate",
+      "sub": "27 h",
+      "color": "green"
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "hop"
+  },
+  {
+   "say": "Which one are you dancing at? Follow for Berlin club secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "ONE TO FIVE:",
+    "line2": "WHERE ARE YOU?",
+    "verdict": "SLEEP IN 2027",
+    "follow_reason": "CLUB SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "happy",
+   "move": "hop",
+   "photo": "File:BQuell 01.jpg",
+   "focus": 0.3
+  }
+ ]
+}
