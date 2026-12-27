@@ -101,7 +101,7 @@
     "theme": "night",
     "kicker": "5 FAMOUS CLUBS",
     "from": "none",
-    "fy": 900,
+    "fy": 860,
     "pins": [
      {
       "label": "OXI",
@@ -124,20 +124,15 @@
       "color": "blue",
       "at": 0.8,
       "place": "tresor",
+      "more": [
+       [
+        "KitKat",
+        "1 Jan"
+       ]
+      ],
       "label_at": [
-       -150,
-       -250
-      ]
-     },
-     {
-      "label": "KitKat",
-      "sub": "1 Jan",
-      "color": "pink",
-      "at": 1.1,
-      "place": "kitkat",
-      "label_at": [
-       -190,
-       -90
+       0,
+       -270
       ]
      },
      {
@@ -179,8 +174,8 @@
    "pose": "explain",
    "emotion": "cool",
    "move": "slide",
-   "photo": "File:Aufbau-Verlag-Haus.Moritzplatz.Berlin.JPG",
-   "photo_b": "File:Berlin, Kreuzberg, Prinzenstrasse 85, Aufbau-Haus.jpg",
+   "photo": "File:Aufbau Haus am Moritzplatz.JPG",
+   "photo_b": "File:Aufbau-Verlag-Haus.Moritzplatz.Berlin.JPG",
    "full": true
   },
   {
@@ -213,7 +208,6 @@
    "emotion": "cheeky",
    "move": "dance",
    "photo": "File:KitKatClub Berlin 1.jpg",
-   "photo_b": "File:Glitter close up.jpg",
    "full": true
   },
   {

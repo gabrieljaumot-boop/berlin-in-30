@@ -97,7 +97,7 @@
     "theme": "night",
     "kicker": "RESIDENT ADVISOR, 27 DEC",
     "from": "none",
-    "fy": 900,
+    "fy": 860,
     "pins": [
      {
       "label": "5. GEGEN",
@@ -112,6 +112,10 @@
       "sub": "3.2K",
       "color": "orange",
       "at": 0.8,
+      "label_at": [
+       0,
+       66
+      ],
       "lat": 52.503,
       "lon": 13.4073
      },
@@ -135,6 +139,10 @@
       "sub": "4.7K",
       "color": "red",
       "at": 1.9,
+      "label_at": [
+       0,
+       -212
+      ],
       "place": "alte münze"
      }
     ]
@@ -203,7 +211,7 @@
    "emotion": "party",
    "move": "dance",
    "photo": "File:RAW Berlin Entrance at night.jpg",
-   "photo_b": "File:Friedrichshain by night (Berlin, July 10th, 2025) - 10 RAW Gelände Nightclub.jpg",
+   "photo_b": "File:Friedrichshain by night, Berlin, July 10th, 2025 - 10 RAW Gelände Nightclub.jpg",
    "full": true,
    "lift": 0.35
   },

@@ -86,7 +86,7 @@
    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg",
    "focus": 0.42,
    "cut": {
-    "photo": "File:Kater Blau Berlin Interior.jpg",
+    "photo": "File:Club Weisser Hase in Berlin 2025 NYE.jpg",
     "focus": 0.5
    },
    "bear_x": 112,
@@ -100,7 +100,7 @@
     "theme": "night",
     "kicker": "RESIDENT ADVISOR, 27 DEC",
     "from": "none",
-    "fy": 900,
+    "fy": 860,
     "pins": [
      {
       "label": "10. Kater",
@@ -114,6 +114,10 @@
       "sub": "926",
       "color": "orange",
       "at": 0.8,
+      "label_at": [
+       20,
+       66
+      ],
       "lat": 52.48793,
       "lon": 13.47747
      },
@@ -122,6 +126,10 @@
       "sub": "1.1K",
       "color": "purple",
       "at": 1.1,
+      "label_at": [
+       -138,
+       20
+      ],
       "place": "renate"
      },
      {
@@ -158,8 +166,8 @@
    "pose": "celebrate",
    "emotion": "star",
    "move": "bounce",
-   "photo": "File:Kater Blau Berlin Acidbogen Stage.jpg",
-   "photo_b": "File:Kater Blau Berlin Neon Sign.jpg",
+   "photo": "File:Kater Blau Berlin.JPG",
+   "photo_b": "File:Kater Blau Berlin Acidbogen Stage.jpg",
    "full": true
   },
   {

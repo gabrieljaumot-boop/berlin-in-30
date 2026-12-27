@@ -91,7 +91,7 @@
    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 27.jpg",
    "focus": 0.45,
    "cut": {
-    "photo": "File:Kater Blau Berlin Neon Sign.jpg",
+    "photo": "File:Rave is King - Flickr - kadluba.jpg",
     "focus": 0.5
    },
    "bear_x": 112,
@@ -105,13 +105,17 @@
     "theme": "night",
     "kicker": "5 WILD CARDS",
     "from": "none",
-    "fy": 900,
+    "fy": 860,
     "pins": [
      {
       "label": "about blank",
       "sub": "57 h",
       "color": "purple",
       "at": 0.2,
+      "label_at": [
+       120,
+       68
+      ],
       "place": "about blank"
      },
      {
@@ -126,8 +130,12 @@
       "sub": "1920s",
       "color": "blue",
       "at": 0.8,
-      "lat": 52.4968,
-      "lon": 13.4522
+      "label_at": [
+       -190,
+       30
+      ],
+      "lat": 52.49684,
+      "lon": 13.45166
      },
      {
       "label": "Slowester",
