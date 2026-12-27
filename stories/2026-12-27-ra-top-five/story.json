@@ -20,14 +20,14 @@
   "from": 1,
   "to": 3
  },
- "pinned_comment": "Interested on Resident Advisor on 27 December: RSO 4.5K, Power Dance Club 3.2K, GEGEN x Pornceptual 1.4K, Climate 1.1K, Renate 1.1K. Check tickets on Resident Advisor before you go. Which one is yours: 1, 2, 3, 4 or 5?",
+ "pinned_comment": "Numbers from today, 27 December (people interested on Resident Advisor): RSO 4.5K, Power Dance Club 3.2K, GEGEN x Pornceptual 1.4K, Climate 1.1K, Renate 1.1K. Check tickets on Resident Advisor before you go. Which one is yours: 1, 2, 3, 4 or 5?",
  "story_poll": {
   "q": "New Year in Berlin?",
   "a": "82 hours",
   "b": "In bed by 1"
  },
  "caption": {
-  "text": "Berlin's 5 most wanted New Year parties, ranked by Resident Advisor 🪩🔥\nBest techno parties in Berlin for New Year's Eve 2026/27 🎆\n\n1️⃣ RSO: Null Reset, 82 hours 🍺 in an old brewery\n🕛 Thu 31 Dec, 23:59 → Mon 4 Jan, 10:00 · 👀 4.5K\n2️⃣ Power Dance Club at Kreuzwerk, 30 hours 🥪\n🕑 Fri 1 Jan, 14:00 → Sat 2 Jan, 20:00 · 👀 3.2K\n3️⃣ GEGEN x Pornceptual at OST, 34 hours 🖤 fetish dress code\n🕛 Thu 31 Dec, 23:59 → Sat 2 Jan, 10:00 · 👀 1.4K\n4️⃣ Climate at Backsteinboot, 27 hours 🐉\n🕔 Fri 1 Jan, 17:00 → Sat 2 Jan, 20:00 · 👀 1.1K\n5️⃣ Renate, 60 hours 🏚️\n🕙 Thu 31 Dec, 22:00 → Sun 3 Jan, 10:00 · 👀 1.1K\n\n👀 = people interested on Resident Advisor, 27 December\n🎟️ Check tickets and age limits there before you go 🪪\n📷 Party photos: other events\n\n👯 Who are you taking? The friend who still has no plan 😏\n\n🎉 @rso.berlin @power_dance_club @kreuzwerk.berlin @club.ost @renate.berlin\n🐻 Follow @berlinin30 for Berlin club secrets.",
+  "text": "Berlin's 5 most wanted New Year parties today (27 December), ranked by Resident Advisor 🪩🔥\nBest techno parties in Berlin for New Year's Eve 2026/27 🎆\n\n1️⃣ RSO: Null Reset, 82 hours 🍺 in an old brewery\n🕛 Thu 31 Dec, 23:59 → Mon 4 Jan, 10:00 · 👀 4.5K\n2️⃣ Power Dance Club at Kreuzwerk, 30 hours 🥪\n🕑 Fri 1 Jan, 14:00 → Sat 2 Jan, 20:00 · 👀 3.2K\n3️⃣ GEGEN x Pornceptual at OST, 34 hours 🖤 fetish dress code\n🕛 Thu 31 Dec, 23:59 → Sat 2 Jan, 10:00 · 👀 1.4K\n4️⃣ Climate at Backsteinboot, 27 hours 🐉\n🕔 Fri 1 Jan, 17:00 → Sat 2 Jan, 20:00 · 👀 1.1K\n5️⃣ Renate, 60 hours 🏚️\n🕙 Thu 31 Dec, 22:00 → Sun 3 Jan, 10:00 · 👀 1.1K\n\n📊 Numbers from today, 27 December: 👀 = people interested on Resident Advisor\n🎟️ Check tickets and age limits there before you go 🪪\n📷 Party photos: other events\n\n👯 Who are you taking? The friend who still has no plan 😏\n\n🎉 @rso.berlin @power_dance_club @kreuzwerk.berlin @club.ost @renate.berlin\n🐻 Follow @berlinin30 for Berlin club secrets.",
   "hashtags": [
    "Berlin",
    "BerlinTechno",
@@ -94,13 +94,13 @@
    "bear_size": 180
   },
   {
-   "say": "It's RSO. Eighty-two hours! Forty-five hundred people are interested on Resident Advisor.",
-   "show": "It's RSO. 82 hours! 4,500 people are interested on Resident Advisor.",
+   "say": "It's RSO. Eighty-two hours! Today, forty-five hundred people are interested on Resident Advisor.",
+   "show": "It's RSO. 82 hours! Today, 4,500 people are interested on Resident Advisor.",
    "visual": {
     "type": "number",
     "label": "1. RSO",
     "value": "82 HOURS",
-    "sub": "4.5K interested"
+    "sub": "4.5K interested on 27 Dec"
    },
    "pose": "celebrate",
    "emotion": "shock",
