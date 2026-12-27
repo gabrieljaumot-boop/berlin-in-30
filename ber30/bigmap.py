@@ -358,7 +358,7 @@ def _settle(s):
     """A resting zoom that is not in the middle of a crossfade between two detail levels."""
     k = max(0, math.ceil(math.log2(s / LV[0]))); return LV[k - 1] * 0.93 if 0 < k < len(LV) and LV[k - 1] * 0.94 < s < LV[k - 1] * 1.23 and k > 1 else s
 
-def _fit(pts, head, foot, lo=0.05, hi=0.85, settle=_settle, SAFE=SAFE):
+def _fit(pts, head, foot, lo=0.034, hi=0.85, settle=_settle, SAFE=SAFE):
     """Camera that shows all plane points inside SAFE. head / foot: px needed above / below each point (pin, landmark, label)."""
     p, head, foot = np.array(pts, float), np.array(head, float), np.array(foot, float); c = (p.min(0) + p.max(0)) / 2; best = None
     for s in np.geomspace(hi, lo, 60):

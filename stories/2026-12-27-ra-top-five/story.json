@@ -3,10 +3,10 @@
  "dim": 0.34,
  "zoom": 0.16,
  "topic": "plans",
- "series": "LOCALS DON'T TELL YOU",
+ "series": "BEST OF BERLIN",
  "hook_lift": 0.2,
  "slug": "ra-top-five",
- "seed": 2741,
+ "seed": 2744,
  "outfit": "nye",
  "cover": "left",
  "send_to": "the friend who still has no New Year plan",
@@ -106,8 +106,8 @@
    "emotion": "shock",
    "move": "bounce",
    "photo": "File:Bärenquell brauerei.jpg",
-   "photo_b": "File:Great Cookies Nightclub Berlin.jpg",
-   "lift": 0.3,
+   "photo_b": "File:Rave is King - Flickr - kadluba.jpg",
+   "lift": 0.45,
    "full": true
   },
   {
@@ -172,7 +172,7 @@
     "set": "drac",
     "photo_full": true,
     "photo_at": -1,
-    "photo_until": "@with-0.1"
+    "photo_until": "@with"
    },
    "bear_x": 112,
    "bear_size": 170
@@ -183,14 +183,15 @@
    "visual": {
     "type": "citymap",
     "theme": "night",
-    "kicker": "All 5 on one map",
-    "width": 30000,
+    "kicker": "5. RENATE: 60 HOURS",
+    "from": "none",
     "pins": [
      {
       "lat": 52.45968,
       "lon": 13.5056,
       "label": "1. RSO",
       "sub": "82 h",
+      "at": 0.1,
       "color": "red"
      },
      {
@@ -198,13 +199,15 @@
       "lon": 13.4073,
       "label": "2. Power Dance",
       "sub": "30 h",
+      "at": 0.5,
       "color": "orange"
      },
      {
       "lat": 52.4972,
       "lon": 13.4651,
-      "label": "3. GEGEN + 5. Renate",
-      "sub": "34 h + 60 h",
+      "label": "3 + 5",
+      "sub": "NEXT DOOR",
+      "at": 2.0,
       "color": "purple"
      },
      {
@@ -212,6 +215,7 @@
       "lon": 13.2198,
       "label": "4. Climate",
       "sub": "27 h",
+      "at": 0.9,
       "color": "green"
      }
     ]
