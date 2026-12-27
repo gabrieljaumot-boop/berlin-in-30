@@ -191,15 +191,24 @@
    "say": "And if you want techno later? You're on RAW, with clubs right next door.",
    "show": "And if you want techno later? You're on RAW, with clubs right next door.",
    "visual": {
-    "type": "icon_text",
-    "icon": "music",
-    "title": "YOU'RE ON RAW",
-    "pill": "CLUBS NEXT DOOR"
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "Clubs next door",
+    "pins": [
+     {
+      "lat": 52.50757,
+      "lon": 13.455,
+      "label": "Badehaus",
+      "sub": "RAW-Gelände",
+      "icon": "music",
+      "color": "purple"
+     }
+    ]
    },
    "pose": "celebrate",
    "emotion": "smug",
    "move": "peek",
-   "photo": "File:Friedrichshain by night, Berlin, July 10th, 2025 - 7 RAW Gelände Youth.jpg"
+   "bear_x": 180
   },
   {
    "say": "Reggaeton or cumbia first? Follow for more Berlin parties!",

@@ -425,7 +425,7 @@ def pin_times(v, dur, first=False): return [t for t in plan(v, dur, first)["at"]
 def camera(pl, lt):
     ks = pl["keys"]; k = [q for q in ks if q[0] <= lt] or ks[:1]; t0, t1, a, b = k[-1]
     u, v, s = _fly(a, b, _smooth((lt - t0) / max(0.01, t1 - t0)))
-    return Cam(u, v, s * (1 + min(0.06, 0.012 * max(0.0, lt - t0))))             # never quite still: slow push-in
+    return Cam(u, v, s * (1 + min(0.06, 0.012 * max(0.0, lt - t0))), fy=pl["v"].get("fy", FY))             # never quite still: slow push-in
 
 # ------------------------------------------------------------------ overlays
 def blit(im, spr, ax, ay, x, y, k=1.0, rot=0.0, alpha=1.0):
@@ -571,7 +571,7 @@ def _k0(v, n): return v.get("pin_size", 0.7 if v.get("route") else 0.92 if n <= 
 
 def _pins(im, pl, c, lt, first):
     v = pl["v"]; n = len(pl["pins"]); tour = v.get("view") == "tour" and n > 1; ks = pl["keys"]; k0 = _k0(v, n)
-    lift = _lift(pl, c); xy = [tuple(float(q) for q in c.xy(*p)) for p in pl["P"]]; order = sorted(range(n), key=lambda i: xy[i][1]); final = Cam(*ks[-1][3]) if not tour else None
+    lift = _lift(pl, c); xy = [tuple(float(q) for q in c.xy(*p)) for p in pl["P"]]; order = sorted(range(n), key=lambda i: xy[i][1]); final = Cam(*ks[-1][3], fy=v.get("fy", FY)) if not tour else None
     lay = _layout(pl, final, k0) if not tour else None
     for i in order:                                                     # pins, far ones first
         p, (x, y), at = pl["pins"][i], xy[i], pl["at"][i]; f = 1.0 if at <= -1 else prog(lt, at, 0.42); col = colour(p.get("color"), colour(v.get("color"), RED))
@@ -606,6 +606,7 @@ def _layout(pl, cam, k0):
     """Label offsets for the settled view: no label covers a pin or another label."""
     if "_lay" in pl: return pl["_lay"]
     v, n = pl["v"], len(pl["pins"]); xy = [tuple(float(q) for q in cam.xy(*p)) for p in pl["P"]]; lift = _lift(pl, cam); heads = [(x - 66 * k0, y - 215 * k0 - l, x + 66 * k0, y + 6) for (x, y), l in zip(xy, lift)]; used, out = [], [None] * n
+    low = v.get("fy", FY) - FY                                       # "fy": the target sits lower on screen (room for a hook title)
     way = np.stack(cam.xy(*_dense(pl["route"][0]).T), 1) if pl["route"] else np.zeros((0, 2))
     over = lambda a, b: max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
     for i in sorted(range(n), key=lambda i: xy[i][1]):
@@ -615,7 +616,7 @@ def _layout(pl, cam, k0):
         top = -226 * k0 - lift[i]
         for rank, (dx, dy) in enumerate(((0, h / 2 + 10), (0, top - h / 2 + 6), (w / 2 + 62 * k0, -140 * k0), (-w / 2 - 62 * k0, -140 * k0), (w / 2 + 30, -20), (-w / 2 - 30, -20), (0, h / 2 + 70), (0, top - h - 20))):
             cx = min(max(x + dx, 24 + w / 2), 1056 - w / 2); r = (cx - w / 2 + 12, y + dy - h / 2 + 12, cx + w / 2 - 12, y + dy + h / 2 - 12)
-            cost = rank * 300 + 6 * sum(over(r, q) for q in used) + 4 * sum(over(r, q) for j, q in enumerate(heads)) + 700 * int(((way[:, 0] > r[0]) & (way[:, 0] < r[2]) & (way[:, 1] > r[1]) & (way[:, 1] < r[3])).sum()) + (0 if SAFE[1] - 40 < r[1] and r[3] < 1130 else 40000)
+            cost = rank * 300 + 6 * sum(over(r, q) for q in used) + 4 * sum(over(r, q) for j, q in enumerate(heads)) + 700 * int(((way[:, 0] > r[0]) & (way[:, 0] < r[2]) & (way[:, 1] > r[1]) & (way[:, 1] < r[3])).sum()) + (0 if SAFE[1] - 40 < r[1] - low and r[3] - low < 1130 else 40000)
             if best is None or cost < best[0]: best = (cost, dx, dy, r)
         used.append(best[3]); out[i] = best[1:3]
     pl["_lay"] = out; return out

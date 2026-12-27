@@ -106,16 +106,26 @@
    "say": "Four kilometres. Down Unter den Linden, around the Berliner Dom, and back.",
    "show": "4 kilometres. Down Unter den Linden, around the Berliner Dom, and back.",
    "visual": {
-    "type": "number",
-    "label": "THE ROUTE",
-    "value": "4 KM",
-    "sub": "Gate → Dom → Gate"
+    "type": "citymap",
+    "kicker": "4 km: gate, Dom, gate",
+    "route": "walk",
+    "pins": [
+     {
+      "place": "brandenburger tor",
+      "label": "Start + finish",
+      "color": "green"
+     },
+     {
+      "place": "berliner dom",
+      "label": "Berliner Dom"
+     }
+    ],
+    "fy": 850
    },
    "pose": "point_up",
    "emotion": "cool",
    "move": "bounce",
-   "photo": "File:Promenade Unter den Linden Berlin 2021-10-29 05.jpg",
-   "photo_b": "File:Berliner Dom im Winter.JPG"
+   "bear_x": 900
   },
   {
    "say": "No registration, no fee. You just show up.",

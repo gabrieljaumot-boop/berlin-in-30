@@ -114,19 +114,32 @@
    "say": "There are three zones: Alexanderplatz, part of Sonnenallee, and part of the Märkisches Viertel.",
    "show": "There are 3 zones: Alexanderplatz, part of Sonnenallee, and part of the Märkisches Viertel.",
    "visual": {
-    "type": "list",
-    "kicker": "THREE ZONES",
-    "items": [
-     "Alexanderplatz",
-     "Sonnenallee (part)",
-     "Märkisches Viertel (part)"
-    ]
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "Three zones",
+    "pins": [
+     {
+      "place": "alexanderplatz",
+      "label": "Alexanderplatz"
+     },
+     {
+      "lat": 52.4863,
+      "lon": 13.4325,
+      "label": "Sonnenallee",
+      "sub": "part"
+     },
+     {
+      "place": "märkisches viertel",
+      "label": "Märkisches Viertel",
+      "sub": "part"
+     }
+    ],
+    "fy": 850
    },
    "pose": "point_up",
    "emotion": "worried",
    "move": "bounce",
-   "photo": "File:Alexanderplatz Berlin at night 2024-01-21 04.jpg",
-   "photo_b": "File:Berlin - Sonnenallee 330 - New Year's Day 2023 (1).jpg"
+   "bear_x": 900
   },
   {
    "say": "Knives are banned there too. Even a small pocket knife.",

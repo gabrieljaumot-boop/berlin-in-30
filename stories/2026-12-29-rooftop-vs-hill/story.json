@@ -109,16 +109,23 @@
    "say": "The hill is right next to Teufelsberg. You can see far across the city.",
    "show": "The hill is right next to Teufelsberg. You can see far across the city.",
    "visual": {
-    "type": "headline",
-    "kicker": "DRACHENBERG",
-    "title": "THE WHOLE CITY",
-    "sub": "Next to Teufelsberg"
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "Free fireworks view",
+    "pins": [
+     {
+      "place": "drachenberg",
+      "label": "Drachenberg",
+      "sub": "€0",
+      "color": "green"
+     }
+    ],
+    "width": 1700
    },
    "pose": "point_up",
    "emotion": "star",
    "move": "bounce",
-   "photo": "File:Berlin-Mitte from Drachenberg during new year celebration 2023 28.jpg",
-   "photo_b": "File:Berlin from Drachenberg during new year celebration 2023 25.jpg"
+   "bear_x": 900
   },
   {
    "say": "But there's no bar up there. Bring tea, a blanket and a torch.",
