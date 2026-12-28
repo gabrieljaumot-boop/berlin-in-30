@@ -68,12 +68,11 @@
      "IN THESE AREAS"
     ],
     "lines2": [
-     "EVERY",
-     "BAN AREA"
+     "EVERY BAN AREA"
     ],
     "hot": [
      "NO FIREWORKS",
-     "BAN AREA"
+     "EVERY BAN AREA"
     ]
    },
    "pose": "surprised",
@@ -123,7 +122,7 @@
      }
     ],
     "after_beat": true,
-    "fy": 880,
+    "fy": 990,
     "pin_size": 0.55
    },
    "bear_x": 930,
@@ -352,7 +351,7 @@
       "label": "Friedrichshain-Kreuzberg",
       "color": "orange",
       "offset": [
-       -10,
+       -60,
        -40
       ]
      },
@@ -361,8 +360,8 @@
       "label": "Lichtenberg",
       "color": "orange",
       "offset": [
-       -40,
-       -300
+       -10,
+       -195
       ]
      },
      {
@@ -371,7 +370,7 @@
       "color": "orange",
       "offset": [
        0,
-       -185
+       35
       ]
      }
     ]
