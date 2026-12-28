@@ -1,0 +1,418 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "fireworks-all-areas",
+ "topic": "rules",
+ "seed": 3127,
+ "outfit": "hiviz",
+ "hat": "hardhat",
+ "send_to": "the friend in Neukölln who already bought rockets",
+ "german": [
+  "Sonnenallee",
+  "Reuterstraße",
+  "Pannierstraße",
+  "Alexanderplatz",
+  "Märkisches Viertel",
+  "Brandenburger Tor"
+ ],
+ "teaser": {
+  "text": "WAIT FOR YOUR DISTRICT",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Police ban zones, 31 December 18:00 to 1 January 06:00: part of Sonnenallee with Reuterstraße and Pannierstraße, Alexanderplatz, and part of the Märkisches Viertel. The exact borders are in the Amtsblatt für Berlin no. 57. Six districts only allow bangers at night, with fines up to €50,000. Is your street in a zone?",
+ "story_poll": {
+  "q": "New Year's Eve:",
+  "a": "Rockets",
+  "b": "Sparklers"
+ },
+ "caption": {
+  "text": "In these areas of Berlin, you can't light fireworks on New Year's Eve 🚫🎆\nWhere fireworks are banned in Berlin, Silvester 2026 🗺️\n\n🔴 POLICE BAN ZONES, Thu 31 December, 18:00 → Fri 1 January, 06:00:\n📍 Sonnenallee, about no. 21a to 37, + parts of Reuterstraße and Pannierstraße (Neukölln)\n📍 Alexanderplatz (Mitte)\n🆕 Part of the Märkisches Viertel, around Wilhelmsruher Damm (Reinickendorf)\n🎒 You can't even carry rockets or bangers there. Knives are banned too 🔪\n✨ Sparklers are allowed\n\n🎉 Party at the Brandenburger Tor: no fireworks of your own\n\n🟠 BANGERS ONLY AT NIGHT (rockets are not affected):\n🕕 18:00 → 06:00: Friedrichshain-Kreuzberg, Lichtenberg, Marzahn-Hellersdorf, Reinickendorf\n🕖 18:00 → 07:00: Spandau, Tempelhof-Schöneberg\n\n🏥 Everywhere: never next to hospitals, churches or care homes\n✅ No longer police zones this year: Steinmetzkiez and Admiralbrücke\n\n👯 Who do you know in a ban zone?\n\n🐻 Follow @berlinin30 for Berlin tips, every day.",
+  "hashtags": [
+   "Berlin",
+   "Silvester",
+   "Neukölln",
+   "BerlinNYE",
+   "Feuerwerk"
+  ],
+  "alt_text": "Animated Berlin bear shows on a map every area where fireworks are banned in Berlin on New Year's Eve 2026: Sonnenallee, Alexanderplatz, part of the Märkisches Viertel and the Brandenburger Tor party, plus six districts where bangers are only allowed at night."
+ },
+ "sources": [
+  {
+   "name": "berlin.de: three fireworks ban zones on New Year's Eve",
+   "url": "https://www.berlin.de/aktuelles/10839620-958090-drei-boellerverbotszonen-zu-silvester.html"
+  },
+  {
+   "name": "Tagesspiegel: streets, knives, sparklers allowed",
+   "url": "https://www.tagesspiegel.de/berlin/in-mitte-neukolln-und-reinickendorf-berliner-polizei-verhangt-nur-noch-drei-bollerverbotszonen-fur-silvester--eine-ist-neu-16450872.html"
+  },
+  {
+   "name": "District offices on berlin.de: Friedrichshain-Kreuzberg, Lichtenberg, Marzahn-Hellersdorf, Reinickendorf, Spandau, Tempelhof-Schöneberg",
+   "url": "https://www.berlin.de/ba-friedrichshain-kreuzberg/aktuelles/pressemitteilungen/2026/pressemitteilung.1753815.php"
+  },
+  {
+   "name": "Der Hauptstadtbrief: Brandenburger Tor party",
+   "url": "https://www.derhauptstadtbrief.de/silvester-in-berlin-drei-verbotszonen-feuerwerk-ab-29-dezember/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "In these areas of Berlin, you can't light fireworks on New Year's Eve. Here's every single one.",
+   "show": "In these areas of Berlin, you can't light fireworks on New Year's Eve. Here's every single one.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN NEW YEAR'S EVE",
+    "lines": [
+     "NO FIREWORKS",
+     "IN THESE AREAS"
+    ],
+    "lines2": [
+     "EVERY",
+     "BAN AREA"
+    ],
+    "hot": [
+     "NO FIREWORKS",
+     "BAN AREA"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:New year fireworks rockets.jpg",
+   "map": {
+    "theme": "night",
+    "from": "near",
+    "landmarks": false,
+    "pins": [
+     {
+      "lat": 52.5966,
+      "lon": 13.352,
+      "label": "Märkisches Viertel",
+      "label_at": [
+       0,
+       42
+      ]
+     },
+     {
+      "place": "brandenburger tor",
+      "label": "Brandenburger Tor",
+      "label_at": [
+       -215,
+       10
+      ]
+     },
+     {
+      "lat": 52.5212,
+      "lon": 13.4132,
+      "label": "Alexanderplatz",
+      "label_at": [
+       205,
+       -60
+      ]
+     },
+     {
+      "lat": 52.4865,
+      "lon": 13.42935,
+      "label": "Sonnenallee",
+      "label_at": [
+       0,
+       48
+      ]
+     }
+    ],
+    "after_beat": true,
+    "fy": 880,
+    "pin_size": 0.55
+   },
+   "bear_x": 930,
+   "bear_size": 150
+  },
+  {
+   "say": "Zone one is Sonnenallee, plus parts of Reuterstraße and Pannierstraße.",
+   "show": "Zone 1 is Sonnenallee, plus parts of Reuterstraße and Pannierstraße.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "Zone 1: Neukölln",
+    "fy": 850,
+    "from": "near",
+    "view": "tour",
+    "pins": [
+     {
+      "lat": 52.4865,
+      "lon": 13.42935,
+      "label": "Sonnenallee",
+      "sub": "no. 21a to 37",
+      "width": 800,
+      "label_at": [
+       60,
+       215
+      ]
+     }
+    ],
+    "areas": [
+     {
+      "streets": [
+       [
+        [
+         52.48693,
+         13.42808
+        ],
+        [
+         52.4859,
+         13.43082
+        ]
+       ],
+       [
+        [
+         52.48571,
+         13.4289
+        ],
+        [
+         52.49125,
+         13.4294
+        ]
+       ],
+       [
+        [
+         52.48545,
+         13.4296
+        ],
+        [
+         52.49118,
+         13.43518
+        ]
+       ]
+      ],
+      "half": 24,
+      "color": "red",
+      "tint": 0.6
+     }
+    ],
+    "width": 780
+   },
+   "pose": "point_up",
+   "emotion": "worried",
+   "move": "bounce",
+   "bear_x": 965,
+   "bear_size": 150
+  },
+  {
+   "say": "Zone two: Alexanderplatz. Zone three is new: part of the Märkisches Viertel.",
+   "show": "Zone 2: Alexanderplatz. Zone 3 is new: part of the Märkisches Viertel.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "Zones 2 + 3",
+    "fy": 850,
+    "from": "near",
+    "view": "tour",
+    "pins": [
+     {
+      "lat": 52.5212,
+      "lon": 13.411,
+      "label": "Alexanderplatz",
+      "sub": "the whole square",
+      "width": 1500,
+      "label_at": [
+       -70,
+       290
+      ]
+     },
+     {
+      "lat": 52.5966,
+      "lon": 13.352,
+      "label": "Märkisches Viertel",
+      "sub": "part of it · new",
+      "width": 1900,
+      "go": 1.85
+     }
+    ],
+    "areas": [
+     {
+      "poly": [
+       [
+        52.52,
+        13.4048
+       ],
+       [
+        52.5175,
+        13.4085
+       ],
+       [
+        52.5206,
+        13.4152
+       ],
+       [
+        52.5222,
+        13.4164
+       ],
+       [
+        52.524,
+        13.412
+       ]
+      ],
+      "color": "red",
+      "tint": 0.45
+     }
+    ],
+    "fly": 1.1
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "bear_x": 965,
+   "pause": 0.7,
+   "bear_size": 150
+  },
+  {
+   "say": "From six pm until six am, you can't even carry a rocket in those zones.",
+   "show": "From 6 pm until 6 am, you can't even carry a rocket in those zones.",
+   "visual": {
+    "type": "versus",
+    "kicker": "NEW YEAR'S EVE",
+    "left": {
+     "label": "FROM",
+     "value": "18:00"
+    },
+    "right": {
+     "label": "UNTIL",
+     "value": "06:00"
+    }
+   },
+   "pose": "worried",
+   "emotion": "angry",
+   "move": "peek",
+   "toon": {
+    "set": "alex",
+    "mode": "bossa",
+    "no": "@rocket"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "The party at the Brandenburger Tor? No fireworks of your own there either.",
+   "show": "The party at the Brandenburger Tor? No fireworks of your own there either.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BRANDENBURGER TOR PARTY",
+    "title": "LEAVE YOURS AT HOME",
+    "sub": "Only the official show"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "slide",
+   "photo": "File:Brandenburger Tor from Pariser Platz at night 2023-02-25 02.jpg",
+   "photo_b": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 08.jpg"
+  },
+  {
+   "say": "And in six districts, bangers are only allowed from six pm until the morning.",
+   "show": "And in 6 districts, bangers are only allowed from 6 pm until the morning.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "Bangers: only at night",
+    "fy": 850,
+    "from": "near",
+    "view": "all",
+    "landmarks": false,
+    "areas": [
+     {
+      "name": "bezirk Spandau",
+      "label": "Spandau",
+      "color": "orange",
+      "offset": [
+       20,
+       -20
+      ]
+     },
+     {
+      "name": "bezirk Reinickendorf",
+      "label": "Reinickendorf",
+      "color": "orange",
+      "offset": [
+       0,
+       -150
+      ]
+     },
+     {
+      "name": "bezirk Tempelhof-Schöneberg",
+      "label": "Tempelhof-Schöneberg",
+      "color": "orange",
+      "offset": [
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bezirk Friedrichshain-Kreuzberg",
+      "label": "Friedrichshain-Kreuzberg",
+      "color": "orange",
+      "offset": [
+       -10,
+       -40
+      ]
+     },
+     {
+      "name": "bezirk Lichtenberg",
+      "label": "Lichtenberg",
+      "color": "orange",
+      "offset": [
+       -40,
+       -300
+      ]
+     },
+     {
+      "name": "bezirk Marzahn-Hellersdorf",
+      "label": "Marzahn-Hellersdorf",
+      "color": "orange",
+      "offset": [
+       0,
+       -185
+      ]
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "bounce",
+   "bear_x": 965,
+   "bear_size": 150
+  },
+  {
+   "say": "And everywhere in Berlin: never next to a hospital or a church.",
+   "show": "And everywhere in Berlin: never next to a hospital or a church.",
+   "visual": {
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "NEVER NEAR A HOSPITAL",
+    "pill": "ALL OF BERLIN"
+   },
+   "pose": "explain",
+   "emotion": "grumpy",
+   "move": "slide",
+   "photo": "File:Franziskus-Krankenhaus Berlin Eingang.jpg",
+   "full": false,
+   "photo_b": "File:Berliner Dom aus Lustgarten.jpg",
+   "b_at": 3.4
+  },
+  {
+   "say": "So, is your street on the map? Follow for more Berlin tips!",
+   "show": "So, is your street on the map? Follow for more Berlin tips!",
+   "visual": {
+    "type": "cta",
+    "line1": "IS YOUR STREET",
+    "line2": "ON THE MAP?",
+    "verdict": "CHECK THE MAP",
+    "follow_reason": "BERLIN TIPS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:New year fireworks rockets.jpg"
+  }
+ ]
+}
