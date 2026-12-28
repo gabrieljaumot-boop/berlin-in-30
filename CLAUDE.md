@@ -322,6 +322,8 @@ Engine `ber30/bigmap.py`, landmarks `ber30/landmarks.py` (drawn from photos), da
 - `place`: a spot in `PLACES`, any U/S-Bahn station or an Ortsteil; else `lat`/`lon`. `python -m ber30.geodata find "Name"` gives coordinates, but CHECK THE ADDRESS it prints (it lists a false "Berghain" in Mitte) and the street name on the map.
 - Several pins: one view with prices in `sub`; `"view": "tour"` flies from one to the next (~2.5 s each); `"numbers": true`; `"route": "walk"` follows real streets (never quote its distance).
 - `"areas": [{"name": "Neukölln", "label": "Neukölln", "sub": "€900"}]` lights up Ortsteile (`"bezirk Neukölln"` = the whole district).
+- Exact zones (28 Dec 2026, `stories/2026-12-30-fireworks-zones`): an area can be `"streets": [[[lat, lon], [lat, lon]], ...]` (stretches that follow the real street, `"half"` metres each side) or `"poly": [[lat, lon], ...]` instead of `name`.
+  In a tour a pin takes its own `"width"` (zoom) and `"go"` (second its flight starts, to land on the spoken name).
 - `"lines": ["Ring", {"name": "U8", "closed": ["Moritzplatz"]}]`: U1-U9, S1-S9, S25, S41 / Ring, S46, S47, S75, S8, S9, station by station. It draws the usual stops, not live service: check closures at BVG / S-Bahn.
 - Options: `"theme": "night"` (clubs), `"from"`: `city` | `near` | `none` | a place, `"width"` metres seen (1100), `"view": "city"`, `"landmarks": false`, `"fly"` seconds, pin `"at"`.
 - Behind any template (hook, number, cta...): scene `"map": {...same options...}`. On a hook the place lands below the title (`"fy"`); keep Bärli off the label with `"bear_x": 190`. `"after_beat": true` = hook photo first, the map from the beat on.

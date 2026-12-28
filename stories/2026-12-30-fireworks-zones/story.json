@@ -147,7 +147,8 @@
    "pose": "point_up",
    "emotion": "worried",
    "move": "bounce",
-   "bear_x": 900
+   "bear_x": 965,
+   "bear_size": 150
   },
   {
    "say": "Zone two: Alexanderplatz. Zone three is new: part of the Märkisches Viertel.",
@@ -213,8 +214,9 @@
    "pose": "explain",
    "emotion": "think",
    "move": "slide",
-   "bear_x": 900,
-   "pause": 0.7
+   "bear_x": 965,
+   "pause": 0.7,
+   "bear_size": 150
   },
   {
    "say": "From six pm until six am, you can't even carry a rocket there. Or a pocket knife.",
@@ -271,7 +273,9 @@
    "emotion": "grumpy",
    "move": "slide",
    "photo": "File:Franziskus-Krankenhaus Berlin Eingang.jpg",
-   "full": false
+   "full": false,
+   "photo_b": "File:Berliner Dom aus Lustgarten.jpg",
+   "b_at": 3.4
   },
   {
    "say": "So, which corner is yours? Follow for more Berlin tips!",
