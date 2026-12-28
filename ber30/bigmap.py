@@ -373,6 +373,16 @@ def _fit(pts, head, foot, lo=0.034, hi=0.85, settle=_settle, SAFE=SAFE):
         if x.min() >= SAFE[0] + 60 and x.max() <= SAFE[2] - 60 and (y - head).min() >= SAFE[1] - 4 and (y + foot).max() <= SAFE[3] + 4: break
     return best
 
+def _shape(a):
+    """Rings of a lit area: "poly" [[lat, lon], ...], "streets" (stretches [[lat, lon], [lat, lon]] that follow the real street, "half" m wide each side), else the Ortsteil / district "name"."""
+    if a.get("poly"): return [np.array([plane(*q) for q in a["poly"]], float)]
+    if a.get("streets"):
+        from shapely.geometry import LineString
+        from shapely.ops import unary_union
+        g = unary_union([LineString(street_path(plane(*p), plane(*q))[0]).buffer(a.get("half", 24)) for st in a["streets"] for p, q in zip(st, st[1:])])
+        return [np.array(p.exterior.coords, float) for p in getattr(g, "geoms", [g])]
+    return area(a["name"])
+
 @functools.lru_cache(32)
 def _plan(key, dur, first):
     """Everything about a scene that does not change from frame to frame: camera stops, pin times, routes."""
@@ -380,9 +390,9 @@ def _plan(key, dur, first):
     from .landmarks import SITES
     site = [min(((math.dist(q, plane(la, lo)), k) for k, (_, la, lo, *_r) in SITES.items()), default=(1e9, None)) for q in P]
     site = [k if dd < 130 and v.get("landmarks", True) else None for dd, k in site]
-    areas = [dict(a, rings=area(a["name"])) for a in (v.get("areas") or [])]
+    areas = [dict(a, rings=_shape(a)) for a in (v.get("areas") or [])]
     for a in areas:
-        if not a["rings"]: raise ValueError(f"citymap: unknown neighbourhood or district '{a['name']}'")
+        if not a["rings"]: raise ValueError(f"citymap: unknown neighbourhood or district '{a.get('name')}'")
     d = data(); lines = []
     for l in v.get("lines") or []:
         l = l if isinstance(l, dict) else {"name": l}
@@ -398,7 +408,8 @@ def _plan(key, dur, first):
         seg = [street_path(a, b) for a, b in zip(P, P[1:])] if v["route"] == "walk" else [([a, b], 0) for a, b in zip(P, P[1:])]
         q = np.array([p for s in seg for p in s[0]]); L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q, axis=0).T))]); ends = np.cumsum([0] + [float(np.hypot(*np.diff(np.array(s[0]), axis=0).T).sum()) for s in seg]); route = (q, L, ends, sum(s[1] for s in seg))
         if v["route"] == "walk": pts += list(q[::5])
-    low = lambda i: (P[i][0], P[i][1] - (190 / z if site[i] else 0), z)          # a landmark needs room above: aim higher
+    zi = lambda i: min(1.44, max(0.055, 1000.0 / pins[i]["width"])) if pins[i].get("width") else z   # pin "width": its own zoom in a tour
+    low = lambda i: (P[i][0], P[i][1] - (190 / zi(i) if site[i] else 0), zi(i))          # a landmark needs room above: aim higher
     k0 = _k0(v, n); head = [215 * k0 + (95 if q else 0) for q in site] + [0] * (len(pts) - n); foot = [(120 if p.get("sub") else 80) if p.get("label") else 10 for p in pins] + [60 if areas else 0] * (len(pts) - n)
     if view == "tour" and n > 1: stops = [low(i) for i in range(n)]
     elif view == "city": stops = [city]
@@ -604,7 +615,7 @@ def _pins(im, pl, c, lt, first):
         p, (x, y), at = pl["pins"][i], xy[i], pl["at"][i]; f = 1.0 if at <= -1 else ease_back(prog(lt, at + 0.28, 0.32))
         if not p.get("label") or f <= 0: continue
         if tour: a = prog(abs(x - FX) + max(0, abs(y - 860) - 200), 420, 160); f *= 1 - a
-        sp = _pin_tag(p, v, n); h, w = sp.shape[:2]; dx, dy = lay[i] if lay else (0, h / 2 + 14)
+        sp = _pin_tag(p, v, n); h, w = sp.shape[:2]; dx, dy = lay[i] if lay else p.get("label_at") or (0, h / 2 + 14)
         cx = min(max(x + dx, 24 + w / 2), 1056 - w / 2); blit(im, sp, w / 2, h / 2, cx, y + dy, f)
     for a in pl["areas"]:                                               # neighbourhood labels
         if a.get("label"):
