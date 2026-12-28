@@ -1,0 +1,276 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "fireworks-zones",
+ "topic": "rules",
+ "seed": 3127,
+ "outfit": "hiviz",
+ "hat": "hardhat",
+ "send_to": "the friend in Neukölln who already bought rockets",
+ "german": [
+  "Sonnenallee",
+  "Reuterstraße",
+  "Pannierstraße",
+  "Alexanderplatz",
+  "Märkisches Viertel"
+ ],
+ "teaser": {
+  "text": "WAIT FOR WHAT'S ALLOWED",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Police ban zones, 31 December 18:00 to 1 January 06:00: Sonnenallee between about no. 21a and 37 with parts of Reuterstraße and Pannierstraße, Alexanderplatz (between Alexanderstraße, Grunerstraße, Spandauer Straße and Karl-Liebknecht-Straße), and part of the Märkisches Viertel around Wilhelmsruher Damm and Senftenberger Ring. Six districts also limit bangers to the night hours. The exact borders are in the Amtsblatt für Berlin no. 57. Do you live in a zone?",
+ "story_poll": {
+  "q": "New Year's Eve:",
+  "a": "Rockets",
+  "b": "Sparklers"
+ },
+ "caption": {
+  "text": "On this part of Berlin's Sonnenallee, fireworks are banned. One corner away, they're legal 🚫🎆\nWhere fireworks are banned in Berlin on New Year's Eve 2026 🗺️\n\n🕕 Thu 31 December, 18:00 → Fri 1 January, 06:00\n📍 Sonnenallee, about no. 21a to 37, + parts of Reuterstraße and Pannierstraße (Neukölln)\n📍 Alexanderplatz (Mitte)\n🆕 Part of the Märkisches Viertel, around Wilhelmsruher Damm (Reinickendorf)\n🎒 In the zones you can't even carry rockets or bangers\n🔪 Knives are banned there too, even pocket knives\n✨ Sparklers are allowed\n🏥 Everywhere in Berlin: never next to hospitals, churches or care homes\n⚠️ Six districts have extra rules for bangers: check berlin.de\n\n👯 Who do you know in a ban zone?\n\n🐻 Follow @berlinin30 for Berlin tips, every day.",
+  "hashtags": [
+   "Berlin",
+   "Silvester",
+   "Neukölln",
+   "BerlinNYE",
+   "Feuerwerk"
+  ],
+  "alt_text": "Animated Berlin bear in a hi-vis vest shows on a map where fireworks are banned in Berlin on New Year's Eve 2026: part of Sonnenallee with Reuterstraße and Pannierstraße, Alexanderplatz, and part of the Märkisches Viertel. Sparklers are allowed."
+ },
+ "sources": [
+  {
+   "name": "berlin.de: three fireworks ban zones on New Year's Eve",
+   "url": "https://www.berlin.de/aktuelles/10839620-958090-drei-boellerverbotszonen-zu-silvester.html"
+  },
+  {
+   "name": "Tagesspiegel: streets, knives, sparklers allowed",
+   "url": "https://www.tagesspiegel.de/berlin/in-mitte-neukolln-und-reinickendorf-berliner-polizei-verhangt-nur-noch-drei-bollerverbotszonen-fur-silvester--eine-ist-neu-16450872.html"
+  },
+  {
+   "name": "polacy.berlin: house numbers, citing Amtsblatt no. 57",
+   "url": "https://polacy.berlin/de/nachrichten/boeller-und-waffenverbot-in-berlin-zu-silvester-2026-2027-3-zonen-regeln-in-6-bezirken"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "On this part of Sonnenallee, fireworks are banned. One corner away, they're legal.",
+   "show": "On this part of Sonnenallee, fireworks are banned. One corner away, they're legal.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN NEW YEAR'S EVE",
+    "lines": [
+     "FIREWORKS",
+     "BANNED HERE"
+    ],
+    "lines2": [
+     "ONE CORNER",
+     "AWAY: LEGAL"
+    ],
+    "hot": [
+     "BANNED HERE",
+     "AWAY: LEGAL"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true
+  },
+  {
+   "say": "Zone one is Sonnenallee, plus parts of Reuterstraße and Pannierstraße.",
+   "show": "Zone 1 is Sonnenallee, plus parts of Reuterstraße and Pannierstraße.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "Zone 1: Neukölln",
+    "fy": 850,
+    "from": "near",
+    "view": "tour",
+    "pins": [
+     {
+      "lat": 52.4877,
+      "lon": 13.4308,
+      "label": "Sonnenallee",
+      "sub": "no. 21a to 37",
+      "width": 950,
+      "label_at": [
+       0,
+       235
+      ]
+     }
+    ],
+    "areas": [
+     {
+      "streets": [
+       [
+        [
+         52.48693,
+         13.42808
+        ],
+        [
+         52.4859,
+         13.43082
+        ]
+       ],
+       [
+        [
+         52.48571,
+         13.4289
+        ],
+        [
+         52.49125,
+         13.4294
+        ]
+       ],
+       [
+        [
+         52.48545,
+         13.4296
+        ],
+        [
+         52.49118,
+         13.43518
+        ]
+       ]
+      ],
+      "half": 24,
+      "color": "red",
+      "tint": 0.6
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "worried",
+   "move": "bounce",
+   "bear_x": 900
+  },
+  {
+   "say": "Zone two: Alexanderplatz. Zone three is new: part of the Märkisches Viertel.",
+   "show": "Zone 2: Alexanderplatz. Zone 3 is new: part of the Märkisches Viertel.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "Zones 2 + 3",
+    "fy": 850,
+    "from": "near",
+    "view": "tour",
+    "pins": [
+     {
+      "lat": 52.5212,
+      "lon": 13.411,
+      "label": "Alexanderplatz",
+      "sub": "the whole square",
+      "width": 1500,
+      "label_at": [
+       0,
+       330
+      ]
+     },
+     {
+      "lat": 52.5966,
+      "lon": 13.352,
+      "label": "Märkisches Viertel",
+      "sub": "part of it · new",
+      "width": 1900
+     }
+    ],
+    "areas": [
+     {
+      "poly": [
+       [
+        52.52,
+        13.4048
+       ],
+       [
+        52.5175,
+        13.4085
+       ],
+       [
+        52.5206,
+        13.4152
+       ],
+       [
+        52.5222,
+        13.4164
+       ],
+       [
+        52.524,
+        13.412
+       ]
+      ],
+      "color": "red",
+      "tint": 0.45
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "bear_x": 900
+  },
+  {
+   "say": "From six pm on New Year's Eve until six am, you can't even carry a rocket there. Pocket knives are banned too.",
+   "show": "From 6 pm on New Year's Eve until 6 am, you can't even carry a rocket there. Pocket knives are banned too.",
+   "visual": {
+    "type": "headline",
+    "kicker": "31 DECEMBER",
+    "title": "18:00 TO 06:00",
+    "sub": "No rockets, no knives"
+   },
+   "pose": "worried",
+   "emotion": "angry",
+   "move": "peek",
+   "toon": {
+    "set": "alex",
+    "mode": "bossa",
+    "no": "@rocket"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "The good news? Sparklers are fine, even inside the zones.",
+   "show": "The good news? Sparklers are fine, even inside the zones.",
+   "visual": {
+    "type": "headline",
+    "kicker": "GOOD NEWS",
+    "title": "SPARKLERS: YES",
+    "sub": "Even in the zones"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "hop",
+   "prop": "sparkler",
+   "photo": "File:2012-12-31 Wunderkerze Silvester 01.jpg",
+   "photo_b": "File:Sparkler 1.jpg"
+  },
+  {
+   "say": "And anywhere in Berlin: never next to a hospital, a church or a care home.",
+   "show": "And anywhere in Berlin: never next to a hospital, a church or a care home.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ALL OF BERLIN",
+    "title": "NOT NEXT TO A HOSPITAL",
+    "sub": "Or a church, or a care home"
+   },
+   "pose": "explain",
+   "emotion": "grumpy",
+   "move": "slide",
+   "photo": "File:Franziskus-Krankenhaus Berlin Eingang.jpg"
+  },
+  {
+   "say": "So, which corner is yours? Follow for more Berlin tips!",
+   "show": "So, which corner is yours? Follow for more Berlin tips!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHICH CORNER",
+    "line2": "IS YOURS?",
+    "verdict": "CHECK THE MAP",
+    "follow_reason": "BERLIN TIPS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

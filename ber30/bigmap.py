@@ -422,9 +422,10 @@ def _plan(key, dur, first):
     if start is None: start = stops[0]
     keys = []; t = 0.0 if first else 0.15                              # camera keys: (t0, t1, from, to)
     if view == "tour" and n > 1:
-        slot = (dur - t) / n; fly = min(1.7, slot * 0.6)
-        for i, s in enumerate(stops): keys.append((t + i * slot, t + i * slot + fly, start if i == 0 else stops[i - 1], s))
-        at = [t + i * slot + fly * 0.72 for i in range(n)]
+        slot = (dur - t) / n; fly = v.get("fly", min(1.7, slot * 0.6))
+        go = [p.get("go", t + i * slot) for i, p in enumerate(pins)]     # pin "go": second its flight starts (to land on the spoken name)
+        for i, s in enumerate(stops): keys.append((go[i], go[i] + fly, start if i == 0 else stops[i - 1], s))
+        at = [g + fly * 0.72 for g in go]
     else:
         fly = v.get("fly", min(2.3, dur * 0.5) if fr != "near" else min(1.2, dur * .35)); keys.append((t, t + fly, start, stops[0]))
         t1 = t + fly * (0.74 if fr != "near" else 0.35); left = max(0.3, dur - t1 - 0.9); at = [t1 + i * min(0.7, left / max(1, n)) for i in range(n)]
