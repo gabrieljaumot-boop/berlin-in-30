@@ -74,7 +74,11 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "shake",
-   "jump": true
+   "jump": true,
+   "photo": "File:New year fireworks rockets.jpg",
+   "cut": {
+    "photo": "File:Silvesterrakete(n).jpg"
+   }
   },
   {
    "say": "Zone one is Sonnenallee, plus parts of Reuterstraße and Pannierstraße.",
@@ -88,14 +92,14 @@
     "view": "tour",
     "pins": [
      {
-      "lat": 52.4877,
-      "lon": 13.4308,
+      "lat": 52.4865,
+      "lon": 13.42935,
       "label": "Sonnenallee",
       "sub": "no. 21a to 37",
-      "width": 950,
+      "width": 800,
       "label_at": [
-       0,
-       235
+       60,
+       215
       ]
      }
     ],
@@ -137,7 +141,8 @@
       "color": "red",
       "tint": 0.6
      }
-    ]
+    ],
+    "width": 780
    },
    "pose": "point_up",
    "emotion": "worried",
@@ -162,8 +167,8 @@
       "sub": "the whole square",
       "width": 1500,
       "label_at": [
-       0,
-       330
+       -70,
+       290
       ]
      },
      {
@@ -171,7 +176,8 @@
       "lon": 13.352,
       "label": "Märkisches Viertel",
       "sub": "part of it · new",
-      "width": 1900
+      "width": 1900,
+      "go": 1.85
      }
     ],
     "areas": [
@@ -201,21 +207,29 @@
       "color": "red",
       "tint": 0.45
      }
-    ]
+    ],
+    "fly": 1.1
    },
    "pose": "explain",
    "emotion": "think",
    "move": "slide",
-   "bear_x": 900
+   "bear_x": 900,
+   "pause": 0.7
   },
   {
-   "say": "From six pm on New Year's Eve until six am, you can't even carry a rocket there. Pocket knives are banned too.",
-   "show": "From 6 pm on New Year's Eve until 6 am, you can't even carry a rocket there. Pocket knives are banned too.",
+   "say": "From six pm until six am, you can't even carry a rocket there. Or a pocket knife.",
+   "show": "From 6 pm until 6 am, you can't even carry a rocket there. Or a pocket knife.",
    "visual": {
-    "type": "headline",
-    "kicker": "31 DECEMBER",
-    "title": "18:00 TO 06:00",
-    "sub": "No rockets, no knives"
+    "type": "versus",
+    "kicker": "NEW YEAR'S EVE",
+    "left": {
+     "label": "FROM",
+     "value": "18:00"
+    },
+    "right": {
+     "label": "UNTIL",
+     "value": "06:00"
+    }
    },
    "pose": "worried",
    "emotion": "angry",
@@ -245,18 +259,19 @@
    "photo_b": "File:Sparkler 1.jpg"
   },
   {
-   "say": "And anywhere in Berlin: never next to a hospital, a church or a care home.",
-   "show": "And anywhere in Berlin: never next to a hospital, a church or a care home.",
+   "say": "And everywhere in Berlin: never next to a hospital or a church.",
+   "show": "And everywhere in Berlin: never next to a hospital or a church.",
    "visual": {
-    "type": "headline",
-    "kicker": "ALL OF BERLIN",
-    "title": "NOT NEXT TO A HOSPITAL",
-    "sub": "Or a church, or a care home"
+    "type": "icon_text",
+    "icon": "alert",
+    "title": "NEVER NEAR A HOSPITAL",
+    "pill": "ALL OF BERLIN"
    },
    "pose": "explain",
    "emotion": "grumpy",
    "move": "slide",
-   "photo": "File:Franziskus-Krankenhaus Berlin Eingang.jpg"
+   "photo": "File:Franziskus-Krankenhaus Berlin Eingang.jpg",
+   "full": false
   },
   {
    "say": "So, which corner is yours? Follow for more Berlin tips!",
@@ -270,7 +285,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:New year fireworks rockets.jpg"
   }
  ]
 }
