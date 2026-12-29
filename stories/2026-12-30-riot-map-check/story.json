@@ -114,9 +114,10 @@
    "emotion": "think",
    "move": "slide",
    "photo": "File:2021 01 07 Rigaer Straße 94 im Januar 2021.jpg",
-   "focus": 0.8,
-   "photo_b": "File:Berlin Friedrichshain Rigaer Strasse Strassenschild.jpg",
-   "focus_b": 0.12
+   "focus": 0.9,
+   "full": true,
+   "photo_b": "File:Rigaer Straße 94 und 95 in Berlin-Friedrichshain.jpg",
+   "focus_b": 0.82
   },
   {
    "say": "Tagesspiegel reports online maps with marked targets, but gives no number.",

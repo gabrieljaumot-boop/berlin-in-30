@@ -49,9 +49,9 @@ def mapafals(p, lt, dur, v, t, first):
     m = v.get("mode", ""); at = v.get("at", 1.8); sky(p, 0); p.image(skyline(True, True), 0, 700, blur=(5, 5)); ground(p, 1236); decor.bokeh(p, t, 9)
     if m == "amics":
         q = pop(lt, at)
-        for x, sd, fl in ((190, 4, False), (900, 13, True)): shadow(p, x, 1440, 80); person(p, x, 1440, 1.12, seed=sd, t=t, flip=fl, arms=(-50, 40), face="o" if lt > at else "smile", eyes_="open", look=(0, 0), hold=phone, cut="jacket" if fl else "knit")
-        shadow(p, 545, 1450, 90); person(p, 545, 1450, 1.26, seed=22, t=t, arms=(-55, 78 if lt > at - .1 else -40), face="open" if lt > at else "flat", brow=.5, cut="stripes")
-        bubble(p, 300, 935, "WHO?", q, 1.0, 1); bubble(p, 750, 935, "SOURCE?", pop(lt, at + .55), 1.0, -1); return
+        for x, sd, fl in ((130, 4, False), (715, 13, True)): shadow(p, x, 1440, 80); person(p, x, 1440, 1.12, seed=sd, t=t, flip=fl, arms=(-50, 40), face="o" if lt > at else "smile", eyes_="open", look=(0, 0), hold=phone, cut="jacket" if fl else "knit")
+        shadow(p, 425, 1450, 90); person(p, 425, 1450, 1.26, seed=22, t=t, arms=(-55, 78 if lt > at - .1 else -40), face="open" if lt > at else "flat", brow=.5, cut="stripes")
+        bubble(p, 210, 935, "WHO?", q, 1.0, 1); bubble(p, 640, 935, "SOURCE?", pop(lt, at + .55), 1.0, -1); return
     p.glow(540, 1090, 620, (150, 160, 255), .6)
     with p.at(540, 1110 if m == "lupa" else 1090, .86, rot=1.6 * math.sin(t * 1.3)): handset(p, lt, t, first or lt < 0 or m == "lupa" or at <= 0)
     if m == "lupa":
