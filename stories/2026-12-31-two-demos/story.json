@@ -90,11 +90,11 @@
    "emotion": "shock",
    "move": "shake",
    "jump": true,
-   "photo": "File:Frankfurter Tor (Karl-Marx-Allee, Berlin) (6074753128).jpg",
+   "photo": "File:Berlin - U-Bahnhof Frankfurter Tor (13608053194).jpg",
    "toon": {
     "set": "marxa",
     "mode": "relleu",
-    "at": "@next",
+    "at": "@beat+0.15",
     "photo_full": true,
     "photo_at": -1,
     "photo_until": "@beat"
@@ -119,14 +119,16 @@
       "lon": 13.4542,
       "label": "Frankfurter Tor",
       "sub": "18:00",
-      "color": "purple"
+      "color": "purple",
+      "at": 2.4
      },
      {
       "lat": 52.51986,
       "lon": 13.46249,
       "label": "Eldenaer Straße",
       "sub": "until 22:00",
-      "color": "purple"
+      "color": "purple",
+      "at": 5.4
      }
     ],
     "paths": [
@@ -162,8 +164,8 @@
        ]
       ],
       "color": "purple",
-      "at": 0.6,
-      "secs": 3
+      "at": 3.0,
+      "secs": 3.2
      }
     ],
     "kicker": "DEMO ONE"
@@ -209,14 +211,16 @@
       "lon": 13.45709,
       "label": "Rigaer Straße",
       "sub": "22:00",
-      "color": "blue"
+      "color": "blue",
+      "at": 1.6
      },
      {
       "lat": 52.5146,
       "lon": 13.489,
       "label": "Women's prison",
       "sub": "Lichtenberg",
-      "color": "blue"
+      "color": "blue",
+      "at": 3.9
      }
     ],
     "paths": [
@@ -268,8 +272,8 @@
        ]
       ],
       "color": "blue",
-      "at": 0.6,
-      "secs": 3
+      "at": 2.0,
+      "secs": 3.2
      }
     ],
     "kicker": "DEMO TWO"
@@ -291,7 +295,9 @@
    },
    "pose": "explain",
    "emotion": "think",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Rigaer Straße 94 und 95 in Berlin-Friedrichshain.jpg",
+   "focus": 0.82
   },
   {
    "say": "Both use Frankfurter Allee. The U5 runs underneath, all night.",
@@ -305,7 +311,8 @@
    "pose": "celebrate",
    "emotion": "cool",
    "move": "hop",
-   "photo": "File:2019-08-07 Train on platform at U-Bahnhof Frankfurter Tor, Berlin.jpg"
+   "photo": "File:2019-08-07 Train on platform at U-Bahnhof Frankfurter Tor, Berlin.jpg",
+   "focus": 0.82
   },
   {
    "say": "So, where will you be at ten? Follow for Berlin news!",
@@ -320,7 +327,7 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Frankfurter Tor (Karl-Marx-Allee, Berlin) (6074753128).jpg"
+   "photo": "File:Berlin - U-Bahnhof Frankfurter Tor (13608053194).jpg"
   }
  ]
 }
