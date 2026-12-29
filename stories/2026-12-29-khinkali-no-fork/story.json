@@ -98,7 +98,7 @@
    "emotion": "yum",
    "move": "bounce",
    "photo": "File:Georgian cuisine (40219721743).jpg",
-   "photo_b": "File:Georgian Dumpling Tbilisuri We Are Georgians Restaurant 2018.jpg"
+   "photo_b": "File:Khinkali 553.jpg"
   },
   {
    "say": "Hold the knot, take one small bite, and drink the hot broth first.",
@@ -153,7 +153,7 @@
    "emotion": "happy",
    "move": "slide",
    "photo": "File:Khinkali1.JPG",
-   "photo_b": "File:Khinkali at Dmanisi.jpg"
+   "photo_b": "File:Georgian Dumpling Tbilisuri We Are Georgians Restaurant 2018.jpg"
   },
   {
    "say": "You'll find it on Simon-Dach-Straße, usually from noon.",
@@ -194,4 +194,4 @@
    "photo": "File:Khinkali - Batumi.jpg"
   }
  ]
-} 
+}
