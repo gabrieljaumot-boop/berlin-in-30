@@ -79,8 +79,8 @@
    "bear_size": 180
   },
   {
-   "say": "It's Polyamor and SESH. Doors open on Wednesday, the thirtieth of December, at ten pm.",
-   "show": "It's Polyamor x SESH. Doors open on Wednesday, 30 December, at 10 pm.",
+   "say": "It's Polyamor and SESH. Doors open Wednesday, the thirtieth of December, ten pm.",
+   "show": "It's Polyamor x SESH. Doors open Wednesday, 30 December, 10 pm.",
    "visual": {
     "type": "versus",
     "kicker": "POLYAMOR X SESH",
@@ -100,8 +100,8 @@
    "photo_b": "File:Techno-Club About Blank Markgrafendamm Berlin.jpg"
   },
   {
-   "say": "On New Year's Eve, it closes at nine in the morning. You get twelve hours to sleep.",
-   "show": "On New Year's Eve, it closes at 9 in the morning. You get 12 hours to sleep.",
+   "say": "On New Year's Eve, it closes at nine am. Twelve hours to sleep!",
+   "show": "On New Year's Eve, it closes at 9 am. 12 hours to sleep!",
    "visual": {
     "type": "headline",
     "kicker": "THU, 09:00 TO 21:00",
@@ -138,8 +138,8 @@
    "bear_size": 170
   },
   {
-   "say": "One ticket gets you into three clubs: Astra, Lokschuppen and Bambus.",
-   "show": "1 ticket gets you into 3 clubs: Astra, Lokschuppen and Bambus.",
+   "say": "One ticket, three clubs: Astra, Lokschuppen and Bambus.",
+   "show": "1 ticket, 3 clubs: Astra, Lokschuppen and Bambus.",
    "visual": {
     "type": "citymap",
     "theme": "night",
@@ -162,8 +162,8 @@
    "bear_size": 150
   },
   {
-   "say": "It's trance and techno, for adults only. Some tickets are already sold out, so check first.",
-   "show": "It's trance and techno, for adults only. Some tickets are already sold out, so check first.",
+   "say": "It's trance and techno, for adults only. Some tickets are already sold out.",
+   "show": "It's trance and techno, for adults only. Some tickets are already sold out.",
    "visual": {
     "type": "number",
     "label": "TRANCE + TECHNO",
@@ -178,8 +178,8 @@
    "photo_b": "File:Elektro-Party im Potsdamer Nuthe-Park (2025).jpg"
   },
   {
-   "say": "So, would you start on Wednesday? Follow for Berlin club secrets!",
-   "show": "So, would you start on Wednesday? Follow for Berlin club secrets!",
+   "say": "Would you start on Wednesday? Follow for Berlin club secrets!",
+   "show": "Would you start on Wednesday? Follow for Berlin club secrets!",
    "visual": {
     "type": "cta",
     "line1": "WOULD YOU START",

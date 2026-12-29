@@ -86,8 +86,8 @@
    "bear_size": 180
   },
   {
-   "say": "These Georgian dumplings are at Khinkali House in Friedrichshain. Five cost about fifteen fifty.",
-   "show": "These Georgian dumplings are at Khinkali House in Friedrichshain. 5 cost about €15.50.",
+   "say": "These Georgian dumplings: five for about fifteen fifty, at Khinkali House in Friedrichshain.",
+   "show": "These Georgian dumplings: 5 for about €15.50, at Khinkali House in Friedrichshain.",
    "visual": {
     "type": "number",
     "label": "KHINKALI HOUSE",
@@ -101,8 +101,8 @@
    "photo_b": "File:Georgian Dumpling Tbilisuri We Are Georgians Restaurant 2018.jpg"
   },
   {
-   "say": "Hold it by the knot, take one small bite, and drink the hot broth first.",
-   "show": "Hold it by the knot, take 1 small bite, and drink the hot broth first.",
+   "say": "Hold the knot, take one small bite, and drink the hot broth first.",
+   "show": "Hold the knot, take 1 small bite, and drink the hot broth first.",
    "visual": {
     "type": "headline",
     "kicker": "HOW TO EAT IT",
@@ -115,8 +115,8 @@
    "photo_b": "File:Khinkali in Georgian restaurant.jpg"
   },
   {
-   "say": "But don't eat the knot! It stays on your plate, so your friends can count who ate the most.",
-   "show": "But don't eat the knot! It stays on your plate, so your friends can count who ate the most.",
+   "say": "Don't eat the knot! Leave it on the plate, to count who ate the most.",
+   "show": "Don't eat the knot! Leave it on the plate, to count who ate the most.",
    "visual": {
     "type": "headline",
     "kicker": "LEAVE THE KNOT",
@@ -129,12 +129,12 @@
     "set": "khinkali",
     "mode": "nus",
     "at": [
-     "@don't",
+     "@Don't",
      "@knot",
-     "@stays",
+     "@Leave",
      "@plate",
-     "@friends",
-     "@count"
+     "@count",
+     "@who"
     ],
     "guanya": "@most"
    },
@@ -142,8 +142,8 @@
    "bear_size": 170
   },
   {
-   "say": "Get them with meat, mushrooms or cheese. They're made to order, so bring some time.",
-   "show": "Get them with meat, mushrooms or cheese. They're made to order, so bring some time.",
+   "say": "Choose meat, mushrooms or cheese. They're made to order, so bring some time.",
+   "show": "Choose meat, mushrooms or cheese. They're made to order, so bring some time.",
    "visual": {
     "type": "headline",
     "kicker": "MEAT, MUSHROOM, CHEESE",
@@ -179,8 +179,8 @@
    "bear_size": 150
   },
   {
-   "say": "So, how many could you eat? Follow for Berlin's best food!",
-   "show": "So, how many could you eat? Follow for Berlin's best food!",
+   "say": "How many could you eat? Follow for Berlin's best food!",
+   "show": "How many could you eat? Follow for Berlin's best food!",
    "visual": {
     "type": "cta",
     "line1": "HOW MANY",
