@@ -1,0 +1,180 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "riot-map-check",
+ "topic": "news",
+ "seed": 3207,
+ "outfit": "detective",
+ "send_to": "the friend who forwarded you that map",
+ "german": [
+  "Rigaer",
+  "Tagesspiegel"
+ ],
+ "pinned_comment": "What we checked on 29 December: Tagesspiegel reports the anonymous call and says online maps mark possible targets, without giving a number. Berliner Zeitung says no registered assembly stands behind the call. We searched for the number 541 and found no news report or police statement with it. If you know the original source, tell us. Did the map reach you too?",
+ "story_poll": {
+  "q": "Do you check the source before sharing?",
+  "a": "Always",
+  "b": "Oops"
+ },
+ "caption": {
+  "text": "\"541 riot targets in Berlin\": we checked the map that is being shared 🗺️🔎\nBerlin on New Year's Eve 2026: what is confirmed and what is not 👇\n\n❌ The number 541: we found no news report and no police statement with it\n✅ The call is real: an anonymous post wants \"chaos\" in Berlin on New Year's Eve\n🏠 It is about Rigaer 94 in Friedrichshain, where police cleared 4 flats on 15 December\n🗞️ Tagesspiegel reports that online maps mark possible targets, but gives no number\n📋 No registered demo stands behind the call (Berliner Zeitung)\n👮 About 4,000 police officers are on duty on Thursday, 31 December\n\n🤔 Before you share a map: who made it, and who else confirms it?\n🚫 We don't show or link any addresses\n\n👯 Who sent you this map?\n\n🐻 Follow @berlinin30 for Berlin news, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNews",
+   "Silvester",
+   "FactCheck",
+   "Friedrichshain"
+  ],
+  "alt_text": "Animated Berlin bear dressed as a detective checks a viral map that claims 541 riot targets in Berlin on New Year's Eve 2026, and explains what is confirmed and what is not."
+ },
+ "sources": [
+  {
+   "name": "Tagesspiegel: call for New Year's Eve",
+   "url": "https://www.tagesspiegel.de/berlin/racheaktion-fur-rigaer-94-linksextreme-wollen-an-silvester-berlin-ins-chaos-sturzen-16462782.html"
+  },
+  {
+   "name": "Berliner Zeitung: demos on New Year's Eve",
+   "url": "https://www.berliner-zeitung.de/article/gen-z-rigaer-94-siegessaeule-diese-demos-ziehen-an-silvester-durch-berlin-10742666"
+  },
+  {
+   "name": "Berliner Zeitung: police plans",
+   "url": "https://www.berliner-zeitung.de/article/wir-werden-zu-tun-haben-so-ruestet-sich-berlins-polizei-fuer-silvester-10743934"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin riot map claims five hundred forty-one targets. We found no source.",
+   "show": "This Berlin riot map claims 541 targets. We found no source.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FACT CHECK",
+    "lines": [
+     "541 RIOT",
+     "TARGETS?"
+    ],
+    "lines2": [
+     "WE FOUND",
+     "NO SOURCE"
+    ],
+    "hot": [
+     "TARGETS?",
+     "NO SOURCE"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true,
+   "toon": {
+    "set": "mapafals",
+    "at": "@beat+0.1"
+   },
+   "bear_x": 930,
+   "bear_size": 170
+  },
+  {
+   "say": "What is real: an anonymous post wants chaos in Berlin on New Year's Eve.",
+   "show": "What is real: an anonymous post wants chaos in Berlin on New Year's Eve.",
+   "visual": {
+    "type": "headline",
+    "kicker": "CONFIRMED",
+    "title": "THE CALL IS REAL",
+    "sub": "An anonymous post online"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Fernsehturm, Berlín, Alemania, 2016-04-21, DD 40-42 HDR.jpg",
+   "focus": 0.5
+  },
+  {
+   "say": "It's about Rigaer ninety-four, where police cleared four flats on December fifteenth.",
+   "show": "It's about Rigaer 94, where police cleared 4 flats on December 15th.",
+   "visual": {
+    "type": "headline",
+    "kicker": "WHY NOW?",
+    "title": "RIGAER 94",
+    "sub": "4 flats cleared on 15 December"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide",
+   "photo": "File:Rigaer Straße 94 und 95 in Berlin-Friedrichshain.jpg",
+   "focus": 0.82
+  },
+  {
+   "say": "Tagesspiegel also reports online maps with marked targets. But it gives no number.",
+   "show": "Tagesspiegel also reports online maps with marked targets. But it gives no number.",
+   "visual": {
+    "type": "headline",
+    "kicker": "AND THE MAP?",
+    "title": "MAPS: YES. 541: ?",
+    "sub": "No number in the report"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "bounce",
+   "toon": {
+    "set": "mapafals",
+    "mode": "lupa",
+    "at": "@number"
+   },
+   "bear_x": 930,
+   "bear_size": 170
+  },
+  {
+   "say": "No registered demo stands behind the call. About four thousand officers are on duty.",
+   "show": "No registered demo stands behind the call. About 4,000 officers are on duty.",
+   "visual": {
+    "type": "number",
+    "kicker": "THAT NIGHT",
+    "value": 4000,
+    "label": "POLICE OFFICERS",
+    "sub": "Across Berlin"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Brandenburger Tor from Pariser Platz at night 2023-02-25 02.jpg"
+  },
+  {
+   "say": "Before you share a map, ask: who made it, and who else confirms it?",
+   "show": "Before you share a map, ask: who made it, and who else confirms it?",
+   "visual": {
+    "type": "headline",
+    "kicker": "BEFORE YOU SHARE",
+    "title": "WHO MADE IT?",
+    "sub": "And who else confirms it?"
+   },
+   "pose": "point_up",
+   "emotion": "smug",
+   "move": "bounce",
+   "toon": {
+    "set": "mapafals",
+    "mode": "amics",
+    "at": "@who"
+   },
+   "bear_x": 930,
+   "bear_size": 170
+  },
+  {
+   "say": "So, who sent you this map? Follow for Berlin news!",
+   "show": "So, who sent you this map? Follow for Berlin news!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHO SENT YOU",
+    "line2": "THIS MAP?",
+    "verdict": "CHECK FIRST",
+    "follow_reason": "BERLIN NEWS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "toon": {
+    "set": "mapafals",
+    "at": 0.0
+   }
+  }
+ ]
+}
