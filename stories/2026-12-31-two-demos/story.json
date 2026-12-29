@@ -68,8 +68,8 @@
  ],
  "scenes": [
   {
-   "say": "At ten pm on Thursday, one Friedrichshain demo ends. The next one starts.",
-   "show": "At 10 pm on Thursday, one Friedrichshain demo ends. The next one starts.",
+   "say": "At ten pm, one Friedrichshain demo ends. Then the next one starts.",
+   "show": "At 10 pm, one Friedrichshain demo ends. Then the next one starts.",
    "visual": {
     "type": "hook",
     "sticker": "FRIEDRICHSHAIN",
@@ -103,8 +103,8 @@
    "bear_size": 170
   },
   {
-   "say": "Demo one is Gen Z regelt. Six pm, 31 December, from Frankfurter Tor to Eldenaer Straße.",
-   "show": "Demo 1 is Gen Z regelt. 6 pm, 31 December, from Frankfurter Tor to Eldenaer Straße.",
+   "say": "Thursday, December thirty-first. Demo one: Gen Z regelt, six pm, Frankfurter Tor to Eldenaer Straße.",
+   "show": "Thursday, December 31st. Demo 1: Gen Z regelt, 6 pm, Frankfurter Tor to Eldenaer Straße.",
    "visual": {
     "type": "citymap",
     "theme": "night",
@@ -181,7 +181,7 @@
     "type": "headline",
     "kicker": "GEN Z REGELT",
     "title": "WHAT IT'S ABOUT",
-    "sub": "In the organisers' words"
+    "sub": "The protest's themes"
    },
    "pose": "explain",
    "emotion": "happy",
@@ -193,8 +193,8 @@
    "bear_size": 170
   },
   {
-   "say": "Demo two is Silvester zum Knast. Ten pm, from Rigaer Straße to the women's prison in Lichtenberg.",
-   "show": "Demo 2 is Silvester zum Knast. 10 pm, from Rigaer Straße to the women's prison in Lichtenberg.",
+   "say": "Demo two: Silvester zum Knast, ten pm, Rigaer Straße to the women's prison in Lichtenberg.",
+   "show": "Demo 2: Silvester zum Knast, 10 pm, Rigaer Straße to the women's prison in Lichtenberg.",
    "visual": {
     "type": "citymap",
     "theme": "night",
@@ -275,14 +275,14 @@
     "kicker": "DEMO TWO"
    },
    "pose": "point_up",
-   "emotion": "think",
+   "emotion": "cold",
    "move": "bounce",
    "bear_x": 965,
    "bear_size": 150
   },
   {
-   "say": "It's in solidarity with prisoners, and with Rigaer 94, where four flats were cleared in December.",
-   "show": "It's in solidarity with prisoners, and with Rigaer 94, where 4 flats were cleared in December.",
+   "say": "It's in solidarity with prisoners and Rigaer ninety-four, where four flats were just cleared.",
+   "show": "It's in solidarity with prisoners and Rigaer 94, where 4 flats were just cleared.",
    "visual": {
     "type": "headline",
     "kicker": "SILVESTER ZUM KNAST",
@@ -294,8 +294,8 @@
    "move": "slide"
   },
   {
-   "say": "Both use Frankfurter Allee. Underneath, the U5 runs all night.",
-   "show": "Both use Frankfurter Allee. Underneath, the U5 runs all night.",
+   "say": "Both use Frankfurter Allee. The U5 runs underneath, all night.",
+   "show": "Both use Frankfurter Allee. The U5 runs underneath, all night.",
    "visual": {
     "type": "headline",
     "kicker": "GETTING AROUND",
@@ -308,8 +308,8 @@
    "photo": "File:2019-08-07 Train on platform at U-Bahnhof Frankfurter Tor, Berlin.jpg"
   },
   {
-   "say": "So, where will you be at ten? Follow for more Berlin news!",
-   "show": "So, where will you be at 10? Follow for more Berlin news!",
+   "say": "So, where will you be at ten? Follow for Berlin news!",
+   "show": "So, where will you be at 10? Follow for Berlin news!",
    "visual": {
     "type": "cta",
     "line1": "WHERE WILL YOU",
