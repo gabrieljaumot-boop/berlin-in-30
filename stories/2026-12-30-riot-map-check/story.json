@@ -6,10 +6,17 @@
  "topic": "news",
  "seed": 3207,
  "outfit": "detective",
+ "teaser": {
+  "text": "WHERE IS 541 FROM?",
+  "from": 1,
+  "to": 2
+ },
  "send_to": "the friend who forwarded you that map",
+ "hook_lift": 0.45,
  "german": [
   "Rigaer",
-  "Tagesspiegel"
+  "Tagesspiegel",
+  "Friedrichshain"
  ],
  "pinned_comment": "What we checked on 29 December: Tagesspiegel reports the anonymous call and says online maps mark possible targets, without giving a number. Berliner Zeitung says no registered assembly stands behind the call. We searched for the number 541 and found no news report or police statement with it. If you know the original source, tell us. Did the map reach you too?",
  "story_poll": {
@@ -44,21 +51,21 @@
  ],
  "scenes": [
   {
-   "say": "This Berlin riot map claims five hundred forty-one targets. We found no source.",
-   "show": "This Berlin riot map claims 541 targets. We found no source.",
+   "say": "Don't share this Berlin riot map yet. We found no source for its number.",
+   "show": "Don't share this Berlin riot map yet. We found no source for its number.",
    "visual": {
     "type": "hook",
     "sticker": "BERLIN FACT CHECK",
     "lines": [
-     "541 RIOT",
-     "TARGETS?"
+     "DON'T SHARE",
+     "THIS MAP"
     ],
     "lines2": [
-     "WE FOUND",
+     "541 TARGETS?",
      "NO SOURCE"
     ],
     "hot": [
-     "TARGETS?",
+     "THIS MAP",
      "NO SOURCE"
     ]
    },
@@ -74,23 +81,29 @@
    "bear_size": 170
   },
   {
-   "say": "What is real: an anonymous post wants chaos in Berlin on New Year's Eve.",
-   "show": "What is real: an anonymous post wants chaos in Berlin on New Year's Eve.",
+   "say": "Real: an anonymous call for chaos on New Year's Eve. Unproven: five hundred forty-one targets.",
+   "show": "Real: an anonymous call for chaos on New Year's Eve. Unproven: 541 targets.",
    "visual": {
-    "type": "headline",
-    "kicker": "CONFIRMED",
-    "title": "THE CALL IS REAL",
-    "sub": "An anonymous post online"
+    "type": "versus",
+    "kicker": "WHAT WE KNOW",
+    "left": {
+     "label": "The call",
+     "value": "REAL"
+    },
+    "right": {
+     "label": "541 targets",
+     "value": "NO PROOF"
+    }
    },
    "pose": "explain",
    "emotion": "worried",
    "move": "slide",
-   "photo": "File:Fernsehturm, Berlín, Alemania, 2016-04-21, DD 40-42 HDR.jpg",
-   "focus": 0.5
+   "photo": "File:Alexanderplatz Blaue Stunde.jpg",
+   "photo_b": "File:Fernsehturm, Berlín, Alemania, 2016-04-22, DD 40-42 HDR.jpg"
   },
   {
-   "say": "It's about Rigaer ninety-four, where police cleared four flats on December fifteenth.",
-   "show": "It's about Rigaer 94, where police cleared 4 flats on December 15th.",
+   "say": "It's about Rigaer ninety-four in Friedrichshain, where police cleared four flats on December fifteenth.",
+   "show": "It's about Rigaer 94 in Friedrichshain, where police cleared 4 flats on December 15th.",
    "visual": {
     "type": "headline",
     "kicker": "WHY NOW?",
@@ -101,19 +114,20 @@
    "emotion": "think",
    "move": "slide",
    "photo": "File:Rigaer Straße 94 und 95 in Berlin-Friedrichshain.jpg",
-   "focus": 0.82
+   "focus": 0.82,
+   "photo_b": "File:Berlin - Frankfurter Tor.jpg"
   },
   {
-   "say": "Tagesspiegel also reports online maps with marked targets. But it gives no number.",
-   "show": "Tagesspiegel also reports online maps with marked targets. But it gives no number.",
+   "say": "Tagesspiegel reports online maps with marked targets, but gives no number.",
+   "show": "Tagesspiegel reports online maps with marked targets, but gives no number.",
    "visual": {
     "type": "headline",
     "kicker": "AND THE MAP?",
-    "title": "MAPS: YES. 541: ?",
-    "sub": "No number in the report"
+    "title": "NO NUMBER GIVEN",
+    "sub": "Tagesspiegel, 29 December"
    },
    "pose": "point_up",
-   "emotion": "think",
+   "emotion": "smug",
    "move": "bounce",
    "toon": {
     "set": "mapafals",
@@ -124,11 +138,10 @@
    "bear_size": 170
   },
   {
-   "say": "No registered demo stands behind the call. About four thousand officers are on duty.",
-   "show": "No registered demo stands behind the call. About 4,000 officers are on duty.",
+   "say": "No registered demo backs the call. Around four thousand officers are on duty.",
+   "show": "No registered demo backs the call. Around 4,000 officers are on duty.",
    "visual": {
     "type": "number",
-    "kicker": "THAT NIGHT",
     "value": "4,000",
     "label": "POLICE OFFICERS",
     "sub": "Across Berlin"
@@ -136,11 +149,12 @@
    "pose": "explain",
    "emotion": "cool",
    "move": "hop",
-   "photo": "File:Brandenburger Tor from Pariser Platz at night 2023-02-25 02.jpg"
+   "photo": "File:Brandenburger Tor nachts.jpg",
+   "photo_b": "File:Brandenburg gate Berlin at night 2022-12-09 02.jpg"
   },
   {
-   "say": "Before you share a map, ask: who made it, and who else confirms it?",
-   "show": "Before you share a map, ask: who made it, and who else confirms it?",
+   "say": "So before you share it: who made it?",
+   "show": "So before you share it: who made it?",
    "visual": {
     "type": "headline",
     "kicker": "BEFORE YOU SHARE",
@@ -148,7 +162,7 @@
     "sub": "And who else confirms it?"
    },
    "pose": "point_up",
-   "emotion": "smug",
+   "emotion": "cheeky",
    "move": "bounce",
    "toon": {
     "set": "mapafals",
@@ -159,22 +173,19 @@
    "bear_size": 170
   },
   {
-   "say": "So, who sent you this map? Follow for Berlin news!",
-   "show": "So, who sent you this map? Follow for Berlin news!",
+   "say": "And who sent it to you? Follow for Berlin news!",
+   "show": "And who sent it to you? Follow for Berlin news!",
    "visual": {
     "type": "cta",
-    "line1": "WHO SENT YOU",
-    "line2": "THIS MAP?",
+    "line1": "WHO SENT",
+    "line2": "IT TO YOU?",
     "verdict": "CHECK FIRST",
     "follow_reason": "BERLIN NEWS"
    },
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "toon": {
-    "set": "mapafals",
-    "at": 0.0
-   }
+   "photo": "File:Weltzeituhr mit Fernsehturm - Alexanderplatz.jpg"
   }
  ]
 }
