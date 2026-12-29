@@ -11,10 +11,10 @@ SW, SH = 450, 660
 def _streets(seed=4):
     """An invented city: a ring, a river and random streets."""
     def d(q):
-        r = random.Random(seed); q.rr(0, 0, SW, SH, 0, grad(0, SH, (34, 32, 58), (22, 20, 42)), None)
-        for _ in range(16): x, y = r.random() * SW, r.random() * SH; q.rr(x, y, x + 50 + 70 * r.random(), y + 40 + 60 * r.random(), 12, (40, 58, 62) if r.random() < .35 else (46, 43, 74), None)
-        for k in range(15): a = r.random() * math.pi; x, y = r.random() * SW, r.random() * SH; q.line([(x - 700 * math.cos(a), y - 700 * math.sin(a)), (x + 700 * math.cos(a), y + 700 * math.sin(a))], (92, 88, 130), 3 if k % 3 else 7, .75)
-        q.curve([(-20, 180), (120, 250), (230, 220), (340, 330), (430, 320), (550, 430)], None, (62, 96, 150), 26); q.ell(SW / 2, SH / 2, 190, 170, None, (120, 114, 160), 6, a=.7)
+        r = random.Random(seed); q.rr(0, 0, SW, SH, 0, grad(0, SH, (112, 128, 206), (78, 84, 164)), None)
+        for _ in range(16): x, y = r.random() * SW, r.random() * SH; q.rr(x, y, x + 50 + 70 * r.random(), y + 40 + 60 * r.random(), 12, (104, 176, 150) if r.random() < .35 else (128, 138, 214), None)
+        for k in range(15): a = r.random() * math.pi; x, y = r.random() * SW, r.random() * SH; q.line([(x - 700 * math.cos(a), y - 700 * math.sin(a)), (x + 700 * math.cos(a), y + 700 * math.sin(a))], (206, 214, 250), 4 if k % 3 else 9, .8)
+        q.curve([(-20, 180), (120, 250), (230, 220), (340, 330), (430, 320), (550, 430)], None, (120, 200, 250), 28); q.ell(SW / 2, SH / 2, 190, 170, None, (230, 234, 255), 7, a=.8)
     return layer(SW, SH, d)
 @functools.lru_cache(2)
 def _spots(n=64, seed=11):
@@ -52,6 +52,7 @@ def mapafals(p, lt, dur, v, t, first):
         for x, sd, fl in ((190, 4, False), (900, 13, True)): shadow(p, x, 1440, 80); person(p, x, 1440, 1.12, seed=sd, t=t, flip=fl, arms=(-50, 40), face="o" if lt > at else "smile", eyes_="open", look=(0, 0), hold=phone, cut="jacket" if fl else "knit")
         shadow(p, 545, 1450, 90); person(p, 545, 1450, 1.26, seed=22, t=t, arms=(-55, 78 if lt > at - .1 else -40), face="open" if lt > at else "flat", brow=.5, cut="stripes")
         bubble(p, 300, 935, "WHO?", q, 1.0, 1); bubble(p, 750, 935, "SOURCE?", pop(lt, at + .55), 1.0, -1); return
+    p.glow(540, 1090, 620, (150, 160, 255), .6)
     with p.at(540, 1110 if m == "lupa" else 1090, .86, rot=1.6 * math.sin(t * 1.3)): handset(p, lt, t, first or lt < 0 or m == "lupa" or at <= 0)
     if m == "lupa":
         u = ease_out(prog(lt, .15, max(.5, at - .3))); x, y = 960 - 420 * u + 14 * math.sin(t * 2), 900 + 190 * u + 10 * math.cos(t * 1.7); lens(p, x, y, 150, t); k = pop(lt, at)
