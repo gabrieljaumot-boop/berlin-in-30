@@ -29,11 +29,19 @@ def screen(p, lt, t, all_in=False):
     p.image(_streets())
     for k, (x, y) in enumerate(_spots()):
         u = 1 if all_in or k % 2 else ease_back(prog(lt, .05 + .016 * ((k * 37) % 64), .28)); (pin(p, x, y - 4 * abs(math.sin(t * 2 + k)), .95 * u, PIN[(k * 7) % 5]) if u > .02 else None)
-def handset(p, lt, t, all_in=False):
+def post(p, lt, at):
+    """An anonymous post: blank avatar, grey unreadable lines and one readable word."""
+    p.rr(0, 0, SW, SH, 0, grad(0, SH, (250, 248, 252), (226, 224, 240)), None); p.ell(74, 104, 40, None, (150, 146, 176), (96, 92, 124), 5); p.text(74, 104, "?", 54, WHITE); p.text(252, 104, "ANONYMOUS", 52, (60, 54, 90), max_w=250)
+    for k in range(9):
+        y = 190 + 32 * k + (150 if k > 2 else 0); w = (380, 350, 372, 366, 384, 330, 376, 352, 210)[k]; p.rr(34, y, 34 + w * ease_out(prog(lt, .1 + .07 * k, .35)), y + 15, 7, (176, 172, 198), None)
+    k = ease_back(prog(lt, at, .3)) if lt >= at else 0
+    if k > .01:
+        with p.at(SW / 2, 352, k, rot=-3): p.rr(-196, -62, 196, 62, 12, (236, 52, 56), INK, 6); p.text(0, 0, '"CHAOS"', 96, WHITE, max_w=350)
+def handset(p, lt, t, all_in=False, note=None):
     """A big phone, centre (0, 0), with the invented map on it."""
     p.rr(-SW / 2 - 26, -SH / 2 - 46, SW / 2 + 26, SH / 2 + 50, 52, (0, 0, 0), None, a=.5, blur=30); p.rr(-SW / 2 - 24, -SH / 2 - 50, SW / 2 + 24, SH / 2 + 46, 50, (28, 26, 40), INK, 8); p.rr(-SW / 2 - 14, -SH / 2 - 40, SW / 2 + 14, SH / 2 + 36, 42, None, (86, 82, 116), 4)
     with inside(p, soft([(-SW / 2, -SH / 2), (SW / 2, -SH / 2), (SW / 2, SH / 2), (-SW / 2, SH / 2)], 26)):
-        with p.at(-SW / 2, -SH / 2): screen(p, lt, t, all_in)
+        with p.at(-SW / 2, -SH / 2): post(p, lt, note) if note is not None else screen(p, lt, t, all_in)
         p.poly([(-SW / 2, -SH / 2), (-40, -SH / 2), (-SW / 2, 120)], WHITE, None, a=.06)
     p.rr(-60, -SH / 2 - 32, 60, -SH / 2 - 12, 10, (10, 8, 18), None)
 def stamp(p, x, y, txt, k, c=(236, 52, 56), rot=-9, size=104):
@@ -45,7 +53,7 @@ def lens(p, x, y, r, t):
     p.ell(x, y, r, None, (255, 252, 240), INK, 34, a=.96); p.ell(x, y, r, None, None, (240, 196, 80), 20); p.curve([(x - r * .62, y - r * .3), (x - r * .4, y - r * .6), (x - r * .1, y - r * .72)], None, WHITE, 12)
 
 def mapafals(p, lt, dur, v, t, first):
-    """mode "" (default): the phone with the pin map, a NO SOURCE stamp lands (`at`) · "lupa": a magnifier slides in and finds only a question mark (`at`) · "amics": friends pass the phone on, one raises a hand and asks (`at`)."""
+    """mode "" (default): the phone with the pin map, a NO SOURCE stamp lands (`at`) · "lupa": a magnifier slides in and finds only a question mark (`at`) · "post": an anonymous post, the word CHAOS lands on it (`at`) · "amics": friends pass the phone on, one raises a hand and asks (`at`)."""
     m = v.get("mode", ""); at = v.get("at", 1.8); sky(p, 0); p.image(skyline(True, True), 0, 700, blur=(5, 5)); ground(p, 1236); decor.bokeh(p, t, 9)
     if m == "amics":
         q = pop(lt, at)
@@ -53,7 +61,8 @@ def mapafals(p, lt, dur, v, t, first):
         shadow(p, 425, 1450, 90); person(p, 425, 1450, 1.26, seed=22, t=t, arms=(-55, 78 if lt > at - .1 else -40), face="open" if lt > at else "flat", brow=.5, cut="stripes")
         bubble(p, 210, 935, "WHO?", q, 1.0, 1); bubble(p, 640, 935, "SOURCE?", pop(lt, at + .55), 1.0, -1); return
     p.glow(540, 1090, 620, (150, 160, 255), .6)
-    with p.at(540, 1110 if m == "lupa" else 1090, .86, rot=1.6 * math.sin(t * 1.3)): handset(p, lt, t, first or lt < 0 or m == "lupa" or at <= 0)
+    with p.at(540, 1110 if m == "lupa" else 1090, .86, rot=1.6 * math.sin(t * 1.3)): handset(p, lt, t, first or lt < 0 or m == "lupa" or at <= 0, note=at if m == "post" else None)
+    if m == "post": return
     if m == "lupa":
         u = ease_out(prog(lt, .15, max(.5, at - .3))); x, y = 960 - 420 * u + 14 * math.sin(t * 2), 900 + 190 * u + 10 * math.cos(t * 1.7); lens(p, x, y, 150, t); k = pop(lt, at)
         p.text(x, y, "541", 120, (60, 50, 90)) if lt < at else p.text(x, y, "?", 200 * max(.01, k), (236, 52, 56))
