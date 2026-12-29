@@ -25,7 +25,7 @@
   "b": "10 or more"
  },
  "caption": {
-  "text": "Never eat khinkali with a fork: these Georgian dumplings are full of soup 🥟🇬🇪\nBest Georgian dumplings in Berlin: khinkali at Khinkali House in Friedrichshain 😋\n\n📍 Khinkali House @khinkalihouse.berlin, Simon-Dach-Str. 14 🚇 S+U Warschauer Straße\n💶 5 khinkali for about €15.50 (meat, delivery menu price)\n🧀 Also with cheese 🍄 mushrooms or 🥩 beef\n⏳ Made to order, so bring some time\n🕛 Usually open daily from 12:00. Holiday hours can change: check first\n\n🥟 How to eat them:\n✋ Hold the knot with your hand\n🦷 One small bite, then drink the broth\n🍽️ Leave the knot on the plate and count who ate the most 🏆\n📷 Photos show khinkali from other places\n\n👯 Who are you challenging? 😏\n\n🐻 Follow @berlinin30 for Berlin's best food.",
+  "text": "In Berlin you can eat Georgian dumplings full of soup, but never with a fork 🥟🇬🇪\nBest Georgian dumplings in Berlin: khinkali at Khinkali House in Friedrichshain 😋\n\n📍 Khinkali House @khinkalihouse.berlin, Simon-Dach-Str. 14 🚇 S+U Warschauer Straße\n💶 5 khinkali for about €15.50 (meat, delivery menu price)\n🧀 Also with cheese 🍄 mushrooms or 🥩 beef\n⏳ Made to order, so bring some time\n🕛 Usually open daily from 12:00. Holiday hours can change: check first\n\n🥟 How to eat them:\n✋ Hold the knot with your hand\n🦷 One small bite, then drink the broth\n🍽️ Leave the knot on the plate and count who ate the most 🏆\n📷 Photos show khinkali from other places\n\n👯 Who are you taking? The friend who always wins at eating 😏\n\n🐻 Follow @berlinin30 for Berlin's best food.",
   "hashtags": [
    "Berlin",
    "BerlinFood",
@@ -74,7 +74,7 @@
    "emotion": "shock",
    "move": "shake",
    "jump": true,
-   "photo": "File:Khinkali - Batumi.jpg",
+   "photo": "File:Georgian Dumpling Tbilisuri We Are Georgians Restaurant 2018.jpg",
    "toon": {
     "set": "khinkali",
     "photo_full": true,
@@ -98,7 +98,7 @@
    "emotion": "yum",
    "move": "bounce",
    "photo": "File:Georgian cuisine (40219721743).jpg",
-   "photo_b": "File:Khinkali 553.jpg"
+   "photo_b": "File:Khinkali - Batumi València.jpg"
   },
   {
    "say": "Hold the knot, take one small bite, and drink the hot broth first.",
@@ -145,15 +145,15 @@
    "say": "Choose meat, mushrooms or cheese. They're made to order, so bring some time.",
    "show": "Choose meat, mushrooms or cheese. They're made to order, so bring some time.",
    "visual": {
-    "type": "headline",
-    "kicker": "MEAT, MUSHROOM, CHEESE",
-    "title": "MADE TO ORDER"
+    "type": "icon_text",
+    "title": "MADE TO ORDER",
+    "pill": "MEAT, MUSHROOM, CHEESE"
    },
    "pose": "explain",
    "emotion": "happy",
    "move": "slide",
    "photo": "File:Khinkali1.JPG",
-   "photo_b": "File:Georgian Dumpling Tbilisuri We Are Georgians Restaurant 2018.jpg"
+   "photo_b": "File:Khinkali - Batumi.jpg"
   },
   {
    "say": "You'll find it on Simon-Dach-Straße, usually from noon.",
@@ -191,7 +191,7 @@
    "pose": "point_down",
    "emotion": "yum",
    "move": "hop",
-   "photo": "File:Khinkali - Batumi.jpg"
+   "photo": "File:Georgian Dumpling Tbilisuri We Are Georgians Restaurant 2018.jpg"
   }
  ]
 }

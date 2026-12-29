@@ -18,12 +18,12 @@
  },
  "pinned_comment": "Polyamor x SESH, Revaler Str. 99: Wed 30 Dec 22:00-09:00, break, then Thu 31 Dec 21:00 non-stop to Sat 2 Jan 08:00. 18+. One ticket covers Astra, Lokschuppen and Bambus; some ticket types are already sold out, so check Resident Advisor. Wednesday, Thursday or both?",
  "story_poll": {
-  "q": "When do you start?",
+  "q": "Which round?",
   "a": "Wed 30 Dec",
   "b": "Thu 31 Dec"
  },
  "caption": {
-  "text": "Berlin's RAW site used to repair trains. On Wednesday it turns into a rave until Saturday 🚂🪩\nNew Year techno and trance in Berlin: Polyamor x SESH at Astra + Lokschuppen 🎧\n\n🌙 Part 1: Wed 30 December, 22:00 → Thu 31 December, 09:00\n😴 Break: 12 hours to sleep\n🎆 Part 2: Thu 31 December, 21:00 → Sat 2 January, 08:00 (35 hours)\n📍 Revaler Str. 99, Friedrichshain 🚇 S+U Warschauer Straße\n🎟️ One ticket covers Astra, Lokschuppen and Bambus\n⚠️ Some tickets are sold out: check Resident Advisor first 💶\n🎧 Trance + techno, almost 50 DJs: Mika Heggemann, Cara Elizabeth, davyboi, NYRA and more\n🔞 18+, bring your ID 🪪\n🏭 Trains were repaired here from 1867\n📷 Party photos: other events\n\n👯 Who are you taking? The friend who can't wait until Thursday 😏\n\n🎉 @polyamor.berlin @lokschuppenberlin @astraberlin\n🐻 Follow @berlinin30 for Berlin club secrets.",
+  "text": "Berlin's old train workshop becomes a 46-hour rave, in two rounds 🚂🪩\nNew Year techno and trance in Berlin: Polyamor x SESH at Astra + Lokschuppen 🎧\n\n🌙 Round 1: Wed 30 December, 22:00 → Thu 31 December, 09:00\n😴 Break: 12 hours to sleep\n🎆 Round 2: Thu 31 December, 21:00 → Sat 2 January, 08:00 (35 hours)\n📍 Revaler Str. 99, Friedrichshain 🚇 S+U Warschauer Straße\n🎟️ One ticket covers Astra, Lokschuppen and Bambus\n⚠️ Some tickets are sold out: check Resident Advisor first 💶\n🎧 Trance + techno, almost 50 DJs: Mika Heggemann, Cara Elizabeth, davyboi, NYRA and more\n🔞 18+, bring your ID 🪪\n🏭 Trains were repaired here from 1867\n📷 Photos: the RAW site and other events there and elsewhere\n\n👯 Who are you taking? The friend who can't wait until Thursday 😏\n\n🎉 @polyamor.berlin @lokschuppenberlin @astraberlin\n🐻 Follow @berlinin30 for Berlin club secrets.",
   "hashtags": [
    "Berlin",
    "BerlinTechno",
@@ -49,27 +49,27 @@
  ],
  "scenes": [
   {
-   "say": "Berlin's RAW site used to repair trains. On Wednesday, it's a rave until Saturday.",
-   "show": "Berlin's RAW site used to repair trains. On Wednesday, it's a rave until Saturday.",
+   "say": "Berlin's old train workshop becomes a rave. Forty-six hours, in two rounds.",
+   "show": "Berlin's old train workshop becomes a rave. 46 hours, in 2 rounds.",
    "visual": {
     "type": "hook",
     "sticker": "BERLIN CLUBS",
     "lines": [
      "OLD TRAIN",
-     "YARD"
+     "WORKSHOP"
     ],
     "lines2": [
-     "RAVE UNTIL",
-     "SATURDAY"
+     "46-HOUR",
+     "RAVE"
     ],
     "hot": [
-     "YARD",
-     "SATURDAY"
+     "WORKSHOP",
+     "RAVE"
     ]
    },
    "pose": "surprised",
-   "emotion": "shock",
-   "move": "shake",
+   "emotion": "party",
+   "move": "dance",
    "jump": true,
    "photo": "File:RAW Gelände in Berlin 02.jpg",
    "cut": {
@@ -79,29 +79,29 @@
    "bear_size": 180
   },
   {
-   "say": "It's Polyamor and SESH. Doors open Wednesday, the thirtieth of December, ten pm.",
-   "show": "It's Polyamor x SESH. Doors open Wednesday, 30 December, 10 pm.",
+   "say": "It's Polyamor and SESH. Round one: Wednesday, the thirtieth of December, ten pm.",
+   "show": "It's Polyamor x SESH. Round 1: Wednesday, 30 December, 10 pm.",
    "visual": {
     "type": "versus",
-    "kicker": "POLYAMOR X SESH",
+    "kicker": "ROUND 1: 11 HOURS",
     "left": {
      "label": "WED 30 DEC",
      "value": "22:00"
     },
     "right": {
-     "label": "SAT 2 JAN",
-     "value": "08:00"
+     "label": "THU 31 DEC",
+     "value": "09:00"
     }
    },
    "pose": "explain",
-   "emotion": "party",
+   "emotion": "star",
    "move": "slide",
    "photo": "File:Friedrichshain by night, Berlin, July 10th, 2025 - 8 RAW Gelände Nightclub.jpg",
    "photo_b": "File:Friedrichshain by night, Berlin, July 10th, 2025 - 9 RAW Gelände Nightclub.jpg"
   },
   {
-   "say": "On New Year's Eve, it closes at nine am. Twelve hours to sleep!",
-   "show": "On New Year's Eve, it closes at 9 am. 12 hours to sleep!",
+   "say": "It closes at nine am on New Year's Eve. Twelve hours to sleep!",
+   "show": "It closes at 9 am on New Year's Eve. 12 hours to sleep!",
    "visual": {
     "type": "headline",
     "kicker": "THU, 09:00 TO 21:00",
@@ -118,12 +118,12 @@
    "bear_size": 170
   },
   {
-   "say": "At nine pm, it's back. And it doesn't stop for thirty-five hours.",
-   "show": "At 9 pm, it's back. And it doesn't stop for 35 hours.",
+   "say": "Round two starts at nine pm. And it doesn't stop for thirty-five hours.",
+   "show": "Round 2 starts at 9 pm. And it doesn't stop for 35 hours.",
    "visual": {
     "type": "headline",
-    "kicker": "FROM THU, 21:00",
-    "title": "NON-STOP"
+    "kicker": "ROUND 2: THU, 21:00",
+    "title": "UNTIL SAT, 08:00"
    },
    "pose": "celebrate",
    "emotion": "dizzy",
@@ -179,12 +179,12 @@
    "photo_b": "File:Elektro-Party im Potsdamer Nuthe-Park (2025).jpg"
   },
   {
-   "say": "Would you start on Wednesday? Follow for Berlin club secrets!",
-   "show": "Would you start on Wednesday? Follow for Berlin club secrets!",
+   "say": "Which round are you in for? Follow for Berlin club secrets!",
+   "show": "Which round are you in for? Follow for Berlin club secrets!",
    "visual": {
     "type": "cta",
-    "line1": "WOULD YOU START",
-    "line2": "ON WEDNESDAY?",
+    "line1": "ROUND ONE",
+    "line2": "OR ROUND TWO?",
     "verdict": "SLEEP LATER",
     "follow_reason": "BERLIN SECRETS"
    },
