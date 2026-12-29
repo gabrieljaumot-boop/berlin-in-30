@@ -71,9 +71,9 @@
    "emotion": "shock",
    "move": "shake",
    "jump": true,
-   "photo": "File:RAW Berlin Tor1.jpg",
+   "photo": "File:RAW Gelände in Berlin 02.jpg",
    "cut": {
-    "photo": "File:Rave is King - Flickr - kadluba.jpg"
+    "photo": "File:2010-03-12-Hot-Chip-live-Astra-Kulturhaus-Berlin-Friedrichshain.jpg"
    },
    "bear_x": 112,
    "bear_size": 180
@@ -96,8 +96,8 @@
    "pose": "explain",
    "emotion": "party",
    "move": "slide",
-   "photo": "File:Friedrichshain by night, Berlin, July 10th, 2025 - 7 RAW Gelände Youth.jpg",
-   "photo_b": "File:Techno-Club About Blank Markgrafendamm Berlin.jpg"
+   "photo": "File:Friedrichshain by night, Berlin, July 10th, 2025 - 8 RAW Gelände Nightclub.jpg",
+   "photo_b": "File:Friedrichshain by night, Berlin, July 10th, 2025 - 9 RAW Gelände Nightclub.jpg"
   },
   {
    "say": "On New Year's Eve, it closes at nine am. Twelve hours to sleep!",
@@ -147,11 +147,12 @@
     "fy": 850,
     "pins": [
      {
-      "place": "raw",
       "label": "Astra + Lokschuppen",
       "sub": "Revaler Str. 99",
       "icon": "music",
-      "color": "purple"
+      "color": "purple",
+      "lat": 52.50768,
+      "lon": 13.4519
      }
     ]
    },
@@ -190,7 +191,7 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "dance",
-   "photo": "File:RAW Berlin Tor1.jpg"
+   "photo": "File:RAW Gelände in Berlin 02.jpg"
   }
  ]
 }
