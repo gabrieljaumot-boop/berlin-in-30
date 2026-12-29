@@ -1,0 +1,29 @@
+{
+ "query": "Polizei Berlin Einsatzfahrzeug",
+ "results": [
+  {
+   "title": "File:Polizei Berlin 02.jpg",
+   "author": "Lear 21",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 1778,
+   "h": 1205,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Polizei_Berlin_02.jpg/960px-Polizei_Berlin_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Polizei_Berlin_02.jpg",
+   "date": "2025-06-08",
+   "index": 1
+  },
+  {
+   "title": "File:Polizei Berlin 01.jpg",
+   "author": "Lear 21",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 2909,
+   "h": 2210,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Polizei_Berlin_01.jpg/960px-Polizei_Berlin_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Polizei_Berlin_01.jpg",
+   "date": "2025-06-08",
+   "index": 2
+  }
+ ]
+}
