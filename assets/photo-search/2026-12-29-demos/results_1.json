@@ -1,4 +1,65 @@
 {
  "query": "Frankfurter Tor Nacht",
- "results": []
+ "results": [
+  {
+   "title": "File:Bundesarchiv Bild 183-C0107-0004-001, Berlin, Frankfurter Tor, Nacht.jpg",
+   "author": "Voigt",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 800,
+   "h": 623,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/36/Bundesarchiv_Bild_183-C0107-0004-001%2C_Berlin%2C_Frankfurter_Tor%2C_Nacht.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-C0107-0004-001,_Berlin,_Frankfurter_Tor,_Nacht.jpg",
+   "date": "7 January ",
+   "index": 1
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-91384-0002, Berlin, Frankfurter Tor, Nacht.jpg",
+   "author": "Weiß",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 800,
+   "h": 614,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Bundesarchiv_Bild_183-91384-0002%2C_Berlin%2C_Frankfurter_Tor%2C_Nacht.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-91384-0002,_Berlin,_Frankfurter_Tor,_Nacht.jpg",
+   "date": "15 March 1",
+   "index": 2
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-60191-0002, Berlin, Frankfurter Tor, Möbelgeschäft, Nacht.jpg",
+   "author": "Weiß",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 800,
+   "h": 586,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Bundesarchiv_Bild_183-60191-0002%2C_Berlin%2C_Frankfurter_Tor%2C_M%C3%B6belgesch%C3%A4ft%2C_Nacht.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-60191-0002,_Berlin,_Frankfurter_Tor,_M%C3%B6belgesch%C3%A4ft,_Nacht.jpg",
+   "date": "21 Novembe",
+   "index": 3
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-60191-0001, Berlin, Frankfurter Tor, Möbelgeschäft, Nacht.jpg",
+   "author": "Weiß",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 600,
+   "h": 800,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Bundesarchiv_Bild_183-60191-0001%2C_Berlin%2C_Frankfurter_Tor%2C_M%C3%B6belgesch%C3%A4ft%2C_Nacht.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-60191-0001,_Berlin,_Frankfurter_Tor,_M%C3%B6belgesch%C3%A4ft,_Nacht.jpg",
+   "date": "21 Novembe",
+   "index": 4
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-63976-0002, Berlin, Blick auf die Stalinallee, Nacht.jpg",
+   "author": "Hoefer",
+   "license": "CC BY-SA 3.0 de",
+   "ok": true,
+   "w": 800,
+   "h": 582,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/be/Bundesarchiv_Bild_183-63976-0002%2C_Berlin%2C_Blick_auf_die_Stalinallee%2C_Nacht.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-63976-0002,_Berlin,_Blick_auf_die_Stalinallee,_Nacht.jpg",
+   "date": "5 May 1959",
+   "index": 6
+  }
+ ]
 }

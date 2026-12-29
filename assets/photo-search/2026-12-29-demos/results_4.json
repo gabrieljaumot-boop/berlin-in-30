@@ -1,4 +1,89 @@
 {
  "query": "Justizvollzugsanstalt für Frauen Berlin Lichtenberg",
- "results": []
+ "results": [
+  {
+   "title": "File:Justizvollzugsanstalt für Frauen Berlin.jpg",
+   "author": "MattSid",
+   "license": "CC BY-SA 2.0",
+   "ok": true,
+   "w": 1024,
+   "h": 771,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Justizvollzugsanstalt_f%C3%BCr_Frauen_Berlin.jpg/960px-Justizvollzugsanstalt_f%C3%BCr_Frauen_Berlin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Justizvollzugsanstalt_f%C3%BCr_Frauen_Berlin.jpg",
+   "date": "2010-07-11",
+   "index": 1
+  },
+  {
+   "title": "File:Frauengefängnis in Berlin-Lichtenberg (women's jail, autumn 2008) - panoramio.jpg",
+   "author": "Uli Herrmann",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 1365,
+   "h": 1024,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Frauengef%C3%A4ngnis_in_Berlin-Lichtenberg_%28women%27s_jail%2C_autumn_2008%29_-_panoramio.jpg/960px-Frauengef%C3%A4ngnis_in_Berlin-Lichtenberg_%28women%27s_jail%2C_autumn_2008%29_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Frauengef%C3%A4ngnis_in_Berlin-Lichtenberg_(women%27s_jail,_autumn_2008)_-_panoramio.jpg",
+   "date": "Taken on 2",
+   "index": 2
+  },
+  {
+   "title": "File:2010-7-19 Lichtenberg Angela M. Arnold fec 81.JPG",
+   "author": "Angela M. Arnold, Berlin (=44penguins)",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 3072,
+   "h": 2304,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/2010-7-19_Lichtenberg_Angela_M._Arnold_fec_81.JPG/960px-2010-7-19_Lichtenberg_Angela_M._Arnold_fec_81.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2010-7-19_Lichtenberg_Angela_M._Arnold_fec_81.JPG",
+   "date": "Taken on 1",
+   "index": 3
+  },
+  {
+   "title": "File:2010-7-19 Lichtenberg Angela M. Arnold fec 83.JPG",
+   "author": "Angela M. Arnold, Berlin (=44penguins)",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 3072,
+   "h": 2304,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2010-7-19_Lichtenberg_Angela_M._Arnold_fec_83.JPG/960px-2010-7-19_Lichtenberg_Angela_M._Arnold_fec_83.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2010-7-19_Lichtenberg_Angela_M._Arnold_fec_83.JPG",
+   "date": "2010-07-19",
+   "index": 4
+  },
+  {
+   "title": "File:Roedeliusplatz Gefaengnis 1.jpg",
+   "author": "Angela Monika Arnold, Berlin",
+   "license": "CC BY 3.0",
+   "ok": true,
+   "w": 2048,
+   "h": 1536,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Roedeliusplatz_Gefaengnis_1.jpg/960px-Roedeliusplatz_Gefaengnis_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Roedeliusplatz_Gefaengnis_1.jpg",
+   "date": "2007-11",
+   "index": 5
+  },
+  {
+   "title": "File:Roedeliusplatz Gefaengnis 2.jpg",
+   "author": "Angela Monika Arnold, Berlin",
+   "license": "CC BY 3.0",
+   "ok": true,
+   "w": 2048,
+   "h": 1536,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Roedeliusplatz_Gefaengnis_2.jpg/960px-Roedeliusplatz_Gefaengnis_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Roedeliusplatz_Gefaengnis_2.jpg",
+   "date": "2007-11",
+   "index": 6
+  },
+  {
+   "title": "File:AG Lichtenberg Gedenktafel I.jpg",
+   "author": "Ekab",
+   "license": "CC BY-SA 4.0",
+   "ok": true,
+   "w": 4032,
+   "h": 2268,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/AG_Lichtenberg_Gedenktafel_I.jpg/960px-AG_Lichtenberg_Gedenktafel_I.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:AG_Lichtenberg_Gedenktafel_I.jpg",
+   "date": "2018-11-08",
+   "index": 7
+  }
+ ]
 }
