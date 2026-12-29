@@ -26,6 +26,18 @@
    "index": 2
   },
   {
+   "title": "File:Mural Rigaer Straße Berlin-Friedrichshain 01.jpg",
+   "author": "Singlespeedfahrer",
+   "license": "CC0",
+   "ok": true,
+   "w": 5626,
+   "h": 3849,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Mural_Rigaer_Stra%C3%9Fe_Berlin-Friedrichshain_01.jpg/960px-Mural_Rigaer_Stra%C3%9Fe_Berlin-Friedrichshain_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mural_Rigaer_Stra%C3%9Fe_Berlin-Friedrichshain_01.jpg",
+   "date": "2023-05-30",
+   "index": 3
+  },
+  {
    "title": "File:Mural Rigaer Straße Berlin-Friedrichshain 02.jpg",
    "author": "Singlespeedfahrer",
    "license": "CC0",
@@ -35,7 +47,7 @@
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Mural_Rigaer_Stra%C3%9Fe_Berlin-Friedrichshain_02.jpg/960px-Mural_Rigaer_Stra%C3%9Fe_Berlin-Friedrichshain_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File:Mural_Rigaer_Stra%C3%9Fe_Berlin-Friedrichshain_02.jpg",
    "date": "2023-05-30",
-   "index": 3
+   "index": 4
   },
   {
    "title": "File:Autonome legen am 16. Juni 2021 ein Feuer in der Rigaer Straße, Ecke Liebig Straße.jpg",
@@ -47,7 +59,7 @@
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Autonome_legen_am_16._Juni_2021_ein_Feuer_in_der_Rigaer_Stra%C3%9Fe%2C_Ecke_Liebig_Stra%C3%9Fe.jpg/960px-Autonome_legen_am_16._Juni_2021_ein_Feuer_in_der_Rigaer_Stra%C3%9Fe%2C_Ecke_Liebig_Stra%C3%9Fe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File:Autonome_legen_am_16._Juni_2021_ein_Feuer_in_der_Rigaer_Stra%C3%9Fe,_Ecke_Liebig_Stra%C3%9Fe.jpg",
    "date": "2021-06-16",
-   "index": 4
+   "index": 5
   },
   {
    "title": "File:Rigaer Straße 94 in Berlin-Friedrichshain.jpg",
@@ -59,18 +71,6 @@
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Rigaer_Stra%C3%9Fe_94_in_Berlin-Friedrichshain.jpg/960px-Rigaer_Stra%C3%9Fe_94_in_Berlin-Friedrichshain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File:Rigaer_Stra%C3%9Fe_94_in_Berlin-Friedrichshain.jpg",
    "date": "2020-10-15",
-   "index": 6
-  },
-  {
-   "title": "File:Mural Rigaer Straße Berlin-Friedrichshain 01.jpg",
-   "author": "Singlespeedfahrer",
-   "license": "CC0",
-   "ok": true,
-   "w": 5626,
-   "h": 3849,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Mural_Rigaer_Stra%C3%9Fe_Berlin-Friedrichshain_01.jpg/960px-Mural_Rigaer_Stra%C3%9Fe_Berlin-Friedrichshain_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Mural_Rigaer_Stra%C3%9Fe_Berlin-Friedrichshain_01.jpg",
-   "date": "2023-05-30",
    "index": 7
   },
   {
@@ -134,15 +134,15 @@
    "index": 12
   },
   {
-   "title": "File:Rig 1.JPG",
-   "author": "Achim Raschka",
-   "license": "CC BY-SA 3.0",
+   "title": "File:Straßenbrunnen25 FrHain Rigaer Straße (3).jpg",
+   "author": "Boonekamp - Haase",
+   "license": "CC BY-SA 4.0",
    "ok": true,
-   "w": 1712,
-   "h": 2288,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Rig_1.JPG/960px-Rig_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Rig_1.JPG",
-   "date": "Unknown da",
+   "w": 3889,
+   "h": 2917,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Stra%C3%9Fenbrunnen25_FrHain_Rigaer_Stra%C3%9Fe_%283%29.jpg/960px-Stra%C3%9Fenbrunnen25_FrHain_Rigaer_Stra%C3%9Fe_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbrunnen25_FrHain_Rigaer_Stra%C3%9Fe_(3).jpg",
+   "date": "2018-07-24",
    "index": 13
   }
  ]

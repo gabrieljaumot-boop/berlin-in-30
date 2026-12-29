@@ -2,18 +2,6 @@
  "query": "Berlin Polizei Silvester",
  "results": [
   {
-   "title": "File:Der Haussekretär Hrsg Carl Otto Berlin ca 1900 Seite 548.jpg",
-   "author": "Carl Otto",
-   "license": "Public domain",
-   "ok": true,
-   "w": 3421,
-   "h": 5131,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Der_Haussekret%C3%A4r_Hrsg_Carl_Otto_Berlin_ca_1900_Seite_548.jpg/960px-Der_Haussekret%C3%A4r_Hrsg_Carl_Otto_Berlin_ca_1900_Seite_548.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Der_Haussekret%C3%A4r_Hrsg_Carl_Otto_Berlin_ca_1900_Seite_548.jpg",
-   "date": "",
-   "index": 1
-  },
-  {
    "title": "File:Der Haussekretär Hrsg Carl Otto Berlin ca 1900 Seite 134.jpg",
    "author": "Carl Otto",
    "license": "Public domain",
@@ -22,6 +10,18 @@
    "h": 5030,
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Der_Haussekret%C3%A4r_Hrsg_Carl_Otto_Berlin_ca_1900_Seite_134.jpg/960px-Der_Haussekret%C3%A4r_Hrsg_Carl_Otto_Berlin_ca_1900_Seite_134.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File:Der_Haussekret%C3%A4r_Hrsg_Carl_Otto_Berlin_ca_1900_Seite_134.jpg",
+   "date": "",
+   "index": 1
+  },
+  {
+   "title": "File:Der Haussekretär Hrsg Carl Otto Berlin ca 1900 Seite 548.jpg",
+   "author": "Carl Otto",
+   "license": "Public domain",
+   "ok": true,
+   "w": 3421,
+   "h": 5131,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Der_Haussekret%C3%A4r_Hrsg_Carl_Otto_Berlin_ca_1900_Seite_548.jpg/960px-Der_Haussekret%C3%A4r_Hrsg_Carl_Otto_Berlin_ca_1900_Seite_548.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Der_Haussekret%C3%A4r_Hrsg_Carl_Otto_Berlin_ca_1900_Seite_548.jpg",
    "date": "",
    "index": 2
   }
