@@ -171,7 +171,47 @@ def flapper(p, x, y, s, t, sd, hat=False, back=False):
         if hat: p.rr(-84, -384, 84, -368, 6, (30, 28, 40), INK, 4); p.rr(-50, -470, 50, -376, 6, (30, 28, 40), INK, 4); p.rr(-50, -396, 50, -380, 0, (200, 50, 70), None)
         else: p.rr(-60, -366, 60, -350, 6, (232, 190, 96), INK, 3); p.star(44, -360, 26, WHITE); p.ell(44, -360, 9, None, (230, 60, 110), None); [p.line([(-52 + 13 * k, -112), (-52 + 13 * k + 6 * math.sin(t * 9 + k), -78)], (232, 190, 96), 5) for k in range(9)]
 
-SETS = {"olla": olla, "tancat": tancat, "mostassa": mostassa, "forn": forn, "biang": biang, "compartir": compartir, "taverna": taverna, "plom": plom, "casino": casino}
-EVENTS = {"olla": lambda v, d, f: [(v.get("at", .8), "pop")], "tancat": lambda v, d, f: [(v.get("at", 1.2), "clack")], "mostassa": lambda v, d, f: [(v.get("at", 1.7), "boing")] + [(a, "pop") for a in v.get("sort", [])], "forn": lambda v, d, f: [(v.get("no", 1) + .35, "boing"), (v.get("ok", 2.4), "pop")],
+def khink(p, x, y, s=1.0, fuga=0.0, seed=0):
+    """A khinkali: round pleated dumpling with a doughy top knot; fuga 0..1 = it collapses as the soup runs out."""
+    c = (246, 232, 204); o = ol((214, 184, 140)); h = 1 - .34 * fuga; w = 1 + .16 * fuga
+    with p.at(x, y, s):
+        p.ell(0, 2, 128 * w, 22, (0, 0, 0), None, a=.28, blur=8)
+        p.path(spline([(-118 * w, -30 * h), (-96 * w, -84 * h), (-40, -128 * h), (-20, -158 * h), (20, -158 * h), (40, -128 * h), (96 * w, -84 * h), (118 * w, -30 * h), (82 * w, 2), (0, 10), (-82 * w, 2)], True), grad(-160 * h, 10, light(c, .35), dark(c, .1)), o, 7)
+        for k in range(-4, 5): p.curve([(4.2 * k, -150 * h), (11 * k, -112 * h), (24 * k * w, -44 * h - 3 * (4 - abs(k))), (23 * k * w, -14 * h)], None, dark(c, .22), 5, .75)
+        p.path(spline([(-22, -150 * h), (-34, -190 * h), (-26, -212 * h), (0, -204 * h), (28, -214 * h), (34, -190 * h), (22, -150 * h)], True), light(c, .15), o, 6); [p.line([(8 * k, -198 * h), (6 * k, -156 * h)], dark(c, .22), 4, .7) for k in (-1, 0, 1)]
+        p.ell(-52 * w, -78 * h, 17, 9, WHITE, None, a=.6)
+def knot(p, x, y, s=1.0, r=0):
+    """The doughy top knot nobody eats."""
+    c = (246, 232, 204); o = ol((214, 184, 140))
+    with p.at(x, y, s, rot=r): p.path(spline([(-24, 0), (-34, -40), (-24, -62), (0, -52), (26, -64), (34, -40), (24, 0), (0, 8)], True), light(c, .1), o, 5); [p.line([(8 * k, -48), (7 * k, -6)], dark(c, .25), 4, .7) for k in (-1, 0, 1)]
+def khinkali(p, lt, dur, v, t, first):
+    """Georgian dumplings. mode "forquilla": a fork stabs the dumpling (at) and the soup spurts out · "nus": the top knots pile up on two friends' plates (at: list of seconds), the winner cheers (guanya)."""
+    m = v.get("mode", "forquilla"); p.image(decor.restaurant(), 0, 0)
+    if m == "nus":
+        A = v.get("at", [.5, .9, 1.3, 1.7, 2.1, 2.5]); g = v.get("guanya", 3.0); n = sum(lt >= a for a in A); win = lt > g; B = abs(math.sin(t * 7))
+        person(p, 330, 1400 - (22 * B if win else 0), 1.3, seed=9, t=t, legs=False, arms=(70, 74) if win else (-40, 40), face="open" if win or n % 2 else "smile", eyes_="happy" if win else "open", look=(.6, .6)); person(p, 790, 1400, 1.3, seed=3, t=t + 1, legs=False, arms=(-40, -30), face="flat" if win else "smile", eyes_="open", look=(-.8, .3), flip=True)
+        table(p, 1320, (150, 96, 70))
+        for x, c in ((310, n), (790, max(0, min(2, n - 1)))):
+            p.ell(x, 1392, 206, 44, WHITE, (150, 150, 170), 6); p.ell(x, 1388, 160, 30, None, (206, 210, 226), 4)
+            for k in range(c): z = pop(lt, A[k if x < 500 else k + 1]); row = k // 4; knot(p, x - 108 + 72 * (k % 4) + 36 * row, 1392 - 48 * row, 1.0 * max(.01, z), 14 * math.sin(k * 2.3))
+            board(p, x + (20 if x < 500 else 0), 1236, str(c), .72, (255, 206, 60) if x < 500 and win else (240, 236, 246), INK, 1 if c else 0)
+        if win: confetti(p, t, 34)
+        return
+    a = v.get("at", 1.2); hit = lt > a; q = ease_out(prog(lt, a, .9)); sh = 6 * math.sin(t * 46) * math.exp(-3 * max(0, lt - a)) if hit else 0
+    person(p, 540 + sh, 1330, 1.5, seed=v.get("seed", 9), t=t, legs=False, arms=(-46, 70 if hit else -10), face="o" if hit else "smile", eyes_="shock" if hit else "happy", brow=-1.2 if hit else 0, look=(0, .7)); table(p, 1290, (150, 96, 70))
+    p.ell(540, 1400, 360, 74, WHITE, (150, 150, 170), 7); p.ell(540, 1394, 286, 54, None, (206, 210, 226), 5)
+    if hit: p.ell(540, 1402, 100 + 200 * q, 20 + 34 * q, (236, 176, 70), ol((214, 150, 50)), 4, a=.92); p.ell(470, 1396, 60 * q, 8, WHITE, None, a=.45)
+    khink(p, 540, 1404, 1.55, q)
+    fy = 1130 - 210 * (1 - ease_out(prog(lt, a - .3, .3))) if lt < a + 9 else 1130
+    with p.at(622, fy + 118, 1.25, rot=24): S = (206, 212, 226); o = ol((150, 156, 176)); p.rr(-13, -330, 13, -110, 10, S, o, 5); p.path(soft([(-44, -112), (44, -112), (40, -58), (-40, -58)], 14), S, o, 5); [p.rr(x - 8, -66, x + 8, 44, 6, S, o, 4) for x in (-32, 0, 32)]
+    if hit:
+        for k in range(16):
+            u = (lt - a) * (1.1 + .1 * (k % 4)) - .02 * k
+            if 0 < u < 1.15: vx = (k - 7.5) * 62; p.ell(560 + vx * u, 1230 - 620 * u + 760 * u * u, 13 + 5 * (k % 3), 17 + 5 * (k % 3), (244, 190, 84), ol((214, 150, 50)), 4)
+        cross(p, 860, 1010, 84, pop(lt, a + .35))
+    else: steam(p, 540, 1080, t, 3, 130, 60)
+
+SETS = {"khinkali": khinkali, "olla": olla, "tancat": tancat, "mostassa": mostassa, "forn": forn, "biang": biang, "compartir": compartir, "taverna": taverna, "plom": plom, "casino": casino}
+EVENTS = {"khinkali": lambda v, d, f: [(a, "pop") for a in v.get("at", [])] + [(v.get("guanya", 3.0), "cash")] if v.get("mode") == "nus" else [(v.get("at", 1.2), "boing"), (v.get("at", 1.2) + .35, "pop")], "olla": lambda v, d, f: [(v.get("at", .8), "pop")], "tancat": lambda v, d, f: [(v.get("at", 1.2), "clack")], "mostassa": lambda v, d, f: [(v.get("at", 1.7), "boing")] + [(a, "pop") for a in v.get("sort", [])], "forn": lambda v, d, f: [(v.get("no", 1) + .35, "boing"), (v.get("ok", 2.4), "pop")],
           "biang": lambda v, d, f: [(a, "thud") for a in v.get("cops", [])] if v.get("mode") != "cinturo" else [(v.get("at", .7), "pop")], "compartir": lambda v, d, f: [(v.get("at", 1.0), "pop")], "taverna": lambda v, d, f: [(v.get("at", 1.6), "pop")], "plom": lambda v, d, f: [(v.get("at", 1.4), "cash" if v.get("mode") == "carpa" else "boing")],
           "casino": lambda v, d, f: [(v[k], s) for k, s in (("at", "clack"), ("pluja", "cash")) if k in v]}

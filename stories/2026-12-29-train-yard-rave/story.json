@@ -1,0 +1,196 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "train-yard-rave",
+ "topic": "plans",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 12292,
+ "outfit": "party",
+ "send_to": "the friend who can't wait until New Year's Eve",
+ "german": [
+  "Lokschuppen"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE TICKET TRICK",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Polyamor x SESH, Revaler Str. 99: Wed 30 Dec 22:00-09:00, break, then Thu 31 Dec 21:00 non-stop to Sat 2 Jan 08:00. 18+. One ticket covers Astra, Lokschuppen and Bambus; some ticket types are already sold out, so check Resident Advisor. Wednesday, Thursday or both?",
+ "story_poll": {
+  "q": "When do you start?",
+  "a": "Wed 30 Dec",
+  "b": "Thu 31 Dec"
+ },
+ "caption": {
+  "text": "Berlin's RAW site used to repair trains. On Wednesday it turns into a rave until Saturday 🚂🪩\nNew Year techno and trance in Berlin: Polyamor x SESH at Astra + Lokschuppen 🎧\n\n🌙 Part 1: Wed 30 December, 22:00 → Thu 31 December, 09:00\n😴 Break: 12 hours to sleep\n🎆 Part 2: Thu 31 December, 21:00 → Sat 2 January, 08:00 (35 hours)\n📍 Revaler Str. 99, Friedrichshain 🚇 S+U Warschauer Straße\n🎟️ One ticket covers Astra, Lokschuppen and Bambus\n⚠️ Some tickets are sold out: check Resident Advisor first 💶\n🎧 Trance + techno, almost 50 DJs: Mika Heggemann, Cara Elizabeth, davyboi, NYRA and more\n🔞 18+, bring your ID 🪪\n🏭 Trains were repaired here from 1867\n📷 Party photos: other events\n\n👯 Who are you taking? The friend who can't wait until Thursday 😏\n\n🎉 @polyamor.berlin @lokschuppenberlin @astraberlin\n🐻 Follow @berlinin30 for Berlin club secrets.",
+  "hashtags": [
+   "Berlin",
+   "BerlinTechno",
+   "Trance",
+   "BerlinNYE",
+   "BerlinNightlife"
+  ],
+  "alt_text": "Animated Berlin bear in party clothes presents Polyamor x SESH on the RAW site in Berlin-Friedrichshain, a former train repair yard: Wednesday 30 December from 22:00 to 09:00, then from New Year's Eve 21:00 to Saturday 2 January 08:00."
+ },
+ "sources": [
+  {
+   "name": "Resident Advisor: Polyamor x SESH (times, 18+, line-up)",
+   "url": "https://ra.co/events/2446798"
+  },
+  {
+   "name": "technobeatscloud: one ticket for Astra, Lokschuppen and Bambus",
+   "url": "https://technobeatscloud.com/en/events/event/polyamor-x-sesh-raw-lokschuppen-astra-kulturhaus-2026-12-30"
+  },
+  {
+   "name": "tip Berlin: history of the RAW site (1867)",
+   "url": "https://www.tip-berlin.de/berlin-besucher/sehenswuerdigkeiten/raw-gelaende-berlin-besuch-geschichte-infos/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Berlin's RAW site used to repair trains. On Wednesday, it's a rave until Saturday.",
+   "show": "Berlin's RAW site used to repair trains. On Wednesday, it's a rave until Saturday.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN CLUBS",
+    "lines": [
+     "OLD TRAIN",
+     "YARD"
+    ],
+    "lines2": [
+     "RAVE UNTIL",
+     "SATURDAY"
+    ],
+    "hot": [
+     "YARD",
+     "SATURDAY"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:RAW Berlin Tor1.jpg",
+   "cut": {
+    "photo": "File:Rave is King - Flickr - kadluba.jpg"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "It's Polyamor and SESH. Doors open on Wednesday, the thirtieth of December, at ten pm.",
+   "show": "It's Polyamor x SESH. Doors open on Wednesday, 30 December, at 10 pm.",
+   "visual": {
+    "type": "versus",
+    "kicker": "POLYAMOR X SESH",
+    "left": {
+     "label": "WED 30 DEC",
+     "value": "22:00"
+    },
+    "right": {
+     "label": "SAT 2 JAN",
+     "value": "08:00"
+    }
+   },
+   "pose": "explain",
+   "emotion": "party",
+   "move": "slide",
+   "photo": "File:Friedrichshain by night, Berlin, July 10th, 2025 - 7 RAW Gelände Youth.jpg",
+   "photo_b": "File:Techno-Club About Blank Markgrafendamm Berlin.jpg"
+  },
+  {
+   "say": "On New Year's Eve, it closes at nine in the morning. You get twelve hours to sleep.",
+   "show": "On New Year's Eve, it closes at 9 in the morning. You get 12 hours to sleep.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THU, 09:00 TO 21:00",
+    "title": "SLEEP BREAK"
+   },
+   "pose": "worried",
+   "emotion": "sleepy",
+   "move": "peek",
+   "toon": {
+    "set": "llit",
+    "day": 0.8
+   },
+   "bear_x": 965,
+   "bear_size": 170
+  },
+  {
+   "say": "At nine pm, it's back. And it doesn't stop for thirty-five hours.",
+   "show": "At 9 pm, it's back. And it doesn't stop for 35 hours.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FROM THU, 21:00",
+    "title": "NON-STOP"
+   },
+   "pose": "celebrate",
+   "emotion": "dizzy",
+   "move": "dance",
+   "toon": {
+    "set": "marato",
+    "hores": 35,
+    "nits": 2,
+    "until": "@hours"
+   },
+   "bear_x": 112,
+   "bear_size": 170
+  },
+  {
+   "say": "One ticket gets you into three clubs: Astra, Lokschuppen and Bambus.",
+   "show": "1 ticket gets you into 3 clubs: Astra, Lokschuppen and Bambus.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "1 TICKET, 3 CLUBS",
+    "fy": 850,
+    "pins": [
+     {
+      "place": "raw",
+      "label": "Astra + Lokschuppen",
+      "sub": "Revaler Str. 99",
+      "icon": "music",
+      "color": "purple"
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "star",
+   "move": "bounce",
+   "bear_x": 965,
+   "bear_size": 150
+  },
+  {
+   "say": "It's trance and techno, for adults only. Some tickets are already sold out, so check first.",
+   "show": "It's trance and techno, for adults only. Some tickets are already sold out, so check first.",
+   "visual": {
+    "type": "number",
+    "label": "TRANCE + TECHNO",
+    "value": "18+",
+    "sub": "Check tickets on RA"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "hop",
+   "prop": "ticket",
+   "photo": "File:Rave is King - Flickr - kadluba.jpg",
+   "photo_b": "File:Elektro-Party im Potsdamer Nuthe-Park (2025).jpg"
+  },
+  {
+   "say": "So, would you start on Wednesday? Follow for Berlin club secrets!",
+   "show": "So, would you start on Wednesday? Follow for Berlin club secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "WOULD YOU START",
+    "line2": "ON WEDNESDAY?",
+    "verdict": "SLEEP LATER",
+    "follow_reason": "BERLIN SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "dance",
+   "photo": "File:RAW Berlin Tor1.jpg"
+  }
+ ]
+}

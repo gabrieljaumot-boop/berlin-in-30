@@ -1,0 +1,197 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "khinkali-no-fork",
+ "topic": "plans",
+ "series": "BEST OF BERLIN",
+ "seed": 12291,
+ "outfit": "chef",
+ "hat": "toque",
+ "send_to": "the friend who eats everything with a fork",
+ "german": [
+  "Friedrichshain",
+  "Simon-Dach-Straße"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE KNOT TRICK",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Khinkali House, Simon-Dach-Str. 14, usually open daily from 12:00 (holiday hours can change). On its delivery menu, 5 khinkali cost €14.50 with cheese, €15.50 with mixed meat and €16.50 with beef; there's a mushroom version too. The top knot is called kudi, and you leave it on the plate. What's your record?",
+ "story_poll": {
+  "q": "Khinkali record?",
+  "a": "5 is enough",
+  "b": "10 or more"
+ },
+ "caption": {
+  "text": "Never eat khinkali with a fork: these Georgian dumplings are full of soup 🥟🇬🇪\nBest Georgian dumplings in Berlin: khinkali at Khinkali House in Friedrichshain 😋\n\n📍 Khinkali House @khinkalihouse.berlin, Simon-Dach-Str. 14 🚇 S+U Warschauer Straße\n💶 5 khinkali for about €15.50 (meat, delivery menu price)\n🧀 Also with cheese 🍄 mushrooms or 🥩 beef\n⏳ Made to order, so bring some time\n🕛 Usually open daily from 12:00. Holiday hours can change: check first\n\n🥟 How to eat them:\n✋ Hold the knot with your hand\n🦷 One small bite, then drink the broth\n🍽️ Leave the knot on the plate and count who ate the most 🏆\n📷 Photos show khinkali from other places\n\n👯 Who are you challenging? 😏\n\n🐻 Follow @berlinin30 for Berlin's best food.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "Khinkali",
+   "GeorgianFood",
+   "Friedrichshain"
+  ],
+  "alt_text": "Animated Berlin bear in a chef hat explains how to eat khinkali, Georgian soup dumplings, at Khinkali House in Berlin-Friedrichshain: hold the knot by hand, drink the broth first, never use a fork. Five cost about 15.50 euros."
+ },
+ "sources": [
+  {
+   "name": "Uber Eats: Khinkali House (5 pieces, €14.50-16.50)",
+   "url": "https://www.ubereats.com/de-en/store/khinkali-house/nHaWajUqXFO_ksiWMB-fBQ"
+  },
+  {
+   "name": "Spotted by Locals: Khinkali House (address, made to order)",
+   "url": "https://www.spottedbylocals.com/berlin/khinkali-house/"
+  },
+  {
+   "name": "Wikipedia: Khinkali (no fork, broth, knot)",
+   "url": "https://en.wikipedia.org/wiki/Khinkali"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Never eat khinkali with a fork. You'll lose all the soup.",
+   "show": "Never eat khinkali with a fork. You'll lose all the soup.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN FOOD",
+    "lines": [
+     "NEVER USE",
+     "A FORK"
+    ],
+    "lines2": [
+     "YOU'LL LOSE",
+     "THE SOUP"
+    ],
+    "hot": [
+     "A FORK",
+     "THE SOUP"
+    ],
+    "icon": "flag_ge"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:Khinkali - Batumi.jpg",
+   "toon": {
+    "set": "khinkali",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "at": "@lose"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "These Georgian dumplings are at Khinkali House in Friedrichshain. Five cost about fifteen fifty.",
+   "show": "These Georgian dumplings are at Khinkali House in Friedrichshain. 5 cost about €15.50.",
+   "visual": {
+    "type": "number",
+    "label": "KHINKALI HOUSE",
+    "value": "€15.50",
+    "sub": "5 big dumplings"
+   },
+   "pose": "celebrate",
+   "emotion": "yum",
+   "move": "bounce",
+   "photo": "File:Georgian cuisine (40219721743).jpg",
+   "photo_b": "File:Georgian Dumpling Tbilisuri We Are Georgians Restaurant 2018.jpg"
+  },
+  {
+   "say": "Hold it by the knot, take one small bite, and drink the hot broth first.",
+   "show": "Hold it by the knot, take 1 small bite, and drink the hot broth first.",
+   "visual": {
+    "type": "headline",
+    "kicker": "HOW TO EAT IT",
+    "title": "BITE. DRINK. EAT."
+   },
+   "pose": "explain",
+   "emotion": "wink",
+   "move": "slide",
+   "photo": "File:Khinkali david.jpg",
+   "photo_b": "File:Khinkali in Georgian restaurant.jpg"
+  },
+  {
+   "say": "But don't eat the knot! It stays on your plate, so your friends can count who ate the most.",
+   "show": "But don't eat the knot! It stays on your plate, so your friends can count who ate the most.",
+   "visual": {
+    "type": "headline",
+    "kicker": "LEAVE THE KNOT",
+    "title": "COUNT THEM!"
+   },
+   "pose": "point_up",
+   "emotion": "cheeky",
+   "move": "hop",
+   "toon": {
+    "set": "khinkali",
+    "mode": "nus",
+    "at": [
+     "@don't",
+     "@knot",
+     "@stays",
+     "@plate",
+     "@friends",
+     "@count"
+    ],
+    "guanya": "@most"
+   },
+   "bear_x": 112,
+   "bear_size": 170
+  },
+  {
+   "say": "Get them with meat, mushrooms or cheese. They're made to order, so bring some time.",
+   "show": "Get them with meat, mushrooms or cheese. They're made to order, so bring some time.",
+   "visual": {
+    "type": "headline",
+    "kicker": "MEAT, MUSHROOM, CHEESE",
+    "title": "MADE TO ORDER"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "photo": "File:Khinkali1.JPG",
+   "photo_b": "File:Khinkali at Dmanisi.jpg"
+  },
+  {
+   "say": "You'll find it on Simon-Dach-Straße, usually from noon.",
+   "show": "You'll find it on Simon-Dach-Straße, usually from noon.",
+   "visual": {
+    "type": "citymap",
+    "kicker": "WHERE?",
+    "fy": 850,
+    "pins": [
+     {
+      "lat": 52.51007,
+      "lon": 13.45653,
+      "label": "Khinkali House",
+      "sub": "Simon-Dach-Str. 14",
+      "color": "red"
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "bounce",
+   "bear_x": 965,
+   "bear_size": 150
+  },
+  {
+   "say": "So, how many could you eat? Follow for Berlin's best food!",
+   "show": "So, how many could you eat? Follow for Berlin's best food!",
+   "visual": {
+    "type": "cta",
+    "line1": "HOW MANY",
+    "line2": "COULD YOU EAT?",
+    "verdict": "NO FORK!",
+    "follow_reason": "BERLIN FOOD"
+   },
+   "pose": "point_down",
+   "emotion": "yum",
+   "move": "hop",
+   "photo": "File:Khinkali - Batumi.jpg"
+  }
+ ]
+}
