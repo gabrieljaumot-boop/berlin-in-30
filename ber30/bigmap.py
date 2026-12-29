@@ -408,6 +408,10 @@ def _plan(key, dur, first):
         seg = [street_path(a, b) for a, b in zip(P, P[1:])] if v["route"] == "walk" else [([a, b], 0) for a, b in zip(P, P[1:])]
         q = np.array([p for s in seg for p in s[0]]); L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q, axis=0).T))]); ends = np.cumsum([0] + [float(np.hypot(*np.diff(np.array(s[0]), axis=0).T).sum()) for s in seg]); route = (q, L, ends, sum(s[1] for s in seg))
         if v["route"] == "walk": pts += list(q[::5])
+    paths = []
+    for a in v.get("paths") or []:                                      # marches, closures: exact way through "via" points, along real streets
+        w = [plane(*q) for q in a["via"]]; q = np.array([p for x, y in zip(w, w[1:]) for p in street_path(x, y)[0]]); q = q[np.r_[True, np.hypot(*np.diff(q, axis=0).T) > .01]]
+        paths.append((a, q, np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q, axis=0).T))]))); pts += list(q[::4]) if a.get("fit", True) else []
     zi = lambda i: min(1.44, max(0.055, 1000.0 / pins[i]["width"])) if pins[i].get("width") else z   # pin "width": its own zoom in a tour
     low = lambda i: (P[i][0], P[i][1] - (190 / zi(i) if site[i] else 0), zi(i))          # a landmark needs room above: aim higher
     k0 = _k0(v, n); head = [215 * k0 + (95 if q else 0) for q in site] + [0] * (len(pts) - n); foot = [(120 if p.get("sub") else 80) if p.get("label") else 10 for p in pins] + [60 if areas else 0] * (len(pts) - n)
@@ -431,7 +435,7 @@ def _plan(key, dur, first):
         t1 = t + fly * (0.74 if fr != "near" else 0.35); left = max(0.3, dur - t1 - 0.9); at = [t1 + i * min(0.7, left / max(1, n)) for i in range(n)]
     if first and view != "tour": at = [-1.0] * n if fr in ("near", "none") else at
     at = [p.get("at", a) for p, a in zip(pins, at)]
-    return dict(site=site, v=v, pins=pins, P=P, at=at, keys=keys, areas=areas, lines=lines, route=route, dur=dur)
+    return dict(site=site, v=v, pins=pins, P=P, at=at, keys=keys, areas=areas, lines=lines, route=route, paths=paths, dur=dur)
 
 def plan(v, dur, first=False):
     return _plan(json.dumps({k: x for k, x in v.items() if not k.startswith("_")}, sort_keys=True), round(dur, 3), first)
@@ -558,6 +562,17 @@ def _route_on(im, pl, c, lt, dur):
         p = c.xy(*_dense(_part(q, L, l), 25).T); col = colour(v.get("route_color"), (36, 104, 220)); _poly(im, [p], WHITE, 24); _poly(im, [p], col, 14); x, y = float(p[0][-1]), float(p[1][-1])
         if l < L[-1] - 2: cv2.circle(im, (int(x * 16), int(y * 16)), 17 * 16, WHITE, -1, cv2.LINE_AA, 4); cv2.circle(im, (int(x * 16), int(y * 16)), 11 * 16, col, -1, cv2.LINE_AA, 4)
 
+def _paths_on(im, pl, c, lt):
+    """"paths": coloured ways that draw themselves from "at" during "secs", with an arrow at the head ("faded": already there, thin)."""
+    for a, q, L in pl["paths"]:
+        f = 1.0 if a.get("at", .5) <= -1 else _smooth(prog(lt, a.get("at", .5), a.get("secs", 2.4)))
+        if f <= .002: continue
+        p = np.stack(c.xy(*_dense(_part(q, L, L[-1] * f), 20).T), 1); col = colour(a.get("color")); k = .55 if a.get("faded") else 1.0
+        _poly(im, [p.T], WHITE, 26 * k, alpha=.5 if a.get("faded") else 1); _poly(im, [p.T], col, 16 * k, alpha=.6 if a.get("faded") else 1)
+        if a.get("faded"): continue
+        b = p[-1]; j = np.where(np.hypot(*(p - b).T) > 26)[0]; d = b - p[j[-1]] if len(j) else np.array([1.0, 0]); d = d / max(1e-6, np.hypot(*d)); n = np.array([-d[1], d[0]])
+        for g, cc in ((1.35, WHITE), (1.0, col)): cv2.fillPoly(im, [np.round(np.array([b + d * 34 * g, b - d * 14 * g + n * 30 * g, b - d * 14 * g - n * 30 * g]) * 16).astype(np.int32)], cc, cv2.LINE_AA, 4)
+
 def _sky(im, T, s, dim):
     """Sky haze on top, darker foot for the subtitles."""
     yy = np.arange(H, dtype=np.float32)[:, None, None]; far = clamp(1 - math.log2(max(s, .09) / .09) / 2.2)
@@ -596,6 +611,7 @@ def frame(v, lt, dur, first=False, dim=0.0):
         for y, key, x, hh, vis in sorted(fl):
             q = 1 if hh < 150 else 2 if hh < 330 else 4; sp = _site(key, q); f = hh / (260.0 * q / 2); blit(im, sp, sp.shape[1] / 2, sp.shape[0] - 16 * q / 4, x, y, f, alpha=vis * (1 - 0.45 * bool(pl["lines"] or pl["areas"])))
     if pl["route"]: _route_on(im, pl, c, lt, dur)
+    if pl["paths"]: _paths_on(im, pl, c, lt)
     im = _sky(im, T, s, dim)
     _pins(im, pl, c, lt, first); return Image.fromarray(im)
 
@@ -639,7 +655,7 @@ def _layout(pl, cam, k0):
     if "_lay" in pl: return pl["_lay"]
     v, n = pl["v"], len(pl["pins"]); xy = [tuple(float(q) for q in cam.xy(*p)) for p in pl["P"]]; lift = _lift(pl, cam); heads = [(x - 66 * k0, y - 215 * k0 - l, x + 66 * k0, y + 6) for (x, y), l in zip(xy, lift)]; used, out = [], [None] * n
     low = v.get("fy", FY) - FY                                       # "fy": the target sits lower on screen (room for a hook title)
-    way = np.stack(cam.xy(*_dense(pl["route"][0]).T), 1) if pl["route"] else np.zeros((0, 2))
+    way = np.concatenate([np.stack(cam.xy(*_dense(r).T), 1) for r in ([pl["route"][0]] if pl["route"] else []) + [q for _, q, _ in pl["paths"]]] or [np.zeros((0, 2))])
     over = lambda a, b: max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
     for i in sorted(range(n), key=lambda i: xy[i][1]):
         p, (x, y) = pl["pins"][i], xy[i]

@@ -65,8 +65,8 @@ def _photo(path, w, h, focus, box):
 
 SETS = {"club": club}
 def _mods():
-    from . import berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons
-    return berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons
+    from . import berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons
+    return berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons
 def _load():
     for m in _mods():
         for k, f in m.SETS.items(): SETS.setdefault(k, f)
@@ -104,7 +104,7 @@ def shows_photo(v, lt):
     return bool(v.get("_photo")) and lt >= v.get("photo_at", 0) and lt < v.get("photo_until", 1e9)
 _surf = {}
 # depth per set: wet = the floor mirrors what stands above this y (a = strength), night = coloured lights near the lens, heads = dark crowd in front of the camera
-DEPTH = {"club_ext": dict(wet=1420, night=True), "porta": dict(wet=1440, night=True), "marato": dict(wet=1440, a=.4, night=True, heads=1730), "punks": dict(night=True), "sbahn_nit": dict(wet=1440, night=True), "tor": dict(wet=1452, a=.22, night=True),
+DEPTH = {"marxa": dict(wet=1440, a=.3, night=True), "club_ext": dict(wet=1420, night=True), "porta": dict(wet=1440, night=True), "marato": dict(wet=1440, a=.4, night=True, heads=1730), "punks": dict(night=True), "sbahn_nit": dict(wet=1440, night=True), "tor": dict(wet=1452, a=.22, night=True),
          "alex": dict(wet=1440, night=True), "turo": dict(night=True), "pisos": dict(night=True), "premsa": dict(night=True), "casino": dict(night=True), "piscina": dict(bokeh=0), "calendari": dict(bokeh=0)}
 def frame(v, lt, dur, first=False, t=None):
     """One full-screen frame (PIL RGB). v["shade"] 0..1: darkens the area behind the text."""

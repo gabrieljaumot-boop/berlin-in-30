@@ -1,0 +1,326 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "two-demos",
+ "topic": "news",
+ "seed": 3131,
+ "outfit": "puffer",
+ "hat": "beanie",
+ "send_to": "the friend who lives on Frankfurter Allee",
+ "german": [
+  "Friedrichshain",
+  "Frankfurter Tor",
+  "Eldenaer Straße",
+  "Rigaer Straße",
+  "Lichtenberg",
+  "Frankfurter Allee",
+  "Silvester zum Knast",
+  "regelt"
+ ],
+ "teaser": {
+  "text": "WAIT FOR ROUTE TWO",
+  "from": 1,
+  "to": 2
+ },
+ "pinned_comment": "Both routes as listed by the Berlin police (29 December). Demo 1, 18:00 to 22:00: Frankfurter Tor, Petersburger Straße, Warschauer Straße, Grünberger Straße, Gärtnerstraße, Mainzer Straße, Frankfurter Allee, Proskauer Straße to Eldenaer Straße. Demo 2, 22:00 to 02:00: Liebigstraße, Bänschstraße, Proskauer Straße, Rigaer Straße, Samariterstraße, Frankfurter Allee, Magdalenenstraße, Alfredstraße, back to Frankfurter Allee / Gürtelstraße. Routes can still change. Do you live on one of these streets?",
+ "story_poll": {
+  "q": "22:00 on New Year's Eve:",
+  "a": "Out in the city",
+  "b": "On the sofa"
+ },
+ "caption": {
+  "text": "Two demos in Berlin-Friedrichshain on New Year's Eve: when the first ends, the second starts 🕙🗺️\nDemos in Berlin on 31 December 2026: times and routes 📍\n\n🟣 Demo 1: \"Gen Z regelt!\"\n🕕 Thu 31 December, 18:00 to 22:00\n📍 Frankfurter Tor → Warschauer Straße → Grünberger Straße → Frankfurter Allee → Eldenaer Straße\n📣 Against militarisation, social cuts and a shift to the right\n↔️ Another group, \"Gen Z regelt Germany\", has asked people to stay away and warns of violence\n\n🔵 Demo 2: \"Silvester zum Knast\"\n🕙 Thu 31 December, 22:00 to 02:00\n📍 Rigaer Straße / Liebigstraße → Frankfurter Allee → women's prison in Lichtenberg\n📣 In solidarity with prisoners and with the house Rigaer 94, where 4 flats were cleared on 15 December\n\n🚇 The U5 runs all night under Frankfurter Allee\n👮 About 4,000 police officers are on duty across Berlin\n⚠️ Routes and times can change: check the police's list of assemblies on berlin.de\n\n👯 Who do you know on these streets?\n\n🐻 Follow @berlinin30 for Berlin news, every day.",
+  "hashtags": [
+   "Berlin",
+   "Friedrichshain",
+   "Silvester",
+   "BerlinNews",
+   "Lichtenberg"
+  ],
+  "alt_text": "Animated Berlin bear shows on a 3D map the routes of two demonstrations in Berlin-Friedrichshain on 31 December 2026: Gen Z regelt from 18:00 between Frankfurter Tor and Eldenaer Straße, and Silvester zum Knast from 22:00 between Rigaer Straße and the women's prison in Lichtenberg."
+ },
+ "sources": [
+  {
+   "name": "Polizei Berlin: list of assemblies",
+   "url": "https://www.berlin.de/polizei/service/versammlungsbehoerde/versammlungen-aufzuege/"
+  },
+  {
+   "name": "Berliner Zeitung: demos on New Year's Eve",
+   "url": "https://www.berliner-zeitung.de/article/gen-z-rigaer-94-siegessaeule-diese-demos-ziehen-an-silvester-durch-berlin-10742666"
+  },
+  {
+   "name": "Berliner Zeitung: police plans",
+   "url": "https://www.berliner-zeitung.de/article/wir-werden-zu-tun-haben-so-ruestet-sich-berlins-polizei-fuer-silvester-10743934"
+  },
+  {
+   "name": "Berliner Zeitung: Rigaer 94, four flats cleared",
+   "url": "https://www.berliner-zeitung.de/article/raeumung-rigaer-strasse-94-berlin-10702460"
+  },
+  {
+   "name": "Organisers: Silvester zum Knast",
+   "url": "https://international.nostate.net/2026/12/2026-12-31-demo-silvester-zum-knast"
+  },
+  {
+   "name": "BVG on New Year's Eve",
+   "url": "https://www.netz-trends.de/bvg-silvester-alexanderplatz-tram-2026/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "At ten pm on Thursday, one Friedrichshain demo ends. The next one starts.",
+   "show": "At 10 pm on Thursday, one Friedrichshain demo ends. The next one starts.",
+   "visual": {
+    "type": "hook",
+    "sticker": "FRIEDRICHSHAIN",
+    "lines": [
+     "22:00: ONE",
+     "DEMO ENDS"
+    ],
+    "lines2": [
+     "THE NEXT",
+     "ONE STARTS"
+    ],
+    "hot": [
+     "DEMO ENDS",
+     "ONE STARTS"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:Frankfurter Tor (Karl-Marx-Allee, Berlin) (6074753128).jpg",
+   "toon": {
+    "set": "marxa",
+    "mode": "relleu",
+    "at": "@next",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat"
+   },
+   "bear_x": 930,
+   "bear_size": 170
+  },
+  {
+   "say": "Demo one is Gen Z regelt. Six pm, 31 December, from Frankfurter Tor to Eldenaer Straße.",
+   "show": "Demo 1 is Gen Z regelt. 6 pm, 31 December, from Frankfurter Tor to Eldenaer Straße.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "fy": 850,
+    "from": "near",
+    "landmarks": false,
+    "view": "all",
+    "width": 900,
+    "pins": [
+     {
+      "lat": 52.51584,
+      "lon": 13.4542,
+      "label": "Frankfurter Tor",
+      "sub": "18:00",
+      "color": "purple"
+     },
+     {
+      "lat": 52.51986,
+      "lon": 13.46249,
+      "label": "Eldenaer Straße",
+      "sub": "until 22:00",
+      "color": "purple"
+     }
+    ],
+    "paths": [
+     {
+      "via": [
+       [
+        52.51584,
+        13.4542
+       ],
+       [
+        52.5125,
+        13.45236
+       ],
+       [
+        52.51108,
+        13.46101
+       ],
+       [
+        52.51212,
+        13.46152
+       ],
+       [
+        52.5148,
+        13.46332
+       ],
+       [
+        52.51524,
+        13.46019
+       ],
+       [
+        52.51986,
+        13.46249
+       ]
+      ],
+      "color": "purple",
+      "at": 0.6,
+      "secs": 3
+     }
+    ],
+    "kicker": "DEMO ONE"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "bounce",
+   "bear_x": 965,
+   "bear_size": 150
+  },
+  {
+   "say": "It's against militarisation, social cuts and a shift to the right.",
+   "show": "It's against militarisation, social cuts and a shift to the right.",
+   "visual": {
+    "type": "headline",
+    "kicker": "GEN Z REGELT",
+    "title": "WHAT IT'S ABOUT",
+    "sub": "In the organisers' words"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "toon": {
+    "set": "marxa"
+   },
+   "bear_x": 930,
+   "bear_size": 170
+  },
+  {
+   "say": "Demo two is Silvester zum Knast. Ten pm, from Rigaer Straße to the women's prison in Lichtenberg.",
+   "show": "Demo 2 is Silvester zum Knast. 10 pm, from Rigaer Straße to the women's prison in Lichtenberg.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "fy": 850,
+    "from": "near",
+    "landmarks": false,
+    "view": "all",
+    "width": 900,
+    "pins": [
+     {
+      "lat": 52.5178,
+      "lon": 13.45709,
+      "label": "Rigaer Straße",
+      "sub": "22:00",
+      "color": "blue"
+     },
+     {
+      "lat": 52.5146,
+      "lon": 13.489,
+      "label": "Women's prison",
+      "sub": "Lichtenberg",
+      "color": "blue"
+     }
+    ],
+    "paths": [
+     {
+      "via": [
+       [
+        52.5178,
+        13.45709
+       ],
+       [
+        52.51949,
+        13.45812
+       ],
+       [
+        52.5189,
+        13.46201
+       ],
+       [
+        52.51711,
+        13.46111
+       ],
+       [
+        52.51638,
+        13.4651
+       ],
+       [
+        52.51482,
+        13.46439
+       ],
+       [
+        52.5124,
+        13.48823
+       ],
+       [
+        52.5146,
+        13.489
+       ],
+       [
+        52.51474,
+        13.49032
+       ],
+       [
+        52.51225,
+        13.48968
+       ],
+       [
+        52.51343,
+        13.47686
+       ]
+      ],
+      "color": "blue",
+      "at": 0.6,
+      "secs": 3
+     }
+    ],
+    "kicker": "DEMO TWO"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "bounce",
+   "bear_x": 965,
+   "bear_size": 150
+  },
+  {
+   "say": "It's in solidarity with prisoners, and with Rigaer 94, where four flats were cleared in December.",
+   "show": "It's in solidarity with prisoners, and with Rigaer 94, where 4 flats were cleared in December.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SILVESTER ZUM KNAST",
+    "title": "PRISONERS + RIGAER 94",
+    "sub": "4 flats cleared on 15 December"
+   },
+   "pose": "explain",
+   "emotion": "think",
+   "move": "slide"
+  },
+  {
+   "say": "Both use Frankfurter Allee. Underneath, the U5 runs all night.",
+   "show": "Both use Frankfurter Allee. Underneath, the U5 runs all night.",
+   "visual": {
+    "type": "headline",
+    "kicker": "GETTING AROUND",
+    "title": "U5: ALL NIGHT",
+    "sub": "Under Frankfurter Allee"
+   },
+   "pose": "celebrate",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:2019-08-07 Train on platform at U-Bahnhof Frankfurter Tor, Berlin.jpg"
+  },
+  {
+   "say": "So, where will you be at ten? Follow for more Berlin news!",
+   "show": "So, where will you be at 10? Follow for more Berlin news!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHERE WILL YOU",
+    "line2": "BE AT 22:00?",
+    "verdict": "CHECK THE MAP",
+    "follow_reason": "BERLIN NEWS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Frankfurter Tor (Karl-Marx-Allee, Berlin) (6074753128).jpg"
+  }
+ ]
+}
