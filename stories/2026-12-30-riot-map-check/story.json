@@ -113,8 +113,9 @@
    "pose": "explain",
    "emotion": "think",
    "move": "slide",
-   "photo": "File:Rigaer Straße 94 und 95 in Berlin-Friedrichshain.jpg",
-   "focus": 0.82
+   "photo": "File:2021 01 07 Rigaer Straße 94 im Januar 2021.jpg",
+   "focus": 0.8,
+   "photo_b": "File:Berlin Friedrichshain Rigaer Strasse Strassenschild.jpg"
   },
   {
    "say": "Tagesspiegel reports online maps with marked targets, but gives no number.",
@@ -148,8 +149,8 @@
    "pose": "explain",
    "emotion": "cool",
    "move": "hop",
-   "photo": "File:Brandenburg gate Berlin at night 2022-12-09 02.jpg",
-   "photo_b": "File:Alexanderplatz Berlin at night 2024-01-21 04.jpg"
+   "photo": "File:Polizei Berlin 02.jpg",
+   "photo_b": "File:Brandenburg gate Berlin at night 2022-12-09 02.jpg"
   },
   {
    "say": "So before you send it on, ask: who made it?",
