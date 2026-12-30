@@ -1,0 +1,403 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "nye-survival",
+ "topic": "news",
+ "seed": 3301,
+ "outfit": "hiviz",
+ "hat": "hardhat",
+ "hook_lift": 0.35,
+ "teaser": {
+  "text": "RULE 4 GETS YOU HOME",
+  "from": 1,
+  "to": 5
+ },
+ "send_to": "the friend who is going out in Berlin on the 31st",
+ "german": [
+  "Alexanderplatz",
+  "Alex",
+  "Sonnenallee",
+  "Rigaer",
+  "Rigaer Straße",
+  "Märkisches Viertel",
+  "Friedrichshain",
+  "regelt",
+  "Silvester zum Knast",
+  "Brandenburger Tor"
+ ],
+ "pinned_comment": "Berlin on 31 December, the short version: ban zones at Alexanderplatz, part of Sonnenallee and part of the Märkisches Viertel, 18:00 to 06:00. U-Bahn all night, Ringbahn every 10 minutes. Brandenburger Tor station is expected to close around 16:00, Bundestag and Unter den Linden from 19:00. Trams go around Alexanderplatz from about 18:00. Emergency: 112 fire and ambulance, 110 police. Where will you be at midnight?",
+ "story_poll": {
+  "q": "31 December in Berlin:",
+  "a": "Out in the city",
+  "b": "Safe on the sofa"
+ },
+ "caption": {
+  "text": "The ultimate guide to surviving Berlin's most chaotic night 🎆🐻\nNew Year's Eve in Berlin 2026: demos, hot spots, ban zones and how to get home 🗺️\n\n📍 Police focus: Alexanderplatz, Sonnenallee, Rigaer Straße (about 4,000 officers on duty) 👮\n🚫 Ban zones 18:00 → 06:00: Alexanderplatz, part of Sonnenallee, part of the Märkisches Viertel. No rockets, no bangers, no knives 🚀\n📢 18:00: demo \"Gen Z regelt\", from Frankfurter Tor\n📢 22:00: demo \"Silvester zum Knast\", from Rigaer Straße to Lichtenberg\n🏠 Rigaer 94: an anonymous post calls for chaos. No registered demo stands behind it, and police have no concrete signs of planned attacks so far\n\n🚇 U-Bahn: all night\n🔄 Ringbahn: every 10 minutes, all night\n⛔ Brandenburger Tor station: closed from about 16:00. Bundestag + Unter den Linden: from 19:00\n🚋 Trams go around Alexanderplatz from about 18:00\n\n🪟 Windows closed, balcony empty\n🧨 Never relight a dead rocket: put it in a bucket of water 🪣\n🚨 112 = fire + ambulance, 110 = police\n\n📱 Plans can change: check the BVG app before you leave\n👯 Who are you going out with?\n\n🐻 Follow @berlinin30 for Berlin news, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNYE",
+   "Silvester",
+   "BerlinNews",
+   "Friedrichshain"
+  ],
+  "alt_text": "Animated Berlin bear in a high-visibility vest explains how to stay safe in Berlin on New Year's Eve 2026: police hot spots, three firework ban zones, two demos in Friedrichshain, the Rigaer 94 call, the U-Bahn and emergency numbers."
+ },
+ "sources": [
+  {
+   "name": "Tagesspiegel: ban zones",
+   "url": "https://www.tagesspiegel.de/berlin/bollerverbotszonen-im-uberblick-wo-in-berlin-an-silvester-nicht-geknallt-werden-darf-16470398.html"
+  },
+  {
+   "name": "Berlin police: registered assemblies",
+   "url": "https://www.berlin.de/polizei/service/versammlungsbehoerde/versammlungen-aufzuege/"
+  },
+  {
+   "name": "Berliner Zeitung: Rigaer 94 call",
+   "url": "https://www.berliner-zeitung.de/article/rigaer-94-silvester-aktionen-berlin-chaos-10745618"
+  },
+  {
+   "name": "Nordkurier/dpa: police plans",
+   "url": "https://www.nordkurier.de/regional/brandenburg/polizei-berlin-schickt-4000-kraefte-in-den-silvester-einsatz-5116819"
+  },
+  {
+   "name": "BVG: New Year's Eve service",
+   "url": "https://www.bvg.de/de/unternehmen/medienportal/pressemitteilungen/20261228-pm-silvester"
+  },
+  {
+   "name": "Berliner Zeitung: station closures",
+   "url": "https://www.berliner-zeitung.de/article/die-bvg-verstaerkt-an-silvester-mehr-als-30-linien-wo-fahrgaeste-mit-einschraenkungen-rechnen-muessen-10747366"
+  },
+  {
+   "name": "Deutscher Feuerwehrverband: safety tips",
+   "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70437341-deutscher-feuerwehrverband-gibt-zehn-sicherheitstipps-zum-jahreswechsel-unachtsamer-umgang-mit-feuerwerk-haeufig-ursache-fuer-verletzungen-und-braende-007.htm"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "The ultimate guide to surviving Berlin's most chaotic night. It starts at six pm.",
+   "show": "The ultimate guide to surviving Berlin's most chaotic night. It starts at 6 pm.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN · 31 DECEMBER",
+    "lines": [
+     "SURVIVE BERLIN'S",
+     "MOST CHAOTIC",
+     "NIGHT"
+    ],
+    "lines2": [
+     "IT STARTS",
+     "AT 18:00"
+    ],
+    "hot": [
+     "MOST CHAOTIC",
+     "AT 18:00"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 08.jpg",
+   "cut": {
+    "photo": "File:Alexanderplatz Berlin at night 2024-01-21 03.jpg"
+   },
+   "bear_x": 930,
+   "bear_size": 170
+  },
+  {
+   "say": "Rule one: know the hot spots. Police are focusing on Alexanderplatz, Sonnenallee and Rigaer Straße.",
+   "show": "Rule 1: know the hot spots. Police are focusing on Alexanderplatz, Sonnenallee and Rigaer Straße.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "RULE 1: HOT SPOTS",
+    "fy": 850,
+    "from": "near",
+    "view": "all",
+    "landmarks": false,
+    "width": 1500,
+    "pins": [
+     {
+      "lat": 52.5212,
+      "lon": 13.4132,
+      "label": "Alexanderplatz",
+      "color": "red",
+      "at": "@Alexanderplatz"
+     },
+     {
+      "lat": 52.4865,
+      "lon": 13.42935,
+      "label": "Sonnenallee",
+      "color": "red",
+      "at": "@Sonnenallee"
+     },
+     {
+      "lat": 52.5178,
+      "lon": 13.45709,
+      "label": "Rigaer Straße",
+      "color": "red",
+      "at": "@Rigaer"
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "worried",
+   "move": "bounce",
+   "bear_x": 965,
+   "bear_size": 150
+  },
+  {
+   "say": "At Alex, on part of Sonnenallee and in part of the Märkisches Viertel: no rockets, no knives, until six am.",
+   "show": "At Alex, on part of Sonnenallee and in part of the Märkisches Viertel: no rockets, no knives, until 6 am.",
+   "visual": {
+    "type": "versus",
+    "kicker": "THE 3 BAN ZONES",
+    "left": {
+     "label": "FROM",
+     "value": "18:00"
+    },
+    "right": {
+     "label": "UNTIL",
+     "value": "06:00"
+    }
+   },
+   "pose": "explain",
+   "emotion": "angry",
+   "move": "peek",
+   "toon": {
+    "set": "alex",
+    "mode": "bossa",
+    "no": "@rockets"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "Rule two: two demos cross Friedrichshain. Gen Z regelt at six pm, Silvester zum Knast at ten.",
+   "show": "Rule 2: two demos cross Friedrichshain. Gen Z regelt at 6 pm, Silvester zum Knast at 10.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "RULE 2: CHECK THE ROUTES",
+    "fy": 850,
+    "from": "near",
+    "view": "all",
+    "landmarks": false,
+    "width": 900,
+    "pins": [
+     {
+      "lat": 52.51584,
+      "lon": 13.4542,
+      "label": "Gen Z regelt",
+      "sub": "18:00",
+      "color": "purple",
+      "at": 2.6
+     },
+     {
+      "lat": 52.5178,
+      "lon": 13.45709,
+      "label": "Silvester zum Knast",
+      "sub": "22:00",
+      "color": "blue",
+      "at": 4.4
+     }
+    ],
+    "paths": [
+     {
+      "via": [
+       [
+        52.51584,
+        13.4542
+       ],
+       [
+        52.5125,
+        13.45236
+       ],
+       [
+        52.51108,
+        13.46101
+       ],
+       [
+        52.51212,
+        13.46152
+       ],
+       [
+        52.5148,
+        13.46332
+       ],
+       [
+        52.51524,
+        13.46019
+       ],
+       [
+        52.51986,
+        13.46249
+       ]
+      ],
+      "color": "purple",
+      "at": 2.8,
+      "secs": 2.0
+     },
+     {
+      "via": [
+       [
+        52.5178,
+        13.45709
+       ],
+       [
+        52.51949,
+        13.45812
+       ],
+       [
+        52.5189,
+        13.46201
+       ],
+       [
+        52.51711,
+        13.46111
+       ],
+       [
+        52.51638,
+        13.4651
+       ],
+       [
+        52.51482,
+        13.46439
+       ],
+       [
+        52.5124,
+        13.48823
+       ],
+       [
+        52.5146,
+        13.489
+       ],
+       [
+        52.51474,
+        13.49032
+       ],
+       [
+        52.51225,
+        13.48968
+       ],
+       [
+        52.51343,
+        13.47686
+       ]
+      ],
+      "color": "blue",
+      "at": 4.6,
+      "secs": 2.0
+     }
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "bounce",
+   "bear_x": 965,
+   "bear_size": 150
+  },
+  {
+   "say": "An anonymous post calls for chaos over Rigaer ninety-four, where four flats were cleared. Police see no concrete attack plans so far.",
+   "show": "An anonymous post calls for chaos over Rigaer 94, where 4 flats were cleared. Police see no concrete attack plans so far.",
+   "visual": {
+    "type": "headline",
+    "kicker": "RIGAER 94",
+    "title": "A CALL FOR CHAOS",
+    "sub": "Police: no concrete attack plans so far"
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "slide",
+   "photo": "File:Berlin Friedrichshain Rigaer Strasse Strassenschild.jpg",
+   "photo_b": "File:Rigaer Straße 94 und 95 in Berlin-Friedrichshain.jpg",
+   "focus_b": 0.82
+  },
+  {
+   "say": "Rule three: if it gets tense, don't stop to film. Turn around and take another street.",
+   "show": "Rule 3: if it gets tense, don't stop to film. Turn around and take another street.",
+   "visual": {
+    "type": "headline",
+    "kicker": "RULE 3",
+    "title": "DON'T STOP TO FILM",
+    "sub": "Take another street"
+   },
+   "pose": "explain",
+   "emotion": "grumpy",
+   "move": "slide",
+   "toon": {
+    "set": "patrulla"
+   },
+   "bear_x": 930,
+   "bear_size": 170
+  },
+  {
+   "say": "Rule four: take the U-Bahn, it runs all night. But Brandenburger Tor station closes around four pm.",
+   "show": "Rule 4: take the U-Bahn, it runs all night. But Brandenburger Tor station closes around 4 pm.",
+   "visual": {
+    "type": "headline",
+    "kicker": "RULE 4",
+    "title": "U-BAHN: ALL NIGHT",
+    "sub": "Brandenburger Tor: closed from about 16:00"
+   },
+   "pose": "celebrate",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Berlin Innsbrucker Platz lub 2023-01-25 img04 U-Bahnhof.jpg",
+   "focus": 0.75,
+   "photo_b": "File:U-Bahn Berlin Brandenburger Tor Bahnsteig.jpg",
+   "focus_b": 0.85,
+   "b_at": 3.4
+  },
+  {
+   "say": "Rule five: close your windows, clear your balcony, and never relight a dead rocket.",
+   "show": "Rule 5: close your windows, clear your balcony, and never relight a dead rocket.",
+   "visual": {
+    "type": "headline",
+    "kicker": "RULE 5",
+    "title": "NEVER RELIGHT IT",
+    "sub": "Windows closed, balcony empty"
+   },
+   "pose": "explain",
+   "emotion": "shock",
+   "move": "shake",
+   "photo": "File:New year fireworks rockets.jpg"
+  },
+  {
+   "say": "Emergency? One one two for fire and ambulance. One one zero for police.",
+   "show": "Emergency? 112 for fire and ambulance. 110 for police.",
+   "visual": {
+    "type": "versus",
+    "kicker": "EMERGENCY NUMBERS",
+    "left": {
+     "label": "Fire + ambulance",
+     "value": "112"
+    },
+    "right": {
+     "label": "Police",
+     "value": "110"
+    }
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:Polizei Berlin 02.jpg"
+  },
+  {
+   "say": "So, where will you be at midnight? Follow for Berlin news!",
+   "show": "So, where will you be at midnight? Follow for Berlin news!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHERE WILL YOU",
+    "line2": "BE AT MIDNIGHT?",
+    "verdict": "STAY SAFE",
+    "follow_reason": "BERLIN NEWS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 08.jpg"
+  }
+ ]
+}
