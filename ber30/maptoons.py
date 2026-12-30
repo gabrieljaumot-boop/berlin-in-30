@@ -65,7 +65,7 @@ def mapafals(p, lt, dur, v, t, first):
     if m == "post": return
     if m == "lupa":
         u = ease_out(prog(lt, .15, max(.5, at - .3))); x, y = 960 - 420 * u + 14 * math.sin(t * 2), 900 + 190 * u + 10 * math.cos(t * 1.7); lens(p, x, y, 150, t); k = pop(lt, at)
-        p.text(x, y, "541", 120, (60, 50, 90)) if lt < at else p.text(x, y, "?", 200 * max(.01, k), (236, 52, 56))
+        p.text(x, y, "541", 120, (60, 50, 90)) if lt < at else p.text(x, y, v.get("word", "?"), (200 if "word" not in v else 130) * max(.01, k), (236, 52, 56))
     else: stamp(p, 540, 1130, "NO SOURCE", (pop(lt, at, .25) if lt >= at else 0) if at > 0 else 1)
 
 SETS = {"mapafals": mapafals}

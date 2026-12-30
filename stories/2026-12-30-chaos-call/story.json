@@ -18,14 +18,14 @@
   "Rigaer Straße",
   "Friedrichshain"
  ],
- "pinned_comment": "What is confirmed (29 December): an anonymous post calls for chaos in Berlin on New Year's Eve over the house Rigaer 94. Tagesspiegel reports threats against security guards and construction workers. Berliner Zeitung says no registered assembly stands behind the call. For the \"541 targets\" map we found no source. In an emergency: police 110, fire and ambulance 112. Where will you be that night?",
+ "pinned_comment": "What is reported (30 December): an anonymous post calls for chaos in Berlin on New Year's Eve over the house Rigaer 94. Tagesspiegel reports threats against security guards and construction workers. Berliner Zeitung says no registered assembly stands behind the call. The \"541 targets\" map is years old, Nius reports, and police have no concrete evidence of planned attacks. In an emergency: police 110, fire and ambulance 112. Where will you be that night?",
  "story_poll": {
   "q": "New Year's Eve in Berlin:",
   "a": "Going out",
   "b": "Staying in"
  },
  "caption": {
-  "text": "There is a call for chaos in Berlin on New Year's Eve: what we know 📢🌃\nBerlin on 31 December 2026: the Rigaer 94 call, checked 🔎\n\n🏠 15 December: police cleared 4 flats in the house Rigaer 94 in Friedrichshain\n📢 25 December: an anonymous post asks people to travel to Berlin and \"plunge\" it into chaos\n⚠️ It threatens security guards and construction workers at the house (Tagesspiegel)\n📋 No registered demo stands behind the call (Berliner Zeitung)\n👮 About 4,000 police officers are on duty, and Rigaer Straße is one of their focus areas\n🗺️ The map with \"541 targets\": we found no source for that number\n\n🚨 In an emergency: police 110, fire and ambulance 112\n🚫 We don't show or link any addresses from such maps\n\n👯 Who is going out in Friedrichshain?\n\n🐻 Follow @berlinin30 for Berlin news, every day.",
+  "text": "There is a call for chaos in Berlin on New Year's Eve: what we know 📢🌃\nBerlin on 31 December 2026: the Rigaer 94 call, checked 🔎\n\n🏠 15 December: police cleared 4 flats in the house Rigaer 94 in Friedrichshain\n📢 25 December: an anonymous post asks people to travel to Berlin and \"plunge\" it into chaos\n⚠️ It threatens security guards and construction workers at the house (Tagesspiegel)\n📋 No registered demo stands behind the call (Berliner Zeitung)\n👮 About 4,000 police officers are on duty, and Rigaer Straße is one of their focus areas\n🗺️ The map with \"541 targets\": it exists, but it is years old, and police have no concrete evidence of planned attacks (Nius)\n\n🚨 In an emergency: police 110, fire and ambulance 112\n🚫 We don't show or link any addresses from such maps\n\n👯 Who is going out in Friedrichshain?\n\n🐻 Follow @berlinin30 for Berlin news, every day.",
   "hashtags": [
    "Berlin",
    "BerlinNews",
@@ -33,7 +33,7 @@
    "Friedrichshain",
    "Rigaer94"
   ],
-  "alt_text": "Animated Berlin bear dressed as a detective explains the anonymous call for chaos in Berlin on New Year's Eve 2026 over the house Rigaer 94 in Friedrichshain, the police plans, and a map with 541 targets that has no known source."
+  "alt_text": "Animated Berlin bear dressed as a detective explains the anonymous call for chaos in Berlin on New Year's Eve 2026 over the house Rigaer 94 in Friedrichshain, the police plans, and an old map with 541 marked addresses."
  },
  "sources": [
   {
@@ -47,6 +47,10 @@
   {
    "name": "Nordkurier/dpa: police plans",
    "url": "https://www.nordkurier.de/regional/brandenburg/polizei-berlin-schickt-4000-kraefte-in-den-silvester-einsatz-5116819"
+  },
+  {
+   "name": "Nius: the 541 map",
+   "url": "https://nius.de/kriminalitaet/polizei-silvester-besetzer-linksextreme-randale"
   },
   {
    "name": "Apollo News: date of the post",
@@ -158,13 +162,13 @@
    "photo_b": "File:Brandenburg gate Berlin at night 2022-12-09 02.jpg"
   },
   {
-   "say": "And that map with five hundred forty-one targets? We found no source.",
-   "show": "And that map with 541 targets? We found no source.",
+   "say": "And that map with five hundred forty-one targets? It's years old. Police see no concrete attack plans.",
+   "show": "And that map with 541 targets? It's years old. Police see no concrete attack plans.",
    "visual": {
     "type": "headline",
     "kicker": "THE VIRAL MAP?",
-    "title": "541: NO SOURCE",
-    "sub": "No report, no police statement"
+    "title": "IT'S YEARS OLD",
+    "sub": "Reported by Nius, 30 December"
    },
    "pose": "point_up",
    "emotion": "smug",
@@ -172,7 +176,8 @@
    "toon": {
     "set": "mapafals",
     "mode": "lupa",
-    "at": "@source"
+    "word": "OLD",
+    "at": "@old"
    },
    "bear_x": 930,
    "bear_size": 170
