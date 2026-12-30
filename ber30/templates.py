@@ -189,18 +189,18 @@ def before_after(img, lt, dur, v, t, inst):
         d.rounded_rectangle((3, 3, 1006, ch - 4), radius=40, fill=(13, 18, 34, 214), outline=(255, 255, 255, 60), width=3)
         text(lay, r["label"].upper(), fit_font(r["label"].upper(), MONT, 44, 900, "Black"), 505, 48, WHITE)
         ym = 88 + (ch - 100) * 0.60; big = 150 if n == 1 else 122
-        text(lay, h1.upper(), font(MONT, 28, "Black"), 245, 98, SOFT)
-        old = text_layer(r["before"], fit_font(r["before"], ANTON, int(big * 0.82), 330), SOFT); paste(lay, old, 245, ym)
+        text(lay, h1.upper(), font(MONT, 28, "Black"), 235, 98, SOFT)
+        old = text_layer(r["before"], fit_font(r["before"], ANTON, int(big * 0.82), 290), SOFT); paste(lay, old, 235, ym)
         q = ease_out(prog(lt, to, 0.22))
         if q > 0:
             if not r.get("same"):
-                x1, x2 = 245 - old.width / 2 - 16, 245 + old.width / 2 + 16
+                x1, x2 = 235 - old.width / 2 - 12, 235 + old.width / 2 + 12
                 d.line((x1, ym + 14, x1 + (x2 - x1) * q, ym + 14 - 28 * q), fill=RED + (255,), width=11)
-            text(lay, h2.upper(), font(MONT, 28, "Black"), 735, 98, col, alpha=q)
-            text(lay, r["after"], fit_font(r["after"], ANTON, big, 420), 735, ym, col, scale=_pop(lt, to, False, 0.3))
+            text(lay, h2.upper(), font(MONT, 28, "Black"), 745, 98, col, alpha=q)
+            text(lay, r["after"], fit_font(r["after"], ANTON, big, 385), 745, ym, col, scale=_pop(lt, to, False, 0.3))
             if r.get("same"): text(lay, "=", font(MONT, 90, "Black"), 455, ym, WHITE, alpha=q)
         if not r.get("same"):
-            x = 425 + 8 * math.sin(t * 5); d.line((x, ym, x + 52, ym), fill=(255, 255, 255, 230), width=11); d.polygon([(x + 48, ym - 24), (x + 84, ym), (x + 48, ym + 24)], fill=(255, 255, 255, 230))
+            x = 418 + 7 * math.sin(t * 5); d.line((x, ym, x + 52, ym), fill=(255, 255, 255, 230), width=11); d.polygon([(x + 48, ym - 24), (x + 84, ym), (x + 48, ym + 24)], fill=(255, 255, 255, 230))
         paste(img, lay, W / 2, y0 + ch / 2 + 40 * (1 - a), alpha=a)
 
 def cta(img, lt, dur, v, t, inst):

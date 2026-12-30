@@ -120,7 +120,7 @@
       "label": "PER MONTH",
       "before": "€63",
       "after": "€66.80",
-      "at": "@yesterday",
+      "at": "@Deutschlandticket",
       "to": "@today"
      }
     ]
@@ -293,12 +293,12 @@
       "label": "FINE",
       "before": "€5",
       "after": "€25",
-      "at": "@scooter?",
+      "at": "@e-scooter",
       "to": "@€25."
      }
     ],
     "heads": [
-     "BEFORE",
+     "NOW",
      "FROM 1 MARCH"
     ]
    },

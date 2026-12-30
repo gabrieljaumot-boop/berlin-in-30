@@ -270,7 +270,7 @@ def month_strip(img, months, cur, prev, q, cx, cy, hot, enter=1.0):
     x0 = xs[a] + (xs[b] - xs[a]) * q; w0 = ws[a] + (ws[b] - ws[a]) * q
     d.rounded_rectangle((x0 - 18, 8, x0 + w0 + 18, h - 9), radius=22, fill=tuple(hot) + (255,))
     for k, m in enumerate(months):
-        text(lay, m, f, xs[k] + ws[k] / 2, h / 2, WHITE if k == b else (150, 158, 180) if k < b else (215, 220, 232))
+        text(lay, m, f, xs[k] + ws[k] / 2, h / 2, (NAVY if sum(hot) > 380 else WHITE) if k == b else (150, 158, 180) if k < b else (215, 220, 232))
     paste(img, lay, cx, cy - 60 * (1 - enter), alpha=enter)
 
 _CARD = {}
