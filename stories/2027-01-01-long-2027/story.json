@@ -229,7 +229,7 @@
       "before": "2.05 ct",
       "after": "0.1 ct",
       "at": "@tax",
-      "to": "@zero.",
+      "to": "@hour+0.15",
       "good": true
      }
     ]
