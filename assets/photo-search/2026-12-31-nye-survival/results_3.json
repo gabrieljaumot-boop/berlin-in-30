@@ -1,29 +1,4 @@
 {
  "query": "Böller Silvester Straße",
- "results": [
-  {
-   "title": "File:Potsdamer Straße Berlin during New Year celebrations 2022 02.jpg",
-   "author": "Leonhard Lenz",
-   "license": "CC0",
-   "ok": true,
-   "w": 8368,
-   "h": 5584,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Potsdamer_Stra%C3%9Fe_Berlin_during_New_Year_celebrations_2022_02.jpg/960px-Potsdamer_Stra%C3%9Fe_Berlin_during_New_Year_celebrations_2022_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Potsdamer_Stra%C3%9Fe_Berlin_during_New_Year_celebrations_2022_02.jpg",
-   "date": "2021-12-31",
-   "index": 1
-  },
-  {
-   "title": "File:Potsdamer Straße Berlin during New Year celebrations 2022 01.jpg",
-   "author": "Leonhard Lenz",
-   "license": "CC0",
-   "ok": true,
-   "w": 8368,
-   "h": 5584,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Potsdamer_Stra%C3%9Fe_Berlin_during_New_Year_celebrations_2022_01.jpg/960px-Potsdamer_Stra%C3%9Fe_Berlin_during_New_Year_celebrations_2022_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Potsdamer_Stra%C3%9Fe_Berlin_during_New_Year_celebrations_2022_01.jpg",
-   "date": "2021-12-31",
-   "index": 2
-  }
- ]
+ "results": []
 }
