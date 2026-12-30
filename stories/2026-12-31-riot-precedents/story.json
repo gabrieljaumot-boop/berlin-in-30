@@ -1,0 +1,236 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "riot-precedents",
+ "topic": "news",
+ "seed": 4127,
+ "outfit": "hoodie",
+ "hook_lift": 0.2,
+ "teaser": {
+  "text": "HOW BAD CAN IT GET?",
+  "from": 1,
+  "to": 4
+ },
+ "send_to": "the friend who is going out in Berlin tonight",
+ "german": [
+  "Rigaer",
+  "Rigaer Straße",
+  "Sonnenallee",
+  "Neukölln"
+ ],
+ "pinned_comment": "Police officers hurt on New Year's Eve in Berlin: 47 (2022/23), 54 (2023/24), 37 (2024/25), 35 (2025/26). The bus burned on Sonnenallee shortly after midnight on 1 January 2023 and had nothing to do with Rigaer 94. The 2016 march was on 9 July. The police say they see hardly any nationwide mobilisation for tonight. In an emergency: police 110, fire and ambulance 112. What are your plans?",
+ "story_poll": {
+  "q": "New Year's Eve in Berlin:",
+  "a": "Going out",
+  "b": "Staying in"
+ },
+ "caption": {
+  "text": "This Berlin bus burned four years ago tonight. Now there's a new call for chaos 🚌🔥\nNew Year's Eve riots in Berlin: what happened before, and what we know about tonight 🔎\n\n🚌 2022/23: a coach burned out on Sonnenallee. 47 police officers and 15 firefighters were hurt that night\n🏠 15 December 2026: 4 flats were cleared in the house Rigaer 94 in Friedrichshain. Police: 17 officers hurt\n📢 25 December: an anonymous post calls for chaos in Berlin around New Year's Eve. Nobody knows who wrote it\n✊ 9 July 2016: a march for Rigaer 94. 123 officers hurt, 86 people detained (police figures)\n📉 Officers hurt on New Year's Eve: 47 → 54 → 37 → 35\n👮 About 4,000 officers are on duty tonight, and police see hardly any nationwide mobilisation\n\n☝️ The 2022 riots had nothing to do with Rigaer 94: two different stories\n🚨 Emergency: police 110, fire and ambulance 112\n\n👯 Who are you celebrating with tonight?\n\n🐻 Follow @berlinin30 for Berlin news, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNews",
+   "Silvester",
+   "Friedrichshain",
+   "Neukölln"
+  ],
+  "alt_text": "Animated Berlin bear explains earlier New Year's Eve riots in Berlin with a photo of the burned coach on Sonnenallee, the 2016 march for the house Rigaer 94, and this year's anonymous call for chaos on 31 December 2026."
+ },
+ "sources": [
+  {
+   "name": "Tagesspiegel: 2022/23 figures",
+   "url": "https://www.tagesspiegel.de/berlin/bilanz-nach-silvesterkrawallen-125-angriffe-auf-polizei-und-feuerwehr-registriert-9157377.html"
+  },
+  {
+   "name": "Berlin police: 2024/25",
+   "url": "https://www.berlin.de/polizei/polizeimeldungen/2025/pressemitteilung.1517844.php"
+  },
+  {
+   "name": "Berlin police: 2025/26",
+   "url": "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1629630.php"
+  },
+  {
+   "name": "Berlin police report on the 2016 march (xhain.net)",
+   "url": "https://www.xhain.net/polizeiticker/2016/rigaer94-demo-bilanz-der-polizei"
+  },
+  {
+   "name": "Berliner Zeitung: this year's call",
+   "url": "https://www.berliner-zeitung.de/article/rigaer-94-silvester-aktionen-berlin-chaos-10745618"
+  },
+  {
+   "name": "Tagesspiegel/dpa: police on the mobilisation",
+   "url": "https://www.tagesspiegel.de/berlin/dpa-gewaltaufrufe-polizei-beobachtet-mobilisierung-rund-um-die-rigaer-94-16466571.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin bus burned four years ago tonight. Now there's a new call for chaos.",
+   "show": "This Berlin bus burned 4 years ago tonight. Now there's a new call for chaos.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN NEWS",
+    "lines": [
+     "THIS BUS",
+     "BURNED"
+    ],
+    "lines2": [
+     "NEW CALL",
+     "FOR CHAOS"
+    ],
+    "hot": [
+     "BURNED",
+     "FOR CHAOS"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "worried",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:Berlin - Sonnenallee 330 - New Year's Day 2023 (1).jpg",
+   "cut": {
+    "photo": "File:Rigaer Straße 94 in Berlin-Friedrichshain.jpg"
+   }
+  },
+  {
+   "say": "That New Year's Eve, forty-seven police officers and fifteen firefighters were hurt.",
+   "show": "That New Year's Eve, 47 police officers and 15 firefighters were hurt.",
+   "visual": {
+    "type": "versus",
+    "kicker": "HURT THAT NIGHT",
+    "left": {
+     "label": "Police",
+     "value": "47"
+    },
+    "right": {
+     "label": "Firefighters",
+     "value": "15"
+    }
+   },
+   "pose": "explain",
+   "emotion": "sad",
+   "move": "slide",
+   "photo": "File:Polizei Berlin 02.jpg"
+  },
+  {
+   "say": "This time, it's about a house: Rigaer ninety-four. Four flats there were cleared this month.",
+   "show": "This time, it's about a house: Rigaer 94. 4 flats there were cleared this month.",
+   "visual": {
+    "type": "headline",
+    "kicker": "A DIFFERENT STORY",
+    "title": "RIGAER 94",
+    "sub": "4 flats cleared on 15 December"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "bounce",
+   "photo": "File:2021 01 17 Rigaer Straße 94.jpg",
+   "focus": 0.6,
+   "photo_b": "File:2021 01 07 Rigaer Straße 94 im Januar 2021.jpg",
+   "focus_b": 0.9
+  },
+  {
+   "say": "An anonymous post wants to plunge Berlin into chaos.",
+   "show": "An anonymous post wants to plunge Berlin into chaos.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THE CALL",
+    "title": "WHO WROTE IT?",
+    "sub": "Nobody knows"
+   },
+   "pose": "point_up",
+   "emotion": "shock",
+   "move": "bounce",
+   "toon": {
+    "set": "mapafals",
+    "mode": "post",
+    "at": "@chaos"
+   },
+   "bear_x": 930,
+   "bear_size": 170
+  },
+  {
+   "say": "In twenty sixteen, a march for that house left one hundred twenty-three officers hurt.",
+   "show": "In 2016, a march for that house left 123 officers hurt.",
+   "visual": {
+    "type": "number",
+    "value": "123",
+    "label": "OFFICERS HURT",
+    "sub": "March on 9 July 2016, police figures"
+   },
+   "pose": "explain",
+   "emotion": "dizzy",
+   "move": "slide",
+   "photo": "File:Graffiti Fight for Rigaer 94 Berlin.jpg",
+   "toon": {
+    "set": "patrulla",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@left"
+   },
+   "bear_x": 930,
+   "bear_size": 170
+  },
+  {
+   "say": "But last New Year's Eve, it was thirty-five. And police see hardly any mobilisation across Germany.",
+   "show": "But last New Year's Eve, it was 35. And police see hardly any mobilisation across Germany.",
+   "visual": {
+    "type": "bars",
+    "kicker": "NEW YEAR'S EVE",
+    "title": "OFFICERS HURT",
+    "bars": [
+     {
+      "label": "2022",
+      "value": 47,
+      "max": 60,
+      "suffix": "",
+      "at": 0.3,
+      "color": "white"
+     },
+     {
+      "label": "2023",
+      "value": 54,
+      "max": 60,
+      "suffix": "",
+      "at": 0.7,
+      "color": "white"
+     },
+     {
+      "label": "2024",
+      "value": 37,
+      "max": 60,
+      "suffix": "",
+      "at": 1.1,
+      "color": "white"
+     },
+     {
+      "label": "2025",
+      "value": 35,
+      "max": 60,
+      "suffix": "",
+      "at": 1.6,
+      "color": "yellow"
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "hop",
+   "photo": "File:Brandenburg gate Berlin at night 2022-12-09 02.jpg"
+  },
+  {
+   "say": "What are your plans tonight? Follow for Berlin news!",
+   "show": "What are your plans tonight? Follow for Berlin news!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHAT ARE YOUR",
+    "line2": "PLANS TONIGHT?",
+    "verdict": "STAY SAFE",
+    "follow_reason": "BERLIN NEWS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Berlin - Sonnenallee 330 - New Year's Day 2023 (1).jpg"
+  }
+ ]
+}
