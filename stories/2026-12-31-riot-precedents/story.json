@@ -87,6 +87,7 @@
    "move": "shake",
    "jump": true,
    "photo": "File:Berlin - Sonnenallee 330 - New Year's Day 2023 (1).jpg",
+   "focus": 0.62,
    "cut": {
     "photo": "File:Rigaer Straße 94 in Berlin-Friedrichshain.jpg"
    }
@@ -109,7 +110,9 @@
    "pose": "explain",
    "emotion": "sad",
    "move": "slide",
-   "photo": "File:Polizei Berlin 02.jpg"
+   "bear_x": 900,
+   "photo": "File:Berlin - Sonnenallee 330 - New Year's Day 2023.jpg",
+   "photo_b": "File:Polizei Berlin 02.jpg"
   },
   {
    "say": "This time, it's about a house: Rigaer ninety-four. Four flats there were cleared this month.",
@@ -123,10 +126,10 @@
    "pose": "point_up",
    "emotion": "think",
    "move": "bounce",
-   "photo": "File:2021 01 17 Rigaer Straße 94.jpg",
-   "focus": 0.6,
-   "photo_b": "File:2021 01 07 Rigaer Straße 94 im Januar 2021.jpg",
-   "focus_b": 0.9
+   "photo": "File:Rigaer Straße 94 und 95 in Berlin-Friedrichshain.jpg",
+   "focus": 0.82,
+   "photo_b": "File:2021 01 17 Rigaer Straße 94.jpg",
+   "focus_b": 0.6
   },
   {
    "say": "An anonymous post wants to plunge Berlin into chaos.",
@@ -135,7 +138,7 @@
     "type": "headline",
     "kicker": "THE CALL",
     "title": "WHO WROTE IT?",
-    "sub": "Nobody knows"
+    "sub": "Anonymous post, 25 December"
    },
    "pose": "point_up",
    "emotion": "shock",
@@ -215,7 +218,10 @@
    "pose": "explain",
    "emotion": "cool",
    "move": "hop",
-   "photo": "File:Brandenburg gate Berlin at night 2022-12-09 02.jpg"
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 36.jpg",
+   "focus": 0.75,
+   "lift": 0.42,
+   "photo_b": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 29.jpg"
   },
   {
    "say": "What are your plans tonight? Follow for Berlin news!",
