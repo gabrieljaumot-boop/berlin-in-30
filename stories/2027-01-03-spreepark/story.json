@@ -1,0 +1,171 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "spreepark",
+ "date": "2027-01-03",
+ "topic": "plans",
+ "seed": 3303,
+ "outfit": "detective",
+ "hook_lift": 0.4,
+ "send_to": "the friend who loves abandoned places",
+ "german": [
+  "Eierhäuschen",
+  "Spreepark"
+ ],
+ "teaser": {
+  "text": "WHAT DID POLICE FIND?",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Spreepark, Plänterwald: opened in 1969 as Kulturpark Plänterwald, closed in 2001, planned to reopen in June 2027 (no exact day yet). There will be an entry fee, but the price isn't published. Until then: Spreepark Art Space in the Eierhäuschen, Kiehnwerder Allee 1-3. Would you ride the wheel?",
+ "story_poll": {
+  "q": "Spreepark in June?",
+  "a": "First in line",
+  "b": "Too spooky"
+ },
+ "caption": {
+  "text": "This abandoned Berlin Ferris wheel turns again in June 🎡👻\nNew in Berlin in 2027: the Spreepark reopens 🌳\n\n🎠 Opened in 1969, the only permanent amusement park in East Germany\n🔒 Closed since 2001\n🇵🇪 Some rides went to Peru, and 167 kg of cocaine were found inside one\n🎡 The 45 m wheel turns again, above a pool\n🎨 No roller coasters: art, stages and nature\n📅 Planned for June 2027, no exact day yet\n💶 There will be an entry fee, price not published\n🏡 Next door now: Spreepark Art Space in the Eierhäuschen, €0, Wed-Sun 11:00-18:00 (until 17 May)\n📷 Some photos are from before the renovation\n\n👯 Who are you riding with?\n\n🐻 Follow @berlinin30 for new places in Berlin.",
+  "hashtags": [
+   "Berlin",
+   "Spreepark",
+   "AbandonedBerlin",
+   "Berlin2027",
+   "Plänterwald"
+  ],
+  "alt_text": "Animated Berlin bear explains the Spreepark in Berlin-Plänterwald: an East German amusement park from 1969, closed in 2001, with a 45 metre Ferris wheel that turns again from June 2027."
+ },
+ "sources": [
+  {
+   "name": "visitBerlin: highlights 2027 (June, 23 hectares, 45 m wheel)",
+   "url": "https://about.visitberlin.de/en/press/press-releases/berlin-highlights-2027-pergamonmuseum-major-art-exhibitions-and-new-places"
+  },
+  {
+   "name": "Funfair Entertainment: Spreepark 2027 (history, entry, Art Space)",
+   "url": "https://funfair-entertainment.de/news/spreepark-berlin-wiedereroeffnung-2027-riesenrad"
+  },
+  {
+   "name": "t-online: Spreepark opens again",
+   "url": "https://berlin.t-online.de/region/berlin/id_101554344/spreepark-berlin-alter-ddr-freizeitpark-oeffnet-wieder-mit-aenderungen.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin Ferris wheel stood still for twenty-five years. In June, it turns again.",
+   "show": "This Berlin Ferris wheel stood still for 25 years. In June, it turns again.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN 2027",
+    "lines": [
+     "25 YEARS",
+     "ABANDONED"
+    ],
+    "lines2": [
+     "IN JUNE",
+     "IT TURNS"
+    ],
+    "hot": [
+     "ABANDONED",
+     "IT TURNS"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "toon": {
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "set": "roda",
+    "at": "@turns"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
+   "jump": true
+  },
+  {
+   "say": "It's the Spreepark: East Germany's only permanent amusement park, from nineteen sixty-nine.",
+   "show": "It's the Spreepark: East Germany's only permanent amusement park, from 1969.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SPREEPARK",
+    "title": "SINCE 1969",
+    "sub": "In the Plänterwald forest"
+   },
+   "pose": "explain",
+   "emotion": "star",
+   "move": "slide"
+  },
+  {
+   "say": "It closed in two thousand one. The forest moved in.",
+   "show": "It closed in 2001. The forest moved in.",
+   "visual": {
+    "type": "headline",
+    "kicker": "CLOSED IN",
+    "title": "2001"
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "peek"
+  },
+  {
+   "say": "Some rides went to Peru. Inside one: a hundred and sixty-seven kilos of cocaine.",
+   "show": "Some rides went to Peru. Inside one: 167 kilos of cocaine.",
+   "visual": {
+    "type": "number",
+    "label": "FOUND INSIDE A RIDE",
+    "value": "167 KG",
+    "sub": "of cocaine, in 2003"
+   },
+   "pose": "surprised",
+   "emotion": "dizzy",
+   "move": "shake"
+  },
+  {
+   "say": "Now the wheel is back, above a pool. No roller coasters: art, stages and nature.",
+   "show": "Now the wheel is back, above a pool. No roller coasters: art, stages and nature.",
+   "visual": {
+    "type": "headline",
+    "kicker": "NEW SPREEPARK",
+    "title": "ART + NATURE"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "bounce",
+   "toon": {
+    "set": "roda",
+    "mode": "gira"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
+   "outfit": "party"
+  },
+  {
+   "say": "The Eierhäuschen next door has free art now, Wednesday to Sunday.",
+   "show": "The Eierhäuschen next door has free art now, Wednesday to Sunday.",
+   "visual": {
+    "type": "number",
+    "label": "ART NEXT DOOR",
+    "value": "€0",
+    "sub": "Wed to Sun"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "hop"
+  },
+  {
+   "say": "Who are you riding with? Follow for new places in Berlin!",
+   "show": "Who are you riding with? Follow for new places in Berlin!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHO ARE YOU",
+    "line2": "RIDING WITH?",
+    "verdict": "SEE YOU IN JUNE",
+    "follow_reason": "NEW PLACES"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

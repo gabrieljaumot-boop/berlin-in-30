@@ -1,0 +1,178 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "id-on-phone",
+ "date": "2027-01-02",
+ "topic": "rules",
+ "series": "LOCALS DON'T TELL YOU",
+ "seed": 3202,
+ "outfit": "office",
+ "send_to": "the friend who always forgets the wallet",
+ "german": [],
+ "teaser": {
+  "text": "WAIT FOR THE POLICE CHECK",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "d-you is the free German government app that puts your ID on your phone. You need a German ID card or an electronic residence permit with the online function on, its 6-digit PIN, and iOS 26.4+ or Android 14+. Some phones don't work yet. The EU citizens' eID card isn't supported at the start. Will you try it?",
+ "story_poll": {
+  "q": "Your ID on your phone?",
+  "a": "Finally!",
+  "b": "No, thanks"
+ },
+ "caption": {
+  "text": "Your ID card moves into your phone, from today in Berlin and all of Germany 📱🪪\nNew in Germany in 2027: the d-you app 🇩🇪\n\n📅 Start: Sat 2 January\n💶 €0, and nobody has to use it\n🪪 Works with a German ID card or an electronic residence permit card\n🔢 You need the online function + your 6-digit PIN\n🇪🇺 The eID card for EU citizens doesn't work yet\n👮 Police checks: you still need the plastic card\n📲 iOS 26.4+ or Android 14+, and some phones don't work yet\n\n👯 Which friend always forgets the wallet?\n\n🐻 Follow @berlinin30 for Berlin secrets, every day.",
+  "hashtags": [
+   "Berlin",
+   "ExpatsInBerlin",
+   "LivingInGermany",
+   "DigitalID",
+   "Germany2027"
+  ],
+  "alt_text": "Animated Berlin bear explains the d-you app, which puts a German ID card or residence permit on the phone from 2 January 2027. It is free and voluntary, and police checks still need the plastic card."
+ },
+ "sources": [
+  {
+   "name": "t-online: how to use the d-you app",
+   "url": "https://www.t-online.de/digital/aktuelles/id_101584446/-d-you-app-das-smartphone-als-ausweis-so-geht-s.html"
+  },
+  {
+   "name": "gHacks: d-you starts on 2 January 2027",
+   "url": "https://www.ghacks.net/de/2026/12/28/eudi-wallet-digitaler-personalausweis/"
+  },
+  {
+   "name": "eudigo: which IDs work",
+   "url": "https://eudigo.eu/de/d-you-voraussetzungen/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This German ID card moves into your phone. Starting today.",
+   "show": "This German ID card moves into your phone. Starting today.",
+   "visual": {
+    "type": "hook",
+    "sticker": "NEW IN 2027",
+    "lines": [
+     "THIS CARD",
+     "MOVES"
+    ],
+    "lines2": [
+     "INTO",
+     "YOUR PHONE"
+    ],
+    "hot": [
+     "MOVES",
+     "YOUR PHONE"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "shake",
+   "toon": {
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "set": "dni",
+    "at": "@beat+0.7"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
+   "jump": true
+  },
+  {
+   "say": "The app is called d-you. It costs zero euros, and nobody has to use it.",
+   "show": "The app is called d-you. It costs €0, and nobody has to use it.",
+   "visual": {
+    "type": "number",
+    "label": "THE D-YOU APP",
+    "value": "€0",
+    "sub": "Your choice"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "say_tts": "The app is called dee-you. It costs zero euros, and nobody has to use it.",
+   "prop": "phone"
+  },
+  {
+   "say": "It works with your residence permit card too, not only with a German ID.",
+   "show": "It works with your residence permit card too, not only with a German ID.",
+   "visual": {
+    "type": "headline",
+    "kicker": "RESIDENCE PERMIT CARD?",
+    "title": "WORKS TOO",
+    "sub": "Not only for Germans"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "bounce"
+  },
+  {
+   "say": "You need your six-digit PIN. Lost it? Ask for a new one.",
+   "show": "You need your 6-digit PIN. Lost it? Ask for a new one.",
+   "visual": {
+    "type": "headline",
+    "kicker": "YOU NEED",
+    "title": "6-DIGIT PIN"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "peek",
+   "toon": {
+    "set": "dni",
+    "mode": "pin",
+    "at": "@PIN"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "EU citizens: your eID card doesn't work yet.",
+   "show": "EU citizens: your eID card doesn't work yet.",
+   "visual": {
+    "type": "headline",
+    "kicker": "EU EID CARD",
+    "title": "NOT YET"
+   },
+   "pose": "worried",
+   "emotion": "sad",
+   "move": "slide"
+  },
+  {
+   "say": "And at a police check, the phone doesn't count. Keep the plastic card.",
+   "show": "And at a police check, the phone doesn't count. Keep the plastic card.",
+   "visual": {
+    "type": "headline",
+    "kicker": "POLICE CHECK",
+    "title": "KEEP THE CARD"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "hop",
+   "toon": {
+    "set": "dni",
+    "mode": "policia",
+    "no": "@phone",
+    "ok": "@plastic"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
+   "outfit": "detective"
+  },
+  {
+   "say": "Would you leave your wallet at home? Follow for Berlin secrets!",
+   "show": "Would you leave your wallet at home? Follow for Berlin secrets!",
+   "visual": {
+    "type": "cta",
+    "line1": "LEAVE YOUR",
+    "line2": "WALLET AT HOME?",
+    "verdict": "NOT YET",
+    "follow_reason": "BERLIN SECRETS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

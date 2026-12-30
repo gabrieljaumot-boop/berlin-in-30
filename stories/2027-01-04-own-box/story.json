@@ -1,0 +1,177 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "own-box",
+ "date": "2027-01-04",
+ "topic": "money",
+ "seed": 3404,
+ "outfit": "chef",
+ "send_to": "the friend with a cupboard full of lunch boxes",
+ "german": [
+  "Döner"
+ ],
+ "teaser": {
+  "text": "WHEN CAN THEY SAY NO?",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "From Friday, 12 February 2027 (EU packaging regulation, article 32): places that sell takeaway food or drinks must let you fill your own container, and it can't cost more than the disposable version. They can refuse a container that is dirty or not suitable. From February 2028, most must also offer reusable packaging. What's the first thing you'd fill?",
+ "story_poll": {
+  "q": "Your own box for takeaway?",
+  "a": "Already do",
+  "b": "Soup pot ready"
+ },
+ "caption": {
+  "text": "Bring your own box to a Berlin döner shop: soon they have to fill it 🥙📦\nNew in Berlin in 2027: takeaway in your own box or cup ☕\n\n📅 From Fri 12 February 2027, all over the EU\n🥐 Cafés, bakeries, snack bars: if they sell takeaway, they must fill it\n💶 €0 extra: it can't cost more than the disposable cup\n🪧 They need a sign that tells you so\n🧼 Dirty or unsuitable box? They can say no\n♻️ 2028: most of them must offer reusable packaging too\n📷 Food photos: symbolic pictures\n\n👯 Which friend shows up with a soup pot?\n\n🐻 Follow @berlinin30 for Berlin money tips.",
+  "hashtags": [
+   "Berlin",
+   "BerlinFood",
+   "ZeroWaste",
+   "Doener",
+   "Berlin2027"
+  ],
+  "alt_text": "Animated Berlin bear in a chef hat explains the EU rule from 12 February 2027: cafés, bakeries and snack bars that sell takeaway must fill customers' own clean boxes and cups at no extra charge."
+ },
+ "sources": [
+  {
+   "name": "Berliner Zeitung: new EU rule from 12 February",
+   "url": "https://www.berliner-zeitung.de/article/neue-eu-regel-ab-12-februar-was-sich-an-der-kaffeetheke-fuer-millionen-kunden-aendert-10661766"
+  },
+  {
+   "name": "Nacionale: can the baker refuse my cup?",
+   "url": "https://www.nacionale.com/de/articles/darf-baecker-eigenen-becher-ablehnen-12-februar-2027-eu-verpackungsverordnung-aufpreis"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Bring your own box to the Döner shop. Soon, they have to fill it.",
+   "show": "Bring your own box to the Döner shop. Soon, they have to fill it.",
+   "visual": {
+    "type": "hook",
+    "sticker": "NEW IN 2027",
+    "lines": [
+     "YOUR OWN BOX",
+     "FOR DÖNER"
+    ],
+    "lines2": [
+     "THEY MUST",
+     "FILL IT"
+    ],
+    "hot": [
+     "YOUR OWN BOX",
+     "FILL IT"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "yum",
+   "move": "shake",
+   "toon": {
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "set": "got",
+    "mode": "olla",
+    "at": "@fill",
+    "txt": "FULL, PLEASE"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
+   "jump": true
+  },
+  {
+   "say": "It's an EU rule, from Friday, the twelfth of February.",
+   "show": "It's an EU rule, from Friday, 12 February.",
+   "visual": {
+    "type": "headline",
+    "kicker": "EU RULE",
+    "title": "FROM 12 FEBRUARY"
+   },
+   "pose": "explain",
+   "emotion": "star",
+   "move": "slide"
+  },
+  {
+   "say": "Cafés, bakeries, snack bars: if they sell takeaway, they must fill your cup or box.",
+   "show": "Cafés, bakeries, snack bars: if they sell takeaway, they must fill your cup or box.",
+   "visual": {
+    "type": "list",
+    "kicker": "WHO HAS TO?",
+    "items": [
+     "Cafés",
+     "Bakeries",
+     "Snack bars"
+    ]
+   },
+   "pose": "point_up",
+   "emotion": "happy",
+   "move": "bounce",
+   "prop": "coffee"
+  },
+  {
+   "say": "And it can't cost more than the paper cup. Zero euros extra.",
+   "show": "And it can't cost more than the paper cup. €0 extra.",
+   "visual": {
+    "type": "number",
+    "label": "YOUR OWN CUP",
+    "value": "€0 EXTRA"
+   },
+   "pose": "celebrate",
+   "emotion": "euro",
+   "move": "hop",
+   "toon": {
+    "set": "got",
+    "mode": "tassa",
+    "at": "@€0",
+    "txt": "€0 EXTRA"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "When can they say no? When your box is dirty.",
+   "show": "When can they say no? When your box is dirty.",
+   "visual": {
+    "type": "headline",
+    "kicker": "THEY CAN SAY NO",
+    "title": "DIRTY BOX"
+   },
+   "pose": "worried",
+   "emotion": "grumpy",
+   "move": "peek",
+   "toon": {
+    "set": "got",
+    "mode": "brut",
+    "at": "@dirty"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "Until then, just ask. Many small places already do it.",
+   "show": "Until then, just ask. Many small places already do it.",
+   "visual": {
+    "type": "headline",
+    "kicker": "UNTIL FEBRUARY",
+    "title": "JUST ASK"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "slide"
+  },
+  {
+   "say": "Lunch box, or soup pot? Follow for Berlin money tips!",
+   "show": "Lunch box, or soup pot? Follow for Berlin money tips!",
+   "visual": {
+    "type": "cta",
+    "line1": "LUNCH BOX, OR",
+    "line2": "SOUP POT?",
+    "verdict": "BRING A BOX",
+    "follow_reason": "MONEY TIPS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

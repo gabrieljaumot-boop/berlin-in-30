@@ -1,0 +1,177 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "escooter-rules",
+ "date": "2027-01-05",
+ "topic": "rules",
+ "seed": 3606,
+ "outfit": "tracksuit",
+ "send_to": "the friend who always jumps on the back",
+ "german": [],
+ "teaser": {
+  "text": "THE GOOD NEWS IS COMING",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "E-scooter rules in Germany from 1 March 2027: two people on one scooter €25, riding on the pavement €25 (now €15, more if you block or endanger somebody). The green arrow for bikes also counts for scooters: stop first, then turn right. New models need indicators since 1 January 2027, older ones with a permit can stay as they are. Which rule surprises you?",
+ "story_poll": {
+  "q": "Two on one scooter?",
+  "a": "Never!",
+  "b": "...once"
+ },
+ "caption": {
+  "text": "Two friends on one Berlin e-scooter: soon that's €25 🛴💸\nE-scooter rules in Berlin and Germany 2027 🚦\n\n📅 From Mon 1 March 2027\n👯 Two people on one scooter: €25\n🚶 On the pavement: €15 → €25\n🟢 Green arrow for bikes: now for scooters too. Stop first, then turn right\n🛴🛴 Side by side with a friend: allowed, if you block nobody\n💡 New models need indicators since 1 January, your old one can stay\n🍺 Alcohol: the same limits as in a car\n\n😬 Which friend always jumps on the back?\n\n🐻 Follow @berlinin30 for the Berlin rules nobody tells you.",
+  "hashtags": [
+   "Berlin",
+   "EScooter",
+   "LivingInBerlin",
+   "BerlinTips",
+   "Berlin2027"
+  ],
+  "alt_text": "Animated Berlin bear in a tracksuit explains the e-scooter rules in Germany from 1 March 2027: 25 euros for two people on one scooter or riding on the pavement, and the green arrow for bikes also counts for scooters."
+ },
+ "sources": [
+  {
+   "name": "Jusora: new rules from March 2027",
+   "url": "https://www.jusora.de/news/e-scooter-neue-regeln-maerz-2027/"
+  },
+  {
+   "name": "bussgeldkatalog.news: e-scooter rules 2027",
+   "url": "https://www.bussgeldkatalog.news/e-scooter/neue-regeln-2027/"
+  },
+  {
+   "name": "Berliner Kurier: what changes in 2027",
+   "url": "https://www.berliner-kurier.de/article/verbraucher-das-aendert-sich-2027-rente-gesundheit-geld-pflege-verkehr-10743983"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin e-scooter has one person too many. Soon, that costs twenty-five euros.",
+   "show": "This Berlin e-scooter has one person too many. Soon, that costs €25.",
+   "visual": {
+    "type": "hook",
+    "sticker": "NEW IN 2027",
+    "lines": [
+     "ONE PERSON",
+     "TOO MANY"
+    ],
+    "lines2": [
+     "SOON",
+     "€25 FINE"
+    ],
+    "hot": [
+     "TOO MANY",
+     "€25 FINE"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "toon": {
+    "set": "patinet",
+    "mode": "dos",
+    "at": "@€25"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
+   "jump": true
+  },
+  {
+   "say": "From Monday, the first of March: riding on the pavement goes from fifteen to twenty-five euros.",
+   "show": "From Monday, 1 March: riding on the pavement goes from €15 to €25.",
+   "visual": {
+    "type": "versus",
+    "kicker": "ON THE PAVEMENT",
+    "left": {
+     "label": "NOW",
+     "value": "€15"
+    },
+    "right": {
+     "label": "1 MARCH",
+     "value": "€25"
+    }
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "slide"
+  },
+  {
+   "say": "The good news: this green arrow for bikes now counts for scooters too.",
+   "show": "The good news: this green arrow for bikes now counts for scooters too.",
+   "visual": {
+    "type": "headline",
+    "kicker": "GREEN ARROW",
+    "title": "SCOOTERS TOO"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "bounce",
+   "toon": {
+    "set": "patinet",
+    "mode": "fletxa",
+    "at": "@scooters"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "But stop first. Then turn right.",
+   "show": "But stop first. Then turn right.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FIRST",
+    "title": "STOP"
+   },
+   "pose": "point_up",
+   "emotion": "grumpy",
+   "move": "peek"
+  },
+  {
+   "say": "With a friend? Ride side by side, on two scooters. That's allowed.",
+   "show": "With a friend? Ride side by side, on 2 scooters. That's allowed.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SIDE BY SIDE",
+    "title": "ALLOWED",
+    "sub": "If you block nobody"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "hop"
+  },
+  {
+   "say": "New scooters need indicators now. Your old one is fine.",
+   "show": "New scooters need indicators now. Your old one is fine.",
+   "visual": {
+    "type": "headline",
+    "kicker": "INDICATORS",
+    "title": "NEW MODELS ONLY"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "slide",
+   "toon": {
+    "set": "patinet",
+    "mode": "blinker",
+    "at": "@indicators"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "Which friend always jumps on the back? Follow for Berlin tips!",
+   "show": "Which friend always jumps on the back? Follow for Berlin tips!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHO ALWAYS",
+    "line2": "JUMPS ON?",
+    "verdict": "ONE EACH",
+    "follow_reason": "BERLIN TIPS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

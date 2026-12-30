@@ -1,0 +1,185 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "same-night",
+ "date": "2027-01-05",
+ "topic": "plans",
+ "seed": 3808,
+ "outfit": "party",
+ "send_to": "the friend who loved both in school",
+ "german": [
+  "Tempelhof",
+  "Olympiastadion"
+ ],
+ "teaser": {
+  "text": "THERE IS A THIRD BAND",
+  "from": 1,
+  "to": 3
+ },
+ "pinned_comment": "Berlin, summer 2027. U2: 30 June + 1 July, Olympiastadion. Harry Styles: 2, 3, 9 + 10 July, Flughafen Tempelhof. Backstreet Boys: 9 + 11 July, Olympiastadion. That's 8 shows in 12 days. Buy only from the official sellers (Live Nation, Ticketmaster). Which one is yours?",
+ "story_poll": {
+  "q": "Fri 9 July in Berlin:",
+  "a": "Harry Styles",
+  "b": "Backstreet Boys"
+ },
+ "caption": {
+  "text": "Harry Styles and the Backstreet Boys play Berlin on the same night 🎤😱\nConcerts in Berlin in summer 2027 🗓️\n\n💥 Fri 9 July: Harry Styles at Tempelhof, Backstreet Boys at the Olympiastadion\n🎸 U2: 30 June + 1 July, Olympiastadion\n🕺 Harry Styles: 2, 3, 9 + 10 July, Flughafen Tempelhof\n🎶 Backstreet Boys: 9 + 11 July, Olympiastadion\n🤯 8 big shows in 12 days\n🎟️ Buy only from official sellers\n🛏️ Friends visiting? Book beds early\n📷 Photos: other concerts\n\n👯 Who are you taking, and to which one?\n\n🎤 @harrystyles @backstreetboys @u2\n🐻 Follow @berlinin30 for Berlin plans, before everyone else.",
+  "hashtags": [
+   "Berlin",
+   "HarryStyles",
+   "BackstreetBoys",
+   "U2",
+   "BerlinConcerts"
+  ],
+  "alt_text": "Animated Berlin bear explains Berlin's big concerts in summer 2027: U2 on 30 June and 1 July, Harry Styles on 2, 3, 9 and 10 July at Tempelhof, and the Backstreet Boys on 9 and 11 July at the Olympiastadion."
+ },
+ "sources": [
+  {
+   "name": "THF Berlin: Harry Styles, 2, 3, 9, 10 July 2027",
+   "url": "https://www.thf-berlin.de/aktuelles/veranstaltungen/veranstaltung/harry-styles-together-together"
+  },
+  {
+   "name": "visitBerlin: Backstreet Boys, 9 + 11 July 2027",
+   "url": "https://www.visitberlin.de/en/node/2296894"
+  },
+  {
+   "name": "Olympiastadion Berlin: U2",
+   "url": "https://olympiastadion.berlin/en/vip-events/u2-the-greatest-show-on-earth-world-tour-bonus-show/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Harry Styles and the Backstreet Boys play Berlin. On the same night.",
+   "show": "Harry Styles and the Backstreet Boys play Berlin. On the same night.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN 2027",
+    "lines": [
+     "HARRY STYLES",
+     "OR BACKSTREET?"
+    ],
+    "lines2": [
+     "THE SAME",
+     "NIGHT"
+    ],
+    "hot": [
+     "HARRY STYLES",
+     "NIGHT"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "toon": {
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "set": "aeroport",
+    "mode": "duel",
+    "at": "@same"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
+   "jump": true
+  },
+  {
+   "say": "Friday, the ninth of July. Harry at Tempelhof airport, the Boys at the Olympiastadion.",
+   "show": "Friday, 9 July. Harry at Tempelhof airport, the Boys at the Olympiastadion.",
+   "visual": {
+    "type": "citymap",
+    "kicker": "FRI 9 JULY",
+    "theme": "night",
+    "pins": [
+     {
+      "place": "Platz der Luftbrücke",
+      "label": "Harry Styles",
+      "sub": "Tempelhof",
+      "icon": "music",
+      "color": "pink"
+     },
+     {
+      "place": "olympiastadion",
+      "label": "Backstreet Boys",
+      "sub": "Olympiastadion",
+      "icon": "music",
+      "color": "blue"
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "dizzy",
+   "move": "slide"
+  },
+  {
+   "say": "Harry stays for four nights: the second, third, ninth and tenth of July.",
+   "show": "Harry stays for 4 nights: 2, 3, 9 and 10 July.",
+   "visual": {
+    "type": "number",
+    "label": "HARRY STYLES",
+    "value": "4 NIGHTS",
+    "sub": "2, 3, 9 + 10 July"
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "dance"
+  },
+  {
+   "say": "And one week before that: U2, on the thirtieth of June and the first of July.",
+   "show": "And one week before that: U2, on 30 June and 1 July.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ALSO IN BERLIN",
+    "title": "U2",
+    "sub": "30 June + 1 July"
+   },
+   "pose": "point_up",
+   "emotion": "cool",
+   "move": "bounce"
+  },
+  {
+   "say": "That's eight big shows in twelve days.",
+   "show": "That's 8 big shows in 12 days.",
+   "visual": {
+    "type": "number",
+    "label": "IN 12 DAYS",
+    "value": "8 SHOWS"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "toon": {
+    "set": "aeroport",
+    "at": "@shows"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "Friends are coming? Find them a bed early.",
+   "show": "Friends are coming? Find them a bed early.",
+   "visual": {
+    "type": "headline",
+    "kicker": "FRIENDS VISITING?",
+    "title": "BOOK BEDS EARLY"
+   },
+   "pose": "explain",
+   "emotion": "smug",
+   "move": "hop"
+  },
+  {
+   "say": "Harry, or the Boys? Follow for Berlin plans!",
+   "show": "Harry, or the Boys? Follow for Berlin plans!",
+   "visual": {
+    "type": "cta",
+    "line1": "HARRY, OR",
+    "line2": "THE BOYS?",
+    "verdict": "CLONE YOURSELF",
+    "follow_reason": "BERLIN PLANS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

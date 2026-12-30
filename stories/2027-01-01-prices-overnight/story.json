@@ -1,0 +1,193 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "prices-overnight",
+ "date": "2027-01-01",
+ "topic": "money",
+ "seed": 3101,
+ "outfit": "pyjamas",
+ "send_to": "the flatmate who slept until 4 pm",
+ "german": [
+  "Deutschlandticket"
+ ],
+ "teaser": {
+  "text": "WAIT FOR THE ONE THAT STAYED",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "New in Germany since 1 January 2027: Deutschlandticket €63 → €66.80 a month. Letter and postcard €0.95 → €1.15. Prescription medicine: you pay €7.50 to €15 (before: €5 to €10). Minimum wage €13.90 → €14.60 an hour. Unchanged: BVG single ticket AB, €4.00. Which one hurts you the most?",
+ "story_poll": {
+  "q": "What hurts more?",
+  "a": "€66.80 ticket",
+  "b": "€1.15 stamp"
+ },
+ "caption": {
+  "text": "While you partied, Berlin got more expensive. One price didn't move 💸😴\nNew in Germany in 2027: what costs more from 1 January 🗓️\n\n🎟️ Deutschlandticket: €63 → €66.80 a month\n✉️ Letter or postcard: €0.95 → €1.15\n💊 Prescription medicine: at least €7.50 (before: €5)\n💪 Minimum wage: €13.90 → €14.60 an hour\n😌 BVG single ticket AB: still €4.00\n\n👯 Which friend is still asleep and doesn't know yet?\n\n🐻 Follow @berlinin30 for Berlin money tips, every day.",
+  "hashtags": [
+   "Berlin",
+   "LivingInBerlin",
+   "Deutschlandticket",
+   "SaveMoney",
+   "ExpatsInBerlin"
+  ],
+  "alt_text": "Animated Berlin bear in pyjamas explains what changed in Germany on 1 January 2027: Deutschlandticket 66.80 euros, letters 1.15 euros, higher medicine co-payments, minimum wage 14.60 euros, and the BVG single ticket that stays at 4 euros."
+ },
+ "sources": [
+  {
+   "name": "Tagesspiegel/dpa: what gets more expensive in Berlin in 2027",
+   "url": "https://www.tagesspiegel.de/berlin/dpa-was-2027-alles-teurer-wird-in-berlin-16464890.html"
+  },
+  {
+   "name": "Bundesnetzagentur: standard letter €1.15",
+   "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20261218_Porto.html"
+  },
+  {
+   "name": "ZDFheute: what changes in 2027",
+   "url": "https://www.zdfheute.de/ratgeber/2027-stromsteuer-medikamente-altersvorsorge-mindestlohn-spritpreisdeckel-aenderungen-100.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "While you partied, Berlin got more expensive. One price didn't move.",
+   "show": "While you partied, Berlin got more expensive. One price didn't move.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN 2027",
+    "lines": [
+     "BERLIN GOT",
+     "EXPENSIVE"
+    ],
+    "lines2": [
+     "ONE PRICE",
+     "DIDN'T MOVE"
+    ],
+    "hot": [
+     "EXPENSIVE",
+     "DIDN'T MOVE"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "toon": {
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "set": "llit",
+    "wake": "@One",
+    "hora": "1 JAN"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
+   "jump": true
+  },
+  {
+   "say": "The Deutschlandticket: yesterday sixty-three euros, today sixty-six eighty.",
+   "show": "The Deutschlandticket: yesterday €63, today €66.80.",
+   "visual": {
+    "type": "versus",
+    "kicker": "DEUTSCHLANDTICKET",
+    "left": {
+     "label": "YESTERDAY",
+     "value": "€63"
+    },
+    "right": {
+     "label": "TODAY",
+     "value": "€66.80"
+    }
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "slide",
+   "toon": {
+    "set": "bitllet",
+    "mode": "puja",
+    "a": "€63",
+    "b": "€66.80",
+    "at": "@€66.80"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
+   "outfit": "conductor"
+  },
+  {
+   "say": "A letter or a postcard: now one euro fifteen. Twenty cents more.",
+   "show": "A letter or a postcard: now €1.15. 20 cents more.",
+   "visual": {
+    "type": "number",
+    "label": "ONE STAMP",
+    "value": "€1.15",
+    "sub": "Before: €0.95"
+   },
+   "pose": "point_up",
+   "emotion": "grumpy",
+   "move": "hop",
+   "outfit": "office"
+  },
+  {
+   "say": "Medicine on prescription: you now pay at least seven euros fifty. Before, it was five.",
+   "show": "Medicine on prescription: you now pay at least €7.50. Before, it was €5.",
+   "visual": {
+    "type": "versus",
+    "kicker": "PRESCRIPTION: YOU PAY",
+    "left": {
+     "label": "2026",
+     "value": "€5+"
+    },
+    "right": {
+     "label": "2027",
+     "value": "€7.50+"
+    }
+   },
+   "pose": "worried",
+   "emotion": "worried",
+   "move": "peek",
+   "outfit": "office"
+  },
+  {
+   "say": "The good news: the minimum wage goes up too. Fourteen sixty an hour.",
+   "show": "The good news: the minimum wage goes up too. €14.60 an hour.",
+   "visual": {
+    "type": "number",
+    "label": "MINIMUM WAGE",
+    "value": "€14.60",
+    "sub": "Before: €13.90"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "bounce",
+   "outfit": "office",
+   "prop": "money"
+  },
+  {
+   "say": "And the price that didn't move? A single BVG ticket. Still four euros.",
+   "show": "And the price that didn't move? A single BVG ticket. Still €4.",
+   "visual": {
+    "type": "number",
+    "label": "BVG SINGLE, ZONE AB",
+    "value": "€4",
+    "sub": "No change"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "hop",
+   "outfit": "conductor",
+   "prop": "ticket"
+  },
+  {
+   "say": "Which one hurts the most? Follow for Berlin money tips!",
+   "show": "Which one hurts the most? Follow for Berlin money tips!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHICH ONE",
+    "line2": "HURTS THE MOST?",
+    "verdict": "GOOD MORNING",
+    "follow_reason": "MONEY TIPS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

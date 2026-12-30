@@ -1,0 +1,175 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "pergamon-altar",
+ "date": "2027-01-04",
+ "topic": "plans",
+ "seed": 3505,
+ "outfit": "tourist",
+ "send_to": "the parents who visit in summer",
+ "german": [
+  "Pergamonaltar"
+ ],
+ "teaser": {
+  "text": "WHAT STAYS CLOSED?",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Pergamonmuseum: opens on Fri 4 June 2027 (north wing + central building). €24, reduced €12, under 18 free. Museum Island ticket with a Pergamon slot: €28 / €14. Everybody needs a time slot, also with a free ticket. The Ishtar Gate stays closed until about 2037. Who are you taking?",
+ "story_poll": {
+  "q": "Pergamon in June?",
+  "a": "Booking now",
+  "b": "I'll wait"
+ },
+ "caption": {
+  "text": "The Pergamon Altar is back in Berlin, after nearly 13 years 🏛️✨\nNew in Berlin in 2027: the Pergamonmuseum reopens 🗓️\n\n📅 Opens Fri 4 June 2027\n🎟️ Tickets are on sale now: €24, reduced €12\n🧒 Under 18: €0\n⏰ Everybody needs a time slot, also with a free ticket\n💡 Museum Island ticket with a Pergamon slot: €28\n🔵 The blue Ishtar Gate stays closed until about 2037\n📷 Photos from before the renovation\n\n👯 Who is visiting you in summer?\n\n🏛️ @staatlichemuseenzuberlin\n🐻 Follow @berlinin30 for Berlin plans, before everyone else.",
+  "hashtags": [
+   "Berlin",
+   "Pergamonmuseum",
+   "Museumsinsel",
+   "Berlin2027",
+   "VisitBerlin"
+  ],
+  "alt_text": "Animated Berlin bear explains the reopening of the Pergamonmuseum in Berlin on 4 June 2027: the Pergamon Altar returns, tickets cost 24 euros with a time slot, and the Ishtar Gate stays closed until about 2037."
+ },
+ "sources": [
+  {
+   "name": "Staatliche Museen zu Berlin: plan your visit (prices, slots)",
+   "url": "https://www.smb.museum/en/museums-institutions/pergamonmuseum/plan-your-visit/"
+  },
+  {
+   "name": "Staatliche Museen zu Berlin: opening on 4 June 2027",
+   "url": "https://www.smb.museum/en/whats-new/detail/the-pergamonmuseum-returns-opening-on-june-4th-2027/"
+  },
+  {
+   "name": "Daily Sabah: altar hall closed since 2014, Ishtar Gate until 2037",
+   "url": "https://www.dailysabah.com/arts/berlins-pergamon-museum-to-reopen-in-2027-after-restoration/news/amp"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Berlin altar was closed for nearly thirteen years. In June, it's back.",
+   "show": "This Berlin altar was closed for nearly 13 years. In June, it's back.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN 2027",
+    "lines": [
+     "CLOSED FOR",
+     "13 YEARS"
+    ],
+    "lines2": [
+     "IN JUNE",
+     "IT'S BACK"
+    ],
+    "hot": [
+     "13 YEARS",
+     "IT'S BACK"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "star",
+   "move": "shake",
+   "toon": {
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "set": "altar",
+    "at": "@back"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
+   "jump": true
+  },
+  {
+   "say": "It's the Pergamon Altar. The museum opens on Friday, the fourth of June.",
+   "show": "It's the Pergamon Altar. The museum opens on Friday, 4 June.",
+   "visual": {
+    "type": "headline",
+    "kicker": "PERGAMONMUSEUM",
+    "title": "FRI 4 JUNE 2027"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "slide"
+  },
+  {
+   "say": "Tickets are already on sale: twenty-four euros. Under eighteen: zero.",
+   "show": "Tickets are already on sale: €24. Under 18: €0.",
+   "visual": {
+    "type": "versus",
+    "kicker": "TICKETS ON SALE NOW",
+    "left": {
+     "label": "ADULT",
+     "value": "€24"
+    },
+    "right": {
+     "label": "UNDER 18",
+     "value": "€0"
+    }
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "bounce",
+   "prop": "ticket"
+  },
+  {
+   "say": "But everybody needs a time slot. Even with a free ticket.",
+   "show": "But everybody needs a time slot. Even with a free ticket.",
+   "visual": {
+    "type": "headline",
+    "kicker": "EVERYBODY NEEDS",
+    "title": "A TIME SLOT"
+   },
+   "pose": "point_up",
+   "emotion": "worried",
+   "move": "peek"
+  },
+  {
+   "say": "The blue Ishtar Gate? Still closed, until around twenty thirty-seven.",
+   "show": "The blue Ishtar Gate? Still closed, until around 2037.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ISHTAR GATE",
+    "title": "CLOSED TO 2037"
+   },
+   "pose": "worried",
+   "emotion": "sad",
+   "move": "slide"
+  },
+  {
+   "say": "Local tip: for four euros more, you get the whole Museum Island.",
+   "show": "Local tip: for €4 more, you get the whole Museum Island.",
+   "visual": {
+    "type": "versus",
+    "kicker": "MUSEUM TICKET",
+    "left": {
+     "label": "PERGAMON",
+     "value": "€24"
+    },
+    "right": {
+     "label": "ISLAND",
+     "value": "€28"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "smug",
+   "move": "hop",
+   "outfit": "detective"
+  },
+  {
+   "say": "Who's coming with you in June? Follow for Berlin plans!",
+   "show": "Who's coming with you in June? Follow for Berlin plans!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHO'S COMING",
+    "line2": "IN JUNE?",
+    "verdict": "BOOK A SLOT",
+    "follow_reason": "BERLIN PLANS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop"
+  }
+ ]
+}

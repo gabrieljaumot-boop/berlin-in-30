@@ -1,0 +1,176 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "shark-tank",
+ "date": "2027-01-05",
+ "topic": "plans",
+ "seed": 3707,
+ "outfit": "lake",
+ "hat": "none",
+ "send_to": "the friend who lives near Ostkreuz",
+ "german": [
+  "Ostkreuz"
+ ],
+ "teaser": {
+  "text": "WHY SOME PEOPLE HATE IT",
+  "from": 1,
+  "to": 4
+ },
+ "pinned_comment": "Ocean Berlin, An der Mole 1, next to Ostkreuz: planned for spring 2027, no exact day yet. Main tank: about 50 x 30 metres, 9 metres deep, 7.5 million litres. About 400 species, no dolphins or other mammals. Adult ticket: expected under €30. PETA and some neighbours are against it. What do you think?",
+ "story_poll": {
+  "q": "Shark tank at Ostkreuz?",
+  "a": "I'm going",
+  "b": "No, thanks"
+ },
+ "caption": {
+  "text": "Berlin gets a giant shark tank, right next to Ostkreuz 🦈🌊\nNew in Berlin in 2027: Ocean Berlin 🐠\n\n📅 Planned for spring 2027, no exact day yet\n📍 An der Mole 1, Rummelsburger Bucht 🚆 S Ostkreuz\n📏 Main tank: about 50 m long, 9 m deep\n💧 7.5 million litres, more than 7 times the old AquaDom\n🚤 You see it from a boat on top or a tunnel below\n🐙 About 400 species, no dolphins\n✋ PETA calls it a prison for sea animals, and some neighbours protest too\n🎟️ Adult ticket: expected under €30\n📷 Fish photos: other aquariums and the sea\n\n👯 Are you going, or not?\n\n🐻 Follow @berlinin30 for new places in Berlin.",
+  "hashtags": [
+   "Berlin",
+   "OceanBerlin",
+   "Ostkreuz",
+   "Berlin2027",
+   "Friedrichshain"
+  ],
+  "alt_text": "Animated Berlin bear explains Ocean Berlin, a large aquarium next to Ostkreuz station planned for spring 2027, with a 7.5 million litre shark tank, a boat, a tunnel, and criticism from PETA."
+ },
+ "sources": [
+  {
+   "name": "Tagesspiegel/dpa: Ocean Berlin to open in 2027",
+   "url": "https://www.tagesspiegel.de/berlin/dpa-riesenaquarium-ocean-berlin-soll-2027-eroffnen-16451950.html"
+  },
+  {
+   "name": "entwicklungsstadt: Ocean Berlin FAQ (sharks, tickets, criticism)",
+   "url": "https://www.entwicklungsstadt.de/ocean-berlin-eroeffnung-haie-tickets-und-kritik-im-grossen-faq/"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Sharks are moving to Berlin. Right next to Ostkreuz.",
+   "show": "Sharks are moving to Berlin. Right next to Ostkreuz.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN 2027",
+    "lines": [
+     "SHARKS ARE",
+     "MOVING"
+    ],
+    "lines2": [
+     "NEXT TO",
+     "OSTKREUZ"
+    ],
+    "hot": [
+     "SHARKS ARE",
+     "OSTKREUZ"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "toon": {
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat",
+    "set": "peixera",
+    "at": "@beat"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
+   "jump": true
+  },
+  {
+   "say": "It's called Ocean Berlin, a giant aquarium. It should open this spring.",
+   "show": "It's called Ocean Berlin, a giant aquarium. It should open this spring.",
+   "visual": {
+    "type": "citymap",
+    "kicker": "OCEAN BERLIN",
+    "pins": [
+     {
+      "lat": 52.499,
+      "lon": 13.4705,
+      "label": "Ocean Berlin",
+      "sub": "Spring 2027",
+      "icon": "star",
+      "color": "blue"
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "star",
+   "move": "slide"
+  },
+  {
+   "say": "The main tank is fifty metres long, with seven and a half million litres.",
+   "show": "The main tank is 50 metres long, with 7.5 million litres.",
+   "visual": {
+    "type": "number",
+    "label": "MAIN TANK",
+    "value": "7.5 MILLION",
+    "sub": "litres of water"
+   },
+   "pose": "point_up",
+   "emotion": "dizzy",
+   "move": "bounce"
+  },
+  {
+   "say": "You see the sharks from a tunnel below, or from a boat on top.",
+   "show": "You see the sharks from a tunnel below, or from a boat on top.",
+   "visual": {
+    "type": "headline",
+    "kicker": "TUNNEL OR",
+    "title": "BOAT?"
+   },
+   "pose": "celebrate",
+   "emotion": "cheeky",
+   "move": "peek",
+   "toon": {
+    "set": "peixera",
+    "mode": "vaixell",
+    "at": 0.3
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "Not everybody is happy. PETA calls it a prison for sea animals.",
+   "show": "Not everybody is happy. PETA calls it a prison for sea animals.",
+   "visual": {
+    "type": "headline",
+    "kicker": "PETA SAYS",
+    "title": "\"A PRISON\"",
+    "sub": "For sea animals"
+   },
+   "pose": "worried",
+   "emotion": "sad",
+   "move": "slide"
+  },
+  {
+   "say": "The ticket? Probably under thirty euros. Not final yet.",
+   "show": "The ticket? Probably under €30. Not final yet.",
+   "visual": {
+    "type": "number",
+    "label": "ADULT TICKET",
+    "value": "UNDER €30",
+    "sub": "Not final"
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "hop",
+   "prop": "ticket"
+  },
+  {
+   "say": "Would you go, or not? Follow for new places in Berlin!",
+   "show": "Would you go, or not? Follow for new places in Berlin!",
+   "visual": {
+    "type": "cta",
+    "line1": "WOULD YOU GO,",
+    "line2": "OR NOT?",
+    "verdict": "YOU DECIDE",
+    "follow_reason": "NEW PLACES"
+   },
+   "pose": "point_down",
+   "emotion": "think",
+   "move": "hop"
+  }
+ ]
+}
