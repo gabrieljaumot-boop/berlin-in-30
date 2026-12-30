@@ -98,6 +98,7 @@
    "emotion": "shock",
    "move": "shake",
    "jump": true,
+   "beat": 3.6,
    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 08.jpg",
    "cut": {
     "photo": "File:Alexanderplatz Berlin at night 2024-01-21 03.jpg"
@@ -123,21 +124,21 @@
       "lon": 13.4132,
       "label": "Alexanderplatz",
       "color": "red",
-      "at": 2.0
+      "at": 2.1
      },
      {
       "lat": 52.4865,
       "lon": 13.42935,
       "label": "Sonnenallee",
       "color": "red",
-      "at": 2.9
+      "at": 3.1
      },
      {
       "lat": 52.5178,
       "lon": 13.45709,
       "label": "Rigaer Straße",
       "color": "red",
-      "at": 3.8
+      "at": 4.0
      }
     ]
    },
@@ -192,7 +193,7 @@
       "label": "Gen Z regelt",
       "sub": "18:00",
       "color": "purple",
-      "at": 2.2
+      "at": 2.6
      },
      {
       "lat": 52.5178,
@@ -200,7 +201,7 @@
       "label": "Silvester zum Knast",
       "sub": "22:00",
       "color": "blue",
-      "at": 3.2
+      "at": 3.4
      }
     ],
     "paths": [
@@ -236,8 +237,8 @@
        ]
       ],
       "color": "purple",
-      "at": 2.2,
-      "secs": 1.4
+      "at": 2.6,
+      "secs": 0.9
      },
      {
       "via": [
@@ -287,14 +288,15 @@
        ]
       ],
       "color": "blue",
-      "at": 3.2,
-      "secs": 1.5
+      "at": 3.5,
+      "secs": 1.2
      }
     ]
    },
    "pose": "point_up",
    "emotion": "think",
    "move": "bounce",
+   "pause": 0.9,
    "bear_x": 965,
    "bear_size": 150
   },
@@ -310,9 +312,10 @@
    "pose": "explain",
    "emotion": "worried",
    "move": "slide",
-   "photo": "File:Berlin Friedrichshain Rigaer Strasse Strassenschild.jpg",
+   "photo": "File:Rigaer Straße 94 und 95 in Berlin-Friedrichshain.jpg",
+   "focus": 0.82,
    "photo_b": "File:Rigaer Straße 94 und 95 in Berlin-Friedrichshain.jpg",
-   "focus_b": 0.82,
+   "focus_b": 0.12,
    "full": true
   },
   {
@@ -358,7 +361,7 @@
     "type": "headline",
     "kicker": "RULE 5",
     "title": "NEVER RELIGHT IT",
-    "sub": "Windows closed, balcony empty"
+    "sub": "And keep your windows closed"
    },
    "pose": "explain",
    "emotion": "shock",
