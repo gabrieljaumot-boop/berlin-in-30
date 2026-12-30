@@ -428,6 +428,8 @@ class Renderer:
         for k_, sc_ in enumerate(story["scenes"]):               # drawn scenes: "@word" (+0.3) in the toon = the moment that caption word is said, "@beat" = the hook beat
             tn_ = cartoon.spec(sc_)
             if tn_: tn_["_shift"] = int(story.get("seed", 0)) % 97; cartoon.cue(tn_, [(w[0] - self.starts[k_], w[2]) for ch in self.chunks for w in ch if self.starts[k_] - .01 <= w[0] < self.ends[k_]], s0.get("_beat"))
+        for k_, sc_ in enumerate(story["scenes"]):               # before/after rows: the same "@word" cues as the drawings
+            for r_ in sc_["visual"].get("rows") or []: cartoon.cue(r_, [(w[0] - self.starts[k_], w[2]) for ch in self.chunks for w in ch if self.starts[k_] - .01 <= w[0] < self.ends[k_]])
         for k_, sc_ in enumerate(story["scenes"]):               # per-scene exposure lift for a dark photo ("lift": 0.42); off by default
             if k_ > 0 and sc_.get("lift"): self.bg.lifts[k_] = float(sc_["lift"])
         CARD_OK = {"headline": lambda v: not v.get("stamp"), "number": lambda v: not v.get("after"), "icon_text": lambda v: not v.get("progress")}
@@ -551,12 +553,13 @@ class Renderer:
             TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
         sl = sl.resize((int(W * GS), int(H * GS)), Image.BILINEAR)
         tz = self.story.get("teaser"); tz_on = bool(tz and tz.get("from", 1) <= i <= tz.get("to", 99)) and not getattr(self, "_still", False)
+        top_on = tz_on or bool(self.story.get("months") and sc.get("month"))        # something sits above the scene's kicker
         if sc.get("_fullbg"):                                       # look v5: soft dark halo under all text so it reads on any photo
             q = sl.getchannel("A").resize((sl.width // 4, sl.height // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5))
             q = q.point(lambda v: min(255, int(v * 1.6))).resize(sl.size, Image.BILINEAR)
             sh = Image.new("RGBA", sl.size, NAVY + (0,)); sh.putalpha(q.point(lambda v: int(v * 0.72)))
-            img.alpha_composite(sh, (int((W - W * GS) / 2), GOY + 6 + (55 if tz_on else 0)))
-        img.alpha_composite(sl, (int((W - W * GS) / 2), GOY + (55 if tz_on else 0)))
+            img.alpha_composite(sh, (int((W - W * GS) / 2), GOY + 6 + (55 if top_on else 0)))
+        img.alpha_composite(sl, (int((W - W * GS) / 2), GOY + (55 if top_on else 0)))
         self.mascot.draw(img, t)
         rh = sc.get("rehook")
         if rh and not getattr(self, "_still", False):           # re-hook (25 Dec 2026): a "BUT..." sticker slides in at ~10 s, where viewers leave
@@ -577,6 +580,9 @@ class Renderer:
         if getattr(self, "_still", False): return img.convert("RGB")
         if tz_on:
             brand.teaser(img, tz["text"].upper(), W / 2, 362, brand.hot_colour(self.story), t, ease_back(prog(t, self.starts[tz.get("from", 1)], 0.35)))
+        elif self.story.get("months") and sc.get("month"):        # long year reels: a strip that shows where in the year we are
+            js = [j for j, x in enumerate(self.story["scenes"]) if x.get("month")]; prev = self.story["scenes"][i - 1].get("month") if i else None
+            brand.month_strip(img, self.story["months"], sc["month"], prev, ease_out(prog(lt, 0.05, 0.4)), W / 2, 362, brand.hot_colour(self.story), enter=ease_out(prog(t, self.starts[js[0]], 0.35)))
         draw_caption(img, self.chunks, t)
         if i > 0 and self.story.get("transition") == "tiles": brand.tile_flip(img, lt, self.tcol)   # old panot wall (opt-in only)
         bt = self.story["scenes"][i].get("_beat") if i == 0 else None

@@ -83,7 +83,10 @@ def events_for(story, starts, ends):
         if v.get("after"): ev += [(s + v["after"]["at"] - 0.5, "riser"), (s + v["after"]["at"], "pop")]
         if typ == "headline" and v.get("stamp"): ev.append((s + v.get("stamp_at", min(2.0, dur * 0.45)) + 0.2, "thud"))
         if typ == "question" and v.get("big"): ev.append((s + v.get("big_at", min(1.5, dur * 0.6)), "thud"))
-        if typ == "versus": ev += [(s + 0.4, "pop"), (s + 0.4 + min(1.2, dur * 0.25), "pop"), (s + v.get("change_at", min(2.2, dur * 0.55)), "thud")]
+        if v.get("rows"):                                      # before/after table: pop when a row comes in, cash / thud when the new price lands
+            for r in v["rows"]:
+                if isinstance(r.get("at"), (int, float)): ev += [(s + r["at"], "pop"), (s + r["to"], "pop" if r.get("same") else "thud")]
+        elif typ == "versus": ev += [(s + 0.4, "pop"), (s + 0.4 + min(1.2, dur * 0.25), "pop"), (s + v.get("change_at", min(2.2, dur * 0.55)), "thud")]
         if typ == "list":
             n = len(v["items"][:4])
             for j in range(n): ev.append((s + 0.5 + j * max(0.6, (dur - 1.5) / n), "pop"))

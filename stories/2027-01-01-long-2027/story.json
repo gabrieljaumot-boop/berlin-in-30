@@ -21,7 +21,7 @@
  "teaser": {
   "text": "THE BAD ONE COMES IN JUNE",
   "from": 1,
-  "to": 12
+  "to": 5
  },
  "pinned_comment": "Holidays on a weekend in 2027: 1 May (Sat), 3 October (Sun), 25 + 26 December (Sat + Sun). S-Bahn: S3, S5, S7 and S9 are affected by the closure, the replacement plan isn't published yet. Digital ID: at a police check you still need the plastic card. Which change is the best one, and which is the worst?",
  "story_poll": {
@@ -258,7 +258,8 @@
    },
    "say_tts": "From the second of January, your ID card moves into your phone. The app is free, and it's called dee-you.",
    "bear_x": 112,
-   "bear_size": 180
+   "bear_size": 180,
+   "month": "JAN"
   },
   {
    "say": "From the twelfth of February, takeaway places must fill your own cup or box. Zero euros extra.",
@@ -278,7 +279,8 @@
    },
    "outfit": "chef",
    "bear_x": 112,
-   "bear_size": 180
+   "bear_size": 180,
+   "month": "FEB"
   },
   {
    "say": "First of March: two people on one e-scooter? That's now twenty-five euros. Before, it was five.",
@@ -304,7 +306,8 @@
    "emotion": "shock",
    "move": "shake",
    "photo": "File:E-Scooter nach der Nutzung 2.jpg",
-   "outfit": "tracksuit"
+   "outfit": "tracksuit",
+   "month": "MAR"
   },
   {
    "say": "Monday, the eighth of March, is Women's Day, and Berlin has the day off. Enjoy it: four other holidays fall on a weekend.",
@@ -332,7 +335,8 @@
    "photo": "File:Berlin spring blue flowers Großer Tiergarten 20090402 02.jpg",
    "outfit": "lake",
    "bear_x": 112,
-   "bear_size": 180
+   "bear_size": 180,
+   "month": "MAR"
   },
   {
    "say": "In spring, sharks move in next to Ostkreuz. The giant aquarium, Ocean Berlin, should open.",
@@ -359,7 +363,8 @@
    "bear_x": 112,
    "bear_size": 180,
    "outfit": "lake",
-   "hat": "none"
+   "hat": "none",
+   "month": "SPRING"
   },
   {
    "say": "On the fourth of June, the Pergamon Altar is back, after nearly thirteen years.",
@@ -375,7 +380,8 @@
    "photo": "File:Pergamonmuseum Pergamonaltar.jpg",
    "full": true,
    "focus": 0.7,
-   "outfit": "tourist"
+   "outfit": "tourist",
+   "month": "JUNE"
   },
   {
    "say": "Also in June: the abandoned Spreepark opens again, and its Ferris wheel turns.",
@@ -398,7 +404,8 @@
     "photo_until": "@opens"
    },
    "bear_x": 112,
-   "bear_size": 180
+   "bear_size": 180,
+   "month": "JUNE"
   },
   {
    "say": "Now the bad one. From the eleventh of June, no S-Bahn trains between Friedrichstraße and Tiergarten. For almost three months!",
@@ -433,7 +440,8 @@
    "pose": "worried",
    "emotion": "dizzy",
    "move": "shake",
-   "outfit": "hiviz"
+   "outfit": "hiviz",
+   "month": "JUNE"
   },
   {
    "say": "But what a summer! U2, Harry Styles and the Backstreet Boys, all in Berlin, within twelve days.",
@@ -465,7 +473,8 @@
    },
    "outfit": "party",
    "bear_x": 112,
-   "bear_size": 180
+   "bear_size": 180,
+   "month": "JULY"
   },
   {
    "say": "In December, Köpenick should finally get its regional trains.",
@@ -487,7 +496,8 @@
    "pose": "explain",
    "emotion": "happy",
    "move": "slide",
-   "outfit": "conductor"
+   "outfit": "conductor",
+   "month": "DEC"
   },
   {
    "say": "And your rent? Parliament voted to slow down rents that follow inflation. But the start date isn't fixed yet.",
@@ -520,5 +530,14 @@
    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 09.jpg",
    "outfit": "nye"
   }
+ ],
+ "months": [
+  "JAN",
+  "FEB",
+  "MAR",
+  "SPRING",
+  "JUNE",
+  "JULY",
+  "DEC"
  ]
 }

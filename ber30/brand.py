@@ -258,6 +258,21 @@ def teaser(img, s, cx, cy, hot, t, scale=1.0):
     lay.alpha_composite(tl, (66, 13))
     paste(img, lay, cx, cy, scale=scale)
 
+def month_strip(img, months, cur, prev, q, cx, cy, hot, enter=1.0):
+    """The year as one row of small words; the marker slides from the last scene's month to this one's (q 0..1)."""
+    f = font(MONT, 28, "Black"); gap = 40
+    ws = [text_layer(m, f, WHITE).width for m in months]; w = sum(ws) + gap * (len(ws) - 1) + 64; h = 62
+    lay = Image.new("RGBA", (int(w), h), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius=h // 2, fill=(10, 14, 32, 215), outline=(255, 255, 255, 70), width=2)
+    xs = []; x = 32
+    for w_ in ws: xs.append(x); x += w_ + gap
+    b = months.index(cur); a = months.index(prev) if prev in months else b
+    x0 = xs[a] + (xs[b] - xs[a]) * q; w0 = ws[a] + (ws[b] - ws[a]) * q
+    d.rounded_rectangle((x0 - 18, 8, x0 + w0 + 18, h - 9), radius=22, fill=tuple(hot) + (255,))
+    for k, m in enumerate(months):
+        text(lay, m, f, xs[k] + ws[k] / 2, h / 2, WHITE if k == b else (150, 158, 180) if k < b else (215, 220, 232))
+    paste(img, lay, cx, cy - 60 * (1 - enter), alpha=enter)
+
 _CARD = {}
 def _card_img(photo, cw, ch):
     k_ = (id(photo), cw, ch)
