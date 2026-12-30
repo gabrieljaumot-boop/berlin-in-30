@@ -80,7 +80,8 @@
    },
    "bear_x": 112,
    "bear_size": 180,
-   "jump": true
+   "jump": true,
+   "photo": "File:New year celebration 2023 on Drachenberg Berlin 03.jpg"
   },
   {
    "say": "The Deutschlandticket: yesterday sixty-three euros, today sixty-six eighty.",
@@ -123,7 +124,8 @@
    "pose": "point_up",
    "emotion": "grumpy",
    "move": "hop",
-   "outfit": "office"
+   "outfit": "office",
+   "photo": "File:Berlin Briefkasten 4047.jpg"
   },
   {
    "say": "Medicine on prescription: you now pay at least seven euros fifty. Before, it was five.",
@@ -143,7 +145,8 @@
    "pose": "worried",
    "emotion": "worried",
    "move": "peek",
-   "outfit": "office"
+   "outfit": "office",
+   "photo": "File:Pills in blister pack.jpg"
   },
   {
    "say": "The good news: the minimum wage goes up too. Fourteen sixty an hour.",
@@ -158,7 +161,8 @@
    "emotion": "happy",
    "move": "bounce",
    "outfit": "office",
-   "prop": "money"
+   "prop": "money",
+   "photo": "File:Busy Waiter.jpg"
   },
   {
    "say": "And the price that didn't move? A single BVG ticket. Still four euros.",
@@ -173,7 +177,8 @@
    "emotion": "star",
    "move": "hop",
    "outfit": "conductor",
-   "prop": "ticket"
+   "prop": "ticket",
+   "photo": "File:Biletomat BVG Berlin.jpg"
   },
   {
    "say": "Which one hurts the most? Follow for Berlin money tips!",
@@ -187,7 +192,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:New year celebration 2023 on Drachenberg Berlin 03.jpg"
   }
  ]
 }

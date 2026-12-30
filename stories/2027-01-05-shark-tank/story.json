@@ -76,7 +76,8 @@
    },
    "bear_x": 112,
    "bear_size": 180,
-   "jump": true
+   "jump": true,
+   "photo": "File:Sandbar shark newport.jpg"
   },
   {
    "say": "It's called Ocean Berlin, a giant aquarium. It should open this spring.",
@@ -110,7 +111,8 @@
    },
    "pose": "point_up",
    "emotion": "dizzy",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:Two sandbar sharks (Carcharhinus plumbeus) at Lisbon's Oceanarium (PPL1-Corrected) julesvernex2.jpg"
   },
   {
    "say": "You see the sharks from a tunnel below, or from a boat on top.",
@@ -142,7 +144,8 @@
    },
    "pose": "worried",
    "emotion": "sad",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Stegostoma fasciatum Shark Lagoon.jpg"
   },
   {
    "say": "The ticket? Probably under thirty euros. Not final yet.",
@@ -156,7 +159,8 @@
    "pose": "explain",
    "emotion": "euro",
    "move": "hop",
-   "prop": "ticket"
+   "prop": "ticket",
+   "photo": "File:Underwater glass tunnel.jpg"
   },
   {
    "say": "Would you go, or not? Follow for new places in Berlin!",
@@ -170,7 +174,8 @@
    },
    "pose": "point_down",
    "emotion": "think",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Sandbar shark newport.jpg"
   }
  ]
 }

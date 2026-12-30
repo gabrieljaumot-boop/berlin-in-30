@@ -77,7 +77,8 @@
    },
    "bear_x": 112,
    "bear_size": 180,
-   "jump": true
+   "jump": true,
+   "photo": "File:2011-01-15-doener-by-RalfR-6.jpg"
   },
   {
    "say": "It's an EU rule, from Friday, the twelfth of February.",
@@ -89,7 +90,8 @@
    },
    "pose": "explain",
    "emotion": "star",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Döner kebap.jpg"
   },
   {
    "say": "Cafés, bakeries, snack bars: if they sell takeaway, they must fill your cup or box.",
@@ -106,7 +108,8 @@
    "pose": "point_up",
    "emotion": "happy",
    "move": "bounce",
-   "prop": "coffee"
+   "prop": "coffee",
+   "photo": "File:Bäckerei & Café Liberda in Berlin-Kreuzberg (2024).jpg"
   },
   {
    "say": "And it can't cost more than the paper cup. Zero euros extra.",
@@ -157,7 +160,8 @@
    },
    "pose": "explain",
    "emotion": "smug",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Lunch (47472550511).jpg"
   },
   {
    "say": "Lunch box, or soup pot? Follow for Berlin money tips!",
@@ -171,7 +175,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:2011-01-15-doener-by-RalfR-6.jpg"
   }
  ]
 }

@@ -78,7 +78,8 @@
    },
    "bear_x": 112,
    "bear_size": 180,
-   "jump": true
+   "jump": true,
+   "photo": "File:Deutscher Personalausweis (2021 Version).jpg"
   },
   {
    "say": "The app is called d-you. It costs zero euros, and nobody has to use it.",
@@ -93,7 +94,8 @@
    "emotion": "happy",
    "move": "slide",
    "say_tts": "The app is called dee-you. It costs zero euros, and nobody has to use it.",
-   "prop": "phone"
+   "prop": "phone",
+   "photo": "File:Hand holding smartphone with blank white screen.jpg"
   },
   {
    "say": "It works with your residence permit card too, not only with a German ID.",
@@ -106,7 +108,8 @@
    },
    "pose": "celebrate",
    "emotion": "party",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:8BlaueKarteEU Front.jpg"
   },
   {
    "say": "You need your six-digit PIN. Lost it? Ask for a new one.",
@@ -137,7 +140,8 @@
    },
    "pose": "worried",
    "emotion": "sad",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Berlin - reichstag mit europaflagge.jpg"
   },
   {
    "say": "And at a police check, the phone doesn't count. Keep the plastic card.",
@@ -172,7 +176,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Deutscher Personalausweis (2021 Version).jpg"
   }
  ]
 }

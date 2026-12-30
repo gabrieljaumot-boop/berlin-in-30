@@ -94,7 +94,8 @@
    },
    "pose": "explain",
    "emotion": "euro",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:E-Scooter Hermannstrasse.jpg"
   },
   {
    "say": "The good news: this green arrow for bikes now counts for scooters too.",
@@ -125,7 +126,8 @@
    },
    "pose": "point_up",
    "emotion": "grumpy",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:Fußgängerampel Landau Pfalz rot.jpg"
   },
   {
    "say": "With a friend? Ride side by side, on two scooters. That's allowed.",
@@ -138,7 +140,8 @@
    },
    "pose": "celebrate",
    "emotion": "happy",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Lime scooters.jpg"
   },
   {
    "say": "New scooters need indicators now. Your old one is fine.",
@@ -171,7 +174,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:E-Scooter im Tiergarten.jpg"
   }
  ]
 }

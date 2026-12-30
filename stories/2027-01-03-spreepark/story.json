@@ -81,7 +81,8 @@
    },
    "bear_x": 112,
    "bear_size": 180,
-   "jump": true
+   "jump": true,
+   "photo": "File:Berlin-Plänterwald - Spreepark - Riesenrad.jpg"
   },
   {
    "say": "It's the Spreepark: East Germany's only permanent amusement park, from nineteen sixty-nine.",
@@ -94,7 +95,8 @@
    },
    "pose": "explain",
    "emotion": "star",
-   "move": "slide"
+   "move": "slide",
+   "photo": "File:Berliner Kulturpark im Plänterwald 1983.jpg"
   },
   {
    "say": "It closed in two thousand one. The forest moved in.",
@@ -106,7 +108,8 @@
    },
    "pose": "worried",
    "emotion": "worried",
-   "move": "peek"
+   "move": "peek",
+   "photo": "File:Ein einsames Schwanenboot.JPG"
   },
   {
    "say": "Some rides went to Peru. Inside one: a hundred and sixty-seven kilos of cocaine.",
@@ -119,7 +122,8 @@
    },
    "pose": "surprised",
    "emotion": "dizzy",
-   "move": "shake"
+   "move": "shake",
+   "photo": "File:Alter Achterbahnstunnel im brachen Spreepark Berlin.jpg"
   },
   {
    "say": "Now the wheel is back, above a pool. No roller coasters: art, stages and nature.",
@@ -151,7 +155,8 @@
    },
    "pose": "point_up",
    "emotion": "cool",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Plänterwald Eierhäuschen 2024.jpg"
   },
   {
    "say": "Who are you riding with? Follow for new places in Berlin!",
@@ -165,7 +170,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Berlin-Plänterwald - Spreepark - Riesenrad.jpg"
   }
  ]
 }

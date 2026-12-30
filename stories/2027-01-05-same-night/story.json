@@ -81,7 +81,8 @@
    },
    "bear_x": 112,
    "bear_size": 180,
-   "jump": true
+   "jump": true,
+   "photo": "File:Harry Styles (2026).jpg"
   },
   {
    "say": "Friday, the ninth of July. Harry at Tempelhof airport, the Boys at the Olympiastadion.",
@@ -122,7 +123,8 @@
    },
    "pose": "celebrate",
    "emotion": "heart",
-   "move": "dance"
+   "move": "dance",
+   "photo": "File:Harry Styles Together, Together Amsterdam.jpg"
   },
   {
    "say": "And one week before that: U2, on the thirtieth of June and the first of July.",
@@ -135,7 +137,8 @@
    },
    "pose": "point_up",
    "emotion": "cool",
-   "move": "bounce"
+   "move": "bounce",
+   "photo": "File:U2 in Tampa, Jun 14 2017 (34966233580).jpg"
   },
   {
    "say": "That's eight big shows in twelve days.",
@@ -165,7 +168,8 @@
    },
    "pose": "explain",
    "emotion": "smug",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Hostel Dormitory.jpg"
   },
   {
    "say": "Harry, or the Boys? Follow for Berlin plans!",
@@ -179,7 +183,8 @@
    },
    "pose": "point_down",
    "emotion": "wink",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Backstreet Boys Concert 2.jpg"
   }
  ]
 }
