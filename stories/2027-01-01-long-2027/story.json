@@ -114,15 +114,16 @@
    "show": "It starts right now. The Deutschlandticket: yesterday €63, today €66.80.",
    "visual": {
     "type": "versus",
-    "kicker": "FROM TODAY",
-    "left": {
-     "label": "2026",
-     "value": "€63"
-    },
-    "right": {
-     "label": "2027",
-     "value": "€66.80"
-    }
+    "kicker": "DEUTSCHLANDTICKET",
+    "rows": [
+     {
+      "label": "PER MONTH",
+      "before": "€63",
+      "after": "€66.80",
+      "at": "@yesterday",
+      "to": "@today"
+     }
+    ]
    },
    "pose": "explain",
    "emotion": "euro",
@@ -132,19 +133,28 @@
    "prop": "ticket"
   },
   {
-   "say": "A single BVG ticket stays at four euros. But the four-trip ticket goes up, to thirteen twenty.",
-   "show": "A single BVG ticket stays at €4. But the 4-trip ticket goes up, to €13.20.",
+   "say": "The single BVG ticket stays at four euros. The four-trip ticket goes from twelve forty to thirteen twenty.",
+   "show": "The single BVG ticket stays at €4. The 4-trip ticket goes from €12.40 to €13.20.",
    "visual": {
     "type": "versus",
-    "kicker": "BVG, ZONE AB",
-    "left": {
-     "label": "SINGLE",
-     "value": "€4"
-    },
-    "right": {
-     "label": "4 TRIPS",
-     "value": "€13.20"
-    }
+    "kicker": "BVG TICKETS, ZONE AB",
+    "rows": [
+     {
+      "label": "SINGLE TICKET",
+      "before": "€4",
+      "after": "€4",
+      "at": "@single",
+      "to": "@€4.",
+      "same": true
+     },
+     {
+      "label": "4-TRIP TICKET",
+      "before": "€12.40",
+      "after": "€13.20",
+      "at": "@4-trip",
+      "to": "@€13.20."
+     }
+    ]
    },
    "pose": "point_up",
    "emotion": "smug",
@@ -154,19 +164,27 @@
    "outfit": "conductor"
   },
   {
-   "say": "A stamp for a letter: one euro fifteen. Medicine on prescription: at least seven fifty.",
-   "show": "A stamp for a letter: €1.15. Medicine on prescription: at least €7.50.",
+   "say": "A stamp for a letter goes from ninety-five cents to one euro fifteen. Prescription medicine: from at least five euros to at least seven fifty.",
+   "show": "A stamp for a letter goes from €0.95 to €1.15. Prescription medicine: from at least €5 to at least €7.50.",
    "visual": {
     "type": "versus",
     "kicker": "ALSO MORE EXPENSIVE",
-    "left": {
-     "label": "LETTER",
-     "value": "€1.15"
-    },
-    "right": {
-     "label": "MEDICINE",
-     "value": "€7.50+"
-    }
+    "rows": [
+     {
+      "label": "LETTER STAMP",
+      "before": "€0.95",
+      "after": "€1.15",
+      "at": "@stamp",
+      "to": "@€1.15."
+     },
+     {
+      "label": "MEDICINE, YOU PAY",
+      "before": "€5+",
+      "after": "€7.50+",
+      "at": "@Prescription",
+      "to": "@€7.50."
+     }
+    ]
    },
    "pose": "worried",
    "emotion": "grumpy",
@@ -176,13 +194,21 @@
    "outfit": "office"
   },
   {
-   "say": "The good news: the minimum wage goes up too. Fourteen sixty an hour.",
-   "show": "The good news: the minimum wage goes up too. €14.60 an hour.",
+   "say": "The good news: the minimum wage goes up too. From thirteen ninety to fourteen sixty an hour.",
+   "show": "The good news: the minimum wage goes up too. From €13.90 to €14.60 an hour.",
    "visual": {
-    "type": "number",
-    "label": "MINIMUM WAGE",
-    "value": "€14.60",
-    "sub": "Before: €13.90"
+    "type": "versus",
+    "kicker": "MINIMUM WAGE",
+    "rows": [
+     {
+      "label": "PER HOUR",
+      "before": "€13.90",
+      "after": "€14.60",
+      "at": "@wage",
+      "to": "@€14.60",
+      "good": true
+     }
+    ]
    },
    "pose": "celebrate",
    "emotion": "happy",
@@ -192,13 +218,21 @@
    "prop": "money"
   },
   {
-   "say": "And the electricity tax almost disappears, for one year. So check your next bill.",
-   "show": "And the electricity tax almost disappears, for one year. So check your next bill.",
+   "say": "And the electricity tax almost disappears, for one year. From about two cents per kilowatt hour to almost zero.",
+   "show": "And the electricity tax almost disappears, for one year. From about 2 cents per kilowatt hour to almost zero.",
    "visual": {
-    "type": "headline",
-    "kicker": "ELECTRICITY TAX",
-    "title": "ALMOST ZERO",
-    "sub": "In 2027 only"
+    "type": "versus",
+    "kicker": "ELECTRICITY TAX, ONLY IN 2027",
+    "rows": [
+     {
+      "label": "PER KILOWATT HOUR",
+      "before": "2.05 ct",
+      "after": "0.1 ct",
+      "at": "@tax",
+      "to": "@zero.",
+      "good": true
+     }
+    ]
    },
    "pose": "explain",
    "emotion": "star",
@@ -251,15 +285,20 @@
    "show": "1 March: two people on one e-scooter? That's now €25. Before, it was €5.",
    "visual": {
     "type": "versus",
-    "kicker": "2 ON 1 SCOOTER",
-    "left": {
-     "label": "NOW",
-     "value": "€5"
-    },
-    "right": {
-     "label": "1 MARCH",
-     "value": "€25"
-    }
+    "kicker": "2 PEOPLE ON 1 E-SCOOTER",
+    "rows": [
+     {
+      "label": "FINE",
+      "before": "€5",
+      "after": "€25",
+      "at": "@scooter?",
+      "to": "@€25."
+     }
+    ],
+    "heads": [
+     "BEFORE",
+     "FROM 1 MARCH"
+    ]
    },
    "pose": "surprised",
    "emotion": "shock",
