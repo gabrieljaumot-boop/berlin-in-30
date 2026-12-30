@@ -7,7 +7,7 @@
  "topic": "news",
  "seed": 3909,
  "outfit": "nye",
- "hook_lift": 0.4,
+ "hook_lift": 0.5,
  "send_to": "everyone who lives in Berlin",
  "german": [
   "Deutschlandticket",
@@ -30,7 +30,7 @@
   "b": "Too expensive"
  },
  "caption": {
-  "text": "Happy New Year, Berlin! Here's everything that changes in 2027 🎆🐻\nWhat's new in Berlin in 2027: prices, rules, openings 🗓️ Save it for later 📌\n\n💶 FROM TODAY\n🎟️ Deutschlandticket: €63 → €66.80 a month\n🚇 BVG single AB stays €4.00, 4-trip ticket €12.40 → €13.20\n✉️ Letter: €0.95 → €1.15\n💊 Prescription medicine: you pay €7.50 to €15 (before €5 to €10)\n💪 Minimum wage: €13.90 → €14.60 an hour\n💡 Electricity tax: 2.05 → 0.1 cents per kWh, only in 2027\n\n📅 DURING THE YEAR\n📱 2 Jan: d-you, the free app for your digital ID\n🥡 12 Feb: takeaway places must fill your own box\n🛴 1 March: two on one e-scooter €5 → €25\n💜 Mon 8 March: Women's Day, a holiday in Berlin\n🦈 Spring: Ocean Berlin next to Ostkreuz (no exact day yet)\n🏛️ 4 June: Pergamon Altar is back\n🎡 June: Spreepark reopens (no exact day yet)\n🚧 11 June to 2 Sept: no S-Bahn Friedrichstraße - Tiergarten\n🎤 30 June to 11 July: U2, Harry Styles, Backstreet Boys\n🚆 December: regional trains stop in Köpenick (planned)\n🏠 Index rents: Bundestag voted for a brake, start date still open\n\n👯 Which friend needs this list?\n\n🏛️ @staatlichemuseenzuberlin 🚇 @bvg_weilwirdichlieben\n🐻 Follow @berlinin30 for Berlin, every day.",
+  "text": "Happy New Year, Berlin! Here's everything that changes in 2027 🎆🐻\nWhat's new in Berlin in 2027: prices, rules, openings 🗓️ Save it for later 📌\n\n💶 FROM TODAY\n🎟️ Deutschlandticket: €63 → €66.80 a month\n🚇 BVG single AB stays €4.00, 4-trip ticket €12.40 → €13.20\n✉️ Letter: €0.95 → €1.15\n💊 Prescription medicine: you pay €7.50 to €15 (before €5 to €10)\n💪 Minimum wage: €13.90 → €14.60 an hour\n💡 Electricity tax: 2.05 → 0.1 cents per kWh, only in 2027\n\n📅 DURING THE YEAR\n📱 2 Jan: d-you, the free app for your digital ID\n🥡 12 Feb: takeaway places must fill your own box\n🛴 1 March: two on one e-scooter €5 → €25\n💜 Mon 8 March: Women's Day, a holiday in Berlin\n🦈 Spring: Ocean Berlin next to Ostkreuz (no exact day yet)\n🏛️ 4 June: Pergamon Altar is back\n🎡 June: Spreepark reopens (no exact day yet)\n🚧 11 June to 2 Sept: no S-Bahn Friedrichstraße - Tiergarten\n🎤 30 June to 11 July: U2, Harry Styles, Backstreet Boys\n🚆 December: regional trains stop in Köpenick (planned)\n🏠 Index rents: Bundestag voted for a brake, start date still open\n📷 Shark: another aquarium. Altar: before the renovation\n\n👯 Which friend needs this list?\n\n🏛️ @staatlichemuseenzuberlin 🚇 @bvg_weilwirdichlieben\n🐻 Follow @berlinin30 for Berlin, every day.",
   "hashtags": [
    "Berlin",
    "Berlin2027",
@@ -42,39 +42,39 @@
  },
  "sources": [
   {
-   "name": "Tagesspiegel/dpa: what gets more expensive in Berlin in 2027",
+   "name": "Tagesspiegel/dpa",
    "url": "https://www.tagesspiegel.de/berlin/dpa-was-2027-alles-teurer-wird-in-berlin-16464890.html"
   },
   {
-   "name": "DB Regio: VBB fares from 1 January 2027",
+   "name": "DB Regio (VBB)",
    "url": "https://www.dbregio-berlin-brandenburg.de/db-regio-no/aktuelles/punkt3/Ab-1-Januar-2027-Neue-Fahrpreise-im-VBB-Tarif-14063830"
   },
   {
-   "name": "ZDFheute: what changes in 2027",
+   "name": "ZDFheute",
    "url": "https://www.zdfheute.de/ratgeber/2027-stromsteuer-medikamente-altersvorsorge-mindestlohn-spritpreisdeckel-aenderungen-100.html"
   },
   {
-   "name": "EUDI Wallet: d-you",
+   "name": "EUDI Wallet",
    "url": "https://eudi-wallet.gov.de/blog/was-ist-d-you-die-digitale-brieftasche"
   },
   {
-   "name": "ADAC: changes for road users 2027",
+   "name": "ADAC",
    "url": "https://presse.adac.de/meldungen/adac-ev/recht/das-aendert-sich-fuer-verkehrsteilnehmer-2027.html"
   },
   {
-   "name": "visitBerlin: highlights 2027",
+   "name": "visitBerlin",
    "url": "https://about.visitberlin.de/en/press/press-releases/berlin-highlights-2027-pergamonmuseum-major-art-exhibitions-and-new-places"
   },
   {
-   "name": "entwicklungsstadt: Stadtbahn closure",
+   "name": "entwicklungsstadt (S-Bahn)",
    "url": "https://www.entwicklungsstadt.de/berliner-stadtbahn-fast-drei-monate-keine-s-bahnen-am-hauptbahnhof/"
   },
   {
-   "name": "entwicklungsstadt: transport projects 2027 (Köpenick)",
+   "name": "entwicklungsstadt (Köpenick)",
    "url": "https://www.entwicklungsstadt.de/ende-der-dauerbaustellen-was-sich-2027-im-berliner-verkehr-veraendert/"
   },
   {
-   "name": "recht24-7: rent reform, Bundestag vote 17 December",
+   "name": "recht24-7 (rent)",
    "url": "https://www.recht24-7.de/ratgeber/mietrechtsreform"
   }
  ],
@@ -101,9 +101,9 @@
    "pose": "celebrate",
    "emotion": "party",
    "move": "dance",
-   "photo": "File:Berlin from Drachenberg during new year celebration 2023 02.jpg",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 09.jpg",
    "cut": {
-    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 09.jpg"
+    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 29.jpg"
    },
    "jump": true,
    "outfit": "nye",
@@ -127,7 +127,7 @@
    "pose": "explain",
    "emotion": "euro",
    "move": "slide",
-   "photo": "File:Bvg-app-digital-deutschland-ticket.jpg",
+   "photo": "File:D-Ticket des VBN Vorderseite.jpg",
    "outfit": "conductor",
    "prop": "ticket"
   },
@@ -150,6 +150,7 @@
    "emotion": "smug",
    "move": "hop",
    "photo": "File:Berlin-bvg-tram-ticket-machine.jpg",
+   "photo_b": "File:Bahnsteig Klosterstraße U-Bahn-Berlin 1.jpg",
    "outfit": "conductor"
   },
   {
@@ -170,6 +171,8 @@
    "pose": "worried",
    "emotion": "grumpy",
    "move": "shake",
+   "photo": "File:BRIEFKASTEN DER DEUTSCHEN POST in BREITHÜLEN.JPG",
+   "photo_b": "File:Flora Apotheke Berlin Weissensee 004a.jpg",
    "outfit": "office"
   },
   {
@@ -184,6 +187,7 @@
    "pose": "celebrate",
    "emotion": "happy",
    "move": "bounce",
+   "photo": "File:Euro banknotes in wallet.jpg",
    "outfit": "office",
    "prop": "money"
   },
@@ -199,6 +203,7 @@
    "pose": "explain",
    "emotion": "star",
    "move": "hop",
+   "photo": "File:Stromzaehler-01 hg.jpg",
    "outfit": "office"
   },
   {
@@ -212,6 +217,7 @@
    "pose": "explain",
    "emotion": "cool",
    "move": "slide",
+   "outfit": "hoodie",
    "toon": {
     "set": "dni",
     "at": "@phone"
@@ -258,6 +264,7 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "shake",
+   "photo": "File:E-Scooter nach der Nutzung 2.jpg",
    "outfit": "tracksuit"
   },
   {
@@ -275,14 +282,16 @@
     "set": "calendari",
     "mode": "cap",
     "at": [
-     "@four",
-     "@four+0.5",
-     "@four+1.0"
+     "@holidays",
+     "@holidays+0.4",
+     "@holidays+0.8"
     ],
     "photo_full": true,
     "photo_at": -1,
     "photo_until": "@Enjoy"
    },
+   "photo": "File:Berlin spring blue flowers Großer Tiergarten 20090402 02.jpg",
+   "outfit": "lake",
    "bear_x": 112,
    "bear_size": 180
   },
@@ -297,6 +306,19 @@
    "pose": "surprised",
    "emotion": "shock",
    "move": "peek",
+   "photo": "File:Shark - Shark Reef Aquarium at Mandalay Bay.jpg",
+   "toon": {
+    "set": "peixera",
+    "at": "@giant+0.2",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@giant",
+    "photo_dy": 260,
+    "focus": 0.2,
+    "photo_lift": 0.4
+   },
+   "bear_x": 112,
+   "bear_size": 180,
    "outfit": "lake",
    "hat": "none"
   },
@@ -311,6 +333,9 @@
    "pose": "celebrate",
    "emotion": "star",
    "move": "bounce",
+   "photo": "File:Pergamonmuseum Pergamonaltar.jpg",
+   "full": true,
+   "focus": 0.7,
    "outfit": "tourist"
   },
   {
@@ -324,6 +349,8 @@
    "pose": "celebrate",
    "emotion": "aww",
    "move": "hop",
+   "photo": "File:Berlin-Plänterwald - Spreepark - Riesenrad.jpg",
+   "outfit": "detective",
    "toon": {
     "set": "roda",
     "mode": "gira",
@@ -340,14 +367,15 @@
    "visual": {
     "type": "citymap",
     "kicker": "11 JUNE - 2 SEPT",
-    "view": "city",
     "pins": [
      {
       "place": "Friedrichstraße",
-      "label": "Friedrichstraße"
+      "label": "Friedrichstraße",
+      "sub": "S3 S5 S7 S9"
      },
      {
-      "place": "Tiergarten",
+      "lat": 52.514,
+      "lon": 13.3365,
       "label": "Tiergarten"
      }
     ],
@@ -404,9 +432,18 @@
    "say": "In December, Köpenick should finally get its regional trains.",
    "show": "In December, Köpenick should finally get its regional trains.",
    "visual": {
-    "type": "headline",
+    "type": "citymap",
     "kicker": "DECEMBER",
-    "title": "KÖPENICK: RE STOP"
+    "from": "near",
+    "pins": [
+     {
+      "place": "Köpenick",
+      "label": "Köpenick",
+      "sub": "Regional trains",
+      "icon": "train",
+      "color": "green"
+     }
+    ]
    },
    "pose": "explain",
    "emotion": "happy",
@@ -425,6 +462,7 @@
    "pose": "point_up",
    "emotion": "think",
    "move": "peek",
+   "photo": "File:Berlin-Kreuzberg Falckensteinstraße.jpg",
    "outfit": "detective"
   },
   {
@@ -440,7 +478,7 @@
    "pose": "point_down",
    "emotion": "party",
    "move": "hop",
-   "photo": "File:Berlin from Drachenberg during new year celebration 2023 02.jpg",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 09.jpg",
    "outfit": "nye"
   }
  ]
