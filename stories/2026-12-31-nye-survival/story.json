@@ -111,7 +111,7 @@
    "visual": {
     "type": "citymap",
     "theme": "night",
-    "kicker": "POLICE FOCUS",
+    "kicker": "RULE 1: HOT SPOTS",
     "fy": 850,
     "from": "near",
     "view": "all",
@@ -123,21 +123,21 @@
       "lon": 13.4132,
       "label": "Alexanderplatz",
       "color": "red",
-      "at": "@Alexanderplatz"
+      "at": 2.0
      },
      {
       "lat": 52.4865,
       "lon": 13.42935,
       "label": "Sonnenallee",
       "color": "red",
-      "at": "@Sonnenallee"
+      "at": 2.9
      },
      {
       "lat": 52.5178,
       "lon": 13.45709,
       "label": "Rigaer Straße",
       "color": "red",
-      "at": "@Rigaer"
+      "at": 3.8
      }
     ]
    },
@@ -312,7 +312,8 @@
    "move": "slide",
    "photo": "File:Berlin Friedrichshain Rigaer Strasse Strassenschild.jpg",
    "photo_b": "File:Rigaer Straße 94 und 95 in Berlin-Friedrichshain.jpg",
-   "focus_b": 0.82
+   "focus_b": 0.82,
+   "full": true
   },
   {
    "say": "Rule three: if it gets tense, don't stop to film. Take another street.",
@@ -370,6 +371,7 @@
    "visual": {
     "type": "versus",
     "kicker": "EMERGENCY NUMBERS",
+    "arrow": false,
     "left": {
      "label": "Fire + ambulance",
      "value": "112"
@@ -382,7 +384,8 @@
    "pose": "point_up",
    "emotion": "think",
    "move": "bounce",
-   "photo": "File:Polizei Berlin 02.jpg"
+   "photo": "File:Rettungsdienst BerlinerFeuerwehr.jpg",
+   "focus": 0.12
   },
   {
    "say": "So, where will you be at midnight? Follow for Berlin news!",
