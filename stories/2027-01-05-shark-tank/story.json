@@ -91,7 +91,7 @@
       "lon": 13.4705,
       "label": "Ocean Berlin",
       "sub": "Spring 2027",
-      "icon": "star",
+      "icon": "drop",
       "color": "blue"
      }
     ]
@@ -147,7 +147,8 @@
    "emotion": "sad",
    "move": "slide",
    "photo": "File:Stegostoma fasciatum Shark Lagoon.jpg",
-   "photo_b": "File:Zebra shark.jpg"
+   "photo_b": "File:Zebra shark.jpg",
+   "focus_b": 0.8
   },
   {
    "say": "The ticket? Probably under thirty euros. Not final yet.",

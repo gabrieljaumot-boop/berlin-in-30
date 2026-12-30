@@ -159,16 +159,16 @@ def _fish(p, x, y, s, t, c, flip=False):
 
 def peixera(p, lt, dur, v, t, first):
     """The giant tank: a shark glides past the glass, tiny visitors in front. at: second when the big shark comes in · mode "vaixell": a boat with visitors on the surface, the shark below · tag: text of a sign that pops up at `tag_at`."""
-    m = v.get("mode", ""); at = v.get("at", .5); boat = m == "vaixell"; r = _seed(21); surf = 830 if boat else -20
+    m = v.get("mode", ""); at = v.get("at", .5); boat = m == "vaixell"; r = _seed(21); surf = 1010 if boat else -20
     p.rr(0, 0, W, H, 0, grad(0, 1500, (60, 190, 224) if not boat else (150, 214, 238), (12, 50, 120)), None)
     if boat: p.rr(-20, surf, W + 20, H, 0, grad(surf, 1560, (48, 176, 214), (10, 44, 112)), None)
     for k in range(6): a = 80 + 180 * k + 40 * math.sin(t * .5 + k); p.poly([(a, max(0, surf)), (a + 90, max(0, surf)), (a + 250, 1500), (a - 40, 1500)], WHITE, None, a=.09, blur=12)
     for k in range(9): x = -20 + 135 * k; c = ((236, 96, 120), (250, 170, 80), (150, 110, 210), (90, 200, 170))[k % 4]; [p.limb([(x + 18 * j, 1400), (x + 24 * j + 8 * math.sin(t * 1.5 + k + j), 1320 - 30 * (j % 2)), (x + 38 * j, 1250 - 34 * r.random())], c, 24, ol(c), 5) for j in range(-1, 2)]
     for k in range(24): z = (t * .16 + r.random()) % 1; y = 1400 - (1400 - max(200, surf + 20)) * z; p.ell(W * r.random() + 14 * math.sin(t * 2 + k), y, 5 + 9 * r.random(), None, WHITE, light((60, 160, 210), .6), 3, a=.35)
     for k in range(13): d = 1 if k % 2 else -1; x = (W * r.random() * 1.3 + d * t * (46 + 40 * r.random())) % 1300 - 110; _fish(p, x, max(surf + 90, 430) + 760 * r.random() * (.6 if boat else 1), .7 + .5 * r.random(), t + k, CAB[k % 6], d < 0)
-    u = lt - at; x = -420 + 620 * max(0, u) if not first else 240 + 260 * lt; shark(p, min(x, 640 + 70 * max(0, u - 1.6)), 1080, 1.45, t); shark(p, 1300 - 150 * lt, 1290 if boat else 760, .66, t + 1, True, (140, 130, 160))
+    u = lt - at; x = -420 + 620 * max(0, u) if not first else 240 + 260 * lt; shark(p, min(x, 640 + 70 * max(0, u - 1.6)), 1230 if boat else 1080, 1.45, t); shark(p, 1300 - 150 * lt, 1420 if boat else 760, .66, t + 1, True, (140, 130, 160))
     if boat:
-        y = surf + 6 + 8 * math.sin(t * 2); [person(p, 380 + 105 * k, y - 26, .72, seed=4 * k + 1, t=t + k, legs=False, arms=(60, 60) if u > .6 else (-40, 30), face="o" if u > .6 else "smile", eyes_="shock" if u > .6 else "open", look=(0, 1)) for k in range(4)]
+        y = surf + 6 + 8 * math.sin(t * 2); [person(p, 380 + 105 * k, y + 44, .72, seed=4 * k + 1, t=t + k, legs=False, arms=(60, 60) if u > .6 else (-40, 30), face="o" if u > .6 else "smile", eyes_="shock" if u > .6 else "open", look=(0, 1)) for k in range(4)]
         p.path(spline([(270, y - 64), (300, y + 12), (400, y + 40), (690, y + 40), (790, y + 12), (826, y - 70), (550, y - 52)], True), (240, 246, 250), INK, 7); p.line([(296, y - 20), (806, y - 22)], (232, 74, 74), 15); p.curve([(q * 60, surf + 7 * math.sin(t * 3 + q)) for q in range(-1, 20)], None, WHITE, 10, .8)
     else:
         p.rr(-20, 1400, W + 20, H, 0, grad(1400, H, (30, 34, 66), (14, 12, 34)), INK, 8); p.rr(-20, 1386, W + 20, 1412, 0, (90, 100, 140), INK, 6); [p.line([(x_, 0), (x_, 1390)], (170, 224, 240), 9, .4) for x_ in (362, 724)]

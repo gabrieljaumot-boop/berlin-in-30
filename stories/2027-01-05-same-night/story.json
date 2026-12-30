@@ -125,7 +125,8 @@
    "emotion": "heart",
    "move": "dance",
    "photo": "File:Harry Styles Together, Together Amsterdam.jpg",
-   "photo_b": "File:Audience for Harry Styles - Wembley Stadium, Love on Tour 2022.jpg"
+   "photo_b": "File:Audience for Harry Styles - Wembley Stadium, Love on Tour 2022.jpg",
+   "focus": 0.2
   },
   {
    "say": "And one week before that: U2, on the thirtieth of June and the first of July.",
@@ -139,7 +140,7 @@
    "pose": "point_up",
    "emotion": "cool",
    "move": "bounce",
-   "photo": "File:U2 in Tampa, Jun 14 2017 (34966233580).jpg",
+   "photo": "File:U2 in Tampa, Jun 14 2017 (34966233580) (tall).jpg",
    "photo_b": "File:U2 360 Stage (3825392137).jpg"
   },
   {
@@ -186,8 +187,7 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Backstreet Boys Concert 2.jpg",
-   "focus": 0.36
+   "photo": "File:Backstreet Boys Concert 2 (tall).jpg"
   }
  ]
 }

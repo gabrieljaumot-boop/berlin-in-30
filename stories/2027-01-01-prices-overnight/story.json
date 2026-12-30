@@ -164,7 +164,8 @@
    "outfit": "office",
    "prop": "money",
    "photo": "File:Busy Waiter.jpg",
-   "photo_b": "File:Wallet and money 20170827.jpg"
+   "photo_b": "File:Wallet and money 20170827.jpg",
+   "focus": 0.72
   },
   {
    "say": "And the price that didn't move? A single BVG ticket. Still four euros.",

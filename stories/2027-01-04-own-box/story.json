@@ -111,6 +111,11 @@
      "Cafés",
      "Bakeries",
      "Snack bars"
+    ],
+    "at": [
+     0.25,
+     0.9,
+     1.6
     ]
    },
    "pose": "point_up",
@@ -124,9 +129,9 @@
    "say": "And it can't cost more than the paper cup. Zero euros extra.",
    "show": "And it can't cost more than the paper cup. €0 extra.",
    "visual": {
-    "type": "number",
-    "label": "YOUR OWN CUP",
-    "value": "€0 EXTRA"
+    "type": "headline",
+    "kicker": "YOUR OWN CUP",
+    "title": "SAME PRICE"
    },
    "pose": "celebrate",
    "emotion": "euro",
