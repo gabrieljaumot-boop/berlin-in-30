@@ -70,8 +70,8 @@
     ]
    },
    "pose": "surprised",
-   "emotion": "shock",
-   "move": "peek",
+   "emotion": "star",
+   "move": "hop",
    "toon": {
     "photo_full": true,
     "photo_at": -1,
@@ -83,6 +83,32 @@
    "bear_size": 180,
    "jump": true,
    "photo": "File:Berlin-Plänterwald - Spreepark - Riesenrad.jpg"
+  },
+  {
+   "say": "Now the wheel is back, above a pool. No roller coasters: art, stages and nature.",
+   "show": "Now the wheel is back, above a pool. No roller coasters: art, stages and nature.",
+   "visual": {
+    "type": "versus",
+    "kicker": "NEW SPREEPARK",
+    "left": {
+     "label": "BEFORE",
+     "value": "COASTERS"
+    },
+    "right": {
+     "label": "JUNE 2027",
+     "value": "ART"
+    }
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "bounce",
+   "toon": {
+    "set": "roda",
+    "mode": "gira"
+   },
+   "bear_x": 112,
+   "bear_size": 180,
+   "outfit": "party"
   },
   {
    "say": "It's the Spreepark: opened in nineteen sixty-nine, closed in two thousand one.",
@@ -103,20 +129,7 @@
    "emotion": "star",
    "move": "slide",
    "photo": "File:Berliner Kulturpark im Plänterwald 1983.jpg",
-   "photo_b": "File:Bundesarchiv Bild 183-1985-0404-021, Berlin, Kulturpark Plänterwald, Riesenrad.jpg"
-  },
-  {
-   "say": "East Germany's only permanent amusement park. Then the forest moved in.",
-   "show": "East Germany's only permanent amusement park. Then the forest moved in.",
-   "visual": {
-    "type": "headline",
-    "kicker": "THEN THE FOREST",
-    "title": "MOVED IN"
-   },
-   "pose": "worried",
-   "emotion": "worried",
-   "move": "peek",
-   "photo": "File:Ein einsames Schwanenboot.JPG"
+   "photo_b": "File:Ein einsames Schwanenboot.JPG"
   },
   {
    "say": "Some rides went to Peru. Inside one: a hundred and sixty-seven kilos of cocaine.",
@@ -132,25 +145,6 @@
    "move": "shake",
    "photo": "File:Alter Achterbahnstunnel im brachen Spreepark Berlin.jpg",
    "photo_b": "File:Spreepark Berlin (Plänterwald).jpg"
-  },
-  {
-   "say": "Now the wheel is back, above a pool. No roller coasters: art, stages and nature.",
-   "show": "Now the wheel is back, above a pool. No roller coasters: art, stages and nature.",
-   "visual": {
-    "type": "headline",
-    "kicker": "NEW SPREEPARK",
-    "title": "ART + NATURE"
-   },
-   "pose": "celebrate",
-   "emotion": "party",
-   "move": "bounce",
-   "toon": {
-    "set": "roda",
-    "mode": "gira"
-   },
-   "bear_x": 112,
-   "bear_size": 180,
-   "outfit": "party"
   },
   {
    "say": "And until then? Free art in the Eierhäuschen, right next door.",
