@@ -1,0 +1,447 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "long-2027",
+ "date": "2027-01-01",
+ "topic": "news",
+ "seed": 3909,
+ "outfit": "nye",
+ "hook_lift": 0.4,
+ "send_to": "everyone who lives in Berlin",
+ "german": [
+  "Deutschlandticket",
+  "Ostkreuz",
+  "Spreepark",
+  "Friedrichstraße",
+  "Tiergarten",
+  "Köpenick",
+  "S-Bahn"
+ ],
+ "teaser": {
+  "text": "THE BAD ONE COMES IN JUNE",
+  "from": 1,
+  "to": 12
+ },
+ "pinned_comment": "Holidays on a weekend in 2027: 1 May (Sat), 3 October (Sun), 25 + 26 December (Sat + Sun). S-Bahn: S3, S5, S7 and S9 are affected by the closure, the replacement plan isn't published yet. Digital ID: at a police check you still need the plastic card. Which change is the best one, and which is the worst?",
+ "story_poll": {
+  "q": "2027 in Berlin:",
+  "a": "Can't wait",
+  "b": "Too expensive"
+ },
+ "caption": {
+  "text": "Happy New Year, Berlin! Here's everything that changes in 2027 🎆🐻\nWhat's new in Berlin in 2027: prices, rules, openings 🗓️ Save it for later 📌\n\n💶 FROM TODAY\n🎟️ Deutschlandticket: €63 → €66.80 a month\n🚇 BVG single AB stays €4.00, 4-trip ticket €12.40 → €13.20\n✉️ Letter: €0.95 → €1.15\n💊 Prescription medicine: you pay €7.50 to €15 (before €5 to €10)\n💪 Minimum wage: €13.90 → €14.60 an hour\n💡 Electricity tax: 2.05 → 0.1 cents per kWh, only in 2027\n\n📅 DURING THE YEAR\n📱 2 Jan: d-you, the free app for your digital ID\n🥡 12 Feb: takeaway places must fill your own box\n🛴 1 March: two on one e-scooter €5 → €25\n💜 Mon 8 March: Women's Day, a holiday in Berlin\n🦈 Spring: Ocean Berlin next to Ostkreuz (no exact day yet)\n🏛️ 4 June: Pergamon Altar is back\n🎡 June: Spreepark reopens (no exact day yet)\n🚧 11 June to 2 Sept: no S-Bahn Friedrichstraße - Tiergarten\n🎤 30 June to 11 July: U2, Harry Styles, Backstreet Boys\n🚆 December: regional trains stop in Köpenick (planned)\n🏠 Index rents: Bundestag voted for a brake, start date still open\n\n👯 Which friend needs this list?\n\n🏛️ @staatlichemuseenzuberlin 🚇 @bvg_weilwirdichlieben\n🐻 Follow @berlinin30 for Berlin, every day.",
+  "hashtags": [
+   "Berlin",
+   "Berlin2027",
+   "LivingInBerlin",
+   "ExpatsInBerlin",
+   "HappyNewYear"
+  ],
+  "alt_text": "Animated Berlin bear says Happy New Year and explains what changes in Berlin in 2027, month by month: prices, digital ID, e-scooter fines, the Pergamon Altar, Spreepark, an S-Bahn closure and concerts."
+ },
+ "sources": [
+  {
+   "name": "Tagesspiegel/dpa: what gets more expensive in Berlin in 2027",
+   "url": "https://www.tagesspiegel.de/berlin/dpa-was-2027-alles-teurer-wird-in-berlin-16464890.html"
+  },
+  {
+   "name": "DB Regio: VBB fares from 1 January 2027",
+   "url": "https://www.dbregio-berlin-brandenburg.de/db-regio-no/aktuelles/punkt3/Ab-1-Januar-2027-Neue-Fahrpreise-im-VBB-Tarif-14063830"
+  },
+  {
+   "name": "ZDFheute: what changes in 2027",
+   "url": "https://www.zdfheute.de/ratgeber/2027-stromsteuer-medikamente-altersvorsorge-mindestlohn-spritpreisdeckel-aenderungen-100.html"
+  },
+  {
+   "name": "EUDI Wallet: d-you",
+   "url": "https://eudi-wallet.gov.de/blog/was-ist-d-you-die-digitale-brieftasche"
+  },
+  {
+   "name": "ADAC: changes for road users 2027",
+   "url": "https://presse.adac.de/meldungen/adac-ev/recht/das-aendert-sich-fuer-verkehrsteilnehmer-2027.html"
+  },
+  {
+   "name": "visitBerlin: highlights 2027",
+   "url": "https://about.visitberlin.de/en/press/press-releases/berlin-highlights-2027-pergamonmuseum-major-art-exhibitions-and-new-places"
+  },
+  {
+   "name": "entwicklungsstadt: Stadtbahn closure",
+   "url": "https://www.entwicklungsstadt.de/berliner-stadtbahn-fast-drei-monate-keine-s-bahnen-am-hauptbahnhof/"
+  },
+  {
+   "name": "entwicklungsstadt: transport projects 2027 (Köpenick)",
+   "url": "https://www.entwicklungsstadt.de/ende-der-dauerbaustellen-was-sich-2027-im-berliner-verkehr-veraendert/"
+  },
+  {
+   "name": "recht24-7: rent reform, Bundestag vote 17 December",
+   "url": "https://www.recht24-7.de/ratgeber/mietrechtsreform"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Happy New Year! Here's everything that changes in Berlin in twenty twenty-seven.",
+   "show": "Happy New Year! Here's everything that changes in Berlin in 2027.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN 2027",
+    "lines": [
+     "HAPPY",
+     "NEW YEAR!"
+    ],
+    "lines2": [
+     "WHAT CHANGES",
+     "IN 2027"
+    ],
+    "hot": [
+     "NEW YEAR!",
+     "IN 2027"
+    ]
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "photo": "File:Berlin from Drachenberg during new year celebration 2023 02.jpg",
+   "cut": {
+    "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 09.jpg"
+   },
+   "jump": true,
+   "outfit": "nye",
+   "prop": "sparkler"
+  },
+  {
+   "say": "It starts right now. The Deutschlandticket: yesterday sixty-three euros, today sixty-six eighty.",
+   "show": "It starts right now. The Deutschlandticket: yesterday €63, today €66.80.",
+   "visual": {
+    "type": "versus",
+    "kicker": "FROM TODAY",
+    "left": {
+     "label": "2026",
+     "value": "€63"
+    },
+    "right": {
+     "label": "2027",
+     "value": "€66.80"
+    }
+   },
+   "pose": "explain",
+   "emotion": "euro",
+   "move": "slide",
+   "photo": "File:Bvg-app-digital-deutschland-ticket.jpg",
+   "outfit": "conductor",
+   "prop": "ticket"
+  },
+  {
+   "say": "A single BVG ticket stays at four euros. But the four-trip ticket goes up, to thirteen twenty.",
+   "show": "A single BVG ticket stays at €4. But the 4-trip ticket goes up, to €13.20.",
+   "visual": {
+    "type": "versus",
+    "kicker": "BVG, ZONE AB",
+    "left": {
+     "label": "SINGLE",
+     "value": "€4"
+    },
+    "right": {
+     "label": "4 TRIPS",
+     "value": "€13.20"
+    }
+   },
+   "pose": "point_up",
+   "emotion": "smug",
+   "move": "hop",
+   "photo": "File:Berlin-bvg-tram-ticket-machine.jpg",
+   "outfit": "conductor"
+  },
+  {
+   "say": "A stamp for a letter: one euro fifteen. Medicine on prescription: at least seven fifty.",
+   "show": "A stamp for a letter: €1.15. Medicine on prescription: at least €7.50.",
+   "visual": {
+    "type": "versus",
+    "kicker": "ALSO MORE EXPENSIVE",
+    "left": {
+     "label": "LETTER",
+     "value": "€1.15"
+    },
+    "right": {
+     "label": "MEDICINE",
+     "value": "€7.50+"
+    }
+   },
+   "pose": "worried",
+   "emotion": "grumpy",
+   "move": "shake",
+   "outfit": "office"
+  },
+  {
+   "say": "The good news: the minimum wage goes up too. Fourteen sixty an hour.",
+   "show": "The good news: the minimum wage goes up too. €14.60 an hour.",
+   "visual": {
+    "type": "number",
+    "label": "MINIMUM WAGE",
+    "value": "€14.60",
+    "sub": "Before: €13.90"
+   },
+   "pose": "celebrate",
+   "emotion": "happy",
+   "move": "bounce",
+   "outfit": "office",
+   "prop": "money"
+  },
+  {
+   "say": "And the electricity tax almost disappears, for one year. So check your next bill.",
+   "show": "And the electricity tax almost disappears, for one year. So check your next bill.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ELECTRICITY TAX",
+    "title": "ALMOST ZERO",
+    "sub": "In 2027 only"
+   },
+   "pose": "explain",
+   "emotion": "star",
+   "move": "hop",
+   "outfit": "office"
+  },
+  {
+   "say": "From the second of January, your ID card moves into your phone. The app is free, and it's called d-you.",
+   "show": "From 2 January, your ID card moves into your phone. The app is free, and it's called d-you.",
+   "visual": {
+    "type": "headline",
+    "kicker": "2 JANUARY",
+    "title": "ID ON YOUR PHONE"
+   },
+   "pose": "explain",
+   "emotion": "cool",
+   "move": "slide",
+   "toon": {
+    "set": "dni",
+    "at": "@phone"
+   },
+   "say_tts": "From the second of January, your ID card moves into your phone. The app is free, and it's called dee-you.",
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "From the twelfth of February, takeaway places must fill your own cup or box. Zero euros extra.",
+   "show": "From 12 February, takeaway places must fill your own cup or box. €0 extra.",
+   "visual": {
+    "type": "headline",
+    "kicker": "12 FEBRUARY",
+    "title": "BRING YOUR BOX"
+   },
+   "pose": "point_up",
+   "emotion": "yum",
+   "move": "bounce",
+   "toon": {
+    "set": "got",
+    "mode": "cua",
+    "at": "@fill"
+   },
+   "outfit": "chef",
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "First of March: two people on one e-scooter? That's now twenty-five euros. Before, it was five.",
+   "show": "1 March: two people on one e-scooter? That's now €25. Before, it was €5.",
+   "visual": {
+    "type": "versus",
+    "kicker": "2 ON 1 SCOOTER",
+    "left": {
+     "label": "NOW",
+     "value": "€5"
+    },
+    "right": {
+     "label": "1 MARCH",
+     "value": "€25"
+    }
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "outfit": "tracksuit"
+  },
+  {
+   "say": "Monday, the eighth of March, is Women's Day, and Berlin has the day off. Enjoy it: four other holidays fall on a weekend.",
+   "show": "Monday, 8 March, is Women's Day, and Berlin has the day off. Enjoy it: 4 other holidays fall on a weekend.",
+   "visual": {
+    "type": "headline",
+    "kicker": "MON 8 MARCH",
+    "title": "DAY OFF!"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "dance",
+   "toon": {
+    "set": "calendari",
+    "mode": "cap",
+    "at": [
+     "@four",
+     "@four+0.5",
+     "@four+1.0"
+    ],
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@Enjoy"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "In spring, sharks move in next to Ostkreuz. The giant aquarium, Ocean Berlin, should open.",
+   "show": "In spring, sharks move in next to Ostkreuz. The giant aquarium, Ocean Berlin, should open.",
+   "visual": {
+    "type": "headline",
+    "kicker": "SPRING",
+    "title": "SHARKS IN BERLIN"
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "peek",
+   "outfit": "lake",
+   "hat": "none"
+  },
+  {
+   "say": "On the fourth of June, the Pergamon Altar is back, after nearly thirteen years.",
+   "show": "On 4 June, the Pergamon Altar is back, after nearly 13 years.",
+   "visual": {
+    "type": "headline",
+    "kicker": "4 JUNE",
+    "title": "PERGAMON IS BACK"
+   },
+   "pose": "celebrate",
+   "emotion": "star",
+   "move": "bounce",
+   "outfit": "tourist"
+  },
+  {
+   "say": "Also in June: the abandoned Spreepark opens again, and its Ferris wheel turns.",
+   "show": "Also in June: the abandoned Spreepark opens again, and its Ferris wheel turns.",
+   "visual": {
+    "type": "headline",
+    "kicker": "JUNE",
+    "title": "SPREEPARK OPENS"
+   },
+   "pose": "celebrate",
+   "emotion": "aww",
+   "move": "hop",
+   "toon": {
+    "set": "roda",
+    "mode": "gira",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@opens"
+   },
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "Now the bad one. From the eleventh of June, no S-Bahn trains between Friedrichstraße and Tiergarten. For almost three months!",
+   "show": "Now the bad one. From 11 June, no S-Bahn trains between Friedrichstraße and Tiergarten. For almost 3 months!",
+   "visual": {
+    "type": "citymap",
+    "kicker": "11 JUNE - 2 SEPT",
+    "view": "city",
+    "pins": [
+     {
+      "place": "Friedrichstraße",
+      "label": "Friedrichstraße"
+     },
+     {
+      "place": "Tiergarten",
+      "label": "Tiergarten"
+     }
+    ],
+    "lines": [
+     {
+      "name": "S5",
+      "closed": [
+       "Friedrichstraße",
+       "Hauptbahnhof",
+       "Bellevue",
+       "Tiergarten"
+      ]
+     }
+    ]
+   },
+   "pose": "worried",
+   "emotion": "dizzy",
+   "move": "shake",
+   "outfit": "hiviz"
+  },
+  {
+   "say": "But what a summer! U2, Harry Styles and the Backstreet Boys, all in Berlin, within twelve days.",
+   "show": "But what a summer! U2, Harry Styles and the Backstreet Boys, all in Berlin, within 12 days.",
+   "visual": {
+    "type": "headline",
+    "kicker": "30 JUNE - 11 JULY",
+    "title": "3 BIG NAMES"
+   },
+   "pose": "celebrate",
+   "emotion": "heart",
+   "move": "dance",
+   "toon": {
+    "set": "aeroport",
+    "dies": [
+     [
+      "@U2",
+      "U2"
+     ],
+     [
+      "@Harry",
+      "HARRY"
+     ],
+     [
+      "@Backstreet",
+      "BACKSTREET"
+     ]
+    ]
+   },
+   "outfit": "party",
+   "bear_x": 112,
+   "bear_size": 180
+  },
+  {
+   "say": "In December, Köpenick should finally get its regional trains.",
+   "show": "In December, Köpenick should finally get its regional trains.",
+   "visual": {
+    "type": "headline",
+    "kicker": "DECEMBER",
+    "title": "KÖPENICK: RE STOP"
+   },
+   "pose": "explain",
+   "emotion": "happy",
+   "move": "slide",
+   "outfit": "conductor"
+  },
+  {
+   "say": "And your rent? Parliament voted to slow down rents that follow inflation. But the start date isn't fixed yet.",
+   "show": "And your rent? Parliament voted to slow down rents that follow inflation. But the start date isn't fixed yet.",
+   "visual": {
+    "type": "headline",
+    "kicker": "INDEX RENT",
+    "title": "SLOWER RISES",
+    "sub": "No start date yet"
+   },
+   "pose": "point_up",
+   "emotion": "think",
+   "move": "peek",
+   "outfit": "detective"
+  },
+  {
+   "say": "So, what's the best change, and what's the worst? Follow Berlin in thirty, and have a great twenty twenty-seven!",
+   "show": "So, what's the best change, and what's the worst? Follow Berlin in 30, and have a great 2027!",
+   "visual": {
+    "type": "cta",
+    "line1": "BEST CHANGE?",
+    "line2": "WORST CHANGE?",
+    "verdict": "HAPPY 2027",
+    "follow_reason": "BERLIN 2027"
+   },
+   "pose": "point_down",
+   "emotion": "party",
+   "move": "hop",
+   "photo": "File:Berlin from Drachenberg during new year celebration 2023 02.jpg",
+   "outfit": "nye"
+  }
+ ]
+}
