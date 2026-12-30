@@ -106,12 +106,12 @@
    "bear_size": 170
   },
   {
-   "say": "Rule one: know the hot spots. Police are focusing on Alexanderplatz, Sonnenallee and Rigaer Straße.",
-   "show": "Rule 1: know the hot spots. Police are focusing on Alexanderplatz, Sonnenallee and Rigaer Straße.",
+   "say": "Rule one: know the hot spots. Alexanderplatz, Sonnenallee and Rigaer Straße.",
+   "show": "Rule 1: know the hot spots. Alexanderplatz, Sonnenallee and Rigaer Straße.",
    "visual": {
     "type": "citymap",
     "theme": "night",
-    "kicker": "RULE 1: HOT SPOTS",
+    "kicker": "POLICE FOCUS",
     "fy": 850,
     "from": "near",
     "view": "all",
@@ -148,8 +148,8 @@
    "bear_size": 150
   },
   {
-   "say": "At Alex, on part of Sonnenallee and in part of the Märkisches Viertel: no rockets, no knives, until six am.",
-   "show": "At Alex, on part of Sonnenallee and in part of the Märkisches Viertel: no rockets, no knives, until 6 am.",
+   "say": "In three zones, like Alex: no rockets, no knives, until six am.",
+   "show": "In 3 zones, like Alex: no rockets, no knives, until 6 am.",
    "visual": {
     "type": "versus",
     "kicker": "THE 3 BAN ZONES",
@@ -174,8 +174,8 @@
    "bear_size": 180
   },
   {
-   "say": "Rule two: two demos cross Friedrichshain. Gen Z regelt at six pm, Silvester zum Knast at ten.",
-   "show": "Rule 2: two demos cross Friedrichshain. Gen Z regelt at 6 pm, Silvester zum Knast at 10.",
+   "say": "Rule two: two demos cross Friedrichshain. One at six, one at ten.",
+   "show": "Rule 2: two demos cross Friedrichshain. One at 6, one at 10.",
    "visual": {
     "type": "citymap",
     "theme": "night",
@@ -192,7 +192,7 @@
       "label": "Gen Z regelt",
       "sub": "18:00",
       "color": "purple",
-      "at": 2.6
+      "at": 2.2
      },
      {
       "lat": 52.5178,
@@ -200,7 +200,7 @@
       "label": "Silvester zum Knast",
       "sub": "22:00",
       "color": "blue",
-      "at": 4.4
+      "at": 3.2
      }
     ],
     "paths": [
@@ -236,8 +236,8 @@
        ]
       ],
       "color": "purple",
-      "at": 2.8,
-      "secs": 2.0
+      "at": 2.2,
+      "secs": 1.4
      },
      {
       "via": [
@@ -287,8 +287,8 @@
        ]
       ],
       "color": "blue",
-      "at": 4.6,
-      "secs": 2.0
+      "at": 3.2,
+      "secs": 1.5
      }
     ]
    },
@@ -299,8 +299,8 @@
    "bear_size": 150
   },
   {
-   "say": "An anonymous post calls for chaos over Rigaer ninety-four, where four flats were cleared. Police see no concrete attack plans so far.",
-   "show": "An anonymous post calls for chaos over Rigaer 94, where 4 flats were cleared. Police see no concrete attack plans so far.",
+   "say": "An anonymous post calls for chaos over the house Rigaer ninety-four. Police see no concrete attack plans so far.",
+   "show": "An anonymous post calls for chaos over the house Rigaer 94. Police see no concrete attack plans so far.",
    "visual": {
     "type": "headline",
     "kicker": "RIGAER 94",
@@ -315,8 +315,8 @@
    "focus_b": 0.82
   },
   {
-   "say": "Rule three: if it gets tense, don't stop to film. Turn around and take another street.",
-   "show": "Rule 3: if it gets tense, don't stop to film. Turn around and take another street.",
+   "say": "Rule three: if it gets tense, don't stop to film. Take another street.",
+   "show": "Rule 3: if it gets tense, don't stop to film. Take another street.",
    "visual": {
     "type": "headline",
     "kicker": "RULE 3",
@@ -333,8 +333,8 @@
    "bear_size": 170
   },
   {
-   "say": "Rule four: take the U-Bahn, it runs all night. But Brandenburger Tor station closes around four pm.",
-   "show": "Rule 4: take the U-Bahn, it runs all night. But Brandenburger Tor station closes around 4 pm.",
+   "say": "Rule four: the U-Bahn runs all night. But Brandenburger Tor station closes around four pm.",
+   "show": "Rule 4: the U-Bahn runs all night. But Brandenburger Tor station closes around 4 pm.",
    "visual": {
     "type": "headline",
     "kicker": "RULE 4",
@@ -351,8 +351,8 @@
    "b_at": 3.4
   },
   {
-   "say": "Rule five: close your windows, clear your balcony, and never relight a dead rocket.",
-   "show": "Rule 5: close your windows, clear your balcony, and never relight a dead rocket.",
+   "say": "Rule five: close your windows, and never relight a dead rocket.",
+   "show": "Rule 5: close your windows, and never relight a dead rocket.",
    "visual": {
     "type": "headline",
     "kicker": "RULE 5",
