@@ -25,7 +25,7 @@
   "b": "Too spooky"
  },
  "caption": {
-  "text": "This abandoned Berlin Ferris wheel turns again in June 🎡👻\nNew in Berlin in 2027: the Spreepark reopens 🌳\n\n🎠 Opened in 1969, the only permanent amusement park in East Germany\n🔒 Closed since 2001\n🇵🇪 Some rides went to Peru, and 167 kg of cocaine were found inside one\n🎡 The 45 m wheel turns again, above a pool\n🎨 No roller coasters: art, stages and nature\n📅 Planned for June 2027, no exact day yet\n💶 There will be an entry fee, price not published\n🏡 Next door now: Spreepark Art Space in the Eierhäuschen, €0, Wed-Sun 11:00-18:00 (until 17 May)\n📷 Some photos are from before the renovation\n\n👯 Who are you riding with?\n\n🐻 Follow @berlinin30 for new places in Berlin.",
+  "text": "This abandoned Berlin Ferris wheel turns again in June 🎡👻\nNew in Berlin in 2027: the Spreepark reopens 🌳\n\n🎠 Opened in 1969, the only permanent amusement park in East Germany\n🔒 Closed since 2001\n🇵🇪 Some rides went to Peru, and 167 kg of cocaine were found inside one\n🎡 The 45 m wheel turns again, above a pool\n🎨 No roller coasters: art, stages and nature\n📅 Planned for June 2027, no exact day yet\n💶 There will be an entry fee, price not published\n🏡 Next door now: Spreepark Art Space in the Eierhäuschen, €0, Wed-Sun\n📷 Some photos are from before the renovation\n\n👯 Who are you riding with?\n\n🐻 Follow @berlinin30 for new places in Berlin.",
   "hashtags": [
    "Berlin",
    "Spreepark",
@@ -71,7 +71,7 @@
    },
    "pose": "surprised",
    "emotion": "shock",
-   "move": "shake",
+   "move": "peek",
    "toon": {
     "photo_full": true,
     "photo_at": -1,
@@ -85,26 +85,33 @@
    "photo": "File:Berlin-Plänterwald - Spreepark - Riesenrad.jpg"
   },
   {
-   "say": "It's the Spreepark: East Germany's only permanent amusement park, from nineteen sixty-nine.",
-   "show": "It's the Spreepark: East Germany's only permanent amusement park, from 1969.",
+   "say": "It's the Spreepark: opened in nineteen sixty-nine, closed in two thousand one.",
+   "show": "It's the Spreepark: opened in 1969, closed in 2001.",
    "visual": {
-    "type": "headline",
+    "type": "versus",
     "kicker": "SPREEPARK",
-    "title": "SINCE 1969",
-    "sub": "In the Plänterwald forest"
+    "left": {
+     "label": "OPENED",
+     "value": "1969"
+    },
+    "right": {
+     "label": "CLOSED",
+     "value": "2001"
+    }
    },
    "pose": "explain",
    "emotion": "star",
    "move": "slide",
-   "photo": "File:Berliner Kulturpark im Plänterwald 1983.jpg"
+   "photo": "File:Berliner Kulturpark im Plänterwald 1983.jpg",
+   "photo_b": "File:Bundesarchiv Bild 183-1985-0404-021, Berlin, Kulturpark Plänterwald, Riesenrad.jpg"
   },
   {
-   "say": "It closed in two thousand one. The forest moved in.",
-   "show": "It closed in 2001. The forest moved in.",
+   "say": "East Germany's only permanent amusement park. Then the forest moved in.",
+   "show": "East Germany's only permanent amusement park. Then the forest moved in.",
    "visual": {
     "type": "headline",
-    "kicker": "CLOSED IN",
-    "title": "2001"
+    "kicker": "THEN THE FOREST",
+    "title": "MOVED IN"
    },
    "pose": "worried",
    "emotion": "worried",
@@ -123,7 +130,8 @@
    "pose": "surprised",
    "emotion": "dizzy",
    "move": "shake",
-   "photo": "File:Alter Achterbahnstunnel im brachen Spreepark Berlin.jpg"
+   "photo": "File:Alter Achterbahnstunnel im brachen Spreepark Berlin.jpg",
+   "photo_b": "File:Spreepark Berlin (Plänterwald).jpg"
   },
   {
    "say": "Now the wheel is back, above a pool. No roller coasters: art, stages and nature.",
@@ -145,8 +153,8 @@
    "outfit": "party"
   },
   {
-   "say": "The Eierhäuschen next door has free art now, Wednesday to Sunday.",
-   "show": "The Eierhäuschen next door has free art now, Wednesday to Sunday.",
+   "say": "And until then? Free art in the Eierhäuschen, right next door.",
+   "show": "And until then? Free art in the Eierhäuschen, right next door.",
    "visual": {
     "type": "number",
     "label": "ART NEXT DOOR",
@@ -156,7 +164,8 @@
    "pose": "point_up",
    "emotion": "cool",
    "move": "hop",
-   "photo": "File:Plänterwald Eierhäuschen 2024.jpg"
+   "photo": "File:Plänterwald Eierhäuschen 2024.jpg",
+   "photo_b": "File:Plänterwald Eierhäuschen 2024-003.jpg"
   },
   {
    "say": "Who are you riding with? Follow for new places in Berlin!",

@@ -24,7 +24,7 @@
   "b": "No, thanks"
  },
  "caption": {
-  "text": "Berlin gets a giant shark tank, right next to Ostkreuz 🦈🌊\nNew in Berlin in 2027: Ocean Berlin 🐠\n\n📅 Planned for spring 2027, no exact day yet\n📍 An der Mole 1, Rummelsburger Bucht 🚆 S Ostkreuz\n📏 Main tank: about 50 m long, 9 m deep\n💧 7.5 million litres, more than 7 times the old AquaDom\n🚤 You see it from a boat on top or a tunnel below\n🐙 About 400 species, no dolphins\n✋ PETA calls it a prison for sea animals, and some neighbours protest too\n🎟️ Adult ticket: expected under €30\n📷 Fish photos: other aquariums and the sea\n\n👯 Are you going, or not?\n\n🐻 Follow @berlinin30 for new places in Berlin.",
+  "text": "Berlin gets a giant shark tank, right next to Ostkreuz 🦈🌊\nNew in Berlin in 2027: Ocean Berlin 🐠\n\n📅 Planned for spring 2027, no exact day yet\n📍 An der Mole 1, Rummelsburger Bucht 🚆 S Ostkreuz\n📏 Main tank: about 50 m long, 9 m deep\n💧 7.5 million litres, more than 7 times the old AquaDom\n🚤 You see it from a boat on top or a tunnel below\n🐙 About 400 species, no dolphins\n✋ PETA calls it a prison for sea animals, and some neighbours protest too\n🎟️ Adult ticket: expected under €30\n📷 Fish photos: other aquariums and the sea\n\n👯 Who are you taking, or are you staying out?\n\n🐻 Follow @berlinin30 for new places in Berlin.",
   "hashtags": [
    "Berlin",
    "OceanBerlin",
@@ -66,7 +66,7 @@
    },
    "pose": "surprised",
    "emotion": "shock",
-   "move": "shake",
+   "move": "bounce",
    "toon": {
     "photo_full": true,
     "photo_at": -1,
@@ -112,7 +112,8 @@
    "pose": "point_up",
    "emotion": "dizzy",
    "move": "bounce",
-   "photo": "File:Two sandbar sharks (Carcharhinus plumbeus) at Lisbon's Oceanarium (PPL1-Corrected) julesvernex2.jpg"
+   "photo": "File:Two sandbar sharks (Carcharhinus plumbeus) at Lisbon's Oceanarium (PPL1-Corrected) julesvernex2.jpg",
+   "photo_b": "File:Mandalay Bay Aquarium - Underwater Tunnel.jpg"
   },
   {
    "say": "You see the sharks from a tunnel below, or from a boat on top.",
@@ -145,7 +146,8 @@
    "pose": "worried",
    "emotion": "sad",
    "move": "slide",
-   "photo": "File:Stegostoma fasciatum Shark Lagoon.jpg"
+   "photo": "File:Stegostoma fasciatum Shark Lagoon.jpg",
+   "photo_b": "File:Zebra shark.jpg"
   },
   {
    "say": "The ticket? Probably under thirty euros. Not final yet.",
@@ -160,7 +162,7 @@
    "emotion": "euro",
    "move": "hop",
    "prop": "ticket",
-   "photo": "File:Underwater glass tunnel.jpg"
+   "photo": "File:23 Underwater tunnel in Valencia Aquarium - Valencia Oceanarium (L'Oceanografic), Spain.jpg"
   },
   {
    "say": "Would you go, or not? Follow for new places in Berlin!",

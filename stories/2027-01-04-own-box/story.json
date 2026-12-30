@@ -78,20 +78,28 @@
    "bear_x": 112,
    "bear_size": 180,
    "jump": true,
-   "photo": "File:2011-01-15-doener-by-RalfR-6.jpg"
+   "photo": "File:Lunch (47472550511).jpg",
+   "focus": 0.72
   },
   {
    "say": "It's an EU rule, from Friday, the twelfth of February.",
    "show": "It's an EU rule, from Friday, 12 February.",
    "visual": {
-    "type": "headline",
-    "kicker": "EU RULE",
-    "title": "FROM 12 FEBRUARY"
+    "type": "versus",
+    "kicker": "YOUR OWN BOX",
+    "left": {
+     "label": "NOW",
+     "value": "MAYBE"
+    },
+    "right": {
+     "label": "12 FEB",
+     "value": "A MUST"
+    }
    },
    "pose": "explain",
    "emotion": "star",
    "move": "slide",
-   "photo": "File:Döner kebap.jpg"
+   "photo": "File:European Commission flags.jpg"
   },
   {
    "say": "Cafés, bakeries, snack bars: if they sell takeaway, they must fill your cup or box.",
@@ -109,7 +117,8 @@
    "emotion": "happy",
    "move": "bounce",
    "prop": "coffee",
-   "photo": "File:Bäckerei & Café Liberda in Berlin-Kreuzberg (2024).jpg"
+   "photo": "File:Bäckerei & Café Liberda in Berlin-Kreuzberg (2024).jpg",
+   "photo_b": "File:Barista prepares espresso at coffee shop.jpg"
   },
   {
    "say": "And it can't cost more than the paper cup. Zero euros extra.",
@@ -161,7 +170,7 @@
    "pose": "explain",
    "emotion": "smug",
    "move": "slide",
-   "photo": "File:Lunch (47472550511).jpg"
+   "photo": "File:KeepCup Brew Cork Reusable Coffee Cup.jpg"
   },
   {
    "say": "Lunch box, or soup pot? Follow for Berlin money tips!",
@@ -176,7 +185,8 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:2011-01-15-doener-by-RalfR-6.jpg"
+   "photo": "File:Lunch (47472550511).jpg",
+   "focus": 0.72
   }
  ]
 }

@@ -23,7 +23,7 @@
   "b": "€1.15 stamp"
  },
  "caption": {
-  "text": "While you partied, Berlin got more expensive. One price didn't move 💸😴\nNew in Germany in 2027: what costs more from 1 January 🗓️\n\n🎟️ Deutschlandticket: €63 → €66.80 a month\n✉️ Letter or postcard: €0.95 → €1.15\n💊 Prescription medicine: at least €7.50 (before: €5)\n💪 Minimum wage: €13.90 → €14.60 an hour\n😌 BVG single ticket AB: still €4.00\n\n👯 Which friend is still asleep and doesn't know yet?\n\n🐻 Follow @berlinin30 for Berlin money tips, every day.",
+  "text": "While you partied, Berlin got more expensive. One price didn't move 💸😴\nLiving in Berlin in 2027: what costs more from 1 January 🗓️\n\n🎟️ Deutschlandticket: €63 → €66.80 a month\n✉️ Letter or postcard: €0.95 → €1.15\n💊 Prescription medicine: at least €7.50 (before: €5)\n💪 Minimum wage: €13.90 → €14.60 an hour\n😌 BVG single ticket AB: still €4.00\n\n👯 Which friend is still asleep and doesn't know yet?\n\n🚇 @bvg_weilwirdichlieben\n🐻 Follow @berlinin30 for Berlin money tips, every day.",
   "hashtags": [
    "Berlin",
    "LivingInBerlin",
@@ -146,7 +146,8 @@
    "emotion": "worried",
    "move": "peek",
    "outfit": "office",
-   "photo": "File:Pills in blister pack.jpg"
+   "photo": "File:Pills in blister pack.jpg",
+   "photo_b": "File:Medication blister pack 2.jpg"
   },
   {
    "say": "The good news: the minimum wage goes up too. Fourteen sixty an hour.",
@@ -162,7 +163,8 @@
    "move": "bounce",
    "outfit": "office",
    "prop": "money",
-   "photo": "File:Busy Waiter.jpg"
+   "photo": "File:Busy Waiter.jpg",
+   "photo_b": "File:Wallet and money 20170827.jpg"
   },
   {
    "say": "And the price that didn't move? A single BVG ticket. Still four euros.",

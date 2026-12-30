@@ -47,8 +47,8 @@
  ],
  "scenes": [
   {
-   "say": "This Berlin e-scooter has one person too many. Soon, that costs twenty-five euros.",
-   "show": "This Berlin e-scooter has one person too many. Soon, that costs €25.",
+   "say": "This Berlin e-scooter is for one person. Two will soon cost twenty-five euros.",
+   "show": "This Berlin e-scooter is for one person. Two will soon cost €25.",
    "visual": {
     "type": "hook",
     "sticker": "NEW IN 2027",
@@ -66,8 +66,8 @@
     ]
    },
    "pose": "surprised",
-   "emotion": "shock",
-   "move": "shake",
+   "emotion": "laugh",
+   "move": "hop",
    "toon": {
     "set": "patinet",
     "mode": "dos",
@@ -95,7 +95,8 @@
    "pose": "explain",
    "emotion": "euro",
    "move": "slide",
-   "photo": "File:E-Scooter Hermannstrasse.jpg"
+   "photo": "File:E-Scooter nach der Nutzung 1.jpg",
+   "photo_b": "File:Guy with an electric VOI scooter in Helsinki, Finland, 2019.jpg"
   },
   {
    "say": "The good news: this green arrow for bikes now counts for scooters too.",
@@ -141,7 +142,8 @@
    "pose": "celebrate",
    "emotion": "happy",
    "move": "hop",
-   "photo": "File:Lime scooters.jpg"
+   "photo": "File:Lime scooters.jpg",
+   "photo_b": "File:E-Scooter in Berlin-Mitte.jpg"
   },
   {
    "say": "New scooters need indicators now. Your old one is fine.",

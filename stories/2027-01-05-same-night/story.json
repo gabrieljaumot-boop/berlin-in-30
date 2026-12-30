@@ -69,8 +69,8 @@
     ]
    },
    "pose": "surprised",
-   "emotion": "shock",
-   "move": "shake",
+   "emotion": "heart",
+   "move": "dance",
    "toon": {
     "photo_full": true,
     "photo_at": -1,
@@ -82,7 +82,7 @@
    "bear_x": 112,
    "bear_size": 180,
    "jump": true,
-   "photo": "File:Harry Styles (2026).jpg"
+   "photo": "File:Harry Styles (2026) (tall).jpg"
   },
   {
    "say": "Friday, the ninth of July. Harry at Tempelhof airport, the Boys at the Olympiastadion.",
@@ -124,7 +124,8 @@
    "pose": "celebrate",
    "emotion": "heart",
    "move": "dance",
-   "photo": "File:Harry Styles Together, Together Amsterdam.jpg"
+   "photo": "File:Harry Styles Together, Together Amsterdam.jpg",
+   "photo_b": "File:Audience for Harry Styles - Wembley Stadium, Love on Tour 2022.jpg"
   },
   {
    "say": "And one week before that: U2, on the thirtieth of June and the first of July.",
@@ -138,7 +139,8 @@
    "pose": "point_up",
    "emotion": "cool",
    "move": "bounce",
-   "photo": "File:U2 in Tampa, Jun 14 2017 (34966233580).jpg"
+   "photo": "File:U2 in Tampa, Jun 14 2017 (34966233580).jpg",
+   "photo_b": "File:U2 360 Stage (3825392137).jpg"
   },
   {
    "say": "That's eight big shows in twelve days.",
@@ -169,7 +171,7 @@
    "pose": "explain",
    "emotion": "smug",
    "move": "hop",
-   "photo": "File:Hostel Dormitory.jpg"
+   "photo": "File:Berlin, Mitte, Krausenstrasse 35-36, Adina Apartment Hotel 03.jpg"
   },
   {
    "say": "Harry, or the Boys? Follow for Berlin plans!",
@@ -184,7 +186,8 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Backstreet Boys Concert 2.jpg"
+   "photo": "File:Backstreet Boys Concert 2.jpg",
+   "focus": 0.36
   }
  ]
 }

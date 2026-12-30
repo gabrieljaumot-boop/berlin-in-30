@@ -23,7 +23,7 @@
   "b": "I'll wait"
  },
  "caption": {
-  "text": "The Pergamon Altar is back in Berlin, after nearly 13 years 🏛️✨\nNew in Berlin in 2027: the Pergamonmuseum reopens 🗓️\n\n📅 Opens Fri 4 June 2027\n🎟️ Tickets are on sale now: €24, reduced €12\n🧒 Under 18: €0\n⏰ Everybody needs a time slot, also with a free ticket\n💡 Museum Island ticket with a Pergamon slot: €28\n🔵 The blue Ishtar Gate stays closed until about 2037\n📷 Photos from before the renovation\n\n👯 Who is visiting you in summer?\n\n🏛️ @staatlichemuseenzuberlin @museumsinselberlin\n🐻 Follow @berlinin30 for Berlin plans, before everyone else.",
+  "text": "The Pergamon Altar is back in Berlin, after nearly 13 years 🏛️✨\nNew in Berlin in 2027: the Pergamonmuseum reopens 🗓️\n\n📅 Opens Fri 4 June 2027\n🎟️ Tickets are on sale now: €24, reduced €12\n🧒 Under 18: €0\n⏰ Everybody needs a time slot, also with a free ticket\n💡 Museum Island ticket with a Pergamon slot: €28\n🔵 The blue Ishtar Gate stays closed until about 2037\n📷 Photos from before the renovation\n\n👯 Who are you taking, and which friends visit you in summer?\n\n🏛️ @staatlichemuseenzuberlin @museumsinselberlin\n🐻 Follow @berlinin30 for Berlin plans, before everyone else.",
   "hashtags": [
    "Berlin",
    "Pergamonmuseum",
@@ -49,8 +49,8 @@
  ],
  "scenes": [
   {
-   "say": "This Berlin altar was closed for nearly thirteen years. In June, it's back.",
-   "show": "This Berlin altar was closed for nearly 13 years. In June, it's back.",
+   "say": "The Pergamon Altar was closed for nearly thirteen years. In June, it's back in Berlin.",
+   "show": "The Pergamon Altar was closed for nearly 13 years. In June, it's back in Berlin.",
    "visual": {
     "type": "hook",
     "sticker": "BERLIN 2027",
@@ -69,7 +69,7 @@
    },
    "pose": "surprised",
    "emotion": "star",
-   "move": "shake",
+   "move": "bounce",
    "toon": {
     "photo_full": true,
     "photo_at": -1,
@@ -80,20 +80,27 @@
    "bear_x": 112,
    "bear_size": 180,
    "jump": true,
-   "photo": "File:Berlin - Pergamon Altar (2454713919).jpg"
+   "photo": "File:Berlin - Pergamonmuseum - Altar 02.jpg"
   },
   {
-   "say": "It's the Pergamon Altar. The museum opens on Friday, the fourth of June.",
-   "show": "It's the Pergamon Altar. The museum opens on Friday, 4 June.",
+   "say": "The Pergamon Museum opens again on Friday, the fourth of June.",
+   "show": "The Pergamon Museum opens again on Friday, 4 June.",
    "visual": {
-    "type": "headline",
-    "kicker": "PERGAMONMUSEUM",
-    "title": "FRI 4 JUNE 2027"
+    "type": "versus",
+    "kicker": "PERGAMON ALTAR",
+    "left": {
+     "label": "CLOSED",
+     "value": "2014"
+    },
+    "right": {
+     "label": "OPENS",
+     "value": "4 JUNE"
+    }
    },
    "pose": "celebrate",
    "emotion": "happy",
    "move": "slide",
-   "photo": "File:Berlin - Pergamonmuseum - Altar 01.jpg"
+   "photo": "File:Pergamonmuseum Pergamonaltar.jpg"
   },
   {
    "say": "Tickets are already on sale: twenty-four euros. Under eighteen: zero.",
@@ -114,11 +121,12 @@
    "emotion": "euro",
    "move": "bounce",
    "prop": "ticket",
-   "photo": "File:Pergamonmuseum - Antikensammlung - Pergamonaltar 14.jpg"
+   "photo": "File:Pergamonmuseum entrance.JPG",
+   "photo_b": "File:Exterior view of the Pergamonmuseum.jpg"
   },
   {
-   "say": "But everybody needs a time slot. Even with a free ticket.",
-   "show": "But everybody needs a time slot. Even with a free ticket.",
+   "say": "But everybody needs a time slot, even with a free ticket!",
+   "show": "But everybody needs a time slot, even with a free ticket!",
    "visual": {
     "type": "headline",
     "kicker": "EVERYBODY NEEDS",
@@ -127,7 +135,8 @@
    "pose": "point_up",
    "emotion": "worried",
    "move": "peek",
-   "photo": "File:Berlin, Museumsinsel 2016 NIK 4366.jpg"
+   "photo": "File:Pergamonmuseum (3868274108).jpg",
+   "focus": 0.6
   },
   {
    "say": "The blue Ishtar Gate? Still closed, until around twenty thirty-seven.",
@@ -140,7 +149,8 @@
    "pose": "worried",
    "emotion": "sad",
    "move": "slide",
-   "photo": "File:Ishtar gate Pergamon Museum.JPG"
+   "photo": "File:Side - Ishtar Gate - Pergamonmuseum - Berlin - Germany 2017.jpg",
+   "photo_b": "File:Detail - Ishtar Gate - Pergamonmuseum - Berlin - Germany 2017.jpg"
   },
   {
    "say": "Local tip: for four euros more, you get the whole Museum Island.",
@@ -161,7 +171,7 @@
    "emotion": "smug",
    "move": "hop",
    "outfit": "detective",
-   "photo": "File:Museumsinsel (Berlin).jpg"
+   "photo": "File:Berlin Museumsinsel Fernsehturm.jpg"
   },
   {
    "say": "Who's coming with you in June? Follow for Berlin plans!",
@@ -176,7 +186,7 @@
    "pose": "point_down",
    "emotion": "wink",
    "move": "hop",
-   "photo": "File:Berlin - Pergamon Altar (2454713919).jpg"
+   "photo": "File:Berlin - Pergamonmuseum - Altar 02.jpg"
   }
  ]
 }
