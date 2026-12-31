@@ -1550,7 +1550,7 @@ def ronyo(p, lt, dur, v, t, first):
     def thing(x, y, s, r_): p.c.save(); p.c.translate(x, y); p.c.rotate(r_); p.c.scale(s, s); lit(p, lambda z: _thing(z, it[0]), (-160, -170, 160, 150), amb=(200, 170, 240), ka=.05, rims=[((255, 240, 220), -4, -5, .8)]); p.c.restore()
     if 0 <= u < T0: e = u / T0; thing(540 + side * 420 * (1 - e), 880 + (my - 880) * e - 230 * math.sin(math.pi * e) * .8, 1.45 - .75 * e, side * (50 - 90 * e))
     elif no and u >= T0 + .14: e = clamp((u - T0 - .14) / .42); e = 1 - (1 - e) ** 2; thing(540 - side * 60 * e, my + (1010 - my) * e, .7 + 1.35 * e, -side * 300 * (1 - e) + 5 * math.sin(t * 5)); e < 1 and [p.ell(540 + 330 * math.cos(q) * e, my - 260 * e + 160 * math.sin(q * 1.7) * e, 13, 17, (170, 224, 250), INK, 3) for q in range(8)]
-    elif not no and u < T0 + .5: e = (u - T0) / .5; [p.star(540 + 380 * math.cos(q * .9) * e, my - 60 + 240 * math.sin(q * .9) * e, 30 * (1 - e), (255, 226, 120)) for q in range(8)]
+    elif not no and T0 <= u < T0 + .5: e = (u - T0) / .5; [p.star(540 + 380 * math.cos(q * .9) * e, my - 60 + 240 * math.sin(q * .9) * e, 30 * (1 - e), (255, 226, 120)) for q in range(8)]
     if u > T0 + .08:          # verdict pill
         q = ease_back(prog(u, T0 + .08, .22)); c = (230, 50, 70) if no else (50, 180, 100); lab = it[2] if len(it) > 2 else it[0].upper()
         with p.at(540, 780, q, rot=-3 if no else 2):
