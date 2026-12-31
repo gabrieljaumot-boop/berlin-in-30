@@ -71,13 +71,13 @@
    "photo": "File:2023 ehemaliges Heizkraftwerk Friedrichshain.jpg",
    "jump": true,
    "toon": {
-    "set": "club_ext",
+    "set": "cua",
     "photo_full": true,
     "photo_at": -1,
     "photo_until": "@beat",
-    "queue": 5,
-    "open": 1,
-    "clock": false
+    "fora": "@midnight",
+    "n": 27,
+    "dy": 190
    },
    "bear_x": 112,
    "bear_size": 180
@@ -101,7 +101,8 @@
    "emotion": "star",
    "move": "bounce",
    "photo": "File:Berghain IMG 0627.jpg",
-   "lift": 0.35
+   "lift": 0.35,
+   "photo_b": "File:Berghain Berlin Winter Night.jpg"
   },
   {
    "say": "Many regulars come on Sunday, the third of January, after breakfast.",
@@ -143,7 +144,8 @@
    "emotion": "cool",
    "move": "dance",
    "photo": "File:Berghain Berlin Southeast View.jpg",
-   "full": true
+   "full": true,
+   "photo_b": "File:Berghain - Panorama Bar 2017.jpg"
   },
   {
    "say": "On the big floor: Steffi, Amotik and Phase Fatale. That's harder techno.",
@@ -161,7 +163,8 @@
    "emotion": "party",
    "move": "shake",
    "photo": "File:Berghain Berlin Dance Floor.jpg",
-   "lift": 0.42
+   "lift": 0.42,
+   "photo_b": "File:Berghain Berlin DJ Booth.jpg"
   },
   {
    "say": "One rule never changes: your phone camera gets a sticker.",
@@ -178,11 +181,7 @@
     "set": "porta",
     "mode": "adhesiu",
     "at": "@sticker",
-    "wall": [
-     84,
-     80,
-     90
-    ]
+    "lloc": "formigo"
    },
    "bear_x": 112,
    "bear_size": 180

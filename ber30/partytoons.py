@@ -176,8 +176,8 @@ def _pati():
             [p.ell(x + a * .9 - 7, y + b * .9 - 8, c * .72, None, (236, 242, 255), None) for a, b, c in q]; [p.curve([(x + a - c * .4, y + b), (x + a, y + b + c * .3), (x + a + c * .4, y + b)], None, (150, 168, 214), 4, .8) for a, b, c in q]
     return layer(W, H, d)
 def cua(p, lt, dur, v, t, first):
-    """The endless queue seen from the roof, in the snow. n: people · avanca: second the queue moves up one place · fora: second one person gives up and walks away · temps: sign with the waiting time (pops at `at`)."""
-    p.image(_pati(), 0, 0); x, y = 330, 600; adv = ease_out(prog(lt, v["avanca"], .8)) if v.get("avanca") is not None else 0; f0 = v.get("fora"); c = NEON[int(t * 1.6) % 3]
+    """The endless queue seen from the roof, in the snow. n: people · avanca: second the queue moves up one place · fora: second one person gives up and walks away · temps: sign with the waiting time (pops at `at`) · dy: moves the picture down, so a two-line hook title doesn't hide the door."""
+    dy = v.get("dy", 0); p.rr(0, 0, W, dy + 2, 0, (96, 112, 176), None); p.c.save(); p.c.translate(0, dy); p.image(_pati(), 0, 0); x, y = 330, 600; adv = ease_out(prog(lt, v["avanca"], .8)) if v.get("avanca") is not None else 0; f0 = v.get("fora"); c = NEON[int(t * 1.6) % 3]
     p.poly([(x - 60, y - 118), (x + 60, y - 118), (x + 60, y), (x - 60, y)], light(c, .25), INK, 7); decor.club_inside(p, x - 56, y - 114, x + 56, y, t, c); p.c.drawPath(poly([(x - 60, y), (x + 60, y), (x + 210, y + 330), (x - 210, y + 330)]), p.paint(grad(y, y + 330, (255, 214, 130, 210), (255, 170, 110, 0)), .9, blur=16)); p.glow(x, y, 330, c, .5)
     n = v.get("n", 27); W_ = []
     for k in range(n):
@@ -189,7 +189,7 @@ def cua(p, lt, dur, v, t, first):
     for b, a, k, an, w in sorted(W_): dalt(p, a, b, .60 + .42 * clamp((b - 640) / 1000), k, t, an, w)
     dalt(p, 215, 700, .92, 8, t, 20 + 8 * math.sin(t)); dalt(p, 455, 690, .92, 0, t, 160)                                   # two at the door
     if v.get("temps"): board(p, 640, 1262, v["temps"], 1.15, (255, 206, 60), INK, pop(lt, v.get("at", 1.0)), -3)
-    r = R(2)
+    p.c.restore(); r = R(2)
     for k in range(90): z = .4 + r.random(); a, b = (r.random() * W + 40 * math.sin(t + k) + t * 60) % W, (r.random() * H + t * 210 * z) % H; p.ell(a, b, 3 + 5 * z, None, WHITE, None, a=.85, blur=1 + 2.5 * (z > 1.1))
 
 @functools.lru_cache(1)
