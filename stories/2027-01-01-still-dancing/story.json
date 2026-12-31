@@ -74,12 +74,16 @@
    "photo": "File:BQuell 02.jpg",
    "jump": true,
    "toon": {
-    "set": "marato",
+    "set": "detalls",
+    "what": [
+     "altaveu",
+     "botes",
+     "ulleres"
+    ],
+    "des": "@beat",
     "photo_full": true,
     "photo_at": -1,
-    "photo_until": "@beat",
-    "nits": 4,
-    "until": 5
+    "photo_until": "@beat"
    },
    "bear_x": 112,
    "bear_size": 180
@@ -151,13 +155,12 @@
    "emotion": "sleepy",
    "move": "slide",
    "toon": {
-    "set": "llit",
-    "focs": false,
-    "day": 0,
-    "wake": "@still",
-    "hora0": "14:00",
-    "hora": "22:00",
-    "seed": 3
+    "set": "dormir",
+    "hores": [
+     "14:00",
+     "22:00"
+    ],
+    "at": "@still"
    },
    "bear_x": 112,
    "bear_size": 180
@@ -166,28 +169,25 @@
    "say": "Already have a stamp? Kater asks five euros to come back in. Oxi: zero.",
    "show": "Already have a stamp? Kater asks €5 to come back in. OXI: €0.",
    "visual": {
-    "type": "versus",
+    "type": "headline",
     "kicker": "COMING BACK IN",
-    "left": {
-     "label": "KATER",
-     "value": "€5"
-    },
-    "right": {
-     "label": "OXI",
-     "value": "€0"
-    }
+    "title": "STAMP READY?"
    },
    "pose": "explain",
    "emotion": "euro",
    "move": "hop",
    "toon": {
-    "set": "porta",
-    "mode": "segell",
-    "a": "KATER €5",
-    "b": "OXI €0",
-    "at": "@Kater",
-    "at2": "@€0",
-    "c": 0
+    "set": "mans",
+    "a": [
+     "KATER",
+     "€5"
+    ],
+    "b": [
+     "OXI",
+     "€0"
+    ],
+    "at": "@€5",
+    "at2": "@€0"
    },
    "bear_x": 112,
    "bear_size": 180

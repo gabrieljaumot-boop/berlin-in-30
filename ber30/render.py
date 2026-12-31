@@ -532,7 +532,7 @@ class Renderer:
     def _frame(self, t, i=None):
         if i is None: i = max(k for k, s in enumerate(self.starts) if s <= t)
         s, e = self.starts[i], self.ends[i]; lt = t - s
-        cartoon.talk(sc, self.mascot.mouth(t))      # Bärli inside a drawing speaks with the voice too
+        cartoon.talk(self.story["scenes"][i], self.mascot.mouth(t))      # Bärli inside a drawing speaks with the voice too
         bgi = self.bg.at(i, lt, e - s)
         if (self.story["scenes"][i].get("photo_path") or self.story["scenes"][i].get("video_path")) and not map_spec(self.story["scenes"][i]): bgi = brand.grain(bgi, round(t * FPS))
         img = bgi.convert("RGBA")

@@ -110,20 +110,15 @@
    "visual": {
     "type": "headline",
     "kicker": "LOCALS GO LATER",
-    "title": "AFTER BREAKFAST"
+    "title": "BRUNCH FIRST"
    },
    "pose": "point_up",
    "emotion": "smug",
    "move": "peek",
    "toon": {
-    "set": "club_ext",
-    "dia": "@Sunday",
-    "from_": 0,
-    "to": 10,
-    "at": "@breakfast",
-    "open": 1,
-    "queue": 6,
-    "cafe": true
+    "set": "esmorzar",
+    "dia": "3 JANUARY",
+    "at": "@after"
    },
    "bear_x": 112,
    "bear_size": 180
@@ -170,18 +165,16 @@
    "say": "One rule never changes: your phone camera gets a sticker.",
    "show": "One rule never changes: your phone camera gets a sticker.",
    "visual": {
-    "type": "icon_text",
-    "title": "NO PHOTOS",
-    "pill": "STICKER ON YOUR PHONE"
+    "type": "headline",
+    "kicker": "ONE RULE NEVER CHANGES",
+    "title": "STICKER TIME"
    },
    "pose": "worried",
    "emotion": "think",
    "move": "slide",
    "toon": {
-    "set": "porta",
-    "mode": "adhesiu",
-    "at": "@sticker",
-    "lloc": "formigo"
+    "set": "objectiu",
+    "at": "@sticker"
    },
    "bear_x": 112,
    "bear_size": 180
