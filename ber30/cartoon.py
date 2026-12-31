@@ -65,8 +65,8 @@ def _photo(path, w, h, focus, box):
 
 SETS = {"club": club}
 def _mods():
-    from . import berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons, maptoons, noutoons
-    return berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons, maptoons, noutoons
+    from . import berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons, maptoons, noutoons, partytoons
+    return berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons, maptoons, noutoons, partytoons
 def _load():
     for m in _mods():
         for k, f in m.SETS.items(): SETS.setdefault(k, f)
@@ -105,7 +105,7 @@ def shows_photo(v, lt):
 _surf = {}
 # depth per set: wet = the floor mirrors what stands above this y (a = strength), night = coloured lights near the lens, heads = dark crowd in front of the camera
 DEPTH = {"marxa": dict(wet=1440, a=.3, night=True), "club_ext": dict(wet=1420, night=True), "porta": dict(wet=1440, night=True), "marato": dict(wet=1440, a=.4, night=True, heads=1730), "punks": dict(night=True), "sbahn_nit": dict(wet=1440, night=True), "tor": dict(wet=1452, a=.22, night=True),
-         "alex": dict(wet=1440, night=True), "turo": dict(night=True), "pisos": dict(night=True), "premsa": dict(night=True), "casino": dict(night=True), "roda": dict(night=True), "aeroport": dict(night=True), "patinet": dict(bokeh=0), "dni": dict(bokeh=0), "altar": dict(bokeh=0), "peixera": dict(bokeh=0), "got": dict(night=True), "piscina": dict(bokeh=0), "calendari": dict(bokeh=0)}
+         "alex": dict(wet=1440, night=True), "turo": dict(night=True), "pisos": dict(night=True), "premsa": dict(night=True), "casino": dict(night=True), "roda": dict(night=True), "aeroport": dict(night=True), "patinet": dict(bokeh=0), "dni": dict(bokeh=0), "altar": dict(bokeh=0), "peixera": dict(bokeh=0), "got": dict(night=True), "cabina": dict(bokeh=0), "boira": dict(bokeh=0), "cua": dict(bokeh=0), "lavabo": dict(wet=1452, a=.16, bokeh=0), "guarda": dict(bokeh=0), "matinada": dict(bokeh=0), "piscina": dict(bokeh=0), "calendari": dict(bokeh=0)}
 def frame(v, lt, dur, first=False, t=None):
     """One full-screen frame (PIL RGB). v["shade"] 0..1: darkens the area behind the text."""
     check(v); toonkit.SHIFT[0] = v.get("_shift", 0)
