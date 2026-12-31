@@ -106,7 +106,7 @@ def has_bear(sc, lt):
     """Is Bärli an actor inside this drawing right now? Then he isn't pasted on top. Story scene "bear": true / false overrides."""
     v = spec(sc)
     if not v or shows_photo(v, lt): return False
-    return not sc["bear"] if "bear" in sc else v.get("set") in _mods()[-1].SETS and v.get("set") not in ("detalls", "mescla")
+    return not sc["bear"] if "bear" in sc else v.get("set") in _mods()[-1].SETS and v.get("set") not in ("detalls",)
 def talk(sc, m):
     if spec(sc): _mods()[-1].TALK[0] = m
 _surf = {}
