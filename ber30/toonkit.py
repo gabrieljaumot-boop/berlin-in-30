@@ -154,12 +154,52 @@ def _hand(p, x, y, b, sd, sk):
     o = ol(sk); ux, uy = sd * math.cos(b), -math.sin(b); tx, ty = x + ux * 4 + uy * 12 * sd, y + uy * 4 - ux * 12 * sd
     p.limb([(x + ux * 2, y + uy * 2), (tx + ux * 6, ty + uy * 6)], sk, 10, o, 3.5); p.ell(x + ux * 8, y + uy * 8, 17, 16, sk, o, 4)
     for k in (-1, 1): p.line([(x + ux * 14 - uy * 5 * k, y + uy * 14 + ux * 5 * k), (x + ux * 22 - uy * 6 * k, y + uy * 22 + ux * 6 * k)], o, 2.6, .7)
-def person(p, x, y, s=1.0, seed=0, t=0.0, walk=0.0, arms=(-60, -60), face="smile", eyes_="open", look=(0, 0), flip=False, sit=False, hold=None, legs=True, talk=0.0, brow=0.0, **over):
+def person(p, x, y, s=1.0, seed=0, t=0.0, **k):
+    """See _person. Adds the light of the scene (LIGHT) to the whole figure, so nobody looks pasted on the background."""
+    lit = k.pop("light", LIGHT[0])
+    if not lit: return _person(p, x, y, s, seed, t, **k)
+    amb, key, side, aa, ka = lit; R_ = skia.Rect.MakeLTRB(x - 260 * s, y - 560 * s, x + 260 * s, y + 60 * s); p.c.saveLayer(R_, None); _person(p, x, y, s, seed, t, **k)
+    def wash(sh, a): q = skia.Paint(BlendMode=skia.BlendMode.kSrcATop); q.setShader(sh); q.setAlphaf(a); p.c.drawRect(R_, q)
+    wash(grad(y - 460 * s, y, (*amb, 70), (*amb, 255)), aa); x0, x1 = (x - 110 * s, x + 40 * s) if side < 0 else (x + 110 * s, x - 40 * s); wash(skia.GradientShader.MakeLinear([(x0, y - 420 * s), (x1, y - 240 * s)], [rgba(key, 1), rgba(key, 0)]), ka); p.c.restore()
+LIGHT = [None]          # light of the scene: (ambient colour, key colour, side -1 left / 1 right, ambient strength, key strength); set with `with lighting(...)`
+class lighting:
+    def __init__(s, amb, key, side=-1, aa=.32, ka=.5): s.v = (amb, key, side, aa, ka)
+    def __enter__(s): s.old = LIGHT[0]; LIGHT[0] = s.v
+    def __exit__(s, *e): LIGHT[0] = s.old
+def _pose(dance, t, seed):
+    """Body language: (lean, hip x, crouch, head tilt, left foot lift, right foot lift). dance 0 = standing at ease, 1 = full on. Everyone has their own move."""
+    w = t * 6.6; h = seed * 2.399; m = int(seed) % 5; d = dance; b = abs(math.sin(w))
+    rest = (1.3 * math.sin(t * 1.1 + h), 4 * math.sin(h), 0, 3.2 * math.sin(t * .9 + h * 1.7), 0, 0)
+    mv = [(9 * math.sin(w), 16 * math.sin(w), 14 * b, -12 * math.sin(w), 0, 0),                                        # side to side
+          (4 * math.sin(w / 2), 8 * math.sin(w / 2), 26 * b, 9 * math.sin(w), 0, 0),                                    # deep bounce
+          (-7 + 5 * math.sin(w), 10, 10 * b, 14 + 5 * math.sin(w), max(0, math.sin(w)) * 46, 0),                        # stomp left
+          (7 + 5 * math.sin(w), -10, 10 * b, -14 + 5 * math.sin(w), 0, max(0, -math.sin(w)) * 46),                      # stomp right
+          (13 * math.sin(w / 2), -14 * math.sin(w / 2), 8 + 8 * b, -8 * math.sin(w / 2 + .6), max(0, math.sin(w / 2)) * 30, max(0, -math.sin(w / 2)) * 30)][m]     # swing
+    return tuple(a * (1 - d) + c * d for a, c in zip(rest, mv))
+def raver(seed):
+    """Clothes, hair and make-up for a night out: pass as person(..., **raver(k)). 12 different people."""
+    P = [dict(style="mohawk", hair=(255, 90, 170), cut="vest", top=(44, 40, 54), legs_col=(46, 42, 58), shoe="boot", shades=True, beard=False, glasses=False),
+         dict(style="buns", hair=(120, 220, 210), cut="mesh", top=(34, 30, 44), legs_col=(92, 70, 150), wide=True, shoe="platform", glitter=(130, 240, 255), beard=False),
+         dict(style="bald", cut="harness", top=(38, 34, 46), legs_col=(34, 32, 42), shoe="boot", beard=True, hair=(60, 44, 44), glasses=False),
+         dict(style="bob", hair=(34, 30, 44), cut="sequin", top=(196, 200, 222), legs_col=(30, 28, 40), shoe="boot", glitter=(255, 214, 120), beard=False),
+         dict(style="afro", hair=(58, 40, 40), cut="puffer", top=(240, 120, 60), legs_col=(52, 60, 96), wide=True, beard=False),
+         dict(style="short", hair=(236, 236, 226), cut="tank", top=(236, 236, 230), legs_col=(120, 128, 92), wide=True, shoe="boot", shades=True, beard=False, glasses=False),
+         dict(style="braids", hair=(52, 36, 40), cut="mesh", top=(210, 60, 120), legs_col=(38, 34, 48), shoe="platform", glitter=(255, 120, 200), beard=False),
+         dict(style="bucket", hair=(150, 96, 56), cut="puffer", top=(80, 170, 160), legs_col=(60, 56, 74), beard=False),
+         dict(style="long", hair=(70, 60, 200), cut="harness", top=(60, 50, 84), legs_col=(30, 28, 42), shoe="platform", beard=False, glasses=False),
+         dict(style="curly", hair=(214, 110, 60), cut="sequin", top=(230, 150, 70), legs_col=(70, 50, 70), wide=True, glitter=(255, 230, 150), beard=False),
+         dict(style="undercut", hair=(110, 230, 130), cut="tank", top=(40, 36, 50), legs_col=(150, 50, 60), shoe="boot", beard=False),
+         dict(style="bun", hair=(80, 54, 50), cut="vest", top=(180, 70, 70), legs_col=(44, 42, 60), wide=True, shades=True, beard=True, glasses=False)]
+    return dict(P[int(seed) % 12], extra=2 if int(seed) % 4 == 1 else 9)
+def _person(p, x, y, s=1.0, seed=0, t=0.0, walk=0.0, arms=(-60, -60), face="smile", eyes_="open", look=(0, 0), flip=False, sit=False, hold=None, legs=True, talk=0.0, brow=0.0, dance=0.0, **over):
     """A cartoon neighbour. arms: angle of (left, right) arm, -90 = hanging, 0 = straight out, 90 = up. walk: 0..1 stride. hold: function(p, x, y) drawn in the right hand. brow: >0 cross, <0 worried.
     Appearance comes from `seed`; override with skin, hair, top, legs_col, style, beard, glasses, cut (hoodie, stripes, jacket, tee, shirt, knit)."""
     L = dict(look_of(seed + SHIFT[0])); L.update({k: v for k, v in over.items() if v is not None}); sk, hr, tp, cut = L["skin"], L["hair"], L["top"], L["cut"]; lg = L.get("legs_col", L["legs"]); so, to, lo = ol(sk), ol(tp), ol(lg)
-    st = math.sin(t * 9 + seed); bob = abs(st) * 10 * walk + 2.5 * math.sin(t * 2.6 + seed * 1.7); short = cut == "tee"
+    st = math.sin(t * 9 + seed); bob = abs(st) * 10 * walk + 2.5 * math.sin(t * 2.6 + seed * 1.7); short = cut in ("tee", "mesh", "harness", "tank", "sequin", "vest"); ln, hipx, cr, tilt, fl_, fr_ = _pose(0 if sit or walk else dance, t, seed); leg_w = 44 if L.get("wide") else 33; boot = L["shoe"] if isinstance(L["shoe"], str) else None
     def shoe(cx, cy):
+        if boot:
+            bc = (40, 36, 48) if boot == "boot" else (70, 62, 84); hgt = 0 if boot == "boot" else 12; cy -= hgt; p.path(soft([(cx - 21, cy - 54), (cx + 19, cy - 54), (cx + 21, cy - 24), (cx + 38, cy - 14), (cx + 40, cy), (cx - 23, cy)], 9), bc, ol(bc), 4.5); p.line([(cx - 14, cy - 48), (cx - 14, cy - 8)], light(bc, .3), 4, .7)
+            [p.line([(cx - 2, cy - 48 + 9 * k), (cx + 14, cy - 46 + 9 * k)], light(bc, .55), 3) for k in range(4)]; p.rr(cx - 26, cy - 5, cx + 43, cy + 3 + hgt, 4, dark(bc, .35) if boot == "boot" else (236, 232, 240), INK, 3.5); [p.line([(cx - 16 + 13 * k, cy - 1), (cx - 16 + 13 * k, cy + 2 + hgt)], INK, 2, .5) for k in range(5)]; return
         if L.get("bare"):
             sk = L["skin"]; p.path(spline([(cx - 20, cy), (cx - 21, cy - 24), (cx - 2, cy - 27), (cx + 16, cy - 15), (cx + 36, cy - 10), (cx + 38, cy)], True), sk, ol(sk), 4.5); [p.line([(cx + 22 + 6 * z, cy - 10), (cx + 23 + 6 * z, cy - 3)], ol(sk), 2) for z in range(2)]; return
         p.path(spline([(cx - 22, cy - 2), (cx - 22, cy - 24), (cx - 2, cy - 28), (cx + 16, cy - 16), (cx + 33, cy - 9), (cx + 34, cy - 3)], True), L["shoe"], ol(L["shoe"]), 4.5); p.rr(cx - 24, cy - 6, cx + 37, cy + 2, 4, WHITE, INK, 3.5)
@@ -168,27 +208,46 @@ def person(p, x, y, s=1.0, seed=0, t=0.0, walk=0.0, arms=(-60, -60), face="smile
         if legs:
             for sd in (-1, 1):
                 if sit: K = [(sd * 24, -120), (sd * 30 + 6, -84), (sd * 30 + 6, -20)]; f, lift = 6, 0
-                else: f = sd * st * 46 * walk; lift = max(0, sd * math.cos(t * 9 + seed)) * 22 * walk; K = [(sd * 24, -128 - bob), (sd * 26 + f * .4, -66), (sd * 26 + f, -24 - lift)]
-                p.limb(K, lg if sd > 0 else dark(lg, .16), 33, lo, 4.5); p.limb([(a - 8, b) for a, b in K], light(lg, .16), 5, None)
+                else: f = sd * st * 46 * walk; lift = max(0, sd * math.cos(t * 9 + seed)) * 22 * walk; up_ = fl_ if sd < 0 else fr_; lift += up_; K = [(sd * 24 + hipx, -128 - bob + cr), (sd * (28 + cr * .5 + up_ * .35) + f * .4 + hipx * .5, -66 - up_ * .8 + cr * .3), (sd * (27 + 7 * dance) + f, -24 - lift)]
+                p.limb(K, lg if sd > 0 else dark(lg, .16), leg_w, lo, 4.5); p.curve([(K[0][0] + sd * 9, K[0][1] + 14), (K[1][0] + sd * 8, K[1][1]), (K[2][0] + sd * 10, K[2][1] - 4)], None, dark(lg, .4), 5, .5); [p.curve([(K[1][0] - 13, K[1][1] + q), (K[1][0], K[1][1] + q + 5), (K[1][0] + 12, K[1][1] + q - 2)], None, dark(lg, .45), 3, .6) for q in (-4, 7)]; p.limb([(a - 8, b) for a, b in K], light(lg, .16), 5, None)
                 p.line([(K[2][0] - 17, K[2][1] - 6), (K[2][0] + 17, K[2][1] - 6)], light(lg, .3), 5); shoe(K[2][0], (0 if sit else -lift))
         yb = -bob; sway = 3 * math.sin(t * 1.9 + seed); hx, hy = sway, -318 + yb
+        p.c.save(); p.c.translate(hipx, cr - 116); p.c.rotate(ln); p.c.translate(0, 116)
+        def tilted(on): (p.c.save(), p.c.translate(0, -262), p.c.rotate(tilt), p.c.translate(0, 262)) if on else p.c.restore()
         def arm(sd, ang):
-            a = math.radians(ang + 5 * math.sin(t * 3 + seed + sd)); x0, y0 = sd * 45, -230 + yb; x1, y1 = x0 + sd * 46 * math.cos(a), y0 - 46 * math.sin(a); b = a + math.radians(22)
-            x2, y2 = x1 + sd * 44 * math.cos(b), y1 - 44 * math.sin(b); c = tp if sd > 0 else dark(tp, .12)
-            if short: p.limb([(x0, y0), (x1, y1), (x2, y2)], sk, 21, so, 4); p.limb([(x0, y0), ((x0 + x1) / 2, (y0 + y1) / 2), ((x0 + 2 * x1) / 3, (y0 + 2 * y1) / 3)], c, 32, to, 4.5)
+            a = math.radians(ang + 5 * math.sin(t * 3 + seed + sd)); x0, y0 = sd * 45, -230 + yb; z_ = clamp((ang - 25) / 30); L_ = 46 + 13 * z_; x1, y1 = x0 + sd * L_ * math.cos(a), y0 - L_ * math.sin(a); b = a + math.radians(22 - 14 * z_)
+            x2, y2 = x1 + sd * (L_ - 2) * math.cos(b), y1 - (L_ - 2) * math.sin(b); c = tp if sd > 0 else dark(tp, .12)
+            if short:
+                p.limb([(x0, y0), (x1, y1), (x2, y2)], sk, 22, so, 4); p.limb([(x0, y0 - 5), (x1, y1 - 5), (x2, y2 - 4)], light(sk, .35), 4, None)
+                if cut in ("tee", "harness"): p.limb([(x0, y0), ((x0 + x1) / 2, (y0 + y1) / 2), ((x0 + 2 * x1) / 3, (y0 + 2 * y1) / 3)], c, 32, to, 4.5)
+                elif cut == "mesh":
+                    for k in range(7): u = k / 6; q0, q1 = (x0 + (x1 - x0) * min(1, 2 * u), y0 + (y1 - y0) * min(1, 2 * u)), 0; q0 = (q0[0] + (x2 - x1) * max(0, 2 * u - 1), q0[1] + (y2 - y1) * max(0, 2 * u - 1)); p.line([(q0[0] - 9, q0[1] - 8), (q0[0] + 9, q0[1] + 8)], tp, 2.6, .85); p.line([(q0[0] + 9, q0[1] - 8), (q0[0] - 9, q0[1] + 8)], tp, 2.6, .85)
+                else: p.ell(x0 - sd * 3, y0 - 2, 14, 15, sk, None)
+                if L.get("glitter") or cut in ("vest", "harness"): q = (x1 * .25 + x2 * .75, y1 * .25 + y2 * .75); nx, ny = math.sin(b) * sd, math.cos(b); [p.line([(q[0] - nx * 12 + k * 5 * sd * math.cos(b), q[1] - ny * 12 - k * 5 * math.sin(b)), (q[0] + nx * 12 + k * 5 * sd * math.cos(b), q[1] + ny * 12 - k * 5 * math.sin(b))], c_, 5) for k, c_ in enumerate(((255, 206, 60), (255, 90, 160), (90, 220, 230)))]
             else:
                 p.limb([(x0, y0), (x1, y1), (x2, y2)], c, 28, to, 4.5); p.limb([(x0, y0 - 6), (x1, y1 - 6), (x2, y2 - 5)], light(c, .2), 4, None)
                 nx, ny = math.sin(b) * sd, math.cos(b); p.line([(x2 - nx * 12, y2 - ny * 12), (x2 + nx * 12, y2 + ny * 12)], light(c, .35) if cut != "jacket" else dark(c, .35), 9)
             _hand(p, x2 + sd * 5 * math.cos(b), y2 - 5 * math.sin(b), b, sd, sk); return x2, y2
         if arms[0] < 40: arm(-1, arms[0])
-        ho = ol(hr)
+        ho = ol(hr); tilted(True)
+        if L["style"] == "braids":
+            for sd in (-1, 1): [(p.ell(hx + sd * (58 + 3 * k + 5 * math.sin(t * 5 + k * .5) * dance), hy + 4 + 21 * k, 13 - k * .6, 14, hr, ho, 4), p.curve([(hx + sd * (58 + 3 * k) - 8, hy + 2 + 21 * k), (hx + sd * (58 + 3 * k) + 2, hy + 8 + 21 * k)], None, light(hr, .3), 3, .8)) for k in range(7)]; p.ell(hx + sd * 78, hy + 146, 9, None, (255, 206, 60), ol((230, 170, 40)), 3)
+        if L["style"] == "afro": [p.ell(hx + 74 * math.cos(q * .5236), hy - 26 + 70 * math.sin(q * .5236), 34, None, hr, ho, 5) for q in range(12)]; p.ell(hx, hy - 26, 84, 80, hr, None)
+        if L["style"] == "bob": d = spline([(hx - 62, hy - 14), (hx - 74, hy + 30), (hx - 70, hy + 62), (hx, hy + 58), (hx + 70, hy + 62), (hx + 74, hy + 30), (hx + 62, hy - 14)], True); p.path(d, dark(hr, .1), ho, 5)
         if L["style"] == "long":
             d = spline([(hx - 62, hy - 14), (hx - 76, hy + 56), (hx - 62, hy + 104), (hx - 20, hy + 96), (hx + 20, hy + 96), (hx + 62, hy + 104), (hx + 76, hy + 56), (hx + 62, hy - 14)], True); p.path(d, dark(hr, .15), ho, 5)
         if L["style"] == "pony":
             p.curve([(hx + 40, hy - 52), (hx + 92, hy - 60 + 8 * st * walk), (hx + 112, hy + 6), (hx + 96, hy + 48 + 6 * math.sin(t * 3)), (hx + 74, hy + 10), (hx + 58, hy - 20)], hr, ho, 5, close=True); p.curve([(hx + 66, hy - 44), (hx + 92, hy - 22), (hx + 94, hy + 20)], None, light(hr, .3), 4, .8); p.ell(hx + 52, hy - 44, 9, 14, RED, ol(RED), 3.5)
-        p.limb([(0, -262 + yb), (hx * .5, -240 + yb)], dark(sk, .14), 32, so, 4)                                    # neck
+        tilted(False); p.limb([(0, -262 + yb), (hx * .5, -240 + yb)], dark(sk, .14), 32, so, 4)                                    # neck
         B = spline([(-48, -246 + yb), (-20, -256 + yb), (20, -256 + yb), (48, -246 + yb), (56, -180 + yb), (52, -112 + yb), (0, -104 + yb), (-52, -112 + yb), (-56, -180 + yb)], True); p.path(B, tp, None)
         with inside(p, B):
+            if cut in ("mesh", "vest"): p.rr(-70, -270 + yb, 70, -90 + yb, 0, sk, None); p.curve([(-26, -196 + yb), (0, -190 + yb), (26, -196 + yb)], None, dark(sk, .25), 4, .6); p.ell(0, -130 + yb, 4, 6, dark(sk, .4), None)
+            if cut == "mesh": [(p.line([(-80 + 15 * k, -260 + yb), (20 + 15 * k, -100 + yb)], tp, 2.8, .85), p.line([(80 - 15 * k, -260 + yb), (-20 - 15 * k, -100 + yb)], tp, 2.8, .85)) for k in range(-6, 12)]; p.path(spline([(-60, -226 + yb), (0, -214 + yb), (60, -226 + yb), (58, -172 + yb), (0, -164 + yb), (-58, -172 + yb)], True), tp, to, 4)
+            if cut == "vest": [(p.path(soft([(sd * 16, -262 + yb), (sd * 70, -262 + yb), (sd * 70, -92 + yb), (sd * 22, -98 + yb)], 6), tp, to, 5), [p.ell(sd * (34 + 11 * (k % 2)), -232 + 15 * k + yb, 3.4, None, (230, 226, 236), None) for k in range(8)]) for sd in (-1, 1)]
+            if cut == "sequin": [p.ell(-58 + 11 * i + (5 if j % 2 else 0), -248 + 10.5 * j + yb, 5.4, None, mix(dark(tp, .45), WHITE, .5 + .5 * math.sin(t * 8 + i * 1.9 + j * 2.7)), None) for j in range(15) for i in range(12)]
+            if cut == "puffer": [(p.rr(-66, -254 + 27 * k + yb, 66, -229 + 27 * k + yb, 12, light(tp, .08), None), p.line([(-50, -246 + 27 * k + yb), (30, -246 + 27 * k + yb)], light(tp, .55), 5, .7), p.line([(-66, -229 + 27 * k + yb), (66, -229 + 27 * k + yb)], dark(tp, .4), 4.5)) for k in range(6)]; p.line([(0, -256 + yb), (0, -100 + yb)], dark(tp, .5), 5)
+            if cut == "harness": q = (24, 20, 30) if sum(tp) > 170 else (196, 60, 80); [(p.line([(sd * 46, -250 + yb), (0, -186 + yb)], q, 11), p.line([(sd * 60, -150 + yb), (0, -186 + yb)], q, 11)) for sd in (-1, 1)]; p.line([(-60, -124 + yb), (60, -124 + yb)], q, 11); p.ell(0, -186 + yb, 12, None, None, (226, 226, 236), 6); [p.ell(a, b + yb, 3, None, (226, 226, 236), None) for a, b in ((-32, -230), (32, -230), (-34, -166), (34, -166), (-30, -124), (0, -124), (30, -124))]
+            if cut == "tank": [p.ell(sd * 58, -238 + yb, 26, 40, sk, to, 4) for sd in (-1, 1)]; p.ell(0, -258 + yb, 26, 26, sk, to, 4)
             if cut == "stripes":
                 for k in range(6): p.line([(-64, -232 + yb + 24 * k), (0, -227 + yb + 24 * k), (64, -232 + yb + 24 * k)], light(tp, .72) if sum(tp) < 640 else (60, 80, 140), 10)
             if cut == "knit":
@@ -210,6 +269,7 @@ def person(p, x, y, s=1.0, seed=0, t=0.0, walk=0.0, arms=(-60, -60), face="smile
         elif cut == "shirt":
             p.line([(0, -240 + yb), (0, -108 + yb)], to, 3.5); [p.ell(0, -222 + yb + 28 * k, 3.6, None, WHITE, to, 2) for k in range(4)]
             for sd in (-1, 1): p.poly([(0, -244 + yb), (sd * 26, -260 + yb), (sd * 30, -232 + yb)], light(tp, .4), to, 4)
+        elif cut == "puffer": p.rr(-40, -274 + yb, 40, -246 + yb, 13, light(tp, .1), to, 4.5)
         elif cut in ("tee", "stripes", "knit"): p.curve([(-24, -254 + yb), (0, -238 + yb), (24, -254 + yb)], None, light(tp, .35), 7); 
         if cut == "tee": p.star(0, -186 + yb, 20, light(tp, .75))
         # what they carry: chosen by the look number, so a person always has the same things
@@ -225,6 +285,7 @@ def person(p, x, y, s=1.0, seed=0, t=0.0, walk=0.0, arms=(-60, -60), face="smile
         elif ex_ == 4 and cut in ("jacket", "shirt", "hoodie"):                    # button badges
             for k, q in enumerate(((255, 206, 60), (90, 200, 220), (255, 100, 150))): p.ell(-38 + 13 * (k % 2), -206 + 15 * k + yb, 7, None, q, INK, 2.5)
         # head
+        tilted(True)
         for sd in (-1, 1): p.ell(hx + sd * 59, hy + 8, 11, 14, sk, so, 4); p.ell(hx + sd * 60, hy + 9, 5, 7, dark(sk, .2), None)
         F = spline([(hx - 58, hy - 8), (hx - 46, hy - 50), (hx, hy - 66), (hx + 46, hy - 50), (hx + 58, hy - 8), (hx + 48, hy + 38), (hx, hy + 62), (hx - 48, hy + 38)], True); p.path(F, sk, None)
         with inside(p, F):
@@ -236,18 +297,32 @@ def person(p, x, y, s=1.0, seed=0, t=0.0, walk=0.0, arms=(-60, -60), face="smile
         bl = 1.0 if (t * .37 + seed * .31) % 1 < .04 else 0.0; ex = hx + look[0] * 6
         eyes(p, ex, hy, 22, 12, look, bl, eyes_, L["iris"]); brows(p, ex, hy - (27 if eyes_ == "shock" else 21), 22, 12, brow, dark(hr, .2)); p.curve([(ex - 2 + look[0] * 3, hy + 10), (ex + 5 + look[0] * 3, hy + 18), (ex - 3 + look[0] * 3, hy + 21)], None, dark(sk, .38), 4)
         _hair(p, hx, hy, hr, L["style"], tp)
-        if L["glasses"]:
+        if L.get("glitter"): g_ = L["glitter"]; [p.star(hx + sd * (34 + 7 * (k % 2)), hy + 14 + 8 * k, (7 - k) * (.75 + .35 * math.sin(t * 9 + k * 2 + sd)), g_, 4) for sd in (-1, 1) for k in range(3)]; [p.curve([(ex + sd * 12, hy - 15), (ex + sd * 24, hy - 21), (ex + sd * 38, hy - 13)], None, g_, 5, .75) for sd in (-1, 1)] if eyes_ != "shock" else None
+        if L.get("shades"): p.path(soft([(ex - 52, hy - 16), (ex, hy - 11), (ex + 52, hy - 16), (ex + 46, hy + 13), (ex + 12, hy + 14), (ex, hy + 2), (ex - 12, hy + 14), (ex - 46, hy + 13)], 8), grad(hy - 16, hy + 14, (30, 26, 50), (150, 70, 170)), INK, 5); [p.line([(ex + sd * 28 - 9, hy + 6), (ex + sd * 28 + 5, hy - 9)], WHITE, 5, .75) for sd in (-1, 1)]
+        elif L["glasses"]:
             for sd in (-1, 1): p.ell(ex + sd * 23, hy + 1, 20, 19, (190, 226, 255), None, a=.25); p.ell(ex + sd * 23, hy + 1, 20, 19, None, (60, 40, 60), 5); p.line([(ex + sd * 23 - 9, hy - 6), (ex + sd * 23 - 3, hy - 11)], WHITE, 4, .8)
             p.curve([(ex - 5, hy - 1), (ex, hy - 4), (ex + 5, hy - 1)], None, (60, 40, 60), 5)
         p.ell(ex + 1, hy + 12, 5, 4, WHITE, None, a=.45)                              # light on the nose
         if L["style"] in ("bun", "long", "pony", "curly") and int(seed) % 2: [(p.ell(hx + sd * 60, hy + 27, 7, None, None, (180, 130, 40), 5), p.ell(hx + sd * 60, hy + 27, 7, None, None, (255, 220, 120), 2.6)) for sd in (-1, 1)]
         mouth(p, ex, hy + 34, 14, face, talk)
+        tilted(False)
         if arms[0] >= 40: arm(-1, arms[0])
         x2, y2 = arm(1, arms[1])
         if hold: hold(p, x2 + 10, y2)
+        p.c.restore()
 def _hair(p, x, y, c, style, top):
     o = ol(c)
     if style == "bald": p.curve([(x - 30, y - 46), (x - 12, y - 53)], None, WHITE, 6, .6); return
+    if style == "mohawk": [p.path(spline([(x + a - 15, y - 58 + abs(a) * .25), (x + a * 1.7 - 5, y - 132 + abs(a) * .8), (x + a * 1.8 + 4, y - 128 + abs(a) * .8), (x + a + 15, y - 58 + abs(a) * .25)], True), mix(c, WHITE, .2 * (k % 2)), o, 4.5) for k, a in enumerate((-36, 36, -18, 18, 0))]; [p.ell(x + sd * 52, y - 34, 9, 15, dark(c, .5), None, a=.3, blur=3) for sd in (-1, 1)]; return
+    if style == "undercut":
+        d = spline([(x - 52, y - 34), (x - 58, y - 62), (x - 20, y - 88), (x + 44, y - 80), (x + 78, y - 38), (x + 70, y + 8), (x + 48, y - 22), (x + 6, y - 40)], True); [p.ell(x - 52 + 3 * k, y - 22 + 5 * k, 5, 9, dark(c, .55), None, a=.35, blur=2) for k in range(3)]; p.path(d, c, o, 5); [p.curve([(x - 40 + 10 * k, y - 62), (x + 6 + 12 * k, y - 74 + 5 * k), (x + 50 + 5 * k, y - 32 + 6 * k)], None, light(c, .35), 4, .7) for k in range(3)]; return
+    if style == "bucket":
+        q = top; qo = ol(q); [p.curve([(x + sd * 56, y - 20), (x + sd * 63, y + 8), (x + sd * 50, y + 2)], c, o, 4, close=True) for sd in (-1, 1)]; p.path(soft([(x - 48, y - 28), (x - 40, y - 82), (x + 40, y - 82), (x + 48, y - 28)], 16), q, qo, 5); p.path(spline([(x - 48, y - 40), (x, y - 34), (x + 48, y - 40), (x + 84, y - 10), (x, y - 20), (x - 84, y - 10)], True), light(q, .12), qo, 5); [p.curve([(x - 70 + 8 * k, y - 17 - 5 * k), (x, y - 27 - 4 * k), (x + 70 - 8 * k, y - 17 - 5 * k)], None, dark(q, .3), 2.6, .7) for k in range(3)]; p.star(x + 16, y - 60, 12, light(q, .7)); return
+    if style in ("leathercap", "tophat"):
+        q, bnd = ((34, 30, 44), (20, 18, 28)) if style == "leathercap" else ((30, 28, 40), (190, 40, 60)); [p.curve([(x + sd * 58, y - 24), (x + sd * 62, y + 2), (x + sd * 52, y - 4)], c, o, 4, close=True) for sd in (-1, 1)]
+        if style == "leathercap": p.path(spline([(x - 60, y - 36), (x - 80, y - 74), (x, y - 100), (x + 80, y - 74), (x + 60, y - 36)], True), q, INK, 5); p.curve([(x - 56, y - 76), (x, y - 90), (x + 40, y - 84)], None, light(q, .5), 6, .7); p.path(spline([(x - 58, y - 38), (x, y - 44), (x + 58, y - 38), (x + 50, y - 16), (x, y - 10), (x - 50, y - 16)], True), bnd, INK, 5); p.line([(x - 50, y - 40), (x + 50, y - 40)], (214, 218, 230), 5); p.star(x, y - 62, 12, (226, 226, 236))
+        else: p.rr(x - 46, y - 136, x + 46, y - 34, 7, q, INK, 5); p.rr(x - 46, y - 58, x + 46, y - 40, 0, bnd, None); p.line([(x - 34, y - 126), (x - 34, y - 64)], light(q, .5), 6, .6); p.ell(x, y - 34, 78, 13, q, INK, 5)
+        return
     if style in ("cap", "beanie"):
         q = dark(top, .3) if style == "cap" else [(92, 104, 132), (74, 128, 140), (150, 116, 168)][int(sum(top)) % 3]; qo = ol(q)
         for sd in (-1, 1): p.curve([(x + sd * 58, y - 26), (x + sd * 62, y - 2), (x + sd * 52, y - 6)], c, o, 4, close=True)
@@ -266,6 +341,9 @@ def _hair(p, x, y, c, style, top):
         for a, b, r in P: p.ell(a, b, r - 2, None, c, None)
         for a, b, r in P: p.curve([(a - r * .5, b - r * .1), (a - r * .1, b - r * .5), (a + r * .4, b - r * .2)], None, light(c, .32), 4, .75); p.curve([(a - r * .2, b + r * .3), (a + r * .3, b + r * .4)], None, dark(c, .35), 3, .6)
         return
+    if style == "buns": [(p.ell(x + sd * 44, y - 72, 25, None, c, o, 5), p.curve([(x + sd * 44 - 13, y - 78), (x + sd * 44, y - 86), (x + sd * 44 + 13, y - 76)], None, light(c, .5), 4, .8), p.curve([(x + sd * 44 - 12, y - 66), (x + sd * 44 + 2, y - 62), (x + sd * 44 + 12, y - 68)], None, dark(c, .3), 3.5, .7)) for sd in (-1, 1)]
+    if style == "afro": [p.ell(x + 60 * math.cos(math.radians(190 + 20 * k)), y - 26 + 44 * math.sin(math.radians(190 + 20 * k)), 24, None, c, None) for k in range(9)]; [p.curve([(x + a - 7, y + b), (x + a, y + b - 6), (x + a + 7, y + b)], None, light(c, .3), 3.5, .8) for a, b in ((-62, -60), (-30, -84), (8, -92), (44, -78), (70, -48), (-10, -62), (28, -60))]; return
+    if style == "bob": d = spline([(x - 64, y + 34), (x - 66, y - 34), (x - 32, y - 72), (x + 6, y - 78), (x + 42, y - 68), (x + 66, y - 34), (x + 64, y + 34), (x + 50, y + 20), (x + 50, y - 22), (x, y - 27), (x - 50, y - 22), (x - 50, y + 20)], True); p.path(d, c, o, 5); p.curve([(x - 46, y - 48), (x - 8, y - 62), (x + 34, y - 56)], None, light(c, .5), 9, .6, blur=1.5); [p.line([(x - 40 + 13 * k, y - 46), (x - 42 + 14 * k, y - 27)], light(c, .2), 3, .6) for k in range(7)]; return
     if style == "bun": p.ell(x + 4, y - 84, 26, None, c, o, 5); p.curve([(x - 10, y - 92), (x + 4, y - 102), (x + 18, y - 92)], None, light(c, .35), 4, .8); p.curve([(x - 8, y - 76), (x + 6, y - 82), (x + 20, y - 74)], None, dark(c, .3), 3.5, .8); p.curve([(x - 14, y - 64), (x + 4, y - 60), (x + 22, y - 64)], None, RED, 7)
     if style == "short": d = spline([(x - 63, y + 2), (x - 64, y - 40), (x - 34, y - 72), (x + 6, y - 82), (x + 44, y - 68), (x + 64, y - 36), (x + 62, y + 2), (x + 50, y - 22), (x + 30, y - 32), (x + 14, y - 22), (x - 8, y - 36), (x - 30, y - 24), (x - 48, y - 30)], True)
     else: d = spline([(x - 63, y + 6), (x - 62, y - 40), (x - 32, y - 70), (x + 10, y - 74), (x + 48, y - 56), (x + 63, y + 6), (x + 48, y - 20), (x + 14, y - 36), (x - 22, y - 40), (x - 46, y - 16)], True)
