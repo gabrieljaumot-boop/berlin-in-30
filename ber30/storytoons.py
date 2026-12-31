@@ -1,7 +1,7 @@
 """Little films (31 Dec 2026, Gabriel: "milloris molt els dibuixos"). The rule for every set here: a camera that is never straight on, people with real
 proportions (figures.py) lit by the lamps of the scene (llum.py), Bärli INSIDE the picture as an actor, and a joke with a beginning and an end:
 davant = facing the bouncer, seen over his shoulder · vago6 = the U-Bahn at 6 am, ravers and people going to work · spaeti = the corner shop in the rain · doner = the döner counter from very close.
-Scenes with Bärli in the drawing need `"bear": false` on the story scene, so he isn't pasted on top a second time. Invented places and people."""
+Bärli is part of these drawings and speaks with the voice there; render.py doesn't paste him on top (scene `"bear": true` brings the pasted one back). Invented places and people."""
 import functools, math, random
 import numpy as np
 import skia
@@ -21,6 +21,7 @@ def fig(p, x, y, s, L, pose, view, t, amb, ka=.35, rims=(), shade=None, blur=0, 
     q = s; b = (x - 230 * q, y - 520 * q, x + 230 * q, y + (250 if 'sit' in str(pose) else 60) * q); lit(p, lambda z: figure(z, x, y, s, L, pose, view, t=t, **k), b, amb=amb, ka=ka, rims=rims, shade=shade, blur=blur, a=a, fade=fade)
 
 # ------------------------------------------------------------------ Bärli as an actor
+TALK = [0.0]          # how open the mouth is for the voice right now (render.py sets it)
 @functools.lru_cache(64)
 def _bear(size, eyes, arms, look, mouth, brows, wear, hat, prop, t):
     im = mascot.draw_bear(size, mouth=mouth, arms=arms, look=look, brows=brows, eyes=eyes, wear=wear, prop=prop, outline=False, t=t)
@@ -28,7 +29,7 @@ def _bear(size, eyes, arms, look, mouth, brows, wear, hat, prop, t):
     a = np.ascontiguousarray(np.array(im)); return skia.Image.fromarray(a, colorType=skia.kRGBA_8888_ColorType, copy=True)
 def bear(p, x, y, size, eyes="normal", arms=(215, -35), look=(0, 0), mouth=0.0, brows=0.0, wear="party", hat=None, prop=None, t=0.0, rot=0.0, sq=0.0, amb=(90, 60, 130), ka=.25, rims=(), shade=None, sh=.5):
     """Bärli standing on (x, y), in the light of the scene. sq: squash (+) / stretch (-)."""
-    q = lambda z: round(z, 1); im = _bear(int(size), eyes, (round(arms[0] / 3) * 3, round(arms[1] / 3) * 3), (q(look[0]), q(look[1])), q(mouth), q(brows), wear, hat, prop, round(t * 6) / 6 if prop else 0.0)
+    mouth = max(mouth, TALK[0] if eyes != "sleepy" else 0); q = lambda z: round(z, 1); im = _bear(int(size), eyes, (round(arms[0] / 3) * 3, round(arms[1] / 3) * 3), (q(look[0]), q(look[1])), q(mouth), q(brows), wear, hat, prop, round(t * 6) / 6 if prop else 0.0)
     w, h = im.width(), im.height(); foot = h * .5 + .60 * size          # the soles, measured on the sprite
     if sh: p.ell(x, y, size * .42, size * .075, (8, 4, 20), None, a=sh, blur=9)
     p.c.save(); p.c.translate(x, y); p.c.rotate(rot); p.c.scale(1 + .10 * sq, 1 - .12 * sq)
@@ -596,6 +597,369 @@ def pfand(p, lt, dur, v, t, first):
     for a in ts[:n if not ng else max(0, n - 1)]:
         for m in range(9): u = clamp((lt - a - .7) / .9); 0 < u < 1 and _moneda(p, 540 + (m - 4) * 110 * u + 10, 1560 - 520 * math.sin(math.pi * u) * (.7 + .3 * math.sin(m * 3)) + 200 * u, 34, "25", 300 * u * (m - 4) / 4, math.cos(u * 14 + m))
 
-SETS = {"davant": davant, "vago6": vago6, "spaeti": spaeti, "doner": doner, "espiell": espiell, "cartera": cartera, "pfand": pfand}
+# ------------------------------------------------------------------ 8. waiting at the Bürgeramt
+@functools.lru_cache(1)
+def _sala():
+    """A waiting room in one-point perspective from a corner: lino floor, orange plastic chairs, a wall of forms, a tall window (a hole)."""
+    def d(p):
+        r = R(14); p.rr(0, 0, W, 1330, 0, grad(0, 1330, (176, 190, 170), (226, 222, 190)), None); [(p.rr(150 + 520 * k, 0, 470 + 520 * k, 46, 4, (255, 255, 246), (150, 156, 150), 5), p.glow(310 + 520 * k, 40, 560, (255, 255, 230), .5)) for k in range(2)]; p.rr(0, 440, W, 452, 0, (150, 160, 146), None, a=.5); p.rr(0, 1010, W, 1330, 0, (128, 156, 140), None); p.line([(0, 1010), (W, 1010)], (92, 116, 104), 9)
+        p.poly([(0, 1330), (W, 1330), (W, H), (0, H)], grad(1330, H, (150, 128, 108), (92, 76, 76)), None)
+        for j in range(10):
+            y0, y1 = 1330 + 6 * j * j + 14 * j, 1330 + 6 * (j + 1) ** 2 + 14 * (j + 1)
+            for i in range(-10, 11): a0, a1 = 110 + 13 * j, 110 + 13 * (j + 1); (i + j) % 2 and p.poly([(540 + i * a0, y0), (540 + (i + 1) * a0, y0), (540 + (i + 1) * a1, y1), (540 + i * a1, y1)], (186, 166, 140), None)
+        p.rr(0, 1318, W, 1340, 0, (92, 84, 84), INK, 4)
+        for i in range(5):          # shelves full of forms
+            for j in range(4): x, y = 700 + 74 * i, 676 + 84 * j; p.rr(x, y, x + 68, y + 76, 3, (120, 92, 76), INK, 4); h = 14 + 44 * r.random(); p.rr(x + 8, y + 72 - h, x + 60, y + 72, 1, (246, 244, 236), (150, 140, 140), 2.5); [p.line([(x + 10, y + 72 - 7 * q), (x + 58, y + 72 - 7 * q)], (190, 184, 180), 1.6) for q in range(1, int(h / 7))]
+        p.rr(60, 620, 420, 1120, 6, (236, 232, 220), INK, 8); p.rr(86, 646, 394, 1094, 2, (0, 0, 0), None, mode="Clear"); p.line([(240, 640), (240, 1100)], (236, 232, 220), 18); p.line([(80, 800), (400, 800)], (236, 232, 220), 16); p.rr(40, 1116, 440, 1146, 4, (236, 232, 220), INK, 6)
+        with p.at(566, 930, 1, rot=2): p.rr(-96, -70, 96, 74, 3, (250, 248, 240), INK, 4); p.text(0, -36, "BITTE", 40, (200, 50, 50)); p.text(0, 8, "WARTEN", 40, (200, 50, 50)); p.text(0, 48, "please wait", 24, INK, "mont")
+        p.rr(476, 1230, 0, 0, 0, None, None)
+    return layer(W, H, d)
+def espera(p, lt, dur, v, t, first):
+    """Waiting at the Bürgeramt while the year goes by in the window: snow, spring, summer, autumn; the seedling next to Bärli becomes a tree, spiders move in, the beard grows. num: the number on Bärli's ticket (default 734) · de / a: the display counts from .. to .. (default 611, 733: one short) · at: second when the display flips to "PAUSE" (default 78 %) · None keeps it."""
+    u = clamp(lt / max(.1, dur * .74)); se = u * 4; k_ = int(min(3.999, se)); f = se - k_; SK = [((140, 170, 214), (226, 236, 250)), ((120, 190, 236), (214, 240, 220)), ((70, 160, 240), (255, 236, 170)), ((190, 120, 110), (250, 190, 110)), ((140, 170, 214), (226, 236, 250))]; w = smooth(clamp((f - .7) / .3)); a, b = (mix(SK[k_][q], SK[k_ + 1][q], w) for q in (0, 1)); at = v.get("at", dur * .78)
+    p.rr(60, 620, 420, 1120, 0, grad(640, 1100, a, b), None)          # the window
+    with inside(p, skia.Path().addRect(skia.Rect.MakeLTRB(86, 646, 394, 1094))):
+        dy = (se * 6) % 1; sx, sy = 86 + 308 * dy, 900 - 210 * math.sin(math.pi * dy); p.ell(sx, sy, 30, None, (255, 240, 170), None); p.glow(sx, sy, 130, (255, 236, 150), .7)          # days fly by
+        for q in range(4): p.rr(70 + 90 * q, 980 - 40 * ((q * 3) % 4), 156 + 90 * q, 1100, 0, mix((110, 90, 120), b, .3), None)
+        cr = [(236, 244, 255), (250, 190, 210), (90, 170, 90), (232, 130, 50), (236, 244, 255)]; cc = mix(cr[k_], cr[k_ + 1], w); p.limb([(330, 1100), (324, 1000), (336, 920)], (90, 64, 56), 17); r = R(3); [p.ell(330 + 74 * (r.random() - .5) * 1.6, 880 + 90 * (r.random() - .5) * 1.5, 26 + 14 * r.random(), None, mix(cc, WHITE, .25 * r.random()), ol(cc), 3) for _ in range(13)]
+        for q in range(26):
+            z = r.random(); yy = 640 + (r.random() * 460 + t * (90 + 60 * z)) % 460; xx = 86 + (r.random() * 308 + 30 * math.sin(t * 2 + q)) % 308
+            if k_ in (0,) : p.ell(xx, yy, 5 + 3 * z, None, WHITE, None, a=.95)
+            elif k_ in (1, 3): q_ = p.at(xx, yy, 1, rot=200 * t + 40 * q); q_.__enter__(); q % 2 and p.ell(0, 0, 9, 5, cc, None, a=.9); q_.__exit__()
+    p.image(_sala(), 0, 0); p.path(poly([(86, 1330), (394, 1330), (700, 1800), (260, 1800)]), (*b, 255), None, a=.30, blur=16, mode="Screen")
+    # clock with racing hands, display
+    p.c.save(); clock(p, 566, 742, 76, lt * 9); p.c.restore(); n0, n1 = v.get("de", 611), v.get("a", 733); n = int(n0 + (n1 - n0) * smooth(u)); pz = v.get("at", 0) is not None and lt > at
+    p.rr(486, 560, 646, 640, 0, None, None); p.line([(870, 380), (870, 520)], (90, 90, 100), 9); p.rr(690, 512, 1050, 646, 12, (24, 24, 32), (90, 92, 110), 7); tx = v.get("fi", "PAUSE") if pz else str(n); p.text(870, 578, tx, 104, (255, 80, 60), max_w=320, a=1 if not pz or math.sin(t * 11) > -.5 else .25); p.glow(870, 578, 230, (255, 70, 50), .4)
+    # chairs
+    for i in range(4):
+        x = 214 + 226 * i; p.line([(x - 60, 1462), (x - 66, 1560)], (90, 92, 104), 10); p.line([(x + 60, 1462), (x + 66, 1560)], (90, 92, 104), 10); p.path(spline([(x - 84, 1290), (x - 70, 1210), (x, 1196), (x + 70, 1210), (x + 84, 1290), (x + 80, 1430), (x - 80, 1430)], True), grad(1196, 1430, (244, 150, 60), (206, 100, 44)), INK, 6); p.path(spline([(x - 90, 1424), (x, 1410), (x + 90, 1424), (x + 86, 1466), (x, 1476), (x - 86, 1466)], True), (250, 166, 76), INK, 6)
+    p.line([(130, 1494), (950, 1494)], (90, 92, 104), 12); am = (170, 180, 160); key = [((255, 246, 214), -8, -5, .8)]; shd = ((50, 40, 80), 12, 6, .4)
+    # the neighbours: one leaves for good, one is only a skeleton-thin newspaper by the end
+    gone = _k(lt, dur * .30, .7); L = who(33, cut="shirt", top=(92, 140, 170), glasses=True); L["tall"] = 1.0
+    po = dict(sit=True, lean=0, head=22 + 8 * math.sin(t), an=(16, 122), af=(10, 108), ln=(70, 4), lf=(62, -6)) if gone <= 0 else "walk"
+    if gone < 1: fig(p, 880 + 420 * gone, 1440 + (130 if gone > 0 else 0), 1.42, L, po, "side" if gone else "q", t, am, .16, key, shd, face="sad", eyes="open")
+    M = who(26, style="bun", hair=mix((120, 74, 62), (214, 210, 216), u), cut="knit", top=(214, 110, 146), legs=(70, 76, 92), bottom="slim", beard=False, lips=(180, 60, 80), glasses=True); M["tall"] = 1.0
+    def scarf(z, x, y, b): z.path(spline([(x - 14, y - 6), (x + 14, y - 6), (x + 18 + 5 * math.sin(t * 2), y + 40 + 150 * u), (x - 10 + 5 * math.sin(t * 2), y + 44 + 150 * u)], True), (240, 190, 70), INK, 3); [z.line([(x - 11, y + 16 * j), (x + 14, y + 16 * j)], (214, 80, 80), 5) for j in range(1, int(1 + 9.5 * u))]; z.line([(x - 26, y - 22), (x + 16, y + 2)], (200, 200, 214), 5); z.line([(x + 26, y - 22), (x - 14, y + 2)], (200, 200, 214), 5)
+    fig(p, 666, 1440, 1.42, M, dict(sit=True, lean=0, head=14, an=(26, 96 + 8 * math.sin(t * 9)), af=(18, 92 - 8 * math.sin(t * 9)), ln=(66, 4), lf=(58, -6)), "q", t, am, .16, key, shd, face="flat", hold=scarf)          # she knits a scarf that gets longer and longer
+    # the plant that grows up
+    g = smooth(u); px, py = 124, 1610; p.path(soft([(px - 62, py - 92), (px + 62, py - 92), (px + 46, py), (px - 46, py)], 8), (206, 104, 74), INK, 6); hh = 40 + 560 * g; p.limb([(px, py - 90), (px + 10 * math.sin(t), py - 90 - hh * .5), (px + 26 * g, py - 90 - hh)], mix((90, 160, 80), (110, 78, 56), g), 9 + 17 * g, INK, 4); r = R(8)
+    for q in range(26): e = q / 26; m = clamp(g * 1.5 - e * .5); m > .05 and (lambda a_, y_: p.path(spline([(px + 20 * g, y_), (px + math.cos(a_) * 66 * m, y_ - 36 * m), (px + math.cos(a_) * 140 * m, y_ - 10 + 26 * math.sin(a_ * 3)), (px + math.cos(a_) * 66 * m, y_ + 12)], True), mix((80, 160, 84), (130, 196, 100), r.random()), (40, 80, 60), 3.4))(q * 2.4 + .1 * math.sin(t * 2), py - 110 - hh * (.35 + .65 * e))
+    # Bärli
+    tired = u > .45; e = "shock" if pz and lt < at + .8 else "sad" if pz else "sleepy" if .5 < u < .8 else "grumpy" if tired else "happy"; bear(p, 400, 1520, 268, e, (212, 40), (.5, -.6), 0, 0, v.get("roba", "office"), None, None, t, rot=(5 * math.sin(t * 1.2) if tired else 0), amb=am, ka=.10, rims=key, shade=shd, sh=0)
+    if u > .3:          # the beard
+        q = clamp((u - .3) / .6); bx, by = 400 + 6 * math.sin(t * 1.2) * tired, 1310; B = spline([(bx - 58, by - 4), (bx - 20, by + 12), (bx + 20, by + 12), (bx + 58, by - 4), (bx + 50, by + 40 + 60 * q), (bx + 12 + 8 * math.sin(t * 2), by + 50 + 170 * q), (bx - 34, by + 50 + 90 * q)], True); p.path(B, (226, 222, 226), (120, 112, 130), 4, a=clamp(q * 4)); [p.curve([(bx + z, by + 14), (bx + z * .9, by + 40 + 50 * q), (bx + z * .4 + 8 * math.sin(t * 2), by + 50 + 130 * q)], None, (170, 164, 176), 3, .8 * clamp(q * 4)) for z in (-34, -12, 12, 34)]
+    with p.at(566, 1372, 1, rot=8 + 3 * math.sin(t * 2)): p.path(poly([(-50, -62), (50, -62), (50, 50)] + [(50 - 10 * j, 50 + 8 * (j % 2)) for j in range(11)]), (252, 250, 240), INK, 5); p.text(0, -36, "NR.", 24, (120, 116, 130)); p.text(0, 8, str(v.get("num", 734)), 58, INK, max_w=88)
+    if u > .5: cobweb(p, 1050, 660, 210 * clamp((u - .5) * 3), -1, 1, .7); spider(p, 960, 900 + 30 * math.sin(t * 1.4), .8, t, 660) if u > .7 else None
+    if v.get("diu"): board(p, 740, 1650, v["diu"], 1.15, (232, 60, 60), WHITE, ease_back(prog(lt, v.get("diu_at", at + .2), .35)), -4)
+
+# ------------------------------------------------------------------ 9. free museum
+@functools.lru_cache(1)
+def _museu():
+    def d(p):
+        p.rr(0, 0, W, 1420, 0, grad(0, 1420, (40, 74, 72), (30, 96, 88), (22, 72, 70)), None); r = R(3)
+        for i in range(12):
+            for j in range(13): x, y = 46 + i * 92 + 46 * (j % 2), 60 + j * 92; p.path(spline([(x, y - 26), (x + 15, y), (x, y + 26), (x - 15, y)], True), None, (70, 140, 126), 3, .35); p.ell(x, y, 4, None, (90, 160, 140), None, a=.4)
+        p.rr(0, 1200, W, 1420, 0, (92, 56, 48), INK, 6); [p.rr(24 + 180 * i, 1232, 180 + 180 * i, 1390, 4, (112, 70, 58), dark((92, 56, 48), .4), 5) for i in range(6)]; p.rr(0, 1186, W, 1212, 3, (136, 88, 66), INK, 5)
+        p.rr(0, 1420, W, H, 0, grad(1420, H, (150, 96, 66), (84, 50, 48)), INK, 6)
+        for j in range(9):          # parquet
+            y0, y1 = 1420 + 5 * j * j + 14 * j, 1420 + 5 * (j + 1) ** 2 + 14 * (j + 1)
+            for i in range(-9, 10): a0, a1 = 120 + 14 * j, 120 + 14 * (j + 1); s_ = .5 * (j % 2); p.poly([(540 + (i + s_) * a0, y0), (540 + (i + 1 + s_) * a0, y0), (540 + (i + 1 + s_) * a1, y1), (540 + (i + s_) * a1, y1)], mix((166, 106, 70), (128, 78, 58), r.random()), (74, 44, 42), 2.6)
+    return layer(W, H, d)
+def _marc(p, x0, y0, x1, y1):
+    """Gold frame."""
+    g = (222, 172, 72); p.rr(x0 - 6, y0 + 8, x1 + 18, y1 + 26, 6, (4, 10, 16), None, a=.5, blur=14); p.rr(x0 - 34, y0 - 34, x1 + 34, y1 + 34, 8, grad(y0, y1, light(g, .3), g, dark(g, .3)), INK, 6); p.rr(x0 - 16, y0 - 16, x1 + 16, y1 + 16, 4, None, dark(g, .4), 5)
+    for x, y in ((x0 - 24, y0 - 24), (x1 + 24, y0 - 24), (x0 - 24, y1 + 24), (x1 + 24, y1 + 24)): p.ell(x, y, 20, None, light(g, .2), INK, 4); p.ell(x, y, 9, None, dark(g, .2), None)
+    [p.ell(x0 + (x1 - x0) * k / 8, y0 - 25, 6, None, dark(g, .25), None) for k in range(1, 8)]; [p.ell(x0 + (x1 - x0) * k / 8, y1 + 25, 6, None, dark(g, .25), None) for k in range(1, 8)]
+def museu(p, lt, dur, v, t, first):
+    """Old portraits follow Bärli with their eyes; at `at` the ticket price flips to €0 and the paintings party inside their frames while the guard pretends to see nothing. abans / ara: prices (default €14, €0)."""
+    at = v.get("at", dur * .5); q = _k(lt, at, .3); p.image(_museu(), 0, 0); wx = 170 + 640 * smooth(clamp(lt / max(.1, at))) ; am = (90, 130, 120)
+    P3 = [(96, 640, 330, 960, 0), (424, 600, 700, 990, 1), (794, 640, 1000, 960, 2)]
+    for x0, y0, x1, y1, k in P3:
+        _marc(p, x0, y0, x1, y1); c = [(86, 60, 52), (52, 62, 84), (70, 80, 56)][k]; cx, cy = (x0 + x1) / 2, y1; dr = clamp((wx - cx) / 340, -1, 1)
+        with inside(p, skia.Path().addRect(skia.Rect.MakeLTRB(x0, y0, x1, y1))):
+            p.rr(x0, y0, x1, y1, 0, skia.GradientShader.MakeRadial((cx, y0 + 130), 330, [rgba(light(c, .35)), rgba(dark(c, .3))]), None)
+            if q: [p.ell(x0 + (x1 - x0) * R(k * 9 + m).random(), y0 + (y1 - y0) * R(k * 9 + m + 40).random(), 20 + 12 * _beat(t, m), None, NEON[(m + int(t * 3)) % 5], None, a=.4 * q, blur=9) for m in range(9)]
+            L = [who(3, style="wavy", hair=(110, 70, 50), cut="dress", top=(130, 40, 56), skin=(250, 222, 190), lips=(180, 60, 70), beard=False, glasses=False, earring=True), who(14, style="curly", hair=(226, 222, 214), cut="coat", top=(40, 56, 100), under=(240, 236, 226), sleeve=1, skin=(242, 200, 168), beard=False, lips=None, glasses=False, earring=False), who(8, style="short", hair=(70, 54, 48), cut="coat", top=(66, 52, 44), sleeve=1, skin=(208, 150, 110), beard=True, lips=None, glasses=False, earring=False)][k]; L["tall"] = 1.0
+            if q > .4: L["shades"] = k != 0
+            po = dict(lean=0, head=2 * math.sin(t + k), an=(6, 30), af=(-6, -30), ln=(3, 0), lf=(-3, 0)) if q < .4 else dict(lean=8 * math.sin(t * 6.6 + k), head=-10 * math.sin(t * 6.6 + k), an=(130 + 12 * math.sin(t * 6.6), 172), af=(-60 - 60 * (k % 2), -160 + 12 * math.sin(t * 6.6)), ln=(3, 0), lf=(-3, 0))
+            s_ = 1.5 if k == 1 else 1.28; fig(p, cx, cy + s_ * 205, s_, L, po, "front", t, (190, 140, 80), .24, [((255, 230, 170), -4, -8, .6)], ((40, 24, 30), 10, 8, .5), face="flat" if q < .4 else "open", look=dr * 1.9, eyes="open" if q < .4 else "happy" if k == 0 else "open", talk=.6)
+            if q < .5: r = R(k); [p.line([(x0 + (x1 - x0) * r.random(), y0 + (y1 - y0) * r.random()) for _ in range(1)] + [(x0 + (x1 - x0) * r.random(), y0 + (y1 - y0) * r.random())], (30, 20, 20), 1.6, .10) for _ in range(16)]          # cracks in the varnish
+        p.rr(cx - 46, y1 + 58, cx + 46, y1 + 84, 3, (222, 190, 110), INK, 3); p.poly([(cx - 26, y0 - 86), (cx + 26, y0 - 86), (cx + 46, y0 - 58), (cx - 46, y0 - 58)], (210, 170, 80), INK, 4); p.c.drawPath(poly([(cx - 40, y0 - 58), (cx + 40, y0 - 58), (x1 + 60, y1 + 60), (x0 - 60, y1 + 60)]), p.paint(grad(y0 - 58, y1 + 60, (255, 236, 170, 200), (255, 236, 170, 0)), .72, blur=16, mode="Screen"))
+    # rope, guard, ticket sign
+    G = who(18, cut="jacket", top=(44, 50, 84), under=(230, 232, 240), style="fade", hair=(190, 190, 202), beard=True, skin=(255, 216, 182), legs=(36, 40, 66), bottom="slim", shoe=(24, 22, 30), glasses=False); G["tall"] = 1.0; p.ell(960, 1622, 100, 17, (8, 4, 14), None, a=.5, blur=9)
+    fig(p, 960, 1618, 1.42, G, dict(lean=0, head=(3 * math.sin(t) if q < .4 else 5 * math.sin(t * 6.6)), an=(8, 20), af=(-8, -20), ln=(4, 0), lf=(-6 + (6 * abs(math.sin(t * 6.6)) if q > .4 else 0), 0)), "front", t, am, .22, [((255, 236, 170), -5, -8, .7)], ((20, 16, 50), 10, 6, .45), face="flat", look=-1.4 if q < .4 else 1.6)
+    for a in (60, 330, 600): p.rr(a - 9, 1390, a + 9, 1560, 3, (222, 180, 90), INK, 5); p.ell(a, 1384, 17, None, (240, 204, 110), INK, 5); p.ell(a, 1564, 40, 11, (200, 156, 70), INK, 5)
+    for a in (60, 330): p.curve([(a, 1410), (a + 135, 1490 + 6 * math.sin(t * 2)), (a + 270, 1410)], None, INK, 26); p.curve([(a, 1410), (a + 135, 1490 + 6 * math.sin(t * 2)), (a + 270, 1410)], None, (180, 36, 56), 17)
+    wk = lt < at; bear(p, wx, 1660 - (14 * abs(math.sin(t * 8)) if wk else 26 * abs(math.sin(t * 6.6))), 290, "normal" if wk else "party", (214, -34) if wk else (150, 30), (.2, -.9) if wk else (0, 0), 0 if wk else .6, .3, v.get("roba", "tourist"), "bucket", None, t, rot=5 * math.sin(t * 8) if wk else 8 * math.sin(t * 6.6), amb=am, ka=.16, rims=[((255, 236, 170), 0, -9, .8)], shade=((20, 16, 50), 8, 10, .4))
+    fl = lt - at; sx_ = abs(math.cos(math.pi * clamp(fl / .35))) if 0 < fl < .35 else 1; new = fl > .175
+    with p.at(250, 1190, 1.15, rot=-4, sx=max(.05, sx_)): p.rr(-124, -84, 132, 92, 12, (0, 0, 0), None, a=.35, blur=9); p.rr(-128, -88, 128, 88, 12, (80, 196, 120) if new else (250, 246, 234), INK, 6); p.text(0, -50, v.get("rotul", "TICKET"), 34, WHITE if new else (120, 116, 130), max_w=220); p.text(0, 26, v.get("ara", "€0") if new else v.get("abans", "€14"), 104, WHITE if new else INK, max_w=220)
+    if q: r = R(5); [(lambda a_: (a_.__enter__(), p.rr(-8, -5, 8, 5, 1, NEON[m % 5], None), a_.__exit__()))(p.at(W * r.random(), 500 + (1200 * r.random() + 330 * (lt - at)) % 1200, 1, rot=360 * r.random() + 200 * t)) for m in range(60)]; grade(p, NEON[int(t * 3.3) % 5], .10 * q)
+
+# ------------------------------------------------------------------ 10. the club in close-ups
+def _botes(p, u, t, c):
+    """Platform boots stamping in a puddle, seen from the floor."""
+    p.rr(0, 0, W, H, 0, grad(0, H, dark(c, .82), dark(c, .35), dark(c, .85)), None); bokeh(p, 7, (0, 200, W, 1100), [c, light(c, .4), (255, 220, 170)], 22, (30, 110), t, .55); [beam(p, 160 + 260 * k, -60, 90 + 24 * math.sin(t * 1.4 + k * 2), 1700, 10, 130, light(c, .3), .30, 14) for k in range(4)]
+    for k, (x, s_) in enumerate(((150, .55), (930, .6), (610, .5))): z = 26 * _beat(t, k); p.c.save(); p.c.translate(x, 1330 - z); p.c.scale(s_, s_); _bota(p, (30, 24, 44), c, .5, (k + 1) % 3); p.c.restore()
+    p.rr(0, 1330, W, H, 0, grad(1330, H, dark(c, .55), (10, 6, 20)), None, a=.92); p.ell(540, 1560, 620, 150, light(c, .2), None, a=.35, blur=30)
+    st = (t * 2.1) % 1; up = 150 * math.sin(math.pi * clamp(st / .62)) if st < .62 else 0
+    for x, z, cc in ((330, 0, (34, 30, 44)), (730, up, (34, 30, 44))): p.ell(x + 30, 1560, 210 - z * .4, 32, (0, 0, 8), None, a=.6, blur=12); p.c.save(); p.c.translate(x, 1546 - z); p.c.rotate(-z * .06); _bota(p, cc, c, 1, 0); p.c.restore()
+    if st > .62: e = (st - .62) / .38; [p.ell(760 + 330 * math.cos(math.pi * (1 + k / 13)) * (.4 + e), 1556 + 360 * math.sin(math.pi * (1 + k / 13)) * e * (1.25 - e) * 1.3 - 10, 13 * (1.2 - e), 18 * (1.2 - e), light(c, .6), None, a=1 - e * .6) for k in range(14)]; p.ell(760, 1562, 220 + 300 * e, 30 + 40 * e, None, light(c, .7), 7, a=1 - e)
+def _bota(p, col, c, k, cama=0):
+    d = taper([(-6, -2900), (0, -1500), (4, -1000), (-6, -600)], (420, 330, 250, 178)); part(p, d, [(196, 140, 110), (52, 44, 70), (120, 80, 62)][cama], 7)
+    with inside(p, d):
+        if cama != 1: [p.line([(-880 + 46 * j, -2900), (180 + 46 * j, -560)], (20, 14, 28), 5, .85) or p.line([(880 - 46 * j, -2900), (-180 - 46 * j, -560)], (20, 14, 28), 5, .85) for j in range(-6, 30)]          # fishnet
+        else: [p.curve([(-110, -1300 + 160 * j), (0, -1270 + 160 * j), (100, -1310 + 160 * j)], None, (30, 24, 46), 9, .6) for j in range(5)]
+        p.curve([(-110, -1500), (-84, -1000), (-70, -600)], None, light(c, .4), 16, .7 * k, blur=3)
+    part(p, spline([(-96, -640), (100, -640), (112, -330), (96, -190), (-96, -190), (-116, -330)], True), col, 7); part(p, spline([(-104, -200), (92, -206), (150, -130), (262, -104), (286, -40), (-112, -40)], True), col, 7); part(p, soft([(-122, -46), (296, -46), (288, 14), (-116, 14)], 14), (20, 18, 28), 7); [p.line([(-96 + 44 * j, -34), (-96 + 44 * j, 10)], light(c, .2), 7, .8) for j in range(9)]
+    [(p.line([(-12, -590 + 62 * j), (94, -606 + 62 * j)], (214, 214, 226), 11), p.ell(-14, -590 + 62 * j, 11, None, (190, 190, 206), INK, 4), p.ell(96, -606 + 62 * j, 11, None, (190, 190, 206), INK, 4)) for j in range(7)]; p.curve([(-88, -620), (-98, -330), (-84, -210)], None, light(c, .45), 12, .9 * k); p.curve([(150, -118), (250, -92), (272, -56)], None, light(c, .5), 10, .8 * k)
+def _ulleres(p, u, t, c):
+    """Mirror sunglasses fill the screen; the whole club dances in the lenses."""
+    sk = (214, 156, 118); p.rr(0, 0, W, H, 0, grad(0, H, dark(c, .55), (50, 20, 70), (20, 10, 34)), None); bokeh(p, 5, (0, 0, W, H), [c, (90, 220, 255), (255, 90, 190)], 24, (40, 130), t, .5); nod = 16 * _beat(t); r = R(4)
+    p.c.save(); p.c.translate(0, nod * .4); part(p, spline([(330, 1500), (350, 1760), (60, 1850), (-60, H + 60), (1140, H + 60), (1020, 1850), (730, 1760), (750, 1500)], True), dark(sk, .16), 8); p.path(spline([(360, 1560), (540, 1690), (720, 1560), (730, 1720), (540, 1790), (350, 1720)], True), dark(sk, .55), None, a=.45, blur=24)
+    p.path(spline([(-80, 1960), (60, 1840), (330, 1790), (540, 1880), (750, 1790), (1020, 1840), (1160, 1960)], False), None, INK, 40); [p.ell(140 + 100 * k, 1846 + 40 * abs(math.sin(k)), 15, None, (230, 230, 240), INK, 4) for k in range(9)]; p.c.restore()          # spiked collar
+    p.c.save(); p.c.translate(0, nod); hr = (40, 226, 190)
+    for sd in (-1, 1): part(p, spline([(540 + sd * 384, 850), (540 + sd * 470, 800), (540 + sd * 492, 900), (540 + sd * 446, 1040), (540 + sd * 384, 1060)], True), dark(sk, .08), 7); p.curve([(540 + sd * 410, 870), (540 + sd * 452, 860), (540 + sd * 436, 980)], None, dark(sk, .5), 7, .7); [p.ell(540 + sd * (446 - 6 * k), 1064 + 44 * k, 25 - 4 * k, None, None, (240, 240, 250), 9) for k in range(3)]
+    F = spline([(150, 820), (170, 520), (350, 330), (540, 290), (730, 330), (910, 520), (930, 820), (908, 1120), (800, 1400), (640, 1560), (540, 1580), (440, 1560), (280, 1400), (172, 1120)], True); part(p, F, sk, 8)
+    with inside(p, F):
+        p.ell(120, 1000, 190, 700, c, None, a=.55, blur=60); p.ell(980, 1000, 170, 700, (70, 40, 150), None, a=.65, blur=60); [p.ell(x, 1240, 120, 74, (244, 90, 110), None, a=.42, blur=28) for x in (292, 788)]; p.ell(540, 1150, 46, 120, light(sk, .5), None, a=.35, blur=22); p.ell(540, 1540, 120, 34, light(sk, .4), None, a=.4, blur=18); p.path(spline([(120, 560), (540, 470), (960, 560), (960, 640), (540, 560), (120, 640)], True), dark(sk, .5), None, a=.4, blur=18)
+        [p.star(200 + 170 * r.random() + 510 * (k % 2), 1160 + 150 * r.random(), 7 + 13 * r.random(), light(NEON[k % 5], .55 + .4 * math.sin(t * 6 + k))) for k in range(30)]
+    for k in range(15):          # a spiky crest, strand by strand
+        u_ = k / 14; x = 170 + 740 * u_; an = -34 + 68 * u_ + 4 * math.sin(t * 6.6 + k); h = 300 + 90 * math.sin(k * 2.2); q_ = p.at(x, 560 - 210 * math.sin(math.pi * u_), 1, rot=an); q_.__enter__(); part(p, spline([(-58, 60), (-46, -h * .5), (6, -h), (44, -h * .45), (60, 60), (0, 96)], True), mix(hr, (30, 120, 210), .7 * (k % 3) / 2), 6); [p.curve([(z, 50), (z * .8, -h * .4), (6, -h * .85)], None, light(hr, .5) if z < 0 else (10, 110, 120), 5, .6) for z in (-24, 20)]; q_.__exit__()
+    [p.path(spline([(540 + sd * 90, 752), (540 + sd * 230, 700), (540 + sd * 380, 752), (540 + sd * 230, 726)], True), (24, 90, 90), INK, 5) for sd in (-1, 1)]          # eyebrows
+    p.path(spline([(470, 1230), (500, 1200), (540, 1212), (580, 1200), (610, 1230), (580, 1262), (540, 1256), (500, 1262)], True), dark(sk, .10), None); p.curve([(462, 1220), (470, 1254), (506, 1250), (540, 1268), (574, 1250), (610, 1254), (618, 1220)], None, dark(sk, .55), 8); p.curve([(600, 1080), (596, 1150), (616, 1210)], None, dark(sk, .4), 7, .6); p.ell(616, 1262, 15, None, None, (240, 240, 250), 7)
+    ja = 20 * _beat(t); p.path(spline([(410, 1396), (478, 1356), (540, 1372), (602, 1356), (670, 1396), (610, 1440 + ja), (540, 1456 + ja), (470, 1440 + ja)], True), (200, 40, 100), ol((200, 40, 100)), 7); p.path(spline([(434, 1396), (540, 1388), (646, 1396), (540, 1404 + ja)], True), (80, 12, 44), None); ja > 6 and p.rr(480, 1390, 600, 1396 + ja * .4, 4, WHITE, None); p.curve([(486, 1424 + ja), (540, 1434 + ja), (590, 1424 + ja)], None, WHITE, 7, .55)
+    for sd in (-1, 1):
+        cx = 540 + sd * 214; d = soft([(cx - 192, 800 - 26 * (sd < 0)), (cx + 192, 800 - 26 * (sd > 0)), (cx + 176 - 10 * sd, 1030), (cx + 60, 1090), (cx - 60, 1090), (cx - 176 - 10 * sd, 1030)], 60); p.path(d, (16, 10, 30), None)
+        with inside(p, d):
+            p.rr(cx - 220, 780, cx + 220, 1110, 0, grad(790, 1100, dark(c, .5), c, (255, 200, 150)), None); [beam(p, cx + 90 * (k - 1), 790, 90 + 34 * math.sin(t * 2.4 + k * 2), 330, 4, 46, WHITE, .5, 7) for k in range(3)]; p.rr(cx - 70, 930, cx + 70, 1010, 5, (20, 14, 36), None); p.ell(cx, 905, 24, 28, (20, 14, 36), None); p.limb([(cx + 20, 950), (cx + 64, 910), (cx + 76, 850 - 26 * _beat(t))], (20, 14, 36), 15, None)
+            for k in range(9): x = cx - 190 + 47 * k; h = 40 + 26 * _beat(t, k * 1.3); p.ell(x, 1080 - h, 21, 24, (20, 12, 34), None); p.rr(x - 26, 1100 - h, x + 26, 1140, 14, (20, 12, 34), None); k % 2 and p.limb([(x + 16, 1110 - h), (x + 30, 1070 - h), (x + 18, 1020 - h - 16 * _beat(t, k))], (20, 12, 34), 13, None)
+            p.path(poly([(cx - 170, 1100), (cx - 60, 780), (cx + 0, 780), (cx - 110, 1100)]), WHITE, None, a=.22)
+        p.path(d, None, INK, 30); p.path(d, None, (240, 240, 250), 13)
+    p.curve([(490, 880), (540, 856), (590, 880)], None, INK, 30); p.curve([(490, 880), (540, 856), (590, 880)], None, (240, 240, 250), 13); p.c.restore()
+def _segell(p, u, t, c):
+    """The stamp comes down on a wrist and glows under black light."""
+    p.rr(0, 0, W, H, 0, grad(0, H, (16, 8, 50), (60, 20, 130), (14, 8, 44)), None); bokeh(p, 9, (0, 0, W, 900), [(120, 60, 255), (255, 60, 190), (70, 190, 255)], 20, (30, 100), t, .5); sk = (150, 110, 160)
+    part(p, taper([(1200, 1700), (860, 1420), (560, 1200)], (430, 380, 300), start=False), sk, 9); part(p, spline([(660, 1010), (420, 960), (250, 1080), (210, 1260), (330, 1400), (560, 1430), (700, 1330)], True), sk, 9)
+    for k, (a, b, e, f, w_) in enumerate(((330, 1010, 150, 860, 86), (260, 1100, 40, 1010, 88), (230, 1210, -10, 1180, 84), (280, 1320, 70, 1350, 76), (560, 1000, 520, 830, 90))): part(p, taper([(a, b), ((a + e) / 2 - 8, (b + f) / 2 - 10), (e, f)], (w_, w_ * .9, w_ * .7)), sk, 8); p.ell(e + 4, f + 4, 20, None, (255, 80, 200), INK, 4)
+    p.path(taper([(330, 1080), (450, 1190), (520, 1330)], (60, 200, 60)), light(sk, .3), None, a=.35, blur=26); q = smooth(clamp((u - .30) / .12)); off = smooth(clamp((u - .55) / .2)); hit = _bump(u, .40, .10)
+    if u > .42: a = 1.0; [p.glow(480, 1190, 330, (90, 255, 150), .34 + .1 * math.sin(t * 8))]; p.ell(480, 1190, 128, None, (70, 44, 110), None, a=.75, blur=10); s_ = p.at(480, 1190, 1, rot=-18); s_.__enter__(); p.ell(0, 0, 136, None, None, (150, 255, 170), 13); p.ell(0, 0, 112, None, None, (150, 255, 170), 5); p.text(0, -40, "IN", 96, (190, 255, 200)); p.text(0, 46, "BERLIN", 56, (190, 255, 200)); [p.star(118 * math.cos(k * .785), 118 * math.sin(k * .785), 9, (190, 255, 200)) for k in range(8)]; s_.__exit__()
+    y = 1190 - 620 * (1 - q) - 760 * off + 10 * hit
+    with p.at(480 + 60 * (1 - q) + 120 * off, y, 1, rot=-18 + 16 * (1 - q)): part(p, soft([(-150, -70), (150, -70), (158, 6), (-158, 6)], 16), (60, 46, 70), 8); part(p, spline([(-44, -70), (-34, -170), (-76, -270), (0, -340), (76, -270), (34, -170), (44, -70)], True), (196, 110, 70), 8); [part(p, taper([(250, -330 + 58 * j), (90, -290 + 50 * j), (-20, -270 + 48 * j)], (66, 62, 50)), (232, 184, 146), 6) for j in range(3)]; part(p, taper([(330, -240), (700, -460)], (230, 300), end=False), (28, 24, 40), 8)
+    if hit: [p.line([(480 + 210 * math.cos(k * .52), 1190 + 210 * math.sin(k * .52)), (480 + 300 * math.cos(k * .52), 1190 + 300 * math.sin(k * .52))], WHITE, 11, hit) for k in range(12)]
+def _altaveu(p, u, t, c):
+    """A speaker cone pumping; dust and a plastic cup jump with every kick."""
+    p.rr(0, 0, W, H, 0, grad(0, H, (18, 16, 24), (40, 34, 48), (14, 10, 20)), None); r = R(8); [p.ell(W * r.random(), H * r.random(), 2.4, None, (90, 84, 104), None, a=.5) for _ in range(500)]; st = (t * 2.1) % 1; k = math.exp(-st * 5.5)
+    p.rr(40, 420, 1040, 1700, 30, grad(420, 1700, (52, 46, 62), (24, 20, 32)), INK, 12); [p.ell(x, y, 22, None, (130, 128, 146), INK, 5) or p.line([(x - 12, y - 12), (x + 12, y + 12)], INK, 6) for x in (100, 980) for y in (480, 1640)]; cx, cy = 540, 1060; p.glow(cx, cy, 760, c, .35 + .5 * k)
+    p.ell(cx, cy, 440, None, (30, 26, 38), INK, 12); p.ell(cx, cy, 418, None, None, light(c, .1), 12, .5 + .5 * k); [p.ell(cx, cy, z, None, (56 + 5 * j, 50 + 5 * j, 66 + 6 * j), INK, 5) for j, z in enumerate((396 + 8 * k, 366 + 12 * k, 336 + 18 * k))]
+    p.ell(cx, cy, 306 + 26 * k, None, skia.GradientShader.MakeRadial((cx - 80, cy - 100), 420, [rgba((120, 112, 136)), rgba((44, 38, 54)), rgba((20, 16, 28))]), INK, 6); [p.ell(cx, cy, z + 26 * k * z / 300, None, None, (20, 16, 28), 3, .5) for z in range(150, 300, 22)]; p.ell(cx, cy + 6, 126 + 30 * k, None, skia.GradientShader.MakeRadial((cx - 50, cy - 60), 200, [rgba(light(c, .5)), rgba(dark(c, .3)), rgba(dark(c, .7))]), INK, 7); p.ell(cx - 44, cy - 54, 30, 18, WHITE, None, a=.6, blur=5)
+    for j in range(3): e = (st + j * .33) % 1; p.ell(cx, cy, 440 + 520 * e, None, None, light(c, .3), 12 * (1 - e), a=.7 * (1 - e))
+    for j in range(60): a = r.random() * math.tau; z = 150 + 330 * r.random() + 160 * (1 - math.exp(-st * 4)) * r.random(); p.ell(cx + z * math.cos(a), cy + z * math.sin(a) - 60 * math.sin(math.pi * st), 3 + 5 * r.random(), None, light(c, .7), None, a=.9 - .6 * st)
+    y = 1560 - 90 * math.sin(math.pi * clamp(st / .5)) * (st < .5)
+    with p.at(800, y, 1, rot=10 * k): p.path(soft([(-66, -170), (66, -170), (50, 10), (-50, 10)], 10), (236, 244, 250), INK, 6, a=.75); p.path(soft([(-60, -110), (60, -110), (49, 4), (-49, 4)], 8), (250, 190, 70), None, a=.85); p.ell(0, -112, 60, 11, (255, 240, 210), None); [p.ell(-40 + 28 * j, -190 - 60 * k * (1 + j % 2), 8, 11, (250, 200, 90), INK, 3) for j in range(4) if st < .4]
+def detalls(p, lt, dur, v, t, first):
+    """The club told in close-ups, one cut every `pas` seconds (default: the scene divided by the list): what = list of "botes" (platform boots stamp in a puddle), "ulleres" (the dance floor in mirror glasses), "segell" (door stamp under black light), "altaveu" (speaker cone). No crowd, no faces in a row."""
+    W4 = v.get("what") or ["altaveu", "botes", "segell", "ulleres"]; n = len(W4); st = v.get("pas") or dur / n; k = min(n - 1, int(lt / st)); u = clamp((lt - k * st) / st); c = v.get("color") or [(255, 70, 150), (70, 160, 255), (160, 90, 255), (255, 120, 60)][k % 4]
+    p.c.save(); z = 1 + .035 * u; p.c.translate(540, 1100); p.c.scale(z, z); p.c.translate(-540, -1100); {"botes": _botes, "ulleres": _ulleres, "segell": _segell, "altaveu": _altaveu}[W4[k]](p, u, t, tuple(c)); p.c.restore()
+
+# ------------------------------------------------------------------ 11. the house cut open
+ROOMS = {"dalt": (70, 640, 1010, 916), "mig": (70, 946, 1010, 1262), "baix": (70, 1292, 1010, 1610)}
+@functools.lru_cache(2)
+def _casa(nit=True):
+    """An Altbau cut open like a doll's house: three floors with stucco, parquet and furniture; the cut walls show their bricks."""
+    def d(p):
+        r = R(6); p.rr(0, 0, W, H, 0, grad(0, H, (18, 20, 58), (60, 48, 104), (30, 26, 60)) if nit else grad(0, H, (130, 196, 240), (214, 236, 246), (150, 170, 190)), None)
+        if nit: [p.ell(r.random() * W, r.random() * 560, 1.4 + 2 * r.random(), None, WHITE, None, a=.7 * r.random()) for _ in range(60)]
+        for x, h in ((-30, 760), (930, 820)): p.rr(x, h, x + 180, H, 0, (34, 30, 66) if nit else (150, 160, 184), None)
+        p.poly([(10, 610), (150, 470), (930, 470), (1070, 610)], (120, 58, 60), INK, 8); [p.curve([(150 + 52 * k - (k - 7.5) * 8, 474), (150 + 52 * k + (k - 7.5) * 13, 606)], None, (84, 40, 50), 4, .8) for k in range(16)]; p.rr(720, 380, 800, 500, 3, (134, 76, 66), INK, 6); p.rr(708, 366, 812, 390, 3, (170, 110, 84), INK, 5)
+        p.rr(30, 604, 1050, 1650, 4, (150, 86, 70), INK, 8)
+        for j in range(40): [p.line([(x0, 612 + 26 * j), (x0 + 36, 612 + 26 * j)], (96, 50, 48), 4) for x0 in (34, 1010)]
+        C = {"dalt": ((70, 96, 140), (54, 72, 116)), "mig": ((168, 72, 84), (126, 50, 74)), "baix": ((86, 122, 92), (60, 94, 84))}
+        for nm, (x0, y0, x1, y1) in ROOMS.items():
+            c0, c1 = C[nm]; p.rr(x0, y0, x1, y1, 0, grad(y0, y1, c0, c1), INK, 6)
+            for i in range(26): x = x0 + 18 + 36 * i; nm != "mig" and p.line([(x, y0 + 26), (x, y1 - 50)], light(c0, .12), 7, .5) or (nm == "mig" and [p.path(spline([(x, y - 11), (x + 7, y), (x, y + 11), (x - 7, y)], True), light(c0, .16), None, a=.6) for y in range(int(y0 + 44 + 18 * (i % 2)), int(y1 - 60), 40)])
+            p.rr(x0, y0, x1, y0 + 14, 0, (240, 232, 214), INK, 4); [p.ell(x0 + 14 + 24 * i, y0 + 19, 7, None, (240, 232, 214), INK, 2.5) for i in range(39)]; p.rr(x0, y1 - 46, x1, y1 - 20, 0, (232, 222, 206), INK, 3.4); p.poly([(x0, y1 - 20), (x1, y1 - 20), (x1, y1), (x0, y1)], (166, 104, 66), INK, 3); [p.line([(x0 + 60 * i, y1 - 20), (x0 + 60 * i - 12, y1)], (108, 64, 48), 3) for i in range(1, 16)]
+            p.rr(30, y1, 1050, y1 + 30, 0, (112, 72, 58), INK, 5); [p.rr(60 + 74 * i, y1 + 6, 100 + 74 * i, y1 + 24, 2, (150, 100, 70), (80, 48, 42), 3) for i in range(13)]          # joists
+        for x, y, f in ((560, 690, 1), (500, 1010, 1)):          # tall windows
+            p.rr(x - 62, y, x + 62, y + 158, 3, (240, 234, 222), INK, 5); p.rr(x - 50, y + 12, x + 50, y + 146, 1, grad(y, y + 150, (26, 30, 80), (70, 60, 120)) if nit else grad(y, y + 150, (150, 214, 250), (226, 242, 250)), None); p.ell(x + 16, y + 46, 17, None, (255, 246, 204) if nit else (255, 226, 110), None); p.line([(x, y + 8), (x, y + 150)], (240, 234, 222), 8); p.line([(x - 54, y + 70), (x + 54, y + 70)], (240, 234, 222), 7); p.line([(x - 118, y - 12), (x + 118, y - 12)], (214, 170, 90), 8); [(p.path(poly([(x + s_ * 48, y - 8), (x + s_ * 112, y - 8), (x + s_ * 118, y + 178), (x + s_ * 62, y + 178), (x + s_ * 76, y + 96)]), (226, 176, 90) if y < 900 else (90, 60, 120), INK, 4), [p.line([(x + s_ * (62 + 14 * q), y - 4), (x + s_ * (78 + 11 * q), y + 170)], dark((226, 176, 90) if y < 900 else (90, 60, 120), .3), 3) for q in range(4)]) for s_ in (-1, 1)]
+        # top: bookcase and cot; middle: record shelf; bottom: tiled stove, pictures
+        p.rr(90, 690, 210, 896, 4, (130, 84, 62), INK, 5)
+        for j in range(4): xx = 100; p.rr(98, 698 + 49 * j, 202, 742 + 49 * j, 1, (74, 48, 50), None); [(lambda w_, h_: p.rr(98 + 11 * q, 742 + 49 * j - h_, 98 + 11 * q + w_, 742 + 49 * j, 1, NEON[int(r.random() * 5)] if r.random() < .4 else mix((230, 210, 180), (90, 110, 150), r.random()), (50, 36, 44), 2))(9, 26 + 15 * r.random()) for q in range(9)]
+        p.rr(812, 1080, 990, 1242, 4, (70, 50, 70), INK, 5); [p.rr(822 + 12 * q, 1090 + 78 * j, 831 + 12 * q, 1150 + 78 * j, 1, mix((240, 220, 180), (60, 120, 170), r.random()), (40, 30, 44), 2) for q in range(13) for j in range(2)]
+        p.rr(90, 1330, 196, 1592, 5, (236, 228, 206), INK, 5); [p.rr(96 + 50 * (q % 2), 1338 + 36 * (q // 2), 142 + 50 * (q % 2), 1370 + 36 * (q // 2), 2, (244, 238, 220), (170, 160, 140), 3) for q in range(12)]; p.rr(116, 1556, 170, 1586, 2, (60, 44, 48), INK, 4)
+        for x, y, c in ((286, 1374, (230, 170, 90)), (380, 1360, (120, 170, 210)), (840, 1370, (220, 120, 130))): p.rr(x - 36, y - 26, x + 36, y + 30, 2, c, (200, 160, 80), 7); p.path(spline([(x - 30, y + 26), (x - 6, y - 2), (x + 10, y + 12), (x + 30, y + 26)], True), dark(c, .3), None)
+    return layer(W, H, d)
+def altbau(p, lt, dur, v, t, first):
+    """Quiet hours in a house cut open. Bärli makes noise on the middle floor; upstairs the parents of a sleeping baby, downstairs a neighbour with a broom, who at `at` breaks through the ceiling. soroll: "festa" (speaker, night) or "trepant" (drill, a sunny Sunday) · rotul: the sign that drops at `at` (default "22:00")."""
+    at = v.get("at", dur * .58); tr = v.get("soroll", "festa") == "trepant"; nit = v.get("nit", not tr); on = lt < at; b = _beat(t); sh_ = 5 * math.sin(t * 60) * on * (.5 + .5 * (tr or b > .6)); p.c.save()
+    if v.get("camera", True):          # the camera visits: Bärli, the baby upstairs, the neighbour below, then the whole house
+        K = [(0, 1090, 1.42), (dur * .20, 1090, 1.42), (dur * .30, 800, 1.42), (dur * .40, 800, 1.42), (at - .55, 1440, 1.42), (at - .15, 1440, 1.42), (at + .55, 1100, 1.0)]; cy, zz = K[-1][1:]
+        for (t0, y0, z0), (t1, y1, z1) in zip(K, K[1:]):
+            if t0 <= lt < t1: e = smooth((lt - t0) / max(.01, t1 - t0)); cy, zz = y0 + (y1 - y0) * e, z0 + (z1 - z0) * e; break
+        fx_ = 540 + (430 - 540) * (zz - 1) / .42 * (1 - smooth(clamp((lt - dur * .3) / (dur * .15)))) + 70 * (zz - 1) / .42 * smooth(clamp((lt - dur * .3) / (dur * .15))); fx_ = min(max(fx_, 540 / zz), W - 540 / zz); p.c.translate(540, 1100); p.c.scale(zz, zz); p.c.translate(-fx_, -cy)
+    p.c.translate(0, sh_ * .5); p.image(_casa(nit), 0, 0); p.rr(-40, 1650, W + 40, H + 300, 0, grad(1650, H, (92, 86, 130), (40, 36, 74)) if nit else grad(1650, H, (190, 184, 190), (130, 124, 140)), INK, 6); [p.line([(x, 1654), (540 + (x - 540) * 1.5, H + 200)], (50, 44, 84), 4, .6) for x in range(-200, 1300, 90)]
+    am = (70, 60, 130) if nit else (150, 140, 150); ka = .30 if nit else .12; hot = [((255, 210, 140), 5, -5, .7)]; sd = ((30, 16, 60), -8, 6, .4)
+    # light of the party
+    if not tr: p.glow(480, 1110, 330, NEON[int(t * 3.3) % 5], .55 * on); [beam(p, 640, 962, 40 + 100 * math.sin(t * 2 + 2 * k) + 40 * k, 330, 5, 50, NEON[(k + int(t * 2)) % 5], .45 * on, 6) for k in range(3)]; p.line([(640, 960), (640, 984)], INK, 4); p.ell(640, 1000, 22, None, (214, 220, 240), INK, 4); [p.line([(620, 992 + 8 * k), (660, 992 + 8 * k)], (120, 126, 160), 2.4) for k in range(3)]
+    p.glow(790, 700, 190, (255, 200, 120), .45); p.glow(600, 1400, 240, (255, 196, 110), .5)
+    # upstairs: cot with a baby, parents who dare not breathe
+    bx, by = 330, 896; aw = _k(lt, dur * .22, .2) * on; j_ = -26 * b * aw; p.rr(bx - 92, by - 24, bx + 92, by - 8, 3, (240, 220, 190), INK, 4)
+    with p.at(bx + 24, by - 74 + j_, 1, rot=8 * math.sin(t * 9) * aw): p.ell(0, 0, 33, 30, (250, 206, 170), INK, 4); p.path(spline([(-30, -12), (0, -34), (30, -12), (0, -20)], True), (250, 250, 250), INK, 3.4); [p.curve([(x - 6, -2), (x, 3 - 6 * aw), (x + 6, -2)], None, INK, 3.4) for x in (-12, 12)]; (p.ell(0, 14, 9 + 4 * b, 9 + 3 * b, (150, 40, 60), INK, 3) if aw > .5 else p.ell(0, 13, 7, None, (90, 180, 230), INK, 3)); aw > .5 and [p.ell(s_ * (24 + 30 * ((t * 2 + k / 3) % 1)), -4 - 20 * math.sin(math.pi * ((t * 2 + k / 3) % 1)), 4, 6, (110, 200, 255), None) for s_ in (-1, 1) for k in range(3)]
+    p.path(spline([(bx - 86, by - 40), (bx - 20, by - 62 + j_ * .5), (bx + 60, by - 50), (bx + 88, by - 40), (bx + 88, by - 16), (bx - 86, by - 16)], True), (240, 190, 90), INK, 4); [p.rr(bx - 92 + 23 * k - 3, by - 74, bx - 92 + 23 * k + 3, by, 2, (250, 240, 220), INK, 2.6) for k in range(9)]; p.rr(bx - 98, by - 82, bx + 98, by - 72, 3, (250, 240, 220), INK, 4)
+    if aw < .5: [p.text(bx + 60 + 24 * k + 8 * ((t * .8) % 1), by - 110 - 26 * k - 16 * ((t * .8) % 1), "z", 40 + 8 * k, WHITE, "bubbly", a=.9) for k in range(2)]
+    M = who(31, style="bun", hair=(150, 80, 50), cut="shirt", top=(150, 190, 220), legs=(150, 190, 220), glasses=False, beard=False); D_ = who(15, style="short", cut="shirt", top=(190, 210, 160), bottom="slim", legs=(150, 170, 130), beard=True, glasses=True)
+    for L, x, k in ((M, 700, 0), (D_, 860, 1)): L["tall"] = 1.0; po = dict(lean=0, head=0, an=(20, 150), af=(-20, -150), ln=(3, 0), lf=(-3, 0)) if aw > .5 else dict(lean=6, head=8, an=(30, 130), af=(10, 20), ln=(10 + 8 * math.sin(t * 2 + k), 0), lf=(-6, -10)); fig(p, x, 898, .60, L, po, "front" if aw > .5 else "q", t + k, am, ka, hot, sd, face="o" if aw > .5 else "flat", flip=True) if False else fig(p, x, 898, .60, L, po, "front", t + k, am, ka, hot, sd, face="o" if aw > .5 else "smile", eyes="open" if aw > .5 else "sleep")
+    # downstairs: the neighbour and the broom
+    N = who(45, style="curly", hair=(226, 226, 236), cut="dress", top=(150, 110, 190), glasses=True, beard=False, lips=(200, 60, 90)); N["tall"] = 1.0; wk = _k(lt, dur * .12, .2); kn = abs(math.sin(t * 9)) * wk * on; up = _k(lt, at, .12); nx = 640; hy = 1420 - 34 * kn - 96 * up
+    p.path(spline([(nx - 214, 1592), (nx - 206, 1470), (nx - 120, 1440), (nx - 34, 1470), (nx - 30, 1592)], True), (190, 80, 70), INK, 5); p.rr(nx - 228, 1530, nx - 20, 1594, 16, (210, 96, 80), INK, 5)
+    cat(p, nx - 124, 1534, .62, t) if "cat" in globals() else None
+    tip = 1300 - 30 * up * 1.0; tip = 1306 + 60 * (1 - max(kn, up)) - 210 * up; p.limb([(nx + 58, hy + 160), (nx + 58, tip + 34)], (214, 160, 90), 11, INK, 4)
+    def cap(z): z.path(poly([(nx + 26, tip + 40), (nx + 90, tip + 40), (nx + 100, tip - 14), (nx + 16, tip - 14)]), (240, 200, 90), INK, 4); [z.line([(nx + 26 + 10 * k, tip + 34), (nx + 20 + 12 * k, tip - 12)], (180, 130, 50), 3) for k in range(8)]
+    if up < .05: cap(p)
+    fig(p, nx, 1592, .66, N, dict(lean=0, head=-8, an=(60, 168 - 10 * kn), af=(48, 150 - 10 * kn), ln=(4, 0), lf=(-4, 0)) if wk > .1 else "stand", "front", t, am, ka, hot, sd, face="grr" if wk > .1 else "smile", look=.3)
+    if kn > .9: [p.line([(nx + 58 + 60 * math.cos(a), 1290 + 40 * math.sin(a)), (nx + 58 + 96 * math.cos(a), 1290 + 66 * math.sin(a))], WHITE, 6, .9) for a in (.3, .9, 2.2, 2.8)]
+    # Bärli and his noise
+    if tr:
+        p.ell(330, 1110, 13, None, (40, 26, 40), None); w_ = 5 * math.sin(t * 90) * on; bear(p, 520 + w_, 1244, 212, "smug" if on else "shock", (186, 40) if on else (150, 30), (-.8, -.1), 0 if on else .8, 0, "hiviz", None, None, t, amb=am, ka=ka, rims=hot, shade=sd, sh=.4)
+        if on: p.path(soft([(352, 1086), (440, 1086), (446, 1126), (420, 1130), (424, 1180), (388, 1180), (390, 1130), (352, 1126)], 8), (40, 160, 130), INK, 5); p.line([(352, 1106), (326 + w_, 1106)], (190, 194, 206), 10); [p.ell(320 - 60 * ((t * 3 + k / 5) % 1), 1106 + (k - 2) * 24 * ((t * 3 + k / 5) % 1) + 40 * ((t * 3 + k / 5) % 1) ** 2, 6, None, (240, 214, 190), None) for k in range(5)]
+    else:
+        for x in (150, 760): s_ = 1 + .06 * b * on; p.rr(x - 56 * s_, 1246 - 220 * s_, x + 56 * s_, 1246, 6, (36, 32, 50), INK, 5); [p.ell(x, y, z * s_ * (1 + .1 * b * on), None, (80, 74, 100), INK, 4) or p.ell(x, y, z * .4, None, NEON[int(t * 3) % 5] if on else (60, 56, 76), None) for y, z in ((1088, 30), (1184, 44))]
+        bear(p, 400, 1244 - 34 * b * on, 220, "party" if on else "shock", (150 - 30 * b, 30 + 30 * b) if on else (200, -20), (0, 0) if on else (.8, .6), .7, .3, v.get("roba", "party"), None, None, t, rot=8 * math.sin(t * 6.6) * on, amb=am, ka=ka, rims=[(NEON[int(t * 3.3) % 5], 5, -5, .9)] if on else hot, shade=sd, sh=.4)
+    if on:
+        for k in range(4): e = (t * 1.6 + k / 4) % 1; [p.curve([(cx - 60 - 140 * e, cy), (cx, cy + s_ * (30 + 150 * e)), (cx + 60 + 140 * e, cy)], None, WHITE, 7 * (1 - e), .55 * (1 - e)) for cx, cy, s_ in ((450, 1010, -1), (450, 1200, 1))]
+        [music(p, 280 + 130 * k, 1040 - 60 * ((t + k * .3) % 1), t, k) if False else p.text(270 + 150 * k + 14 * math.sin(t * 4 + k), 1050 - 50 * ((t * .9 + k * .37) % 1), "♪" if False else "BUM" if not tr else "BRRR", 38, WHITE, "bubbly", a=.9 * (1 - (t * .9 + k * .37) % 1), out=INK) for k in ((0, 2) if not tr else (0,))]
+    # the broom comes through
+    if up >= .05:
+        cx = nx + 58; p.path(poly([(cx - 62, 1262), (cx - 40, 1236), (cx - 16, 1250), (cx + 12, 1230), (cx + 40, 1250), (cx + 66, 1262), (cx + 50, 1296), (cx - 50, 1296)]), (30, 16, 24), INK, 5); p.limb([(cx, 1330), (cx, tip + 34)], (214, 160, 90), 11, INK, 4); cap(p); r = R(3); q = lt - at
+        for k in range(16): a = math.pi * (1 + r.random()); s_ = 240 + 340 * r.random(); x, y = cx + math.cos(a) * s_ * q, 1240 + math.sin(a) * s_ * q + 620 * q * q; y < 1262 and (lambda z: (z.__enter__(), p.rr(-13, -4, 13, 4, 1, (196, 128, 80), INK, 3), z.__exit__()))(p.at(x, y, 1, rot=500 * q * r.random()))
+        [p.ell(cx + (k - 2) * 44, 1246 - 10 * k % 3, 40 * (1 + q), None, (226, 206, 190), None, a=.5 * clamp(1 - q * 1.2), blur=14) for k in range(5)]
+    p.c.restore()
+    if v.get("rotul", "22:00"): board(p, 850, 1010, v.get("rotul", "22:00"), 1.0, (232, 50, 60), WHITE, ease_back(prog(lt, at + .25, .35)), -4)
+
+# ------------------------------------------------------------------ 12. a winter dip, half under water
+def _peix(p, x, y, s, c, t, dirx=1, gorra=False):
+    with p.at(x, y, s, rot=3 * math.sin(t * 3 + x), sx=dirx * s, sy=s):
+        w_ = 14 * math.sin(t * 8 + x); p.path(spline([(-84, 0), (-140, -40 + w_), (-126, 0), (-140, 40 + w_)], True), dark(c, .15), INK, 5); p.path(spline([(20, -42), (-10, -84), (-50, -36)], True), dark(c, .1), INK, 5); p.path(spline([(104, 4), (40, -48), (-50, -34), (-96, 0), (-50, 34), (40, 46)], True), grad(-50, 50, dark(c, .1), light(c, .35)), INK, 6); [p.curve([(-50 + 26 * k, -14), (-40 + 26 * k, 0), (-50 + 26 * k, 14)], None, dark(c, .3), 4, .7) for k in range(3)]; p.ell(62, -12, 15, None, WHITE, INK, 4); p.ell(66, -12, 7, None, INK, None); p.curve([(96, 12), (84, 18), (74, 14)], None, INK, 4); p.path(spline([(10, 10), (-24, 34), (-6, 6)], True), dark(c, .2), INK, 4)
+        if gorra: p.path(spline([(26, -40), (34, -84), (70, -86), (92, -36), (60, -30)], True), (240, 120, 50), INK, 5); p.ell(48, -92, 12, None, WHITE, INK, 4); p.path(spline([(20, 40), (34, 50), (14, 104 + w_), (-6, 98 + w_)], True), (240, 120, 50), INK, 4)
+@functools.lru_cache(1)
+def _llac():
+    """A Berlin lake in January: pines with snow, mist, a jetty; the camera is half under water, so the lower half is green and deep."""
+    def d(p):
+        r = R(9); p.rr(0, 0, W, 1180, 0, grad(0, 1180, (120, 158, 208), (214, 214, 236), (255, 226, 214)), None); p.glow(780, 900, 520, (255, 226, 180), .8); p.ell(780, 890, 46, None, (255, 246, 214), None)
+        for z, c in ((0, (170, 180, 208)), (1, (112, 132, 164)), (2, (62, 88, 112))):
+            for i in range(26 - 4 * z):
+                x = -30 + (46 + 8 * z) * i + 20 * r.random(); h = 120 + 70 * z + 90 * r.random(); y = 1090 + 14 * z
+                if z == 2 and 210 < x < 800: continue
+                for q in range(5): w_ = (20 + 9 * q) * (1 + .3 * z); yy = y - h + h * .19 * q; p.path(poly([(x, yy - 26), (x + w_, yy + h * .22), (x - w_, yy + h * .22)]), c, dark(c, .3) if z else None, 3); z and p.path(spline([(x, yy - 26), (x + w_ * .5, yy + h * .08), (x + w_ * .1, yy + h * .06), (x - w_ * .3, yy + h * .10)], True), (240, 246, 255), None, a=.95)
+            p.rr(0, 1070 + 14 * z, W, 1110 + 14 * z, 0, mix((255, 255, 255), c, .3), None); p.rr(-60, 1000 + 20 * z, W + 60, 1070 + 14 * z, 30, WHITE, None, a=.20, blur=24)
+        # under water
+        p.rr(0, 1150, W, H, 0, grad(1150, H, (70, 176, 176), (26, 104, 126), (10, 44, 76)), None); p.path(spline([(-40, 1840), (200, 1770), (480, 1830), (760, 1760), (1120, 1830), (1120, H + 60), (-40, H + 60)], True), (26, 58, 70), INK, 6)
+        for x, y, w_ in ((150, 1812, 70), (620, 1830, 90), (900, 1800, 60)): p.path(spline([(x - w_, y + 20), (x - w_ * .6, y - 34), (x + w_ * .3, y - 44), (x + w_, y + 14)], True), (60, 92, 104), INK, 5)
+        with p.at(420, 1826, 1, rot=-64): bottle(p, 0, 0, 1.2) if "bottle" in globals() else p.rr(-20, -60, 20, 60, 8, (90, 60, 40), INK, 5)
+    return layer(W, H, d)
+def llac(p, lt, dur, v, t, first):
+    """Winter swimming, the lens half in the water: Bärli runs off the jetty, a splash, silence, and he comes back up as a block of ice (`at` = the jump, default 32 %). temp: sign (default "3 °C") · gel: False = he comes up happy instead · amics: friends on the jetty (2)."""
+    at = v.get("at", dur * .30); q = lt - at; T = .55; sf = 1168; p.image(_llac(), 0, 0); wv = lambda x: sf + 12 * math.sin(x * .012 + t * 1.6) + 7 * math.sin(x * .027 - t * 2.3)
+    for k in range(6): x = 100 + 190 * k + 40 * math.sin(t * .5 + k); p.path(poly([(x, sf + 10), (x + 60, sf + 10), (x - 40, 1860), (x - 200, 1860)]), (190, 255, 240), None, a=.10 + .05 * math.sin(t + k), blur=16, mode="Screen")
+    for x in (170, 330): p.limb([(x, 1070), (x + 4, 1840)], (92, 66, 66), 34, INK, 6); p.path(poly([(x - 18, sf), (x + 20, sf), (x + 20, 1850), (x - 16, 1850)]), (30, 110, 130), None, a=.45)          # jetty piles
+    for k in range(9): x = 40 + 120 * k + 40 * (k % 2); h = 130 + 50 * (k % 3); p.limb([(x, 1850), (x + 16 * math.sin(t * 1.3 + k), 1850 - h * .5), (x + 34 * math.sin(t * 1.3 + k + .6), 1850 - h)], (50, 130, 90) if k % 2 else (80, 150, 80), 11, INK, 3)
+    sc = q > T; dx = 1 if not sc else 1; _peix(p, (300 + 60 * t) % 1400 - 160, 1620 + 20 * math.sin(t), .7, (150, 180, 190), t); _peix(p, 820 + (30 * math.sin(t * .8) if not sc else 0), 1440 + 14 * math.sin(t * 1.4), 1.05, (240, 170, 90), t, -1, True); [_peix(p, (1200 - 90 * t - 74 * k) % 1500 - 200, 1716 + 26 * (k % 2), .34, (190, 210, 214), t + k, -1) for k in range(5)]
+    am = (150, 170, 214); key = [((255, 226, 190), 6, -6, .8)]; shd = ((50, 60, 120), -10, 6, .35)
+    # friends wrapped in towels
+    p.poly([(-40, 1040), (440, 1050), (470, 1082), (-40, 1082)], (150, 108, 92), INK, 6); [p.line([(30 + 62 * k, 1042), (34 + 64 * k, 1080)], (90, 62, 66), 4) for k in range(7)]; p.rr(-40, 1078, 466, 1102, 0, (108, 76, 76), INK, 5); p.path(spline([(-40, 1036), (100, 1026), (260, 1038), (430, 1044), (440, 1056), (-40, 1050)], True), WHITE, None)
+    wet = _bump(q, T, .5)
+    for k, x in enumerate(range(84, 84 + 150 * v.get("amics", 2), 150)):
+        L = who(3 + 11 * k, cut="hoodie", top=[(240, 200, 90), (230, 110, 130)][k % 2], bottom="slim", legs=(70, 80, 110)); L["tall"] = 1.0; jo = q > T and q < T + .9; fig(p, x, 1052, 1.04, L, dict(lean=-6 * wet, head=6 * wet, an=(150, 172), af=(-150, -172), ln=(4, 0), lf=(-4, 0)) if (q > -.6 and not jo) else dict(lean=0, head=0, an=(26, 146), af=(-26, -146), ln=(3, 0), lf=(-3, 0)), "front", t + k, am, .12, key, shd, face="open" if not jo else "o", look=1.4); breath(p, x + 30, 830, t, k * .4, .8)
+    # Bärli: run, jump, splash, down, up
+    if q < 0: u = clamp(1 + q / .7); x, y = 300 + 130 * u, 1050 - 18 * abs(math.sin(lt * 14)) * (u > 0); bear(p, x, y, 236, "cold" if u <= 0 else "party", (200, -20) if u <= 0 else (150, 30), (.8, .3), .2 if u <= 0 else .8, .3, "lake", None, None, t, rot=2 * math.sin(t * 40) * (u <= 0), amb=am, ka=.12, rims=key, shade=shd)
+    elif q < T: u = q / T; x, y = 440 + 190 * u, 1050 - 620 * u * (1 - u) * 1.15 + 210 * u; bear(p, x, y, 236, "party", (150, 30), (0, .5), 1, .4, "lake", None, None, t, rot=-20 + 200 * 0 * u + 26 * u, sq=-.6, amb=am, ka=.12, rims=key, shade=shd, sh=0)
+    else:
+        u = q - T; dn = 330 * math.sin(math.pi * clamp(u / 1.7)) if u < 1.7 else 0; gel = v.get("gel", True); fz = _k(u, .5, .4) * gel; y = 1360 + dn - 80 * _k(u, 1.2, .5) + 10 * math.sin(t * 2.2); x = 630; ro = 8 * math.sin(t * 1.6) * _k(u, 1.5, .4)
+        for k in range(26): e = (u * .8 + k * .061) % 1; r = R(k); u < 3 and p.ell(x + 170 * (r.random() - .5) * 2 + 10 * math.sin(t * 6 + k), y - 60 - e * max(30, y - 60 - sf), 5 + 13 * r.random(), None, (220, 255, 250), (255, 255, 255), 3, a=.55 * (1 - e) * clamp(1.6 - u * .5))
+        p.c.save(); p.c.translate(x, y - 130); p.c.rotate(ro)
+        if fz > .02: p.path(soft([(-168, -186), (170, -190), (176, 168), (-172, 172)], 26), (150, 214, 250), (226, 246, 255), 8, a=.35 * fz)
+        bear(p, 0, 130, 236, ("shock" if u < .5 else "cold") if gel else ("shock" if u < .5 else "star"), (150, 30) if u < .5 or gel else (140, 40), (0, 0), .6 if u < .5 else .2, .4, "lake", None, None, 0 if fz > .9 else t, amb=(130, 210, 240), ka=.14 + .06 * fz, rims=[((220, 255, 255), 0, -7, .8)], shade=((10, 60, 110), 0, 12, .4), sh=0)
+        if fz > .02: p.path(soft([(-168, -186), (170, -190), (176, 168), (-172, 172)], 26), (190, 234, 255), None, a=.18 * fz); [p.path(poly(P_), WHITE, None, a=.55 * fz) for P_ in ([(-140, -160), (-104, -162), (-150, 40), (-154, -20)], [(-90, -162), (-76, -163), (-140, 110), (-148, 80)])]; p.curve([(60, -186), (90, -110), (70, -60), (110, 0)], None, WHITE, 4, .8 * fz); p.path(soft([(-168, -186), (170, -190), (176, 168), (-172, 172)], 26), None, (240, 252, 255), 7, a=fz)
+        p.c.restore()
+    # the water line on the lens
+    top = [(x, wv(x)) for x in range(-20, W + 41, 40)]; p.path(spline(top + [(W + 40, H), (-20, H)], True), (60, 170, 190), None, a=.20); p.curve(top, None, (236, 255, 255), 13, .85); p.curve([(x, y + 15) for x, y in top], None, (30, 110, 140), 8, .6)
+    if 0 < q - T < 1.1:
+        u = q - T; r = R(5)
+        for k in range(44): a = math.pi * (1.12 + .76 * r.random()); s_ = 420 + 700 * r.random(); x, y = 630 + math.cos(a) * s_ * u, sf + math.sin(a) * s_ * 1.35 * u + 1500 * u * u; y < sf + 20 and p.ell(x, y, 7 + 13 * r.random(), 9 + 16 * r.random(), (226, 250, 255), (120, 200, 226), 3, a=.95)
+        up = math.sin(math.pi * clamp(u / 1.0)); [p.path(spline([(630 + a * 60 - 34, sf + 20), (630 + a * (90 + 130 * u) - 16, sf - h * up * .6), (630 + a * (130 + 210 * u), sf - h * up), (630 + a * (90 + 130 * u) + 20, sf - h * up * .5), (630 + a * 60 + 40, sf + 20)], True), c_, (120, 200, 226), 5, a=.92 * clamp(1.5 - 1.2 * u)) for a, h, c_ in ((-1.5, 210, (196, 236, 250)), (1.5, 230, (196, 236, 250)), (-1.0, 340, (220, 247, 255)), (1.0, 320, (220, 247, 255)), (-.5, 430, (206, 242, 252)), (.55, 460, (206, 242, 252)), (0, 380, (232, 250, 255)))]
+    if q > T: [(p.ell(x, y + 40 * clamp(q - T - .3) * (k % 3), 9 + 5 * (k % 3), 13 + 6 * (k % 3), (220, 244, 255), WHITE, 3, a=.6 * clamp(2.6 - q + T))) for k, (x, y) in enumerate(((150, 720), (890, 660), (520, 640), (980, 980), (70, 1000), (740, 760)))]          # drops on the lens
+    if v.get("temp", "3 °C"): p.limb([(972, 1090), (972, 1330)], (110, 78, 74), 16, INK, 5); board(p, 952, 1030, v.get("temp", "3 °C"), 1.0, (70, 130, 230), WHITE, 1, 4, w=112)
+    snow(p, t, 40, 5, 30, .8, sf)
+
+# ------------------------------------------------------------------ 13. riding through Berlin
+@functools.lru_cache(1)
+def _avinguda():
+    def d(p):
+        r = R(12); vy = 1010; p.rr(0, 0, W, 1040, 0, grad(0, 1040, (54, 60, 140), (196, 110, 160), (255, 180, 120), (255, 224, 160)), None); p.glow(560, 960, 560, (255, 220, 150), .8); p.ell(660, 930, 60, None, (255, 244, 206), None)
+        for y, x, w_ in ((520, 200, 230), (640, 830, 280), (760, 300, 200), (440, 700, 180)): p.ell(x, y, w_, 14, (255, 200, 190), None, a=.5, blur=7)
+        for k in range(18): x = -20 + 64 * k; h = 40 + 70 * r.random(); p.rr(x, vy - h, x + 62, vy + 20, 0, mix((150, 90, 130), (190, 120, 130), r.random()), None)
+        x = 470; c = (110, 74, 124); p.path(poly([(x - 9, vy), (x + 9, vy), (x + 5, 640), (x - 5, 640)]), c, None); p.ell(x, 640, 33, None, grad(607, 673, (236, 200, 214), c), INK, 4); p.rr(x - 8, 560, x + 8, 612, 2, c, INK, 3); p.line([(x, 560), (x, 440)], (230, 110, 110), 6); p.ell(x, 438, 6, None, (255, 80, 70), None); p.glow(x, 438, 40, (255, 80, 70), .7); [p.line([(x - 31, 634 + 5 * k), (x + 31, 634 + 5 * k)], dark(c, .2), 2) for k in range(3)]
+    return layer(W, H, d)
+def manillar(p, lt, dur, v, t, first):
+    """Riding a bike through Berlin at sunset in first person: Bärli's paws on the bars, his face in the mirror, a pigeon in the basket. At `at` a parked car's door opens into the lane and the bell rings (`porta`: False = a clear road). vel: the number on the bike computer (default "25 km/h") · mobil: a pop-up on the phone holder at `at` (e.g. "€55")."""
+    at = v.get("at", dur * .55); dv = v.get("porta", True); br = _k(lt, at + .1, .4) if dv else 0; dist = min(lt, at + .1) + (0 if dv else max(0, lt - at - .1)) + (max(0, lt - at - .1) * .0); vx, vy = 540, 1010; sw = 1.6 * math.sin(t * 2.2) * (1 - br); p.c.save(); p.c.rotate(sw * .5, 540, 1400); p.c.translate(540, 1010); p.c.scale(1.05, 1.05); p.c.translate(-540, -1010); p.image(_avinguda(), 0, 0); p.rr(-60, -60, 2, 1040, 0, grad(0, 1040, (54, 60, 140), (196, 110, 160), (255, 180, 120), (255, 224, 160)), None)
+    P = lambda x, z: (vx + x * z, vy + 560 * z)          # x in px at z = 1
+    p.poly([(-40, vy + 8), (W + 40, vy + 8), (W + 40, H + 40), (-40, H + 40)], grad(vy, H, (110, 84, 118), (62, 52, 84)), None); p.poly([P(-330, .01), P(330, .01), P(330, 1.9), P(-330, 1.9)], grad(vy, 1700, (170, 84, 96), (176, 66, 74)), None); [p.poly([P(x - 12, .02), P(x + 12, .02), P(x + 12, 1.9), P(x - 12, 1.9)], WHITE, None, a=.9) for x in (-330, 330)]
+    for k in range(16):          # marks running towards us
+        u = ((k - dist * 3.2) % 16) / 16; z = .02 + 1.9 * (1 - u) ** 2.6; z2 = .02 + 1.9 * (1 - min(1, u + .02)) ** 2.6
+        p.line([P(-330, z), P(330, z)], (120, 40, 60), 1 + 3 * z, .35); k % 2 and [p.poly([P(x - 14, z), P(x + 14, z), P(x + 14, z2), P(x - 14, z2)], WHITE, None, a=.8) for x in (900, -900)]
+        if k % 8 == 0: b0 = lambda a, b: P(a * 1.2, max(.02, z * (1 - b * .0016)));  [p.ell(*P(s_ * 80, z), 62 * z, 26 * z, None, WHITE, 11 * z + 1) for s_ in (-1, 1)]; p.line([P(-80, z), (P(-20, z)[0], P(0, z)[1] - 40 * z), (P(56, z)[0], P(0, z)[1] - 40 * z), P(80, z)], WHITE, 11 * z + 1); p.line([P(-80, z), P(10, z), (P(56, z)[0], P(0, z)[1] - 40 * z)], WHITE, 11 * z + 1)
+    items = []          # houses, trees, lamps, cars in depth order
+    for sd in (-1, 1):
+        for k in range(9): items.append((((k + (sd > 0) * .4 - dist * .55) % 9) / 9, sd, "casa", k))
+        for k in range(8): items.append((((k + (sd > 0) * .5 - dist * .49) % 8) / 8, sd, "arbre", k))
+    for k in range(7): items.append((((k - dist * .43) % 7) / 7, 1, "cotxe", k))
+    items = [(u, s_, n_, k) for u, s_, n_, k in items if u > .03]; items.sort(reverse=True)
+    for u, sd, nm, k in items:
+        z = .03 + 1.5 * (1 - u) ** 2.4; r = R(k * 7 + (sd > 0)); fd = clamp((1 - u) * 5); haze = clamp(u * 1.25 - .3)
+        if nm == "casa":
+            x0 = sd * 1500; z2 = z * 1.42; h = 1500 + 500 * r.random(); c = mix([(226, 170, 120), (200, 130, 130), (150, 150, 180), (226, 200, 150), (170, 110, 130)][k % 5], (250, 180, 140), haze); q = lambda y, zz: (vx + x0 * zz, vy + 560 * zz - y * zz); p.path(poly([q(0, z), q(h, z), (q(h, z)[0] + sd * 900 * z, q(h, z)[1]), (q(0, z)[0] + sd * 900 * z, q(0, z)[1])]), dark(c, .22), ol(c), 5 * min(1, z * 3), a=fd); p.path(poly([q(0, z), q(h, z), q(h, z2), q(0, z2)]), c, ol(c), 5 * min(1, z * 3), a=fd); p.path(poly([q(h, z), q(h + 90, z), q(h + 90, z2), q(h, z2)]), (150, 70, 74), INK, 4 * min(1, z * 3), a=fd); p.path(poly([q(0, z), q(250, z), q(250, z2), q(0, z2)]), dark(c, .3), None, a=fd * .8)
+            for i in range(4):
+                za, zb = z + (z2 - z) * (i + .22) / 4, z + (z2 - z) * (i + .74) / 4
+                for j in range(4): y = 330 + 330 * j; y + 210 < h and p.path(poly([q(y, za), q(y + 210, za), q(y + 210, zb), q(y, zb)]), (255, 216, 130) if r.random() < .55 else dark(c, .5), WHITE, 5 * min(1.4, z), a=fd)
+        elif nm == "arbre":
+            x, y = P(sd * 1120, z); g = mix((90, 130, 96), (250, 180, 140), haze); p.limb([(x, y), (x + 6 * z, y - 420 * z)], mix((92, 62, 66), (250, 180, 140), haze), 44 * z + 1, INK, 5 * z); [p.ell(x + a * 210 * z, y - (520 + b * 170) * z, 190 * z, 160 * z, light(g, .12 * (q % 3)), INK, 5 * z) for q, (a, b) in enumerate(((-.8, 0), (.8, .1), (0, .9), (-.4, 1.4), (.5, 1.5), (0, .2)))]
+        else:
+            x, y = P(600, z); c = mix([(80, 140, 200), (230, 200, 90), (220, 220, 230), (200, 80, 80)][k % 4], (250, 180, 140), haze); s_ = z * 1.15; W5 = lambda a, b: (x + a * s_, y - b * s_); p.ell(x, y + 8 * s_, 230 * s_, 24 * s_, (20, 10, 40), None, a=.4, blur=6 * z + 1)
+            [p.rr(*W5(a, 60), *W5(a + 60, -14), 12 * s_, (24, 22, 34), INK, 3) for a in (-186, 126)]; p.path(soft([W5(-200, 40), W5(200, 40), W5(206, 190), W5(150, 220), W5(110, 340), W5(-110, 340), W5(-150, 220), W5(-206, 190)], 24 * s_), c, INK, 6 * min(1, z * 1.6)); p.path(soft([W5(-126, 214), W5(126, 214), W5(96, 322), W5(-96, 322)], 12 * s_), (60, 60, 100), INK, 4 * z + 1); [p.rr(*W5(a, 176), *W5(a + 60, 130), 8 * s_, (255, 60, 70), INK, 3) for a in (-190, 130)]; p.rr(*W5(-60, 110), *W5(60, 74), 3, WHITE, INK, 2)
+    if dv and lt > at - .02:          # the door of the car we are about to pass
+        o = ease_back(prog(lt, at, .3)); z = .80; x, y = P(560, z); c = (214, 70, 80); p.ell(x + 90, y + 10, 330, 30, (20, 10, 40), None, a=.5, blur=9)
+        [p.ell(x + a, y - 14, 58, 66, (24, 22, 34), INK, 7) for a in (60,)]; p.path(soft([(x - 40, y - 40), (x + 460, y - 40), (x + 460, y - 420), (x + 130, y - 420), (x + 30, y - 260), (x - 46, y - 230)], 30), c, INK, 8); p.path(soft([(x + 60, y - 256), (x + 460, y - 256), (x + 460, y - 392), (x + 144, y - 392)], 14), (60, 60, 100), INK, 6); p.rr(x - 44, y - 200, x + 10, y - 150, 8, (255, 60, 70), INK, 5)
+        w_ = 310 * o; D = soft([(x + 60, y - 60), (x + 60 - w_, y - 20), (x + 60 - w_, y - 250), (x + 60 - w_ * .8, y - 430), (x + 90, y - 400)], 18); p.path(D, light(c, .1), INK, 9); w_ > 60 and p.path(soft([(x + 56, y - 250), (x + 76 - w_, y - 236), (x + 70 - w_ * .78, y - 396), (x + 76, y - 372)], 12), (150, 200, 226), INK, 6); p.rr(x + 80 - w_, y - 196, x + 130 - w_, y - 180, 4, (240, 240, 244), INK, 4)
+        L = who(40, cut="shirt", glasses=True); L["tall"] = 1.0; fig(p, x + 60, y + 120, 1.0, L, dict(lean=-8, head=-6, an=(-40, -20), af=(-20, -10), ln=(3, 0), lf=(-3, 0)), "front", t, (150, 90, 130), .2, [((255, 210, 150), -6, -5, .8)], ((40, 20, 70), 10, 6, .4), face="o", look=-1.6) if False else None
+    p.c.restore()
+    # the bike: basket, bars, paws, mirror; everything leans with the road
+    p.c.save(); p.c.translate(540, 1700); p.c.rotate(-sw * 2.4 + 5 * br * math.sin(lt * 30) * clamp(1 - (lt - at) * 1.4)); p.c.translate(-540, -1700 + 5 * math.sin(t * 17) * (1 - br)); am = (120, 70, 120); rm = [((255, 206, 140), 0, -9, .9)]
+    def bici(z):
+        z.path(spline([(360, 1520), (720, 1520), (684, 1760), (396, 1760)], True), (170, 118, 76), INK, 8)
+        with inside(z, spline([(360, 1520), (720, 1520), (684, 1760), (396, 1760)], True)): [z.line([(330 + 40 * k, 1500), (360 + 37 * k, 1780)], (120, 76, 56), 8) for k in range(11)]; [z.line([(340, 1540 + 34 * k), (740, 1540 + 34 * k)], (206, 156, 100), 13) for k in range(7)]
+        z.rr(346, 1500, 734, 1536, 16, (200, 146, 92), INK, 8); z.limb([(540, 1690), (540, 1990)], (52, 60, 80), 48, INK, 8); z.curve([(-40, 1760), (150, 1728), (330, 1790), (540, 1776), (750, 1790), (930, 1728), (1120, 1760)], None, INK, 54); z.curve([(-40, 1760), (150, 1728), (330, 1790), (540, 1776), (750, 1790), (930, 1728), (1120, 1760)], None, (196, 202, 220), 38); z.curve([(-40, 1750), (150, 1718), (330, 1780), (540, 1766), (750, 1780), (930, 1718), (1120, 1750)], None, WHITE, 8, .7)
+        for s_ in (-1, 1): x = 540 + s_ * 420; z.limb([(x - s_ * 70, 1748), (x + s_ * 200, 1756)], (60, 44, 56), 66, INK, 8); z.limb([(x - s_ * 60, 1690), (x + s_ * 90, 1668)], (70, 72, 90), 14, INK, 5)
+    lit(p, bici, (-60, 1480, 1140, 1990), amb=am, ka=.18, rims=rm)
+    def pigeon2(z):          # a pigeon enjoying the ride
+        y = 1500 - 6 * abs(math.sin(t * 8)); z.path(spline([(470, y + 40), (430, y - 40), (470, y - 110), (560, y - 120), (640, y - 60), (700, y - 20), (640, y + 40)], True), (138, 146, 176), INK, 7); z.path(spline([(520, y - 60), (600, y - 70), (690, y - 20), (600, y + 10), (530, y - 6)], True), (108, 116, 150), INK, 5); z.path(spline([(452, y - 60), (446, y - 140), (490, y - 178), (532, y - 140), (536, y - 70), (490, y - 44)], True), (110, 150, 150), INK, 7); z.path(spline([(452, y - 74), (490, y - 54), (534, y - 80), (536, y - 60), (490, y - 36), (452, y - 54)], True), (170, 100, 180), None); z.ell(490, y - 146, 38, 36, (120, 130, 164), INK, 7); z.ell(476, y - 152, 13, None, (255, 170, 60), INK, 4); z.ell(474, y - 152, 6 + 4 * br, None, INK, None); z.path(poly([(452, y - 146), (420, y - 134), (454, y - 128)]), (90, 80, 90), INK, 4); z.path(spline([(450, y - 160), (464, y - 196), (520, y - 194), (532, y - 158)], True), (240, 90, 80), INK, 6); z.rr(444, y - 168, 538, y - 152, 6, WHITE, INK, 5); [z.path(spline([(530, y - 100), (600 + 60 * k * .4, y - 130 + 20 * k + 16 * math.sin(t * 14 + k)), (640 + 20 * k, y - 96 + 20 * k + 20 * math.sin(t * 14 + k)), (534, y - 82)], True), (240, 200, 80), INK, 4) for k in range(2)]
+    lit(p, pigeon2, (400, 1260, 760, 1560), amb=am, ka=.15, rims=[((255, 214, 150), 6, -6, .9)], shade=((50, 30, 90), -8, 8, .4))
+    ring = _bump(lt, at, .5) if dv else _bump(lt % 2.6, 1.2, .4); fu = (128, 78, 46)
+    def potes(z):
+        for s_ in (-1, 1):
+            x = 540 + s_ * 440; part(z, taper([(540 + s_ * 660, 2060), (540 + s_ * 560, 1880), (x + s_ * 20, 1790)], (240, 200, 160)), v.get("jaqueta", (244, 130, 50)), 8); [z.curve([(540 + s_ * (520 + 34 * k), 1836 + 60 * k), (540 + s_ * (600 + 34 * k), 1880 + 50 * k)], None, dark((244, 130, 50), .3), 6, .6) for k in range(3)]; part(z, spline([(x - 84, 1744), (x - 70, 1676), (x, 1652), (x + 74, 1678), (x + 88, 1748), (x + 62, 1822), (x, 1838), (x - 62, 1820)], True), fu, 9); [z.curve([(x - 40 + 40 * k, 1664), (x - 44 + 44 * k, 1712)], None, dark(fu, .5), 7) for k in range(3)]
+            a = 24 * ring * (s_ < 0); part(z, taper([(x - s_ * 66, 1746), (x - s_ * 118, 1726 - a), (x - s_ * 146, 1742 - a)], (54, 50, 42)), fu, 8)
+    lit(p, potes, (-60, 1620, 1140, 1990), amb=am, ka=.20, rims=rm, shade=((40, 20, 70), 0, 14, .4))
+    p.ell(300, 1716 - 10 * ring, 46, 40, (222, 226, 240), INK, 7); p.ell(288, 1702 - 10 * ring, 14, 9, WHITE, None); ring > .05 and [p.curve([(300 + s_ * (62 + 26 * k), 1660 - 20 * k), (300 + s_ * (80 + 30 * k), 1700), (300 + s_ * (62 + 26 * k), 1740 + 20 * k)], None, WHITE, 9, ring) for s_ in (-1, 1) for k in range(2)]
+    p.limb([(258, 1740), (226, 1560), (182, 1420)], (52, 60, 80), 15, INK, 6); mx, my = 182, 1322; p.ell(mx, my, 118, None, (52, 60, 80), INK, 8)          # the mirror
+    with inside(p, skia.Path().addCircle(mx, my, 102)): p.rr(mx - 110, my - 110, mx + 110, my + 110, 0, grad(my - 110, my + 110, (120, 90, 160), (255, 190, 140)), None); sp = dist * 260; [p.rr(mx - 130 + (k * 80 + sp) % 320 - 30, my - 60, mx - 90 + (k * 80 + sp) % 320 - 20, my + 110, 0, (150, 90, 130), None, a=.7) for k in range(4)]; bear(p, mx, my + 176, 196, "shock" if br > .2 else v.get("cara", "happy"), (225, -45), (0, 0), .8 if br > .2 else .2, .3, "puffer", "hardhat" if v.get("casc", True) else None, None, t, rot=3 * math.sin(t * 5), amb=am, ka=.12, rims=rm, sh=0); p.path(poly([(mx - 90, my + 60), (mx - 10, my - 110), (mx + 20, my - 110), (mx - 60, my + 90)]), WHITE, None, a=.22)
+    p.ell(mx, my, 103, None, None, (230, 234, 246), 8)
+    s_ = .92; p.rr(546, 1650, 746, 1748, 16, (30, 30, 42), INK, 7); km = 0 if br > .5 else None; p.text(646, 1698, "0 km/h" if km == 0 else v.get("vel", "25 km/h"), 48, (120, 255, 190), max_w=180)
+    p.c.restore()
+    if br < .5: [p.line([(540 + math.cos(a) * z, 1060 + math.sin(a) * z), (540 + math.cos(a) * (z + 130), 1060 + math.sin(a) * (z + 130))], WHITE, 5, .34) for a, z in ((((k * 2.39 + int(t * 14) * .7) % 6.28), 520 + 60 * (k % 4)) for k in range(9))]
+    if v.get("mobil"): board(p, 540, 1130, v["mobil"], 1.5, (232, 50, 60), WHITE, ease_back(prog(lt, at + .15, .35)), -5)
+
+SETS = {"davant": davant, "vago6": vago6, "spaeti": spaeti, "doner": doner, "espiell": espiell, "cartera": cartera, "pfand": pfand, "espera": espera, "museu": museu, "detalls": detalls, "altbau": altbau, "llac": llac, "manillar": manillar}
 EVENTS = {"davant": lambda v, d, f: [(v.get("at", d * .62), "thud" if v.get("veu", "no") == "no" else "pop")] if v.get("veu", "no") else [], "vago6": lambda v, d, f: [(v["alba"], "whoosh"), (v["alba"] + .45, "pop")] if v.get("alba") is not None else [], "spaeti": lambda v, d, f: [(v.get("at", 1.2), "cash")] if v.get("preu") else [], "doner": lambda v, d, f: [(v.get("at", d * .72), "cash")] if v.get("abans") else [(x, "pop") for x in (v.get("omple") or [d * .16, d * .30, d * .42])[:3]],
-          "espiell": lambda v, d, f: [(v.get("at", 1.0), "pop")] if v.get("qui") else [], "cartera": lambda v, d, f: [(v.get("at", d * .45), "cash" if v.get("mode") == "plena" else "pop")], "pfand": lambda v, d, f: [(a + .7, "cash") for a in (v.get("torna") or [d * .22, d * .56])]}
+          "espiell": lambda v, d, f: [(v.get("at", 1.0), "pop")] if v.get("qui") else [], "cartera": lambda v, d, f: [(v.get("at", d * .45), "cash" if v.get("mode") == "plena" else "pop")], "pfand": lambda v, d, f: [(a + .7, "cash") for a in (v.get("torna") or [d * .22, d * .56])],
+          "espera": lambda v, d, f: [(v.get("at") or d * .78, "thud")], "museu": lambda v, d, f: [(v.get("at", d * .5), "cash"), (v.get("at", d * .5) + .1, "pop")], "detalls": lambda v, d, f: [((v.get("pas") or d / len(v.get("what") or [0] * 4)) * k, "whoosh") for k in range(1, len(v.get("what") or [0] * 4))],
+          "altbau": lambda v, d, f: [(v.get("at", d * .58), "thud"), (v.get("at", d * .58) + .3, "pop")], "llac": lambda v, d, f: [(v.get("at", d * .30) + .55, "whoosh")], "manillar": lambda v, d, f: [(v.get("at", d * .55), "ding" if False else "pop")]}
