@@ -42,6 +42,28 @@ def recent_photos(story_path, days=14):
                     if sc.get(k): used.setdefault(sc[k], name)
     return used
 
+def _drawings(st):
+    """The drawn sets of a story; the club door counts per place, because the place changes with the story seed."""
+    out = {}
+    for k, sc in enumerate(st.get("scenes", [])):
+        v = sc.get("toon")
+        if not v: continue
+        n = v.get("set")
+        if n == "porta": n += ":" + (v.get("lloc") or ("mao" if v.get("wall") else ["mao", "contenidor", "formigo", "pati", "soterrani"][(int(st.get("seed", 0)) % 97 + int(v.get("var", 0))) % 5]))
+        out.setdefault(n, k + 1)
+    return out
+def repeated_drawings(story_path, st, days=7):
+    """31 Dec 2026 (Gabriel: "no sempre pillar coses tan semblants quan parles de festa"): the same drawn set in another reel of the 7 days before."""
+    base = os.path.dirname(os.path.abspath(story_path)); me = os.path.basename(base); mine = _drawings(st); hit = {}
+    try: d0 = datetime.date.fromisoformat(me[:10])
+    except ValueError: return []
+    for p in glob.glob(os.path.join(os.path.dirname(base), "*", "story.json")) if mine else []:
+        n = os.path.basename(os.path.dirname(p))
+        try:
+            if n == me or not 0 <= (d0 - datetime.date.fromisoformat(n[:10])).days <= days: continue
+            for q in _drawings(json.load(open(p))): hit.setdefault(q, []).append(n)
+        except Exception: continue
+    return [f"scene {k}: drawn set '{q}' was already in {len(hit[q])} reel(s) of the last {days} days ({', '.join(sorted(hit[q])[-2:])}). Pick another set, or another `lloc` for the club door" for q, k in mine.items() if q in hit]
 def check(story_path):
     st = json.load(open(story_path)); sc = st["scenes"]; B, Wn, G = [], [], []   # blockers, warnings, good
     if st.get("date", os.path.basename(os.path.dirname(os.path.abspath(story_path)))[:10]) >= "2026-12-15":   # same defaults as build.py
@@ -179,6 +201,7 @@ def check(story_path):
                   "Lead with the concrete thing (\"Berlin's shops close for four days.\"), put Christmas / New Year in sentence two")
     if re.search(r"(?i)christmas market|weihnachtsmarkt", say0):
         Wn.append("Christmas-market hook: 0 of 4 market reels broke out (saturated topic). Only with a truly new angle")
+    Wn.extend(repeated_drawings(story_path, st))
     # v7 (19 Dec 2026): series fatigue guard. TOURIST vs LOCAL ran 12 episodes in ~10 days (still breaking out, but one remake flopped)
     ser = (st.get("series") or "").upper()
     if ser:

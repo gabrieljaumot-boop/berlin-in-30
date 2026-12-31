@@ -80,7 +80,7 @@ def cabina(p, lt, dur, v, t, first):
                 p.ell(x, y - j, 58 * s, 66 * s, c, None); p.rr(x - 84 * s, y + 52 * s - j, x + 84 * s, y + 260, 40 * s, c, None)
                 if q < .75 * up + .15: sd = 1 if q < .4 else -1; p.limb([(x + sd * 66 * s, y + 90 * s - j), (x + sd * 110 * s, y - 10 * s - j), (x + sd * 84 * s, y - 130 * s * (.4 + .6 * up) - j)], c, 34 * s, None)
                 p.curve([(x - 52 * s, y - 30 * s - j), (x - 28 * s, y - 56 * s - j), (x, y - 65 * s - j), (x + 28 * s, y - 56 * s - j), (x + 52 * s, y - 30 * s - j)], None, (255, 206, 130), 9 * s, .7)
-            else: a = 46 * up - 50 * (1 - up); person(p, x, y + 330 * s - j, s * 1.12, seed=i * 3 + row, t=t + q, arms=(a if q < .7 else -20, a if q > .25 else 10), face="open", eyes_="happy" if i % 2 else "open", talk=b)
+            else: a = 62 * up - 50 * (1 - up); person(p, x, y + 330 * s - j, s * 1.12, seed=i * 3 + row, t=t + q, dance=1, light=((120, 30, 40), (255, 190, 110), -1 if x < 540 else 1, .14, .34), **raver(i * 5 + row * 3 + SHIFT[0]), arms=(a if q < .7 else -20, a if q > .25 else 10), face="open", eyes_="happy" if i % 2 else "open", talk=b)
     p.rr(-20, 1210, W + 20, 1250, 0, (255, 160, 90), None, a=.25, blur=14)
     p.poly([(-20, 1262), (W + 20, 1262), (W + 20, H + 20), (-20, H + 20)], grad(1262, 1700, (62, 42, 56), (26, 16, 30)), INK, 7); p.line([(0, 1268), (W, 1268)], (255, 178, 110), 5, .8)                       # the desk
     for sd, x in ((-1, 215), (1, 865)):                                                                                    # turntables
@@ -142,7 +142,7 @@ def boira(p, lt, dur, v, t, first):
             _sil(p, x, y, s, i * 5 + row * 2, t, c, (255, 128, 90) if row else (255, 176, 130))
         z = (t * 30 * (row + 1)) % 500; [p.ell(-150 + 330 * k + z * .6, y + 6 - 60 * s, 270, 62 + 26 * row, (255, 96, 74), None, a=.26 - .05 * row, blur=36) for k in range(5)]
     op = v.get("ull") is not None and lt > v["ull"]; j = 20 * b; p.c.drawPath(poly([(500, 0), (580, 0), (730, 1440), (350, 1440)]), p.paint(grad(0, 1440, (255, 236, 220, 30), (255, 236, 220, 130)), .8, blur=18, mode="Screen")); p.ell(540, 1432, 190, 30, (255, 230, 210), None, a=.5, blur=16)
-    shadow(p, 540, 1436, 84); person(p, 540, 1436 - j, 1.08, seed=v.get("qui", 3), t=t, arms=(58, 74), face="open" if op else "smile", eyes_="shock" if op else "closed", cut="tee", top=(240, 236, 230), legs_col=(44, 40, 58), extra=2)
+    shadow(p, 540, 1436, 84); person(p, 540, 1436 - j, 1.08, seed=3, t=t, arms=(58, 74), face="open" if op else "smile", eyes_="shock" if op else "closed", dance=.75, light=((90, 6, 20), (255, 236, 214), -1, .12, .3), **dict(raver([3, 1, 6, 4, 8, 9][(v.get("qui", 0) + SHIFT[0]) % 6])))
     if st > 0: p.rr(0, 0, W, H, 0, (255, 226, 210), None, a=.13 * st)
     decor.heads(p, t, 1700)
 
@@ -217,18 +217,23 @@ def _shoes(p, x, y, k, t):
     for sd in (-1, 1): z = 9 * max(0, math.sin(t * 6.6 + sd + k)); p.line([(x + sd * 30, y - 74), (x + sd * 30, y - 24 - z)], INK, 40); p.line([(x + sd * 30, y - 74), (x + sd * 30, y - 24 - z)], c[1], 29); p.path(spline([(x + sd * 30 - 27, y - z * .3), (x + sd * 30 - 26, y - 34 - z), (x + sd * 30, y - 42 - z), (x + sd * 30 + 27, y - 34 - z), (x + sd * 30 + 29, y - z * .3)], True), c[0], INK, 5); p.line([(x + sd * 30 - 24, y - 8), (x + sd * 30 + 26, y - 8)], light(c[0], .5), 6)
 def lavabo(p, lt, dur, v, t, first):
     """The club toilets, where strangers become best friends. Acid green. at: second the middle door flies open and four people fall out · diu: what the friend says (bubble) · pis: number of feet pairs behind the left door."""
+    from . import toonkit; toonkit.LIGHT[0] = ((20, 70, 50), (226, 255, 190), -1, .10, .22)
+    try: _lavabo(p, lt, dur, v, t, first)
+    finally: toonkit.LIGHT[0] = None
+def _lavabo(p, lt, dur, v, t, first):
     p.image(_wc(), 0, 0); f = 1 if math.sin(t * 17) > -.85 or math.sin(t * 2.7) < .5 else .35; at = v.get("at"); o = ease_back(prog(lt, at, .3)) if at is not None else 0
     for x in (300, 780): p.rr(x - 170, 250, x + 170, 284, 12, mix((90, 130, 100), (240, 255, 224), f), INK, 6); p.glow(x, 268, 460, (210, 255, 170), .55 * f)
     [_shoes(p, 120 + 74 * k, 1196, k, t) for k in range(v.get("pis", 2))]; _shoes(p, 884, 1196, 3, t); b = _beat(t)
     if o > 0:
         x0, x1 = 390, 690; p.rr(x0, 612, x1, 1186, 0, grad(612, 1186, (34, 22, 60), (120, 40, 110)), INK, 6); p.rr(x0 + 90, 1040, x1 - 90, 1170, 30, WHITE, INK, 6); p.rr(x0 + 80, 930, x1 - 80, 1050, 12, (232, 238, 240), INK, 6)
+        if o < .95: z = 300 * (1 - clamp(o)); p.rr(x0, 612, x0 + z, 1106, 4, (238, 190, 72), INK, 6)
         w = 300 * (1 - .8 * o); p.poly([(x0, 612), (x0 - 8 - (300 - w) * .28, 590), (x0 - 8 - (300 - w) * .28, 1140), (x0, 1106)], dark((238, 190, 72), .2), INK, 6)
         for k, (dx, y, s, sd) in enumerate(((-92, 1250, .84, 12), (78, 1246, .84, 6), (-104, 1376, .98, 9), (112, 1392, 1.0, 22))):
             q = ease_out(prog(lt, at + .07 * k, .42)); j = 16 * _beat(t, k)
-            if q > 0: shadow(p, 540 + dx * q, 1180 + (y - 1180) * q, 60 * s); person(p, 540 + dx * q, 1180 + (y - 1180) * q - j, s * (.7 + .3 * q), seed=sd, t=t + k, arms=[(70, 20), (10, 72), (64, 68), (-40, 60)][k], face="open", eyes_="happy" if k % 2 else "open", talk=b, hold=glass if k == 1 else None)
+            if q > 0: shadow(p, 540 + dx * q, 1180 + (y - 1180) * q, 60 * s); person(p, 540 + dx * q, 1180 + (y - 1180) * q - j, s * (.7 + .3 * q), seed=sd, t=t + k, dance=1, **raver(sd + SHIFT[0]), arms=[(70, 20), (10, 72), (64, 68), (-40, 60)][k], face="open", eyes_="happy" if k % 2 else "open", talk=b, hold=glass if k == 1 else None)
     else: _shoes(p, 540, 1196, 2, t); _shoes(p, 480, 1196, 1, t + 1); _shoes(p, 610, 1196, 0, t + 2)
     for sd, x, s, fl in ((5, 165, 1.12, False), (10, 925, 1.12, True)):
-        shadow(p, x, 1440, 78); person(p, x, 1440 - 5 * b, s, seed=sd, t=t, flip=fl, arms=(-50, 42 if fl else 30), face="open" if (at is not None and lt > at) or fl else "smile", eyes_="shock" if at is not None and at < lt < at + .9 else "open", look=(.8, -.1), talk=_beat(t * .8), cut="knit" if fl else "jacket", top=(240, 120, 150) if fl else (70, 60, 92), hold=None if fl else lambda q, a, c: phone(q, a, c, (240, 255, 200)))
+        shadow(p, x, 1440, 78); person(p, x, 1440 - 5 * b, s, seed=sd, t=t, flip=fl, dance=.25, **(raver(4 + SHIFT[0]) if fl else raver(5 + SHIFT[0])), arms=(-50, 42 if fl else 30), face="open" if (at is not None and lt > at) or fl else "smile", eyes_="shock" if at is not None and at < lt < at + .9 else "open", look=(.8, -.1), talk=_beat(t * .8), hold=None if fl else lambda q, a, c: phone(q, a, c, (240, 255, 200)))
     if v.get("diu"): bubble(p, 700, 850, v["diu"], pop(lt, v.get("diu_at", .5)), .92, 1)
     p.rr(0, 0, W, H, 0, (170, 255, 120), None, a=.06 * f, mode="Screen")
 
@@ -258,6 +263,8 @@ def _planks(p):
     p.rr(-20, 1580, W + 20, H + 10, 0, grad(1580, H, (112, 70, 58), (52, 32, 40)), INK, 7); [p.line([(540 + (x - 540) * .9, 1584), (540 + (x - 540) * 1.5, H)], (60, 36, 40), 5) for x in range(-300, 1500, 110)]
 def guarda(p, lt, dur, v, t, first):
     """The cloakroom at 6 am: four hundred black jackets and one lost ticket. Warm amber. a: number on the ticket · at: second the pile of coats lands on the counter · diu: bubble text."""
+    with lighting((90, 40, 40), (255, 214, 140), 1, .12, .32): _guarda(p, lt, dur, v, t, first)
+def _guarda(p, lt, dur, v, t, first):
     p.image(_rack(), 0, 0); at = v.get("at", 1.2); q = ease_out(prog(lt, at, .28)); hit = lt - at - .2; sk = 6 * math.sin(hit * 50) * math.exp(-8 * hit) if hit > 0 else 0
     for x in (270, 810): sw = 5 * math.sin(t * 1.2 + x); p.line([(x, 0), (x + sw, 560)], INK, 6); p.path(soft([(x + sw - 74, 612), (x + sw - 26, 556), (x + sw + 26, 556), (x + sw + 74, 612)], 8), (206, 84, 62), INK, 6); p.ell(x + sw, 616, 24, 17, (255, 244, 200), None); p.glow(x + sw, 640, 470, (255, 206, 120), .75); p.c.drawPath(poly([(x + sw - 70, 616), (x + sw + 70, 616), (x + 330, 1330), (x - 330, 1330)]), p.paint(grad(616, 1330, (255, 220, 140, 120), (255, 190, 110, 0)), .6, blur=22, mode="Screen"))
     b = _beat(t * .5); person(p, 330, 1470, 1.22, seed=v.get("qui", 13), t=t, arms=(-20, 40) if lt < at else (66, 70), face="flat" if lt < at else "open", brow=-.8, eyes_="open" if lt < at else "shock", look=(.6, 0), cut="shirt", top=(70, 130, 140), extra=5); sweat(p, 330, 1070, t) if lt > at else None
@@ -266,7 +273,7 @@ def guarda(p, lt, dur, v, t, first):
     for k in range(n):                                                                                                      # the pile
         z = ease_out(prog(lt, at + .035 * k - .25, .3)); y = 1284 - 40 * k; c = [(40, 38, 52), (58, 52, 68), (34, 36, 52), (66, 60, 76), (214, 82, 74), (46, 42, 58), (54, 50, 64), (36, 34, 48), (238, 190, 84)][k]; x = 640 + 16 * math.sin(k * 2.3) + sk * k * .5
         if z > 0: yy = y - 900 * (1 - z); p.path(spline([(x - 150 + 5 * k, yy), (x - 156 + 5 * k, yy - 34), (x - 60, yy - 52), (x + 60, yy - 46), (x + 152 - 5 * k, yy - 36), (x + 150 - 5 * k, yy + 2)], True), c, ol(c), 6); p.curve([(x - 130, yy - 28), (x - 40, yy - 40), (x + 110, yy - 32)], None, light(c, .3), 5, .8); p.limb([(x + (120 if k % 2 else -120), yy - 16), (x + (170 if k % 2 else -168), yy + 6), (x + (166 if k % 2 else -160), yy + 40)], c, 26, ol(c), 5)
-    shadow(p, 940, 1640, 90); person(p, 940, 1640, 1.42, seed=v.get("client", 7), t=t, flip=True, arms=(-50, 64), face="smile" if lt < at else "open", eyes_="open" if lt < at else "happy", talk=b, look=(.7, 0), hold=lambda z, a, c: (z.rr(a - 34, c - 58, a + 34, c + 2, 6, (255, 240, 200), INK, 5), None))
+    shadow(p, 940, 1640, 90); person(p, 940, 1640, 1.42, seed=v.get("client", 7), t=t, flip=True, dance=.5, **raver(v.get("client", 0) + SHIFT[0]), arms=(-50, 64), face="smile" if lt < at else "open", eyes_="open" if lt < at else "happy", talk=b, look=(.7, 0), hold=lambda z, a, c: (z.rr(a - 34, c - 58, a + 34, c + 2, 6, (255, 240, 200), INK, 5), None))
     with p.at(792, 1180, 1.05, rot=-4 + 5 * math.sin(t * 2)):
         if v.get("a"): k = pop(lt, .15); p.rr(-74 * k, -50 * k, 74 * k, 50 * k, 12, (255, 240, 200), INK, 6); p.ell(-54 * k, 0, 9 * k, None, (90, 50, 50), None); p.text(12, 0, v["a"], 74 * k, RED, max_w=100)
     if v.get("diu"): bubble(p, 340, 900, v["diu"], pop(lt, v.get("diu_at", at + .5)), .95, 1)

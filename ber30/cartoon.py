@@ -104,7 +104,7 @@ def shows_photo(v, lt):
     return bool(v.get("_photo")) and lt >= v.get("photo_at", 0) and lt < v.get("photo_until", 1e9)
 _surf = {}
 # depth per set: wet = the floor mirrors what stands above this y (a = strength), night = coloured lights near the lens, heads = dark crowd in front of the camera
-DEPTH = {"marxa": dict(wet=1440, a=.3, night=True), "club_ext": dict(wet=1420, night=True), "porta": dict(wet=1440, night=True), "marato": dict(wet=1440, a=.4, night=True, heads=1730), "punks": dict(night=True), "sbahn_nit": dict(wet=1440, night=True), "tor": dict(wet=1452, a=.22, night=True),
+DEPTH = {"marxa": dict(wet=1440, a=.3, night=True), "club_ext": dict(wet=1420, night=True), "porta": dict(wet=1440, night=True), "marato": dict(night=True), "punks": dict(night=True), "sbahn_nit": dict(wet=1440, night=True), "tor": dict(wet=1452, a=.22, night=True),
          "alex": dict(wet=1440, night=True), "turo": dict(night=True), "pisos": dict(night=True), "premsa": dict(night=True), "casino": dict(night=True), "roda": dict(night=True), "aeroport": dict(night=True), "patinet": dict(bokeh=0), "dni": dict(bokeh=0), "altar": dict(bokeh=0), "peixera": dict(bokeh=0), "got": dict(night=True), "cabina": dict(bokeh=0), "boira": dict(bokeh=0), "cua": dict(bokeh=0), "lavabo": dict(wet=1452, a=.16, bokeh=0), "guarda": dict(bokeh=0), "matinada": dict(bokeh=0), "piscina": dict(bokeh=0), "calendari": dict(bokeh=0)}
 def frame(v, lt, dur, first=False, t=None):
     """One full-screen frame (PIL RGB). v["shade"] 0..1: darkens the area behind the text."""
@@ -115,7 +115,7 @@ def frame(v, lt, dur, first=False, t=None):
     if not full:
         k = 1 + .04 * clamp(lt / max(1, dur)); c.save(); c.translate(540, 1240); c.scale(k, k); c.translate(-540, -1240)                # slow, even push-in
         SETS[v["set"]](p, lt, dur, v, T, first); fx = DEPTH.get(v["set"], {}); c.restore()
-        if fx.get("wet"): decor.reflect(p, s, 1240 + (fx["wet"] - 1240) * k, fx.get("a", .32))
+        if fx.get("wet") and not (v["set"] == "porta" and sys.modules["ber30.nighttoons"]._lloc(v) == "pati"): decor.reflect(p, s, 1240 + (fx["wet"] - 1240) * k, fx.get("a", .32))
         if fx.get("heads"): decor.heads(p, T, fx["heads"])
         if fx.get("bokeh", 1): decor.bokeh(p, T, night=fx.get("night", False), n=9)
     if v.get("_photo") and v.get("photo_full"):       # the real place, full screen, for a moment (photo_at .. photo_until)

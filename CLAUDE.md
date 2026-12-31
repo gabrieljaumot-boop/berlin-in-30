@@ -388,6 +388,11 @@ Animated drawings carry the story and most of the screen time, about 20% stays r
 - Scene `"toon": {"set": "...", ...}` draws the whole background (skia; `ber30/cartoon.py` engine, `ber30/berlintoons.py` Berlin cast + sets, `ber30/toonkit.py` shared kit,
   copied unchanged from bcn30). Sets: `ubahn` (mode control / party, `final`) · `automat` · `tasche` · `maulkorb` · `grenze` · `club`. Reusable parts: `dog`, `carrier`,
   `ubahn_side`, `ubahn_front`, `sbahn_side`, `machine`, `_platform`, `_altbau`, `person` (toonkit).
+- **PARTY DRAWINGS MUST NOT LOOK ALIKE (Gabriel, 31 Dec 2026)**: "La part dels dibuixos podria estar mes currada (i no sempre pillar coses tan semblants quan parles de festa)", "MOLT mes currants".
+  Never the same drawn set twice within 7 days (QA warns). Pick by what the scene SAYS: a drawing explains a rule, a price, a wait or a joke, never just people dancing.
+  `ber30/partytoons.py`: `cabina` (behind the DJ, `mans`) · `boira` (silhouettes in red fog, `ull`) · `cua` (queue from the roof in snow, `temps`, `fora`, `avanca`) · `lavabo` (toilets, `at`, `diu`) · `guarda` (cloakroom, `a` ticket number, `at`, `diu`) · `matinada` (sunrise by the river, `h`).
+  The club door `porta` now has 5 places (`lloc`: mao · contenidor · formigo · pati · soterrani; automatic per story seed). `marato` is a roof terrace.
+- **People**: `person(..., dance=0..1)` = five ways to dance; `**raver(seed)` = 12 party looks; `with lighting(ambient, key, side):` = the scene's light on everybody. `esquena` = from behind, `dalt` = from above (partytoons). Never everyone in a row facing the camera at the same size.
 - **Cues**: any toon value can be `"@word"`, `"@word+0.3"` or `"@beat"` (also inside lists): it becomes the second that caption word (`show` text) is said. Usual hook: real photo first,
   drawing at the beat: `"photo_full": true, "photo_at": -1, "photo_until": "@beat"` (-1 so the cover shows the photo).
 - More sets (26 Dec 2026, options in each docstring): `ber30/nighttoons.py` clubs (`club_ext` · `porta` door rules/prices · `marato` hours · `pisos` floors · `punks`),
