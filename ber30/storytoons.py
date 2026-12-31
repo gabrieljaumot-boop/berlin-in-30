@@ -1345,7 +1345,7 @@ def candau(p, lt, dur, v, t, first):
 # ------------------------------------------------------------------ 26. sauna: the hourglass
 def sauna(p, lt, dur, v, t, first):
     """A wooden sauna seen from the stove: glowing stones in front, Bärli melts on the bench between two calm regulars, the hourglass on the wall runs out, somebody pours water and everything turns to steam at `at`; outside the window it snows. graus: "90 °C" · fora: "-3 °C" · preu: a price on the towel (checked)."""
-    at = v.get("at", dur * .55); u = clamp(lt / dur); st = _k(lt, at + .1, .5) * (1 - .55 * _k(lt, at + 1.0, 1.0)); hot = .45 + .55 * u
+    at = v.get("at", dur * .55); u = clamp(lt / dur); st = .62 * _k(lt, at + .1, .45) * (1 - .62 * _k(lt, at + .6, .7)); hot = .45 + .55 * u
     p.rr(0, 0, W, H, 0, (150, 92, 56), None)
     vx, vy = 540, 960; bk = (190, 480, 890, 1240)          # back wall, planks
     for sd, P4 in (("l", [(0, 0), (bk[0], bk[1]), (bk[0], bk[3]), (0, H)]), ("r", [(W, 0), (bk[2], bk[1]), (bk[2], bk[3]), (W, H)])):
@@ -1464,8 +1464,53 @@ def caixa(p, lt, dur, v, t, first):
     if lt >= at + .35:
         with p.at(740, 812, ease_back(prog(lt, at + .35, .3)), rot=2): d_ = v.get("diu", "KARTE ODER BAR?"); p.path(poly([(-190, 40), (-330, 150), (-110, 56)]), WHITE, INK, 7); p.rr(-230, -62, 230, 62, 28, WHITE, INK, 7); p.text(0, 0, d_, 76, INK, max_w=410)
 
-SETS = {"bustia": bustia, "caixa": caixa, "candau": candau, "sauna": sauna, "davant": davant, "vago6": vago6, "spaeti": spaeti, "doner": doner, "espiell": espiell, "cartera": cartera, "pfand": pfand, "espera": espera, "museu": museu, "detalls": detalls, "altbau": altbau, "llac": llac, "manillar": manillar, "objectiu": objectiu, "esmorzar": esmorzar, "mans": mans, "dormir": dormir, "vinil": vinil, "barra": barra, "panell": panell, "bol": bol, "ring": ring, "mescla": mescla, "mercat": mercat}
-EVENTS = {"bustia": lambda v, d, f: [(.1, "clack")] + [(.75 + (v.get("at", d * .55) - .55) * q / 3, "pop") for q in range(3)] + [(v.get("at", d * .55) + .5, "thud")], "caixa": lambda v, d, f: [(v.get("at", d * .62) * k / 13, "ding" if False else "pop") for k in range(1, 13, 2)] + [(v.get("at", d * .62), "cash")], "candau": lambda v, d, f: [(v.get("at", d * .72) * (k - .5) / 6, "pop") for k in range(1, 7)] + [(v.get("at", d * .72) + .55, "boing")], "sauna": lambda v, d, f: [(v.get("at", d * .55), "whoosh")], "davant": lambda v, d, f: [(v.get("at", d * .62), "thud" if v.get("veu", "no") == "no" else "pop")] if v.get("veu", "no") else [], "vago6": lambda v, d, f: [(v["alba"], "whoosh"), (v["alba"] + .45, "pop")] if v.get("alba") is not None else [], "spaeti": lambda v, d, f: [(v.get("at", 1.2), "cash")] if v.get("preu") else [], "doner": lambda v, d, f: [(v.get("at", d * .72), "cash")] if v.get("abans") else [(x, "pop") for x in (v.get("omple") or [d * .16, d * .30, d * .42])[:3]],
+# ------------------------------------------------------------------ 29. the shared-flat interview as a talent show
+def casting(p, lt, dur, v, t, first):
+    """A WG interview seen from behind the jury: three flatmates at a kitchen table, Bärli under the lamp on a stool with a cactus as a present, score cards go up one by one from `at`, then the stamp. notes: three cards (default 3, 5, 2) · num: his number · veu: "no" or "si" · preu: the rent on the fridge."""
+    at = v.get("at", dur * .42); N = v.get("notes", ["3", "5", "2"]); ok = v.get("veu", "no") == "si"; ts = [at + .32 * q for q in range(3)]; en = ts[-1] + .45; fi = lt >= en
+    p.rr(0, 0, W, H, 0, grad(0, 1300, (54, 70, 110), (104, 130, 160)), None)
+    for q in range(9):          # kitchen tiles
+        for j in range(4): p.rr(-10 + 124 * q, 836 + 92 * j, 106 + 124 * q, 920 + 92 * j, 7, mix((170, 200, 206), (130, 160, 180), ((q * 7 + j * 3) % 5) / 5), (80, 104, 132), 3)
+    p.rr(-20, 1190, W + 20, H, 0, grad(1190, 1700, (150, 96, 84), (70, 44, 62)), INK, 7); [p.line([(540 + (q - 6) * 110, 1192), (540 + (q - 6) * 390, 1660)], (90, 54, 64), 4, .6) for q in range(13)]
+    # fridge with notes, window at night, shelf with pots
+    p.rr(740, 660, 990, 1240, 24, grad(740, 990, (244, 226, 200), (196, 170, 160), x=True), INK, 8); p.line([(744, 850), (986, 850)], INK, 6); p.limb([(770, 780), (770, 826)], (150, 150, 170), 12, INK, 4); p.limb([(770, 880), (770, 960)], (150, 150, 170), 12, INK, 4)
+    for x, y, c, l, a in ((888, 740, (255, 226, 110), "PUTZPLAN", -5), (900, 990, (250, 160, 180), "MY MILK!", 6)):
+        with p.at(x, y, 1, rot=a): p.rr(-74, -52, 74, 52, 4, c, INK, 5); p.text(0, 6, l, 36, INK, max_w=126); p.ell(0, -44, 10, None, (230, 60, 80), INK, 3)
+    if v.get("preu"):
+        with p.at(880, 1110, 1, rot=-4): p.rr(-86, -50, 86, 50, 6, WHITE, INK, 5); p.text(0, 2, v["preu"], 64, (226, 50, 60), max_w=150)
+    p.rr(90, 700, 330, 1000, 12, grad(700, 1000, (26, 24, 76), (110, 80, 150)), INK, 9); p.ell(270, 756, 26, None, (255, 244, 200), None); [p.rr(x, y, x + w, 994, 0, (44, 36, 86), None) for x, y, w in ((96, 900, 60), (160, 860, 70), (236, 910, 88))]; [p.rr(104 + 24 * (q % 9), 914 + 26 * (q // 9), 114 + 24 * (q % 9), 928 + 26 * (q // 9), 1, (255, 210, 110), None) for q in range(26) if q % 3]; p.line([(210, 702), (210, 998)], INK, 7); p.line([(92, 850), (328, 850)], INK, 7)
+    p.rr(400, 700, 690, 722, 5, (190, 130, 90), INK, 5) if False else None
+    # lamp and light cone on the stool
+    sw = 2.4 * math.sin(t * 1.5); p.c.save(); p.c.translate(540, -20); p.c.rotate(sw); p.line([(0, 0), (0, 700)], INK, 9); p.path(poly([(-40, 690), (40, 690), (130, 790), (-130, 790)]), grad(690, 790, (255, 130, 90), (210, 70, 80)), INK, 8); p.ell(0, 796, 44, 26, (255, 250, 210), INK, 4); p.c.restore(); lx = 540 - 800 * math.sin(math.radians(sw)) * .0
+    p.rr(0, 0, W, H, 0, (20, 10, 50), None, a=.34); beam(p, lx, 790, 90, 640, 150, 560, (255, 236, 180), .55, 16); p.ell(540, 1372, 290, 52, (255, 232, 180), None, a=.55, blur=10); p.glow(540, 800, 240, (255, 236, 180), .8)
+    am = (255, 226, 190); ky = [((255, 246, 200), 0, -9, 1.0)]; sd = ((50, 20, 80), 0, 10, .4)
+    jy = -40 * abs(math.sin(t * 8)) if fi and ok else 0; tr = 3 * math.sin(t * 34) * (not fi) * (lt > at - .3)
+    lit(p, lambda z: (z.limb([(490, 1300), (460, 1400)], (170, 110, 70), 17, INK, 6), z.limb([(590, 1300), (620, 1400)], (170, 110, 70), 17, INK, 6), z.ell(540, 1296, 96, 24, (214, 146, 90), INK, 7)), (420, 1260, 660, 1420), amb=am, ka=.05, rims=ky, shade=sd)
+    bear(p, 540 + tr, 1290 + jy, 330, ("star" if ok else "sad") if fi else ("worried" if lt > at - .3 else "happy"), (212, 40 + 12 * math.sin(t * 5)) if not (fi and ok) else (150, 30), (0, .2), .6 if fi and ok else .1, .3, v.get("roba", "hoodie"), None, None, t, sq=.12 * math.sin(t * 5), amb=am, ka=.03, rims=ky, shade=sd, sh=0)
+    def cactus(z): z.path(poly([(676, 1130), (756, 1130), (744, 1200), (688, 1200)]), (220, 120, 80), INK, 6); z.limb([(716, 1130), (716, 1050)], (90, 180, 110), 44, INK, 6); z.limb([(716, 1096), (752, 1088), (752, 1066)], (90, 180, 110), 20, INK, 5); z.star(716, 1022, 20, (255, 120, 170)); z.path(poly([(676, 1150), (756, 1150), (754, 1168), (678, 1168)]), (255, 226, 120), INK, 4)
+    if not fi or ok: lit(p, cactus, (650, 990, 790, 1210), amb=am, ka=.04, rims=ky, shade=sd)
+    with p.at(540 + tr, 1236 + jy, 1, rot=-3): p.rr(-62, -34, 62, 34, 6, WHITE, INK, 5); p.text(0, 2, v.get("num", "No. 47"), 46, INK, max_w=112)
+    # the jury from behind
+    p.path(poly([(-40, 1650), (W + 40, 1650), (W + 40, H + 20), (-40, H + 20)]), grad(1650, H, (120, 74, 70), (56, 34, 60)), INK, 9); p.line([(-40, 1668), (W + 40, 1668)], (190, 130, 100), 7, .8)
+    ja = (46, 34, 96); jk = [((255, 226, 160), 0, -9, 1.0)]
+    for q, (x, sk_, hc, tc, hd) in enumerate(((176, (230, 170, 140), (240, 90, 160), (70, 150, 180), 0), (540, (130, 84, 62), (40, 30, 44), (240, 170, 60), 1), (904, (240, 190, 160), (230, 190, 110), (110, 90, 200), 2))):
+        b_ = 5 * math.sin(t * 1.7 + 2 * q); up = ease_back(prog(lt, ts[q], .28)) if lt >= ts[q] else 0
+        def j_(z, x=x, sk_=sk_, hc=hc, tc=tc, hd=hd, b_=b_, up=up):
+            z.path(spline([(x - 156, H + 40), (x - 150, 1720), (x - 96, 1650 + b_), (x, 1628 + b_), (x + 96, 1650 + b_), (x + 150, 1720), (x + 156, H + 40)], True), tc, INK, 9); z.rr(x - 30, 1590 + b_, x + 30, 1660 + b_, 14, sk_, INK, 7); [z.ell(x + e * 84, 1560 + b_, 18, 26, sk_, INK, 6) for e in (-1, 1)]
+            if hd == 0: z.ell(x, 1540 + b_, 88, 96, hc, INK, 8); z.ell(x + 8, 1424 + b_, 48, 42, hc, INK, 8); [z.curve([(x - 60 + 30 * i, 1480 + b_), (x - 70 + 34 * i, 1550 + b_), (x - 50 + 26 * i, 1616 + b_)], None, dark(hc, .3), 5) for i in range(5)]
+            elif hd == 1: [z.ell(x + 84 * math.cos(k * .62), 1530 + b_ + 80 * math.sin(k * .62), 42, None, hc, INK, 7) for k in range(11)]; z.ell(x, 1532 + b_, 92, 88, hc, None); [z.curve([(x - 54 + 27 * (k % 5) - 9, 1480 + 40 * (k // 5) + b_), (x - 54 + 27 * (k % 5), 1470 + 40 * (k // 5) + b_), (x - 54 + 27 * (k % 5) + 9, 1480 + 40 * (k // 5) + b_)], None, light(hc, .25), 5) for k in range(15)]
+            else: z.ell(x, 1536 + b_, 86, 96, hc, INK, 8); z.path(spline([(x - 98, 1540 + b_), (x - 88, 1440 + b_), (x, 1404 + b_), (x + 88, 1440 + b_), (x + 98, 1540 + b_), (x, 1562 + b_)], True), (90, 200, 170), INK, 8); z.rr(x - 100, 1520 + b_, x + 100, 1572 + b_, 18, (70, 170, 146), INK, 7)
+            if up > 0: X = x + (112, 26, -92)[q]; Y = 1700 - 330 * up; z.limb([(X, Y + 330), (X, Y + 90)], tc, 50, INK, 8); z.ell(X, Y + 82, 34, None, sk_, INK, 6)
+        lit(p, j_, (x - 200, 1330, x + 200, H + 40), amb=ja, ka=.34, rims=jk, shade=((20, 8, 50), 0, 14, .4))
+        if up > 0:
+            X = x + (112, 26, -92)[q]; Y = 1700 - 330 * up; g = N[q] if q < len(N) else "0"; good = float(g) >= 6 if g.replace(".", "").isdigit() else ok
+            with p.at(X, Y, 1 + .1 * _bump(lt, ts[q] + .1, .3), rot=(-6, 4, 7)[q] + 2 * math.sin(t * 3 + q)): p.rr(-80, -96, 80, 88, 14, (255, 250, 236), INK, 8); p.text(0, 0, g, 150, (40, 160, 90) if good else (230, 50, 60), max_w=136)
+    if fi:
+        q = prog(lt, en, .16); sc = 1 + 1.6 * (1 - q)
+        with p.at(540, 1160, sc, rot=-6): c = (40, 170, 90) if ok else (226, 40, 60); p.rr(-290, -74, 290, 74, 16, (255, 250, 240), None, a=.94); p.rr(-290, -74, 290, 74, 16, None, c, 12); p.text(0, 2, v.get("diu", "WELCOME HOME" if ok else "WE'LL CALL YOU"), 104, c, max_w=530)
+
+SETS = {"casting": casting, "bustia": bustia, "caixa": caixa, "candau": candau, "sauna": sauna, "davant": davant, "vago6": vago6, "spaeti": spaeti, "doner": doner, "espiell": espiell, "cartera": cartera, "pfand": pfand, "espera": espera, "museu": museu, "detalls": detalls, "altbau": altbau, "llac": llac, "manillar": manillar, "objectiu": objectiu, "esmorzar": esmorzar, "mans": mans, "dormir": dormir, "vinil": vinil, "barra": barra, "panell": panell, "bol": bol, "ring": ring, "mescla": mescla, "mercat": mercat}
+EVENTS = {"casting": lambda v, d, f: [(v.get("at", d * .42) + .32 * q, "pop") for q in range(3)] + [(v.get("at", d * .42) + 1.09, "thud")], "bustia": lambda v, d, f: [(.1, "clack")] + [(.75 + (v.get("at", d * .55) - .55) * q / 3, "pop") for q in range(3)] + [(v.get("at", d * .55) + .5, "thud")], "caixa": lambda v, d, f: [(v.get("at", d * .62) * k / 13, "ding" if False else "pop") for k in range(1, 13, 2)] + [(v.get("at", d * .62), "cash")], "candau": lambda v, d, f: [(v.get("at", d * .72) * (k - .5) / 6, "pop") for k in range(1, 7)] + [(v.get("at", d * .72) + .55, "boing")], "sauna": lambda v, d, f: [(v.get("at", d * .55), "whoosh")], "davant": lambda v, d, f: [(v.get("at", d * .62), "thud" if v.get("veu", "no") == "no" else "pop")] if v.get("veu", "no") else [], "vago6": lambda v, d, f: [(v["alba"], "whoosh"), (v["alba"] + .45, "pop")] if v.get("alba") is not None else [], "spaeti": lambda v, d, f: [(v.get("at", 1.2), "cash")] if v.get("preu") else [], "doner": lambda v, d, f: [(v.get("at", d * .72), "cash")] if v.get("abans") else [(x, "pop") for x in (v.get("omple") or [d * .16, d * .30, d * .42])[:3]],
           "espiell": lambda v, d, f: [(v.get("at", 1.0), "pop")] if v.get("qui") else [], "cartera": lambda v, d, f: [(v.get("at", d * .45), "cash" if v.get("mode") == "plena" else "pop")], "pfand": lambda v, d, f: [(a + .7, "cash") for a in (v.get("torna") or [d * .22, d * .56])],
           "espera": lambda v, d, f: [(v.get("at") or d * .78, "thud")], "museu": lambda v, d, f: [(v.get("at", d * .5), "cash"), (v.get("at", d * .5) + .1, "pop")], "detalls": lambda v, d, f: [(v.get("des", 0) + (v.get("pas") or (d - v.get("des", 0)) / len(v.get("what") or [0] * 4)) * k, "whoosh") for k in range(1, len(v.get("what") or [0] * 4))],
           "altbau": lambda v, d, f: [(v.get("at", d * .58), "thud"), (v.get("at", d * .58) + .3, "pop")], "llac": lambda v, d, f: [(v.get("at", d * .30) + .55, "whoosh")], "manillar": lambda v, d, f: [(v.get("at", d * .55), "ding" if False else "pop")],
