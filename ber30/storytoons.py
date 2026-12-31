@@ -1583,12 +1583,13 @@ def taxi(p, lt, dur, v, t, first):
             z.path(poly([(x0, y0 + 178), (x0 + 640, y0 + 146), (x0 + 640, y0 + 178 + 16), (x0, y0 + 210)]), (60, 40, 80), None)
         lit(p, bus, (-1000, 440, 760, 1300), amb=(170, 110, 160), ka=.10, rims=[((255, 230, 180), 0, -6, .8)])
         [p.line([(x0 - 40 - 150 * q, y0 + 40 + 120 * q), (x0 - 240 - 150 * q, y0 + 40 + 130 * q)], WHITE, 7, .6 * (1 - bz)) for q in range(3)]
+    # rain on the windscreen: drops with a small highlight, some run down
+    for q in range(46): x, y = (q * 137 + 11 * math.sin(t + q)) % 900 + 90, 520 + (q * 89 + t * (30 + 160 * (q % 4 == 0))) % 640; w_ = 4 + q % 5; q % 4 == 0 and p.line([(x, y - 70), (x, y)], (210, 224, 255), 5, .22); p.ell(x, y, w_, w_ * 1.5, (210, 224, 255), None, a=.55); p.ell(x - w_ * .3, y - w_ * .4, w_ * .3, None, WHITE, None, a=.9)
     # the car around us
     dk = (30, 24, 46)
     p.path(poly([(-20, -20), (W + 20, -20), (W + 20, 470), (930, 520), (150, 520), (-20, 470)]), grad(0, 520, (22, 18, 36), (52, 44, 76)), INK, 8); p.path(poly([(-20, 420), (110, 506), (40, 1240), (-20, 1300)]), dk, INK, 8); p.path(poly([(W + 20, 420), (970, 506), (1040, 1240), (W + 20, 1300)]), dk, INK, 8)
     p.path(spline([(-40, 1230), (200, 1160), (540, 1140), (880, 1160), (1120, 1230), (1120, H + 40), (-40, H + 40)], True), grad(1140, H, (72, 60, 100), (24, 18, 40)), INK, 9); p.rr(470, 1470, 1000, 1640, 26, (34, 28, 52), INK, 7); [p.ell(560 + 116 * q, 1555, 44, None, (22, 18, 36), INK, 6) or p.line([(560 + 116 * q, 1555), (560 + 116 * q + 30 * math.cos(q + .4), 1555 - 30 * math.sin(q + .4))], (160, 150, 190), 7) for q in range(4)]
     [p.line([(q, 1140), (q + 210 * math.sin(.55 + .5 * math.sin(t * 2.6)), 1140 - 240 * math.cos(.55 + .5 * math.sin(t * 2.6)))], INK, 9) for q in (240, 560)]          # wipers
-    [p.ell((q * 137) % W, 540 + (q * 89 + t * 90) % 560, 4 + q % 4, 7 + q % 4, (210, 224, 255), None, a=.55) for q in range(34)]
     # mirror with Bärli's eyes
     p.line([(540, 440), (540, 560)], INK, 22); mw = 250; p.rr(540 - mw - 14, 546, 540 + mw + 14, 746, 60, (24, 20, 36), INK, 8); p.c.save(); cl = skia.Path(); cl.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(540 - mw, 560, 540 + mw, 732), 48, 48)); p.c.clipPath(cl, True); p.rr(540 - mw, 560, 540 + mw, 732, 0, grad(560, 732, (90, 70, 140), (60, 44, 100)), None)
     fx_ = "shock" if u > .55 and lt < at + .5 else "star" if lt >= at + .5 else "worried" if u > .25 else "sleepy"; bear(p, 540 + sh, 1262 + 10 * math.sin(t * 2) * (u < .25), 590, fx_, (215, -35), ((.0, .2) if lt < at else (-.9, .1)), 0, .3, "party", None, None, t, amb=(150, 110, 190), ka=.10, sh=0); p.path(poly([(300, 560), (420, 560), (340, 732), (220, 732)]), WHITE, None, a=.12); p.c.restore(); p.rr(540 - mw, 560, 540 + mw, 732, 48, None, INK, 7)
