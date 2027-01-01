@@ -25,9 +25,8 @@ def fig(p, x, y, s, L, pose, view, t, amb, ka=.35, rims=(), shade=None, blur=0, 
 TALK = [0.0]          # how open the mouth is for the voice right now (render.py sets it)
 @functools.lru_cache(160)
 def _bear(size, eyes, arms, look, mouth, brows, wear, hat, prop, t, tilt=0, lean=0, reach=None):
-    im = mascot.draw_bear(size, mouth=mouth, arms=arms, look=look, brows=brows, eyes=eyes, wear=wear, prop=prop, outline=False, t=t, reach=reach, ears=wardrobe.ears(hat))
-    if hat: im = fx.outfit(im, hat, size)
-    im = mascot.bend(im, size, tilt, lean); a = np.ascontiguousarray(np.array(im)); return skia.Image.fromarray(a, colorType=skia.kRGBA_8888_ColorType, copy=True)
+    im = mascot.draw_bear(size, mouth=mouth, arms=arms, look=look, brows=brows, eyes=eyes, wear=wear, prop=prop, outline=False, t=t, reach=reach, ears=wardrobe.ears(hat), hat=hat, tilt=tilt, lean=lean)
+    a = np.ascontiguousarray(np.array(im)); return skia.Image.fromarray(a, colorType=skia.kRGBA_8888_ColorType, copy=True)
 def bear(p, x, y, size, eyes="normal", arms=None, look=(0, 0), mouth=0.0, brows=0.0, wear="party", hat=None, prop=None, t=0.0, rot=0.0, sq=0.0, amb=(90, 60, 130), ka=.25, rims=(), shade=None, sh=.5, tilt=None, lean=None, air=True):
     """Bärli standing on (x, y), in the light of the scene. tilt / lean: degrees his head and trunk bend (by default he breathes, sways and nods). sq: squash (+) / stretch (-).
     arms=None: the gesture of the expression (faces.POSTURE). hat=None: the one that belongs to the outfit, "none" = bare head. air=False: no "PSST", steam, bulb... around him."""

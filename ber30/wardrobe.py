@@ -491,8 +491,8 @@ def sheet(names, out, cols=6, size=185, title=None, faces_=False, emos=("happy",
     if title: paste(S, text_layer(title, font(ANTON, 66), YEL), S.width / 2, 62)
     for k, n in enumerate(names):
         x, y = k % cols * cw + cw // 2, head + k // cols * ch + int(ch * .56)
-        if faces_: po = faces.POSTURE.get(n, {}); im = mascot.draw_bear(size, eyes=n, arms=po.get("arms") or (215, -35), reach=po.get("reach"), t=1.1); im = mascot.bend(im, size, po.get("tilt", 0), po.get("lean", 0))
-        else: im = mascot.draw_bear(size, eyes=emos[k % len(emos)], wear=n, t=.8, smile=1, ears=ears(OUT[n]["hat"]) if n in OUT else True); im = fx.outfit(im, OUT[n]["hat"] if n in OUT else None, size)
+        if faces_: po = faces.POSTURE.get(n, {}); im = mascot.draw_bear(size, eyes=n, arms=po.get("arms") or (215, -35), reach=po.get("reach"), t=1.1, tilt=po.get("tilt", 0), lean=po.get("lean", 0))
+        else: im = mascot.draw_bear(size, eyes=emos[k % len(emos)], wear=n, t=.8, smile=1, ears=ears(OUT[n]["hat"]) if n in OUT else True, hat=OUT[n]["hat"] if n in OUT else None)
         S.alpha_composite(im, (x - im.width // 2, y - im.height // 2)) if im.width <= S.width else None
         if faces_: faces.draw_effects(S, n, x, y - int(.92 * size), 1, 1.1, size)
         paste(S, text_layer(n, font(MONT, int(size * .105), "Bold"), WHITE), x, y + size * .80)

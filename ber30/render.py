@@ -327,11 +327,15 @@ class Mascot:
         if emo == "shock": br = max(br, 1.0)
         if emo in ("grumpy", "smug", "sleepy", "dizzy", "cold"): br = 0.0 if emo != "grumpy" else -0.9
         if emo == "grumpy": smile = -0.4
-        po = faces.POSTURE.get(emo, {}) if emo in faces.FACES else {}          # the newer expressions bring their own gesture ("gesture": false keeps the scene's pose)
-        reach = None
-        if po and sc.get("gesture", True):
-            la, ra = po.get("arms", (la, ra)); reach = list(po.get("reach", (None, None)))
-            if sc.get("prop", self.story.get("prop")): reach[1] = None          # that paw is busy
+        prop_ = sc.get("prop", self.story.get("prop")); po = faces.POSTURE.get(emo, {}) if emo in faces.FACES else {}
+        def gesture(e, s_, arms):          # the newer expressions bring their own gesture ("gesture": false keeps the scene's pose)
+            q = faces.POSTURE.get(e, {}) if e in faces.FACES and s_.get("gesture", True) else {}; r = list(q.get("reach", (None, None))) if q else None
+            if r and prop_: r[1] = None          # that paw is busy
+            return q.get("arms", arms), r
+        (la, ra), reach = gesture(emo, sc, (la, ra)); before = None
+        own = lambda s_, o: (o or {}).get("emotion") or self.EMO.get((o or s_).get("pose", ""), "normal")
+        if th and 0 <= lt - th["at"] < .28: p_ = self.pose(self.starts[k] + th["at"] - .01); before = (*gesture(sc.get("emotion") or own(sc, None), sc, tuple(p_[:2])), (lt - th["at"]) / .28)
+        elif k and lt < .28: sp = self.story["scenes"][k - 1]; p_ = self.pose(self.starts[k] - .01); before = (*gesture(own(sp, sp.get("then")) if sp.get("then") else sp.get("emotion") or own(sp, None), sp, tuple(p_[:2])), lt / .28)
         # signature sign-off: on the branded ending Panot always winks and salutes (same gesture every reel)
         if k == len(self.starts) - 1 and sc["visual"]["type"] == "cta":
             fa = sc["visual"].get("follow_at", max(1.6, (self.ends[k] - self.starts[k]) - 1.8))
@@ -374,20 +378,20 @@ class Mascot:
             if j > 0 and (sj.get("_card") or sj.get("_fullbg") or sj["visual"]["type"] == "split"): spots[j % len(spots)] = 905 if j % 2 == 0 else 175
         for j, sj in enumerate(self.story["scenes"]):          # "bear_x" on any illustrated scene: keep him off the joke
             if j > 0 and (cartoon.spec(sj) or map_spec(sj)) and sj.get("bear_x") is not None: spots[j % len(spots)] = sj["bear_x"]
+        mg = int(.97 * size); spots = [max(mg, min(1080 - mg, v)) for v in spots]          # both paws stay on the screen
         cur = spots[k % len(spots)]; prev = spots[(k - 1) % len(spots)] if k > 0 else cur
         u = ease_out(prog(lt, 0.0, 0.55)); hop = math.sin(math.pi * clamp(lt / 0.55)) if prev != cur else 0
         xpos = prev + (cur - prev) * u
         rot += 14 * hop * (1 if cur < prev else -1)
         sway = 14 * math.sin(t * 0.9)
         wear, hat = self.outfit(sc); wcol, prop = self.outfit_extra(sc)
-        lay = draw_panot(size, mouth=m, blink=self.blink(t) if eyes in ("normal", "shock", "shy", "aww") + faces.BLINKS else 0, arms=(la, ra), look=(lx, ly),
-                         brows=br, squash=squash, smile=smile, eyes=eyes, sweat=sweat, t=t, wear=wear, wear_col=wcol, prop=prop, reach=reach, ears=wardrobe.ears(hat))
-        lay = emofx.outfit(lay, hat, size)
         # the body is soft: the head follows late, nods on loud syllables, and each mood has its own posture
         lag = math.sin(t * 1.7 - .9); tilt = -4.5 * lag + 7 * (m - .25) * math.sin(t * 4.1) + 5 * lx + {"think": 9, "aww": 10, "shy": 12, "sad": 8, "smug": -8, "cheeky": 10, "sleepy": 11, "love": 8}.get(emo, po.get("tilt", 0)); lean = 3.2 * math.sin(t * 1.7) + 4 * m * math.sin(t * 5.3) + {"shock": -7, "smug": -5, "sad": 4, "grumpy": 3}.get(emo, po.get("lean", 0))
         if emo == "shock" and lt < .5: lean -= 9 * math.sin(math.pi * lt / .5)
         if move == "dance" or emo == "party": tilt += 11 * math.sin(t * 6.5 - .8); lean += 7 * math.sin(t * 6.5)
-        tilt += 16 * hop * (1 if cur > prev else -1); lay = mascot.bend(lay, size, tilt, lean)
+        tilt += 16 * hop * (1 if cur > prev else -1);
+        lay = draw_panot(size, mouth=m, blink=self.blink(t) if eyes in ("normal", "shock", "shy", "aww") + faces.BLINKS else 0, arms=(la, ra), look=(lx, ly), brows=br, squash=squash, smile=smile, eyes=eyes, sweat=sweat, t=t,
+                         wear=wear, wear_col=wcol, prop=prop, reach=reach, ears=wardrobe.ears(hat), hat=hat, tilt=tilt, lean=lean, before=before)
         ent = prog(lt, 0.0, 0.6)
         if move == "spin": rot += 360 * ease_out(ent) * (lt < 0.6)
         if move == "slide": xpos = (-260 if cur < 540 else 1340) + (cur - (-260 if cur < 540 else 1340)) * ease_out(prog(lt, 0, 0.45)); hop = 0
@@ -402,6 +406,7 @@ class Mascot:
         if sc.get("_fullbg"): low = max(low, 150) + (90 if sc["visual"]["type"] in ("guess", "list", "rank") else 0)   # photo card (+ label): Panot steps down + aside
         low += sc.get("bear_dy", 0)
         px, py = xpos + sway * (size == 250), 1250 + cyo + 5 * math.sin(t * 3.2) - 90 * max(jump, hop * 0.8) - bounce + peek + low
+        if move not in ("slide", "dance"): px = max(.9 * size, min(1080 - .9 * size, px))
         emofx.speed_lines(img, px, py - 40, 1 if cur > prev else -1, hop)
         paste(img, lay, px, py, rot=rot)
         fxemo = "shrug" if (sc.get("pose") == "shrug" and emo == "normal") else emo
