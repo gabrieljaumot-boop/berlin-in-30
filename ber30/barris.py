@@ -71,7 +71,7 @@ def oberbaum(p, day, y, t, k=0):
         p.poly([(x - 62, y - 744), (x, y - 900), (x + 62, y - 744)], light(c, .1), INK, 6); p.line([(x, y - 900), (x, y - 940)], INK, 5); p.ell(x, y - 942, 7, None, (90, 160, 140), INK, 3); [p.rr(x + a - 11, y - 440, x + a + 11, y - 380, 10, _w(day, a + x, (70, 60, 80)), INK, 4) for a in (-46, 0, 46)]; p.rr(x - 13, y - 660, x + 13, y - 610, 12, _w(day, x // 50, (70, 60, 80)), INK, 4)
 NOMS = dict(altbau=altbau, hochbahn=hochbahn, platte=platte, allee=allee, brauerei=brauerei, kotti=kotti, oberbaum=oberbaum)
 CICLE = ("altbau", "hochbahn", "platte", "brauerei", "altbau", "oberbaum", "allee", "kotti")
-def tria(k=0): return NOW.get("lloc") or CICLE[(int(NOW.get("seed") or 0) + k) % len(CICLE)]
+def tria(k=0): return NOW["lloc"] if NOW.get("lloc") in NOMS else CICLE[(int(NOW.get("seed") or 0) + k) % len(CICLE)]
 def lloc(p, name, day, y, t=0.0, k=0): NOMS[name](p, day, y, t, k)
 if __name__ == "__main__":
     import sys

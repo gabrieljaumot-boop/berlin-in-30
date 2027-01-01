@@ -65,7 +65,12 @@ def club_ext(p, lt, dur, v, t, first):
     sky(p, day); moon(p, 880, 330 + 300 * day, 1 - day) if day < 1 else None
     if day > 0: sun(p, 880, 700 - 370 * day, 1, t)
     if v.get("focs"): fireworks(p, lt, 5, 160, 470)
-    sh = 5 * math.sin(t * 40) * math.exp(-8 * ((t * 2.1) % 1)) if boom else 0; st = v.get("style", "berghain"); p.c.save(); p.c.translate(sh, 336); p.image(facade(st, 0.0), a=1); (p.image(facade(st, 1.0), a=day) if day > 0 else None); p.c.restore()
+    sh = 5 * math.sin(t * 40) * math.exp(-8 * ((t * 2.1) % 1)) if boom else 0; st = v.get("style", "berghain"); p.c.save(); p.c.translate(sh, 336)
+    if st == "berghain":          # the real one: pilasters, one row of tall windows that change colour with the beat
+        from .llocstoons import _central
+        _central(p, 90, 990, 44, 904, day, t, abs(math.sin(t * 6.6)))
+    else: p.image(facade(st, 0.0), a=1); (p.image(facade(st, 1.0), a=day) if day > 0 else None)
+    p.c.restore()
     if boom:
         for k in range(3): z = (t * 1.05 + k / 3) % 1; p.ell(540, 1010, 160 + 520 * z, 90 + 330 * z, None, NEON[k], 9, a=.55 * (1 - z))
     if st == "berghain": [tree(p, x, 1260, s, mix((36, 52, 66), (96, 130, 74), day)) for x, s in ((40, 1.1), (1050, 1.15))]

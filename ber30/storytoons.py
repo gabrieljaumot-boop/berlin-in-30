@@ -1550,7 +1550,7 @@ def casting(p, lt, dur, v, t, first):
         lit(p, j_, (x - 200, 1330, x + 200, H + 40), amb=ja, ka=.34, rims=jk, shade=((20, 8, 50), 0, 14, .4))
         if up > 0:
             X = x + (112, 26, -92)[q]; Y = 1700 - 330 * up; g = N[q] if q < len(N) else "0"; good = float(g) >= 6 if g.replace(".", "").isdigit() else ok
-            with p.at(X, Y, 1 + .1 * _bump(lt, ts[q] + .1, .3), rot=(-6, 4, 7)[q] + 2 * math.sin(t * 3 + q)): p.rr(-80, -96, 80, 88, 14, (255, 250, 236), INK, 8); p.text(0, 0, g, 150, (40, 160, 90) if good else (230, 50, 60), max_w=136)
+            with p.at(X, Y, 1 + .1 * _bump(lt, ts[q] + .1, .3), rot=(-6, 4, 7)[q] + 2 * math.sin(t * 3 + q)): p.rr(-80, -96, 80, 88, 14, (255, 250, 236), INK, 8); p.text(0, 0, g, 150, (40, 160, 90) if good else (230, 50, 60), max_w=136); fc = mix(sk_, (80, 56, 120), .22); p.limb([(0, 176), (2, 118)], fc, 42, INK, 6); p.rr(-36, 150, 36, 184, 10, light(tc, .2), INK, 6); p.ell(0, 112, 36, 30, fc, INK, 6); [p.limb([(-27 + 18 * i, 104), (-27 + 18 * i, 66 - 5 * (i in (1, 2)))], fc, 16, INK, 5) for i in range(4)]; p.rr(-24, 92, 26, 116, 10, fc, None)
     if fi:
         q = prog(lt, en, .16); sc = 1 + 1.6 * (1 - q)
         with p.at(540, 1160, sc, rot=-6): c = (40, 170, 90) if ok else (226, 40, 60); p.rr(-290, -74, 290, 74, 16, (255, 250, 240), None, a=.94); p.rr(-290, -74, 290, 74, 16, None, c, 12); p.text(0, 2, v.get("diu", "WELCOME HOME" if ok else "WE'LL CALL YOU"), 104, c, max_w=530)
