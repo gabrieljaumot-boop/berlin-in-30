@@ -518,7 +518,7 @@ class Renderer:
             import re as _re
             a, _, l = cr.partition(" · "); a = _re.split(r" from |\(|,| at | \d{1,2}:\d\d", a)[0].strip()[:28]
             if not _re.search(r"[A-Za-zÀ-ÿ]{2}", a): a = "Wikimedia Commons user"
-            s = ("Video: " if (cr is sc_.get("vcredit") or (cu and cr is cu.get("vcredit"))) else "Photo: ") + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 480, "SemiBold", 18)
+            s = ("Video: " if (cr is sc_.get("vcredit") or (cu and cr is cu.get("vcredit"))) else "Archive photo: " if self.story.get("archive") else "Photo: ") + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 480, "SemiBold", 18)
             text(img, s, f, W - 150 - text_layer(s, f, WHITE).width / 2, 290, (220, 225, 235))
         d = ImageDraw.Draw(img)
         if not getattr(self, "_still", False):                   # story-style segmented progress: one segment per scene

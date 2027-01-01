@@ -1873,9 +1873,58 @@ def sol(p, lt, dur, v, t, first):
     hot = g > .4; bear(p, 545, 1700 - 26 * abs(math.sin(t * 6)) * hot, 400, "cool" if hot else "grumpy" if lt < at else "sad", (150, 30) if hot else (225, -45), (0, -.3), .2, .2, "lake" if hot else "puffer", None, None, t, rot=6 * math.sin(t * 6) * hot, amb=M((140, 146, 170), (255, 226, 160)), ka=.28 - .2 * g, rims=[((255, 236, 160), 0, -10, .9 * g)] if hot else ())
     if hot: q = ease_back(clamp((lt - at - .15) / .3)) * clamp((g - .4) * 4); p.c.save(); p.c.translate(540, 1046); p.c.rotate(-3); p.c.scale(q, q); p.rr(-300, -76, 300, 76, 30, (255, 96, 70), WHITE, 9); p.text(0, 4, v.get("diu", "SUN! RUN!"), 106, WHITE, max_w=540); p.c.restore()
 
+# ------------------------------------------------------------------ 37. the classroom with no windows left
+def _blocs(p, t):
+    """Outside the hole: prefab blocks, a Berlin street lamp and the Fernsehturm far away, under the last rockets."""
+    p.rr(0, 500, W, 1300, 0, grad(560, 1260, (24, 20, 70), (74, 52, 124), (190, 104, 130)), None); r = R(8)
+    for k in range(34): p.ell(r.random() * W, 560 + r.random() * 330, 1.4 + 2 * r.random(), None, WHITE, None, a=.6)
+    tv_tower(p, 760, 1236, .62)
+    for x0, w, h, c in ((60, 250, 300, (58, 54, 104)), (330, 170, 210, (70, 60, 112)), (560, 150, 170, (62, 54, 106)), (830, 220, 260, (54, 48, 98))):
+        p.rr(x0, 1250 - h, x0 + w, 1300, 0, grad(1250 - h, 1300, light(c, .08), dark(c, .2)), INK, 5)
+        for j in range(int(h / 42)):
+            p.line([(x0, 1250 - h + 42 * j), (x0 + w, 1250 - h + 42 * j)], dark(c, .35), 3)
+            for i in range(int(w / 42)): on = r.random() < .42; p.rr(x0 + 12 + 41 * i, 1260 - h + 42 * j, x0 + 36 + 41 * i, 1282 - h + 42 * j, 2, (255, 210, 120) if on else (36, 32, 74), None)
+def aula(p, lt, dur, v, t, first):
+    """A classroom from a pupil's seat just after fireworks blew out its window front (news of 1 January 2027; nobody in the picture is hurt). A flash, the frame flies out into the night, smoke, papers in the draught; Bärli, the detective, comes up from behind a desk with a torch at `at`. des: second of the bang."""
+    d0 = v.get("des", 0) + .05; at = v.get("at", d0 + .9); u = max(0, lt - d0); sh = 26 * math.exp(-4.5 * u) * (u > 0); fl = math.exp(-6 * u); X0, Y0, X1, Y1 = 96, 760, 984, 1236
+    p.c.save(); p.c.translate(540 + sh * math.sin(t * 61), 960 + sh * math.cos(t * 53)); p.c.rotate(-2.2 + .5 * math.sin(t * .8)); p.c.scale(1.06, 1.06); p.c.translate(-540, -960)
+    _blocs(p, t); fireworks(p, t + .7, 3, 640, 860, 130)
+    hole = [(X0, Y0 + 30), (X0 + 60, Y0 - 16), (X0 + 190, Y0 + 14), (X0 + 330, Y0 - 26), (X0 + 480, Y0 + 8), (X0 + 640, Y0 - 20), (X0 + 800, Y0 + 12), (X1 + 10, Y0 - 8), (X1 - 18, Y0 + 130), (X1 + 16, Y0 + 260), (X1 - 10, Y0 + 400), (X1 + 8, Y1 + 4), (X0 + 700, Y1 - 14), (X0 + 520, Y1 + 12), (X0 + 350, Y1 - 10), (X0 + 170, Y1 + 10), (X0 - 8, Y1 - 6), (X0 + 18, Y0 + 340), (X0 - 14, Y0 + 180)]
+    # the frame, torn out in one piece, falls away from us
+    q = clamp(u / 1.0)
+    if q < 1:
+        p.c.save(); p.c.clipPath(poly(hole), True); p.c.translate(540 + 120 * q, 1000 - 190 * math.sin(math.pi * q * .8) + 260 * q * q); p.c.rotate(64 * q); z = 1 - .84 * ease_out(q); p.c.scale(z, z)
+        p.rr(-444, -238, 444, 238, 4, None, (236, 232, 222), 30); [p.line([(x, -238), (x, 238)], (236, 232, 222), 24) for x in (-148, 148)]; p.line([(-444, -60), (444, -60)], (236, 232, 222), 16); p.rr(-444, -238, 444, 238, 4, None, INK, 4); p.c.restore()
+    # the wall around the hole
+    wl = skia.Path(); wl.addRect(skia.Rect.MakeLTRB(-80, -80, W + 80, 1400)); wl.addPath(poly(hole)); wl.setFillType(skia.PathFillType.kEvenOdd); p.path(wl, grad(200, 1400, (34, 50, 78), (66, 98, 122), (52, 74, 100)), None)
+    p.path(poly(hole), None, (150, 78, 66), 34); r = R(3)
+    for k in range(len(hole)):
+        (a, b), (c, d) = hole[k], hole[(k + 1) % len(hole)]; n = max(1, int(math.hypot(c - a, d - b) / 40))
+        for j in range(n): m = (j + .5) / n; x, y = a + (c - a) * m, b + (d - b) * m; p.c.save(); p.c.translate(x + 8 * r.random() - 4, y); p.c.rotate(math.degrees(math.atan2(d - b, c - a)) + 16 * r.random() - 8); p.rr(-18, -13, 18, 13, 3, [(196, 98, 78), (172, 82, 70), (214, 122, 92)][k % 3], dark((150, 70, 60), .5), 3.4); p.c.restore()
+    for s_, x, y in ((1, X0, Y0), (-1, X1, Y0), (1, X0, Y1), (-1, X1, Y1)): [p.curve([(x, y), (x - s_ * (22 + 10 * k), y + (k - 1) * 60), (x - s_ * 74, y + (k - 1) * 118)], None, (24, 34, 58), 5) for k in range(3)]
+    p.glow(540, 1000, 760, (255, 150, 110), .30 + .10 * math.sin(t * 5)); p.ell(540, 700, 460, 84, (14, 10, 22), None, a=.45, blur=44)
+    # children's drawings on the wall, shaking in the draught
+    for k, (x, y, c) in enumerate(((60, 640, (255, 214, 110)), (1010, 620, (150, 220, 200)))):
+        with p.at(x, y, 1, rot=(-8, 7)[k] + 7 * math.sin(t * 9 + k)): p.rr(-78, -60, 78, 78, 3, (252, 248, 236), INK, 4); p.ell(0, 14, 34, None, (150, 100, 70) if k == 0 else c, INK, 4); [p.ell(e * 26, -16, 12, None, (150, 100, 70) if k == 0 else c, INK, 4) for e in (-1, 1)]; p.curve([(-14, 22), (0, 34), (14, 22)], None, INK, 4)
+    p.rr(140, 1262, 940, 1338, 8, (212, 216, 222), INK, 6); [p.line([(160 + 32 * k, 1270), (160 + 32 * k, 1330)], (150, 156, 170), 6) for k in range(25)]          # the radiator stayed
+    p.rr(-80, 1380, W + 80, H + 80, 0, grad(1380, H, (128, 92, 84), (52, 36, 58)), INK, 7); [p.line([(540 + (k - 7) * 110, 1384), (540 + (k - 7) * 330, H + 40)], (80, 54, 62), 4, .6) for k in range(15)]
+    for k in range(46): x, y = 30 + 1020 * r.random(), 1410 + 470 * r.random() ** .8; z = .5 + (y - 1400) / 420; g = .5 + .5 * math.sin(t * 3 + k * 1.9); p.poly([(x, y), (x + 26 * z, y - 10 * z), (x + 15 * z, y + 13 * z)], mix((130, 176, 214), WHITE, g), None, a=.55 + .4 * g)
+    for k_ in range(9):          # exercise sheets in the wind
+        z = (t * .32 + k_ / 9) % 1; x, y = 1180 * ((k_ * 73 % 97) / 97) + 90 * math.sin(t * 2 + k_), 1560 - 820 * z; p.c.save(); p.c.translate(x, y); p.c.rotate(200 * z + 50 * k_); p.c.scale(1, .45 + .5 * abs(math.sin(t * 2.4 + k_))); p.rr(-32, -42, 32, 42, 3, (250, 248, 238), (120, 110, 130), 3, a=.92); [p.line([(-20, -24 + 14 * j), (20, -24 + 14 * j)], (140, 160, 200), 3) for j in range(4)]; p.c.restore()
+    # Bärli comes up behind the desk
+    k = ease_back(clamp((lt - at) / .4)); am, rm = (96, 84, 140), [((255, 170, 130), 0, -9, .9)]
+    if k > 0: p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(-90, 0, W + 90, 1500)); bear(p, 540, 2060 - 430 * k, 350, "shock" if lt < at + 1.3 else "worried", (215, -35), (.5 * math.sin(t * 1.8), -.3), .2, .4, "detective", None, None, t, amb=am, ka=.14, rims=rm, shade=((20, 10, 50), 0, 10, .35), sh=0); p.c.restore()
+    def desk(x, y, s, rot):
+        with p.at(x, y, s, rot=rot): [p.limb([(e * 150, 20), (e * 176, 260)], (120, 130, 150), 16, INK, 5) for e in (-1, 1)]; p.rr(-210, -26, 210, 26, 10, grad(-26, 26, (240, 190, 120), (190, 130, 84)), INK, 7); p.rr(-180, 26, 180, 66, 6, (120, 84, 70), INK, 5)
+    desk(560, 1500, 1.35, 0); desk(120, 1660, 1.1, -24)
+    with p.at(560, 1462, 1, rot=0): p.rr(-210, -18, -90, 2, 4, (230, 80, 90), INK, 4); p.rr(-200, -36, -84, -18, 4, (90, 150, 210), INK, 4); p.ell(190, -44, 42, None, (90, 170, 220), INK, 5); p.path(spline([(168, -64), (196, -72), (206, -44), (180, -34)], True), (120, 190, 110), None); p.line([(190, -2), (190, 6)], INK, 9)
+    p.c.restore()
+    smoke(p, (0, 620, W, 1500), (196, 176, 190), .22 + .5 * math.exp(-1.3 * u), t, (34, -26), seed=5)
+    if u > 0 and fl > .02: sparks(p, 540, 1010, u, 90, 620, 520, rate=1.0) if u < .8 else None; p.rr(0, 0, W, H, 0, (255, 236, 200), None, a=min(.95, fl))
 
-SETS = {"nomina": nomina, "sol": sol, "perduts": perduts, "cubells": cubells, "diumenge": diumenge, "taxi": taxi, "ronyo": ronyo, "casting": casting, "bustia": bustia, "caixa": caixa, "candau": candau, "sauna": sauna, "davant": davant, "vago6": vago6, "spaeti": spaeti, "doner": doner, "espiell": espiell, "cartera": cartera, "pfand": pfand, "espera": espera, "museu": museu, "detalls": detalls, "altbau": altbau, "llac": llac, "manillar": manillar, "objectiu": objectiu, "esmorzar": esmorzar, "mans": mans, "dormir": dormir, "vinil": vinil, "barra": barra, "panell": panell, "bol": bol, "ring": ring, "mescla": mescla, "mercat": mercat}
-EVENTS = {"nomina": lambda v, d, f: [(v.get("des", d * .2) + q * (v.get("at", d * .72) - .1 - v.get("des", d * .2)) / len(v.get("trossos", [0] * 4)) + .15, "whoosh") for q in range(len(v.get("trossos", [0] * 4)))] + [(v.get("at", d * .72), "thud")], "sol": lambda v, d, f: [(v.get("at", d * .38), "whoosh"), (v.get("at", d * .38) + .2, "pop")] + ([] if v.get("tanca") is False else [(v.get("at", d * .38) + v.get("tanca", max(1.4, d * .34)) + .25, "thud")]),
+
+SETS = {"aula": aula, "nomina": nomina, "sol": sol, "perduts": perduts, "cubells": cubells, "diumenge": diumenge, "taxi": taxi, "ronyo": ronyo, "casting": casting, "bustia": bustia, "caixa": caixa, "candau": candau, "sauna": sauna, "davant": davant, "vago6": vago6, "spaeti": spaeti, "doner": doner, "espiell": espiell, "cartera": cartera, "pfand": pfand, "espera": espera, "museu": museu, "detalls": detalls, "altbau": altbau, "llac": llac, "manillar": manillar, "objectiu": objectiu, "esmorzar": esmorzar, "mans": mans, "dormir": dormir, "vinil": vinil, "barra": barra, "panell": panell, "bol": bol, "ring": ring, "mescla": mescla, "mercat": mercat}
+EVENTS = {"aula": lambda v, d, f: [(v.get("des", 0) + .05, "thud"), (v.get("des", 0) + .15, "whoosh"), (v.get("at", v.get("des", 0) + .95), "pop")], "nomina": lambda v, d, f: [(v.get("des", d * .2) + q * (v.get("at", d * .72) - .1 - v.get("des", d * .2)) / len(v.get("trossos", [0] * 4)) + .15, "whoosh") for q in range(len(v.get("trossos", [0] * 4)))] + [(v.get("at", d * .72), "thud")], "sol": lambda v, d, f: [(v.get("at", d * .38), "whoosh"), (v.get("at", d * .38) + .2, "pop")] + ([] if v.get("tanca") is False else [(v.get("at", d * .38) + v.get("tanca", max(1.4, d * .34)) + .25, "thud")]),
           "perduts": lambda v, d, f: [(q * (v.get("at", d * .6) - .15) / len(v.get("coses", [0] * 3)[:4]) + .1, "pop") for q in range(len(v.get("coses", [0] * 3)[:4]))] + [(v.get("at", d * .6) + .28, "thud")],
           "cubells": lambda v, d, f: [(v.get("des", min(.5, d * .1)), "whoosh"), (v.get("at", d * .66) - .45, "whoosh"), (v.get("at", d * .66), "pop"), (v.get("at", d * .66) + 1.0, "boing")], "diumenge": lambda v, d, f: [(v.get("at", d * .62), "ding" if False else "pop"), (v.get("at", d * .62) + .12, "thud")],
           "taxi": lambda v, d, f: [(v.get("at", d * .60) * k / 5, "clack") for k in range(1, 5)] + [(v.get("at", d * .60), "whoosh"), (v.get("at", d * .60) + .45, "cash")], "ronyo": lambda v, d, f: [(a + .42, "boing" if c[1] == "no" else "pop") for c, a in zip(v.get("coses", [["", "si"], ["", "si"], ["", "no"], ["", "si"]]), v.get("ats") or [.1 + (d - .3) * k / len(v.get("coses", [0] * 4)) for k in range(len(v.get("coses", [0] * 4)))])], "casting": lambda v, d, f: [(v.get("at", d * .42) + .32 * q, "pop") for q in range(3)] + [(v.get("at", d * .42) + 1.09, "thud")], "bustia": lambda v, d, f: [(.1, "clack")] + [(.75 + (v.get("at", d * .55) - .55) * q / 3, "pop") for q in range(3)] + [(v.get("at", d * .55) + .5, "thud")], "caixa": lambda v, d, f: [(v.get("at", d * .62) * k / 13, "ding" if False else "pop") for k in range(1, 13, 2)] + [(v.get("at", d * .62), "cash")], "candau": lambda v, d, f: [(v.get("at", d * .72) * (k - .5) / 6, "pop") for k in range(1, 7)] + [(v.get("at", d * .72) + .55, "boing")], "sauna": lambda v, d, f: [(v.get("at", d * .55), "whoosh")], "davant": lambda v, d, f: [(v.get("at", d * .62), "thud" if v.get("veu", "no") == "no" else "pop")] if v.get("veu", "no") else [], "vago6": lambda v, d, f: [(v["alba"], "whoosh"), (v["alba"] + .45, "pop")] if v.get("alba") is not None else [], "spaeti": lambda v, d, f: [(v.get("at", 1.2), "cash")] if v.get("preu") else [], "doner": lambda v, d, f: [(v.get("at", d * .72), "cash")] if v.get("abans") else [(x, "pop") for x in (v.get("omple") or [d * .16, d * .30, d * .42])[:3]],
