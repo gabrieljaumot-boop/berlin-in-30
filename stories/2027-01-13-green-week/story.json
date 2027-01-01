@@ -41,9 +41,12 @@
     "title": "WORLD TOUR",
     "kicker": "FOOD FAIR"
    },
-   "emotion": "yum",
+   "emotion": "aww",
    "photo": "File:Berlin, Internationale Grüne Woche 2012, Käse vom Gut von Holstein.jpg",
-   "focus": 0.3
+   "focus": 0.3,
+   "photo_b": "File:CH cow 2 cropped.jpg",
+   "b_at": 3.1,
+   "focus_b": 0.85
   },
   {
    "say": "Not a student? Go Monday to Friday, after two pm. Twelve euros.",
