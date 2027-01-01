@@ -1,5 +1,7 @@
 import math
-from PIL import Image, ImageDraw, ImageFilter
+import cv2
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 INK = (28, 30, 40); RED = (230, 52, 45); WHITE = (255, 255, 255)
 FUR = (150, 98, 58); FUR_D = (104, 64, 36); FUR_L = (222, 182, 136); PAD = (92, 56, 34); SCARF = (220, 38, 44)
@@ -29,14 +31,15 @@ WEAR = {
 
 def _arm(d, x0, y0, ang, length, w, sc, sleeve=None, long=1, cuff=None):
     """Tapered two-segment arm with a cartoon paw. sleeve: clothes colour on the upper (and lower if long) segment."""
-    a1 = math.radians(ang); a2 = math.radians(ang + 25 * (1 if ang < 90 else -1))
+    a1 = math.radians(ang); el = ang if ang < 90 else 180 - ang; a2 = math.radians(ang + (40 - 24 * max(0, min(1, (el - 10) / 40))) * (1 if ang < 90 else -1))
     x1, y1 = x0 + length * 0.55 * math.cos(a1), y0 - length * 0.55 * math.sin(a1)
     x2, y2 = x1 + length * 0.5 * math.cos(a2), y1 - length * 0.5 * math.sin(a2)
     c1 = sleeve or FUR; c2 = sleeve if (sleeve and long >= 1) else FUR
-    for col, extra in ((INK, 6 * sc), (None, 0)):
-        d.line((x0, y0, x1, y1), fill=col or c1, width=int(w * 1.15 + extra), joint="curve")
-        d.line((x1, y1, x2, y2), fill=col or c2, width=int(w * 0.85 + extra), joint="curve")
-        r = (w * 1.15 + extra) / 2; d.ellipse((x1 - r * 0.9, y1 - r * 0.9, x1 + r * 0.9, y1 + r * 0.9), fill=col or c1)
+    N = 26; cv = [((1 - u) ** 2 * x0 + 2 * u * (1 - u) * (2 * x1 - (x0 + x2) / 2) + u * u * x2, (1 - u) ** 2 * y0 + 2 * u * (1 - u) * (2 * y1 - (y0 + y2) / 2) + u * u * y2) for u in [z / N for z in range(N + 1)]]
+    for col, extra in ((INK, 4.5 * sc), (None, 0)):          # one soft curve through the elbow
+        for z, (ax, ay) in enumerate(cv): u = z / N; r = w * (.60 - .20 * u) + extra; d.ellipse((ax - r, ay - r, ax + r, ay + r), fill=col or (c1 if u < .55 else c2))
+        if col is None:
+            for z, (ax, ay) in enumerate(cv[3:-2]): u = (z + 3) / N; c = c1 if u < .55 else c2; r = w * .15; q = w * (.60 - .20 * u) * .52; d.ellipse((ax - r, ay + q - r, ax + r, ay + q + r), fill=tuple(int(v * .84) for v in c))
     if sleeve and cuff:     # cuff band where the sleeve ends
         ex, ey = (x2, y2) if long >= 1 else (x1, y1)
         r = w * (0.5 if long >= 1 else 0.62)
@@ -79,7 +82,30 @@ def _blush(im, cx, ey, er, tw, sc, strength, col=(240, 110, 120)):
         d.ellipse((bx - 21 * sc, by - 10 * sc, bx + 21 * sc, by + 10 * sc), fill=col + (int(255 * strength),))
     im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(3 * sc)))
 
-def draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), brows=0.0, squash=0.0, smile=0.6, eyes="normal", sweat=0.0, outline=True, t=0.0, wear=None, wear_col=None, prop=None):
+SS = 2          # drawn twice as big and shrunk: no jagged edges
+def draw_bear(size=320, *a, **k):
+    """Bärli, the Berlin bear, as an RGBA image (see _draw_bear for the options). bend=(tilt, lean): degrees the head and the trunk bend, like a soft toy."""
+    b = k.pop("bend", None); hi = _draw_bear(size * SS, *a, **k); im = hi.resize((hi.width // SS, hi.height // SS), Image.LANCZOS if SS > 2 else Image.BOX)
+    return bend(im, size, *b) if b else im
+def bend(im, size, tilt=0.0, lean=0.0, sway=0.0):
+    """Bends the finished sprite (clothes, hat and all): lean = the trunk curves from the feet, tilt = the head turns on the neck, sway = px the hips slide. Feet stay put."""
+    if abs(tilt) + abs(lean) + abs(sway) < .15: return im
+    if im.height < 1.95 * size: P = int(.3 * size); big = Image.new("RGBA", (im.width + 2 * P, im.height + 2 * P), (0, 0, 0, 0)); big.paste(im, (P, P)); im = big
+    a = np.asarray(im.convert("RGBa")); h, w = a.shape[:2]; cx = w / 2; pad = (h - 1.85 * size) / 2; top = pad + 1.85 * size * .08; foot, neck = top + 1.37 * size, top + .70 * size
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); X, Y = xx - cx, yy
+    u = np.clip((foot - Y) / (foot - neck), 0, 1.0); k = np.radians(lean); above = np.clip(neck - Y, 0, None)          # inverse map, good for small angles
+    dx = np.tan(k) * ((foot - neck) * u * u * .8 + above * 1.1) + sway * np.sin(np.pi * np.clip(u, 0, 1))
+    v = np.clip((neck + .10 * size - Y) / (.20 * size), 0, 1); v = v * v * (3 - 2 * v) * np.clip((.75 * size - np.abs(X - dx)) / (.2 * size), 0, 1); q = np.radians(tilt); ox, oy = X - dx, Y - neck
+    sx = ox + (ox * np.cos(-q) - oy * np.sin(-q) - ox) * v; sy = oy + (ox * np.sin(-q) + oy * np.cos(-q) - oy) * v
+    out = cv2.remap(a, (sx + cx).astype(np.float32), (sy + neck).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    return Image.frombytes("RGBa", (w, h), out.tobytes()).convert("RGBA")
+def _shade(im, box, dx, dy, a=46, col=(40, 14, 34), hi=34):
+    """Hard cartoon shade on the far side of a round shape and a thin light edge on the near one."""
+    m = Image.new("L", im.size, 0); ImageDraw.Draw(m).ellipse(box, fill=255)
+    def rim(ox, oy, c, al): o = Image.new("L", im.size, 0); ImageDraw.Draw(o).ellipse((box[0] + ox, box[1] + oy, box[2] + ox, box[3] + oy), fill=255); z = ImageChops.subtract(m, o).point(lambda v: v * al // 255); im.paste(Image.new("RGBA", im.size, c + (255,)), (0, 0), z)
+    bw = 3 * im.width // 400; box = (box[0] + bw, box[1] + bw, box[2] - bw, box[3] - bw); ImageDraw.Draw(m).rectangle((0, 0) + im.size, fill=0); ImageDraw.Draw(m).ellipse(box, fill=255)
+    rim(-dx, -dy, col, a); rim(dx * .45, dy * .5, (255, 236, 200), hi)
+def _draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), brows=0.0, squash=0.0, smile=0.6, eyes="normal", sweat=0.0, outline=True, t=0.0, wear=None, wear_col=None, prop=None):
     """Return an RGBA image of Bärli, the Berlin bear. Same API as the old Panot so every pose/emotion/move works.
     size = body width in px. arms: angles in degrees (0 = right, 90 = up). mouth 0..1; blink 0..1; look -1..1; brows -1..1.
     wear: clothes from WEAR; wear_col: (r, g, b) recolours them for one reel; prop: thing held in the right paw (PROPS).
@@ -115,13 +141,16 @@ def draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), 
         d.ellipse((cx - tw * 0.26, T + th * 0.68, cx + tw * 0.26, B + th * 0.05), fill=FUR_L)
     else:
         _clothes(d, wear, cx, T, B, tw, th, sc, W)
+    _shade(im, body, 26 * sc, 12 * sc); d = ImageDraw.Draw(im)
+    lk0, lk1 = max(-1, min(1, look[0])), max(-1, min(1, look[1])); fdx, fdy = tw * .045 * lk0, th * .028 * lk1          # the face turns to where he looks
     # ears (round, pink inside)
     for side in (-1, 1):
-        ex_, ey_, r = cx + side * tw * 0.33, T + th * 0.02, tw * 0.14
+        ex_, ey_, r = cx + side * tw * 0.33 - fdx * .55, T + th * 0.02 - fdy * .5, tw * 0.14
         d.ellipse((ex_ - r, ey_ - r, ex_ + r, ey_ + r), fill=FUR, outline=INK, width=ow)
         r2 = r * 0.56; d.ellipse((ex_ - r2, ey_ - r2 + 3 * sc, ex_ + r2, ey_ + r2 + 3 * sc), fill=EAR_IN)
     # head (bigger = cuter)
     d.ellipse((cx - tw * 0.47, T - th * 0.07, cx + tw * 0.47, T + th * 0.68), fill=FUR, outline=INK, width=ow)
+    _shade(im, (cx - tw * 0.47, T - th * 0.07, cx + tw * 0.47, T + th * 0.68), 24 * sc, 16 * sc); d = ImageDraw.Draw(im)
     # little hair curl on top
     d.arc((cx - tw * 0.045, T - th * 0.15, cx + tw * 0.035, T - th * 0.07), 150, 440, fill=INK, width=int(5 * sc))
     d.line((cx - tw * 0.005, T - th * 0.07, cx + tw * 0.01, T - th * 0.045), fill=INK, width=int(5 * sc))
@@ -134,17 +163,19 @@ def draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), 
     else:
         _neck(d, wear, cx, T, tw, th, sc)
     # muzzle + nose
-    d.ellipse((cx - tw * 0.15, T + th * 0.39, cx + tw * 0.15, T + th * 0.60), fill=FUR_L, outline=INK, width=int(3 * sc))
-    d.rounded_rectangle((cx - tw * 0.06, T + th * 0.405, cx + tw * 0.06, T + th * 0.458), radius=int(9 * sc), fill=INK)
-    d.ellipse((cx - tw * 0.03, T + th * 0.41, cx + tw * 0.0, T + th * 0.425), fill=(130, 130, 140))
+    cf = cx + fdx * 1.5; T0 = T; T = T + fdy * 1.35
+    d.ellipse((cf - tw * 0.15, T + th * 0.39, cf + tw * 0.15, T + th * 0.60), fill=FUR_L, outline=INK, width=int(3 * sc))
+    d.rounded_rectangle((cf - tw * 0.06, T + th * 0.405, cf + tw * 0.06, T + th * 0.458), radius=int(9 * sc), fill=INK)
+    d.ellipse((cf - tw * 0.03, T + th * 0.41, cf + tw * 0.0, T + th * 0.425), fill=(130, 130, 140))
     # eyes (expressions)
+    cm = cf; cf = cx + fdx; TM = T; T = T0 + fdy
     ey = T + th * 0.29; ex = tw * 0.19; er = tw * 0.095
     happy_face = eyes in ("happy", "heart", "star", "euro", "laugh", "wink", "yum", "party", "aww", "cheeky", "shy") or smile > 0.85
-    _blush(im, cx, ey, er, tw, sc, 0.85 if happy_face else 0.45, (120, 170, 255) if eyes == "cold" else (240, 110, 120))
+    _blush(im, cf, ey, er, tw, sc, 0.85 if happy_face else 0.45, (120, 170, 255) if eyes == "cold" else (240, 110, 120))
     d = ImageDraw.Draw(im)
     if eyes == "shock": er *= 1.25
     for side in (-1, 1):
-        x = cx + side * ex
+        x = cf + side * ex
         if eyes in ("happy", "yum", "party"):
             _closed(d, x, ey, er, sc)
         elif eyes == "sleepy":
@@ -211,63 +242,68 @@ def draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), 
     if eyes == "cool":
         gy = ey; gw = er * 1.25
         for side in (-1, 1):
-            x = cx + side * ex
+            x = cf + side * ex
             d.rounded_rectangle((x - gw, gy - gw * 0.7, x + gw, gy + gw * 0.7), radius=int(gw * 0.45), fill=(15, 15, 20), outline=INK, width=int(4 * sc))
             d.line((x - gw * 0.55, gy - gw * 0.3, x - gw * 0.1, gy - gw * 0.3), fill=(200, 200, 220), width=int(5 * sc))
-        d.line((cx - ex + gw, gy - gw * 0.3, cx + ex - gw, gy - gw * 0.3), fill=(15, 15, 20), width=int(8 * sc))
+        d.line((cf - ex + gw, gy - gw * 0.3, cf + ex - gw, gy - gw * 0.3), fill=(15, 15, 20), width=int(8 * sc))
     elif wear == "office":    # round reading glasses
         for side in (-1, 1):
-            x = cx + side * ex; gr = er * 1.3
+            x = cf + side * ex; gr = er * 1.3
             d.ellipse((x - gr, ey - gr, x + gr, ey + gr), outline=INK, width=int(5 * sc))
-        d.arc((cx - ex + er * 1.3, ey - er * 0.6, cx + ex - er * 1.3, ey + er * 0.6), 200, 340, fill=INK, width=int(5 * sc))
+        d.arc((cf - ex + er * 1.3, ey - er * 0.6, cf + ex - er * 1.3, ey + er * 0.6), 200, 340, fill=INK, width=int(5 * sc))
     if eyes in ("laugh", "sad", "aww"):
         for side in (-1, 1):
-            tx = cx + side * (ex + er * 0.9); ty = ey + er * 0.9 + ((t * 120 % 40) if eyes != "aww" else 0) * sc
+            tx = cf + side * (ex + er * 0.9); ty = ey + er * 0.9 + ((t * 120 % 40) if eyes != "aww" else 0) * sc
             d.ellipse((tx - 8 * sc, ty - 8 * sc, tx + 8 * sc, ty + 12 * sc), fill=(120, 190, 255), outline=INK, width=int(2 * sc))
     if eyes == "shy":         # little blush hatching
         for side in (-1, 1):
-            bx, by = cx + side * tw * 0.30, ey + er * 1.45
+            bx, by = cf + side * tw * 0.30, ey + er * 1.45
             for k in (-1, 0, 1):
                 d.line((bx + k * 11 * sc - 4 * sc, by + 6 * sc, bx + k * 11 * sc + 4 * sc, by - 6 * sc), fill=(200, 60, 80), width=int(3 * sc))
     # sweat drop (worried)
     if sweat > 0.05:
-        sx, sy = cx + tw * 0.40, T + th * 0.14 + 6 * sc * math.sin(t * 5)
+        sx, sy = cf + tw * 0.40, T + th * 0.14 + 6 * sc * math.sin(t * 5)
         rr = 14 * sc * sweat
         d.polygon([(sx, sy - rr * 1.8), (sx - rr, sy), (sx + rr, sy)], fill=(120, 190, 255))
         d.ellipse((sx - rr, sy - rr, sx + rr, sy + rr), fill=(120, 190, 255), outline=INK, width=int(3 * sc))
     # mouth (under the nose)
+    cf = cm; T = TM
     my = T + th * 0.52; mw = tw * 0.09 * (1 - 0.25 * mouth); mh = 5 * sc + tw * 0.085 * mouth
     if eyes == "shock": mw *= 0.8; mh = max(mh, tw * 0.08)
     if eyes in ("laugh", "party"): mw = tw * 0.11; mh = max(mh, tw * 0.10)
     if eyes in ("aww", "sleepy") and mouth < 0.3: mw, mh = tw * 0.035, tw * 0.045
     if eyes == "cool" and mouth < 0.06: smile = 1.0
     m0 = T + th * 0.475
-    d.line((cx, T + th * 0.455, cx, m0), fill=INK, width=int(4 * sc))
+    d.line((cf, T + th * 0.455, cf, m0), fill=INK, width=int(4 * sc))
     if eyes == "cold":        # chattering teeth
         jit = 2 * sc * math.sin(t * 60)
-        d.rounded_rectangle((cx - tw * 0.085, my - tw * 0.03 + jit, cx + tw * 0.085, my + tw * 0.035 + jit), radius=int(6 * sc), fill=WHITE, outline=INK, width=int(4 * sc))
-        for k in (-1, 0, 1): d.line((cx + k * tw * 0.04, my - tw * 0.03 + jit, cx + k * tw * 0.04, my + tw * 0.035 + jit), fill=INK, width=int(2 * sc))
+        d.rounded_rectangle((cf - tw * 0.085, my - tw * 0.03 + jit, cf + tw * 0.085, my + tw * 0.035 + jit), radius=int(6 * sc), fill=WHITE, outline=INK, width=int(4 * sc))
+        for k in (-1, 0, 1): d.line((cf + k * tw * 0.04, my - tw * 0.03 + jit, cf + k * tw * 0.04, my + tw * 0.035 + jit), fill=INK, width=int(2 * sc))
     elif eyes in ("yum", "cheeky") and mouth < 0.25:      # ω mouth + tongue out
         mw2 = tw * 0.065
-        d.arc((cx - mw2 * 2, m0 - mw2 * 0.7, cx, m0 + mw2 * 0.7), 0, 180, fill=INK, width=int(5 * sc))
-        d.arc((cx, m0 - mw2 * 0.7, cx + mw2 * 2, m0 + mw2 * 0.7), 0, 180, fill=INK, width=int(5 * sc))
-        tx_ = cx + (mw2 * 0.9 if eyes == "yum" else 0)
+        d.arc((cf - mw2 * 2, m0 - mw2 * 0.7, cf, m0 + mw2 * 0.7), 0, 180, fill=INK, width=int(5 * sc))
+        d.arc((cf, m0 - mw2 * 0.7, cf + mw2 * 2, m0 + mw2 * 0.7), 0, 180, fill=INK, width=int(5 * sc))
+        tx_ = cf + (mw2 * 0.9 if eyes == "yum" else 0)
         d.chord((tx_ - mw2 * 0.75, m0 - mw2 * 0.3, tx_ + mw2 * 0.75, m0 + mw2 * 1.9), 0, 180, fill=(240, 100, 120), outline=INK, width=int(3 * sc))
         d.line((tx_, m0 + mw2 * 0.6, tx_, m0 + mw2 * 1.2), fill=(200, 60, 85), width=int(2 * sc))
     elif mouth > 0.06 or eyes in ("shock", "laugh", "party", "aww", "sleepy"):
-        d.rounded_rectangle((cx - mw, my - mh * 0.45, cx + mw, my + mh * 0.55), radius=int(min(mw, mh) * 0.5 + 2), fill=(120, 25, 35), outline=INK, width=int(4 * sc))
-        if mh > 14 * sc:
-            d.ellipse((cx - mw * 0.55, my + mh * 0.1, cx + mw * 0.55, my + mh * 0.52), fill=(235, 95, 105))
+        mw *= 1.12; mh *= 1.18; y0 = my - mh * .42; up = (.20 if smile >= 0 and eyes not in ("shock", "sad", "sleepy") else -.10) * mw; N = 14
+        pts = [(cf - mw + 2 * mw * z / N, y0 - up * (abs(2 * z / N - 1) ** 2) + up * .4) for z in range(N + 1)] + [(cf + mw * math.cos(math.pi * z / N), y0 + (mh * 1.02) * math.sin(math.pi * z / N) ** .85 - up * .6 * (1 - math.sin(math.pi * z / N))) for z in range(1, N)]
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); dl.polygon(pts, fill=(112, 22, 40))
+        if mh > 13 * sc: dl.ellipse((cf - mw * .66, y0 + mh * .46, cf + mw * .66, y0 + mh * 1.35), fill=(240, 102, 116)); dl.line((cf, y0 + mh * .62, cf, y0 + mh * .9), fill=(206, 70, 92), width=max(1, int(2.5 * sc)))
+        if mh > 19 * sc and eyes not in ("aww", "sleepy"): [dl.rounded_rectangle((cf + q * mw * .24 - mw * .19, y0 - mh * .2, cf + q * mw * .24 + mw * .19, y0 + mh * .20), radius=int(3 * sc), fill=WHITE) for q in (-1, 1)]          # two little teeth
+        mk = Image.new("L", im.size, 0); ImageDraw.Draw(mk).polygon(pts, fill=255); im.paste(lay, (0, 0), ImageChops.multiply(mk, lay.getchannel("A"))); d = ImageDraw.Draw(im); d.line(pts + pts[:2], fill=INK, width=int(4.5 * sc), joint="curve")
     elif eyes == "smug":      # one-sided smirk
-        d.arc((cx - mw * 0.4, m0 - mw * 0.9, cx + mw * 1.6, m0 + mw * 0.6), 10, 120, fill=INK, width=int(6 * sc))
+        d.arc((cf - mw * 0.4, m0 - mw * 0.9, cf + mw * 1.6, m0 + mw * 0.6), 10, 120, fill=INK, width=int(6 * sc))
     elif eyes == "grumpy":
-        d.line((cx - mw, m0 + mw * 0.45, cx + mw, m0 + mw * 0.35), fill=INK, width=int(6 * sc))
+        d.line((cf - mw, m0 + mw * 0.45, cf + mw, m0 + mw * 0.35), fill=INK, width=int(6 * sc))
     elif smile < 0:
-        d.arc((cx - mw, m0 + mw * 0.2, cx + mw, m0 + mw * 1.1), 200, 340, fill=INK, width=int(6 * sc))
+        d.arc((cf - mw, m0 + mw * 0.2, cf + mw, m0 + mw * 1.1), 200, 340, fill=INK, width=int(6 * sc))
     else:                     # cute ω smile
         mw2 = tw * 0.06 * (0.8 + 0.4 * smile)
-        d.arc((cx - mw2 * 2, m0 - mw2 * 0.8, cx, m0 + mw2 * 0.8), 0, 180, fill=INK, width=int(5 * sc))
-        d.arc((cx, m0 - mw2 * 0.8, cx + mw2 * 2, m0 + mw2 * 0.8), 0, 180, fill=INK, width=int(5 * sc))
+        d.arc((cf - mw2 * 2, m0 - mw2 * 0.8, cf, m0 + mw2 * 0.8), 0, 180, fill=INK, width=int(5 * sc))
+        d.arc((cf, m0 - mw2 * 0.8, cf + mw2 * 2, m0 + mw2 * 0.8), 0, 180, fill=INK, width=int(5 * sc))
+    T = T0
     # arms on top
     w = 32 * sc
     paws = []

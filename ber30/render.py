@@ -5,6 +5,7 @@ import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter
 from .common import *
 from .templates import TEMPLATES, pose_keys
+from . import mascot
 from .mascot import draw_panot
 from . import fx as emofx
 from . import brand, cartoon, bigmap
@@ -376,6 +377,11 @@ class Mascot:
         lay = draw_panot(size, mouth=m, blink=self.blink(t) if eyes in ("normal", "shock", "shy", "aww") else 0, arms=(la, ra), look=(lx, ly),
                          brows=br, squash=squash, smile=smile, eyes=eyes, sweat=sweat, t=t, wear=wear, wear_col=wcol, prop=prop)
         lay = emofx.outfit(lay, hat, size)
+        # the body is soft: the head follows late, nods on loud syllables, and each mood has its own posture
+        lag = math.sin(t * 1.7 - .9); tilt = -4.5 * lag + 7 * (m - .25) * math.sin(t * 4.1) + 5 * lx + {"think": 9, "aww": 10, "shy": 12, "sad": 8, "smug": -8, "cheeky": 10, "sleepy": 11, "love": 8}.get(emo, 0); lean = 3.2 * math.sin(t * 1.7) + 4 * m * math.sin(t * 5.3) + {"shock": -7, "smug": -5, "sad": 4, "grumpy": 3}.get(emo, 0)
+        if emo == "shock" and lt < .5: lean -= 9 * math.sin(math.pi * lt / .5)
+        if move == "dance" or emo == "party": tilt += 11 * math.sin(t * 6.5 - .8); lean += 7 * math.sin(t * 6.5)
+        tilt += 16 * hop * (1 if cur > prev else -1); lay = mascot.bend(lay, size, tilt, lean)
         ent = prog(lt, 0.0, 0.6)
         if move == "spin": rot += 360 * ease_out(ent) * (lt < 0.6)
         if move == "slide": xpos = (-260 if cur < 540 else 1340) + (cur - (-260 if cur < 540 else 1340)) * ease_out(prog(lt, 0, 0.45)); hop = 0

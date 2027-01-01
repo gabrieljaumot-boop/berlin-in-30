@@ -23,14 +23,15 @@ def fig(p, x, y, s, L, pose, view, t, amb, ka=.35, rims=(), shade=None, blur=0, 
 
 # ------------------------------------------------------------------ Bärli as an actor
 TALK = [0.0]          # how open the mouth is for the voice right now (render.py sets it)
-@functools.lru_cache(64)
-def _bear(size, eyes, arms, look, mouth, brows, wear, hat, prop, t):
+@functools.lru_cache(160)
+def _bear(size, eyes, arms, look, mouth, brows, wear, hat, prop, t, tilt=0, lean=0):
     im = mascot.draw_bear(size, mouth=mouth, arms=arms, look=look, brows=brows, eyes=eyes, wear=wear, prop=prop, outline=False, t=t)
     if hat: im = fx.outfit(im, hat, size)
-    a = np.ascontiguousarray(np.array(im)); return skia.Image.fromarray(a, colorType=skia.kRGBA_8888_ColorType, copy=True)
-def bear(p, x, y, size, eyes="normal", arms=(215, -35), look=(0, 0), mouth=0.0, brows=0.0, wear="party", hat=None, prop=None, t=0.0, rot=0.0, sq=0.0, amb=(90, 60, 130), ka=.25, rims=(), shade=None, sh=.5):
-    """Bärli standing on (x, y), in the light of the scene. sq: squash (+) / stretch (-)."""
-    mouth = max(mouth, TALK[0] if eyes != "sleepy" else 0); q = lambda z: round(z, 1); im = _bear(int(size), eyes, (round(arms[0] / 3) * 3, round(arms[1] / 3) * 3), (q(look[0]), q(look[1])), q(mouth), q(brows), wear, hat, prop, round(t * 6) / 6 if prop else 0.0)
+    im = mascot.bend(im, size, tilt, lean); a = np.ascontiguousarray(np.array(im)); return skia.Image.fromarray(a, colorType=skia.kRGBA_8888_ColorType, copy=True)
+def bear(p, x, y, size, eyes="normal", arms=(215, -35), look=(0, 0), mouth=0.0, brows=0.0, wear="party", hat=None, prop=None, t=0.0, rot=0.0, sq=0.0, amb=(90, 60, 130), ka=.25, rims=(), shade=None, sh=.5, tilt=None, lean=None):
+    """Bärli standing on (x, y), in the light of the scene. tilt / lean: degrees his head and trunk bend (by default he breathes, sways and nods). sq: squash (+) / stretch (-)."""
+    k_ = 2.0 if "party" in str(eyes) else 1.0; tilt = tilt if tilt is not None else -4 * math.sin(t * 1.7 - .9) * k_ + 5 * look[0] + 9 * TALK[0] * math.sin(t * 4.1) + {"sad": 8, "aww": 10, "shy": 12, "smug": -8, "cheeky": 9, "sleepy": 10}.get(eyes, 0); lean = lean if lean is not None else 3 * math.sin(t * 1.7) * k_ + (-6 if eyes == "shock" else 0)
+    mouth = max(mouth, TALK[0] if eyes != "sleepy" else 0); q = lambda z: round(z, 1); im = _bear(int(size), eyes, (round(arms[0] / 3) * 3, round(arms[1] / 3) * 3), (q(look[0]), q(look[1])), q(mouth), q(brows), wear, hat, prop, round(t * 6) / 6 if prop else 0.0, round(tilt / 1.5) * 1.5, round(lean / 1.5) * 1.5)
     w, h = im.width(), im.height(); foot = h * .5 + .60 * size          # the soles, measured on the sprite
     if sh: p.ell(x, y, size * .42, size * .075, (8, 4, 20), None, a=sh, blur=9)
     p.c.save(); p.c.translate(x, y); p.c.rotate(rot); p.c.scale(1 + .10 * sq, 1 - .12 * sq)
