@@ -43,7 +43,7 @@ def torre(p, lt, dur, v, t, first):
     # tags
     for k, ((a, r, l)) in enumerate(zip(A, V, Lv)):
         e = ease_back(prog(lt, a + .25, .3)); y = Yl(l)
-        if e <= 0: continue
+        if lt <= a + .25: continue
         last = k == len(V) - 1; p.line([(X - wd(y) - 30, y), (440, y)], INK, 6); big = last or (k == max([i for i, q in enumerate(A) if lt > q]))
         with p.at(440, y, e * (1.0 if big else .84)):
             p.poly([(6, 0), (-36, -62), (-392, -62), (-392, 62), (-36, 62)], (214, 40, 56) if last else (250, 246, 234), INK, 8); q = WHITE if last else INK; p.text(-214, -30, r[0], 42, q, "mont", max_w=300); p.text(-214, 20, r[1], 72, q, max_w=320)
@@ -67,12 +67,15 @@ def _quadriga(p, x, y, s, qui=None):
                 piece(p, spline([(-12, -144), (12, -144), (10, -112), (13, -96), (0, -88), (-13, -96), (-10, -112)], True), hi, 3.8); [p.ell(q * 8, -130, 3, 4, INK, None) for q in (-1, 1)]; [p.ell(q * 5, -98, 2.2, None, INK, None) for q in (-1, 1)]; p.path(spline([(-7, -156), (0, -166), (7, -156), (4, -138), (-4, -138)], True), d, INK, 3); p.curve([(-20, -78), (0, -70), (20, -78)], None, hi, 4)
 def barres(p, lt, dur, v, t, first):
     """The Brandenburg Gate as a bar chart: one fluted column per value grows out of the ground, at the end the quadriga drops onto the winner (and the column cracks a little). valors: [["Mitte", "€21"], ...] 2-5 rows (heights follow the numbers, or a third entry 0..1) · guanya: index (default: the highest) · ats: seconds · at: when the quadriga lands · nit=False: daylight."""
-    V = v.get("valors", [["SPÄTI", "€1.80"], ["KNEIPE", "€4"], ["CLUB", "€6"]]); n = len(V); A = _ats(v, dur, n, .25, 1.6); Lv = _nivells(V); g = v.get("guanya", max(range(n), key=lambda i: Lv[i])); at = v.get("at", A[-1] + .8); day = 1.0 if v.get("nit") is False else 0.0
+    V = v.get("valors", [["SPÄTI", "€1.80"], ["KNEIPE", "€4"], ["CLUB", "€6"]]); n = len(V); A = _ats(v, dur, n, .4, 1.6); Lv = _nivells(V); g = v.get("guanya", max(range(n), key=lambda i: Lv[i])); at = v.get("at", A[-1] + .8); day = 1.0 if v.get("nit") is False else 0.0
     sky(p, day); [p.rr(x, 960, x + 190, 1290, 0, mix((62, 52, 96), (222, 212, 196), day), INK, 5) for x in (-60, 950)]; [p.rr(x + 20 + 44 * i, 990 + 62 * j, x + 46 + 44 * i, 1030 + 62 * j, 1, (255, 214, 130) if not day and (i + j) % 2 else mix((40, 36, 74), (110, 130, 150), day), INK, 3) for x in (-60, 950) for i in range(4) for j in range(4)]; kiez.tv_far(p, 150, 960, .5, not day)
     p.rr(-20, 1276, W + 20, H, 0, grad(1276, H, mix((84, 72, 104), (200, 190, 176), day), mix((34, 28, 58), (140, 132, 126), day)), INK, 5); [p.curve([(-40, 1400 + 60 * k), (540, 1376 + 64 * k), (W + 40, 1380 + 60 * k)], None, INK, 3, .22) for k in range(9)]; [p.line([(540 + 90 * k, 1350), (540 + 210 * k, H)], INK, 3, .16) for k in range(-9, 10)]
     sa = mix((226, 186, 120), (226, 208, 172), day); b = 1296; hmax = 350; cw = min(150, 760 / n); gap = (W - 130) / n; land = clamp((lt - at) / .22); hit = lt > at + .22
     day or p.glow(540, 1330, 640, (255, 200, 110), .5)
     p.rr(44, b, W - 44, b + 22, 3, light(sa, .15), INK, 6); p.rr(20, b + 22, W - 20, b + 46, 3, sa, INK, 6)
+    if lt < .55:          # it starts as the real gate: the top flies off, the six columns sink, then the chart grows
+        from .citytoons import gate
+        u = prog(lt, .12, .4); im = gate(day); p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(0, -2000, W, b + 2)); p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(0, b - 358 + 420 * u * u, W, b + 2)); p.image(im, 40, b - 640 + 420 * u * u); p.c.restore(); p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(200, -2000, 872, b - 352 - 1300 * u * u)); p.image(im, 40, b - 640 - 1300 * u * u); p.c.restore(); p.c.restore()
     for k, r in enumerate(V):
         x = 65 + gap * (k + .5); e = ease_back(prog(lt, A[k], .55)); h = max(0, (70 + (hmax - 70) * Lv[k]) * e); sq = 10 * _bump(lt, at + .2, .35) if k == g else 0; y = b - h + sq
         if h < 8: continue
@@ -96,7 +99,7 @@ def linia(p, lt, dur, v, t, first):
     p.rr(0, 0, W, H, 0, dark(tl, .1), None); r = R(4)
     for j in range(34):
         for i in range(-1, 10): x, y = 124 * i + 62 * (j % 2), 58 * j; q = .05 * r.random(); p.rr(x + 2, y + 2, x + 122, y + 56, 4, dark(tl, q) if r.random() > .3 else light(tl, q), None); p.line([(x + 8, y + 7), (x + 112, y + 7)], WHITE, 3, .22)
-    p.glow(540, 300, 900, (255, 250, 220), .30); p.rr(0, 1500, W, H, 0, grad(1500, H, (150, 142, 138), (70, 64, 76)), INK, 7); p.rr(0, 1500, W, 1530, 0, (240, 236, 224), INK, 5); [p.ell(r.random() * W, 1540 + 380 * r.random(), 3, None, (60, 54, 60), None, a=.5) for _ in range(90)]; [p.rr(a, 250, a + 300, 268, 3, (250, 250, 236), INK, 4) for a in (60, 400, 740)]
+    p.glow(540, 300, 900, (255, 250, 220), .30); p.rr(0, 1500, W, H, 0, grad(1500, H, (150, 142, 138), (70, 64, 76)), INK, 7); p.rr(0, 1500, W, 1530, 0, (240, 236, 224), INK, 5); [p.ell(r.random() * W, 1540 + 380 * r.random(), 3, None, (60, 54, 60), None, a=.5) for _ in range(90)]
     p.rr(120, 706, 996, 1456, 20, (20, 14, 40), None, a=.3, blur=14); p.rr(104, 694, 984, 1446, 20, (250, 249, 242), INK, 9); p.rr(120, 710, 968, 1430, 12, None, c, 6); [p.ell(a, b, 7, None, (190, 188, 184), INK, 3) for a in (132, 956) for b in (722, 1418)]
     p.line([(X, y0), (X, y1)], INK, 40); p.line([(X, y0 - 2), (X, y1 + 2)], c, 28); k = max([i for i, a in enumerate(A) if lt >= a] or [0]); ty = Y[0] - 130 * (1 - ease_out(prog(lt, 0, A[0])))
     for i in range(1, n): ty += (Y[i] - Y[i - 1]) * smooth(prog(lt, A[i] - min(.6, .7 * (A[i] - A[i - 1])), min(.6, .7 * (A[i] - A[i - 1]))))
@@ -112,4 +115,4 @@ def linia(p, lt, dur, v, t, first):
     bad = mal is not None and k == mal and lt >= A[mal]; fi = k == n - 1 and lt >= A[-1]
     bear(p, 930, 1506, 156, v.get("cara", "shock" if bad else "yay" if fi else "whistle"), None, (-.7, -.5), TALK[0], 0, v.get("roba", "conductor"), None, None, t, sq=-.6 * _bump(lt, A[k], .35), amb=(255, 250, 230), ka=.03, rims=[((255, 250, 226), 6, -6, .6)], sh=.5)
 SETS = dict(torre=torre, barres=barres, linia=linia)
-EVENTS = dict(torre=lambda v, d, f: [(a + .25, "pop") for a in _ats(v, d, len(v.get("valors", [1] * 3)))], barres=lambda v, d, f: [(a, "pop") for a in _ats(v, d, len(v.get("valors", [1] * 3)), .25, 1.6)] + [(v.get("at", _ats(v, d, len(v.get("valors", [1] * 3)), .25, 1.6)[-1] + .8) + .2, "thud")], linia=lambda v, d, f: [(a, "ding") for a in _ats(v, d, len(v.get("parades", [1] * 4)), .45, .7)])
+EVENTS = dict(torre=lambda v, d, f: [(a + .25, "pop") for a in _ats(v, d, len(v.get("valors", [1] * 3)))], barres=lambda v, d, f: [(a, "pop") for a in _ats(v, d, len(v.get("valors", [1] * 3)), .4, 1.6)] + [(v.get("at", _ats(v, d, len(v.get("valors", [1] * 3)), .4, 1.6)[-1] + .8) + .2, "thud")], linia=lambda v, d, f: [(a, "ding") for a in _ats(v, d, len(v.get("parades", [1] * 4)), .45, .7)])

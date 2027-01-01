@@ -167,7 +167,7 @@ def wannsee(p, lt, dur, v, t, first):
         with p.at(540, 890, e, rot=1.5 * math.sin(t * 2)):
             [p.line([(a, 40), (a * .9, -2)], INK, 5) for a in (-120, 120)]; p.rr(-216, -106, 216, 8, 10, (250, 246, 230), INK, 7); p.text(0, -72, v.get("rotul", "1 ROOM · LAKE VIEW"), 42, INK, max_w=400); p.text(0, -24, v.get("preu", "€900 WARM"), 50, (206, 44, 60), max_w=400)
     p.c.restore(); su or snow(p, t, 46, 4, 50, .9)
-    if lt > at + .6 and v.get("diu", "NEXT, PLEASE!"): bafarada(p, 262, 742, v.get("diu", "NEXT, PLEASE!"), (478, 1160), ease_back(prog(lt, at + .7, .25)), size=56)
+    if lt > at + .6 and v.get("diu", "NEXT, PLEASE!"): bafarada(p, 200, 700, v.get("diu", "NEXT, PLEASE!"), (478, 1160), ease_back(prog(lt, at + .7, .25)), size=56)
 
 # ------------------------------------------------------------------ 4. above Kottbusser Tor
 def _cases(p, day, t):
@@ -187,6 +187,9 @@ def kotti(p, lt, dur, v, t, first):
     at = v.get("at", dur * .5); day = 0.0 if v.get("nit", False) else 1.0; N = v.get("qui", ["punk", "oma"]); st = mix((20, 22, 38), (44, 52, 56), day); sh_ = (5 * math.sin(t * 40)) if v.get("tren", True) and lt < .9 else 0
     p.c.save(); p.c.translate(sh_ * .5, 40 - 60); _cases(p, day, t); p.c.restore()
     for k in range(3): x = (300 * k + (190 if k % 2 else 130) * lt) % 1300 - 120; p.rr(x, 1124, x + 110, 1154, 10, [(240, 196, 60), (200, 60, 70), (230, 230, 236)][k], INK, 4); p.rr(x + 20, 1106, x + 84, 1128, 8, (120, 150, 170), INK, 4); [p.ell(x + a, 1156, 11, None, (30, 28, 38), INK, 3) for a in (24, 86)]
+    if v.get("tren", True):          # the yellow train behind our back, mirrored in the glass
+        X = W + 260 - 1500 * lt
+        for k in range(3): x = X + 940 * k; p.rr(x, 610, x + 920, 1090, 30, (255, 200, 40), None, a=.42); [p.rr(x + 40 + 220 * i, 690, x + 190 + 220 * i, 850, 12, (255, 246, 206), None, a=.5) for i in range(4)]; p.rr(x, 960, x + 920, 976, 0, WHITE, None, a=.3)
     g = .5 + .5 * math.sin(t * .6); p.poly([(200 + 90 * g, 560), (330 + 90 * g, 560), (90 + 90 * g, 1170), (-40 + 90 * g, 1170)], WHITE, None, a=.10)
     p.rr(-20, -20, W + 20, 566, 0, grad(0, 566, dark(st, .55), dark(st, .2)), None); [p.poly([(a, -20), (a + 60, -20), (a + 150, 566), (a + 104, 566)], st, INK, 4) for a in (60, 620)]; p.rr(-20, 540, W + 20, 582, 0, st, INK, 6); [p.ell(24 + 54 * k, 561, 6, None, light(st, .25), INK, 2) for k in range(20)]
     for x in (-8, 250, 540, 830, 1076): p.rr(x - 9, 580, x + 9, 1180, 0, st, INK, 4)
