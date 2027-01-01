@@ -38,8 +38,8 @@ def _photo(path, w, h, focus, box):
 
 SETS = {}
 def _mods():
-    from . import berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons, maptoons, noutoons, partytoons, carestoons, viatoons, llocstoons, dadestoons, storytoons
-    return berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons, maptoons, noutoons, partytoons, carestoons, viatoons, llocstoons, dadestoons, storytoons
+    from . import berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons, maptoons, noutoons, partytoons, carestoons, viatoons, llocstoons, dadestoons, storytoons, ciutattoons
+    return berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons, maptoons, noutoons, partytoons, carestoons, viatoons, llocstoons, dadestoons, storytoons, ciutattoons
 def _load():
     for m in _mods():
         for k, f in m.SETS.items(): SETS.setdefault(k, f)

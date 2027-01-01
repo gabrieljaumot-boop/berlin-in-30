@@ -39,6 +39,16 @@ B = {  # set: (what it explains, words that call it)
  # food, tickets
  "taules": ("up to 3 dishes with prices on a beer table on the pavement, a sparrow steals the last bite", "eat dinner dishes food restaurant share plates noodles dumplings menu price cheap eats soup"),
  "entrades": ("online tickets: queue number falls, then €0 / SOLD OUT / NO SIGNAL", "tickets book online queue sold release free ticket website phone app refresh"),
+ # 1 Jan evening (ciutattoons)
+ "tram": ("a list of 3 (hour + place) in the door and windows of the yellow tram", "tram m10 hours open until late night schedule evening plan stops route line catch"),
+ "vaga": ("strike or closure day: a board says what runs and what doesn't, everybody rolls past", "strike runs not running cancelled bvg warning works closed today s-bahn tram bus alternative"),
+ "funkturm": ("a price that falls at a certain hour, trade fair under the radio tower, a cow", "cheaper after hour afternoon price drop fair messe grüne woche ticket discount evening funkturm"),
+ "cartell": ("up to 3 dates, plans or prices pasted on a Litfaß column", "events dates calendar plans list free concerts museums exhibition what's on poster programme"),
+ "canal": ("cheap evening on the bridge over the canal, until the neighbour shouts at 10 pm", "canal bridge beer evening summer kreuzberg admiralbrücke friends outside quiet landwehrkanal boat"),
+ "vaixell": ("a museum that sets sail with a flag (€0)", "museum museums island art free entry bode sail culture exhibition"),
+ "clau": ("locked out: the locksmith's bill against the neighbour's spare key", "locked out key keys locksmith schlüsseldienst door neighbour emergency spare"),
+ "hbf": ("three trains on three floors, one price each, the winner lights up", "train trains station hauptbahnhof ice regional ticket deutschlandticket travel trip paris hamburg potsdam compare suitcase"),
+ "coloms": ("three short facts or rumours told by pigeons on a U-Bahn sign", "rumour heard news gossip true nobody tells facts did you know kottbusser"),
  # nights
  "club": ("a club in an S-Bahn arch, the train is the best drop", "club party dance dj music night techno bass s-bahn arch"),
  "passadis": ("club rules one by one while we walk in", "club rules photos cash earplugs door inside entry"), "central": ("the queue of the old power station", "berghain queue door bouncer hours rejected"), "davant": ("the bouncer decides", "bouncer door no yes entry"), "cupula": ("three outfits, which one gets in", "wear outfit dress code clothes black layers"), "ronyo": ("what you may bring", "bring bag allowed forbidden search"), "objectiu": ("sticker on the camera", "photos camera phone sticker"), "mans": ("two stamps, two prices", "stamp re-entry price ticket two clubs"), "vinil": ("hours of a party", "hours party long marathon non-stop"), "mescla": ("two options, one wins", "versus which club or ticket cheaper"), "tipus": ("types of Berliners or neighbourhoods", "types people kind of districts kiez"),
