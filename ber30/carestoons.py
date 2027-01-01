@@ -6,7 +6,7 @@ from .common import W, H, clamp, ease_out, ease_back, prog
 from .toonkit import *
 from .toonkit import WHITE, YEL, INK, dark, light, mix, ol, poly, soft, spline, inside, layer, grad
 from .toonparts import sky, tree, board, tv_tower
-from .caricatura import figure, cast, piece, bones, head
+from .caricatura import figure, cast, piece, bones, head, canvi
 from . import kiez, barris, decor
 from .storytoons import _k, _bump, smooth, bear, fig, lit, beam, TALK
 R = random.Random
@@ -551,7 +551,7 @@ def taules(p, lt, dur, v, t, first):
     X = {1: [540], 2: [330, 750], 3: [200, 540, 880]}[n]; lk = .6 * math.sin(t * 1.4); Q = v.get("qui", ["wg", "gruender"])
     for k, (nm, x) in enumerate(zip(Q, (196, 884))):
         K = cast(nm); s = 1.42 * min(1, 400 / alt(K)); land = max(_bump(lt, float(a), .3) for a in A); fk = lambda z, X_, Y_, b: ([z.line([(X_, Y_ + 24), (X_ + 6, Y_ - 46)], INK, 11), z.line([(X_, Y_ + 24), (X_ + 6, Y_ - 46)], (206, 210, 224), 6)], [z.line([(X_ + q, Y_ - 46), (X_ + q, Y_ - 74)], (206, 210, 224), 5) for q in (-5, 6, 17)], z.line([(X_ - 6, Y_ - 46), (X_ + 18, Y_ - 46)], (206, 210, 224), 6))
-        fig(p, x, 968 + alt(K, s) - 10 * land, s, K, dict(lean=8 if not rob else -6, head=4 * math.sin(t * 2 + k), an=(36, 108 + 8 * math.sin(t * 5 + k)) if not rob else (126, 168), af=(20, 84), ln=(3, 0), lf=(-4, 0)), "q", t + k, q0["amb"], q0["ka"], ri, sh, flip=k == 1, face="scream" if rob and k == 0 else ("shock" if rob else ("yum" if lt > A[0] else "grin")), talk=.7 if rob and k == 0 else 0, hold=fk, yaw=24)
+        fig(p, x, 968 + alt(K, s) - 10 * land, s, K, dict(lean=8 if not rob else -6, head=4 * math.sin(t * 2 + k), an=(36, 108 + 8 * math.sin(t * 5 + k)) if not rob else (126, 168), af=(20, 84), ln=(3, 0), lf=(-4, 0)), "q", t + k, q0["amb"], q0["ka"], ri, sh, flip=k == 1, face=canvi(lt, at, "yum", "shock" if k else "scream") if rob else canvi(lt, float(A[0]) + .2, "grin", "yum"), talk=.7 if rob and k == 0 else 0, hold=fk, yaw=24)
     bear(p, 540, 1490, 360, ("shock" if rob and u < .9 else "crying" if rob else "yum" if lt > A[-1] else "drooling"), (206, -26) if rob else (150, 30), (.7, -.8) if rob else (lk, .6), TALK[0], 0, v.get("roba", "hoodie"), None, None, t, amb=q0["amb"], ka=q0["ka"] * .7, rims=ri, shade=sh, sh=0)
     # the table: orange varnished planks, green steel legs
     WO = (214, 122, 62); T = poly([(40, 1196), (1040, 1196), (1120, 1352), (-40, 1352)]); p.poly([(-20, 1380), (1100, 1380), (1000, 1420), (80, 1420)], (20, 10, 34), None, a=.3)
@@ -587,7 +587,7 @@ def entrades(p, lt, dur, v, t, first):
     p.path(Gw, None, (60, 56, 70), 22); p.path(Gw, None, (206, 204, 206), 10); p.c.restore(); p.c.restore()
     Q = v.get("qui", ["amt", "raver"]); mob = coses("dj")
     for k, (n, x) in enumerate(zip(Q, (168, 916))):
-        K = cast(n); s = 640 / alt(K); hop = 46 * abs(math.sin((lt - at) * 9)) if ok and be and not sg else 0; fig(p, x, 830 + alt(K, s) - hop + jig, s, K, dict(lean=7 if not ok else -5, head=16 if not ok else -6, an=(24, 128) if not (ok and be and not sg) else (150, 172), af=(14, 100), ln=(3, 0), lf=(-4, 0)), "q", t + k, am["amb"], am["ka"], [(light(c, .3), 8 if k == 0 else -8, 2, .8)], ((60, 40, 110), -9, 7, .26), flip=k == 1, face="flat" if not ok else ("laugh" if be and not sg else "scream"), lookv=.9 if not ok else 0, hold=mob, yaw=24)
+        K = cast(n); s = 640 / alt(K); hop = 46 * abs(math.sin((lt - at) * 9)) if ok and be and not sg else 0; fig(p, x, 830 + alt(K, s) - hop + jig, s, K, dict(lean=7 if not ok else -5, head=16 if not ok else -6, an=(24, 128) if not (ok and be and not sg) else (150, 172), af=(14, 100), ln=(3, 0), lf=(-4, 0)), "q", t + k, am["amb"], am["ka"], [(light(c, .3), 8 if k == 0 else -8, 2, .8)], ((60, 40, 110), -9, 7, .26), flip=k == 1, face=canvi(lt, at, "flat", "laugh" if be and not sg else "scream"), lookv=.9 if not ok else 0, hold=mob, yaw=24)
     _pole(p, 60, 0, 1500); dk and p.rr(0, 0, W, H, 0, (10, 6, 30), None, a=dk)
     sh = 9 * math.sin(lt * 70) * math.exp(-4 * max(0, lt - at)) if ok else 0
     with p.at(540 + sh, 1090 + 1.4 * jig, 1.0 + .05 * _bump(lt, at, .3), rot=1.3 * math.sin(t * 1.5)):
@@ -647,7 +647,7 @@ def finestra(p, lt, dur, v, t, first):
     for k in range(9): x = 318 + 50 * k; p.rr(x, 1262, x + 42, 1424, 17, grad(1262, 1424, mix(FR, (255, 150, 110), .5 * hot), dark(FR, .12)), INK, 6)
     p.ell(790, 1290, 23, None, WHITE, INK, 6); p.text(790, 1291, "0" if op_ else "5", 32, (226, 60, 60)); p.glow(540, 1330, 320, (255, 150, 90), .4 * hot)
     for nm, k in ((v.get("qui", "wg"), 0),):
-        K = cast(nm); s = 1.32 * min(1, 400 / alt(K)); sk = 5 * math.sin(t * 52) if op_ else 0; fig(p, 884 + sk, 1560, s, K, dict(lean=4, head=-4 if op_ else 6, an=(40, 118), af=(44, 112), ln=(3, 0), lf=(-4, 0)), "q", t, q0["amb"], q0["ka"], [((210, 236, 255) if op_ else (255, 200, 150), 8, 0, .8)], ((60, 50, 130), -9, 6, .24), flip=True, face="scream" if op_ and g < 1.2 else ("flat" if not op_ else "sad"), talk=.6 if op_ and g < 1.2 else 0, yaw=20)
+        K = cast(nm); s = 1.32 * min(1, 400 / alt(K)); sk = 5 * math.sin(t * 52) if op_ else 0; fig(p, 884 + sk, 1560, s, K, dict(lean=4, head=-4 if op_ else 6, an=(40, 118), af=(44, 112), ln=(3, 0), lf=(-4, 0)), "q", t, q0["amb"], q0["ka"], [((210, 236, 255) if op_ else (255, 200, 150), 8, 0, .8)], ((60, 50, 130), -9, 6, .24), flip=True, face=canvi(lt, at, "flat", "scream") if g < 1.2 else canvi(lt, at + 1.2, "scream", "sad"), talk=.6 if op_ and g < 1.2 else 0, yaw=20)
         bl = (96, 142, 150); sway = 5 * math.sin(t * 2); p.path(spline([(800 + sk, 1186), (884 + sk, 1152), (968 + sk, 1186), (1000 + sk, 1340), (990 + sk + sway, 1470), (886 + sk, 1492), (778 + sk + sway, 1470), (770 + sk, 1340)], True), bl, INK, 7); [p.line([(790 + sk + 4 * z, 1216 + 56 * z), (984 + sk, 1216 + 56 * z)], light(bl, .35), 9, .8) for z in range(5)]; [p.line([(820 + sk + 44 * z, 1190), (816 + sk + 46 * z, 1476)], dark(bl, .25), 6, .6) for z in range(4)]
         op_ and breath(p, 800, 1080, t, 0, 1.3, -1)
     bear(p, 236, 1570, 330, ("smug" if g > .7 else "yay") if op_ else "cold", ((214, -34) if g < .9 else (150, 30)) if op_ else (30, 30), (.6, -.2), TALK[0], 0, v.get("roba", "wintercoat"), None, None, t, amb=q0["amb"], ka=q0["ka"], rims=[((225, 240, 255) if op_ else (255, 200, 150), 8, 0, .8)], shade=((60, 50, 130), -9, 6, .24), sq=.10 * _bump(lt, at - .1, .3), air=op_)
@@ -686,7 +686,7 @@ def verschenken(p, lt, dur, v, t, first):
     if g > -.5 and at is not None:          # the two who carry
         for i, n in enumerate(v.get("qui", ["kurier", "gaertnerin"])):
             K = cast(n); s = 1.16 * min(1, 400 / alt(K)); sd = -1 if i == 0 else 1; w = ease_out(prog(lt, at - .5, .4)); x = X + sd * 330 + (1 - w) * sd * 420; mv = g > .3 or w < 1; sn = math.sin(t * 9 + i * 2) if mv else 0
-            fig(p, x, GY + 6 + (bob * .3), s, K, dict(lean=5 * (1 if i == 0 else -1) * (1 if i == 0 else -1), head=-4, an=(56, 74), af=(50, 70), ln=(26 * sn, 26 * sn - 16), lf=(-26 * sn, -26 * sn - 16)), "q" if i == 0 else "side", t, *am, flip=(i == 1) if g < .3 else False, face="strain" if False else ("grin" if g > .1 else "smug"), eyes="open")
+            fig(p, x, GY + 6 + (bob * .3), s, K, dict(lean=5 * (1 if i == 0 else -1) * (1 if i == 0 else -1), head=-4, an=(56, 74), af=(50, 70), ln=(26 * sn, 26 * sn - 16), lf=(-26 * sn, -26 * sn - 16)), "q" if i == 0 else "side", t, *am, flip=(i == 1) if g < .3 else False, face=canvi(lt, at, "smug", "grin"), eyes="open")
     if u > 0:
         p.ell(X, GY + 4, 300, 22, (10, 6, 24), None, a=.42 * (1 - .4 * up), blur=9); p.c.save(); p.c.translate(X, Y + oy); p.c.rotate(2.2 * math.sin(t * 13) * (g > .3)); p.c.scale(1 + sq, 1 - sq)
         [p.rr(q - 13, -34, q + 13, 4, 4, (110, 74, 56), INK, 6) for q in (-226, 226)]; p.path(soft([(-250, -270), (250, -270), (258, -90), (-258, -90)], 46), grad(-270, -90, light(col, .12), col), INK, 8); [p.line([(q, -262), (q, -130)], dark(col, .3), 6, .6) for q in (-84, 84)]; [p.ell(a, -206, 7, None, dark(col, .4), None) for a in (-168, 0, 168)]

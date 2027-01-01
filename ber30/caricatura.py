@@ -77,8 +77,12 @@ EXPR = dict(smile=_E(2, -.1, 0, .12, .10, 1, .75, 0, 1.05, cheek=.4), open=_E(4,
     shock=_E(15, -.3, 0, -.06, 0, .55, -.15, .9, .7), disgust=_E(-2, .55, .6, .34, .34, .9, -.65, .2, .9, 1, -.8, tongue=1), bored=_E(-1, 0, 0, .56, .04, 1, -.25, 0, .9, 0, .25), scream=_E(12, -.7, 0, -.05, 0, .45, -.35, 1.2, .9, 1, tongue=1), love=_E(7, -.4, 0, .05, .2, 1.35, .9, .25, .9, 1, cheek=1), yum=_E(5, -.2, .2, .85, .5, 1, .9, .18, .9, 0, .4, cheek=.9, tongue=2),
     suspicious=_E(-3, .5, 1.0, .5, .3, .85, -.25, 0, .7, 0, -.7), tired=_E(-1, -.35, 0, .62, .10, .95, -.35, 0, .75), cry=_E(5, -1, 0, .34, .2, 1.2, -1, .55, 1.0, 1), grin=_E(3, .1, .3, .2, .25, 1, 1, .34, 1.25, 2, cheek=.6))
 def expr(f):
-    if isinstance(f, tuple): a, b, u = expr(f[0]), expr(f[1]), smooth(f[2]); return {k: a[k] + (b[k] - a[k]) * u if k not in ("teeth", "tongue") else (b if u > .5 else a)[k] for k in a}
+    if isinstance(f, tuple):          # (before, after, 0..1): a blink in the middle and a small overshoot, as in hand-drawn animation (idea shared by Bcnin30's cares.py)
+        a, b, w = expr(f[0]), expr(f[1]), clamp(f[2]); u = smooth(w) + .22 * math.sin(math.pi * clamp((w - .45) / .55)) * (w > .45); o = {k: a[k] + (b[k] - a[k]) * u if k not in ("teeth", "tongue") else (b if w > .5 else a)[k] for k in a}; o["open"] = max(0, o["open"]); z = math.sin(math.pi * clamp(w / .6)) if w < .6 else 0; o["top"] = max(o["top"], .95 * z); return o
     return f if isinstance(f, dict) else EXPR.get(f, EXPR["smile"])
+def canvi(t, at, a, b, d=.24):
+    """Face that changes from a to b at second `at`: face=canvi(lt, 2.0, "smile", "shock")."""
+    return a if t <= at else b if t >= at + d else (a, b, (t - at) / d)
 GEST = dict(hands_up="open", twirl="open", point="point", phone="hold", drink="hold", talk="open", walk="fist", groove="fist", drum="fist", pole="hold", jump="open", hug="open")
 LIVELY = ("groove", "hipshake", "hands_up", "twirl", "jump", "fork", "walk", "drum")
 
