@@ -248,5 +248,58 @@ def central(p, lt, dur, v, t, first):
     bear(p, 210, 1440, 205, v.get("cara", ("nervous" if fed else ("cold" if u > .4 else "party"))), None, (.4, -.1), TALK[0], 0, v.get("roba", "goth"), None, None, t, sq=-.5 * _bump(lt, at + .15, .35), amb=am, ka=.14 * (1 - day), rims=[((255, 246, 220), 8, -6, .7)], shade=((16, 10, 44), -8, 6, .3), sh=.5); breath(p, 236, 1290, t, .2, 1.0, 1)
     b = v.get("rotul") or ("%d H" % round(v["hores"] * ease_out(u)) if v.get("hores") else None); b and board(p, 540, 776, b, 1.25, (20, 16, 30), (255, 70, 80), ease_back(prog(lt, .15, .3)), 0, w=130)
     snow(p, t, 60, 9, 40, .9)
-SETS = dict(rellotge=rellotge, homes=homes, wannsee=wannsee, kotti=kotti, central=central)
-EVENTS = dict(central=lambda v, d, f: [(v.get('at', d * .55), 'boing')] if v.get('cau', True) else [], rellotge=lambda v, d, f: [(v.get("at", d * .62) + .5, "pop")], homes=lambda v, d, f: [(a, "pop") for a in v.get("ats", [])], wannsee=lambda v, d, f: [(.35, "whoosh"), (.7, "pop"), (v.get("at", d * .5), "whoosh")], kotti=lambda v, d, f: [(v.get("at", d * .5), "whoosh"), (v.get("at", d * .5) + .4, "clack")])
+
+# ------------------------------------------------------------------ 6. karaoke in the Mauerpark
+@functools.lru_cache(8)
+def _mosaic(txt, nx, ny):
+    """Which seats lift a coloured card so that the hill spells the text."""
+    from PIL import Image, ImageDraw, ImageFont
+    from .common import ANTON
+    EU = ("..#####..", ".#######.", ".###..##.", ".##......", "#######..", ".##......", "#######..", ".##......", ".###..##.", ".#######.", "..#####.."); f = ImageFont.truetype(ANTON, 200); G = []
+    for ch in txt:
+        if ch == "€": G.append([[c == "#" for c in r] for r in EU]); continue
+        im = Image.new("L", (400, 320), 0); ImageDraw.Draw(im).text((60, 10), ch, font=f, fill=255); bb = im.getbbox()
+        if not bb: G.append([[False] * 2] * 11); continue
+        h_ = bb[3] - bb[1]; n = 11 if h_ > 110 else 3; w = max(2, round((bb[2] - bb[0]) / 170 * 11 * 1.05)); im = im.crop(bb).resize((w, n), Image.BOX); G.append([[False] * w] * (11 - n) + [[im.getpixel((a, b)) > 118 for a in range(w)] for b in range(n)])
+    tot = sum(len(g[0]) + 1 for g in G) - 1
+    if tot > nx - 1:          # long words: every letter a little narrower
+        q = (nx - 1 - (len(G) - 1)) / (tot - len(G) + 1); G = [[[r[min(len(r) - 1, int(a / q))] for a in range(max(2, int(len(r) * q)))] for r in g] for g in G]; tot = sum(len(g[0]) + 1 for g in G) - 1
+    O = set(); x = (nx - tot) // 2
+    for g in G: O |= {(x + a, b + 1) for b, r in enumerate(g) for a, on in enumerate(r) if on}; x += len(g[0]) + 1
+    return frozenset(O)
+def _poll(p, x, y, r, k, t, card, c, joy, night):
+    """One head of the hill with shoulders; card 0..1 = the card goes up."""
+    q = R(k); sk = [(244, 200, 168), (206, 150, 110), (140, 92, 68), (232, 178, 142), (98, 64, 52)][k % 5]; hr = [(50, 36, 44), (120, 78, 48), (224, 180, 100), (196, 84, 52), (236, 230, 224), (240, 100, 160)][(k * 7) % 6]; tp = [(214, 70, 80), (60, 120, 180), (240, 190, 80), (60, 140, 110), (230, 226, 216), (70, 64, 92), (236, 130, 80)][(k * 3) % 7]
+    y -= joy * 9 * abs(math.sin(t * 7 + k)); p.path(spline([(x - r * 1.2, y + r * 2.1), (x - r, y + r * .9), (x, y + r * .7), (x + r, y + r * .9), (x + r * 1.2, y + r * 2.1)], False), tp, INK, 2.6)
+    if joy > .5 and card <= 0 and k % 3 == 0: [p.line([(x + sd * r * .9, y + r), (x + sd * r * 1.5, y - r * 1.0)], sk, 7) for sd in (-1, 1)]
+    p.ell(x, y, r, r * 1.08, sk, INK, 2.6); p.path(spline([(x - r * 1.04, y + 1), (x - r * .9, y - r * .85), (x, y - r * 1.24), (x + r * .9, y - r * .85), (x + r * 1.04, y + 1), (x + r * .5, y - r * .5), (x - r * .4, y - r * .55)], True), hr, INK, 2.4)
+    [p.ell(x + sd * r * .36, y + r * .05, 1.9, None, INK, None) for sd in (-1, 1)]; (p.ell(x, y + r * .52, r * .26, r * (.16 + .2 * joy), (110, 30, 44), None) if joy > .2 or k % 4 == 0 else p.line([(x - r * .25, y + r * .5), (x + r * .25, y + r * .5)], INK, 2))
+    if card > 0:
+        w = r * 1.5; p.c.save(); p.c.translate(x, y + r * .1); p.c.scale(1, max(.06, card)); p.rr(-w, -w * 1.0, w, w * .84, 2, c, dark(c, .35), 2.4); p.c.restore()
+def karaoke(p, lt, dur, v, t, first):
+    """Sunday karaoke in the stone arena of the Mauerpark: Bärli sings in front of a hill full of people (rainbow umbrella, speaker on a cargo bike); first nobody moves, at `at` the whole hill lifts cards and they spell `diu` (2-4 characters: "€0", "€3", "SOLD"; longer ones are hard to read). lletra: what he sings (bubble before) · color: of the cards · nit."""
+    at = v.get("at", dur * .45); day = 0.0 if v.get("nit") else 1.0; nx, ny = 27, 14; txt = v.get("diu", "€0"); M = _mosaic(txt, nx, ny); c = tuple(v.get("color", (226, 44, 66))); joy = smooth(prog(lt, at + .5, .4)); m = lambda q: mix(mix(q, (42, 34, 86), .6), q, day)
+    sky(p, day); [p.ell((140 + 460 * k + 12 * lt) % 1300 - 110, 300 + 90 * k, 120, 30, WHITE if day else (80, 64, 120), None, a=.6, blur=10) for k in range(3)]; kiez.tv_far(p, 930, 640, .42, not day)
+    p.path(spline([(-40, 720), (250, 668), (640, 640), (1120, 690), (1120, 1300), (-40, 1300)], False), m((128, 156, 90)), INK, 5); [p.path(spline([(x - w, 690), (x - w * 1.1, 560), (x, h), (x + w * 1.1, 560), (x + w, 690)], True), m((92, 138, 74)), INK, 5) for x, w, h in ((70, 34, 420), (150, 26, 480), (860, 36, 410))]          # poplars
+    [p.rr(x - 4, 480, x + 4, 690, 0, m((210, 210, 214)), INK, 3) for x in (1010,)]; p.ell(1010, 474, 30, 14, WHITE, INK, 3); day or p.glow(1010, 474, 200, (255, 246, 210), .8)
+    for j in range(ny):
+        y = 706 + 37 * j; [p.path(spline([(-20, y + 37), (540, y + 47), (W + 20, y + 37)], False), None, m((168, 164, 156)), 12, a=.8)] if j % 2 == 0 else None
+        for i in range(nx):
+            x = 540 + (i - (nx - 1) / 2) * 41.5 + 5 * (R(i * 7 + j * 53).random() - .5); yy = y + 12 * math.sin(math.pi * i / (nx - 1)) + 3 * R(i * 31 + j).random(); k = i * 31 + j * 17; wv = prog(lt, at + .022 * i + .012 * j, .22)
+            _poll(p, x, yy, 13.6, k, t, ease_back(wv) if wv > 0 else 0, c if (i, j) in M else (250, 246, 232), joy * .6, day < .5)
+    day or p.rr(0, 640, W, 1250, 0, (26, 18, 70), None, a=.34)
+    # the round stone floor, cargo bike with umbrella, orange speaker
+    st = m((196, 188, 178)); p.path(spline([(-60, 1300), (200, 1246), (540, 1232), (880, 1246), (1140, 1300), (1140, 2000), (-60, 2000)], False), grad(1232, H, st, dark(st, .34)), INK, 7); [p.curve([(-40, 1330 + 54 * k + k * k * 5), (540, 1270 + 54 * k + k * k * 5), (1120, 1330 + 54 * k + k * k * 5)], None, dark(st, .2), 4, .6) for k in range(9)]; r = R(6); [p.rr(x, y, x + 30 + 20 * r.random(), y + 9 + 5 * r.random(), 4, dark(st, .08 + .1 * r.random()), None, a=.7) for _ in range(90) for x, y in [(W * r.random(), 1290 + 600 * r.random())]]
+    kiez.THINGS["bici"](p, 900, 1400, 1.15, t, **{}); p.rr(930, 1262, 1040, 1372, 8, (236, 120, 50), INK, 6); p.ell(985, 1318, 34, None, (40, 34, 50), INK, 5); p.ell(985, 1318, 14 + 4 * abs(math.sin(t * 8)), None, (90, 84, 104), INK, 3); p.ell(985, 1278, 9, None, (40, 34, 50), INK, 3)
+    ux, uy = 836, 1096; p.line([(ux + 20, uy), (ux + 34, 1380)], INK, 9)
+    U = [(236, 60, 60), (250, 170, 40), (255, 222, 70), (70, 170, 90), (60, 120, 210), (150, 80, 180)]; E = [-170 + 340 / 6 * i for i in range(7)]
+    for i in range(6): p.path(spline([(ux, uy - 92), (ux + E[i] * .7, uy - 62), (ux + E[i], uy + 22), (ux + (E[i] + E[i + 1]) / 2, uy + 8), (ux + E[i + 1], uy + 22), (ux + E[i + 1] * .7, uy - 62)], True), m(U[i]), INK, 5)
+    am = mix((110, 96, 170), (255, 244, 224), day); ri = [((255, 246, 220), 8, -7, .8)]; sg = lt < at; bear(p, 400, 1446, 236, v.get("cara", "scared" if at - .1 < lt < at + .5 else ("starstruck" if not sg else "love")), (150, 34) if sg else None, (.2, -.2), max(TALK[0], .5 + .5 * math.sin(t * 9) if sg else 0), 0, v.get("roba", "rocker"), None, None, t, rot=5 * math.sin(t * 3.3) * sg, amb=am, ka=.05 + .15 * (1 - day), rims=ri, shade=((60, 40, 100), -8, 6, .25), sh=.5)
+    mx = 400 + 128; p.line([(mx, 1452), (mx, 1290)], INK, 12); p.line([(mx, 1290), (mx - 62, 1262)], INK, 10); p.ell(mx - 70, 1256, 20, 17, (150, 150, 166), INK, 5); p.ell(mx, 1454, 44, 9, (60, 54, 74), INK, 5)
+    if sg:
+        for k in range(4): u = (lt * .8 + k * .25) % 1; x, y = 600 + 150 * u + 30 * math.sin(6 * u + k), 1220 - 300 * u; p.text(x, y, "♪♫"[k % 2], 70, (255, 226, 110), "mont", a=1 - u, out=INK, ow=7)
+        v.get("lletra", "99 LUFT…") and bafarada(p, 250, 1010, v.get("lletra", "ICH BIN EIN\nBÄRLINER!"), (372, 1150), ease_back(prog(lt, .25, .25)), size=54)
+    else:
+        for k in range(26): q = R(k); u = (lt - at) * (.5 + .5 * q.random()); x = W * q.random(); y = 620 + 700 * u * .8 + 60 * math.sin(t * 2 + k); p.rr(x - 8, y - 8, x + 8, y + 8, 2, U[k % 6], None, a=max(0, 1 - u * .5))
+SETS = dict(karaoke=karaoke, rellotge=rellotge, homes=homes, wannsee=wannsee, kotti=kotti, central=central)
+EVENTS = dict(karaoke=lambda v, d, f: [(v.get('at', d * .45), 'whoosh'), (v.get('at', d * .45) + .5, 'pop')], central=lambda v, d, f: [(v.get('at', d * .55), 'boing')] if v.get('cau', True) else [], rellotge=lambda v, d, f: [(v.get("at", d * .62) + .5, "pop")], homes=lambda v, d, f: [(a, "pop") for a in v.get("ats", [])], wannsee=lambda v, d, f: [(.35, "whoosh"), (.7, "pop"), (v.get("at", d * .5), "whoosh")], kotti=lambda v, d, f: [(v.get("at", d * .5), "whoosh"), (v.get("at", d * .5) + .4, "clack")])
