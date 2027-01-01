@@ -522,3 +522,56 @@ def semafor(p, lt, dur, v, t, first):
     if cau and v.get("multa") and gone > .5: e = ease_back(prog(lt, at + .5, .25)); board(p, 540, 880, v["multa"], 1.8, (226, 40, 54), WHITE, e, -5)
 SETS.update(semafor=semafor)
 EVENTS.update(semafor=lambda v, d, f: [(d * .22, "boing"), (v.get("at", d * .7), "pop")] + ([(v.get("at", d * .7) + .5, "thud")] if v.get("multa") else []))
+
+# ------------------------------------------------------------------ dinner on the pavement
+def _plat(p, k, t):
+    """One dish on a plate or in a bowl; origin = middle of the plate, 220 px wide."""
+    def plate(c=WHITE): p.ell(6, 12, 112, 34, (40, 16, 20), None, a=.35, blur=7); p.ell(0, 0, 110, 34, c, INK, 6); p.ell(0, -3, 82, 23, dark(c, .07), None)
+    def bowl(c, inn): p.ell(6, 18, 92, 26, (40, 16, 20), None, a=.35, blur=7); p.path(spline([(-98, -46), (-84, 2), (-40, 24), (40, 24), (84, 2), (98, -46)], True), c, INK, 6); p.ell(0, -46, 98, 27, light(c, .25), INK, 6); p.ell(0, -44, 82, 20, inn, None)
+    if k == "sopa": bowl((66, 110, 170), (226, 130, 60)); [p.curve([(-60 + 24 * i, -44), (-46 + 24 * i, -56), (-34 + 24 * i, -40)], None, (255, 226, 150), 7) for i in range(5)]; p.ell(34, -52, 24, 13, WHITE, INK, 3.5); p.ell(34, -52, 11, 7, (255, 180, 50), None); [p.ell(-46 + 20 * i, -48 + 5 * (i % 2), 7, 4, (80, 160, 80), None) for i in range(4)]
+    elif k == "dumplings": plate((236, 228, 210)); [(p.path(spline([(x - 32, y), (x - 24, y - 34), (x, y - 46), (x + 24, y - 34), (x + 32, y), (x, y + 10)], True), (250, 236, 206), INK, 5), [p.curve([(x + q * .3, y - 42), (x + q, y - 20)], None, (196, 166, 130), 3.5) for q in (-16, 0, 16)]) for x, y in ((-52, -8), (52, -8), (0, 4))]
+    elif k == "pa": plate((120, 84, 60)); p.path(spline([(-112, -12), (-60, -48), (0, -54), (60, -48), (112, -12), (60, 16), (0, 20), (-60, 16)], True), (222, 158, 84), INK, 6); p.ell(0, -18, 58, 22, (255, 226, 130), (190, 120, 50), 5); p.ell(4, -20, 20, 10, (255, 170, 40), None)
+    elif k == "arros": plate(); p.path(spline([(-74, 0), (-50, -44), (0, -62), (50, -44), (74, 0), (0, 12)], True), (250, 206, 96), INK, 5); r = R(3); [p.line([(x, y), (x + 7, y - 3)], light((250, 206, 96), .5), 4) for x, y in ((r.uniform(-50, 50), r.uniform(-40, -4)) for _ in range(20))]; [p.ell(-34 + 24 * i, -26 + 9 * (i % 2), 9, 6, ((214, 70, 60), (90, 160, 80))[i % 2], INK, 2.5) for i in range(4)]
+    elif k == "amanida": bowl((150, 100, 70), (70, 140, 70)); [p.path(spline([(x - 24, -44), (x, -74 - 8 * (i % 2)), (x + 24, -44)], True), ((110, 180, 80), (150, 206, 100))[i % 2], INK, 4) for i, x in enumerate((-54, -18, 20, 56))]; [p.ell(x, -52, 12, 10, (224, 64, 60), INK, 3) for x in (-36, 38)]
+    else: bowl((190, 90, 60), (214, 120, 40)); [p.ell(-44 + 30 * i, -48 + 6 * (i % 2), 15, 9, (244, 224, 180), INK, 3) for i in range(4)]; [p.ell(-30 + 30 * i, -42, 5, 3, (70, 150, 70), None) for i in range(3)]
+def _pardal(p, x, y, s, t, fly=0.0, bite=None):
+    """A Berlin sparrow. fly 0..1 = wings out; bite(p) draws what hangs from its beak."""
+    with p.at(x, y, s):
+        fl = math.sin(t * 46) * fly; p.path(poly([(-44, -34), (-92, -52), (-88, -26), (-40, -18)]), (112, 76, 54), INK, 5); p.path(spline([(-50, -30), (-20, -66), (26, -62), (44, -30), (20, -4), (-26, -4)], True), (206, 190, 172), INK, 5.5)
+        p.ell(34, -72, 30, 27, (128, 84, 58), INK, 5.5); p.path(spline([(18, -60), (36, -52), (52, -60), (44, -38), (26, -38)], True), (60, 46, 50), None); p.ell(30, -66, 11, 9, (232, 222, 208), None); p.ell(42, -78, 6, None, INK, None); p.ell(44, -80, 2, None, WHITE, None); p.path(poly([(60, -78), (82, -68), (60, -62)]), (90, 80, 84), INK, 4)
+        if fly > .05: [p.path(spline([(-10 + d, -52), (-50 + d, -110 - 50 * fl), (10 + d, -96 - 60 * fl), (24 + d, -52)], True), c, INK, 5) for d, c in ((10, (96, 66, 48)), (-6, (140, 96, 66)))]
+        else: p.path(spline([(-36, -36), (-8, -58), (20, -42), (-6, -16)], True), (140, 92, 62), INK, 5); [p.line([(q, -4), (q, 10)], (214, 140, 90), 5) for q in (-8, 10)]
+        if bite: p.c.translate(82, -56); bite(p)
+def taules(p, lt, dur, v, t, first):
+    """Dinner at a beer table on a Berlin pavement: the dishes land one by one with their price, and at `at` a sparrow steals the last bite from under everybody's fork. plats: up to 3 [[food, "€9"]] (food: sopa dumplings pa arros amanida curry; the last dish should be dumplings) · ats · at (None = no sparrow) · qui: the two friends · diu: what one of them shouts · dia: 0..1 · lloc: quarter."""
+    P = v.get("plats", [["sopa", "€9"], ["pa", "€7"], ["dumplings", "€8"]])[:3]; n = len(P); A = v.get("ats") or [.3 + (dur * .5) * k / n for k in range(n)]; at = v.get("at", dur * .7); day = float(v.get("dia", 0)); q0 = DAY if day > .5 else NIT; rob = at is not None and lt > at; u = (lt - at) if at is not None else -9
+    _fons(p, day, 1236, (("fanal", 70, 1.1),), t, v.get("k", 0)); wm = (255, 196, 110); ri = [(wm, 8, -8, .8)]; sh = ((60, 30, 90), -9, 7, .26)
+    for k in range(13):          # bulbs over the table
+        x = 90 * k; y = 690 + 46 * math.sin(math.pi * ((k % 6) / 6)); k and p.line([(x - 90, 690 + 46 * math.sin(math.pi * (((k - 1) % 6) / 6))), (x, y)], INK, 4); p.ell(x, y + 16, 12, 15, (255, 226, 140) if (k + int(t * 2)) % 5 else (255, 190, 90), INK, 3.5); day < .6 and p.glow(x, y + 16, 70, wm, .6)
+    X = {1: [540], 2: [330, 750], 3: [200, 540, 880]}[n]; lk = .6 * math.sin(t * 1.4); Q = v.get("qui", ["wg", "gruender"])
+    for k, (nm, x) in enumerate(zip(Q, (196, 884))):
+        K = cast(nm); s = 1.42 * min(1, 400 / alt(K)); land = max(_bump(lt, float(a), .3) for a in A); fk = lambda z, X_, Y_, b: ([z.line([(X_, Y_ + 24), (X_ + 6, Y_ - 46)], INK, 11), z.line([(X_, Y_ + 24), (X_ + 6, Y_ - 46)], (206, 210, 224), 6)], [z.line([(X_ + q, Y_ - 46), (X_ + q, Y_ - 74)], (206, 210, 224), 5) for q in (-5, 6, 17)], z.line([(X_ - 6, Y_ - 46), (X_ + 18, Y_ - 46)], (206, 210, 224), 6))
+        fig(p, x, 968 + alt(K, s) - 10 * land, s, K, dict(lean=8 if not rob else -6, head=4 * math.sin(t * 2 + k), an=(36, 108 + 8 * math.sin(t * 5 + k)) if not rob else (126, 168), af=(20, 84), ln=(3, 0), lf=(-4, 0)), "q", t + k, q0["amb"], q0["ka"], ri, sh, flip=k == 1, face="scream" if rob and k == 0 else ("shock" if rob else ("yum" if lt > A[0] else "grin")), talk=.7 if rob and k == 0 else 0, hold=fk, yaw=24)
+    bear(p, 540, 1490, 360, ("shock" if rob and u < .9 else "crying" if rob else "yum" if lt > A[-1] else "drooling"), (206, -26) if rob else (30, 30), (.7, -.8) if rob else (lk, .6), TALK[0], 0, v.get("roba", "hoodie"), None, None, t, amb=q0["amb"], ka=q0["ka"] * .7, rims=ri, shade=sh, sh=0)
+    # the table: orange varnished planks, green steel legs
+    WO = (214, 122, 62); T = poly([(40, 1196), (1040, 1196), (1120, 1352), (-40, 1352)]); p.poly([(-20, 1380), (1100, 1380), (1000, 1420), (80, 1420)], (20, 10, 34), None, a=.3)
+    for x in (150, 930): [p.line([(x + a, 1380), (x + b, 1640)], INK, 27) for a, b in ((-34, 34), (34, -34))]; [p.line([(x + a, 1380), (x + b, 1640)], (52, 104, 78), 16) for a, b in ((-34, 34), (34, -34))]
+    p.path(T, grad(1190, 1352, light(WO, .22), WO), INK, 8)
+    with inside(p, T): [p.line([(40 + 250 * k, 1190), (-40 + 290 * k, 1356)], dark(WO, .4), 4) for k in range(1, 4)]; r = R(6); [p.curve([(x, y), (x + 60, y + 3), (x + 130, y)], None, dark(WO, .25), 3, .5) for x, y in ((r.uniform(-20, 1000), r.uniform(1206, 1344)) for _ in range(22))]; p.glow(540, 1230, 520, (255, 226, 160), .4, ry=70)
+    p.rr(-40, 1350, 1120, 1386, 0, grad(1350, 1386, dark(WO, .15), dark(WO, .42)), INK, 8)
+    bb = lambda z: (z.path(spline([(-24, 20), (-18, -8), (0, -18), (18, -8), (24, 20), (0, 28)], True), (250, 236, 206), INK, 4))
+    for k in range(n):
+        d = prog(lt, float(A[k]), .2)
+        if d <= 0: continue
+        y = 1292 - 240 * (1 - d) ** 2; sq = .12 * _bump(lt, float(A[k]) + .18, .25); p.c.save(); p.c.translate(X[k], y); p.c.scale((1.16 + sq), (1.16 - sq)); _plat(p, P[k][0], t); p.c.restore()
+        if day < .8 and d >= 1 and P[k][0] in ("sopa", "curry", "arros", "pa"): [p.curve([(X[k] - 24 + 46 * j + 9 * math.sin(t * 3 + i + j), 1210 - 22 * i - (t * 40) % 22) for i in range(4)], None, WHITE, 8, .22) for j in range(2)]
+        e = ease_back(prog(lt, float(A[k]) + .2, .22))
+        if e > 0 and P[k][1]:
+            with p.at(X[k] + 92, 1330, e, rot=5 * math.sin(t * 2 + k) + 3): p.line([(0, 0), (0, -70)], INK, 10); p.line([(0, 0), (0, -70)], (230, 196, 140), 5); w = max(112, 32 * len(P[k][1]) + 36); p.rr(-w / 2, -150, w / 2, -62, 9, (40, 46, 52), (222, 170, 110), 8); p.text(0, -105, P[k][1], 64, WHITE, max_w=w - 22)
+    if at is not None and lt > at - .75:          # the thief
+        x1, y1 = X[-1] - 10, 1236
+        if lt < at: w_ = smooth(prog(lt, at - .7, .45)); _pardal(p, -90 + (x1 + 30) * w_, 820 + (y1 - 820) * w_ ** 2, 1.25, t, 1 - .7 * w_)
+        else: w_ = prog(lt, at + .08, 1.1); _pardal(p, x1 - 60 + 200 * w_ ** 2, y1 - 560 * w_, 1.25 + .3 * w_, t, 1, bb); u < .3 and p.star(x1, y1 - 40, 90 * (1 - u / .3), WHITE)
+        if u > .25 and v.get("diu", "MY DUMPLING!"): bafarada(p, 330, 770, v.get("diu", "MY DUMPLING!"), (226, 890), ease_back(prog(u, .25, .2)), size=58)
+SETS.update(taules=taules)
+EVENTS.update(taules=lambda v, d, f: [(float(a) + .18, "thud") for a in (v.get("ats") or [.3 + d * .5 * k / max(1, len(v.get("plats", [1] * 3)[:3])) for k in range(len(v.get("plats", [1] * 3)[:3]))])] + ([(v.get("at", d * .7) - .6, "whoosh"), (v.get("at", d * .7), "pop")] if v.get("at", 1) is not None else []))
