@@ -228,7 +228,7 @@ def bitllet(p, lt, dur, v, t, first):
         q = ease_back(prog(lt, a, .4)); up = lt > a
         for k in range(4): p.rr(250 + 130 * k, 1420 - 62 * k, 384 + 130 * k, 1440, 6, light((90, 110, 190), .1 * k), ol((90, 110, 190)), 5)
         i = 3 * (ease_out(prog(lt, .3, a)) if not up else 1); x, y = 316 + 130 * i, 1420 - 62 * i - 26 * abs(math.sin(i * math.pi)); 
-        with p.at(x, y, 1.15): [p.limb([(sd * 26, -40), (sd * 26, 0)], INK, 10, None) for sd in (-1, 1)]; p.path(soft([(-72, -210), (72, -210), (72, -40), (-72, -40)], 14), (255, 206, 60), ol(YEL), 6); eyes(p, 0, -150, 26, 17, (.4, -.3)); mouth(p, 0, -112, 20, "open" if up else "smile", .5); p.text(0, -72, v["b"] if up else v["a"], 48, (200, 30, 40) if up else INK, max_w=128)
+        with p.at(x, y, 1.15): [p.limb([(sd * 26, -40), (sd * 26, 0)], INK, 10, None) for sd in (-1, 1)]; p.path(soft([(-72, -210), (72, -210), (72, -40), (-72, -40)], 14), (255, 206, 60), ol(YEL), 6); eyes(p, 0, -150, 26, 17, (.4, -.3)); mouth(p, 0, -112, 20, "open" if up else "smile", .5); p.text(0, -72, v.get("b", "€€") if up else v.get("a", "€"), 48, (200, 30, 40) if up else INK, max_w=128)
         shadow(p, 950, 1450, 70); person(p, 960, 1450, 1.0, seed=9, t=t, flip=True, arms=(70, 74) if up else (-60, -50), face="o" if up else "smile", eyes_="shock" if up else "open", look=(.6, -.2)); board(p, 540, 960, "+80 CENTS", .9, (228, 50, 56), WHITE, pop(lt, a + .25)) if v.get("mes") else None
     else:
         n = v.get("n", 5); T = (120, 90, 70); p.path(soft([(690, 1450), (680, 1040), (930, 1040), (920, 1450)], 30), T, ol(T), 7); p.ell(805, 1230, 84, 110, (50, 34, 40), ol(T), 6); [p.line([(700 + 40 * k, 1060), (704 + 38 * k, 1440)], dark(T, .25), 4, .6) for k in (0, 5)]
