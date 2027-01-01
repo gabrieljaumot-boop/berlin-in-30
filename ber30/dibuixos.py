@@ -17,6 +17,8 @@ B = {  # set: (what it explains, words that call it)
  "nomina": ("the payslip as a cake", "payslip salary net gross tax minimum wage"),
  "cartera": ("empty or full wallet", "broke wallet cash save money"),
  "etiquetes": None, "pfand": ("bottle deposit", "pfand deposit bottles recycle"),
+ "gots3": ("a quiz with 3 options: Bärli shuffles three cups at the Wall", "guess quiz which one how much three options do you know"),
+ "semafor": ("a rule everybody breaks: waiting at the red light at 3 am", "rule fine red light cross street forbidden allowed law illegal wait obey police"),
  # rules, offices, waiting
  "finestreta": ("papers accepted or rejected at the Bürgeramt counter", "documents papers bürgeramt anmeldung office bring need passport form missing visa registration"),
  "espera": ("waiting for an appointment through the seasons", "wait appointment months weeks bürgeramt number"),

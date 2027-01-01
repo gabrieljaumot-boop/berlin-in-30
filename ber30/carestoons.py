@@ -463,3 +463,62 @@ def nevera(p, lt, dur, v, t, first):
 def op_diff(a, b): return skia.Op(a, b, skia.PathOp.kDifference_PathOp) or a
 SETS.update(sev=sev, nevera=nevera)
 EVENTS.update(sev=lambda v, d, f: [(v.get("at", d * .5), "thud"), (v.get("at", d * .5) + .15, "boing")], nevera=lambda v, d, f: [(v.get("obre", .25), "whoosh"), (v.get("at", d * .74), "pop")])
+
+# ------------------------------------------------------------------ the three cups, a quiz that moves
+def gots3(p, lt, dur, v, t, first):
+    """Quiz as the street game with three cups, on a cardboard box in front of the painted Wall: Bärli shuffles fast, then every cup shows an option, at `at` the right one goes up. opcions: 3 texts (["€5", "€12", "€25"]) · bona: 0..2 · prem: text under the right cup (default the option) · fi: second when the shuffling ends · at · nit. Put the spoken question over it; the next scene states the answer."""
+    O = [str(x) for x in v.get("opcions", ["€5", "€12", "€25"])][:3]; g = int(v.get("bona", 1)); at = v.get("at", dur * .78); fi = v.get("fi", min(at - .6, dur * .46)); gone = lt - at; day = 0.0 if v.get("nit") else 1.0; q0 = NIT if not day else DAY; am = q0["amb"]; YT = 1236
+    p.rr(0, 0, W, H, 0, grad(0, 1100, (126, 190, 232), (250, 232, 206)), None) if day else sky(p, 0); kiez.tv_far(p, 900, 720, .62, not day); p.image(kiez.voravia(day), 0, 1180); [kiez.mur(p, -60 + 590 * k, 1196, 1.28, t, w=460, k=int(v.get("k", 1)) + k) for k in range(2)]; ri = [((255, 246, 214), 8, -7, .8)]; sd = ((60, 40, 100), -9, 6, .28); ex = lt > at - .5
+    for x, nm, sg, f0 in ((130, "tourist", 1, "open"), (958, "oma", -1, "suspicious")): fig(p, x, 1500, 1.5 if nm == "tourist" else 1.62, cast(nm), dict(lean=9, head=6 * math.sin(t * 3) * (not ex) + 6, an=(14, 60), af=(-8, 30), ln=(3, 0), lf=(-4, 0)), "q", t, am, q0["ka"], ri, sd, flip=sg < 0, face=("shock" if nm == "tourist" else "smug") if gone > .05 else ("worried" if ex else f0))
+    # shuffle: a chain of swaps
+    n = max(3, int(fi / .26)); T0 = .15; S_ = [(0, 1), (1, 2), (0, 2)]; r = random.Random(int(v.get("k", 1)) * 7 + 3); SW = []
+    for i in range(n): c = r.choice([z for z in S_ if not SW or z != SW[-1]]); SW.append(c)
+    X0 = [270, 540, 810]; slot = [0, 1, 2]; k_ = (lt - T0) / ((fi - T0) / n); done = int(clamp(k_, 0, n)); pos = [0, 1, 2]
+    for a, b in SW[:done]: ia, ib = pos.index(a), pos.index(b); pos[ia], pos[ib] = b, a
+    P = [[X0[pos[i]], YT, 1.0] for i in range(3)]; act = None
+    if 0 <= k_ < n:
+        a, b = SW[done]; u = smooth(k_ - done); ia, ib = pos.index(a), pos.index(b); xa, xb = X0[a], X0[b]; P[ia] = [xa + (xb - xa) * u, YT + 46 * math.sin(math.pi * u), 1.07]; P[ib] = [xb + (xa - xb) * u, YT - 40 * math.sin(math.pi * u), .93]; act = (ia, ib)
+    # Bärli behind the box
+    hands = [P[i][:2] for i in act] if act else ([[X0[g], YT - 200 * ease_back(prog(lt, at, .25))], [X0[(g + 1) % 3], YT + 10]] if gone > -.25 else [[400, YT + 30], [680, YT + 30]]); hands.sort(); bear(p, 540, 1352, 316, v.get("cara", "smug" if gone < .1 else "yay") if not act else "scheming", (18, 18), (clamp((hands[1][0] - 540) / 300, -1, 1), .7), TALK[0], 0, v.get("roba", "detective"), None, None, t, rot=3 * math.sin(t * 9) * bool(act), amb=am, ka=.05, rims=ri, sh=0)
+    # the box
+    p.path(poly([(120, YT + 20), (960, YT + 20), (1010, YT + 92), (70, YT + 92)]), (222, 176, 120), INK, 8); p.rr(84, YT + 92, 996, 1700, 0, grad(YT + 90, 1700, (206, 156, 100), (140, 96, 70)), INK, 8); p.rr(470, YT + 92, 610, 1700, 0, (232, 200, 150), None, a=.55); p.text(262, 1620, "ZU VERSCHENKEN", 40, (120, 78, 52), a=.8, max_w=320); [p.line([(x, YT + 30), (540 + (x - 540) * 1.1, YT + 84)], (190, 140, 90), 5, .6) for x in (330, 750)]
+    for x, y in hands: p.path(spline([(540 + (70 if x > 540 else -70), 1180), ((x + 540) / 2 + (60 if x > 540 else -60), max(1120, y - 90)), (x, y - 128)], False), None, INK, 54); p.path(spline([(540 + (70 if x > 540 else -70), 1180), ((x + 540) / 2 + (60 if x > 540 else -60), max(1120, y - 90)), (x, y - 128)], False), None, (176, 146, 104), 42)
+    C = [(236, 70, 90), (60, 150, 220), (250, 180, 50)]; lab = lt > fi + .05
+    for i in sorted(range(3), key=lambda i: P[i][1]):
+        x, y, s = P[i]; sl = min(range(3), key=lambda z: abs(X0[z] - x)); right = lab and sl == g; up = ease_back(prog(lt, at, .25)) if right and gone > 0 else 0; fade = .0 if not (gone > 0 and lab and not right) else .45 * prog(gone, 0, .3); p.ell(x, y + 52, 92 * s, 15, (60, 30, 20), None, a=.4, blur=6)
+        if up > 0: p.glow(x, y - 10, 230, (255, 226, 110), .8 * min(1, up)); tx = str(v.get("prem", O[g])); [p.line([(x + 96 * math.cos(a), y + 10 + 60 * math.sin(a)), (x + 138 * math.cos(a), y + 10 + 92 * math.sin(a))], YEL, 8, .9) for a in (t * 2 + .785 * j for j in range(8))]; p.text(x, y + 14, tx, 88, (34, 150, 84), out=WHITE, ow=14, max_w=230)
+        with p.at(x, y - 226 * up + 50, s, rot=-16 * up + (0 if not act or i not in act else 5 * math.sin(t * 30))):
+            c = C[i]; c = mix(c, (150, 140, 150), fade); B = poly([(-88, 0), (88, 0), (58, -176), (-58, -176)]); p.path(B, grad_x(-88, 88, light(c, .3), c, dark(c, .3)), INK, 8); p.rr(-96, -18, 96, 6, 7, light(c, .2), INK, 6); p.ell(0, -176, 58, 11, dark(c, .2), INK, 6)
+            if lab: e = ease_back(prog(lt, fi + .08 + .12 * sl, .22)); e > 0 and (p.rr(-70 * e, -124 * e - 6, 70 * e, -34, 10, WHITE, INK, 5), p.text(0, -80, O[sl], 62 * e, INK, max_w=120))
+    for x, y in hands: (p.ell(x, y - 130, 50, 40, (120, 78, 50), INK, 7), [p.line([(x + a, y - 112), (x + a, y - 98)], INK, 5) for a in (-16, 0, 16)])
+    if act: [p.curve([(P[i][0] - 130, P[i][1] - 20 - 30 * j), (P[i][0] - 100, P[i][1] - 26 - 30 * j), (P[i][0] - 84, P[i][1] - 20 - 30 * j)], None, WHITE, 6, .7) for i in act for j in (0, 2, 4)]
+def grad_x(x0, x1, *c): return skia.GradientShader.MakeLinear([skia.Point(x0, 0), skia.Point(x1, 0)], [skia.Color(*map(int, z)) for z in c])
+SETS.update(gots3=gots3)
+EVENTS.update(gots3=lambda v, d, f: [(.15 + .26 * k, "tick") for k in range(int(v.get("fi", d * .46) / .26))] + [(v.get("at", d * .78), "pop"), (v.get("at", d * .78) + .05, "cash")])
+
+# ------------------------------------------------------------------ red light at 3 am
+def semafor(p, lt, dur, v, t, first):
+    """Empty street at 3 am, no car for miles, and everybody still waits at the red light; Bärli lifts one foot and the whole pavement turns to look at him. At `at` it turns green (or `cau`: he crosses on red and gets the price tag `multa`, checked). h: clock · diu: what grandma says · pensa: Bärli's thought · qui: who waits. The lamp is a plain standing and walking man, not the East German one."""
+    at = v.get("at", dur * .7); cau = v.get("cau", bool(v.get("multa"))); gone = lt - at; q0 = NIT; am = q0["amb"]; sky(p, 0); temp = lt > dur * .22 and gone < 0; gr = gone > 0 and not cau; lc = (70, 230, 130) if gr else (255, 60, 60); barris.lloc(p, barris.tria(4), 0.0, 1120, t, 3)
+    # far pavement, road with the crossing in perspective, our pavement
+    p.rr(-10, 1112, W + 10, 1140, 0, (120, 112, 140), INK, 5); p.rr(-10, 1138, W + 10, 1310, 0, grad(1138, 1310, (48, 42, 74), (66, 58, 92)), INK, 5); [p.path(poly([(a, 1306), (a + 62, 1306), (a + 52 + (540 - a) * .05, 1144), (a + 8 + (540 - a) * .05, 1144)]), (214, 208, 226), None, a=.8) for a in range(-40, 1100, 118)]; p.image(kiez.voravia(0.0), 0, 1306)
+    tw = (lt * .34) % 1; p.ell(-120 + 1320 * tw, 1226 - 24 * abs(math.sin(t * 5)), 30, 26, (150, 110, 70), INK, 4) ; [p.curve([(-120 + 1320 * tw + 24 * math.cos(a + t * 6), 1226 - 24 * abs(math.sin(t * 5)) + 20 * math.sin(a + t * 6)), (-120 + 1320 * tw, 1226 - 24 * abs(math.sin(t * 5))), (-120 + 1320 * tw - 20, 1210 - 24 * abs(math.sin(t * 5)))], None, (90, 60, 40), 3) for a in (0, 2, 4)]          # tumbleweed
+    p.rr(120, 742, 330, 822, 9, (22, 20, 32), INK, 6); p.text(225, 784, v.get("h", "03:12"), 64, (255, 190, 70)); p.glow(225, 784, 130, (255, 180, 60), .3); p.rr(216, 822, 234, 1120, 0, (84, 80, 104), INK, 5)
+    # the lamp
+    X = 856; p.rr(X - 13, 800, X + 13, 1400, 0, (92, 88, 112), INK, 6); p.rr(X - 84, 712, X + 84, 1024, 22, (38, 36, 52), INK, 8)
+    for k, (yy, on, c) in enumerate(((790, not gr, (255, 64, 64)), (944, gr, (70, 230, 130)))):
+        p.ell(X, yy, 64, None, (22, 20, 30), INK, 5); q = c if on else mix(c, (30, 28, 40), .82); m_ = lambda *z, w=13: p.line(list(z), q, w); p.ell(X, yy - 36, 12, None, q, None); m_((X, yy - 20), (X, yy + 12), w=20)
+        if k == 0: m_((X - 30, yy - 10), (X + 30, yy - 10), w=10); m_((X - 7, yy + 10), (X - 7, yy + 48), w=11); m_((X + 7, yy + 10), (X + 7, yy + 48), w=11)
+        else: z = math.sin(t * 9) * on; m_((X, yy + 8), (X - 20 * z - 6, yy + 46), w=11); m_((X, yy + 8), (X + 20 * z + 8, yy + 46), w=11); m_((X, yy - 12), (X + 24, yy + 6), w=9); m_((X, yy - 12), (X - 22, yy + 8), w=9)
+        on and p.glow(X, yy, 360, c, .55)
+    Q = v.get("qui", ["oma", "raver", "boss", "punk"]); XS = [150, 330, 700, 1046]; ri = [(lc, 9, -7, .9)]; sd = ((26, 18, 60), -9, 6, .34)
+    for i, n in enumerate(Q[:4]):
+        x = XS[i]; go = gone > .25 and not cau; xx = x + (900 * max(0, gone - .25 - .08 * i) ** 1.4 if go else 0); look_ = temp or (cau and gone > 0); flip = (x > 520) if look_ else False; K = cast(n)
+        fig(p, xx, 1440 + 14 * (i % 2), 1.42, K, "walk" if go else dict(lean=2, head=2 * math.sin(t + i) - (6 if look_ else 0), an=(4, 14), af=(-4, 14), ln=(3, 0), lf=(-4, 0)), "side" if go else "q", t * 1.4 + i, am, .22, ri, sd, flip=flip, face=(("disgust", "shock", "angry", "suspicious")[i % 4] if look_ else ("flat", "tired", "flat", "bored")[i % 4]) if not go else "smile", hold=coses(n) if n != "oma" else None)
+    bx = 515 + (300 * smooth(prog(gone, 0, .8)) if gone > 0 and not cau else 0); by = 1446; 
+    if cau and gone > -.3: u = smooth(prog(lt, at - .3, .7)); by = 1446 - 190 * u; bx = 515 + 20 * u
+    sc = 214 * (1 - .18 * (1446 - by) / 190); bear(p, bx, by - (20 * abs(math.sin(t * 7)) if gone > 0 else 0), sc, v.get("cara", ("yay" if not cau else ("ouch" if v.get("multa") else "scheming")) if gone > .15 else ("nervous" if temp else "bored")), (20, 20) if gone < 0 else (140, 140), (.3, -.5) if not temp else (-.9, 0), TALK[0], 0, v.get("roba", "party"), None, None, t, rot=(7 * smooth(prog(lt, dur * .2, .3)) if temp else 0), amb=am, ka=.2, rims=[(lc, 9, -7, .9)], shade=((26, 18, 60), -8, 6, .3), sh=.5)
+    temp and v.get("diu", 1) and bafarada(p, 300, 960, v.get("diu", "DENK AN\nDIE KINDER!"), (190, 1120), ease_back(prog(lt, dur * .27, .25)), size=50)
+    if cau and v.get("multa") and gone > .5: e = ease_back(prog(lt, at + .5, .25)); board(p, 540, 880, v["multa"], 1.8, (226, 40, 54), WHITE, e, -5)
+SETS.update(semafor=semafor)
+EVENTS.update(semafor=lambda v, d, f: [(d * .22, "boing"), (v.get("at", d * .7), "pop")] + ([(v.get("at", d * .7) + .5, "thud")] if v.get("multa") else []))
