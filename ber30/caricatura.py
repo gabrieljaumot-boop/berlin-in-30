@@ -216,7 +216,7 @@ def figure(p, x, y, s=1.0, L=None, pose="stand", view="side", t=0.0, k=0.0, flip
         if view != "back" and not (fr and not arms_back): arm("f", hold_f)
         if fr and arms_back: arm("n", hold)
         if back: arm("f", hold_f); arm("n", hold)
-        head(layer_="behind", **HD); (hips(), leg("f"), leg("n"), hips(0)) if L.get("legs_on", True) else (piece(p, soft([(-hw_ * .98, -6), (hw_ * .98, -6), (hw_ * .9, 74), (-hw_ * .9, 74)], 8), tp if cut in ("coat", "jacket", "dress") else lg, 4.2), hips()); skirt() if sit else None
+        head(layer_="behind", **HD); (hips(), leg("f"), leg("n"), hips(0)) if L.get("legs_on", True) else (piece(p, soft([(-hw_ * .98, -6), (hw_ * .98, -6), (hw_ * .92, 146), (-hw_ * .92, 146)], 8), tp if cut in ("coat", "jacket", "dress") else lg, 4.2), hips()); skirt() if sit else None
         nk, hd = J["neck"], J["head"]; f_ = 1.5 if L["build"] == "vee" else 1.25 if L["build"] == "big" else 1; piece(p, taper([(nk[0], nk[1] + 14), (nk[0] * .6 + hd[0] * .4, nk[1] * .6 + hd[1] * .4)], (30 * f_, 27 * f_)), dark(sk, .14), 4, 0); torso(); None if sit else skirt()
         if view in ("q", "side"): head(layer_="front", **HD); arm("n", hold)
         elif view == "front" and not arms_back: arm("f", hold_f); arm("n", hold); head(layer_="front", **HD)

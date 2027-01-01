@@ -40,7 +40,7 @@ def rotol(p, x, y, s=1.0, t=0.0, txt="Sonnenallee", num="34-31", dx=1):
     w = max(130, 30 + 17 * len(txt))
     with p.at(x, y, s):
         p.line([(0, 0), (0, -470)], INK, 17); p.line([(0, 0), (0, -470)], (126, 130, 138), 9); p.ell(0, -474, 10, None, (126, 130, 138), INK, 4); x0, x1 = (8, 8 + w) if dx > 0 else (-8 - w, -8)
-        piece(p, soft([(x0, -462), (x1, -462), (x1, -404), (x0, -404)], 10), (132, 134, 140), 4.4); p.rr(x0 + 7, -455, x1 - 7, -411, 5, (246, 246, 240), INK, 2.6); p.text((x0 + x1) / 2, -433, txt, 36, INK, max_w=w - 26); m = (x0 + x1) / 2; piece(p, soft([(m - 34, -404), (m + 34, -404), (m + 30, -380), (m - 30, -380)], 5), (132, 134, 140), 3.6, 0); p.rr(m - 27, -402, m + 27, -385, 3, (246, 246, 240), None); p.text(m, -393, num, 17, INK)
+        piece(p, soft([(x0, -462), (x1, -462), (x1, -404), (x0, -404)], 10), (132, 134, 140), 4.4); p.rr(x0 + 7, -455, x1 - 7, -411, 5, (246, 246, 240), INK, 2.6); p.text((x0 + x1) / 2, -433, txt, 36, INK, max_w=w - 26); m = (x0 + x1) / 2; piece(p, soft([(m - 34, -404), (m + 34, -404), (m + 30, -380), (m - 30, -380)], 5), (132, 134, 140), 3.6, 0); p.rr(m - 27, -402, m + 27, -385, 3, (246, 246, 240), None); p.text(m, -393, num, 17, INK, max_w=50)
 def fanal(p, x, y, s=1.0, t=0.0, on=True, dx=-1):
     c = (62, 104, 92)
     with p.at(x, y, s, sx=dx):
@@ -206,3 +206,6 @@ def vista(p, x0, y0, x1, y1, day=0.0):
     """What you see from any Berlin window: roofs, the TV tower, a crane. Put the window frame on top afterwards."""
     from .toonparts import skyline
     with inside(p, skia.Path().addRect(skia.Rect.MakeLTRB(x0, y0, x1, y1))): w = x1 - x0; z = max(.4, w / 620); p.c.save(); p.c.translate(x1 - 940 * z, y1 - 470 * z); p.c.scale(z, z); p.image(skyline(day < .5), 0, 0); p.c.restore()
+def tv_far(p, x, y, s=.55, ni=True):
+    """The TV tower on the horizon."""
+    from .toonparts import tv_tower; tv_tower(p, x, y, s, ni)

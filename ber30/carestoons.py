@@ -79,7 +79,7 @@ def conversa(p, lt, dur, v, t, first):
     for i, x in ((0, 290), (1, 790)):
         sp = c >= 0 and L[c][0] == i and lt < ts[c] + 1.5; dr = -1 if i else 1; hop = _bump(lt, ts[c] if c >= 0 and L[c][0] == i else -9, .3); nod = (0 if sp else _bump(lt, ts[c] + .2, .5) if c >= 0 else 0)
         if N[i] == "barli": bear(p, x + (40 if i else -40), 1430 - 24 * hop, 360, {"open": "happy", "flat": "normal", "o": "shock", "suspicious": "smug"}.get(face(i)[1] if c >= 0 else "happy", face(i)[1] if c >= 0 and face(i)[1] in ("shock", "happy", "sad", "laugh", "smug", "angry", "grumpy", "worried", "cool", "sleepy") else "happy"), (150 if sp else 212, -30), (dr * .8, -.1), TALK[0] if sp else 0, 0, v.get("roba", "hoodie"), None, None, t, **q0, rims=ri, shade=sd); continue
-        K = cast(N[i]); fig(p, x, 1430 - 22 * hop, 1.5 * (1 + .03 * hop), K, "talk" if sp else dict(lean=1.5 * math.sin(t * 1.5 + i) + 4 * nod, head=3 * math.sin(t * 1.3 + i) + 8 * nod, an=(14, 96) if N[i] not in ("oma",) else (20, 34), af=(-4, 10), ln=(4, -2), lf=(-5, -8)), "q", t + i, q0["amb"], q0["ka"], ri, sd, flip=bool(i), face=face(i), talk=.5 + .5 * math.sin(t * 19) if sp else 0, hold=coses(N[i]), yaw=34 if sp else 24 + 8 * math.sin(t * .8 + i))
+        K = cast(N[i]); fig(p, x, 1430 - 22 * hop, min(1.5, 425 / alt(K)) * (1 + .03 * hop), K, "talk" if sp else dict(lean=1.5 * math.sin(t * 1.5 + i) + 4 * nod, head=3 * math.sin(t * 1.3 + i) + 8 * nod, an=(14, 96) if N[i] not in ("oma",) else (20, 34), af=(-4, 10), ln=(4, -2), lf=(-5, -8)), "q", t + i, q0["amb"], q0["ka"], ri, sd, flip=bool(i), face=face(i), talk=.5 + .5 * math.sin(t * 19) if sp else 0, hold=coses(N[i]), yaw=34 if sp else 24 + 8 * math.sin(t * .8 + i))
     for k in range(max(0, c - 1), c + 1):
         i, s_ = L[k][0], L[k][1]; live = k == c
         if live or L[k][0] != L[c][0]: bafarada(p, 330 if i == 0 else 750, (690 if k % 2 == 0 else 800) - (0 if live else 0), s_, (330 if i == 0 else 740, 880), ease_back(prog(lt, ts[k], .26)) * (1 if live else .86), WHITE if live else (226, 220, 236), size=74)
@@ -128,7 +128,7 @@ def bus100(p, lt, dur, v, t, first):
     else: sky(p, 0)
     tv_tower(p, 250, HZ + 30, .62, not day)
     p.rr(-20, HZ, W + 20, H, 0, grad(HZ, 1500, (128, 122, 136) if day else (60, 52, 92), (92, 88, 106) if day else (34, 28, 64)), None)
-    z = .50 + .55 * u; p.c.save(); p.c.translate(540, HZ + 14 + 40 * u); p.c.scale(z, z); p.image(gate(day), -500, -640); p.c.restore()
+    z = .46 + .42 * u; p.c.save(); p.c.translate(540, HZ + 14 + 40 * u); p.c.scale(z, z); p.image(gate(day), -500, -640); p.c.restore()
     for k in range(9): q = ((k / 9 + t * .16) % 1) ** 2.6; y = HZ + 16 + 700 * q; p.poly([(540 - 5 - 20 * q, y), (540 + 5 + 20 * q, y), (540 + 6 + 32 * q, y + 8 + 110 * q), (540 - 6 - 32 * q, y + 8 + 110 * q)], (244, 242, 236), None, a=.9)
     for k in sorted(range(7), key=lambda k: (k / 7 + t * .10) % 1):          # lime trees and lamps stream past
         q = ((k / 7 + t * .10) % 1) ** 2.2; s_ = .16 + 1.7 * q
@@ -141,10 +141,11 @@ def bus100(p, lt, dur, v, t, first):
     from .caricatura import cast as C_
     for i, x in ((0, 190), (1, 890)):          # from behind, heads turn to each other when the price comes
         fig(p, x, 1990 - 120 * (N[i] in ('oma', 'spaeti')), 1.9, C_(N[i]), dict(lean=2 * math.sin(t * 1.3 + i), head=4 * math.sin(t * 1.1 + i), an=(20, 30) if i or not ex else (150, 160), af=(-20, -30), ln=(3, 0), lf=(-3, 0)), "back", t + i, am, .16, ri, sd)
+    for a in (360, 720): p.line([(a, 330), (a, 712)], INK, 18); p.line([(a, 330), (a, 712)], (150, 150, 166), 9)
+    tx = v.get("preu") if ex and v.get("preu") else v.get("diu", "WAGEN HÄLT") if ex else "100 " + v.get("cap", "ZOO"); w = 300; p.rr(540 - w, 706, 540 + w, 822, 14, (20, 20, 26), INK, 9); p.text(540, 766, tx, 92, (255, 190, 50), max_w=2 * w - 50); p.glow(540, 764, 320, (255, 170, 40), .22 + .5 * _bump(lt, at, .5)); ex and not day and p.glow(540, 764, 460, (255, 170, 40), .2)
     def seat(z, x): piece(z, soft([(x - 150, 1560), (x + 150, 1560), (x + 170, H + 40), (x - 170, H + 40)], 46), (48, 70, 120), 8); z.rr(x - 120, 1530, x + 120, 1566, 16, YEL, INK, 7); r = R(int(x)); [z.rr(x - 120 + 230 * r.random(), 1600 + 260 * r.random(), x - 120 + 230 * r.random() + 20, 1612 + 260 * r.random(), 5, [(240, 120, 90), (110, 200, 220), (250, 220, 130)][k % 3], None) if False else z.ell(x - 126 + 252 * r.random(), 1600 + 280 * r.random(), 7, None, [(240, 120, 90), (110, 200, 220), (250, 220, 130)][k % 3], None) for k in range(26)]
     bear(p, 540, 1640 - 26 * _bump(lt, at, .4), 440, "star" if ex else "happy", (150 if ex else 212, -40), (-.2, -.2), TALK[0], 0, v.get("roba", "tourist"), None, None, t, rot=2 * math.sin(t * 2), amb=am, ka=.08, rims=ri, shade=sd, sh=0)
     [lit(p, lambda z, x=x: seat(z, x), (x - 200, 1500, x + 200, H), amb=am, ka=.16, rims=ri, shade=sd) for x in (190, 540, 890)]
-    tx = v.get("preu") if ex and v.get("preu") else v.get("diu", "WAGEN HÄLT") if ex else "100 " + v.get("cap", "ZOO"); w = 300; p.rr(540 - w, 196, 540 + w, 316, 14, (20, 20, 26), INK, 9); p.text(540, 258, tx, 92, (255, 190, 50), max_w=2 * w - 50); p.glow(540, 256, 320, (255, 170, 40), .22 + .5 * _bump(lt, at, .5)); ex and not day and p.glow(540, 256, 460, (255, 170, 40), .2)
 
 SETS = {"reaccio": reaccio, "conversa": conversa, "tipus": tipus, "desfilada": desfilada, "bus100": bus100}
 def _ts(v, d, n, a=.15, b=.5): return v.get("ats") or [a + (d - b) * k / n for k in range(n)]
@@ -164,9 +165,9 @@ def _platte(day):
     return layer(W, H, d)
 FIN = [(360 * i + 46, 330 * j + 152) for j in range(4) for i in range(3)]          # top left corner of each window, 268 x 206
 def finestres(p, lt, dur, v, t, first):
-    """One Plattenbau front, twelve windows, twelve lives: the camera starts on one window and pulls back to the whole house; rents drop onto the windows one by one. preus: list (from the top left; None = no tag) · qui: cast names per window · ats: seconds of the tags · des: window the camera starts on (default 4) · fi: window that turns red or gold at the end, `at` · nit (default True)."""
-    N = v.get("qui", ["wg", "oma", "dj", "boss", "student", "spaeti", "hipster", "punk", "oma", "raver", "tourist", "inspector"]); nit = v.get("nit", True); PR = v.get("preus", [None, None, None, "€480", "€1,250", "€690"]); n = sum(1 for q in PR if q); ts = iter(v.get("ats") or [dur * .34 + (dur * .5) * k / max(1, n) for k in range(n)]); T = [next(ts, 99) if q else None for q in PR]
-    d0 = v.get("des", 4); u = _k(lt, v.get("obre", dur * .16), .9); z = 2.5 - 1.5 * u; cx, cy = FIN[d0][0] + 134, FIN[d0][1] + 110; fx, fy = 540 + (cx - 540) * (1 - u), 960 + (cy - 960) * (1 - u); ty = 960 + 100 * (1 - u)
+    """One Plattenbau front, twelve windows, twelve lives: the camera starts on one window and pulls back to the whole house; rents drop onto the windows one by one. preus: list (from the top left; None = no tag; the first six are under the headline, so use 6-11) · qui: cast names per window · ats: seconds of the tags · des: window the camera starts on (default 7) · fi: window that turns red or gold at the end, `at` · nit (default True)."""
+    N = v.get("qui", ["wg", "oma", "dj", "boss", "student", "spaeti", "hipster", "punk", "oma", "raver", "tourist", "inspector"]); nit = v.get("nit", True); PR = v.get("preus", [None] * 6 + ["€480", "€1,250", "€690"]); n = sum(1 for q in PR if q); ts = iter(v.get("ats") or [dur * .34 + (dur * .5) * k / max(1, n) for k in range(n)]); T = [next(ts, 99) if q else None for q in PR]
+    d0 = v.get("des", 7); u = _k(lt, v.get("obre", dur * .16), .9); z = 2.5 - 1.5 * u; cx, cy = FIN[d0][0] + 134, FIN[d0][1] + 110; fx, fy = 540 + (cx - 540) * (1 - u), 960 + (cy - 960) * (1 - u); ty = 960 + 100 * (1 - u)
     p.c.save(); p.c.translate(540, ty); p.c.scale(z, z); p.c.translate(-min(max(fx, 540 / z), W - 540 / z), -max(fy, ty / z)); p.image(_platte(0.0 if nit else 1.0), 0, 0)
     PAP = [(250, 200, 120), (246, 168, 120), (160, 200, 190), (230, 190, 210), (250, 214, 110), (190, 210, 150)]
     for i, (x, y) in enumerate(FIN):
@@ -219,7 +220,7 @@ def currywurst(p, lt, dur, v, t, first):
     at = v.get("at", dur * .62); sky(p, 0); kiez.carrer(p, 0.0, 1120, .44, 2); tv_tower(p, 150, 820, .7, True)
     p.image(kiez.voravia(0.0), 0, 1120); p.rr(0, 1120, W, H, 0, (20, 12, 50), None, a=.25); p.rr(300, 520, W + 40, 1130, 10, grad(520, 1130, (190, 60, 56), (120, 34, 50)), INK, 8); p.rr(360, 690, W + 40, 1000, 6, grad(690, 1000, (255, 226, 150), (246, 170, 90)), INK, 8); p.glow(760, 840, 520, (255, 210, 130), .7)
     p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(364, 400, W, 1010)); fig(p, 610, 880 + alt(cast("spaeti"), 1.35), 1.35, cast("spaeti", hat="toque", cut="tee", top=(240, 240, 236)), dict(lean=2, head=6 * math.sin(t * 2), an=(30, 120 + 20 * math.sin(t * 6)), af=(-20, -60), ln=(3, 0), lf=(-3, 0)), "front", t, (255, 220, 170), .1, [((255, 240, 190), 0, -6, .8)], face="smile"); p.c.restore(); p.rr(296, 1000, W + 40, 1130, 6, (150, 46, 54), INK, 8); [p.rr(300 + 60 * k, 1016, 330 + 60 * k, 1116, 2, (220, 90, 80), None, a=.5) for k in range(14)]
-    [p.path(spline([(290 + 80 * k, 500), (370 + 80 * k, 500), (382 + 80 * k, 620), (342 + 80 * k, 650), (296 + 80 * k, 620)], True), (250, 244, 232) if k % 2 else (226, 60, 60), INK, 6) for k in range(11)]; board(p, 800, 560, v.get("nom", "CURRY & CO"), 1.35, YEL, INK, 1, -2, w=340)
+    [p.path(spline([(290 + 80 * k, 500), (370 + 80 * k, 500), (382 + 80 * k, 620), (342 + 80 * k, 650), (296 + 80 * k, 620)], True), (250, 244, 232) if k % 2 else (226, 60, 60), INK, 6) for k in range(11)]; v.get("nom") and board(p, 800, 560, v["nom"], 1.35, YEL, INK, 1, -2, w=340)
     if v.get("preu"): board(p, 930, 820, v["preu"], 1.3, (34, 40, 50), (255, 240, 200), ease_back(prog(lt, v.get("preu_at", .5), .3)), 4, w=170)
     E = v.get("qui", "punk"); am = (150, 110, 130); ri = [((255, 210, 130), 9, -8, .9)]; sd = ((40, 16, 60), -9, 7, .35); ok = lt > at + .75
     p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(0, 0, W, 1500)); fig(p, 190, 1030 + alt(cast(E), 1.95), 1.95, cast(E), dict(lean=5, head=8 + 3 * math.sin(t * 2), an=(30, 60), af=(-10, 10), ln=(3, 0), lf=(-3, 0)), "q", t, am, .16, ri, sd, face=("love" if lt < at + .5 else "yum") if E else "yum", lookv=.5); p.c.restore()
@@ -293,7 +294,7 @@ def spree(p, lt, dur, v, t, first):
     p.line([(-440, -96), (-440, -330)], INK, 8); p.path(poly([(-436, -326), (-330 + 8 * math.sin(t * 5), -300), (-436, -262)]), (226, 60, 70), INK, 5); pr = v.get("preu"); p.rr(-420, -62, -60, 48, 10, WHITE, INK, 6); p.text(-240, -8, pr or "BERLIN 1 H", 96 if pr else 64, (226, 44, 64) if pr else INK, max_w=340); p.c.restore()
     sea(1330, mix(w0, w1, .35), 9); sea(1420, mix(w0, w1, .6), 12)
     # Bärli on his ring, a duck behind him
-    x = 830 - 16 * lt; y = wv(x, 1500, 12); ro = 5 * math.sin(t * 1.9); cool = lt > at; p.c.save(); p.c.translate(x, y); p.c.rotate(ro)
+    x = 786 - 14 * lt; y = wv(x, 1500, 12); ro = 5 * math.sin(t * 1.9); cool = lt > at; p.c.save(); p.c.translate(x, y); p.c.rotate(ro)
     d = spline([(-210, -6), (-180, -52), (0, -72), (180, -52), (210, -6), (170, 46), (0, 64), (-170, 46)], True); piece(p, d, (250, 120, 160), 8); [p.path(spline([(a, -66 + abs(a) * .1), (a + 44, -62 + abs(a) * .1), (a + 40, 56 - abs(a) * .1), (a - 4, 60 - abs(a) * .1)], True), WHITE, INK, 4) for a in (-150, -22, 104)]; p.c.restore()
     p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(0, 0, W, y - 26)); bear(p, x, y + 84, 310, "cool" if cool else "happy", (150 if cool else 205, -34), (-.5, -.2), TALK[0], 0, v.get("roba", "lake"), None, v.get("prop", "coffee"), t, rot=ro, amb=am, ka=ka, rims=ri, shade=((60, 40, 100), -9, 6, .28), sh=0); p.c.restore()
     dx = (x - 330 + 30 * lt); dy = wv(dx, 1470, 12)
@@ -304,7 +305,7 @@ def spree(p, lt, dur, v, t, first):
 # ------------------------------------------------------------------ 11. moving house, fifth floor, no lift
 def sofa(p, lt, dur, v, t, first):
     """Moving day in an Altbau staircase: two friends and a sofa climb floor after floor past the neighbours, Bärli sits on the sofa and gives orders; at `at` they reach the top and the door says `diu`. pisos: floor signs · qui: [front, back] · diu (default "FALSCHES HAUS" = wrong house)."""
-    at = v.get("at", dur * .72); F_ = v.get("pisos", ["1. OG", "2. OG", "3. OG", "4. OG", "5. OG"]); u = smooth(clamp(lt / at)) * (len(F_) - .5); DX, DY = 900, 620; cx, cy = u * DX, -u * DY; go = lt < at; top = 1290; wall = (206, 186, 142)
+    at = v.get("at", dur * .72); F_ = v.get("pisos", ["1. OG", "2. OG", "3. OG", "4. OG", "5. OG"]); u = smooth(clamp(lt / at)) * (len(F_) - .5); DX, DY = 900, 380; cx, cy = u * DX, -u * DY; go = lt < at; top = 1490; wall = (206, 186, 142)
     p.rr(0, 0, W, H, 0, grad(0, H, light(wall, .18), dark(wall, .10)), None); p.c.save(); p.c.translate(-cx, -cy)
     for k in range(-1, len(F_) + 1):
         X, Y = k * DX, -k * DY + top
@@ -313,7 +314,7 @@ def sofa(p, lt, dur, v, t, first):
         wx, wy = X + 300, Y - 1010; p.path(soft([(wx, wy + 330), (wx, wy + 90), (wx + 50, wy), (wx + 150, wy), (wx + 200, wy + 90), (wx + 200, wy + 330)], 50), (120, 78, 54), INK, 7); p.path(soft([(wx + 18, wy + 314), (wx + 18, wy + 96), (wx + 60, wy + 20), (wx + 140, wy + 20), (wx + 182, wy + 96), (wx + 182, wy + 314)], 40), grad(wy, wy + 314, (190, 226, 244), (250, 240, 210)), INK, 5); [p.poly([(wx + 18 + 55 * q, wy + 100), (wx + 73 + 55 * q, wy + 100), (wx + 45 + 55 * q, wy + 156)], [(230, 80, 80), (250, 200, 70), (70, 150, 120)][q], INK, 4) for q in range(3)]; p.line([(wx + 100, wy + 20), (wx + 100, wy + 314)], INK, 5)
         if 0 <= k < len(F_):
             sx, sy = X + 640, Y - 980; piece(p, soft([(sx - 96, sy - 50), (sx + 96, sy - 50), (sx + 96, sy + 50), (sx - 96, sy + 50)], 10), (36, 74, 150), 7); p.text(sx, sy + 4, F_[k], 72, WHITE, max_w=170)
-    ST = 9; sw_, sh_ = DX / ST, DY / ST
+    ST = 7; sw_, sh_ = DX / ST, DY / ST
     for k in range(-ST, (len(F_) + 1) * ST):          # the steps with their red runner
         x, y = k * sw_, top - k * sh_
         if -200 < x - cx < W + 200: p.rr(x, y, x + sw_ + 2, y + 1300, 0, mix((132, 82, 56), (104, 62, 48), (k % 2) * .5), None); p.rr(x - 10, y, x + sw_ + 2, y + 15, 3, (176, 116, 74), INK, 4); p.rr(x + 8, y + 15, x + sw_, y + sh_, 0, (170, 44, 54), None); p.line([(x, y + 15), (x, y + sh_)], INK, 4); p.line([(x + 6, y + sh_ - 4), (x + sw_, y + sh_ - 4)], (230, 190, 90), 5)
@@ -325,16 +326,16 @@ def sofa(p, lt, dur, v, t, first):
         from . import decor; decor.tag(p, X - 260, Y + 420, 1.3, [(236, 70, 120), (60, 160, 210), (40, 36, 60)][k % 3], k + 3, .8)
     p.c.restore(); h = lambda x: top - (x + cx) * DY / DX + cy * -1 + (0) if False else top - (x + cx) * DY / DX - cy          # height of the stairs at screen x
     am = (255, 232, 200); ri = [((255, 246, 214), 8, -6, .7)]; sd = ((60, 30, 70), -8, 6, .3); a, b = v.get("qui", ["bouncer", "student"]); b1 = 10 * abs(math.sin(t * 6.6)) * go; puff = .6 + .4 * math.sin(t * 7); xa, xb = 810, 190; sn, cs = math.sin(t * 6.6), math.cos(t * 6.6); G = lambda an, af, ln: dict(lean=ln, head=6 * sn, an=an, af=af, ln=(34 + 26 * sn, -30 + 20 * sn) if go else (14, -6), lf=(-10 - 20 * sn, -40 - 10 * sn) if go else (-10, -16), up=3 * abs(cs))
-    ya, yb = h(xa + 30) + 20, h(xb) + 20; fig(p, xa, ya, 1.22, cast(a), G((-70, -100), (-64, -96), 12), "side", t, am, .05, ri, sd, face="tired" if go else "shock", talk=puff * .6)
-    ang = -math.degrees(math.atan2(DY, DX)) * .86; sx, sy = (xa + xb) / 2 - 10, (ya + yb) / 2 - 330 - b1
-    p.c.save(); p.c.translate(sx, sy); p.c.rotate(ang + 2.5 * sn * go); bear(p, 20, 40, 290, ("cheeky" if int(lt * 1.2) % 2 else "happy") if go else "shock", (150 + 16 * math.sin(t * 7), -30) if go else (196, -16), (.6, -.3), TALK[0], 0, v.get("roba", "hoodie"), None, v.get("prop"), t, rot=-ang * .8, amb=am, ka=.04, rims=ri, shade=sd, sh=0)
+    ya, yb = h(xa + 30) + 20, h(xb) + 20; fig(p, xa, ya, 1.08, cast(a), G((-70, -100), (-64, -96), 12), "side", t, am, .05, ri, sd, face="tired" if go else "shock", talk=puff * .6)
+    ang = -math.degrees(math.atan2(DY, DX)) * .86; sx, sy = (xa + xb) / 2 - 10, (ya + yb) / 2 - 292 - b1
+    p.c.save(); p.c.translate(sx, sy); p.c.rotate(ang + 2.5 * sn * go); p.c.scale(.94, .94); bear(p, 20, 30, 215, ("cheeky" if int(lt * 1.2) % 2 else "happy") if go else "shock", (150 + 16 * math.sin(t * 7), -30) if go else (196, -16), (.6, -.3), TALK[0], 0, v.get("roba", "hoodie"), None, v.get("prop"), t, rot=-ang * .8, amb=am, ka=.04, rims=ri, shade=sd, sh=0)
     so = v.get("color", (70, 150, 160)); piece(p, soft([(-250, -86), (-196, -86), (-190, -6), (190, -6), (196, -86), (250, -86), (256, 70), (-256, 70)], 24), so, 8); piece(p, soft([(-190, -14), (-4, -14), (-4, 32), (-190, 32)], 14), light(so, .16), 6); piece(p, soft([(4, -14), (190, -14), (190, 32), (4, 32)], 14), light(so, .16), 6); [p.rr(q - 9, 66, q + 9, 104, 3, (120, 78, 54), INK, 5) for q in (-220, 220)]; p.path(soft([(60, 32), (110, 26), (114, 62), (62, 66)], 4), (250, 200, 90), INK, 4); p.line([(66, 40), (108, 36)], INK, 2.6); p.c.restore()
-    fig(p, xb, yb, 1.22, cast(b), G((138, 168), (132, 162), 12), "side", t + .4, am, .05, ri, sd, face="scream" if go else "cry", talk=puff)
-    for q in range(6): e = (t * 1.7 + q / 6) % 1; X, Y = ((xa, ya - 470), (xb, yb - 470))[q % 2]; go and p.path(spline([(X + 70 * e * (1 if q % 3 else -1), Y - 60 * e + 150 * e * e - 12), (X + 70 * e * (1 if q % 3 else -1) + 8, Y - 60 * e + 150 * e * e + 6), (X + 70 * e * (1 if q % 3 else -1) - 8, Y - 60 * e + 150 * e * e + 6)], True), (150, 214, 250), INK, 3.4, a=1 - e)
+    fig(p, xb, yb, 1.08, cast(b), G((138, 168), (132, 162), 12), "side", t + .4, am, .05, ri, sd, face="scream" if go else "cry", talk=puff)
+    for q in range(6): e = (t * 1.7 + q / 6) % 1; X, Y = ((xa, ya - 415), (xb, yb - 415))[q % 2]; go and p.path(spline([(X + 70 * e * (1 if q % 3 else -1), Y - 60 * e + 150 * e * e - 12), (X + 70 * e * (1 if q % 3 else -1) + 8, Y - 60 * e + 150 * e * e + 6), (X + 70 * e * (1 if q % 3 else -1) - 8, Y - 60 * e + 150 * e * e + 6)], True), (150, 214, 250), INK, 3.4, a=1 - e)
     if not go:
         e = ease_back(prog(lt, at + .05, .3))
-        with p.at(560, 1318, e, rot=-4): p.rr(-400, -84, 400, 84, 14, (250, 246, 236), INK, 10); p.text(0, 6, v.get("diu", "FALSCHES HAUS"), 130, (226, 44, 64), max_w=740)
+        with p.at(600, 1350, e * .92, rot=-4): p.rr(-400, -84, 400, 84, 14, (250, 246, 236), INK, 10); p.text(0, 6, v.get("diu", "FALSCHES HAUS"), 130, (226, 44, 64), max_w=740)
 SETS.update(finestres=finestres, grafit=grafit, currywurst=currywurst, hof=hof)
-EVENTS.update(hof=lambda v, d, f: [(v.get("at", d * .45) + .05 * k, "pop") for k in range(0, 8, 2)] + [(v.get("at", d * .45) + .28, "thud")], finestres=lambda v, d, f: [(v.get("obre", d * .16), "whoosh")] + [(a, "pop") for a in (v.get("ats") or [d * .34 + d * .5 * k / max(1, sum(1 for q in v.get("preus", [0, 0, 0, 1, 1, 1]) if q)) for k in range(sum(1 for q in v.get("preus", [0, 0, 0, 1, 1, 1]) if q))])], grafit=lambda v, d, f: [(v.get("at", d * .68) + .25, "thud")] if v.get("pilla", True) else [], currywurst=lambda v, d, f: [(v.get("at", d * .62) - .15, "whoosh"), (v.get("at", d * .62) + .05, "pop")])
+EVENTS.update(hof=lambda v, d, f: [(v.get("at", d * .45) + .05 * k, "pop") for k in range(0, 8, 2)] + [(v.get("at", d * .45) + .28, "thud")], finestres=lambda v, d, f: [(v.get("obre", d * .16), "whoosh")] + [(a, "pop") for a in (v.get("ats") or [d * .34 + d * .5 * k / max(1, sum(1 for q in v.get("preus", [1, 1, 1]) if q)) for k in range(sum(1 for q in v.get("preus", [1, 1, 1]) if q))])], grafit=lambda v, d, f: [(v.get("at", d * .68) + .25, "thud")] if v.get("pilla", True) else [], currywurst=lambda v, d, f: [(v.get("at", d * .62) - .15, "whoosh"), (v.get("at", d * .62) + .05, "pop")])
 SETS.update(spree=spree, sofa=sofa)
 EVENTS.update(spree=lambda v, d, f: [(v.get("at", d * .58), "pop")], sofa=lambda v, d, f: [(v.get("at", d * .72) + .05, "thud")])

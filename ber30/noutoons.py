@@ -5,7 +5,7 @@ import functools, math
 from .common import W, H, clamp, ease_out, prog
 from .toonkit import *
 from .toonparts import *
-from . import decor
+from . import decor, kiez
 from .cartoon import _seed, _cloud, confetti
 from .nighttoons import crowd
 
@@ -217,7 +217,7 @@ def _stage(p, x, y, s, t, c, seed, name=None):
 
 def aeroport(p, lt, dur, v, t, first):
     """Open-air stage on the old airfield, a retired plane next to it, a sea of people. mode "" · "duel": two stages, two crowds, the friend in the middle can't decide (at: second it turns into panic); a / b: short stage labels · dies: list of [second, text] boards that pop up one after the other."""
-    m = v.get("mode", ""); sky(p, .28); at = v.get("at", 1.6); beat = abs(math.sin(t * 6.4)); [p.rr(0, 760 + 60 * k, W, 830 + 60 * k, 0, mix((240, 130, 110), (120, 70, 140), k / 6), None, a=.4, blur=20) for k in range(6)]
+    m = v.get("mode", ""); sky(p, .28); at = v.get("at", 1.6); beat = abs(math.sin(t * 6.4)); [p.rr(-80, 760 + 60 * k, W + 80, 830 + 60 * k, 0, mix((240, 130, 110), (120, 70, 140), k / 6), None, a=(.06, .16, .26, .36, .4, .4)[k], blur=34) for k in range(6)]; kiez.tv_far(p, 905, 1070)
     p.rr(-20, 1060, W + 20, 1190, 0, (92, 80, 118), INK, 5); [p.rr(18 + 54 * k, 1088, 46 + 54 * k, 1160, 0, (255, 214, 130) if (k * 7) % 3 else (60, 54, 88), INK, 3) for k in range(20)]; p.rr(440, 1010, 640, 1190, 0, (108, 94, 134), INK, 5) if m != "duel" else None
     p.rr(-20, 1186, W + 20, H, 0, grad(1186, H, (74, 92, 84), (24, 26, 44)), INK, 5); p.poly([(470, 1186), (610, 1186), (1000, H), (80, H)], (84, 82, 102), INK, 5); [p.poly([(535 - 2 * k, 1220 + 90 * k), (545 + 2 * k, 1220 + 90 * k), (549 + 4 * k, 1262 + 96 * k), (531 - 4 * k, 1262 + 96 * k)], WHITE, None, a=.85) for k in range(5)]
     if m == "duel":
