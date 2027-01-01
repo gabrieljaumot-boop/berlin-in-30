@@ -1,17 +1,4 @@
 {
  "query": "Feuerwehr Berlin",
- "results": [
-  {
-   "title": "File:Live Feuerwehr Berlin.webm",
-   "author": "Lear 21",
-   "license": "CC BY 3.0",
-   "ok": true,
-   "w": 1920,
-   "h": 1080,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Live_Feuerwehr_Berlin.webm/960px-Live_Feuerwehr_Berlin.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-   "page": "https://commons.wikimedia.org/wiki/File:Live_Feuerwehr_Berlin.webm",
-   "date": "2025-01-01",
-   "index": 1
-  }
- ]
+ "results": []
 }

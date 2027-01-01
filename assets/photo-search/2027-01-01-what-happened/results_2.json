@@ -1,4 +1,17 @@
 {
  "query": "Mercator-Grundschule Lichterfelde",
- "results": []
+ "results": [
+  {
+   "title": "File:Berlin-Thermometersiedlung-Duhanic.png",
+   "author": "Mario Duhanic",
+   "license": "CC BY-SA 3.0",
+   "ok": true,
+   "w": 1700,
+   "h": 1173,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Berlin-Thermometersiedlung-Duhanic.png/960px-Berlin-Thermometersiedlung-Duhanic.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berlin-Thermometersiedlung-Duhanic.png",
+   "date": "2008-04",
+   "index": 1
+  }
+ ]
 }
