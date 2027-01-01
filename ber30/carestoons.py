@@ -575,3 +575,45 @@ def taules(p, lt, dur, v, t, first):
         if u > .25 and v.get("diu", "MY DUMPLING!"): bafarada(p, 330, 770, v.get("diu", "MY DUMPLING!"), (226, 890), ease_back(prog(u, .25, .2)), size=58)
 SETS.update(taules=taules)
 EVENTS.update(taules=lambda v, d, f: [(float(a) + .18, "thud") for a in (v.get("ats") or [.3 + d * .5 * k / max(1, len(v.get("plats", [1] * 3)[:3])) for k in range(len(v.get("plats", [1] * 3)[:3]))])] + ([(v.get("at", d * .7) - .6, "whoosh"), (v.get("at", d * .7), "pop")] if v.get("at", 1) is not None else []))
+
+# ------------------------------------------------------------------ the ticket queue on the phone
+def entrades(p, lt, dur, v, t, first):
+    """Online tickets, first person: Bärli's paws hold the phone in the U-Bahn while the queue number falls, everybody in the car looks at the same page, and at `at` the answer comes. cua: [from, to] numbers in the queue (or None: a clock hora0 -> hora) · que: top line on the screen ("FREE TICKETS") · res: the answer ("€0", "SOLD OUT") · be: True good / False bad · peu: small line under it · senyal=True: the tunnel eats the signal instead · qui: the two passengers."""
+    from .berlintoons import _car, _pole
+    at = v.get("at", dur * .62); be, sg = v.get("be", True), v.get("senyal"); ok = lt >= at; G, B_ = (70, 200, 120), (230, 56, 70); c = (G if be and not sg else B_) if ok else (96, 110, 200); jig = 3 * math.sin(t * 17) + 2 * math.sin(t * 29); am = dict(amb=(255, 240, 214), ka=.05); dk = clamp((lt - at) / .2) * .5 if sg else 0
+    p.c.save(); p.c.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.Blur(2.2, 2.2))); p.c.translate(-60, jig - 150); p.c.scale(1.112, 1.112); p.image(_car())
+    Gw = soft([(60, 690), (1020, 690), (1020, 1090), (60, 1090)], 50)
+    with inside(p, Gw): p.rr(60, 690, 1020, 1090, 0, grad(690, 1090, (22, 20, 46), (52, 44, 78)), None); [(p.rr(x, 690, x + 60, 1090, 0, (74, 62, 100), None), p.ell(x + 200, 770, 60, 10, (255, 230, 150), None, blur=5)) for x in (60 + (k * 400 - t * 1500) % 2000 - 300 for k in range(6))]; [p.line([(60, y), (1020, y)], (110, 96, 140), 8) for y in (950, 990, 1030)]
+    p.path(Gw, None, (60, 56, 70), 22); p.path(Gw, None, (206, 204, 206), 10); p.c.restore(); p.c.restore()
+    Q = v.get("qui", ["amt", "raver"]); mob = coses("dj")
+    for k, (n, x) in enumerate(zip(Q, (168, 916))):
+        K = cast(n); s = 640 / alt(K); hop = 46 * abs(math.sin((lt - at) * 9)) if ok and be and not sg else 0; fig(p, x, 830 + alt(K, s) - hop + jig, s, K, dict(lean=7 if not ok else -5, head=16 if not ok else -6, an=(24, 128) if not (ok and be and not sg) else (150, 172), af=(14, 100), ln=(3, 0), lf=(-4, 0)), "q", t + k, am["amb"], am["ka"], [(light(c, .3), 8 if k == 0 else -8, 2, .8)], ((60, 40, 110), -9, 7, .26), flip=k == 1, face="flat" if not ok else ("laugh" if be and not sg else "scream"), lookv=.9 if not ok else 0, hold=mob, yaw=24)
+    _pole(p, 60, 0, 1500); dk and p.rr(0, 0, W, H, 0, (10, 6, 30), None, a=dk)
+    sh = 9 * math.sin(lt * 70) * math.exp(-4 * max(0, lt - at)) if ok else 0
+    with p.at(540 + sh, 1090 + 1.4 * jig, 1.0 + .05 * _bump(lt, at, .3), rot=1.3 * math.sin(t * 1.5)):
+        p.glow(0, 0, 520, c, .45); p.rr(-226, -388, 246, 404, 52, (10, 6, 24), None, a=.4, blur=16); p.rr(-236, -396, 236, 396, 54, (34, 32, 46), INK, 10); S = soft([(-212, -370), (212, -370), (212, 370), (-212, 370)], 34); p.path(S, grad(-370, 370, (250, 250, 255), (226, 230, 246)) if not ok else grad(-370, 370, light(c, .2), dark(c, .12)), INK, 5); p.rr(-60, -360, 60, -330, 15, (24, 22, 34), None)
+        for k in range(4): p.rr(118 + 18 * k, -336 - 7 * k, 130 + 18 * k, -326, 2, (WHITE if ok else INK) if not (ok and sg) else dark(B_, .3), None)
+        p.text(0, -262, v.get("que", "FREE TICKETS"), 62, WHITE if ok else INK, max_w=380)
+        if not ok:
+            u = clamp(lt / max(.2, at)); cu = v.get("cua", [4812, 1])
+            if cu: k_ = round(cu[0] + (cu[1] - cu[0]) * u ** .55); p.text(0, -176, "YOUR PLACE IN THE QUEUE", 34, (120, 124, 150), max_w=360); p.text(0, -66, f"{k_:,}", 168, (54, 60, 150), max_w=380)
+            else: p.text(0, -66, v.get("hora0", "9:59"), 176, (54, 60, 150), max_w=380)
+            p.rr(-176, 74, 176, 112, 19, (206, 210, 230), INK, 5); p.rr(-172, 78, -172 + max(30, 344 * u), 108, 15, (255, 196, 50), None); x = -172 + 344 * u; cap_ = 7 * abs(math.sin(t * 12))          # a small bear walks along the bar
+            p.ell(x, 50 - cap_, 27, 25, (140, 86, 50), INK, 5); [p.ell(x + q, 30 - cap_, 9, None, (140, 86, 50), INK, 4) for q in (-20, 20)]; [p.ell(x + q, 48 - cap_, 3.4, None, INK, None) for q in (-7, 11)]; p.ell(x + 3, 58 - cap_, 9, 6, (236, 196, 150), None)
+            p.text(0, 176, "DON'T REFRESH!", 46, (214, 60, 70), max_w=340); a = t * 5; p.curve([(34 * math.cos(a + q * .5), 262 + 34 * math.sin(a + q * .5)) for q in range(10)], None, (96, 110, 200), 11)
+        else:
+            e = ease_back(prog(lt, at, .25)); tx = v.get("res", "NO SIGNAL" if sg else "€0")
+            with p.at(0, -40, max(.01, e), rot=-4): p.text(0, 0, tx, 250 if len(tx) < 5 else 124, WHITE, out=dark(c, .5), ow=14, max_w=390)
+            p.text(0, 120, v.get("peu", "TRY AFTER THE TUNNEL" if sg else ("YOU'RE IN!" if be else "GONE IN 60 SECONDS")), 50, WHITE, max_w=370)
+            if be and not sg: p.ell(0, 246, 62, None, WHITE, INK, 6); p.line([(-28, 248), (-6, 272), (32, 222)], G, 17)
+            else: p.ell(0, 246, 62, None, WHITE, INK, 6); [p.line([(-24, 246 + q * 24), (24, 246 - q * 24)], B_, 16) for q in (-1, 1)]
+        p.poly([(-120, 360), (60, -366), (130, -366), (-50, 360)], WHITE, None, a=.10); BR = (150, 94, 56)
+        for sd in (-1, 1):          # the paws
+            p.path(spline([(sd * 560, 940), (sd * 400, 480), (sd * 320, 270), (sd * 262, 170), (sd * 216, 190), (sd * 214, 300), (sd * 262, 470), (sd * 350, 940)], True), BR, INK, 9); z = 8 * math.sin(t * 9 + sd) * (not ok); p.path(spline([(sd * 268, 230), (sd * 222, 176 + z), (sd * 164, 190 + z), (sd * 168, 236 + z), (sd * 226, 272)], True), light(BR, .08), INK, 8); p.ell(sd * 188, 212 + z, 17, 13, (238, 150, 150), None)
+    if ok and be and not sg: confetti_(p, lt - at)
+def confetti_(p, u):
+    r = R(9); CC = [(255, 206, 60), (90, 200, 240), (240, 110, 170), (110, 220, 130), (255, 120, 70)]
+    for k in range(60):
+        a, sp = r.uniform(-2.7, -.45), r.uniform(700, 1700); x, y = 540 + sp * math.cos(a) * u, 900 + sp * math.sin(a) * u + 1300 * u * u; q = math.cos(u * 14 + k); p.poly([(x - 13, y - 9 * q), (x + 13, y - 5 * q), (x + 13, y + 9 * q), (x - 13, y + 5 * q)], CC[k % 5], None)
+SETS.update(entrades=entrades)
+EVENTS.update(entrades=lambda v, d, f: [(v.get("at", d * .62), "cash" if v.get("be", True) and not v.get("senyal") else "thud")])
