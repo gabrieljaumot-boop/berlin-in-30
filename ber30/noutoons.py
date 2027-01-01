@@ -85,7 +85,7 @@ def patinet(p, lt, dur, v, t, first):
         if not stop: [p.line([(x - 260 - 40 * k, y - 60 - 70 * k), (x - 370 - 40 * k + 20 * math.sin(t * 20 + k), y - 60 - 70 * k)], WHITE, 8, .7) for k in range(4)]
         k = pop(lt, at)
         if k > 0:
-            q = ease_out(prog(lt, at - .1, .35)); X = 1180 - 270 * q; person(p, X, 1590, 1.12, seed=8, t=t, flip=True, arms=(-60, 62), face="flat", brow=.7, cut="shirt", top=(44, 74, 140), style="cap", hair=(30, 34, 60), beard=False, glasses=False, extra=9)
+            q = ease_out(prog(lt, at - .1, .35)); X = 1180 - 270 * q; person(p, X, 1590, 1.12, seed=8, t=t, flip=True, arms=(-60, 62), face="flat", brow=.7, cut="jacket", top=(44, 74, 140), style="cap", hair=(30, 34, 60), beard=False, glasses=False, extra=9)
             board(p, 300, 985 if m == "dos" else 850, v.get("txt", "€25"), 1.35, (236, 58, 56), WHITE, k, rot=-6, w=150)
     elif m == "fletxa":
         X = 790; p.line([(X, 1400), (X, 800)], INK, 30); p.line([(X, 1400), (X, 800)], (150, 156, 172), 18); p.rr(X - 62, 760, X + 62, 1080, 24, (36, 36, 48), INK, 7)
@@ -185,24 +185,27 @@ def dni(p, lt, dur, v, t, first):
     if m == "policia":
         no, ok = v.get("no", 1.2), v.get("ok", 2.4); p.image(_street()); p.rr(-20, 1226, W + 20, H, 0, grad(1226, H, (190, 184, 194), (92, 84, 112)), INK, 6); [p.line([(540 + k * 110, 1230), (540 + k * 250, H)], (140, 130, 146), 4, .8) for k in range(-7, 8)]
         a, b = lt >= no, lt >= ok; shadow(p, 290, 1520, 90); shadow(p, 800, 1520, 90)
-        person(p, 800, 1520, 1.34, seed=8, t=t, flip=True, arms=(-60, 30 if b else 60), face="smile" if b else "flat", brow=0 if b else .7, cut="shirt", top=(44, 74, 140), style="cap", hair=(30, 34, 60), beard=False, glasses=False, extra=9)
+        person(p, 800, 1520, 1.34, seed=8, t=t, flip=True, arms=(-60, 30 if b else 60), face="smile" if b else "flat", brow=0 if b else .7, cut="jacket", top=(44, 74, 140), style="cap", hair=(30, 34, 60), beard=False, glasses=False, extra=9)
         person(p, 290, 1520, 1.34, seed=13, t=t, arms=(-50, 40), face="open" if b else ("o" if a else "smile"), eyes_="happy" if b else ("shock" if a else "open"), glasses=False, hold=None if b else phone)
         if a and not b: cross(p, 545, 1130, 84, pop(lt, no))
         if b: _card(p, 545, 1120, .92 * pop(lt, ok), -5); tick(p, 690, 1010, 50, pop(lt, ok + .3)) if lt > ok + .3 else None
         return
-    p.rr(0, 0, W, H, 0, grad(0, H, (38, 34, 96), (96, 56, 140)), None); r = _seed(3); [p.ell(W * r.random(), 1700 * r.random(), 70 + 150 * r.random(), None, NEON[k % 5], None, a=.12, blur=40) for k in range(12)]
-    p.rr(-20, 1420, W + 20, H, 0, grad(1420, H, (120, 78, 92), (48, 30, 56)), INK, 6); hit = lt >= at
+    from .storytoons import _ma, _dits
+    from .carestoons import _fons
+    hit = lt >= at; nit = v.get("nit", True); _fons(p, 0.0 if nit else 1.0, 1236, (("litfass", 130, .9), ("parada", 980, .9)), t, 2, 7); p.rr(0, 0, W, H, 0, (22, 16, 62), None, a=.34 if nit else .08)
+    SK, SL = (150, 98, 72), (232, 96, 84); hx = 540 if m == "pin" else 600; rot_ = 2 * math.sin(t * 1.4); _ma(p, hx + 70, 1440, 1.55, -6 + rot_, SK, SL)
+    def grip(): _dits(p, hx + 196, 1190, 1.12, rot_, SK, flip=True)
     if m == "pin":
         def inner(q):
             q.text(0, -250, "PIN", 110, WHITE); [q.rr(-180 + 62 * k, -130, -128 + 62 * k, -56, 10, (255, 255, 255), INK, 4, a=.95) for k in range(6)]
             for k in range(6): z = pop(lt, at + .16 * k, .2); q.star(-154 + 62 * k, -92, 24 * z, (90, 60, 190)) if z > 0 else None
             [q.ell(-112 + 112 * (k % 3), 26 + 96 * (k // 3), 38, None, (255, 255, 255), None, a=.24) or q.text(-112 + 112 * (k % 3), 26 + 96 * (k // 3), "1234567890"[k], 48, WHITE) for k in range(9)]
-        _phone(p, 540, 1110, .84, 2 * math.sin(t * 1.4), inner); return
+        _phone(p, 540, 1110, .84, 2 * math.sin(t * 1.4), inner); grip(); return
     u = 1.0 if lt >= at else smooth(prog(lt, at - .55, .55)); g = pop(lt, at)
     def inner(q):
         if hit: _card(q, 0, -120, 1.08); tick(q, 0, 150, 92, g); q.glow(0, 0, 420, (130, 255, 190), .35 * max(.3, 1 - (lt - at)))
         else: [q.rr(-150, -60 + 60 * k, 150 - 60 * (k % 2), -30 + 60 * k, 12, WHITE, None, a=.2) for k in range(4)]
-    _phone(p, 600, 1110, .84, 2 * math.sin(t * 1.4), inner)
+    _phone(p, 600, 1110, .84, 2 * math.sin(t * 1.4), inner); grip()
     if not hit: _card(p, 220 + 380 * u, 1290 - 290 * u + 12 * math.sin(t * 3) * (1 - u), 1.15 - .25 * u, -14 * (1 - u))
     else: [p.star(600 + 330 * math.cos(k * .7 + 1) * min(1, .4 + lt - at), 1090 + 380 * math.sin(k * .7 + 1) * min(1, .4 + lt - at), 15 + 7 * math.sin(t * 6 + k), (255, 226, 120), 4) for k in range(9)]
 

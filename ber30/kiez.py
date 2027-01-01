@@ -27,7 +27,8 @@ def litfass(p, x, y, s=1.0, t=0.0, k=0):
             for i in range(4):
                 c, a, b = P[(i + k) % 5]; x0, y0 = (-80, -412) if i == 0 else (6, -396) if i == 1 else (-70, -232) if i == 2 else (20, -214); w = 82 if i % 2 == 0 else 76; h = 168; p.rr(x0, y0, x0 + w, y0 + h, 0, c, dark(c, .5), 3); p.text(x0 + w / 2, y0 + 40, a, 26, WHITE, max_w=w - 12); p.text(x0 + w / 2, y0 + 70, b, 18, INK, max_w=w - 12); p.ell(x0 + w / 2, y0 + 118, 24, None, light(c, .45), dark(c, .4), 3)
             p.rr(40, -420, 80, -46, 0, (20, 10, 40), None, a=.22); p.rr(-78, -420, -64, -46, 0, WHITE, None, a=.3)
-        piece(p, soft([(-92, -420), (92, -420), (84, -446), (-84, -446)], 5), (60, 104, 92), 4.4); piece(p, spline([(-80, -446), (-50, -478), (0, -490), (50, -478), (80, -446)], True), (76, 128, 112), 4.4); p.ell(0, -496, 9, None, (76, 128, 112), INK, 4)
+        [piece(p, spline([(q - 8, -444), (q - 7, -462), (q, -472), (q + 7, -462), (q + 8, -444)], True), (64, 108, 96), 3) for q in (-78, -52, -26, 0, 26, 52, 78)]          # the little crown of the old columns
+        piece(p, soft([(-92, -420), (92, -420), (84, -446), (-84, -446)], 5), (60, 104, 92), 4.4); pass
 def paperera(p, x, y, s=1.0, t=0.0, k=0):
     c = (240, 106, 34); T = [("IMMER", "REIN DAMIT."), ("ICH BIN", "GANZ VOLL."), ("GIB'S MIR.", "BITTE."), ("KOMM,", "WIRF EIN.")][k % 4]
     with p.at(x, y, s):
