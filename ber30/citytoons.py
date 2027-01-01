@@ -149,8 +149,8 @@ def tren_vell(p, lt, dur, v, t, first):
     if m == "brindis" and v.get("focs", True): confetti(p, t, 26)
 
 # ------------------------------------------------------------------ home, phone, office
-def _room(p, day=0.0, c=(96, 84, 140)):
-    q = tuple(int(z) for z in mix(c, (236, 214, 180), day)); p.image(decor.room_wall(q, round(day, 1)), 0, 0)
+def _room(p, day=0.0, c=(96, 84, 140), seed=0):
+    q = tuple(int(z) for z in mix(c, (236, 214, 180), day)); p.image(decor.room_wall(q, round(day, 1), seed), 0, 0)
 @functools.lru_cache(3)
 def _panels(c):
     def d(p):
@@ -167,7 +167,7 @@ def _window(p, x, y, w, h, lt, t, day=0.0, focs=False):
 def fireworks_box(p, lt, x, y, w, h): [firework(p, x + w * (.2 + .3 * k), y + h * (.3 + .18 * (k % 2)), lt, min(w, h) * .3, k, 1.3) for k in range(3)]
 def llit(p, lt, dur, v, t, first):
     """In bed while the others party. focs: fireworks in the window ("all": also after waking up); wake: second the alarm rings (hora = text on the clock), then out of bed and dancing (`ball`); dormir only: no wake."""
-    w = v.get("wake"); up = w is not None and lt > w; day = float(v.get("day", 0)) if w is None else ease_out(prog(lt, w - .4, .6)) * float(v.get("day", 1)); _room(p, day); decor.furnish(p, t, 'bed'); _window(p, 660, 760, 300, 330, lt, t, day, v.get("focs", False) and (not up or v["focs"] == "all")); B = (120, 80, 66); beat = abs(math.sin(t * 6.4))
+    w = v.get("wake"); up = w is not None and lt > w; day = float(v.get("day", 0)) if w is None else ease_out(prog(lt, w - .4, .6)) * float(v.get("day", 1)); _room(p, day, seed=90); decor.furnish(p, t, 'bed'); _window(p, 660, 760, 300, 330, lt, t, day, v.get("focs", False) and (not up or v["focs"] == "all")); B = (120, 80, 66); beat = abs(math.sin(t * 6.4))
     p.rr(90, 1040, 130, 1440, 8, B, ol(B), 5); p.rr(90, 1250, 800, 1330, 8, B, ol(B), 6); p.rr(760, 1240, 800, 1440, 8, B, ol(B), 5); p.path(soft([(126, 1160), (780, 1160), (786, 1262), (126, 1262)], 30), (240, 236, 246), (170, 160, 190), 5); p.path(soft([(140, 1100), (330, 1100), (336, 1178), (136, 1178)], 36), WHITE, (170, 160, 190), 5); Q = (90, 120, 210)
     if not up:
         br = 7 * math.sin(t * 2.2); p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(0, 0, W, 1258)); p.c.translate(620, 1300); p.c.rotate(-64); person(p, 0, 0, .92, seed=v.get("seed", 9), extra=9, t=0, legs=False, arms=(-80, -80), face="smile", eyes_="closed", cut="tee", top=(180, 190, 230)); p.c.restore(); p.path(spline([(300, 1262), (310, 1150 - br), (420, 1112 - br), (600, 1120 - br), (760, 1140), (800, 1262), (790, 1320), (300, 1320)], True), Q, ol(Q), 6); [p.star(400 + 110 * k, 1200 + 40 * (k % 2), 17, light(Q, .5)) for k in range(4)]; [p.curve([(360 + 120 * k, 1140 - br), (380 + 118 * k, 1220), (352 + 124 * k, 1306)], None, dark(Q, .35), 6, .5) for k in range(4)]; p.path(spline([(300, 1262), (306, 1170 - br), (400, 1118 - br), (470, 1112 - br), (400, 1190), (372, 1300), (310, 1310)], True), light(Q, .45), ol(Q), 5); zzz(p, 330, 1000, t)

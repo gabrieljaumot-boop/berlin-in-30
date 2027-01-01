@@ -374,6 +374,7 @@ def escolta(p, lt, dur, v, t, first):
     if hp: [p.line([(X + 210 * math.cos(g), Y - 120 + 210 * math.sin(g)), (X + 262 * math.cos(g), Y - 120 + 262 * math.sin(g))], YEL, 9, max(0, 1 - 2 * (lt - at))) for g in (-math.pi * (j + .5) / 9 for j in range(9))]
     hp and bafarada(p, 226, 880, v.get("secret", "I HEARD\nEVERYTHING!"), (X - 118, Y - 100), ease_back(prog(lt, at + .3, .25)), size=54)
     # the wood on the hill
+    m = lambda q: mix(mix(q, (34, 70, 92), .58), q, day)
     for j, (y, col) in enumerate(((1470, (150, 150, 80)), (1530, (190, 120, 60)), (1600, (90, 130, 70)), (1690, (150, 130, 70)), (1780, (80, 116, 66)))):
         q = R(j + 20); K = sorted(((x := -40 + 74 * k + 40 * q.random(), y - 30 * q.random() + 16 * math.sin(k * .7 + j), 46 + 26 * q.random(), mix(col, (110 + 90 * q.random(), 120, 60), .5 * q.random())) for k in range(17)), key=lambda z: z[1]); z0 = m(col); big = skia.Path().addRect(skia.Rect.MakeLTRB(-60, y + 10, 1160, H)); [p.rr(x - 5, y_, x + 5, y_ + 90, 0, m((90, 66, 60)), INK, 3) for x, y_, *_ in K[::3]]
         for x, y_, rr, c2 in K:

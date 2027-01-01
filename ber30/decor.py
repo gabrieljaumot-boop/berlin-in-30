@@ -96,21 +96,40 @@ def cobbles(dk, wet=True):
     return layer(W, 700, d)
 
 @functools.lru_cache(12)
+def ofen(p, x, y, s=1.0, c=(52, 116, 84)):
+    """The tall tiled stove that still stands in old Berlin flats (drawn from photos); x = centre, y = floor."""
+    c0 = p.c; c0.save(); c0.translate(x, y); c0.scale(s, s)
+    def tiles(x0, y0, n, m, w, h, rel):
+        for j in range(m):
+            for i in range(n):
+                a, b = x0 + i * w, y0 + j * h; k = mix(c, dark(c, .25), r_(i, j + int(-y0) % 7)); p.rr(a, b, a + w, b + h, 3, grad(b, b + h, light(k, .22), dark(k, .18)), dark(c, .62), 4); rel and p.rr(a + 12, b + 12, a + w - 12, b + h - 12, 12, None, dark(k, .28), 4); p.path(skia.Path().addPoly([skia.Point(a + 9, b + h * .5), skia.Point(a + 9, b + 9), skia.Point(a + w * .5, b + 9)], False), None, light(k, .62), 5, a=.75)
+    p.rr(-142, -150, 142, 0, 4, c, INK, 8); tiles(-138, -146, 4, 2, 69, 71, False); p.rr(-152, -172, 152, -146, 6, light(c, .14), INK, 6)
+    p.rr(-122, -640, 122, -170, 4, c, INK, 8); tiles(-118, -636, 3, 6, 78.6, 77.6, True)
+    p.path(spline([(-150, -640), (-150, -672), (-118, -690), (-60, -696), (0, -736), (60, -696), (118, -690), (150, -672), (150, -640)], True), light(c, .1), INK, 7); p.ell(0, -690, 22, 20, dark(c, .2), INK, 5); p.line([(-136, -658), (136, -658)], light(c, .5), 6, .8)
+    p.rr(-74, -548, 74, -462, 4, (34, 24, 30), INK, 7); p.ell(0, -478, 30, 18, (214, 120, 60), INK, 5); p.rr(-62, -330, 62, -232, 6, (64, 54, 58), INK, 7); p.rr(-52, -320, -2, -242, 4, None, (110, 96, 100), 4); p.rr(2, -320, 52, -242, 4, None, (110, 96, 100), 4); p.ell(-12, -282, 6, None, (214, 176, 96), INK, 3); p.ell(12, -282, 6, None, (214, 176, 96), INK, 3); [p.rr(-40 + 22 * k, -256, -30 + 22 * k, -248, 2, (255, 150, 60), None) for k in range(4)]
+    c0.restore()
+def stuck(p, q, y=196):
+    """Plaster cornice and ceiling rose of an Altbau."""
+    k = light(q, .5); p.rr(-10, -10, W + 10, y - 60, 0, grad(0, y, dark(k, .22), dark(k, .08)), None)
+    for a, b, g in ((y - 60, y - 38, .1), (y - 38, y + 8, .0), (y + 8, y + 26, .16)): p.rr(-10, a, W + 10, b, 0, dark(k, g), dark(q, .3), 4)
+    for i in range(25): x = 22 + 45 * i; p.ell(x, y - 15, 15, 17, light(k, .4), dark(q, .2), 3.4); p.curve([(x - 8, y - 10), (x, y - 26), (x + 8, y - 10)], None, dark(q, .15), 3, .7)
+    p.rr(-10, y + 26, W + 10, y + 62, 0, dark(q, .25), None, a=.35, blur=8); [p.ell(540, 60, 250 - 62 * i, 44 - 11 * i, light(k, .2 * (i % 2)), dark(q, .25), 4) for i in range(4)]
 def room_wall(q, day, seed=0):
-    """A lived-in room, 1080 x 1920: wallpaper, picture frames, fairy lights, plant, shelf, socket, plank floor with rug."""
+    """A room in an old Berlin flat, 1080 x 1920: high plaster wall with cornice, panels, tiled stove, tall skirting, old floorboards."""
     def d(p):
-        r = R(seed + 11); p.rr(0, 0, W, 1250, 0, grad(0, 1250, dark(q, .32), light(q, .10)), None); s = light(q, .16)
-        for i in range(13):
-            p.line([(i * 90, 0), (i * 90, 1230)], s, 3, .45)
-            for j in range(16):
-                x, y = i * 90 + 45, j * 82 + (41 if i % 2 else 0); [p.ell(x + 11 * math.cos(k * math.tau / 5 - 1.57), y + 11 * math.sin(k * math.tau / 5 - 1.57), 7, None, s, None, a=.40) for k in range(5)]
-        p.ell(540, 1000, 620, 420, light(q, .5), None, a=.22, blur=60)
-        p.rr(0, 1216, W, 1250, 0, light(q, .42), ol(q), 4); p.line([(0, 1224), (W, 1224)], WHITE, 3, .5); p.rr(966, 1160, 1012, 1200, 6, (236, 234, 226), INK, 3); [p.ell(989 + k * 8, 1180, 3, None, INK, None) for k in (-1, 1)]
+        r = R(seed + 11); p.rr(0, 0, W, 1250, 0, grad(0, 1250, dark(q, .26), light(q, .10)), None); s = light(q, .2)
+        for x0, x1 in ((24, 330), (368, 712), (750, 1056)):          # thin plaster frames on the wall
+            p.rr(x0, 300, x1, 1060, 10, None, dark(q, .2), 9, a=.5); p.rr(x0, 300, x1, 1060, 10, None, s, 4, a=.9); p.rr(x0 + 20, 320, x1 - 20, 1040, 6, None, s, 3, a=.5); [p.ell(x, y, 15, None, mix(q, s, .6), s, 3, a=.8) for x in (x0, x1) for y in (300, 1060)]
+        p.ell(540, 1000, 620, 420, light(q, .5), None, a=.22, blur=60); stuck(p, q)
+        seed < 90 and ofen(p, 986 if seed % 2 == 0 else 96, 1262, .92, mix([(52, 116, 84), (150, 74, 48), (124, 176, 160)][seed % 3], (54, 44, 90), .34 * (1 - day)))
+        sk = light(q, .5); p.rr(-10, 1168, (868 if seed % 2 == 0 and seed < 90 else W + 10), 1250, 0, grad(1168, 1250, light(sk, .3), sk), dark(q, .45), 5) if seed % 2 == 0 else p.rr(214, 1168, W + 10, 1250, 0, grad(1168, 1250, light(sk, .3), sk), dark(q, .45), 5); p.line([(0 if seed % 2 == 0 else 220, 1186), (860 if seed % 2 == 0 else W, 1186)], dark(sk, .2), 4, .7)
         f = mix((104, 70, 74), (188, 136, 96), day)
-        for j in range(9):
-            y0, y1 = 1250 + 9 * j * j + 16 * j, 1250 + 9 * (j + 1) ** 2 + 16 * (j + 1); g = mix(f, dark(f, .25), r.random() * .7); p.rr(-10, y0, W + 10, y1, 0, g, dark(f, .55), 4)
-            for _ in range(5): x = W * r.random(); p.curve([(x, y0 + (y1 - y0) * .3), (x + 90, y0 + (y1 - y0) * .45), (x + 210, y0 + (y1 - y0) * .35)], None, dark(g, .3), 3, .6)
-            x = W * r.random(); p.line([(x, y0), (x - 8, y1)], dark(f, .55), 5); p.line([(0, y0 + 4), (W, y0 + 4)], light(g, .2), 3, .6)
+        p.rr(-10, 1248, W + 10, H, 0, f, INK, 5)
+        for i in range(-11, 13):          # long boards that run into the room
+            a, b = 540 + 62 * i, 540 + 62 * (i + 1); g = mix(f, dark(f, .26), r.random() * .8); p.path(poly([(a, 1252), (b, 1252), (540 + (b - 540) * 2.6, H), (540 + (a - 540) * 2.6, H)]), g, dark(f, .55), 4)
+            for _ in range(3): u = r.random(); k = 1 + 1.6 * u; y = 1252 + 660 * u; x = 540 + (a + 31 - 540) * k; p.ell(x, y, 5 + 5 * u, 9 + 12 * u, None, dark(g, .3), 3, a=.6)
+            u = .15 + .7 * r.random(); k = 1 + 1.6 * u; p.line([(540 + (a - 540) * k, 1252 + 668 * u), (540 + (b - 540) * k, 1252 + 668 * u)], dark(f, .55), 4)
+        p.rr(0, 1250, W, 1300, 0, grad(1250, 1300, dark(f, .6), f), None, a=.4)
     return layer(W, H, d)
 def plant(p, x, y, s=1.0, t=0.0):
     G = (70, 150, 96)
@@ -300,7 +319,7 @@ def balloons(p, t, spots, y1=1500):
     for k, (x, y) in enumerate(spots): c = NEON[k % 5]; a, b = x + 9 * math.sin(t * 1.2 + k), y + 10 * math.sin(t * .9 + k * 2); p.curve([(a, b + 52), (a + 9, b + 130), (a - 5, b + 210)], None, (230, 226, 240), 3, .7); p.ell(a, b, 42, 50, c, ol(c), 5); p.ell(a - 14, b - 18, 10, 15, WHITE, None, a=.65); p.poly([(a - 8, b + 58), (a + 8, b + 58), (a, b + 46)], c, ol(c), 3)
 def furnish(p, t, kind):
     """Things that make a room lived in."""
-    if kind == "sofa": frame_pic(p, 60, 830, 170, 200, 1); frame_pic(p, 846, 800, 180, 230, 0); fairy(p, 640, t); plant(p, 1010, 1330, 1.25, t); p.rr(26, 1100, 40, 1330, 3, (90, 70, 80), INK, 4); p.poly([(-20, 1100), (86, 1100), (62, 1020), (4, 1020)], (255, 226, 160), INK, 5); p.glow(32, 1080, 300, (255, 214, 140), .55)
+    if kind == "sofa": frame_pic(p, 60, 830, 170, 200, 1); frame_pic(p, 262, 860, 130, 160, 0); fairy(p, 640, t); plant(p, 1010, 1330, 1.25, t); p.rr(26, 1100, 40, 1330, 3, (90, 70, 80), INK, 4); p.poly([(-20, 1100), (86, 1100), (62, 1020), (4, 1020)], (255, 226, 160), INK, 5); p.glow(32, 1080, 300, (255, 214, 140), .55)
     elif kind == "bed": frame_pic(p, 120, 800, 150, 170, 3); frame_pic(p, 300, 830, 116, 130, 1); fairy(p, 700, t, sag=34); plant(p, 1016, 1300, .8, t)
     elif kind == "hall": fairy(p, 760, t); plant(p, 1016, 1440, 1.2, t); frame_pic(p, 440, 780, 200, 130, 1); balloons(p, t, ((70, 860), (980, 830)))
     elif kind == "party": fairy(p, 760, t, sag=60); balloons(p, t, ((80, 900), (1000, 880), (920, 960))); frame_pic(p, 450, 840, 180, 130, 0)
