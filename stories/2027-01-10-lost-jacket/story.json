@@ -136,8 +136,8 @@
     "title": "",
     "pins": [
      {
-      "lat": 52.504,
-      "lon": 13.4545,
+      "lat": 52.506,
+      "lon": 13.452,
       "label": "Rudolfstr. 1-8",
       "sub": "Fundbüro",
       "color": "yellow",
@@ -155,9 +155,9 @@
      {
       "at": 0.1,
       "secs": 2.4,
-      "lat": 52.5062,
-      "lon": 13.4535,
-      "width": 1500
+      "lat": 52.508,
+      "lon": 13.4518,
+      "width": 1300
      }
     ],
     "landmarks": true,
