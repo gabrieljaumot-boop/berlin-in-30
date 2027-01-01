@@ -1,0 +1,131 @@
+{
+ "clean": true,
+ "tts": "barli",
+ "slug": "green-week",
+ "date": "2027-01-13",
+ "topic": "money",
+ "seed": 1301,
+ "outfit": "chef",
+ "german": [
+  "Messe"
+ ],
+ "send_to": "the friend from uni who is always hungry",
+ "scenes": [
+  {
+   "say": "Green Week costs seventeen euros. Students pay seven on Sunday.",
+   "show": "Green Week costs €17. Students pay €7 on Sunday.",
+   "visual": {
+    "type": "hook",
+    "lines": [
+     "GREEN WEEK",
+     "€17"
+    ],
+    "lines2": [
+     "STUDENTS",
+     "PAY €7"
+    ],
+    "hot": [
+     "€17",
+     "PAY €7"
+    ]
+   },
+   "emotion": "euro",
+   "move": "hop"
+  },
+  {
+   "say": "It's Berlin's giant food fair, with a world tour of snacks and real farm animals.",
+   "visual": {
+    "type": "headline",
+    "title": "WORLD TOUR",
+    "kicker": "FOOD FAIR"
+   },
+   "emotion": "yum"
+  },
+  {
+   "say": "Not a student? Go Monday to Friday, after two pm. Twelve euros.",
+   "show": "Not a student? Go Monday to Friday, after 2 pm. €12.",
+   "visual": {
+    "type": "number",
+    "label": "MON-FRI AFTER 2 PM",
+    "value": "€12",
+    "sub": "For everyone"
+   },
+   "emotion": "star"
+  },
+  {
+   "say": "But buy it online. At the door, every ticket costs one euro more.",
+   "show": "But buy it online. At the door, every ticket costs €1 more.",
+   "visual": {
+    "type": "headline",
+    "title": "ONLINE",
+    "kicker": "BUY IT"
+   },
+   "emotion": "think"
+  },
+  {
+   "say": "And bring your student ID. Without it, you pay full price.",
+   "visual": {
+    "type": "headline",
+    "title": "STUDENT ID",
+    "kicker": "DON'T FORGET"
+   },
+   "emotion": "shock"
+  },
+  {
+   "say": "It runs from the fifteenth to the twenty-fourth of January, at Messe Berlin.",
+   "show": "It runs from 15 to 24 January, at Messe Berlin.",
+   "visual": {
+    "type": "citymap",
+    "kicker": "WHERE?",
+    "pins": [
+     {
+      "place": "Messe Süd",
+      "label": "Messe Berlin",
+      "sub": "15-24 January",
+      "icon": "ticket",
+      "color": "green"
+     }
+    ]
+   },
+   "emotion": "happy"
+  },
+  {
+   "say": "So, who's still paying seventeen? Follow for local prices!",
+   "show": "So, who's still paying €17? Follow for local prices!",
+   "visual": {
+    "type": "cta",
+    "line1": "WHO'S PAYING",
+    "line2": "€17?",
+    "verdict": "GO SUNDAY",
+    "follow_reason": "LOCAL PRICES"
+   },
+   "emotion": "smug"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Grüne Woche – tickets",
+   "url": "https://www.gruenewoche.de/en/visit/tickets"
+  },
+  {
+   "name": "Grüne Woche – visit",
+   "url": "https://www.gruenewoche.de/en/visit/"
+  }
+ ],
+ "story_poll": {
+  "q": "Green Week: cows or cheese?",
+  "a": "Cows 🐄",
+  "b": "Cheese 🧀"
+ },
+ "pinned_comment": "Late opening: Friday 22 January until 8 pm. What would you eat first?",
+ "caption": {
+  "text": "Green Week Berlin 2027 for students: €7 on Sunday 🧀🐄\nCheap tickets for Grüne Woche, Berlin's giant food fair 👇\n\n🎓 Students on Sunday: €7 (other days €12)\n🕑 Everyone, Mon to Fri after 2 pm: €12\n🎟️ Normal day ticket: €17\n💻 These are online prices, at the door it's €1 more\n🪪 Bring your student ID\n📅 15 to 24 January 2027, 10 am to 6 pm (Fri 22 until 8 pm)\n📍 Messe Berlin, S Messe Süd or U Kaiserdamm\n\n👯 For the friend who comes only for the free samples 😋\n\n🐻 Follow @berlinin30 for local prices.",
+  "alt_text": "Animated Berlin bear in a chef's outfit explains the cheapest tickets for Green Week in Berlin, 15 to 24 January 2027.",
+  "hashtags": [
+   "berlin",
+   "gruenewoche",
+   "berlinfood",
+   "berlintips"
+  ]
+ }
+}
