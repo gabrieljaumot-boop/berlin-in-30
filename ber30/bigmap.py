@@ -515,7 +515,14 @@ def _pin_tag(p, v, n):
     """The label card of one pin. "more": [["Renate", "60 h"]] adds a neighbour that shares the pin."""
     return _tag(p["label"], p.get("sub"), colour(p.get("color"), colour(v.get("color"), RED)), 44 if n <= 2 else 38 if n <= 4 else 32, tuple(tuple(q) for q in p.get("more", ())))
 
+def _near(p, m=2500):
+    """Cut a line into the pieces near the screen: far points overflow OpenCV's fixed-point numbers and draw stray diagonals."""
+    ok = (p[0] > -m) & (p[0] < W + m) & (p[1] > -m) & (p[1] < H + m)
+    if ok.all(): return [p]
+    ix = np.where(ok)[0]; return [p[:, g] for g in np.split(ix, np.where(np.diff(ix) > 1)[0] + 1) if len(g) > 1] if len(ix) else []
+
 def _poly(im, pts, col, wd, closed=False, alpha=1.0):
+    if not closed: pts = [g for p in pts for g in _near(np.asarray(p))]
     q = [np.round(np.stack(p, 1) * 16).astype(np.int32) for p in pts]
     if alpha >= .99: cv2.polylines(im, q, closed, col, max(1, int(round(wd))), cv2.LINE_AA, 4); return im
     o = im.copy(); cv2.polylines(o, q, closed, col, max(1, int(round(wd))), cv2.LINE_AA, 4); return cv2.addWeighted(o, alpha, im, 1 - alpha, 0)
