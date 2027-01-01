@@ -30,7 +30,9 @@
     ]
    },
    "emotion": "euro",
-   "move": "hop"
+   "move": "hop",
+   "photo": "File:Berlin, Internationale Grüne Woche, holländischer Käse.jpg",
+   "focus": 0.06
   },
   {
    "say": "It's Berlin's giant food fair, with a world tour of snacks and real farm animals.",
@@ -39,7 +41,9 @@
     "title": "WORLD TOUR",
     "kicker": "FOOD FAIR"
    },
-   "emotion": "yum"
+   "emotion": "yum",
+   "photo": "File:Berlin, Internationale Grüne Woche 2012, Käse vom Gut von Holstein.jpg",
+   "focus": 0.3
   },
   {
    "say": "Not a student? Go Monday to Friday, after two pm. Twelve euros.",
@@ -50,7 +54,10 @@
     "value": "€12",
     "sub": "For everyone"
    },
-   "emotion": "star"
+   "emotion": "star",
+   "photo": "File:20250119 094004 Internationale Grüne Woche Berlin anagoria.jpg",
+   "focus": 0.4,
+   "bear_x": 860
   },
   {
    "say": "But buy it online. At the door, every ticket costs one euro more.",
@@ -60,7 +67,19 @@
     "title": "ONLINE",
     "kicker": "BUY IT"
    },
-   "emotion": "think"
+   "emotion": "think",
+   "toon": {
+    "set": "entrades",
+    "cua": [
+     412,
+     1
+    ],
+    "que": "GREEN WEEK",
+    "res": "€12",
+    "be": true,
+    "peu": "at the door: €13",
+    "at": "@online"
+   }
   },
   {
    "say": "And bring your student ID. Without it, you pay full price.",
@@ -69,7 +88,24 @@
     "title": "STUDENT ID",
     "kicker": "DON'T FORGET"
    },
-   "emotion": "shock"
+   "emotion": "shock",
+   "toon": {
+    "set": "finestreta",
+    "papers": [
+     [
+      "STUDENT ID",
+      false
+     ]
+    ],
+    "ats": [
+     "@ID"
+    ],
+    "at": "@full",
+    "segell": "FULL PRICE",
+    "be": false,
+    "num": "15",
+    "diu": "Student ID?"
+   }
   },
   {
    "say": "It runs from the fifteenth to the twenty-fourth of January, at Messe Berlin.",
@@ -99,7 +135,11 @@
     "verdict": "GO SUNDAY",
     "follow_reason": "LOCAL PRICES"
    },
-   "emotion": "smug"
+   "emotion": "smug",
+   "photo": "File:Berlin, Internationale Grüne Woche, holländischer Käse.jpg",
+   "focus": 0.06,
+   "bear_size": 150,
+   "bear_x": 820
   }
  ],
  "sources": [
