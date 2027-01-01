@@ -149,8 +149,8 @@ def tren_vell(p, lt, dur, v, t, first):
     if m == "brindis" and v.get("focs", True): confetti(p, t, 26)
 
 # ------------------------------------------------------------------ home, phone, office
-def _room(p, day=0.0, c=(96, 84, 140)):
-    q = tuple(int(z) for z in mix(c, (236, 214, 180), day)); p.image(decor.room_wall(q, round(day, 1)), 0, 0)
+def _room(p, day=0.0, c=(96, 84, 140), seed=0):
+    q = tuple(int(z) for z in mix(c, (236, 214, 180), day)); p.image(decor.room_wall(q, round(day, 1), seed), 0, 0)
 @functools.lru_cache(3)
 def _panels(c):
     def d(p):
@@ -167,7 +167,7 @@ def _window(p, x, y, w, h, lt, t, day=0.0, focs=False):
 def fireworks_box(p, lt, x, y, w, h): [firework(p, x + w * (.2 + .3 * k), y + h * (.3 + .18 * (k % 2)), lt, min(w, h) * .3, k, 1.3) for k in range(3)]
 def llit(p, lt, dur, v, t, first):
     """In bed while the others party. focs: fireworks in the window ("all": also after waking up); wake: second the alarm rings (hora = text on the clock), then out of bed and dancing (`ball`); dormir only: no wake."""
-    w = v.get("wake"); up = w is not None and lt > w; day = float(v.get("day", 0)) if w is None else ease_out(prog(lt, w - .4, .6)) * float(v.get("day", 1)); _room(p, day); decor.furnish(p, t, 'bed'); _window(p, 660, 760, 300, 330, lt, t, day, v.get("focs", False) and (not up or v["focs"] == "all")); B = (120, 80, 66); beat = abs(math.sin(t * 6.4))
+    w = v.get("wake"); up = w is not None and lt > w; day = float(v.get("day", 0)) if w is None else ease_out(prog(lt, w - .4, .6)) * float(v.get("day", 1)); _room(p, day, seed=90); decor.furnish(p, t, 'bed'); _window(p, 660, 760, 300, 330, lt, t, day, v.get("focs", False) and (not up or v["focs"] == "all")); B = (120, 80, 66); beat = abs(math.sin(t * 6.4))
     p.rr(90, 1040, 130, 1440, 8, B, ol(B), 5); p.rr(90, 1250, 800, 1330, 8, B, ol(B), 6); p.rr(760, 1240, 800, 1440, 8, B, ol(B), 5); p.path(soft([(126, 1160), (780, 1160), (786, 1262), (126, 1262)], 30), (240, 236, 246), (170, 160, 190), 5); p.path(soft([(140, 1100), (330, 1100), (336, 1178), (136, 1178)], 36), WHITE, (170, 160, 190), 5); Q = (90, 120, 210)
     if not up:
         br = 7 * math.sin(t * 2.2); p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(0, 0, W, 1258)); p.c.translate(620, 1300); p.c.rotate(-64); person(p, 0, 0, .92, seed=v.get("seed", 9), extra=9, t=0, legs=False, arms=(-80, -80), face="smile", eyes_="closed", cut="tee", top=(180, 190, 230)); p.c.restore(); p.path(spline([(300, 1262), (310, 1150 - br), (420, 1112 - br), (600, 1120 - br), (760, 1140), (800, 1262), (790, 1320), (300, 1320)], True), Q, ol(Q), 6); [p.star(400 + 110 * k, 1200 + 40 * (k % 2), 17, light(Q, .5)) for k in range(4)]; [p.curve([(360 + 120 * k, 1140 - br), (380 + 118 * k, 1220), (352 + 124 * k, 1306)], None, dark(Q, .35), 6, .5) for k in range(4)]; p.path(spline([(300, 1262), (306, 1170 - br), (400, 1118 - br), (470, 1112 - br), (400, 1190), (372, 1300), (310, 1310)], True), light(Q, .45), ol(Q), 5); zzz(p, 330, 1000, t)
@@ -228,7 +228,7 @@ def bitllet(p, lt, dur, v, t, first):
         q = ease_back(prog(lt, a, .4)); up = lt > a
         for k in range(4): p.rr(250 + 130 * k, 1420 - 62 * k, 384 + 130 * k, 1440, 6, light((90, 110, 190), .1 * k), ol((90, 110, 190)), 5)
         i = 3 * (ease_out(prog(lt, .3, a)) if not up else 1); x, y = 316 + 130 * i, 1420 - 62 * i - 26 * abs(math.sin(i * math.pi)); 
-        with p.at(x, y, 1.15): [p.limb([(sd * 26, -40), (sd * 26, 0)], INK, 10, None) for sd in (-1, 1)]; p.path(soft([(-72, -210), (72, -210), (72, -40), (-72, -40)], 14), (255, 206, 60), ol(YEL), 6); eyes(p, 0, -150, 26, 17, (.4, -.3)); mouth(p, 0, -112, 20, "open" if up else "smile", .5); p.text(0, -72, v["b"] if up else v["a"], 48, (200, 30, 40) if up else INK, max_w=128)
+        with p.at(x, y, 1.15): [p.limb([(sd * 26, -40), (sd * 26, 0)], INK, 10, None) for sd in (-1, 1)]; p.path(soft([(-72, -210), (72, -210), (72, -40), (-72, -40)], 14), (255, 206, 60), ol(YEL), 6); eyes(p, 0, -150, 26, 17, (.4, -.3)); mouth(p, 0, -112, 20, "open" if up else "smile", .5); p.text(0, -72, v.get("b", "€€") if up else v.get("a", "€"), 48, (200, 30, 40) if up else INK, max_w=128)
         shadow(p, 950, 1450, 70); person(p, 960, 1450, 1.0, seed=9, t=t, flip=True, arms=(70, 74) if up else (-60, -50), face="o" if up else "smile", eyes_="shock" if up else "open", look=(.6, -.2)); board(p, 540, 960, "+80 CENTS", .9, (228, 50, 56), WHITE, pop(lt, a + .25)) if v.get("mes") else None
     else:
         n = v.get("n", 5); T = (120, 90, 70); p.path(soft([(690, 1450), (680, 1040), (930, 1040), (920, 1450)], 30), T, ol(T), 7); p.ell(805, 1230, 84, 110, (50, 34, 40), ol(T), 6); [p.line([(700 + 40 * k, 1060), (704 + 38 * k, 1440)], dark(T, .25), 4, .6) for k in (0, 5)]
@@ -260,11 +260,11 @@ def premsa(p, lt, dur, v, t, first):
                 j = 40 * abs(math.sin(t * 7 + k)); y = 1440 - j; [p.limb([(x + sd * 20, y - 60), (x + sd * 26, y)], INK, 11, None) for sd in (-1, 1)]; [p.limb([(x + sd * 74, y - 150), (x + sd * 112, y - 200 - 24 * B)], INK, 10, None) for sd in (-1, 1)]; coin(p, x, y - 130, 82, ""); eyes(p, x, y - 145, 26, 16, (0, 0), mood="happy" if k % 2 else "open"); mouth(p, x, y - 104, 24, "open", B)
             notes(p, t, 760, 1080, 4, 200)
 def jutge(p, lt, dur, v, t, first):
-    """A judge at the last court: the gavel falls (at) and the evidence is a plate of meatballs."""
+    """A judge at the last court: black robe and white tie as in German courts (no wig, no gavel), the rubber stamp falls (at) and the evidence is a plate of meatballs."""
     a = v.get("at", 1.4); WD = (120, 74, 56); o = ol(WD); p.rr(0, 0, W, H, 0, dark(WD, .3), None); p.image(decor.court(), 0, 0); p.glow(540, 760, 520, (255, 220, 150), .45); g = (214, 180, 90)
     p.line([(540, 640), (540, 900)], g, 10); w = 10 * math.sin(t * 1.6); p.line([(380, 700 + w), (700, 700 - w)], g, 12); [(p.line([(x - 50, y + 90), (x, y), (x + 50, y + 90)], g, 5), p.poly([(x - 62, y + 90), (x + 62, y + 90), (x + 34, y + 120), (x - 34, y + 120)], g, ol(g), 4)) for x, y in ((380, 700 + w), (700, 700 - w))]
-    person(p, 540, 1290, 1.2, seed=13, t=t, legs=False, arms=(-50, 60 - 84 * ease_out(prog(lt, a - .12, .12))), face="open" if lt > a else "flat", brow=.8, glasses=True, cut="jacket", top=(30, 26, 38), style="bald", beard=False, hold=lambda q, x, y: (q.line([(x, y + 6), (x + 60, y - 50)], (150, 96, 60), 12), q.rr(x + 30, y - 96, x + 96, y - 40, 10, (150, 96, 60), INK, 5)))
-    hy = 1290 - 318 * 1.2; [p.ell(540 + sd * (62 + (q % 2) * 10), hy - 34 + 32 * q, 27, None, (240, 238, 232), (170, 164, 170), 4) for sd in (-1, 1) for q in range(5)]; [p.ell(540 + 32 * q, hy - 78 - 12 * (1 - abs(q) / 3), 27, None, (240, 238, 232), (170, 164, 170), 4) for q in range(-2, 3)]
+    person(p, 540, 1290, 1.2, seed=13, t=t, legs=False, arms=(-50, 60 - 84 * ease_out(prog(lt, a - .12, .12))), face="open" if lt > a else "flat", brow=.8, glasses=True, cut="jacket", top=(30, 26, 38), style="bald", beard=False, hold=lambda q, x, y: (q.rr(x - 9, y - 18, x + 9, y + 34, 6, (150, 96, 60), INK, 5), q.ell(x, y - 22, 17, None, (150, 96, 60), INK, 5), q.rr(x - 36, y + 30, x + 36, y + 52, 6, (60, 54, 70), INK, 5)))
+    hy = 1290 - 236 * 1.2; p.path(spline([(446, 1216), (452, hy + 70), (488, hy + 20), (540, hy + 8), (592, hy + 20), (628, hy + 70), (634, 1216)], False), (34, 30, 42), INK, 6); p.poly([(500, hy + 14), (580, hy + 14), (560, 1216), (520, 1216)], (70, 34, 52), INK, 4); p.poly([(528, hy + 10), (552, hy + 10), (566, hy + 84), (540, hy + 98), (514, hy + 84)], WHITE, INK, 4)
     p.rr(150, 1230, 930, 1480, 8, grad(1230, 1480, light(WD, .1), dark(WD, .15)), o, 7); p.rr(130, 1206, 950, 1246, 6, light(WD, .22), o, 6); p.ell(770, 1204, 60, 14, (170, 116, 76), o, 4); q = pop(lt, a + .1)
     if q > 0:
         with p.at(320, 1204, q * 1.1): p.ell(0, 0, 130, 24, WHITE, (150, 150, 170), 5); p.ell(0, -8, 104, 17, (250, 232, 190), None); [(p.ell(x, -34, 35, 30, (186, 124, 84), ol((186, 124, 84)), 4), p.ell(x - 8, -46, 18, 9, (252, 240, 210), None), p.ell(x + 8, -50, 5, None, (90, 130, 60), None)) for x in (-62, 0, 62)]; [p.curve([(x + 6 * math.sin(t * 3), -80), (x - 8, -104), (x + 6, -130)], None, WHITE, 6, .6) for x in (-40, 30)]

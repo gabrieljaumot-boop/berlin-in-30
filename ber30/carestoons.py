@@ -7,7 +7,7 @@ from .toonkit import *
 from .toonkit import WHITE, YEL, INK, dark, light, mix, ol, poly, soft, spline, inside, layer, grad
 from .toonparts import sky, tree, board, tv_tower
 from .caricatura import figure, cast, piece, bones, head
-from . import kiez
+from . import kiez, barris, decor
 from .storytoons import _k, _bump, smooth, bear, fig, lit, beam, TALK
 R = random.Random
 DAY = dict(amb=(255, 236, 214), ka=.05); NIT = dict(amb=(96, 80, 150), ka=.30)
@@ -27,6 +27,14 @@ def coses(name):
         elif name in ("tourist", "wg", "dj"): piece(z, soft([(x - 11, y - 30), (x + 11, y - 30), (x + 11, y + 12), (x - 11, y + 12)], 4), (40, 40, 52), 3.4); z.rr(x - 7, y - 26, x + 7, y + 7, 2, (150, 220, 255), None)
         elif name == "spaeti": piece(z, soft([(x - 46, y - 34), (x + 46, y - 34), (x + 46, y + 16), (x - 46, y + 16)], 4), (230, 170, 50), 3.8); [z.rr(x - 38 + 20 * k, y - 62, x - 28 + 20 * k, y - 32, 2, (70, 120, 70), INK, 3) for k in range(4)]; [z.rr(x - 36 + 26 * k, y - 20, x - 18 + 26 * k, y + 4, 3, (150, 100, 30), None) for k in range(3)]
         elif name == "inspector": piece(z, soft([(x - 16, y - 36), (x + 16, y - 36), (x + 16, y + 12), (x - 16, y + 12)], 4), (90, 96, 112), 3.4); z.rr(x - 11, y - 30, x + 11, y - 10, 2, (160, 240, 170), INK, 2.4); [z.ell(x - 8 + 8 * k, y + 1, 2.6, None, WHITE, None) for k in range(3)]
+        elif name == "opa": z.c.save(); z.c.translate(x, y); z.ell(0, 0, 46, None, (36, 32, 46), INK, 3.6); z.ell(0, 0, 30, None, None, (80, 74, 96), 2.4); z.ell(0, 0, 16, None, (255, 140, 60), INK, 3); z.ell(0, 0, 3, None, INK, None); z.c.restore()
+        elif name == "amt": piece(z, soft([(x - 30, y + 2), (x + 30, y + 2), (x + 30, y + 26), (x - 30, y + 26)], 5), (150, 84, 60), 3.6); z.rr(x - 7, y - 22, x + 7, y + 4, 4, (90, 60, 50), INK, 3.2); z.ell(x, y - 26, 13, 10, (90, 60, 50), INK, 3.2)
+        elif name == "kurier": piece(z, soft([(x - 52, y - 6), (x + 52, y - 6), (x + 52, y + 10), (x - 52, y + 10)], 3), (226, 180, 124), 3.6); piece(z, soft([(x - 52, y - 22), (x + 52, y - 22), (x + 52, y - 6), (x - 52, y - 6)], 3), (240, 200, 146), 3.6); [z.curve([(x - 20 + 20 * k, y - 32), (x - 26 + 20 * k, y - 46), (x - 18 + 20 * k, y - 60)], None, WHITE, 4, .8) for k in range(3)]
+        elif name == "backer": piece(z, poly([(x - 34, y - 8), (x + 34, y - 8), (x + 26, y + 30), (x - 26, y + 30)]), (176, 120, 70), 3.6); [(z.ell(x + q, y - 16 - 8 * (q == 0), 17, 12, (232, 170, 92), INK, 3.2), z.line([(x + q - 8, y - 18 - 8 * (q == 0)), (x + q + 8, y - 18 - 8 * (q == 0))], (160, 100, 50), 3)) for q in (-20, 20, 0)]
+        elif name == "gruender": piece(z, soft([(x - 46, y - 8), (x + 46, y - 8), (x + 46, y + 2), (x - 46, y + 2)], 3), (150, 154, 170), 3.4); piece(z, soft([(x - 40, y - 62), (x + 40, y - 62), (x + 46, y - 8), (x - 46, y - 8)], 4), (176, 180, 196), 3.4); z.rr(x - 34, y - 56, x + 34, y - 14, 2, (70, 200, 190), None); z.path(spline([(x - 26, y - 22), (x - 8, y - 34), (x + 6, y - 28), (x + 26, y - 50)], False), None, WHITE, 4)
+        elif name == "kellner": piece(z, spline([(x - 64, y - 12), (x, y - 20), (x + 64, y - 12), (x, y - 2)], True), (196, 200, 214), 3.6); [(z.rr(x + q - 13, y - 62, x + q + 13, y - 16, 4, (255, 200, 70), INK, 3.4), z.rr(x + q - 15, y - 72, x + q + 15, y - 56, 7, WHITE, INK, 3.2)) for q in (-28, 16)]
+        elif name == "gaertnerin": piece(z, poly([(x - 30, y - 4), (x + 22, y - 4), (x + 18, y + 40), (x - 26, y + 40)]), (70, 160, 150), 3.6); z.line([(x + 20, y + 8), (x + 58, y - 22)], INK, 10); z.line([(x + 20, y + 8), (x + 58, y - 22)], (70, 160, 150), 6); z.ell(x + 62, y - 26, 12, 8, (70, 160, 150), INK, 3.2)
+        elif name == "neu": piece(z, soft([(x - 26, y - 30), (x + 26, y - 30), (x + 26, y + 30), (x - 26, y + 30)], 3), (250, 246, 232), 3.4); [z.line([(x - 18, y - 18 + 11 * k), (x + 18 - 8 * (k % 2), y - 18 + 11 * k)], (120, 130, 180), 3) for k in range(5)]
         elif name == "oma": carro(z, x + 6, y + 148)
     return f
 def bafarada(p, x, y, txt, tip, u=1.0, c=WHITE, w=None, size=62, dy=70):
@@ -41,7 +49,7 @@ def _fons(p, day, y=1236, things=(), t=0, k=0, blur=0):
     if blur: p.c.save(); p.c.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.Blur(blur, blur)))
     if day > .5: p.rr(0, 0, W, H, 0, grad(0, 1240, (126, 190, 232), (250, 232, 206)), None)
     else: sky(p, 0)
-    tv_tower(p, 838, y - 300, .98, day < .5); kiez.carrer(p, day, y, .50, k); p.image(kiez.voravia(0.0), 0, y); day > 0 and p.image(kiez.voravia(1.0), 0, y, a=day)
+    n_ = barris.tria(); n_ in ('altbau', 'hochbahn', 'platte') and tv_tower(p, 838, y - 300, .98, day < .5); barris.lloc(p, n_, day, y, t, k); p.image(kiez.voravia(0.0), 0, y); day > 0 and p.image(kiez.voravia(1.0), 0, y, a=day)
     for n, x, s in things: p.ell(x, y + 34, 84 * s, 11, (10, 6, 24), None, a=.35, blur=7); kiez.THINGS[n](p, x, y + 34, s, t)
     if blur: p.c.restore(); p.c.restore()
 
@@ -339,3 +347,317 @@ SETS.update(finestres=finestres, grafit=grafit, currywurst=currywurst, hof=hof)
 EVENTS.update(hof=lambda v, d, f: [(v.get("at", d * .45) + .05 * k, "pop") for k in range(0, 8, 2)] + [(v.get("at", d * .45) + .28, "thud")], finestres=lambda v, d, f: [(v.get("obre", d * .16), "whoosh")] + [(a, "pop") for a in (v.get("ats") or [d * .34 + d * .5 * k / max(1, sum(1 for q in v.get("preus", [1, 1, 1]) if q)) for k in range(sum(1 for q in v.get("preus", [1, 1, 1]) if q))])], grafit=lambda v, d, f: [(v.get("at", d * .68) + .25, "thud")] if v.get("pilla", True) else [], currywurst=lambda v, d, f: [(v.get("at", d * .62) - .15, "whoosh"), (v.get("at", d * .62) + .05, "pop")])
 SETS.update(spree=spree, sofa=sofa)
 EVENTS.update(spree=lambda v, d, f: [(v.get("at", d * .58), "pop")], sofa=lambda v, d, f: [(v.get("at", d * .72) + .05, "thud")])
+
+# ------------------------------------------------------------------ the counter, seen from the clerk's side
+def finestreta(p, lt, dur, v, t, first):
+    """Bürgeramt from behind the counter: the newcomer pushes papers through the slot, the clerk ticks or rejects each, then the rubber stamp falls. papers: up to 3 [["PASSPORT", true], ...] · ats: when each is judged · at: stamp · segell: text ("ANGEMELDET", "FEHLT!") · be: green stamp · num on the display · diu: what the clerk says. Check the list of papers at service.berlin.de."""
+    D = v.get("papers", [["PASSPORT", True], ["FORM", True], ["LANDLORD'S\nPAPER", False]])[:3]; n = len(D); A = [float(a) for a in (v.get("ats") or [dur * (.2 + .17 * k) for k in range(n)])]; at = v.get("at", min(dur - .8, A[-1] + .7)); ok = v.get("be", all(x[1] for x in D)); gone = lt - at; DY = 1150
+    wall = (206, 214, 196); p.rr(0, 0, W, H, 0, grad(0, DY, dark(wall, .12), wall), None); p.rr(0, 560, W, 590, 0, (120, 150, 130), None, a=.8)
+    # the hall behind the glass
+    p.rr(60, 640, 1020, DY, 0, grad(640, DY, (226, 226, 206), (196, 196, 180)), None); kiez.vista(p, 96, 760, 330, 990, 1.0); p.rr(88, 752, 338, 998, 4, None, (240, 240, 236), 14); p.line([(213, 756), (213, 994)], (240, 240, 236), 10); p.ell(800, 800, 46, None, WHITE, INK, 6); [p.line([(800, 800), (800 + r_ * math.sin(a), 800 - r_ * math.cos(a))], INK, 6) for r_, a in ((32, t * 1.9), (20, t * .3 + 2))]
+    for k, nm in enumerate(("opa", "student", "kurier", "gaertnerin")): fig(p, 150 + 240 * k, 1330, .92, cast(nm), dict(lean=4, head=6 + 6 * math.sin(t + k), an=(4, 30), af=(-4, 20), ln=(3, 0), lf=(-4, -3)), "q" if k % 2 else "front", t + k, (206, 210, 214), .2, (), None, face=("snore", "bored", "tired", "flat")[k], blur=2.2)
+    # the newcomer
+    bad = [k for k in range(n) if lt > A[k] and not D[k][1]]; push = max([_k(lt, a - .62, .2) * (1 - _k(lt, a - .3, .2)) for a in A] + [0]); nf = ("love" if ok else "cry") if gone > .1 else ("worried" if bad else "open" if push > .3 else "smile"); ri = [((255, 250, 226), 8, -7, .8)]; sd = ((70, 60, 100), -9, 6, .26)
+    up = gone > .1 and ok; fig(p, 430, 1500 - 20 * push - 26 * abs(math.sin(t * 9)) * up, 1.62, cast("neu"), "hands_up" if up else dict(lean=3, head=4 * math.sin(t * 2), an=(20 + 30 * push, 70 + 20 * push), af=(14 + 30 * push, 64 + 20 * push), ln=(3, 0), lf=(-4, 0)), "front", t, (255, 250, 240), .04, ri, sd, face=nf, look=.7)
+    [p.path(poly([(x, 640), (x + 70, 640), (x - 110, DY), (x - 180, DY)]), WHITE, None, a=.16) for x in (420, 540, 980)]
+    for x0, x1 in ((40, 74), (1006, 1040)): p.rr(x0, 620, x1, DY, 4, (150, 160, 158), INK, 6)
+    p.rr(40, 612, 1040, 650, 5, (150, 160, 158), INK, 6); p.rr(390, 704, 690, 772, 8, (36, 34, 44), INK, 6); p.text(540, 738, v.get("num", "B 734"), 54, (255, 92, 70)); p.glow(540, 738, 150, (255, 80, 60), .22)
+    # desk
+    p.rr(-10, DY, W + 10, H, 0, grad(DY, H, (206, 158, 110), (120, 84, 64)), INK, 8); p.rr(-10, DY - 4, W + 10, DY + 20, 0, (232, 190, 140), INK, 6); p.rr(300, DY - 30, 620, DY + 8, 8, (30, 28, 38), INK, 6); r = random.Random(5); [p.curve([(W * r.random() - 100, y), (W * r.random(), y + 9), (W * r.random() + 200, y - 3)], None, (150, 108, 76), 4, .5) for y in range(DY + 50, H, 52)]
+    X = [150, 400, 650] if n == 3 else [230, 530] if n == 2 else [400]
+    for k in range(n):
+        a = A[k] - .55; u = ease_out(prog(lt, a, .34))
+        if lt < a: continue
+        x, y, s = 460 + (X[k] - 460) * u, DY + 160 * u, .25 + .75 * u; rot = (k - 1) * 4 - 14 * (1 - u); jd = ease_back(prog(lt, A[k], .2)); ok_ = D[k][1]; shk = 9 * math.sin(60 * (lt - A[k])) * math.exp(-9 * (lt - A[k])) if lt > A[k] and not ok_ else 0
+        with p.at(x + shk, y, s, rot=rot):
+            p.rr(-112, -124, 122, 138, 4, (40, 20, 30), None, a=.25, blur=7); p.rr(-116, -132, 116, 130, 4, (252, 250, 240), INK, 6); ln = str(D[k][0]).split("\n"); [p.text(0, -92 + 40 * j, q, 40, INK, max_w=206) for j, q in enumerate(ln)]; y0 = -58 + 40 * (len(ln) - 1); [p.line([(-90, yy), (90 - 40 * (j % 2), yy)], (170, 176, 196), 6) for j, yy in enumerate(range(y0, 110, 24))]
+            if jd > 0: p.ell(66, 82, 44 * jd, None, (44, 170, 92) if ok_ else (222, 40, 56), INK, 6); p.line([(44, 82), (60, 100), (90, 62)], WHITE, 12) if ok_ else [p.line([(48, 82 - 18 * g), (84, 82 + 18 * g)], WHITE, 12) for g in (-1, 1)]
+    # the clerk, close to us, and the stamp
+    lift = _k(lt, at - .5, .3) * (1 - prog(lt, at - .09, .09)); cf = ("grin" if ok else "smug") if gone > .1 else ("disgust" if bad and lt < A[bad[-1]] + .6 else "bored"); fig(p, 960, 1950, 2.4, cast("amt"), dict(lean=8, head=6 * math.sin(t * 1.3) - 8 * lift, an=(30 + 70 * lift, 70 + 70 * lift), af=(20, 60), ln=(3, 0), lf=(-4, 0)), "q", t, (250, 238, 220), .05, [((255, 250, 226), -8, -7, .8)], sd, flip=True, face=cf, hold=coses("amt") if gone < 0 else None, talk=.6 if v.get("diu") and gone > .4 else 0)
+    if gone > 0:
+        z = 1 + 1.6 * math.exp(-16 * gone); col = (30, 150, 84) if ok else (214, 32, 50); tx = v.get("segell", "ANGEMELDET" if ok else "FEHLT!"); w = min(640, 46 * len(tx) + 110)
+        with p.at(400, 1296, z, rot=-9 + 3 * math.exp(-8 * gone) * math.sin(50 * gone)): p.rr(-w / 2, -82, w / 2, 82, 16, (255, 252, 244), col, 15, a=.95); p.rr(-w / 2 + 20, -62, w / 2 - 20, 62, 8, None, col, 5); p.text(0, 2, tx, 104, col, max_w=w - 70)
+    v.get("diu") and gone > .35 and bafarada(p, 700, 790, v["diu"], (900, 1090), ease_back(prog(lt, at + .35, .25)), size=52)
+SETS.update(finestreta=finestreta)
+EVENTS.update(finestreta=lambda v, d, f: [(float(a), "pop") for a in (v.get("ats") or [d * (.2 + .17 * k) for k in range(3)])] + [(v.get("at", d * .72), "thud")])
+
+# ------------------------------------------------------------------ the replacement bus
+def _esclafat(p, x, y, s, name, t, face, yaw=0, flip=False):
+    """A face squashed against the window: wider head, flat cheek and nose, breath on the glass."""
+    from .viatoons import cap
+    k = cast(name)["skin"]; p.ell(x, y + 18 * s, 92 * s, 74 * s, WHITE, None, a=.22, blur=9)
+    with p.at(x, y, 1.0): p.c.scale(1.16, .90); cap(p, 0, 0, s, name, t, face, yaw=yaw)
+    sd = -1 if flip else 1; c = spline([(x + sd * 12 * s, y + 4 * s), (x + sd * 50 * s, y - 4 * s), (x + sd * 62 * s, y + 24 * s), (x + sd * 40 * s, y + 46 * s), (x + sd * 14 * s, y + 34 * s)], True); p.path(c, mix(light(k, .3), (255, 170, 160), .25), dark(k, .45), 4); p.line([(x + sd * 24 * s, y + 12 * s), (x + sd * 42 * s, y + 8 * s)], WHITE, 5, .7)
+    for j in range(5): a = .5 * j - 1.0; p.ell(x - sd * (62 + 9 * math.cos(a * 2)) * s, y + (52 + 15 * j) * s, 9 * s, 7 * s, k, dark(k, .5), 3) if j < 4 else None
+def sev(p, lt, dur, v, t, first):
+    """Ersatzverkehr: the yellow replacement bus is so full that faces stick to the windows; at `at` Bärli squeezes in, the bus swells and somebody pops out of the roof hatch. linia: closed line ("U6") · rotul: front display · diu: bubble of the one on the roof · nit · lloc."""
+    at = v.get("at", dur * .5); gone = lt - at; day = 0.0 if v.get("nit") else 1.0; q0 = NIT if not day else DAY; _fons(p, day, 1236, (), t, 1); sw = (1 - math.exp(-9 * gone) * math.cos(20 * gone)) if gone > 0 else 0; swb = .35 + .65 * sw; am = q0["amb"]; yb = (246, 190, 30); body = mix(mix(yb, (90, 70, 150), .5), yb, day); jig = 3 * math.sin(t * 15); drive = 0 if gone < 1.2 else 260 * (gone - 1.2) ** 2
+    p.ell(470 - drive, 1400, 620, 26, (20, 10, 30), None, a=.4, blur=9)
+    # Bärli runs up, then only his legs stick out of the door
+    p.c.save(); p.c.translate(-drive + jig * (1 if gone > 0 else .4), 1410 * .13); p.c.scale(.87, .87); b = 46 * swb; T_, B_ = 690 - b * .5, 1350
+    hy = T_ + 10 - 168 * ease_back(prog(lt, at + .12, .3))
+    if gone > .1:
+        with p.at(300, hy, 1.0, rot=5 * math.sin(t * 5)): p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(-200, -400, 200, T_ + 14 - hy)); fig(p, 0, 330, 1.08, cast("oma"), "hands_up", "front", t, am, .05, [((255, 246, 214), 8, -6, .7)], None, face="scream"); p.c.restore()
+        p.path(soft([(214, T_ + 6), (230, T_ - 120 + 30 * math.sin(t * 9)), (250, T_ - 120 + 30 * math.sin(t * 9)), (236, T_ + 8)], 4), (230, 230, 226), INK, 5) ; p.rr(196, T_ - 12, 404, T_ + 14, 6, (60, 58, 70), INK, 6)
+    D = spline([(-120, T_ + 24), (100, T_ - b * .2), (480, T_ - b * .5), (860, T_), (986, T_ + 46), (1004 + b * .3, 1020), (992, B_ - 12), (940, B_), (480, B_ + b * .3), (-120, B_)], True); p.path(D, grad(T_, B_, light(body, .16), dark(body, .14)), INK, 10)
+    with inside(p, D):
+        p.rr(-140, B_ - 74, 1100, B_ + 40, 0, (70, 70, 84), INK, 5); p.curve([(-120, T_ + 40), (480, T_ + 14 - b * .5), (900, T_ + 30)], None, light(body, .6), 12, .8)
+    N = v.get("qui", ["boss", "raver", "hipster", "student", "kurier", "backer", "tourist", "amt", "punk", "neu"]); FA = ["worried", "bored", "disgust", "scream", "tired", "o", "cry", "flat", "shock", "angry"]
+    for w in range(3):          # windows
+        x0 = -60 + 262 * w; G = spline([(x0, 800 - b * .3), (x0 + 120, 792 - b * .5), (x0 + 236, 800 - b * .3), (x0 + 242 + b * .1, 940), (x0 + 236, 1086 + b * .2), (x0 + 118, 1094 + b * .3), (x0, 1086 + b * .2), (x0 - b * .1, 940)], True); p.path(G, (62, 60, 78), INK, 9)
+        with inside(p, G):
+            p.rr(x0 - 40, 760, x0 + 300, 1140, 0, grad(780, 1100, (255, 238, 190), (226, 190, 130)), None); [p.ell(x0 + 30 + 62 * j, 846 + 8 * math.sin(t * 3 + j), 36, 42, dark(cast(N[(w * 3 + j + 4) % len(N)])["hair"], .1), INK, 5) for j in range(4)]
+            for j in range(2): _esclafat(p, x0 + 66 + 112 * j, 924 + 84 * (j ^ (w % 2)) + 4 * math.sin(t * 4 + j + w), 1.0 + .07 * swb, N[(w * 2 + j) % len(N)], t + w + j, FA[(w * 2 + j) % len(FA)] if gone < 0 or j else "shock", yaw=14 - 28 * j, flip=bool((w + j) % 2))
+            [p.poly([(x0 + d, 780), (x0 + d + 34, 780), (x0 + d - 90, 1110), (x0 + d - 124, 1110)], WHITE, None, a=.24) for d in (130, 260)]
+        p.path(G, None, INK, 9)
+    # door with Bärli stuck in it
+    p.rr(742, 790, 920, B_ - 20, 12, (44, 42, 56), INK, 9); p.rr(756, 804, 906, B_ - 30, 8, grad(800, B_, (255, 236, 186), (200, 160, 110)), None); p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(756, 804, 906, B_ - 24)); [fig(p, 790 + 76 * k, 1420, 1.2, cast(N[(6 + k) % len(N)]), "stand", "front", t + k, am, .05, (), None, face=("angry", "worried")[k], flip=bool(k)) for k in range(2)]; p.c.restore()
+    if gone > 0:
+        fl = 20 * math.sin(t * 16); bear(p, 832, 1372 - 6 * abs(math.sin(t * 16)), 178, v.get("cara", "ouch"), (120 + fl, 120 - fl), (0, -.2), TALK[0], 0, v.get("roba", "office"), None, None, t, rot=6 * math.sin(t * 9), amb=am, ka=.05, sh=0); [p.path(soft([(x - 15, 800), (x + 15, 800), (x + 15, B_ - 22), (x - 15, B_ - 22)], 5), body, INK, 7) for x in (770 - 26 * (1 - sw), 896 + 26 * (1 - sw))]
+    [(p.ell(x, B_ + 10, 70, None, (34, 32, 42), INK, 8), p.ell(x, B_ + 10, 34, None, (170, 172, 184), INK, 6), [p.ell(x + 20 * math.cos(a + drive / 60), B_ + 10 + 20 * math.sin(a + drive / 60), 5, None, INK, None) for a in (0, 1.57, 3.14, 4.71)]) for x in (90, 640)]
+    p.rr(20, T_ + 50, 700, T_ + 112, 9, (22, 22, 28), INK, 6); p.text(360, T_ + 82, v.get("rotul", "ERSATZVERKEHR"), 56, (255, 206, 60), max_w=650); p.ell(954, 1230, 22, 30, (255, 250, 220), INK, 5); p.glow(970, 1230, 150, (255, 246, 200), .5); p.c.restore()
+    # the stop with the closed line
+    ln = v.get("linia", "U6"); z = ease_back(prog(lt, .25, .3))
+    with p.at(936, 790, max(.01, z) * .9, rot=4 * math.sin(t * 2)): p.rr(-112, -76, 112, 76, 14, (70, 110, 190), INK, 8); p.text(0, 3, ln, 110, WHITE, max_w=190); p.line([(-130, 74), (130, -74)], INK, 30); p.line([(-130, 74), (130, -74)], (226, 40, 54), 18)
+    if gone < 0: u = prog(lt, .1, max(.3, at - .1)); X = 1290 - 440 * u; bear(p, X, 1452 - 34 * abs(math.sin(t * 11)), 200, "worried", (140, 60 + 40 * math.sin(t * 11)), (-.9, 0), TALK[0], 0, v.get("roba", "office"), None, None, t, rot=-10, amb=am, ka=.05, sh=.5)
+
+    v.get("diu", 1) and gone > .5 and drive < 300 and bafarada(p, 600, 750, v.get("diu", "ONE MORE\nFITS, THEY SAID!"), (330, 715), ease_back(prog(lt, at + .5, .25)), size=42)
+
+# ------------------------------------------------------------------ the shared fridge, seen from inside
+FRIDGE = ("llet", "formatge", "birra", "mostassa", "pizza", "ous", "iogurt", "pa")
+def _menjar(p, k, t):
+    """Food on a shelf; origin = middle of its foot."""
+    if k == "llet": p.path(poly([(-44, 0), (44, 0), (44, -150), (26, -186), (-26, -186), (-44, -150)]), (246, 248, 252), INK, 6); p.rr(-44, -110, 44, -46, 0, (70, 140, 220), None); p.rr(-30, -206, 30, -184, 4, (246, 248, 252), INK, 5); p.text(0, -78, "MILCH", 30, WHITE)
+    elif k == "formatge": p.path(poly([(-80, 0), (80, 0), (80, -60), (-80, -96)]), (255, 206, 80), INK, 6); [p.ell(x, y, r, r * .8, (226, 160, 50), None) for x, y, r in ((-40, -40, 15), (10, -28, 11), (48, -42, 13), (-4, -58, 9))]
+    elif k == "birra": [(p.rr(x - 21, -120, x + 21, 0, 8, (120, 74, 40), INK, 5), p.rr(x - 9, -176, x + 9, -114, 4, (120, 74, 40), INK, 5), p.rr(x - 11, -186, x + 11, -170, 3, (230, 190, 80), INK, 4), p.rr(x - 21, -84, x + 21, -34, 0, (240, 232, 210), INK, 3)) for x in (-30, 30)]
+    elif k == "mostassa": p.rr(-36, -110, 36, 0, 10, (240, 190, 50), INK, 6); p.rr(-38, -132, 38, -106, 5, (214, 60, 60), INK, 5); p.rr(-36, -82, 36, -30, 0, WHITE, None); p.text(0, -56, "SENF", 30, (200, 60, 50))
+    elif k == "pizza": p.rr(-110, -40, 110, 0, 5, (226, 186, 130), INK, 6); p.rr(-110, -62, 110, -38, 5, (240, 204, 150), INK, 6); p.path(spline([(60, -40), (84, -12), (70, 14), (96, 30)], False), None, (250, 214, 110), 10)
+    elif k == "ous": p.rr(-90, -40, 90, 0, 8, (176, 176, 190), INK, 6); [p.ell(-62 + 42 * i, -46, 20, 26, (250, 232, 208) if i % 2 else (232, 190, 150), INK, 5) for i in range(4)]; p.rr(-90, -34, 90, 0, 8, (176, 176, 190), INK, 5)
+    elif k == "iogurt": p.path(poly([(-42, -84), (42, -84), (32, 0), (-32, 0)]), WHITE, INK, 6); p.rr(-48, -96, 48, -80, 4, (240, 110, 150), INK, 5); p.ell(0, -42, 20, 18, (230, 60, 90), None)
+    else: p.path(spline([(-100, 0), (-104, -50), (-60, -84), (40, -84), (100, -56), (100, 0)], True), (206, 138, 76), INK, 6); [p.line([(-50 + 44 * i, -70), (-34 + 44 * i, -44)], (140, 86, 46), 7) for i in range(4)]
+def nevera(p, lt, dur, v, t, first):
+    """The fridge of a shared flat seen from inside: the door opens, the light goes on and the flatmates look in; every product has a name note or a price. coses: up to 4 [[food, "LABEL", ok]] (food: llet formatge birra mostassa pizza ous iogurt pa; ok true green, false red, None = yellow sticky note) · ats · obre: second the door opens · at: Bärli's paw takes the last product · diu: what a flatmate shouts."""
+    C = v.get("coses", [["llet", "LENA!", None], ["formatge", "NOT YOURS", None], ["pizza", "2024?", None], ["birra", "FREE", True]])[:4]; n = len(C); ob = v.get("obre", .25); u = .45 + .55 * ease_out(prog(lt, ob, .35)); A = v.get("ats") or [ob + .35 + (dur * .5 - ob) * k / n for k in range(n)]; at = v.get("at", dur * .74); gone = lt - at
+    wall = (150, 190, 176); p.rr(0, 0, W, H, 0, grad(0, H, dark(wall, .1), light(wall, .2)), None); kiez.vista(p, 640, 430, 1000, 800, v.get("dia", 0)); p.rr(636, 426, 1004, 804, 4, None, (244, 240, 230), 18); p.line([(820, 430), (820, 800)], (244, 240, 230), 12); p.rr(60, 470, 420, 490, 3, (150, 100, 70), INK, 5); [p.ell(110 + 80 * k, 440, 32, 30, [(240, 120, 90), (250, 210, 90), (110, 180, 200), (240, 240, 232)][k], INK, 5) for k in range(4)]
+    with p.at(300, 690, 1, rot=-3): p.rr(-120, -130, 120, 130, 4, (250, 246, 232), INK, 5); p.text(0, -94, "PUTZPLAN", 40, (214, 60, 60)); [(p.line([(-96, -46 + 42 * j), (-10, -46 + 42 * j)], (150, 150, 166), 6), p.text(56, -46 + 42 * j, "?", 40, INK)) for j in range(4)]
+    ri = [((230, 244, 255), 0, -9, .9)]; am = (232, 240, 255); sh_ = lt > at + .2
+    fig(p, 215, 1560, 1.7, cast("wg"), dict(lean=3, head=5 * math.sin(t * 2), an=(20, 120) if sh_ else (8, 20), af=(-10, 20), ln=(3, 0), lf=(-4, 0)), "q", t, am, .06, ri, None, face="scream" if sh_ else ("suspicious" if u > .8 else "flat"), talk=.7 if sh_ else 0); fig(p, 900, 1520, 1.55, cast("hipster"), dict(lean=2, head=4 * math.sin(t * 1.5 + 1), an=(10, 30), af=(-10, 20), ln=(3, 0), lf=(-4, 0)), "q", t + 1, am, .06, ri, None, flip=True, face="shock" if sh_ else "smug")
+    bear(p, 560, 1500, 400, v.get("cara", ("munch" if lt > at + .6 else "smug") if sh_ else "drooling"), (30, 30), (0, .5), TALK[0], 0, v.get("roba", "pyjamas"), None, None, t, rot=2 * math.sin(t * 2), amb=am, ka=.04, rims=[((230, 244, 255), 0, -9, .9)], sh=0)
+    # the fridge around us
+    FR = (232, 242, 250); k_ = .35 + .65 * u; cf = lambda c: mix(dark(c, .62), c, k_); L_, R_, T_, B_ = 74, 1006, 250, 1700
+    sh_d = skia.Path(); sh_d.addRect(skia.Rect.MakeLTRB(0, 0, W, H)); hole = soft([(L_, T_), (R_, T_), (R_, B_), (L_, B_)], 40); p.path(op_diff(sh_d, hole), cf(FR), None); p.path(hole, None, INK, 9); [p.line([(x, 0), (x2, T_)], cf((180, 200, 216)), 5) for x, x2 in ((0, L_), (W, R_))]; p.glow(540, 120, 640, (236, 248, 255), .7 * u); p.rr(440, 60, 640, 104, 14, mix((120, 130, 140), (255, 255, 240), u), INK, 6)
+    X = [190, 420, 655, 885][:n] if n == 4 else [230, 540, 850][:n]; YS = [1216, 1216, 1216, 1216]
+    for y in (1216,): p.rr(20, y, 1060, y + 26, 5, cf((190, 226, 240)), INK, 7); p.rr(20, y + 4, 1060, y + 10, 0, WHITE, None, a=.8 * k_); p.rr(10, y + 26, 1070, y + 70, 0, (40, 60, 90), None, a=.18, blur=8)
+    for k in range(n):
+        take = k == n - 1; d = ease_out(prog(lt, at + .15, .5)) if take else 0
+        with p.at(X[k] + (610 - X[k]) * d, YS[k] + 20 * d - 120 * math.sin(3.14 * d), 1.0 - .2 * d, rot=4 * math.sin(t * 9 + k) * (_bump(lt, float(A[k]), .25))): _menjar(p, C[k][0], t)
+        e = ease_back(prog(lt, float(A[k]), .22))
+        if e > 0 and not (take and d > .9):
+            c = (255, 232, 110) if C[k][2] is None else ((60, 186, 106) if C[k][2] else (226, 46, 60)); tx = str(C[k][1]); w = max(150, 27 * len(tx) + 40); w = min(w, 216)
+            with p.at(X[k] + 4, YS[k] + 74, e, rot=(-5, 4, -3, 5)[k]): p.rr(-w / 2 + 6, -42, w / 2 + 6, 56, 3, (30, 40, 60), None, a=.3, blur=5); p.rr(-w / 2, -50, w / 2, 48, 4, c, INK, 6); p.text(0, 0, tx, 58, INK if C[k][2] is None else WHITE, max_w=w - 24)
+    if gone > -.35:          # the paw that takes it
+        d = ease_out(prog(lt, at - .35, .35)); b2 = ease_out(prog(lt, at + .15, .5)); px, py = X[-1] + (640 - X[-1]) * b2, 1160 + 30 * b2 - 120 * math.sin(3.14 * b2); sx, sy = 690, 1420; q = (sx + (px - sx) * d, sy + (py - sy) * d); p.limb([(640, 1500), ((640 + q[0]) / 2 + 60, 1500 + (q[1] - 1500) * .4), q], (120, 78, 50), 70, INK); p.ell(*q, 52, 48, (120, 78, 50), INK, 7); [p.ell(q[0] + a, q[1] + b, r, None, (226, 160, 140), None) for a, b, r in ((0, 8, 17), (-24, -16, 9), (0, -25, 9), (24, -16, 9))]
+    1 - u > .01 and p.rr(0, 0, W, H, 0, (8, 12, 30), None, a=.86 * (1 - u))
+    if u < 1: xx = W * u * 1.02; p.rr(xx, 0, W + 40, H, 0, (14, 18, 36), None); p.rr(xx - 8, 0, xx + 12, H, 0, (255, 250, 226), None, a=.9 if u > .01 else .3)
+    sh_ and bafarada(p, 330, 860, v.get("diu", "THAT'S\nMINE!"), (270, 1000), ease_back(prog(lt, at + .3, .22)), size=58)
+def op_diff(a, b): return skia.Op(a, b, skia.PathOp.kDifference_PathOp) or a
+SETS.update(sev=sev, nevera=nevera)
+EVENTS.update(sev=lambda v, d, f: [(v.get("at", d * .5), "thud"), (v.get("at", d * .5) + .15, "boing")], nevera=lambda v, d, f: [(v.get("obre", .25), "whoosh"), (v.get("at", d * .74), "pop")])
+
+# ------------------------------------------------------------------ the three cups, a quiz that moves
+def gots3(p, lt, dur, v, t, first):
+    """Quiz as the street game with three cups, on a cardboard box in front of the painted Wall: Bärli shuffles fast, then every cup shows an option, at `at` the right one goes up. opcions: 3 texts (["€5", "€12", "€25"]) · bona: 0..2 · prem: text under the right cup (default the option) · fi: second when the shuffling ends · at · nit. Put the spoken question over it; the next scene states the answer."""
+    O = [str(x) for x in v.get("opcions", ["€5", "€12", "€25"])][:3]; g = int(v.get("bona", 1)); at = v.get("at", dur * .78); fi = v.get("fi", min(at - .6, dur * .46)); gone = lt - at; day = 0.0 if v.get("nit") else 1.0; q0 = NIT if not day else DAY; am = q0["amb"]; YT = 1236
+    p.rr(0, 0, W, H, 0, grad(0, 1100, (126, 190, 232), (250, 232, 206)), None) if day else sky(p, 0); kiez.tv_far(p, 900, 720, .62, not day); p.image(kiez.voravia(day), 0, 1180); [kiez.mur(p, -60 + 590 * k, 1196, 1.28, t, w=460, k=int(v.get("k", 1)) + k) for k in range(2)]; ri = [((255, 246, 214), 8, -7, .8)]; sd = ((60, 40, 100), -9, 6, .28); ex = lt > at - .5
+    for x, nm, sg, f0 in ((130, "tourist", 1, "open"), (958, "oma", -1, "suspicious")): fig(p, x, 1500, 1.5 if nm == "tourist" else 1.62, cast(nm), dict(lean=9, head=6 * math.sin(t * 3) * (not ex) + 6, an=(14, 60), af=(-8, 30), ln=(3, 0), lf=(-4, 0)), "q", t, am, q0["ka"], ri, sd, flip=sg < 0, face=("shock" if nm == "tourist" else "smug") if gone > .05 else ("worried" if ex else f0))
+    # shuffle: a chain of swaps
+    n = max(3, int(fi / .26)); T0 = .15; S_ = [(0, 1), (1, 2), (0, 2)]; r = random.Random(int(v.get("k", 1)) * 7 + 3); SW = []
+    for i in range(n): c = r.choice([z for z in S_ if not SW or z != SW[-1]]); SW.append(c)
+    X0 = [270, 540, 810]; slot = [0, 1, 2]; k_ = (lt - T0) / ((fi - T0) / n); done = int(clamp(k_, 0, n)); pos = [0, 1, 2]
+    for a, b in SW[:done]: ia, ib = pos.index(a), pos.index(b); pos[ia], pos[ib] = b, a
+    P = [[X0[pos[i]], YT, 1.0] for i in range(3)]; act = None
+    if 0 <= k_ < n:
+        a, b = SW[done]; u = smooth(k_ - done); ia, ib = pos.index(a), pos.index(b); xa, xb = X0[a], X0[b]; P[ia] = [xa + (xb - xa) * u, YT + 46 * math.sin(math.pi * u), 1.07]; P[ib] = [xb + (xa - xb) * u, YT - 40 * math.sin(math.pi * u), .93]; act = (ia, ib)
+    # Bärli behind the box
+    hands = [P[i][:2] for i in act] if act else ([[X0[g], YT - 200 * ease_back(prog(lt, at, .25))], [X0[(g + 1) % 3], YT + 10]] if gone > -.25 else [[400, YT + 30], [680, YT + 30]]); hands.sort(); bear(p, 540, 1352, 316, v.get("cara", "smug" if gone < .1 else "yay") if not act else "scheming", (18, 18), (clamp((hands[1][0] - 540) / 300, -1, 1), .7), TALK[0], 0, v.get("roba", "detective"), None, None, t, rot=3 * math.sin(t * 9) * bool(act), amb=am, ka=.05, rims=ri, sh=0)
+    # the box
+    p.path(poly([(120, YT + 20), (960, YT + 20), (1010, YT + 92), (70, YT + 92)]), (222, 176, 120), INK, 8); p.rr(84, YT + 92, 996, 1700, 0, grad(YT + 90, 1700, (206, 156, 100), (140, 96, 70)), INK, 8); p.rr(470, YT + 92, 610, 1700, 0, (232, 200, 150), None, a=.55); p.text(262, 1620, "ZU VERSCHENKEN", 40, (120, 78, 52), a=.8, max_w=320); [p.line([(x, YT + 30), (540 + (x - 540) * 1.1, YT + 84)], (190, 140, 90), 5, .6) for x in (330, 750)]
+    for x, y in hands: p.path(spline([(540 + (70 if x > 540 else -70), 1180), ((x + 540) / 2 + (60 if x > 540 else -60), max(1120, y - 90)), (x, y - 128)], False), None, INK, 54); p.path(spline([(540 + (70 if x > 540 else -70), 1180), ((x + 540) / 2 + (60 if x > 540 else -60), max(1120, y - 90)), (x, y - 128)], False), None, (176, 146, 104), 42)
+    C = [(236, 70, 90), (60, 150, 220), (250, 180, 50)]; lab = lt > fi + .05
+    for i in sorted(range(3), key=lambda i: P[i][1]):
+        x, y, s = P[i]; sl = min(range(3), key=lambda z: abs(X0[z] - x)); right = lab and sl == g; up = ease_back(prog(lt, at, .25)) if right and gone > 0 else 0; fade = .0 if not (gone > 0 and lab and not right) else .45 * prog(gone, 0, .3); p.ell(x, y + 52, 92 * s, 15, (60, 30, 20), None, a=.4, blur=6)
+        if up > 0: p.glow(x, y - 10, 230, (255, 226, 110), .8 * min(1, up)); tx = str(v.get("prem", O[g])); [p.line([(x + 96 * math.cos(a), y + 10 + 60 * math.sin(a)), (x + 138 * math.cos(a), y + 10 + 92 * math.sin(a))], YEL, 8, .9) for a in (t * 2 + .785 * j for j in range(8))]; p.text(x, y + 14, tx, 88, (34, 150, 84), out=WHITE, ow=14, max_w=230)
+        with p.at(x, y - 226 * up + 50, s, rot=-16 * up + (0 if not act or i not in act else 5 * math.sin(t * 30))):
+            c = C[i]; c = mix(c, (150, 140, 150), fade); B = poly([(-88, 0), (88, 0), (58, -176), (-58, -176)]); p.path(B, grad_x(-88, 88, light(c, .3), c, dark(c, .3)), INK, 8); p.rr(-96, -18, 96, 6, 7, light(c, .2), INK, 6); p.ell(0, -176, 58, 11, dark(c, .2), INK, 6)
+            if lab: e = ease_back(prog(lt, fi + .08 + .12 * sl, .22)); e > 0 and (p.rr(-70 * e, -124 * e - 6, 70 * e, -34, 10, WHITE, INK, 5), p.text(0, -80, O[sl], 62 * e, INK, max_w=120))
+    for x, y in hands: (p.ell(x, y - 130, 50, 40, (120, 78, 50), INK, 7), [p.line([(x + a, y - 112), (x + a, y - 98)], INK, 5) for a in (-16, 0, 16)])
+    if act: [p.curve([(P[i][0] - 130, P[i][1] - 20 - 30 * j), (P[i][0] - 100, P[i][1] - 26 - 30 * j), (P[i][0] - 84, P[i][1] - 20 - 30 * j)], None, WHITE, 6, .7) for i in act for j in (0, 2, 4)]
+def grad_x(x0, x1, *c): return skia.GradientShader.MakeLinear([skia.Point(x0, 0), skia.Point(x1, 0)], [skia.Color(*map(int, z)) for z in c])
+SETS.update(gots3=gots3)
+EVENTS.update(gots3=lambda v, d, f: [(.15 + .26 * k, "tick") for k in range(int(v.get("fi", d * .46) / .26))] + [(v.get("at", d * .78), "pop"), (v.get("at", d * .78) + .05, "cash")])
+
+# ------------------------------------------------------------------ red light at 3 am
+def semafor(p, lt, dur, v, t, first):
+    """Empty street at 3 am, no car for miles, and everybody still waits at the red light; Bärli lifts one foot and the whole pavement turns to look at him. At `at` it turns green (or `cau`: he crosses on red and gets the price tag `multa`, checked). h: clock · diu: what grandma says · pensa: Bärli's thought · qui: who waits. The lamp is a plain standing and walking man, not the East German one."""
+    at = v.get("at", dur * .7); cau = v.get("cau", bool(v.get("multa"))); gone = lt - at; q0 = NIT; am = q0["amb"]; sky(p, 0); temp = lt > dur * .22 and gone < 0; gr = gone > 0 and not cau; lc = (70, 230, 130) if gr else (255, 60, 60); barris.lloc(p, barris.tria(4), 0.0, 1120, t, 3)
+    # far pavement, road with the crossing in perspective, our pavement
+    p.rr(-10, 1112, W + 10, 1140, 0, (120, 112, 140), INK, 5); p.rr(-10, 1138, W + 10, 1310, 0, grad(1138, 1310, (48, 42, 74), (66, 58, 92)), INK, 5); [p.path(poly([(a, 1306), (a + 62, 1306), (a + 52 + (540 - a) * .05, 1144), (a + 8 + (540 - a) * .05, 1144)]), (214, 208, 226), None, a=.8) for a in range(-40, 1100, 118)]; p.image(kiez.voravia(0.0), 0, 1306)
+    tw = (lt * .34) % 1; p.ell(-120 + 1320 * tw, 1226 - 24 * abs(math.sin(t * 5)), 30, 26, (150, 110, 70), INK, 4) ; [p.curve([(-120 + 1320 * tw + 24 * math.cos(a + t * 6), 1226 - 24 * abs(math.sin(t * 5)) + 20 * math.sin(a + t * 6)), (-120 + 1320 * tw, 1226 - 24 * abs(math.sin(t * 5))), (-120 + 1320 * tw - 20, 1210 - 24 * abs(math.sin(t * 5)))], None, (90, 60, 40), 3) for a in (0, 2, 4)]          # tumbleweed
+    p.rr(120, 742, 330, 822, 9, (22, 20, 32), INK, 6); p.text(225, 784, v.get("h", "03:12"), 64, (255, 190, 70)); p.glow(225, 784, 130, (255, 180, 60), .3); p.rr(216, 822, 234, 1120, 0, (84, 80, 104), INK, 5)
+    # the lamp
+    X = 856; p.rr(X - 13, 800, X + 13, 1400, 0, (92, 88, 112), INK, 6); p.rr(X - 84, 712, X + 84, 1024, 22, (38, 36, 52), INK, 8)
+    for k, (yy, on, c) in enumerate(((790, not gr, (255, 64, 64)), (944, gr, (70, 230, 130)))):
+        p.ell(X, yy, 64, None, (22, 20, 30), INK, 5); q = c if on else mix(c, (30, 28, 40), .82); m_ = lambda *z, w=13: p.line(list(z), q, w); p.ell(X, yy - 36, 12, None, q, None); m_((X, yy - 20), (X, yy + 12), w=20)
+        if k == 0: m_((X - 30, yy - 10), (X + 30, yy - 10), w=10); m_((X - 7, yy + 10), (X - 7, yy + 48), w=11); m_((X + 7, yy + 10), (X + 7, yy + 48), w=11)
+        else: z = math.sin(t * 9) * on; m_((X, yy + 8), (X - 20 * z - 6, yy + 46), w=11); m_((X, yy + 8), (X + 20 * z + 8, yy + 46), w=11); m_((X, yy - 12), (X + 24, yy + 6), w=9); m_((X, yy - 12), (X - 22, yy + 8), w=9)
+        on and p.glow(X, yy, 360, c, .55)
+    Q = v.get("qui", ["oma", "raver", "boss", "punk"]); XS = [150, 330, 700, 1046]; ri = [(lc, 9, -7, .9)]; sd = ((26, 18, 60), -9, 6, .34)
+    for i, n in enumerate(Q[:4]):
+        x = XS[i]; go = gone > .25 and not cau; xx = x + (900 * max(0, gone - .25 - .08 * i) ** 1.4 if go else 0); look_ = temp or (cau and gone > 0); flip = (x > 520) if look_ else False; K = cast(n)
+        fig(p, xx, 1440 + 14 * (i % 2), 1.42, K, "walk" if go else dict(lean=2, head=2 * math.sin(t + i) - (6 if look_ else 0), an=(4, 14), af=(-4, 14), ln=(3, 0), lf=(-4, 0)), "side" if go else "q", t * 1.4 + i, am, .22, ri, sd, flip=flip, face=(("disgust", "shock", "angry", "suspicious")[i % 4] if look_ else ("flat", "tired", "flat", "bored")[i % 4]) if not go else "smile", hold=coses(n) if n != "oma" else None)
+    bx = 515 + (300 * smooth(prog(gone, 0, .8)) if gone > 0 and not cau else 0); by = 1446; 
+    if cau and gone > -.3: u = smooth(prog(lt, at - .3, .7)); by = 1446 - 190 * u; bx = 515 + 20 * u
+    sc = 214 * (1 - .18 * (1446 - by) / 190); bear(p, bx, by - (20 * abs(math.sin(t * 7)) if gone > 0 else 0), sc, v.get("cara", ("yay" if not cau else ("ouch" if v.get("multa") else "scheming")) if gone > .15 else ("nervous" if temp else "bored")), (20, 20) if gone < 0 else (140, 140), (.3, -.5) if not temp else (-.9, 0), TALK[0], 0, v.get("roba", "party"), None, None, t, rot=(7 * smooth(prog(lt, dur * .2, .3)) if temp else 0), amb=am, ka=.2, rims=[(lc, 9, -7, .9)], shade=((26, 18, 60), -8, 6, .3), sh=.5)
+    temp and v.get("diu", 1) and bafarada(p, 300, 960, v.get("diu", "DENK AN\nDIE KINDER!"), (190, 1120), ease_back(prog(lt, dur * .27, .25)), size=50)
+    if cau and v.get("multa") and gone > .5: e = ease_back(prog(lt, at + .5, .25)); board(p, 540, 880, v["multa"], 1.8, (226, 40, 54), WHITE, e, -5)
+SETS.update(semafor=semafor)
+EVENTS.update(semafor=lambda v, d, f: [(d * .22, "boing"), (v.get("at", d * .7), "pop")] + ([(v.get("at", d * .7) + .5, "thud")] if v.get("multa") else []))
+
+# ------------------------------------------------------------------ dinner on the pavement
+def _plat(p, k, t):
+    """One dish on a plate or in a bowl; origin = middle of the plate, 220 px wide."""
+    def plate(c=WHITE): p.ell(6, 12, 112, 34, (40, 16, 20), None, a=.35, blur=7); p.ell(0, 0, 110, 34, c, INK, 6); p.ell(0, -3, 82, 23, dark(c, .07), None)
+    def bowl(c, inn): p.ell(6, 18, 92, 26, (40, 16, 20), None, a=.35, blur=7); p.path(spline([(-98, -46), (-84, 2), (-40, 24), (40, 24), (84, 2), (98, -46)], True), c, INK, 6); p.ell(0, -46, 98, 27, light(c, .25), INK, 6); p.ell(0, -44, 82, 20, inn, None)
+    if k == "sopa": bowl((66, 110, 170), (226, 130, 60)); [p.curve([(-60 + 24 * i, -44), (-46 + 24 * i, -56), (-34 + 24 * i, -40)], None, (255, 226, 150), 7) for i in range(5)]; p.ell(34, -52, 24, 13, WHITE, INK, 3.5); p.ell(34, -52, 11, 7, (255, 180, 50), None); [p.ell(-46 + 20 * i, -48 + 5 * (i % 2), 7, 4, (80, 160, 80), None) for i in range(4)]
+    elif k == "dumplings": plate((236, 228, 210)); [(p.path(spline([(x - 32, y), (x - 24, y - 34), (x, y - 46), (x + 24, y - 34), (x + 32, y), (x, y + 10)], True), (250, 236, 206), INK, 5), [p.curve([(x + q * .3, y - 42), (x + q, y - 20)], None, (196, 166, 130), 3.5) for q in (-16, 0, 16)]) for x, y in ((-52, -8), (52, -8), (0, 4))]
+    elif k == "pa": plate((120, 84, 60)); p.path(spline([(-112, -12), (-60, -48), (0, -54), (60, -48), (112, -12), (60, 16), (0, 20), (-60, 16)], True), (222, 158, 84), INK, 6); p.ell(0, -18, 58, 22, (255, 226, 130), (190, 120, 50), 5); p.ell(4, -20, 20, 10, (255, 170, 40), None)
+    elif k == "arros": plate(); p.path(spline([(-74, 0), (-50, -44), (0, -62), (50, -44), (74, 0), (0, 12)], True), (250, 206, 96), INK, 5); r = R(3); [p.line([(x, y), (x + 7, y - 3)], light((250, 206, 96), .5), 4) for x, y in ((r.uniform(-50, 50), r.uniform(-40, -4)) for _ in range(20))]; [p.ell(-34 + 24 * i, -26 + 9 * (i % 2), 9, 6, ((214, 70, 60), (90, 160, 80))[i % 2], INK, 2.5) for i in range(4)]
+    elif k == "amanida": bowl((150, 100, 70), (70, 140, 70)); [p.path(spline([(x - 24, -44), (x, -74 - 8 * (i % 2)), (x + 24, -44)], True), ((110, 180, 80), (150, 206, 100))[i % 2], INK, 4) for i, x in enumerate((-54, -18, 20, 56))]; [p.ell(x, -52, 12, 10, (224, 64, 60), INK, 3) for x in (-36, 38)]
+    else: bowl((190, 90, 60), (214, 120, 40)); [p.ell(-44 + 30 * i, -48 + 6 * (i % 2), 15, 9, (244, 224, 180), INK, 3) for i in range(4)]; [p.ell(-30 + 30 * i, -42, 5, 3, (70, 150, 70), None) for i in range(3)]
+def _pardal(p, x, y, s, t, fly=0.0, bite=None):
+    """A Berlin sparrow. fly 0..1 = wings out; bite(p) draws what hangs from its beak."""
+    with p.at(x, y, s):
+        fl = math.sin(t * 46) * fly; p.path(poly([(-44, -34), (-92, -52), (-88, -26), (-40, -18)]), (112, 76, 54), INK, 5); p.path(spline([(-50, -30), (-20, -66), (26, -62), (44, -30), (20, -4), (-26, -4)], True), (206, 190, 172), INK, 5.5)
+        p.ell(34, -72, 30, 27, (128, 84, 58), INK, 5.5); p.path(spline([(18, -60), (36, -52), (52, -60), (44, -38), (26, -38)], True), (60, 46, 50), None); p.ell(30, -66, 11, 9, (232, 222, 208), None); p.ell(42, -78, 6, None, INK, None); p.ell(44, -80, 2, None, WHITE, None); p.path(poly([(60, -78), (82, -68), (60, -62)]), (90, 80, 84), INK, 4)
+        if fly > .05: [p.path(spline([(-10 + d, -52), (-50 + d, -110 - 50 * fl), (10 + d, -96 - 60 * fl), (24 + d, -52)], True), c, INK, 5) for d, c in ((10, (96, 66, 48)), (-6, (140, 96, 66)))]
+        else: p.path(spline([(-36, -36), (-8, -58), (20, -42), (-6, -16)], True), (140, 92, 62), INK, 5); [p.line([(q, -4), (q, 10)], (214, 140, 90), 5) for q in (-8, 10)]
+        if bite: p.c.translate(82, -56); bite(p)
+def taules(p, lt, dur, v, t, first):
+    """Dinner at a beer table on a Berlin pavement: the dishes land one by one with their price, and at `at` a sparrow steals the last bite from under everybody's fork. plats: up to 3 [[food, "€9"]] (food: sopa dumplings pa arros amanida curry; the last dish should be dumplings) · ats · at (None = no sparrow) · qui: the two friends · diu: what one of them shouts · dia: 0..1 · lloc: quarter."""
+    P = v.get("plats", [["sopa", "€9"], ["pa", "€7"], ["dumplings", "€8"]])[:3]; n = len(P); A = v.get("ats") or [.3 + (dur * .5) * k / n for k in range(n)]; at = v.get("at", dur * .7); day = float(v.get("dia", 0)); q0 = DAY if day > .5 else NIT; rob = at is not None and lt > at; u = (lt - at) if at is not None else -9
+    _fons(p, day, 1236, (("fanal", 70, 1.1),), t, v.get("k", 0)); wm = (255, 196, 110); ri = [(wm, 8, -8, .8)]; sh = ((60, 30, 90), -9, 7, .26)
+    for k in range(13):          # bulbs over the table
+        x = 90 * k; y = 690 + 46 * math.sin(math.pi * ((k % 6) / 6)); k and p.line([(x - 90, 690 + 46 * math.sin(math.pi * (((k - 1) % 6) / 6))), (x, y)], INK, 4); p.ell(x, y + 16, 12, 15, (255, 226, 140) if (k + int(t * 2)) % 5 else (255, 190, 90), INK, 3.5); day < .6 and p.glow(x, y + 16, 70, wm, .6)
+    X = {1: [540], 2: [330, 750], 3: [200, 540, 880]}[n]; lk = .6 * math.sin(t * 1.4); Q = v.get("qui", ["wg", "gruender"])
+    for k, (nm, x) in enumerate(zip(Q, (196, 884))):
+        K = cast(nm); s = 1.42 * min(1, 400 / alt(K)); land = max(_bump(lt, float(a), .3) for a in A); fk = lambda z, X_, Y_, b: ([z.line([(X_, Y_ + 24), (X_ + 6, Y_ - 46)], INK, 11), z.line([(X_, Y_ + 24), (X_ + 6, Y_ - 46)], (206, 210, 224), 6)], [z.line([(X_ + q, Y_ - 46), (X_ + q, Y_ - 74)], (206, 210, 224), 5) for q in (-5, 6, 17)], z.line([(X_ - 6, Y_ - 46), (X_ + 18, Y_ - 46)], (206, 210, 224), 6))
+        fig(p, x, 968 + alt(K, s) - 10 * land, s, K, dict(lean=8 if not rob else -6, head=4 * math.sin(t * 2 + k), an=(36, 108 + 8 * math.sin(t * 5 + k)) if not rob else (126, 168), af=(20, 84), ln=(3, 0), lf=(-4, 0)), "q", t + k, q0["amb"], q0["ka"], ri, sh, flip=k == 1, face="scream" if rob and k == 0 else ("shock" if rob else ("yum" if lt > A[0] else "grin")), talk=.7 if rob and k == 0 else 0, hold=fk, yaw=24)
+    bear(p, 540, 1490, 360, ("shock" if rob and u < .9 else "crying" if rob else "yum" if lt > A[-1] else "drooling"), (206, -26) if rob else (30, 30), (.7, -.8) if rob else (lk, .6), TALK[0], 0, v.get("roba", "hoodie"), None, None, t, amb=q0["amb"], ka=q0["ka"] * .7, rims=ri, shade=sh, sh=0)
+    # the table: orange varnished planks, green steel legs
+    WO = (214, 122, 62); T = poly([(40, 1196), (1040, 1196), (1120, 1352), (-40, 1352)]); p.poly([(-20, 1380), (1100, 1380), (1000, 1420), (80, 1420)], (20, 10, 34), None, a=.3)
+    for x in (150, 930): [p.line([(x + a, 1380), (x + b, 1640)], INK, 27) for a, b in ((-34, 34), (34, -34))]; [p.line([(x + a, 1380), (x + b, 1640)], (52, 104, 78), 16) for a, b in ((-34, 34), (34, -34))]
+    p.path(T, grad(1190, 1352, light(WO, .22), WO), INK, 8)
+    with inside(p, T): [p.line([(40 + 250 * k, 1190), (-40 + 290 * k, 1356)], dark(WO, .4), 4) for k in range(1, 4)]; r = R(6); [p.curve([(x, y), (x + 60, y + 3), (x + 130, y)], None, dark(WO, .25), 3, .5) for x, y in ((r.uniform(-20, 1000), r.uniform(1206, 1344)) for _ in range(22))]; p.glow(540, 1230, 520, (255, 226, 160), .4, ry=70)
+    p.rr(-40, 1350, 1120, 1386, 0, grad(1350, 1386, dark(WO, .15), dark(WO, .42)), INK, 8)
+    bb = lambda z: (z.path(spline([(-24, 20), (-18, -8), (0, -18), (18, -8), (24, 20), (0, 28)], True), (250, 236, 206), INK, 4))
+    for k in range(n):
+        d = prog(lt, float(A[k]), .2)
+        if d <= 0: continue
+        y = 1292 - 240 * (1 - d) ** 2; sq = .12 * _bump(lt, float(A[k]) + .18, .25); p.c.save(); p.c.translate(X[k], y); p.c.scale((1.16 + sq), (1.16 - sq)); _plat(p, P[k][0], t); p.c.restore()
+        if day < .8 and d >= 1 and P[k][0] in ("sopa", "curry", "arros", "pa"): [p.curve([(X[k] - 24 + 46 * j + 9 * math.sin(t * 3 + i + j), 1210 - 22 * i - (t * 40) % 22) for i in range(4)], None, WHITE, 8, .22) for j in range(2)]
+        e = ease_back(prog(lt, float(A[k]) + .2, .22))
+        if e > 0 and P[k][1]:
+            with p.at(X[k] + 92, 1330, e, rot=5 * math.sin(t * 2 + k) + 3): p.line([(0, 0), (0, -70)], INK, 10); p.line([(0, 0), (0, -70)], (230, 196, 140), 5); w = max(112, 32 * len(P[k][1]) + 36); p.rr(-w / 2, -150, w / 2, -62, 9, (40, 46, 52), (222, 170, 110), 8); p.text(0, -105, P[k][1], 64, WHITE, max_w=w - 22)
+    if at is not None and lt > at - .75:          # the thief
+        x1, y1 = X[-1] - 10, 1236
+        if lt < at: w_ = smooth(prog(lt, at - .7, .45)); _pardal(p, -90 + (x1 + 30) * w_, 820 + (y1 - 820) * w_ ** 2, 1.25, t, 1 - .7 * w_)
+        else: w_ = prog(lt, at + .08, 1.1); _pardal(p, x1 - 60 + 200 * w_ ** 2, y1 - 560 * w_, 1.25 + .3 * w_, t, 1, bb); u < .3 and p.star(x1, y1 - 40, 90 * (1 - u / .3), WHITE)
+        if u > .25 and v.get("diu", "MY DUMPLING!"): bafarada(p, 330, 770, v.get("diu", "MY DUMPLING!"), (226, 890), ease_back(prog(u, .25, .2)), size=58)
+SETS.update(taules=taules)
+EVENTS.update(taules=lambda v, d, f: [(float(a) + .18, "thud") for a in (v.get("ats") or [.3 + d * .5 * k / max(1, len(v.get("plats", [1] * 3)[:3])) for k in range(len(v.get("plats", [1] * 3)[:3]))])] + ([(v.get("at", d * .7) - .6, "whoosh"), (v.get("at", d * .7), "pop")] if v.get("at", 1) is not None else []))
+
+# ------------------------------------------------------------------ the ticket queue on the phone
+def entrades(p, lt, dur, v, t, first):
+    """Online tickets, first person: Bärli's paws hold the phone in the U-Bahn while the queue number falls, everybody in the car looks at the same page, and at `at` the answer comes. cua: [from, to] numbers in the queue (or None: a clock hora0 -> hora) · que: top line on the screen ("FREE TICKETS") · res: the answer ("€0", "SOLD OUT") · be: True good / False bad · peu: small line under it · senyal=True: the tunnel eats the signal instead · qui: the two passengers."""
+    from .berlintoons import _car, _pole
+    at = v.get("at", dur * .62); be, sg = v.get("be", True), v.get("senyal"); ok = lt >= at; G, B_ = (70, 200, 120), (230, 56, 70); c = (G if be and not sg else B_) if ok else (96, 110, 200); jig = 3 * math.sin(t * 17) + 2 * math.sin(t * 29); am = dict(amb=(255, 240, 214), ka=.05); dk = clamp((lt - at) / .2) * .5 if sg else 0
+    p.c.save(); p.c.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.Blur(2.2, 2.2))); p.c.translate(-60, jig - 150); p.c.scale(1.112, 1.112); p.image(_car())
+    Gw = soft([(60, 690), (1020, 690), (1020, 1090), (60, 1090)], 50)
+    with inside(p, Gw): p.rr(60, 690, 1020, 1090, 0, grad(690, 1090, (22, 20, 46), (52, 44, 78)), None); [(p.rr(x, 690, x + 60, 1090, 0, (74, 62, 100), None), p.ell(x + 200, 770, 60, 10, (255, 230, 150), None, blur=5)) for x in (60 + (k * 400 - t * 1500) % 2000 - 300 for k in range(6))]; [p.line([(60, y), (1020, y)], (110, 96, 140), 8) for y in (950, 990, 1030)]
+    p.path(Gw, None, (60, 56, 70), 22); p.path(Gw, None, (206, 204, 206), 10); p.c.restore(); p.c.restore()
+    Q = v.get("qui", ["amt", "raver"]); mob = coses("dj")
+    for k, (n, x) in enumerate(zip(Q, (168, 916))):
+        K = cast(n); s = 640 / alt(K); hop = 46 * abs(math.sin((lt - at) * 9)) if ok and be and not sg else 0; fig(p, x, 830 + alt(K, s) - hop + jig, s, K, dict(lean=7 if not ok else -5, head=16 if not ok else -6, an=(24, 128) if not (ok and be and not sg) else (150, 172), af=(14, 100), ln=(3, 0), lf=(-4, 0)), "q", t + k, am["amb"], am["ka"], [(light(c, .3), 8 if k == 0 else -8, 2, .8)], ((60, 40, 110), -9, 7, .26), flip=k == 1, face="flat" if not ok else ("laugh" if be and not sg else "scream"), lookv=.9 if not ok else 0, hold=mob, yaw=24)
+    _pole(p, 60, 0, 1500); dk and p.rr(0, 0, W, H, 0, (10, 6, 30), None, a=dk)
+    sh = 9 * math.sin(lt * 70) * math.exp(-4 * max(0, lt - at)) if ok else 0
+    with p.at(540 + sh, 1090 + 1.4 * jig, 1.0 + .05 * _bump(lt, at, .3), rot=1.3 * math.sin(t * 1.5)):
+        p.glow(0, 0, 520, c, .45); p.rr(-226, -388, 246, 404, 52, (10, 6, 24), None, a=.4, blur=16); p.rr(-236, -396, 236, 396, 54, (34, 32, 46), INK, 10); S = soft([(-212, -370), (212, -370), (212, 370), (-212, 370)], 34); p.path(S, grad(-370, 370, (250, 250, 255), (226, 230, 246)) if not ok else grad(-370, 370, light(c, .2), dark(c, .12)), INK, 5); p.rr(-60, -360, 60, -330, 15, (24, 22, 34), None)
+        for k in range(4): p.rr(118 + 18 * k, -336 - 7 * k, 130 + 18 * k, -326, 2, (WHITE if ok else INK) if not (ok and sg) else dark(B_, .3), None)
+        p.text(0, -262, v.get("que", "FREE TICKETS"), 62, WHITE if ok else INK, max_w=380)
+        if not ok:
+            u = clamp(lt / max(.2, at)); cu = v.get("cua", [4812, 1])
+            if cu: k_ = round(cu[0] + (cu[1] - cu[0]) * u ** .55); p.text(0, -176, "YOUR PLACE IN THE QUEUE", 34, (120, 124, 150), max_w=360); p.text(0, -66, f"{k_:,}", 168, (54, 60, 150), max_w=380)
+            else: p.text(0, -66, v.get("hora0", "9:59"), 176, (54, 60, 150), max_w=380)
+            p.rr(-176, 74, 176, 112, 19, (206, 210, 230), INK, 5); p.rr(-172, 78, -172 + max(30, 344 * u), 108, 15, (255, 196, 50), None); x = -172 + 344 * u; cap_ = 7 * abs(math.sin(t * 12))          # a small bear walks along the bar
+            p.ell(x, 50 - cap_, 27, 25, (140, 86, 50), INK, 5); [p.ell(x + q, 30 - cap_, 9, None, (140, 86, 50), INK, 4) for q in (-20, 20)]; [p.ell(x + q, 48 - cap_, 3.4, None, INK, None) for q in (-7, 11)]; p.ell(x + 3, 58 - cap_, 9, 6, (236, 196, 150), None)
+            p.text(0, 176, "DON'T REFRESH!", 46, (214, 60, 70), max_w=340); a = t * 5; p.curve([(34 * math.cos(a + q * .5), 262 + 34 * math.sin(a + q * .5)) for q in range(10)], None, (96, 110, 200), 11)
+        else:
+            e = ease_back(prog(lt, at, .25)); tx = v.get("res", "NO SIGNAL" if sg else "€0")
+            with p.at(0, -40, max(.01, e), rot=-4): p.text(0, 0, tx, 250 if len(tx) < 5 else 124, WHITE, out=dark(c, .5), ow=14, max_w=390)
+            p.text(0, 120, v.get("peu", "TRY AFTER THE TUNNEL" if sg else ("YOU'RE IN!" if be else "GONE IN 60 SECONDS")), 50, WHITE, max_w=370)
+            if be and not sg: p.ell(0, 246, 62, None, WHITE, INK, 6); p.line([(-28, 248), (-6, 272), (32, 222)], G, 17)
+            else: p.ell(0, 246, 62, None, WHITE, INK, 6); [p.line([(-24, 246 + q * 24), (24, 246 - q * 24)], B_, 16) for q in (-1, 1)]
+        p.poly([(-120, 360), (60, -366), (130, -366), (-50, 360)], WHITE, None, a=.10); BR = (150, 94, 56)
+        for sd in (-1, 1):          # the paws
+            p.path(spline([(sd * 560, 940), (sd * 400, 480), (sd * 320, 270), (sd * 262, 170), (sd * 216, 190), (sd * 214, 300), (sd * 262, 470), (sd * 350, 940)], True), BR, INK, 9); z = 8 * math.sin(t * 9 + sd) * (not ok); p.path(spline([(sd * 268, 230), (sd * 222, 176 + z), (sd * 164, 190 + z), (sd * 168, 236 + z), (sd * 226, 272)], True), light(BR, .08), INK, 8); p.ell(sd * 188, 212 + z, 17, 13, (238, 150, 150), None)
+    if ok and be and not sg: confetti_(p, lt - at)
+def confetti_(p, u):
+    r = R(9); CC = [(255, 206, 60), (90, 200, 240), (240, 110, 170), (110, 220, 130), (255, 120, 70)]
+    for k in range(60):
+        a, sp = r.uniform(-2.7, -.45), r.uniform(700, 1700); x, y = 540 + sp * math.cos(a) * u, 900 + sp * math.sin(a) * u + 1300 * u * u; q = math.cos(u * 14 + k); p.poly([(x - 13, y - 9 * q), (x + 13, y - 5 * q), (x + 13, y + 9 * q), (x - 13, y + 5 * q)], CC[k % 5], None)
+SETS.update(entrades=entrades)
+EVENTS.update(entrades=lambda v, d, f: [(v.get("at", d * .62), "cash" if v.get("be", True) and not v.get("senyal") else "thud")])
+
+# ------------------------------------------------------------------ airing the flat
+def finestra(p, lt, dur, v, t, first):
+    """Winter in an Altbau flat: behind a tilted window the heating money flies out, at `at` Bärli throws both wings wide open (Stoßlüften): storm, snow, the flatmate freezes and the clock counts the minutes. abans: sign on the tilted window ("TILTED ALL DAY") · ara: sign after ("5 MIN, WIDE OPEN") · min: minutes on the clock (5) · diu: what the flatmate shouts · qui · dia 0..1."""
+    from .toonparts import coin
+    from .storytoons import snow, breath
+    at = v.get("at", dur * .48); day = float(v.get("dia", 1)); u = ease_back(prog(lt, at, .28)); op_ = lt >= at; g = lt - at; q0 = DAY if day > .5 else NIT; wl = mix((84, 80, 130), (214, 190, 150), day); p.image(decor.room_wall(tuple(int(c) for c in wl), round(day, 1), 90), 0, 0)
+    X0, X1, Y0, Y1 = 250, 830, 700, 1190; FR = (246, 240, 226); sky(p, day) if False else None
+    p.rr(X0, Y0, X1, Y1, 0, grad(Y0, Y1, mix((30, 26, 70), (150, 190, 220), day), mix((90, 66, 120), (226, 232, 236), day)), None); kiez.vista(p, X0, Y0, X1, Y1, day)
+    with inside(p, skia.Path().addRect(skia.Rect.MakeLTRB(X0, Y0, X1, Y1))): snow(p, t, 90, 4, 60, .95, 1300)
+    p.rr(X0 - 34, Y0 - 120, X1 + 34, Y0 - 8, 6, light(FR, .2), INK, 7); p.rr(X0 - 50, Y0 - 140, X1 + 50, Y0 - 112, 6, FR, INK, 7); p.rr(X0 - 20, Y0 - 8, X1 + 20, Y1 + 12, 4, None, INK, 44); p.rr(X0 - 20, Y0 - 8, X1 + 20, Y1 + 12, 4, None, FR, 30); p.rr(X0 - 64, Y1 + 22, X1 + 64, Y1 + 54, 5, light(FR, .3), INK, 7)
+    def leaf(x, sd, w, skew, tilt):          # one wing: hinge at x, w wide (seen), skew = it comes towards us, tilt = it leans into the room at the top
+        a, b = x, x + sd * w; P = [(a - sd * tilt * .2, Y0 - tilt), (b - sd * tilt * .0, Y0 - tilt - skew), (b, Y1 + skew), (a, Y1)]; d = poly(P); p.path(d, mix((120, 130, 190), (214, 236, 246), day), None, a=.34); L = lambda m, n: (P[0][0] + (P[1][0] - P[0][0]) * m + 0, P[0][1] + (P[1][1] - P[0][1]) * m + ((P[3][1] + (P[2][1] - P[3][1]) * m) - (P[0][1] + (P[1][1] - P[0][1]) * m)) * n)
+        for c, z in ((INK, 40), (FR, 27)): p.path(d, None, c, z); p.line([L(0, .3), L(1, .3)], c, z * .72)
+        p.ell(*L(.93, .62), 10, 21, (214, 170, 70), INK, 5); p.line([L(.2, .9), L(.5, .4)], WHITE, 9, .35)
+    if not op_:
+        ti = 46 + 3 * math.sin(t * 2); leaf(X0, 1, 290, 0, 0); leaf(X1, -1, 290, 0, ti)
+        for k in range(9):          # the money slips out through the gap at the top
+            z = (t * .55 + k / 9) % 1; x = 690 + 60 * math.sin(k * 2.4) * (1 - z) + 40 * z; y = 1230 - 560 * z; coin(p, x + 16 * math.sin(t * 3 + k), y, 30 * (1 - .35 * z), sq=max(.25, abs(math.cos(t * 4 + k))))
+    else:
+        w = 290 - 190 * u; leaf(X0, -1, w * .9 + 40, 50 * u, 0); leaf(X1, 1, w * .9 + 40, 50 * u, 0); r = R(5); blow = math.exp(-.5 * max(0, g - .2))
+        for k in range(16): y = r.uniform(760, 1400); z = (g * (1.1 + r.random()) + r.random()) % 1; x = 540 + (620 * z) * (1 if k % 2 else -1); p.curve([(x - 90, y), (x - 30, y - 16), (x + 30, y + 8), (x + 90, y - 6)], None, WHITE, 7, .55 * blow * (1 - z))
+        snow(p, t, 60, 9, 220, .9 * blow)
+    for sd, x in ((-1, X0 - 60), (1, X1 + 60)):          # curtains
+        b = (110 + 40 * math.sin(t * 7)) * u * math.exp(-.25 * max(0, g)) if op_ else 5 * math.sin(t * 2); c = (226, 110, 84); p.path(spline([(x - sd * 20, 560), (x + sd * 96, 560), (x + sd * 100 + sd * b * .4, 900), (x + sd * 90 + sd * b, 1232), (x - sd * 6 + sd * b * .9, 1236), (x - sd * 24 + sd * b * .3, 900)], True), c, INK, 7); [p.curve([(x + sd * (8 + 28 * k), 580), (x + sd * (8 + 28 * k) + sd * b * .35, 900), (x + sd * (8 + 26 * k) + sd * b * .9, 1216)], None, dark(c, .28), 5, .7) for k in range(3)]
+    p.line([(120, 560), (960, 560)], INK, 19); p.line([(120, 560), (960, 560)], (200, 156, 84), 10); [p.ell(x, 560, 17, None, (200, 156, 84), INK, 6) for x in (116, 964)]
+    hot = 0 if op_ else .5 + .5 * math.sin(t * 5)
+    for k in range(9): x = 318 + 50 * k; p.rr(x, 1262, x + 42, 1424, 17, grad(1262, 1424, mix(FR, (255, 150, 110), .5 * hot), dark(FR, .12)), INK, 6)
+    p.ell(790, 1290, 23, None, WHITE, INK, 6); p.text(790, 1291, "0" if op_ else "5", 32, (226, 60, 60)); p.glow(540, 1330, 320, (255, 150, 90), .4 * hot)
+    for nm, k in ((v.get("qui", "wg"), 0),):
+        K = cast(nm); s = 1.32 * min(1, 400 / alt(K)); sk = 5 * math.sin(t * 52) if op_ else 0; fig(p, 884 + sk, 1560, s, K, dict(lean=4, head=-4 if op_ else 6, an=(40, 118), af=(44, 112), ln=(3, 0), lf=(-4, 0)), "q", t, q0["amb"], q0["ka"], [((210, 236, 255) if op_ else (255, 200, 150), 8, 0, .8)], ((60, 50, 130), -9, 6, .24), flip=True, face="scream" if op_ and g < 1.2 else ("flat" if not op_ else "sad"), talk=.6 if op_ and g < 1.2 else 0, yaw=20)
+        bl = (96, 142, 150); sway = 5 * math.sin(t * 2); p.path(spline([(800 + sk, 1186), (884 + sk, 1152), (968 + sk, 1186), (1000 + sk, 1340), (990 + sk + sway, 1470), (886 + sk, 1492), (778 + sk + sway, 1470), (770 + sk, 1340)], True), bl, INK, 7); [p.line([(790 + sk + 4 * z, 1216 + 56 * z), (984 + sk, 1216 + 56 * z)], light(bl, .35), 9, .8) for z in range(5)]; [p.line([(820 + sk + 44 * z, 1190), (816 + sk + 46 * z, 1476)], dark(bl, .25), 6, .6) for z in range(4)]
+        op_ and breath(p, 800, 1080, t, 0, 1.3, -1)
+    bear(p, 236, 1570, 330, ("smug" if g > .7 else "yay") if op_ else "cold", ((214, -34) if g < .9 else (150, 30)) if op_ else (30, 30), (.6, -.2), TALK[0], 0, v.get("roba", "wintercoat"), None, None, t, amb=q0["amb"], ka=q0["ka"], rims=[((225, 240, 255) if op_ else (255, 200, 150), 8, 0, .8)], shade=((60, 50, 130), -9, 6, .24), sq=.10 * _bump(lt, at - .1, .3), air=op_)
+    tx = v.get("ara", "5 MIN, WIDE OPEN") if op_ else v.get("abans", "TILTED ALL DAY"); e = ease_back(prog(lt, at + .25 if op_ else .15, .22))
+    if tx and e > 0:
+        with p.at(540, 812, e, rot=-4): w = min(560, 34 * len(tx) + 60); p.rr(-w / 2 + 6, -46, w / 2 + 6, 60, 14, (20, 14, 40), None, a=.35, blur=6); p.rr(-w / 2, -54, w / 2, 50, 14, (52, 176, 104) if op_ else (226, 52, 64), WHITE, 8); p.text(0, -1, tx, 66, WHITE, max_w=w - 40)
+    if op_:          # kitchen clock that runs through the minutes
+        z = ease_back(prog(lt, at + .45, .22)); m = v.get("min", 5) * clamp((g - .6) / max(.3, dur - at - 1.0))
+        if z > 0:
+            with p.at(540, 1010, z): p.ell(0, 0, 92, None, WHITE, INK, 9); p.c.drawPath(poly([(0, 0)] + [(76 * math.sin(a * .1), -76 * math.cos(a * .1)) for a in range(int(m / 60 * 62.8) + 1)] + [(76 * math.sin(m / 60 * math.tau), -76 * math.cos(m / 60 * math.tau))]), p.paint((110, 210, 150), 1)) if m > .2 else None; [p.line([(74 * math.sin(k * math.tau / 12), -74 * math.cos(k * math.tau / 12)), (84 * math.sin(k * math.tau / 12), -84 * math.cos(k * math.tau / 12))], INK, 5) for k in range(12)]; a = m / 60 * math.tau; p.line([(0, 0), (64 * math.sin(a), -64 * math.cos(a))], (226, 52, 64), 9); p.ell(0, 0, 11, None, INK, None)
+        if v.get("diu", "IT'S SNOWING!") and g > .5: bafarada(p, 800, 905, v.get("diu", "IT'S SNOWING!"), (850, 1000), ease_back(prog(g, .5, .2)), size=50)
+SETS.update(finestra=finestra)
+EVENTS.update(finestra=lambda v, d, f: [(v.get("at", d * .48), "whoosh"), (v.get("at", d * .48) + .1, "thud")])

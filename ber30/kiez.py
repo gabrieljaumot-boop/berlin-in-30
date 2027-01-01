@@ -27,7 +27,8 @@ def litfass(p, x, y, s=1.0, t=0.0, k=0):
             for i in range(4):
                 c, a, b = P[(i + k) % 5]; x0, y0 = (-80, -412) if i == 0 else (6, -396) if i == 1 else (-70, -232) if i == 2 else (20, -214); w = 82 if i % 2 == 0 else 76; h = 168; p.rr(x0, y0, x0 + w, y0 + h, 0, c, dark(c, .5), 3); p.text(x0 + w / 2, y0 + 40, a, 26, WHITE, max_w=w - 12); p.text(x0 + w / 2, y0 + 70, b, 18, INK, max_w=w - 12); p.ell(x0 + w / 2, y0 + 118, 24, None, light(c, .45), dark(c, .4), 3)
             p.rr(40, -420, 80, -46, 0, (20, 10, 40), None, a=.22); p.rr(-78, -420, -64, -46, 0, WHITE, None, a=.3)
-        piece(p, soft([(-92, -420), (92, -420), (84, -446), (-84, -446)], 5), (60, 104, 92), 4.4); piece(p, spline([(-80, -446), (-50, -478), (0, -490), (50, -478), (80, -446)], True), (76, 128, 112), 4.4); p.ell(0, -496, 9, None, (76, 128, 112), INK, 4)
+        [piece(p, spline([(q - 8, -444), (q - 7, -462), (q, -472), (q + 7, -462), (q + 8, -444)], True), (64, 108, 96), 3) for q in (-78, -52, -26, 0, 26, 52, 78)]          # the little crown of the old columns
+        piece(p, soft([(-92, -420), (92, -420), (84, -446), (-84, -446)], 5), (60, 104, 92), 4.4); pass
 def paperera(p, x, y, s=1.0, t=0.0, k=0):
     c = (240, 106, 34); T = [("IMMER", "REIN DAMIT."), ("ICH BIN", "GANZ VOLL."), ("GIB'S MIR.", "BITTE."), ("KOMM,", "WIRF EIN.")][k % 4]
     with p.at(x, y, s):
@@ -63,12 +64,16 @@ def bus(p, x, y, s=1.0, t=0.0, line="100", to="ZOO", driver=None):
         with p.at(52, -210, .62): [head(p, dict(head=(0, 0), ha=0), cast(driver or "inspector"), yaw=-10, layer_=l, t=t, face="bored") for l in ("behind", "front")]
         p.ell(52, -150, 46, 20, None, INK, 8); p.rr(-142, -150, 142, -18, 6, YB, None); p.rr(-142, -44, 142, -18, 4, (70, 72, 82), INK, 4); p.line([(0, -354), (0, -150)], INK, 5); [(piece(p, soft([(sd * 84, -118), (sd * 134, -126), (sd * 134, -84), (sd * 92, -82)], 6), (250, 250, 236), 3.6, 0), p.glow(sd * 112, -104, 120, (255, 244, 200), .5), piece(p, soft([(sd * 146, -380), (sd * 176, -380), (sd * 176, -300), (sd * 146, -300)], 6), (44, 44, 54), 4)) for sd in (-1, 1)]
         p.rr(-44, -42, 44, -21, 3, WHITE, INK, 3); p.text(0, -31, "B·BÄ 30", 18, INK); p.rr(-142, -562, 142, -18, 16, None, INK, 5)
-def tubs(p, x, y, s=1.0, t=0.0, c=(244, 120, 176), w=900, h=430):
+def tubs(p, x, y, s=1.0, t=0.0, c=(238, 92, 160), w=900, h=430):
     """The pink pipes that carry ground water over the street."""
     Q = [(0, 0), (0, -h), (w * .36, -h), (w * .36, -h + 90), (w * .58, -h + 90), (w * .58, -h), (w, -h), (w, 0)]
     with p.at(x, y, s):
         d = skia.Path(); d.moveTo(*Q[0]); [d.lineTo(*q) for q in Q[1:]]; r = skia.Path(); skia.Paint(PathEffect=skia.CornerPathEffect.Make(34)).getFillPath(d, r); p.path(r, None, INK, 46); p.path(r, None, c, 36); q = skia.Path(r); q.offset(-7, -8); p.path(q, None, light(c, .6), 7, a=.8); q = skia.Path(r); q.offset(9, 10); p.path(q, None, dark(c, .3), 7, a=.7)
-        for a, b, v in ((0, -70, 1), (0, -h + 80, 1), (w * .18, -h, 0), (w * .47, -h + 90, 0), (w * .78, -h, 0), (w, -h + 80, 1), (w, -70, 1)): p.rr(a - (28 if v else 9), b - (9 if v else 28), a + (28 if v else 9), b + (9 if v else 28), 4, light(c, .1), INK, 4.4)
+        for a, b, v in ((0, -70, 1), (0, -h + 80, 1), (w * .18, -h, 0), (w * .47, -h + 90, 0), (w * .78, -h, 0), (w, -h + 80, 1), (w, -70, 1)): brida(p, a, b, v, c)
+def brida(p, a, b, v, c):
+    """Two bolted rings that join two lengths of pink pipe (v = on a vertical length)."""
+    for sd in (-1, 1): X, Y = (30, 6) if v else (6, 30); ox, oy = (0, sd * 7) if v else (sd * 7, 0); p.rr(a - X + ox, b - Y + oy, a + X + ox, b + Y + oy, 3, light(c, .16), INK, 4)
+    [p.ell(a + (k if v else 0), b + (0 if v else k), 2.6, None, INK, None) for k in (-20, 0, 20)]
 def mur(p, x, y, s=1.0, t=0.0, w=620, k=0):
     """Segments of the Wall with the round pipe on top and something painted on it (our own pictures, not the famous ones)."""
     with p.at(x, y, s):

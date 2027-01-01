@@ -58,7 +58,15 @@ CAST = dict(
     inspector=dict(leg=1.2, big=1.0, post=-4, seed=35, head="long", nose="long", nose_s=1.3, build="avg", style="short", hair=(120, 110, 110), tache=True, cut="jacket", top=(66, 78, 108), bottom="slim", legs=(50, 56, 80), hat="cap", hatc=(50, 58, 88), brow=1.4, eye=.8, lid=.3, fem=False, beard=False, lips=None, glasses=False, skin=(244, 200, 172)),
     dj=dict(leg=1.0, big=1.06, post=6, seed=39, head="egg", nose="wide", build="avg", style="dreads", hair=(40, 30, 40), cut="tee", top=(240, 90, 120), phones=True, brow=1.0, lid=.3, fem=False, beard=True, lips=None, bottom="wide", legs=(50, 46, 70), skin=(124, 80, 56), glasses=False),
     tourist=dict(leg=.86, big=1.08, post=-8, seed=43, head="round", nose="bulb", nose_s=1.2, build="stocky", style="short", hair=(214, 164, 90), cut="shirt", top=(60, 180, 200), bottom="shorts", legs=(216, 196, 150), hat="bucket", hatc=(250, 230, 180), lid=0, eye=1.1, fem=False, beard=False, lips=None, skin=(255, 196, 170), bag=(230, 110, 70), glasses=False),
-    wg=dict(leg=1.05, big=1.05, post=6, seed=47, head="heart", nose="hook", nose_s=.9, build="slim", style="bun", hair=(196, 78, 44), cut="knit", top=(120, 150, 90), bottom="wide", legs=(150, 110, 80), glasses=True, lid=.28, brow=.9, fem=True, beard=False, lips=None, freckles=True, skin=(255, 220, 196)))
+    wg=dict(leg=1.05, big=1.05, post=6, seed=47, head="heart", nose="hook", nose_s=.9, build="slim", style="bun", hair=(196, 78, 44), cut="knit", top=(120, 150, 90), bottom="wide", legs=(150, 110, 80), glasses=True, lid=.28, brow=.9, fem=True, beard=False, lips=None, freckles=True, skin=(255, 220, 196)),
+    opa=dict(leg=1.1, big=1.04, post=12, seed=51, head="long", nose="bulb", nose_s=1.35, build="slim", style="pony", hair=(236, 236, 242), beard=True, tache=True, cut="vest", top=(72, 104, 160), under=(44, 42, 58), bottom="slim", legs=(50, 52, 74), boot=True, shoe=(110, 66, 44), shades=True, wrinkles=True, brow=1.5, fem=False, lips=None, earring=True, glasses=False, skin=(246, 196, 166)),
+    amt=dict(leg=.8, big=1.1, post=14, seed=55, head="pear", nose="pointy", nose_s=1.3, build="pear", style="bob", hair=(176, 92, 74), cut="knit", top=(128, 142, 116), bottom="skirt", legs=(96, 88, 110), shoe=(96, 74, 64), glasses=True, lid=.46, eye=.86, brow=.9, tall=.92, wrinkles=True, fem=True, beard=False, lips=(190, 84, 90), earring=True, skin=(250, 214, 190)),
+    kurier=dict(leg=1.18, big=.98, post=16, seed=59, head="egg", nose="hook", nose_s=1.0, build="slim", style="short", hair=(40, 32, 40), hat="helm", hatc=(250, 246, 236), cut="jacket", top=(255, 126, 50), bottom="shorts", legs=(44, 42, 60), lid=.1, eye=1.1, fem=False, beard=True, lips=None, earring=False, boot=False, glasses=False, motxilla=(70, 190, 170), caixa=True, skin=(170, 112, 76)),
+    backer=dict(leg=.76, big=1.1, post=-5, seed=63, head="round", nose="button", nose_s=1.2, build="stocky", style="bun", hair=(226, 180, 96), hat="tuch", hatc=(214, 62, 84), cut="shirt", top=(250, 246, 240), bottom="skirt", legs=(214, 62, 84), shoe=(244, 242, 238), brow=1.1, tall=.9, fem=True, beard=False, lips=(206, 62, 80), freckles=True, glasses=False, earring=True, skin=(255, 214, 190)),
+    gruender=dict(leg=1.14, big=.96, post=-6, seed=67, head="heart", nose="up", build="avg", style="quiff", hair=(110, 70, 48), cut="jacket", top=(40, 62, 84), under=(222, 230, 240), bottom="slim", legs=(196, 176, 140), ankle=True, shoe=(250, 250, 250), lid=0, eye=1.14, fem=False, beard=False, tache=False, lips=None, earring=False, boot=False, glasses=True, skin=(252, 212, 184)),
+    neu=dict(leg=.96, big=1.14, post=17, seed=71, head="egg", nose="button", build="slim", style="braids", hair=(44, 32, 40), cut="hoodie", top=(90, 190, 170), bottom="wide", legs=(84, 104, 160), lid=0, eye=1.24, fem=True, beard=False, lips=None, boot=False, glasses=False, motxilla=(236, 80, 90), skin=(206, 150, 110)),
+    kellner=dict(leg=1.2, big=.98, post=-12, seed=75, head="long", nose="hook", nose_s=1.35, build="slim", style="comb", hair=(36, 30, 38), tache=True, cut="jacket", top=(40, 36, 50), under=(250, 248, 244), bottom="slim", legs=(36, 34, 46), shoe=(30, 28, 36), lid=.5, brow=1.5, fem=False, beard=False, lips=None, earring=False, boot=False, glasses=False, skin=(248, 206, 178)),
+    gaertnerin=dict(leg=.9, big=1.06, post=6, seed=79, head="bean", nose="long", nose_s=1.1, build="pear", style="long", hair=(206, 200, 210), hat="bucket", hatc=(226, 190, 110), cut="tee", top=(250, 196, 70), bottom="wide", legs=(92, 140, 96), boot=True, shoe=(70, 130, 100), wrinkles=True, fem=True, beard=False, lips=None, glasses=False, earring=True, skin=(240, 188, 152)))
 def cast(name, **k): d = dict(dict(freckles=False, shades=False), **CAST[name]); return who(d.pop("seed"), **dict(d, **k))
 
 # ------------------------------------------------------------------ expressions
@@ -168,6 +176,12 @@ def figure(p, x, y, s=1.0, L=None, pose="stand", view="side", t=0.0, k=0.0, flip
                     return
                 D = profile(hem, loose)
                 if cut == "coat": a = sw_ * qf if not side else 26; z_ = 50; D = op(D, spline([(-a * .8, -40), (a * .8 + belly * .6, -40), (a * 1.08 + belly * .7 + lag, z_), (lag, z_ + 7), (-a * 1.08 + lag, z_)], True), "Union") if not sit else D
+                if L.get("motxilla") and not fr:          # a rucksack (neu) or a delivery box (kurier) on the back
+                    c = L["motxilla"]; x1 = -sw_ * .35; bx = L.get("caixa"); wd = 74 if bx else 66; y0, y1 = -SH - (40 if bx else 26) + lag * .3, -SH + (62 if bx else 92)
+                    piece(p, soft([(x1 - wd, y0), (x1 + 8, y0), (x1 + 10, y1), (x1 - wd, y1)], 5 if bx else 20), c, 4.6, dx=-9, dy=-4); p.line([(x1 - wd + 4, y0 + 24), (x1 + 4, y0 + 24)], dark(c, .4), 4)
+                    if bx: p.rr(x1 - wd + 14, y0 + 40, x1 - 12, y0 + 58, 3, (250, 246, 236), None)
+                    else: piece(p, soft([(x1 - wd - 8, y0 - 24), (x1 + 6, y0 - 24), (x1 + 6, y0 + 2), (x1 - wd - 8, y0 + 2)], 12), (90, 130, 200), 4); [p.line([(x1 - q, y0 - 24), (x1 - q, y0 + 4)], INK, 4) for q in (14, 50)]; piece(p, soft([(x1 - wd + 8, y0 + 54), (x1 - 16, y0 + 54), (x1 - 16, y1 - 8), (x1 - wd + 8, y1 - 8)], 9), light(c, .14), 3.8)
+                    p.curve([(x1 + 4, y0 + 12), (x1 + 26, -SH - 6), (4, -SH + 6)], None, INK, 11)
                 piece(p, D, tp, 4.4, dx=-9, dy=-3)
                 with inside(p, D):
                     sp = L["seed"]; r = random.Random(sp); c2 = light(tp, .6) if lum(tp) < 170 else dark(tp, .35)
@@ -202,6 +216,7 @@ def figure(p, x, y, s=1.0, L=None, pose="stand", view="side", t=0.0, k=0.0, flip
                 elif cut == "shirt" and not back: [piece(p, poly([(zf, -SH + 8), (zf + sd * 9, -SH - 9), (zf + sd * 27, -SH + 2), (zf + sd * 20, -SH + 20)]), light(tp, .22), 3.4, 0) for sd in (-1, 1)]
                 elif cut in ("tee", "sequin"): p.path(spline([(-17 + zf * .4, -SH - 4), (17 + zf * .6, -SH - 4), (zf, -SH + 13)], True), dark(sk, .10), INK, 3.4)
                 if L.get("scarf"): c = L["scarf"]; piece(p, soft([(zf + 4, -SH + 6), (zf + 28, -SH + 2), (zf + 32 + lag, -SH + 66), (zf + 8 + lag, -SH + 70)], 5), dark(c, .1), 4); piece(p, spline([(-30, -SH - 2), (zf, -SH + 8), (34, -SH - 2), (32, -SH + 18), (zf, -SH + 30), (-30, -SH + 18)], True), c, 4)
+                L.get("motxilla") and not fr and (p.curve([(-6, -SH - 2), (8, -SH + 34), (-16, -SH + 74)], None, INK, 14), p.curve([(-6, -SH - 2), (8, -SH + 34), (-16, -SH + 74)], None, dark(L["motxilla"], .15), 8))
                 if L.get("bag"): c = L["bag"]; p.line([(-sw_ * .6, -SH + 8), (hw_ * .9, -18)], INK, 12); p.line([(-sw_ * .6, -SH + 8), (hw_ * .9, -18)], c, 6); piece(p, soft([(6, -30), (50, -30), (52, 8), (4, 8)], 9), c, 4)
         def skirt():
             if bt not in ("skirt", "dress") and cut != "dress": return
@@ -311,7 +326,7 @@ def head(p, J, L, yaw=0, pitch=0, layer_="front", t=0, face="smile", eyes="open"
             th = (6.2 if st != "bald" else 6.6) * L["brow"]; up = E["brow"] + (E["asym"] * 9 if sd == (1 if seed % 2 else -1) else 0) + (5 if wd else 0); by = ey - er * 1.42 - up * (.9 + .2 * L["eye"]) - (4 if L["glasses"] else 0); ti = E["tilt"] * 8 * sd; hb = dark(hr, .12) if 70 < lum(hr) < 205 and hr not in WILD else (70, 50, 54) if lum(hr) >= 205 or hr in WILD else hr; x0, x1 = X - rx * 1.12, X + rx * 1.12; d = taper([(x0, by - ti), (X, by - 5 - 2 * abs(E["tilt"]) * 0), (x1, by + ti)][::1 if sd > 0 else -1], (th * 1.25, th * 1.15, th * .55)); p.path(d, hb, INK, 2.6)
         if old: [p.curve([(fx(-18), -.62 * H + 8 * z), (fx(0), -.66 * H + 8 * z), (fx(18), -.62 * H + 8 * z)], None, dark(sk, .35), 2.6, .7) for z in range(2)]
         if L["beard"]: zz = .60 * H + py; p.c.save(); p.c.clipPath(F, doAntiAlias=True); p.ell(fx(0, .86) + sg * 2 * A, zz + 1, 25 * (.55 + .45 * cy) * E["width"], 10, dark(sk, .06), None); p.c.restore()
-        mouth_(p, L, E, fx(0, .86) , .60 * H + py, cy, sg, A, sk, talk, old, t, hr, vis, H)
+        E["F"] = F; mouth_(p, L, E, fx(0, .86) , .60 * H + py, cy, sg, A, sk, talk, old, t, hr, vis, H)
         nose_(p, L, nx, ny, sg, A, sk, face)
         if L.get("glitter"): [p.star(X + sd * (4 + 7 * z), ey + er * 1.5 + 6 * (z % 2), 5.5 + 2 * math.sin(t * 9 + z * 2 + sd), L["glitter"], 4) for X, rx, v, sd in C for z in range(3)]
         if face == "cry": [p.path(spline([(X - 5, ey + 16 + 42 * u), (X, ey + 4 + 42 * u), (X + 5, ey + 16 + 42 * u), (X, ey + 24 + 42 * u)], True), (120, 200, 255), INK, 2.8) for X, rx, v, sd in C for u in [(t * 1.3 + sd * .25) % 1]]
@@ -353,7 +368,7 @@ def mouth_(p, L, E, x, y, cy, sg, A, sk, talk, old, t, hr, vis, H):
         p.path(d, None, INK, 4.6)
     if E["tongue"] == 2: d = spline([(x1 - w * .9, y + 6), (x1 - w * .2, y + 2), (x1 - w * .1, y + 20), (x1 - w * .5, y + 26), (x1 - w * .88, y + 19)], True); p.path(d, (240, 110, 126), INK, 3.6)
     if L["tache"]: c = L["hair"]; yy = y - 11 - cu * 1; p.path(spline([(xm, yy - 8), (x1 - 2, yy - 2), (x1 + 11, yy + 6 - cu * 4), (x1 + 2, yy + 8), (xm, yy + 3), (x0 - 2, yy + 8), (x0 - 11, yy + 6 - cu * 4), (x0 + 2, yy - 2)], True), c, INK, 3.6); [p.curve([(xm + z * 8, yy - 3), (xm + z * 13, yy + 4)], None, light(c, .35), 2.8) for z in (-1, 1)]
-    if (E["cheek"] > .5 or old) and abs(cu) > .2: [p.curve([(a + o * 7, b - 15), (a + o * 12, b - 5), (a + o * 9, b + 6)], None, dark(sk, .45), 3.2, .8) for a, b, o in ((x0, cL, -1), (x1, cR, 1)) if vis(o * 30) > .25]
+    with inside(p, E["F"]): (E["cheek"] > .5 or old) and abs(cu) > .2 and [p.curve([(a + o * 7, b - 15), (a + o * 12, b - 5), (a + o * 9, b + 6)], None, dark(sk, .45), 3.2, .8) for a, b, o in ((x0, cL, -1), (x1, cR, 1)) if vis(o * 30) > .25]
 def scribble(p, d, hr, seed, H):
     r = random.Random(seed)
     with inside(p, d): [p.curve([(a - 8, b + 3), (a - 2, b - 7), (a + 7, b - 2), (a + 3, b + 6)], None, light(hr, .32) if z % 3 == 0 else dark(hr, .5), 3.2, .8) for z, (a, b) in enumerate((90 * (2 * r.random() - 1), -H * 1.6 + H * 2.4 * r.random()) for _ in range(58))]
@@ -377,6 +392,12 @@ def hair_front(p, L, F, hair, locks, fx, vis, A, sg, bx, tw, cw, H, R, hr, st, s
         return
     if st == "mohawk": p.path(cap, mix(sk, (70, 60, 80), .25), None, a=.8); x = sy * -6; d = spline([(x - 20, -.50 * H), (x - 26, -H * .9), (x - 34 + lag, -H - 30), (x - 12, -H - 18), (x - 8 + lag, -H - 54), (x + 6, -H - 24), (x + 18 + lag, -H - 50), (x + 16, -H - 16), (x + 36 + lag, -H - 22), (x + 24, -H * .84), (x + 18, -.50 * H)], True) if A < .5 else spline([(wx + sg * 4, -.60 * H)] + [(wx + sg * (10 - 26 * i) + (sg * -8 if i % 2 else 0) + lag, -H * .78 - (46 if i % 2 else 14) + 7 * max(0, i - 3) ** 1.5) for i in range(7)] + [(bx * (tw + 4), .1 * H), (bx * tw * .8, -.3 * H), (0, -.80 * H)], True); hair(d); return
     if st == "perm": n = 9; hair(rounded(cap)); [hair(spline([(a + 15 * math.cos(q * 1.047), b + 14 * math.sin(q * 1.047)) for q in range(6)], True), 3.8) for a, b in [((cw + 4) * math.cos(math.radians(188 + 164 * i / n)) + bx * 6, -H * .18 + (H * .86) * math.sin(math.radians(188 + 164 * i / n))) for i in range(n + 1)] + [(wx - 24, -H * .74), (wx, -H * .78), (wx + 24, -H * .74)]]; return
+    if st in ("short", "quiff", "long", "wavy", "pony", "bun", "topknot", "mullet", "curtains", "braids"):          # loose strands break the edge of the fringe, a few stick out at the crown
+        q = random.Random(seed * 3 + 1); pm = skia.PathMeasure(z, False); n_ = pm.getLength()
+        for u in (.20 + .06 * q.random(), .42 + .08 * q.random(), .70 + .08 * q.random()):
+            a, b = pm.getPosTan(n_ * u)[0]; le = (11 + 8 * q.random()) * (.35 if HT else 1); o = (1 if u < .5 else -1) * (4 + 6 * q.random()); cap = op(cap, op(taper([(a - o, b - 12), (a - o * .2, b + 1), (a + o + lag * .2, b + le)], (11, 8, 1.2)), F, "Intersect"), "Union")
+        if not HT and st not in ("bun", "topknot"):
+            for o in (-1, 1)[:1 + seed % 2]: x = wx * .3 + bx * 16; cap = op(cap, taper([(x, -H + 4), (x + o * 7, -H - 9), (x + o * 20 + lag * .5, -H - 15 - 5 * q.random())], (10, 7, 1.2)), "Union")
     cap = rounded(cap); hair(cap)
     if st in ("afro", "curly"):
         scribble(p, cap, hr, seed, H)
@@ -388,6 +409,8 @@ def hair_front(p, L, F, hair, locks, fx, vis, A, sg, bx, tw, cw, H, R, hr, st, s
 def hats(p, L, tw, H, sy, sk):
     h = L.get("hat"); c = L.get("hatc", (92, 76, 160)); o = sy * 12
     if h == "beanie": piece(p, spline([(-tw - 9, -H * .36), (-tw - 5, -H * .92), (-4, -H - 24), (tw + 5, -H * .92), (tw + 9, -H * .36), (0, -H * .46)], True), c, 4.6, dx=-9, dy=-4); piece(p, soft([(-tw - 12, -H * .58), (tw + 12, -H * .58), (tw + 11, -H * .26), (-tw - 11, -H * .26)], 9), light(c, .14), 4.4); [p.line([(-tw + 2 + 13 * i, -H * .52), (-tw + 2 + 13 * i, -H * .32)], dark(c, .4), 3.2, .7) for i in range(int(2 * tw / 13))]
+    if h == "helm": piece(p, spline([(-tw - 10, -H * .44), (-tw - 6, -H * 1.0), (0, -H - 26), (tw + 6, -H * 1.0), (tw + 10, -H * .44), (o, -H * .56)], True), c, 4.6); [piece(p, soft([(q * tw * .5 - 7 + o, -H - 14 + 12 * abs(q)), (q * tw * .5 + 7 + o, -H - 14 + 12 * abs(q)), (q * tw * .66 + 6 + o, -H * .74), (q * tw * .66 - 6 + o, -H * .74)], 5), (52, 48, 64), 3) for q in (-1, 0, 1)]; [p.line([(q * (tw + 3), -H * .44), (q * tw * .55, H * .92)], INK, 5) for q in (-1, 1)]
+    if h == "tuch": piece(p, spline([(-tw - 7, -H * .40), (-tw - 4, -H * .94), (0, -H - 15), (tw + 4, -H * .94), (tw + 7, -H * .40), (o, -H * .62)], True), c, 4.6); [p.ell(q * tw * .7 + o * .5, -H * .84 - 8 * (1 - abs(q)), 5, None, WHITE, None) for q in (-.8, -.3, .3, .8)]
     if h == "party": piece(p, poly([(-22 + o, -H * .88), (20 + o, -H * .92), (-6 + o, -H - 66)]), c, 4.4); [p.ell(a + o, b, 5, None, YEL, None) for a, b in ((-7, -H - 4), (4, -H - 20), (-7, -H - 36))]; p.star(-6 + o, -H - 68, 14, YEL)
     if h == "cap": piece(p, spline([(-tw - 7, -H * .48), (-tw - 2, -H - 2), (0, -H - 20), (tw + 2, -H - 2), (tw + 7, -H * .48)], True), c, 4.6); piece(p, spline([(-tw * .9 + o * 1.5, -H * .46), (o * 2, -H * .58), (tw * .9 + o * 2.6, -H * .46), (tw * .8 + o * 3, -H * .32), (o * 2.4, -H * .30), (-tw * .8 + o * 1.5, -H * .32)], True), dark(c, .3), 4.2); p.line([(-tw - 3, -H * .56), (tw + 3, -H * .56)], YEL, 6)
     if h == "toque": piece(p, spline([(-tw * .8 + o, -H * .8), (-tw * 1.1 + o, -H - 30), (-tw * .5 + o, -H - 62), (o, -H - 50), (tw * .5 + o, -H - 62), (tw * 1.1 + o, -H - 30), (tw * .8 + o, -H * .8)], True), (250, 250, 252), 4.6); piece(p, soft([(-tw * .92 + o, -H * .98), (tw * .92 + o, -H * .98), (tw * .96 + o, -H * .60), (-tw * .96 + o, -H * .60)], 6), (250, 250, 252), 4.4)
