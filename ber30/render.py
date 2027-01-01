@@ -367,7 +367,7 @@ class Mascot:
         for j, sj in enumerate(self.story["scenes"]):          # photo-card scenes: Bärli steps to the side so the card + its label stay clear
             if j > 0 and (sj.get("_card") or sj.get("_fullbg") or sj["visual"]["type"] == "split"): spots[j % len(spots)] = 905 if j % 2 == 0 else 175
         for j, sj in enumerate(self.story["scenes"]):          # "bear_x" on any illustrated scene: keep him off the joke
-            if j > 0 and (cartoon.spec(sj) or map_spec(sj)) and sj.get("bear_x") is not None: spots[j % len(spots)] = sj["bear_x"]
+            if j > 0 and (cartoon.spec(sj) or map_spec(sj) or sj.get("video_path")) and sj.get("bear_x") is not None: spots[j % len(spots)] = sj["bear_x"]
         cur = spots[k % len(spots)]; prev = spots[(k - 1) % len(spots)] if k > 0 else cur
         u = ease_out(prog(lt, 0.0, 0.55)); hop = math.sin(math.pi * clamp(lt / 0.55)) if prev != cur else 0
         xpos = prev + (cur - prev) * u

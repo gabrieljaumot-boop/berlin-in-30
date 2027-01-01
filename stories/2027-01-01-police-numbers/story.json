@@ -92,7 +92,8 @@
    "photo": "File:LHF 20-12 im Einsatz 20140926 5.jpg",
    "video": "File:Live Feuerwehr Berlin.webm",
    "video_start": 3.0,
-   "focus": 0.62
+   "focus": 0.68,
+   "bear_x": 170
   },
   {
    "say": "Police detained people four hundred nine times that night.",
@@ -124,6 +125,7 @@
     "theme": "night",
     "kicker": "WHERE?",
     "view": "tour",
+    "fly": 1.1,
     "from": "near",
     "pins": [
      {
@@ -139,14 +141,15 @@
       "lon": 13.4555,
       "label": "Kiehlufer",
       "sub": "3 motorbikes",
+      "go": 1.8,
       "icon": "alert",
       "color": "orange"
      },
      {
-      "lat": 52.5158,
-      "lon": 13.454,
+      "place": "Frankfurter Tor",
       "label": "Frankfurter Tor",
       "sub": "E-scooters",
+      "go": 4.0,
       "icon": "alert",
       "color": "purple"
      }
