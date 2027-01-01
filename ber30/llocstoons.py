@@ -6,7 +6,7 @@ from .toonkit import *
 from .toonkit import WHITE, YEL, INK, dark, light, mix, ol, poly, soft, spline, inside, layer, grad
 from .toonparts import sky, board
 from .caricatura import cast, piece, op
-from . import kiez, barris
+from . import kiez, barris, decor
 from .storytoons import _bump, smooth, bear, fig, snow, breath, TALK
 from .carestoons import coses, bafarada, alt
 from .viatoons import cap
@@ -414,5 +414,54 @@ def cupula(p, lt, dur, v, t, first):
         if dn > 0: X, YY, z = cx + (-1 + (2 * k + 1) / n) * 250, 1092, 50 * dn; p.ell(X, YY, z, None, (40, 170, 90) if ok else (222, 40, 56), INK, 7); (p.line([(X - .5 * z, YY), (X - .12 * z, YY + .4 * z), (X + .52 * z, YY - .38 * z)], WHITE, 13) if ok else [p.line([(X - .4 * z, YY - .4 * z * g), (X + .4 * z, YY + .4 * z * g)], WHITE, 13) for g in (-1, 1)])
     end = lt > AT(n - 1) + .2; bear(p, 540, 1452, 190, v.get("cara", "starstruck" if end else "confused"), (150, 150) if end else (20, 130), ((-1 + 2 * cur / max(1, n - 1)) * .9, -.9), TALK[0], 0, v.get("roba", "hoodie"), None, None, t, rot=3 * math.sin(t * 3), amb=mix((110, 96, 170), (255, 250, 240), day), ka=.04, rims=[((220, 236, 255), 8, -7, .7)], sh=.5)
     v.get("diu") and end and bafarada(p, 250, 1240, v["diu"], (460, 1290), ease_back(prog(lt, AT(n - 1) + .4, .25)), size=50)
-SETS = dict(karaoke=karaoke, cupula=cupula, escolta=escolta, tuberia=tuberia, rellotge=rellotge, homes=homes, wannsee=wannsee, kotti=kotti, central=central)
-EVENTS = dict(cupula=lambda v, d, f: [(float(a), 'pop') for a in (v.get('ats') or [d * (.26 + .2 * k) for k in range(3)])], escolta=lambda v, d, f: [(v.get('at', d * .5), 'pop'), (v.get('at', d * .5) + .05, 'whoosh')], tuberia=lambda v, d, f: [(v.get('entrada', min(.5, v.get('at', d * .52) * .25)), 'whoosh'), (v.get('at', d * .52), 'pop'), (v.get('at', d * .52) + .05, 'cash')], karaoke=lambda v, d, f: [(v.get('at', d * .45), 'whoosh'), (v.get('at', d * .45) + .5, 'pop')], central=lambda v, d, f: [(v.get('at', d * .55), 'boing')] if v.get('cau', True) else [], rellotge=lambda v, d, f: [(v.get("at", d * .62) + .5, "pop")], homes=lambda v, d, f: [(a, "pop") for a in v.get("ats", [])], wannsee=lambda v, d, f: [(.35, "whoosh"), (.7, "pop"), (v.get("at", d * .5), "whoosh")], kotti=lambda v, d, f: [(v.get("at", d * .5), "whoosh"), (v.get("at", d * .5) + .4, "clack")])
+
+# ------------------------------------------------------------------ 10. the gate of letters at the city library in Breite Straße
+def _things(p, k, t):
+    """What you can borrow besides books: drill, mirror ball, guitar, game console, film reel, umbrella."""
+    if k == 0: p.rr(-56, -34, 34, 10, 14, (255, 170, 50), INK, 6); p.line([(34, -12), (78, -12)], INK, 9); p.path(poly([(-44, 6), (-8, 6), (-16, 66), (-52, 66)]), (60, 54, 74), INK, 6); p.rr(-62, 58, -4, 78, 5, (255, 170, 50), INK, 5)
+    elif k == 1: p.ell(0, 0, 54, None, (196, 208, 236), INK, 6); [p.rr(-40 + 17 * i, -38 + 17 * j, -27 + 17 * i, -25 + 17 * j, 2, [(255, 255, 255), (150, 164, 214), (255, 150, 210), (130, 220, 255)][(i * 3 + j * 5 + int(t * 7)) % 4], None) for i in range(5) for j in range(5) if (i - 2) ** 2 + (j - 2) ** 2 < 7]
+    elif k == 2: p.ell(0, 36, 40, 36, (214, 130, 60), INK, 6); p.ell(0, -6, 28, 26, (214, 130, 60), INK, 6); p.rr(-7, -92, 7, 0, 3, (120, 74, 50), INK, 5); p.rr(-13, -112, 13, -88, 4, (120, 74, 50), INK, 5); p.ell(0, 24, 12, None, (70, 40, 40), None); [p.line([(x, -88), (x, 50)], WHITE, 1.8) for x in (-3, 3)]
+    elif k == 3: p.rr(-70, -40, 70, 40, 14, (44, 40, 62), INK, 6); p.rr(-44, -32, 44, 32, 4, (110, 220, 240), INK, 4); p.rr(-72, -40, -46, 40, 12, (70, 150, 250), INK, 5); p.rr(46, -40, 72, 40, 12, (255, 90, 100), INK, 5); p.ell(0, 4, 13, 18, YEL, INK, 4)
+    elif k == 4: p.ell(0, 0, 56, None, (90, 86, 110), INK, 6); [p.ell(32 * math.cos(g + t * 3), 32 * math.sin(g + t * 3), 13, None, (250, 244, 230), INK, 4) for g in (1.257 * j for j in range(5))]; p.ell(0, 0, 9, None, WHITE, INK, 3); p.path(spline([(40, 40), (80, 58), (110, 44)], False), None, INK, 12)
+    else: p.rr(-46, -58, 46, 58, 5, (200, 60, 80), INK, 6); p.rr(-46, -58, -32, 58, 3, (150, 40, 60), INK, 4); p.rr(-20, -36, 34, -8, 3, (255, 240, 214), INK, 3)
+def portal(p, lt, dur, v, t, first):
+    """The steel gate full of letter A's at the city library (Breite Straße): Bärli beeps the library card and the plates flip into a list, one row per word. linies: up to 4 words (max 9 letters each) · ats: seconds of each row · at: things fly out at the end · carnet (text on the card) · nit · diu (bubble)."""
+    L = [str(x).upper()[:9] for x in v.get("linies", ["FILMS", "GAMES", "DRILLS", "GUITARS"])][:4]; n = len(L); A = v.get("ats") or [dur * (.16 + .15 * k) for k in range(n)]; end = v.get("at", min(dur - .7, float(A[-1]) + .7)); day = 0.0 if v.get("nit") else 1.0; m = lambda q: mix(mix(q, (38, 32, 84), .6), q, day); bp = float(A[0]) - .35
+    C, RW, S_ = 9, 6, 100; X0, Y0 = 540 - C * S_ / 2, 690; con = m((178, 172, 164)); p.rr(0, 0, W, 1280, 0, con, None); decor.grain(p, 0, 0, W, 1280, con, 60, 3)
+    # upper floors: glass with the reading rooms behind
+    for y in (40, 350):
+        p.rr(-10, y, W + 10, y + 232, 0, m((70, 66, 74)), INK, 7)
+        for k in range(8):
+            x = -20 + 142 * k; p.rr(x + 8, y + 10, x + 134, y + 222, 2, grad(y, y + 222, mix((255, 206, 120), (170, 214, 224), .6 * day), mix((250, 170, 90), (120, 170, 186), .6 * day)), INK, 4); r = R(k + y)
+            for j in (0, 1): q = y + 92 + 76 * j; p.rr(x + 10, q, x + 132, q + 8, 0, m((120, 80, 56)), None); [p.rr(x + 16 + 15 * i, q - 30 - 22 * r.random(), x + 28 + 15 * i, q, 1, m([(200, 70, 80), (70, 120, 180), (240, 190, 90), (90, 150, 110), (240, 236, 220)][r.randrange(5)]), None, a=.85) for i in range(7) if r.random() < .85]
+            p.line([(x + 30, y + 214), (x + 100, y + 18)], WHITE, 14, .16)
+        p.rr(-10, y + 232, W + 10, y + 262, 0, light(con, .14), INK, 6)
+    p.rr(-10, 622, W + 10, 680, 0, light(con, .1), INK, 7)
+    # warm light behind the gate, then the gate
+    gl = .45 + .55 * smooth(prog(lt, bp, .3)); p.rr(X0 - 24, Y0 - 14, X0 + C * S_ + 24, Y0 + RW * S_ + 6, 0, mix((90, 60, 60), (255, 196, 96), gl), INK, 9); p.glow(540, 980, 560, (255, 200, 110), .5 * gl)
+    for k in range(3): yy = Y0 + 150 + 190 * k; p.rr(X0, yy, X0 + C * S_, yy + 10, 0, (150, 96, 60), None, a=.6)
+    st = m((64, 60, 70)); bars = [(X0 + S_ * i, 0) for i in range(C + 1)]; [p.rr(x - 7, Y0 - 10, x + 7, Y0 + RW * S_, 0, st, INK, 3) for x, _ in bars]; [p.rr(X0 - 8, Y0 + S_ * j - 7, X0 + C * S_ + 8, Y0 + S_ * j + 7, 0, st, INK, 3) for j in range(RW + 1)]
+    V = ["A", "a", "Ä", "ä", "À", "á", "å", "ã", "Å", "æ"]; HC = [(255, 206, 60), (110, 214, 190), (255, 140, 170), (150, 190, 255)]; off = (4 - n) // 2
+    for j in range(RW):
+        w = L[j - off] if 0 <= j - off < n else None; a0 = float(A[j - off]) if w else 99; c0 = (C - len(w)) // 2 if w else 0
+        for i in range(C):
+            x, y = X0 + S_ * (i + .5), Y0 + S_ * (j + .5); q = R(i * 13 + j * 101); ch = w[i - c0] if w and c0 <= i < c0 + len(w) else None; u = prog(lt, a0 - .12 + .035 * i, .24) if w else 0; fl = abs(math.cos(math.pi * u)) if 0 < u < 1 else 1; on = u >= .5
+            jit = math.exp(-7 * (lt - bp)) * math.sin(50 * (lt - bp) + i) * 5 if lt > bp else 0
+            if on and not ch: k_, txt = mix((150, 152, 150), (110, 130, 130), q.random()), ""
+            elif on: k_, txt = HC[(j - off) % 4], ch
+            else: k_, txt = mix((168, 166, 160), (104, 132, 134), q.random()), V[q.randrange(10)]
+            k_ = k_ if on and ch else m(k_); p.c.save(); p.c.translate(x + (q.random() - .5) * 7 * (not (on and ch)), y + jit); p.c.rotate((q.random() - .5) * 9 * (not (on and ch))); p.c.scale(max(.04, fl), 1); p.line([(0, -50), (0, 50)], INK, 6); p.rr(-36, -40, 36, 40, 3, grad(-40, 40, light(k_, .24), dark(k_, .12)), INK, 5); [p.ell((q.random() - .5) * 50, (q.random() - .5) * 60, 5 + 8 * q.random(), None, (176, 110, 70), None, a=.28, blur=3) for _ in range(3) if not (on and ch)]; txt and p.text(0, 2, txt, 74 if on else 56 + 12 * q.random(), INK if on else dark(k_, .5), ["anton", "mont"][q.randrange(2)] if not on else "anton"); p.c.restore()
+    # handles, pavement
+    [p.rr(540 + sd * 16 - 6, 1120, 540 + sd * 16 + 6, 1240, 6, (226, 184, 90), INK, 4) for sd in (-1, 1)]; p.image(kiez.voravia(day), 0, 1290); p.rr(-10, 1284, W + 10, 1302, 0, light(con, .2), INK, 5); day < .5 and p.glow(540, 1380, 460, (255, 200, 110), .35 * gl)
+    kiez.THINGS["bici"](p, 120, 1400, .9, t)
+    # things that fly out
+    if lt > end:
+        for k in range(6):
+            u = clamp((lt - end - .07 * k) / 1.0, 0, 1.3); g = (-.95 + .38 * k); x = 540 + 560 * g * u * .9; y = 1230 - 620 * math.sin(min(1, u * .62) * math.pi) * (1 - .18 * (k % 3)) + 120 * u * u
+            if u > 0: p.c.save(); p.c.translate(x, y); p.c.rotate(60 * g * u); p.c.scale(.5 + .75 * min(1, u), .5 + .75 * min(1, u)); _things(p, k, t); p.c.restore()
+    am = mix((120, 104, 180), (255, 246, 232), day); hp = lt > end; up = smooth(prog(lt, bp - .25, .2)); BX = 800; bear(p, BX, 1446, 214, v.get("cara", "starstruck" if hp else ("yay" if lt > bp else "scheming")), (160, 20 + 20 * hp) if lt > bp - .25 else (40, 20), (-.7, -.5), TALK[0], 0, v.get("roba", "hoodie"), None, None, t, rot=3 * math.sin(t * 3), amb=am, ka=.05 + .1 * (1 - day), rims=[((255, 214, 140), -9, -6, .9)], shade=((60, 40, 90), 8, 6, .25), sh=.5)
+    cx, cy = BX - 138, 1170 - 30 * up; p.c.save(); p.c.translate(cx, cy); p.c.rotate(-12 + 3 * math.sin(t * 4)); p.rr(-66, -42, 66, 42, 9, (60, 130, 230), INK, 6); p.rr(-66, -42, 66, -18, 8, (250, 246, 236), INK, 4); p.text(0, -30, v.get("carnet", "BIBLIOTHEK"), 19, INK, max_w=116); [p.rr(-50 + 8 * k, 0, -50 + 8 * k + (5 if k % 3 else 3), 28, 0, WHITE, None) for k in range(13)]; p.c.restore()
+    if 0 < lt - bp < .5: [p.path(skia.Path().addArc(skia.Rect.MakeLTRB(cx - r_, cy - r_, cx + r_, cy + r_), 200, 90), None, YEL, 9, a=1 - 2 * (lt - bp)) for r_ in (90 + 200 * (lt - bp), 130 + 200 * (lt - bp))]
+    v.get("diu") and hp and bafarada(p, 440, 1176, v["diu"], (690, 1230), ease_back(prog(lt, end + .25, .25)), size=52)
+SETS = dict(karaoke=karaoke, portal=portal, cupula=cupula, escolta=escolta, tuberia=tuberia, rellotge=rellotge, homes=homes, wannsee=wannsee, kotti=kotti, central=central)
+EVENTS = dict(portal=lambda v, d, f: [(float(a), 'tick') for a in (v.get('ats') or [d * (.16 + .15 * k) for k in range(4)])] + [(v.get('at', d * .8), 'whoosh')], cupula=lambda v, d, f: [(float(a), 'pop') for a in (v.get('ats') or [d * (.26 + .2 * k) for k in range(3)])], escolta=lambda v, d, f: [(v.get('at', d * .5), 'pop'), (v.get('at', d * .5) + .05, 'whoosh')], tuberia=lambda v, d, f: [(v.get('entrada', min(.5, v.get('at', d * .52) * .25)), 'whoosh'), (v.get('at', d * .52), 'pop'), (v.get('at', d * .52) + .05, 'cash')], karaoke=lambda v, d, f: [(v.get('at', d * .45), 'whoosh'), (v.get('at', d * .45) + .5, 'pop')], central=lambda v, d, f: [(v.get('at', d * .55), 'boing')] if v.get('cau', True) else [], rellotge=lambda v, d, f: [(v.get("at", d * .62) + .5, "pop")], homes=lambda v, d, f: [(a, "pop") for a in v.get("ats", [])], wannsee=lambda v, d, f: [(.35, "whoosh"), (.7, "pop"), (v.get("at", d * .5), "whoosh")], kotti=lambda v, d, f: [(v.get("at", d * .5), "whoosh"), (v.get("at", d * .5) + .4, "clack")])
