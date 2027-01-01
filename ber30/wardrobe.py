@@ -473,6 +473,15 @@ def layer(im, name, part, cx, T, tw, th, col=None, dx=0.0, dy=0.0):
 def has(name): return name in OUT
 def put_hat(im, kind, size): return faces.over(im, im.width / 2, im.height / 2 - .777 * size, size, size, HATS[kind])
 
+def suggest(text, n=3):
+    """Outfits whose topics (tags) are named in the text, best first."""
+    import re
+    t = " " + re.sub(r"[^\w]+", " ", text.lower()) + " "; out = []
+    for k, o in OUT.items():
+        tags = o.get("tags") or ""; tags = tags.split(",") if isinstance(tags, str) else tags
+        sc = sum(1 + tags_.count(" ") for tags_ in (re.sub(r"[^\w]+", " ", x.lower()).strip() for x in tags) if tags_ and re.search(r" %s(s|es)? " % re.escape(re.sub(r"s$", "", tags_)), t))
+        if sc: out.append((-sc, k))
+    return [k for _, k in sorted(out)[:n]]
 def sheet(names, out, cols=6, size=185, title=None, faces_=False, emos=("happy", "normal", "smug", "star", "wink", "cheeky")):
     """A contact sheet to look at many at once."""
     from PIL import Image
