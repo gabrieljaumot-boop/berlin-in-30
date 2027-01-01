@@ -9,7 +9,8 @@ from .common import W, H, clamp, ease_out, ease_back, prog
 from .toonkit import *
 from .toonparts import *
 from . import decor, mascot, fx
-from .figures import figure, who, part, taper, d2
+from .caricatura import figure, who, cast as cara
+from .figures import part, taper, d2
 from .llum import lit, record, shadow as cast, beam, smoke, bokeh, sparks, silhouette, grade
 
 R = random.Random
@@ -18,7 +19,7 @@ def _bump(lt, a, d=.4): u = (lt - a) / d; return math.sin(math.pi * u) if 0 < u 
 def _beat(t, k=0.0): return abs(math.sin(t * 6.6 + k))
 def fig(p, x, y, s, L, pose, view, t, amb, ka=.35, rims=(), shade=None, blur=0, a=1.0, fade=None, **k):
     """A figure lit by the scene."""
-    q = s; b = (x - 230 * q, y - 520 * q, x + 230 * q, y + (250 if 'sit' in str(pose) else 60) * q); lit(p, lambda z: figure(z, x, y, s, L, pose, view, t=t, **k), b, amb=amb, ka=ka, rims=rims, shade=shade, blur=blur, a=a, fade=fade)
+    q = s; b = (x - 300 * q, y - 640 * q, x + 300 * q, y + (250 if 'sit' in str(pose) else 60) * q); lit(p, lambda z: figure(z, x, y, s, L, pose, view, t=t, **k), b, amb=amb, ka=ka, rims=rims, shade=shade, blur=blur, a=a, fade=fade)
 
 # ------------------------------------------------------------------ Bärli as an actor
 TALK = [0.0]          # how open the mouth is for the voice right now (render.py sets it)
