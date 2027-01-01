@@ -1,5 +1,7 @@
 {
  "board": true,
+ "dim": 0.14,
+ "scene_dim": 0.1,
  "loop": true,
  "tts": "barli",
  "slug": "bvg-taxi",
@@ -59,7 +61,7 @@
    "move": "bounce",
    "emotion": "cold",
    "outfit": "puffer",
-   "photo": "File:Alexanderplatz Berlin at night 2024-01-21 03.jpg"
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 05.jpg"
   },
   {
    "say": "It's official. From eleven pm to five am, if BVG makes you more than twenty minutes late, they pay your taxi back.",
@@ -102,8 +104,9 @@
    "bear_size": 230,
    "bear_dy": -110,
    "move": "bounce",
+   "photo_b": "File:Alexanderplatz Berlin at night 2024-01-21 03.jpg",
    "emotion": "star",
-   "photo": "File:Alexanderplatz at night with blurred moving tram.jpg"
+   "photo": "File:Alexanderplatz Berlin at night 2024-01-21 04.jpg"
   },
   {
    "say": "Up to twenty-five euros.",
@@ -184,6 +187,7 @@
    "bear_size": 230,
    "bear_dy": -110,
    "move": "bounce",
+   "photo_b": "File:Berlin S-Bahn Bhf Nordbahnhof (S01 0633).jpg",
    "emotion": "think",
    "photo": "File:BVG Bus 300.jpg"
   },
@@ -258,8 +262,21 @@
    "bear_size": 230,
    "bear_dy": -110,
    "move": "bounce",
-   "emotion": "happy",
-   "photo": "File:Receipt from the store (PNG).jpg"
+   "toon": {
+    "set": "bustia",
+    "carta": [
+     "BVG FORM",
+     "+ TAXI RECEIPT"
+    ],
+    "cartes": [
+     "PIZZA",
+     "WERBUNG",
+     "YOGA"
+    ],
+    "to": "good",
+    "at": "@form"
+   },
+   "emotion": "happy"
   },
   {
    "say": "Late during the day? No taxi, but you can get a free ticket.",
@@ -332,7 +349,7 @@
     "text": "FOLLOW  @BERLININ30",
     "at": "@keep"
    },
-   "photo": "File:Alexanderplatz Berlin at night 2024-01-21 03.jpg"
+   "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 05.jpg"
   }
  ],
  "pinned_comment": "Form and rules: search 'BVG Kundengarantie'. What's the longest you've waited for a night bus?",

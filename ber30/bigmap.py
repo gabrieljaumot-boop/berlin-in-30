@@ -601,7 +601,7 @@ def frame(v, lt, dur, first=False, dim=0.0):
     if pl["areas"]: im = _areas_on(im, pl, c, lt, first)
     # metro lines, drawn station by station
     if pl["lines"]:
-        g = 0.22; im = cv2.addWeighted(im, 1 - g, np.full_like(im, 255 if th == "day" else 20), g, 0); d = data(); t0 = v.get("lines_at", 0.0 if first else 0.3)
+        g = v.get("fade", 0.22); im = cv2.addWeighted(im, 1 - g, np.full_like(im, 255 if th == "day" else 20), g, 0); d = data(); t0 = v.get("lines_at", 0.0 if first else 0.3)
         for i, o, r in pl["lines"]:
             col = tuple(int(x) for x in d["metro_col"][i]); r = _dense(r, 80); L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(r, axis=0).T))]); f = 1.0 if first else _smooth(prog(lt, t0, min(2.4, dur * 0.55)))
             if v.get("drawn") or o.get("drawn"): f = 1.0

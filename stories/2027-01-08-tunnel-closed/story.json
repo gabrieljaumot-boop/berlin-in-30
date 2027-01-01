@@ -28,6 +28,7 @@
    "visual": {
     "type": "citymap",
     "theme": "day",
+    "fade": 0.06,
     "lines": [
      {
       "name": "S1"
@@ -73,7 +74,7 @@
     ],
     "hot": 1,
     "at": 0,
-    "until": "@end",
+    "until": "@closing+0.15",
     "y": 340
    },
    "trains": [
@@ -100,6 +101,7 @@
    "visual": {
     "type": "citymap",
     "theme": "day",
+    "fade": 0.06,
     "lines": [
      {
       "name": "S1"
@@ -170,6 +172,7 @@
    "visual": {
     "type": "citymap",
     "theme": "day",
+    "fade": 0.06,
     "lines": [
      {
       "name": "S1"
@@ -270,6 +273,7 @@
    "visual": {
     "type": "citymap",
     "theme": "day",
+    "fade": 0.06,
     "lines": [
      {
       "name": "S1"
@@ -315,7 +319,6 @@
      }
     ]
    },
-   "photo": "File:Bahnsteig U-Bahn-Klosterstraße Berlin 3.jpg",
    "tick": [
     1,
     "@U8"
@@ -342,6 +345,7 @@
    "visual": {
     "type": "citymap",
     "theme": "day",
+    "fade": 0.06,
     "lines": [
      {
       "name": "S1"
@@ -394,7 +398,15 @@
      }
     ]
    },
-   "photo": "File:2019-08-07 Train on platform at U-Bahnhof Frankfurter Tor, Berlin.jpg",
+   "photo": "File:U-Bahnhof Berlin Friedrichstraße vom südlichen Zwischengeschoss.jpg",
+   "windows": [
+    {
+     "use": "photo",
+     "place": "Friedrichstraße",
+     "at": "@straight-0.1",
+     "focus": 0.75
+    }
+   ],
    "tick": [
     2,
     "@U6"
@@ -421,6 +433,7 @@
    "visual": {
     "type": "citymap",
     "theme": "day",
+    "fade": 0.06,
     "lines": [
      {
       "name": "S1"
@@ -548,6 +561,7 @@
    "visual": {
     "type": "citymap",
     "theme": "day",
+    "fade": 0.06,
     "lines": [
      {
       "name": "S1"
@@ -620,6 +634,7 @@
    "visual": {
     "type": "citymap",
     "theme": "day",
+    "fade": 0.06,
     "lines": [
      {
       "name": "S1"
@@ -656,16 +671,24 @@
       "at": -1,
       "secs": 1.0
      }
-    ],
-    "pins": [
-     {
-      "place": "Nordbahnhof",
-      "label": "Still waiting",
-      "color": "red",
-      "at": "@waiting"
-     }
     ]
    },
+   "trains": [
+    {
+     "kind": "walk",
+     "line": "S1",
+     "from": "Nordbahnhof",
+     "to": "Oranienburger Straße",
+     "at": "@someone",
+     "secs": 0.1,
+     "stop": 0,
+     "bear": true,
+     "emotion": "cold",
+     "size": 300,
+     "pop": true
+    }
+   ],
+   "outfit": "puffer",
    "pill": {
     "text": "FOLLOW  @BERLININ30",
     "at": "@waiting"

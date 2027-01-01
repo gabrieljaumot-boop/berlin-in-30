@@ -78,14 +78,15 @@ def check(story_path):
     known = {t.lower() for w in list(WORDS) + st.get("german", []) for t in re.split(r"[\s-]+", w) if t}
 
     # ---- structure
-    if sc[0]["visual"]["type"] != "hook": B.append("scene 1 is not a hook")
-    if sc[-1]["visual"]["type"] != "cta": B.append("last scene is not the cta ending")
+    new = st.get("one_shot") or st.get("board")                       # continuous-map and display reels (ber30/oneshot.py) have no hook / cta template
+    if not new and sc[0]["visual"]["type"] != "hook": B.append("scene 1 is not a hook")
+    if not new and sc[-1]["visual"]["type"] != "cta": B.append("last scene is not the cta ending")
     if not 6 <= len(sc) <= 9: Wn.append(f"{len(sc)} scenes (6-9 keeps a new visual every 2-4 s)")
-    hk = sc[0]["visual"]; hw = sum(len(l.split()) for l in hk.get("lines", []))
+    hk = sc[0]["visual"]; hw = sum(len(l.split()) for l in (sc[0].get("title") or {}).get("lines", [" ".join(map(str, r)) for b in (sc[0].get("board") or [])[:1] for r in b["rows"]])) if new else sum(len(l.split()) for l in hk.get("lines", []))
     # round 50 (87 reels): cover text of <= 4 words broke out 52% (21/40), 5-6 words 33%, 7+ words 18% (2/11, hold 40.5%)
     if hw > 6: Wn.append(f"cover text has {hw} words: 4 or fewer broke out 52%, 7+ only 18%. Keep the named thing + the price/twist")
     elif hw <= 4: G.append(f"short cover text ({hw} words)")
-    if not st.get("teaser"): Wn.append("no teaser (open loop)")
+    if not st.get("teaser") and not new: Wn.append("no teaser (open loop)")
     # round 5 (19 Dec 2026, 87 reels matched to their stories): reels with 70-80 spoken words broke out 67% (n=6), 80-90 40%, 90+ 36%
     tw = sum(len(re.findall(r"\w+", s_.get("say", ""))) for s_ in sc)
     if tw > 88: Wn.append(f"{tw} spoken words: reels with 70-80 words broke out 67% vs 36% at 90+. Cut to ~80 (one fact per scene)")
@@ -102,15 +103,15 @@ def check(story_path):
     # round 5: quiz scenes didn't help (49 reels with a guess broke out 33% vs 50% without; within 3-7 Dec 30% vs 39%)
     if sum(s_["visual"]["type"] == "guess" for s_ in sc):
         G.append("guess quiz: no lift in the data so far (33% vs 50% breakout): keep it only if the answer is a real surprise")
-    if len(sc) > 1 and sc[1]["visual"]["type"] == "headline":   # round 5: scene 2 as versus/split broke out 60-67%, as a headline 33%
+    if not new and len(sc) > 1 and sc[1]["visual"]["type"] == "headline":   # round 5: scene 2 as versus/split broke out 60-67%, as a headline 33%
         Wn.append("scene 2 is a plain headline: scene 2 as 'versus' or 'split' broke out 60-67% vs 33% for a headline. Show the comparison or the new fact")
-    if "?" not in sc[-1].get("say", ""): Wn.append("ending has no question tied to the hook")
+    if "?" not in sc[-1].get("say", "") and not new: Wn.append("ending has no question tied to the hook")
     emos = [s.get("emotion") for s in sc]
     for k in range(1, len(sc)):
         if emos[k] and emos[k] == emos[k - 1]: Wn.append(f"scenes {k}+{k + 1}: same Bärli emotion '{emos[k]}' twice in a row")
     types = [s["visual"]["type"] for s in sc]
     for k in range(2, len(sc)):
-        if types[k] == types[k - 1] == types[k - 2] and not all(s.get("toon") for s in sc[k - 2:k + 1]): Wn.append(f"scenes {k - 1}-{k + 1}: three '{types[k]}' layouts in a row look repetitive")
+        if not new and types[k] == types[k - 1] == types[k - 2] and not all(s.get("toon") for s in sc[k - 2:k + 1]): Wn.append(f"scenes {k - 1}-{k + 1}: three '{types[k]}' layouts in a row look repetitive")
 
     # ---- timing / pace
     if timing and len(timing) != len(sc):

@@ -88,7 +88,10 @@ def trains(rd, img, sc, k, lt, t):
         if tr.get("bear"):
             e = tr.get("emotion", "happy"); e = tr.get("then", "shock") if tr.get("crash") and hit > 0 else e; m = rd.mascot.mouth(t); eyes = e if e not in ("worried", "think") else "normal"
             b = dict(mouth=m, blink=rd.mascot.blink(t) if eyes == "normal" else 0, arms=(200, -20), look=(0, .2), brows=1.0 if e == "shock" else -.6 if e == "worried" else 0, smile=-1 if e in ("worried", "sad") else .7, eyes=eyes, sweat=1.0 if e == "worried" else 0.0, t=t)
-        pop = ease_back(prog(lt, a, .3)) if tr.get("pop") else 1.0; im = car(tr.get("kind", "sbahn"), tr.get("text", ""), b); paste(img, im, x + tr.get("dx", 0), y - 40 * sz, scale=sz / 2 * pop, rot=rot)
+        pop = (ease_back(prog(lt, a, .3)) if tr.get("pop") else 1.0) * (1.0 if tr.get("stay") else 1 - ease_out(prog(lt, dur - .22, .2)))
+        if tr.get("kind") == "walk":                                  # no vehicle: Bärli himself stands or walks there
+            im = draw_bear(300, **dict(b or {}, wear=rd.mascot.outfit(sc)[0])); paste(img, im, x + tr.get("dx", 0), y - 180 * sz * pop, scale=sz * pop, rot=rot); continue
+        im = car(tr.get("kind", "sbahn"), tr.get("text", ""), b); paste(img, im, x + tr.get("dx", 0), y - 40 * sz, scale=sz / 2 * pop, rot=rot)
 
 # ------------------------------------------------------------------ photos that open out of the map
 def window(rd, img, sc, k, lt):
