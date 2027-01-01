@@ -1,6 +1,0 @@
-+ Berlin Nachtbus BVG bei Nacht
-+ Taxi Berlin Nacht
-+ Bushaltestelle Berlin Nacht BVG
-video: Berlin bus night
-BVG Anzeige Haltestelle Abfahrt DAISY
-+ Taxistand Berlin Taxi
