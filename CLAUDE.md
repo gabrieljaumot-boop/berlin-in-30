@@ -264,13 +264,20 @@ Line names (U7, S41) are read "U seven", "S forty-one" automatically. English ha
     he IS the thing `doenersuit pretzelsuit berliner asparagus avocado mate tvtower trabi ubahnsuit movingbox dustbin mirrorball` ·
     animals `fox boar raccoon pigeon unicorn dino bee bunny` · festivals `dirndl lederhosen carnival jester pirate vampire ghost witch pumpkin hippie` ·
     characters `superhero astronaut robot ninja king knight wizard groom bride grandma`. Topics of each: `wardrobe.OUT[name]["tags"]`; the QA suggests from them.
+  - 68 more (1 Jan 2027, `ber30/closet.py` + `suits.py`): work `postie barber beekeeper mechanic chimneysweep nurse teacher photographer reporter pizzaiolo iceseller bellhop` ·
+    stage + style `busker mime ballet maestro clown gamer aerobics dandy flapper spy` (dandy / flapper = 1920s Berlin) · sport `lifeguard referee climber pingpong karate varsity` ·
+    home + weather `duvet raincape overslept knit` · he IS Berlin `currywurst sbahn bus gate wall trafficlight litfass` · he IS the thing `parcel letter piggybank receipt washer radiator clock` ·
+    food `coffeecup icecream pizza burger egg pineapple mushroom cactus` · animals `crow duck squirrel panda frog owl cat hedgehog` · characters `mummy skeleton alien viking cupid roman`.
+    Best for the topic itself: letter = post from the Amt, receipt = prices, radiator = heating bill, piggybank = saving, sbahn / bus = transport news. Big suits are wide: captions cover their lower edge.
+  - 26 more expressions (`ber30/faces_more.py`): `facepalm peekaboo salute chefskiss eyeroll sideeye joytears gasp lipbite stuffed brainfreeze dreamy frozen calculating loading melting shrugging
+    grinning jealous listening searching yawning squinting spicy bubblegum singing` (calculating = prices, loading = Bürgeramt or slow apps, searching = flats, spicy = food, frozen = cold).
   - Expressions (when to use: `faces.MEANS`): `proud kiss scheming confused suspicious blushing crying furious disgusted sick scared relieved bored tired mindblown drooling munch whistle
     shush determined begging hypnotised ouch hot yay skeptical deadpan nervous sneeze angel devil zen broke idea speechless pout starstruck offended giggle`.
     They move by themselves (tears, steam, blinking) and bring their own gesture (finger on the lips, paws on the head); scene `"gesture": false` keeps the old arms.
   - Glasses of an outfit (diva, disco, startup, cyclist...) hide the eyes: no `crying` / `starstruck` / `broke` with them.
   - In drawn sets: toon `"roba": "punk"` in the sets that have it; in code `bear(p, x, y, size, "shush", wear="ninja")` (arms and hat come by themselves, `hat="none"` = bare).
   - **Arms must never look odd (Gabriel, 1 Jan 2027: "els braços fan formes rares.. aixo no hauria de ser aixi")**: Bärli is a puppet of layers in `mascot.draw_bear(..., hat=, tilt=, lean=, sway=)`. Never bend or warp the finished picture, and pass the hat there too.
-  - New outfit: a function with `@outfit(...)` in `ber30/wardrobe.py` / `costumes.py`, cloth from `ber30/tailor.py`. No red hat + white pompom, no green with red, no blue with yellow, no sacred or traditional dress as a joke.
+  - New outfit: a function with `@outfit(...)` in `ber30/wardrobe.py` / `costumes.py` / `closet.py` / `suits.py`, cloth from `ber30/tailor.py`. No red hat + white pompom, no green with red, no blue with yellow, no sacred or traditional dress as a joke.
   Old `"outfit": "beanie"/"summer"/"santa"` still work (read as hats). NO blue + yellow together (Gabriel: reads as the Ukrainian flag).
   Change outfit/prop per scene when the topic changes inside the reel. New pieces: `mascot.WEAR` / `mascot._prop` / `fx.outfit`.
 - **Signature ending** (automatic): jingle, the logo slab slams onto the pavement, Bärli winks and salutes.
