@@ -132,6 +132,7 @@ def apply_defaults(story, base):
         story.setdefault("hook_style", "full"); story.setdefault("scene_style", "full"); story.setdefault("loop", True)
         # Gabriel, 15 Dec 2026: no sudden zooms (no jump cuts, no hook snap-in, no punch-ins on beats); scene transitions stay
         story.setdefault("jumps", False); story.setdefault("snap", False); story.setdefault("punches", False)
+    if story.get("clean"): story.setdefault("floor", "none")   # clean look: no pavement under the ending
     return story
 
 def main(path, preview_only=False):

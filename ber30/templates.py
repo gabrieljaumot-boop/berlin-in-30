@@ -225,7 +225,7 @@ def hook(img, lt, dur, v, t, inst):
         a0 = rot0 + k * 2 * math.pi / n; a1 = a0 + math.pi / n * 0.55
         dr.polygon([(cx0, cy0), (cx0 + R * math.cos(a0), cy0 + R * math.sin(a0)), (cx0 + R * math.cos(a1), cy0 + R * math.sin(a1))], fill=tuple(v.get("_hot", YEL)) + (40,))
     if not full: img.alpha_composite(rays)
-    if v.get("sticker"):
+    if v.get("sticker") and not v.get("_clean"):
         from . import brand
         tn = v.get("_topic", "news"); tc = v.get("_tcol") or brand.TOPICS.get(tn, brand.TOPICS["news"])[0]
         if v.get("sticker_color"): tc = _col(v, "sticker_color", "yellow")

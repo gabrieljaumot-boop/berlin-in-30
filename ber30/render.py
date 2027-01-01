@@ -497,11 +497,23 @@ class Renderer:
         for sc_ in story["scenes"]:
             if sc_["visual"]["type"] in ("myth", "rank", "map", "citymap", "split"): sc_["visual"]["_hot"] = brand.hot_colour(story)
             if sc_["visual"]["type"] == "guess": sc_["visual"]["_cd"] = sc_.get("pause", 2.0); sc_["visual"]["_hot"] = brand.hot_colour(story)
-        v0["_tcol"] = self.tcol; v0["_hot"] = brand.hot_colour(story)
+        v0["_clean"] = bool(story.get("clean")); v0["_tcol"] = self.tcol; v0["_hot"] = brand.hot_colour(story)
         if story["scenes"][-1]["visual"]["type"] == "cta" and story.get("follow_reasons", True):
             story["scenes"][-1]["visual"]["_reason"] = brand.follow_reason(story)
         v0.setdefault("icon_x", Mascot.COVERS[Mascot.cover_style(story)][4])
-    def header(self, img, t, i):
+    def _said(self, i):
+        """Clean look: second of the scene when the voice reaches the big words (0 = from the start)."""
+        if not hasattr(self, "_sd"): self._sd = {}
+        if i not in self._sd:
+            import re as _re
+            v = self.story["scenes"][i]["visual"]; at = 0.0; n = lambda x: _re.sub(r"[^\wäöüß]", "", str(x).lower())
+            if self.story.get("clean") and i > 0 and v["type"] in ("number", "headline") and not self.story["scenes"][i].get("_card"):
+                want = [n(x) for x in str(v.get("value") or v.get("title") or "").split() if len(n(x)) > 1 and n(x) not in ("the", "under", "over", "from", "not", "no", "and")]
+                hit = [w[0] - self.starts[i] for ch in self.chunks for w in ch if self.starts[i] - .01 <= w[0] < self.ends[i] and want and n(w[2]) == want[0]]
+                if hit and hit[0] < self.ends[i] - self.starts[i] - .9: at = max(0.0, hit[0] - .25)
+            self._sd[i] = at
+        return self._sd[i]
+    def _name(self, img, i):
         img.alpha_composite(brand.logo(68), (58, 252))
         img.alpha_composite(text_layer("BERLIN IN 30", font(MONT, 34, "Black"), WHITE, stroke=3, stroke_fill=NAVY), (140, 252))
         tag = getattr(self, "_tag", None)
@@ -513,6 +525,11 @@ class Renderer:
             if dark: tl = text_layer(tag, font(MONT, 20, "Black"), NAVY)
             dd.rounded_rectangle((141, 292, 141 + tl.width + 18, 292 + tl.height + 6), radius=(tl.height + 6) // 2, fill=tuple(self.tcol) + (255,))
             img.alpha_composite(tl, (150, 295))
+    def header(self, img, t, i):
+        clean = self.story.get("clean")                               # "clean": true (1 Jan 2027): only a small logo and the credit, nothing on the first frames
+        if clean:
+            if i > 0 or t > 2.5: img.alpha_composite(brand.logo(56), (60, 258))
+        else: self._name(img, i)
         sc_ = self.story["scenes"][i]
         cr = sc_.get("vcredit") if sc_.get("video_path") and not sc_.get("_card") and sc_["visual"]["type"] != "map" else sc_.get("credit")
         if cartoon.spec(sc_) and not cartoon.shows_photo(cartoon.spec(sc_), t - self.starts[i]): cr = None
@@ -529,7 +546,7 @@ class Renderer:
             s = ("Video: " if (cr is sc_.get("vcredit") or (cu and cr is cu.get("vcredit"))) else "Photo: ") + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 480, "SemiBold", 18)
             text(img, s, f, W - 150 - text_layer(s, f, WHITE).width / 2, 290, (220, 225, 235))
         d = ImageDraw.Draw(img)
-        if not getattr(self, "_still", False):                   # story-style segmented progress: one segment per scene
+        if not getattr(self, "_still", False) and not clean:     # story-style segmented progress: one segment per scene
             x0, x1, gap = 60, W - 60, 8; L = x1 - x0
             for k, (a_, b_) in enumerate(zip(self.starts, self.ends)):
                 sx0 = x0 + L * a_ / self.T + (gap / 2 if k else 0); sx1 = x0 + L * b_ / self.T - (gap / 2 if k < len(self.starts) - 1 else 0)
@@ -566,9 +583,12 @@ class Renderer:
             brand.photo_card(sl, self.bg.photo_at(i, lt), W / 2, 1190 if vis["type"] == "number" else 1105, lt, e - s, rot=(-3 if i % 2 else 3), inst=(i == 0), label=(sc.get("where") if self.story.get("where_labels") else None))
         else:
             if sc.get("_fullbg"): vis = dict(vis); vis.pop("icon", None); vis["_full_bg"] = True
-            TEMPLATES[vis["type"]](sl, lt, e - s, vis, t, i == 0)
+            TEMPLATES[vis["type"]](sl, lt - self._said(i), e - s, vis, t, i == 0)
+        if self.story.get("clean") and i > 0 and vis["type"] in ("headline", "number", "question", "icon_text") and not sc.get("hold"):   # the big words make their point, then leave the picture alone
+            w_ = self._said(i); q = 1.0 if lt < w_ else prog(lt, min(max(w_ + 1.6, (e - s) * .55), e - s - .3), .3)
+            if q > 0: sl.putalpha(sl.getchannel("A").point(lambda v: int(v * (1 - q))))
         sl = sl.resize((int(W * GS), int(H * GS)), Image.BILINEAR)
-        tz = self.story.get("teaser"); tz_on = bool(tz and tz.get("from", 1) <= i <= tz.get("to", 99)) and not getattr(self, "_still", False)
+        tz = self.story.get("teaser"); tz_on = bool(tz and not self.story.get("clean") and tz.get("from", 1) <= i <= tz.get("to", 99)) and not getattr(self, "_still", False)
         if sc.get("_fullbg"):                                       # look v5: soft dark halo under all text so it reads on any photo
             q = sl.getchannel("A").resize((sl.width // 4, sl.height // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5))
             q = q.point(lambda v: min(255, int(v * 1.6))).resize(sl.size, Image.BILINEAR)
@@ -590,7 +610,7 @@ class Renderer:
                 # slides in from the left into the free band between the photo card and the captions (Bärli stands right), no zoom
                 x_ = rh.get("x", 400) - (W * 0.9) * (1 - ease_back(p_)) - 260 * ease_out(out_)
                 paste(img, lay_, x_, rh.get("y", 1325), alpha=1 - out_, rot=rh.get("rot", -7))
-        if i == len(self.starts) - 1 and vis["type"] == "cta":
+        if i == len(self.starts) - 1 and vis["type"] == "cta" and not self.story.get("clean"):
             brand.end_stamp(img, lt, vis.get("follow_at", max(1.6, (e - s) - 1.8)), self.tcol, self.story.get("topic") in ("money", "plans") and not cartoon.spec(sc))
         if getattr(self, "_still", False): return img.convert("RGB")
         if tz_on:

@@ -62,7 +62,9 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
   `cuts`, `rails`; `trains` (sbahn, ubahn, regio, bus, walk) have Bärli at the wheel, `windows` open photos / video out of their place, story `count` + scene `tick` fill "WAYS AROUND 1 2 3". For transport, routes, areas.
 - **`"board": true`** (example `stories/2027-01-09-bvg-taxi`): a stop's LED display is the only headline; scene `"board": [{"at": "@word", "rows": [["NIGHT BUS", "+14 min"]]}]` changes on the spoken word. Real photos or
   drawn sets fill the screen below. For rules, prices, times, deadlines. Every number on it is a fact: check it.
-- Both: no hook / cta template needed, times are `"@word±s"`, sounds only for things that move (doors, rail, brake, relay). Keep the title until after the vehicle has passed it.
+- **`"clean": true`** (any normal reel, off by default): no name, tag, progress bar, teaser, sticker or pavement, logo only after 2.5 s; in `number` / `headline` scenes the big words appear when the voice says them and then
+  leave the photo alone (`"hold": true` on a scene keeps them). Compare it in the same test.
+- one_shot and board: no hook / cta template needed, times are `"@word±s"`, sounds only for things that move (doors, rail, brake, relay). Keep the title until after the vehicle has passed it.
 - Plan, January topics and sources: the doc "Berlin in 30: pla per millorar els reels".
 
 ## Daily routine (scheduled run)
