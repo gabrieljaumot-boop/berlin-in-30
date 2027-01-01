@@ -8,7 +8,7 @@ from .templates import TEMPLATES, pose_keys
 from . import mascot
 from .mascot import draw_panot
 from . import fx as emofx
-from . import brand, cartoon, bigmap
+from . import brand, cartoon, bigmap, faces, wardrobe
 
 GS, GOY = 0.92, -22   # graphics layer below the Instagram top bar (safe zone: top 220 px, bottom 340 px, right 120 px)   # graphics layer scale / y offset
 
@@ -297,13 +297,13 @@ class Mascot:
         1-25 Dec the Santa hat stays on whatever the clothes, unless "hat" is set explicitly (Gabriel, 8 Dec 2026)."""
         o = sc.get("outfit", self.story.get("outfit")); hat = sc.get("hat", self.story.get("hat"))
         from .mascot import WEAR
-        if o in self.HATS and o not in WEAR: hat, o = (hat or o), None
+        if (o in self.HATS or o in wardrobe.HATS) and o not in WEAR and o not in wardrobe.OUT: hat, o = (hat or o), None
         if o == "nye": o, hat = "party", (hat or "party")
         if hat is None:
             import datetime
             try: dd = datetime.date.fromisoformat(self.story.get("date", "")[:10])
             except Exception: dd = datetime.date.today()
-            hat = "santa" if (dd.month == 12 and dd.day <= 25) else self.OWN_HAT.get(o)
+            hat = "santa" if (dd.month == 12 and dd.day <= 25) else wardrobe.OUT[o]["hat"] if o in wardrobe.OUT else self.OWN_HAT.get(o)
         return o, (None if hat == "none" else hat)
     def outfit_extra(self, sc):
         """per-reel outfit colour + the thing Bärli holds (story or scene "outfit_colour", "prop")"""
@@ -327,6 +327,11 @@ class Mascot:
         if emo == "shock": br = max(br, 1.0)
         if emo in ("grumpy", "smug", "sleepy", "dizzy", "cold"): br = 0.0 if emo != "grumpy" else -0.9
         if emo == "grumpy": smile = -0.4
+        po = faces.POSTURE.get(emo, {}) if emo in faces.FACES else {}          # the newer expressions bring their own gesture ("gesture": false keeps the scene's pose)
+        reach = None
+        if po and sc.get("gesture", True):
+            la, ra = po.get("arms", (la, ra)); reach = list(po.get("reach", (None, None)))
+            if sc.get("prop", self.story.get("prop")): reach[1] = None          # that paw is busy
         # signature sign-off: on the branded ending Panot always winks and salutes (same gesture every reel)
         if k == len(self.starts) - 1 and sc["visual"]["type"] == "cta":
             fa = sc["visual"].get("follow_at", max(1.6, (self.ends[k] - self.starts[k]) - 1.8))
@@ -339,12 +344,13 @@ class Mascot:
         # entrance pop + jumps
         squash = 0.9 * math.exp(-lt * 6) * math.cos(lt * 18) + 0.4 * m * math.sin(t * 9)
         jump = 0.0
-        if emo in ("happy", "star", "euro", "heart", "shock", "party", "yum", "aww") or sc.get("jump"):
+        if emo in ("happy", "star", "euro", "heart", "shock", "party", "yum", "aww") or po.get("jump") or sc.get("jump"):
             if lt < 0.5: jump = math.sin(math.pi * lt / 0.5)
         bounce = abs(math.sin(t * 7)) * 22 * m
         rot = 5 * math.sin(t * 1.7) + 5 * m * math.sin(t * 8.5)
         if emo == "worried": rot += 3 * math.sin(t * 25) * (lt < 0.6)
         if emo == "cold": rot += 2.5 * math.sin(t * 45)                  # shivering
+        if po.get("shake"): rot += po["shake"] * math.sin(t * 47)
         if emo == "dizzy": rot += 9 * math.sin(t * 3.5)                   # wobbling
         if emo == "party": bounce += 26 * abs(math.sin(t * 8.5))          # dancing on the beat
         if emo == "shy": rot += 6
@@ -374,11 +380,11 @@ class Mascot:
         rot += 14 * hop * (1 if cur < prev else -1)
         sway = 14 * math.sin(t * 0.9)
         wear, hat = self.outfit(sc); wcol, prop = self.outfit_extra(sc)
-        lay = draw_panot(size, mouth=m, blink=self.blink(t) if eyes in ("normal", "shock", "shy", "aww") else 0, arms=(la, ra), look=(lx, ly),
-                         brows=br, squash=squash, smile=smile, eyes=eyes, sweat=sweat, t=t, wear=wear, wear_col=wcol, prop=prop)
+        lay = draw_panot(size, mouth=m, blink=self.blink(t) if eyes in ("normal", "shock", "shy", "aww") + faces.BLINKS else 0, arms=(la, ra), look=(lx, ly),
+                         brows=br, squash=squash, smile=smile, eyes=eyes, sweat=sweat, t=t, wear=wear, wear_col=wcol, prop=prop, reach=reach, ears=wardrobe.ears(hat))
         lay = emofx.outfit(lay, hat, size)
         # the body is soft: the head follows late, nods on loud syllables, and each mood has its own posture
-        lag = math.sin(t * 1.7 - .9); tilt = -4.5 * lag + 7 * (m - .25) * math.sin(t * 4.1) + 5 * lx + {"think": 9, "aww": 10, "shy": 12, "sad": 8, "smug": -8, "cheeky": 10, "sleepy": 11, "love": 8}.get(emo, 0); lean = 3.2 * math.sin(t * 1.7) + 4 * m * math.sin(t * 5.3) + {"shock": -7, "smug": -5, "sad": 4, "grumpy": 3}.get(emo, 0)
+        lag = math.sin(t * 1.7 - .9); tilt = -4.5 * lag + 7 * (m - .25) * math.sin(t * 4.1) + 5 * lx + {"think": 9, "aww": 10, "shy": 12, "sad": 8, "smug": -8, "cheeky": 10, "sleepy": 11, "love": 8}.get(emo, po.get("tilt", 0)); lean = 3.2 * math.sin(t * 1.7) + 4 * m * math.sin(t * 5.3) + {"shock": -7, "smug": -5, "sad": 4, "grumpy": 3}.get(emo, po.get("lean", 0))
         if emo == "shock" and lt < .5: lean -= 9 * math.sin(math.pi * lt / .5)
         if move == "dance" or emo == "party": tilt += 11 * math.sin(t * 6.5 - .8); lean += 7 * math.sin(t * 6.5)
         tilt += 16 * hop * (1 if cur > prev else -1); lay = mascot.bend(lay, size, tilt, lean)
@@ -399,7 +405,7 @@ class Mascot:
         emofx.speed_lines(img, px, py - 40, 1 if cur > prev else -1, hop)
         paste(img, lay, px, py, rot=rot)
         fxemo = "shrug" if (sc.get("pose") == "shrug" and emo == "normal") else emo
-        emofx.draw(img, fxemo, px, py - 230 * size / 250, lt + (0.3 if k == 0 else 0), t, size=size)
+        emofx.draw(img, fxemo, px, py - 230 * size / 250, lt + (0.3 if k == 0 else 0), t, size=size, side=-1 if prop else None)
 
 # ---------- frames ----------
 _SELF = None

@@ -351,6 +351,10 @@ def check(story_path):
                 "puffer + coffee" if re.search(r"winter|snow", txt_l) else
                 "tourist look on the Selfie-Stick side, ticket/money prop" if ser_l == "TOURIST VS LOCAL" else
                 "money / ticket / bag prop" if top_l == "money" else "an outfit or prop that fits the topic")
+        try:
+            from . import wardrobe; more_ = wardrobe.suggest(txt_l)
+            if more_: tip_ = " / ".join(more_) + f" (or {tip_})"
+        except Exception: pass
         Wn.append(f"Bärli wears nothing for this video: Gabriel wants him dressed for each reel (\"outfit\" / \"prop\"). Idea: {tip_}")
     else:
         G.append("Bärli dressed for the topic")

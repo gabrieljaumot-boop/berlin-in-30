@@ -11,10 +11,12 @@ def _heart(d, x, y, r, col):
     d.ellipse((x - r, y - r * 0.75, x, y + r * 0.2), fill=col); d.ellipse((x, y - r * 0.75, x + r, y + r * 0.2), fill=col)
     d.polygon([(x - r * 0.98, y - r * 0.15), (x + r * 0.98, y - r * 0.15), (x, y + r)], fill=col)
 
-def draw(img, emo, x, y, lt, t, size=250):
+def draw(img, emo, x, y, lt, t, size=250, side=None):
     """x, y = top-centre of Panot's head. lt = time in current scene."""
     d = ImageDraw.Draw(img); s = size / 250; a = ease_out(prog(lt, 0.05, 0.25))
     if a <= 0: return
+    from . import faces
+    if emo in faces.FACES: faces.draw_effects(img, emo, x, y, lt, t, size, side); return
     if emo == "shock":
         pop = ease_back(prog(lt, 0.05, 0.3)) * (1 + 0.08 * math.sin(t * 14))
         for k, dx in enumerate((-30, 30)):
@@ -139,9 +141,11 @@ def speed_lines(img, x, y, direction, strength, size=250):
 def outfit(lay, kind, size):
     """Seasonal props drawn onto Panot's own layer (so they move/rotate with him)."""
     if not kind or kind == "none": return lay
-    P = int(0.7 * size); big = Image.new("RGBA", (lay.width + 2 * P, lay.height + 2 * P), (0, 0, 0, 0)); big.alpha_composite(lay, (P, P)); lay = big
+    P = int((0.95 if kind in ("towerball", "wizardhat") else 0.7) * size); big = Image.new("RGBA", (lay.width + 2 * P, lay.height + 2 * P), (0, 0, 0, 0)); big.alpha_composite(lay, (P, P)); lay = big
     d = ImageDraw.Draw(lay); s = size / 250
     cx, top = lay.width / 2, lay.height / 2 - 0.785 * size
+    from . import wardrobe
+    if kind in wardrobe.HATS: return wardrobe.put_hat(lay, kind, size)
     if kind == "santa":
         tip = (cx + 150 * s, top - 70 * s)
         d.polygon([(cx - 125 * s, top + 8 * s), (cx + 120 * s, top + 8 * s), (cx + 100 * s, top - 40 * s), tip, (cx + 70 * s, top - 112 * s),

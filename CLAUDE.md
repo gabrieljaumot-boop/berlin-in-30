@@ -241,6 +241,21 @@ Line names (U7, S41) are read "U seven", "S forty-one" automatically. English ha
   `phone` `ticket` `gift` `bag` `book` `money` `balloon` `camera`. `"outfit_colour": [r, g, b]` recolours the clothes for one reel.
   Each outfit brings its own hat, but 1–25 December the Santa hat stays on whatever the clothes (only an explicit `"hat"` replaces it).
   **Nothing Christmassy after Christmas (Gabriel, 26 Dec 2026)**: no Santa hat, no `xmas` jumper, and nothing that only looks like it (red + white hat with a pompom, green + red clothes).
+- **85 more outfits + 39 more expressions (Gabriel, 1 Jan 2027: "moltes més expressions i moltíssimes més vestimentes")**. Same keys (`"outfit"`, `"emotion"`), story or scene.
+  A reel should use a NEW look: don't repeat an outfit within 7 days, and change the expression every scene. Look at them: `python -m ber30.wardrobe sheet out.jpg [names]` / `faces out.jpg [names]`.
+  - Outfits by topic (each brings its own hat; `"hat": "none"` = bare head; `"hat"` also takes any hat name from `wardrobe.HATS`):
+    jobs `baker barista kebab firefighter binman doctor judge graduate handyman painter bouncer dj scientist pilot waiter courier` ·
+    nights + style `punk raver goth disco rocker hiphop diva glitter denim hipster startup` · home + weather `bathrobe wintercoat flu sauna gardener` ·
+    sport `swim diver cyclist runner skater boxer yoga skier hockey basketball tennis hiker sailor` ·
+    he IS the thing `doenersuit pretzelsuit berliner asparagus avocado mate tvtower trabi ubahnsuit movingbox dustbin mirrorball` ·
+    animals `fox boar raccoon pigeon unicorn dino bee bunny` · festivals `dirndl lederhosen carnival jester pirate vampire ghost witch pumpkin hippie` ·
+    characters `superhero astronaut robot ninja king knight wizard groom bride grandma`. Topics of each: `wardrobe.OUT[name]["tags"]`; the QA suggests from them.
+  - Expressions (when to use: `faces.MEANS`): `proud kiss scheming confused suspicious blushing crying furious disgusted sick scared relieved bored tired mindblown drooling munch whistle
+    shush determined begging hypnotised ouch hot yay skeptical deadpan nervous sneeze angel devil zen broke idea speechless pout starstruck offended giggle`.
+    They move by themselves (tears, steam, blinking) and bring their own gesture (finger on the lips, paws on the head); scene `"gesture": false` keeps the old arms.
+  - Glasses of an outfit (diva, disco, startup, cyclist...) hide the eyes: no `crying` / `starstruck` / `broke` with them.
+  - In drawn sets: toon `"roba": "punk"` in the sets that have it; in code `bear(p, x, y, size, "shush", wear="ninja")` (arms and hat come by themselves, `hat="none"` = bare).
+  - New outfit: a function with `@outfit(...)` in `ber30/wardrobe.py` / `costumes.py`, cloth from `ber30/tailor.py`. No red hat + white pompom, no green with red, no blue with yellow, no sacred or traditional dress as a joke.
   Old `"outfit": "beanie"/"summer"/"santa"` still work (read as hats). NO blue + yellow together (Gabriel: reads as the Ukrainian flag).
   Change outfit/prop per scene when the topic changes inside the reel. New pieces: `mascot.WEAR` / `mascot._prop` / `fx.outfit`.
 - **Signature ending** (automatic): jingle, the logo slab slams onto the pavement, Bärli winks and salutes.

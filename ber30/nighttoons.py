@@ -4,7 +4,7 @@ import skia
 from .common import W, H, clamp, ease_out, ease_back, prog
 from .toonkit import *
 from .toonparts import *
-from . import decor
+from . import decor, kiez
 from .cartoon import _seed, _cloud, confetti
 
 BOUNCERS = [dict(style="bald", beard=True, hair=(52, 40, 44), skin=(242, 192, 152), cut="jacket", top=(34, 32, 46)), dict(style="bun", beard=False, hair=(40, 34, 46), skin=(156, 104, 72), cut="puffer", top=(46, 42, 60)),
@@ -150,7 +150,7 @@ def _entrada(k):
 def _hall(p, v, c, open_=.55, t=0.0, wall=(58, 50, 84)):
     """Entrance from close by. The place changes with every reel (LLOCS) unless `lloc` names one."""
     k = _lloc(v); name = v.get("name")
-    if k == "mao": p.image(decor.brick_wall(tuple(wall)), 0, 0); p.glow(320, 760, 620, c, .45); p.image(decor.cobbles(0.0), 0, 1236)
+    if k == "mao": p.image(decor.brick_wall(tuple(wall)), 0, 0); p.glow(320, 760, 620, c, .45); p.image(kiez.voravia(0.0), 0, 1236)
     else: p.image(_entrada(k), 0, 0); p.glow(320, 860, 560, MOOD[k][1], .28)
     if k in ("contenidor", "pati"): decor.fairy(p, 560, t, 15, 60); decor.fairy(p, 380, t + 1, 12, 80)
     if k == "soterrani":
@@ -262,7 +262,7 @@ DECO = {"techno": ((52, 40, 96), 2), "disco": ((132, 46, 120), 0), "latin": ((19
 def pisos(p, lt, dur, v, t, first):
     """A building cut open: every floor is a different party. rooms: list of rows, each a list of [kind, label]; kinds: DECO keys; focus: [row, col] lights one room (others dim) from `at`; pop rooms one after another until `until`."""
     R = v["rooms"]; sky(p, 0); moon(p, 940, 250); y0, y1 = v.get("y0", 900), 1440; h = (y1 - y0) / len(R); x0, x1 = 50, 1030; i = 0; tot = sum(len(r) for r in R); un = v.get("until", 1.4); fo = v.get("focus"); beat = abs(math.sin(t * 6.4))
-    p.image(skyline(True), 0, 560); p.image(decor.cobbles(0.0), 0, 1420); p.glow(540, 1470, 620, (255, 190, 120), .4, ry=120); [tree(p, x, 1446, .9, (44, 74, 78)) for x in (-6, 1090)]
+    p.image(skyline(True), 0, 560); p.image(kiez.voravia(0.0), 0, 1420); p.glow(540, 1470, 620, (255, 190, 120), .4, ry=120); [tree(p, x, 1446, .9, (44, 74, 78)) for x in (-6, 1090)]
     p.poly([(x0 - 26, y0 - 6), (x0 + 60, y0 - 74), (x1 - 60, y0 - 74), (x1 + 26, y0 - 6)], (140, 70, 66), ol((140, 70, 66)), 6); p.rr(x0 - 16, y0 - 12, x1 + 16, y1 + 6, 4, (112, 92, 100), INK, 7); [p.rr(x, y0 - 128, x + 44, y0 - 66, 3, (150, 84, 74), INK, 5) for x in (210, 800)]; [p.ell(232 + 590 * q + 26 * z, y0 - 140 - 90 * z, 12 + 22 * z, None, (200, 190, 220), None, a=.35 * (1 - z), blur=7) for q in (0, 1) for z in [(t * .4 + q * .5) % 1]]; decor.fairy(p, y0 - 34, t, 15, 20)
     for j, row in enumerate(R):
         w = (x1 - x0) / len(row)
@@ -295,7 +295,11 @@ def punks(p, lt, dur, v, t, first):
     for k, x in enumerate((310, 540, 770)): punk(p, x, 1420, 1.2 if k == 1 else 1.06, k, t * 1.25)
     x, y = 540, 1420 - 14 * abs(math.sin(t * 7.5 + 1)); c = (240, 196, 60)
     with p.at(x + 6, y - 190, 1.2, rot=-24 + 5 * math.sin(t * 8)): p.rr(20, -9, 170, 9, 3, (120, 76, 54), INK, 4); p.rr(166, -18, 204, 18, 5, (40, 36, 46), INK, 4); p.path(soft([(-80, -56), (34, -18), (34, 18), (-80, 56), (-46, 0)], 10), c, ol(c), 5); [p.line([(-50, q), (170, q)], WHITE, 1.6, .8) for q in (-4, 0, 4)]
-    for k, xx in enumerate((60, 230, 400, 690, 860, 1020)): j = 30 * abs(math.sin(t * 8 + k)); p.limb([(xx, 1660), (xx - 6, 1560 - j), (xx + 4, 1500 - j)], (30, 24, 40), 44, None); [p.limb([(xx + 4 + q, 1500 - j), (xx + 4 + q * 1.3, 1452 - j)], (30, 24, 40), 14, None) for q in (-16, 18)]
+    from .partytoons import esquena
+    tops = ((64, 34, 44), (38, 40, 54), (74, 40, 30), (40, 34, 58), (54, 30, 40)); hairs = ((232, 74, 140), (36, 30, 38), (96, 210, 120), (70, 46, 40), (70, 150, 232))
+    for k, xx in enumerate((60, 300, 540, 790, 1020)):
+        hop_ = 30 * abs(math.sin(t * 7 + k * .9)); u = [(-150, -470 - 30 * math.sin(t * 7 + k)), (150, -430 - 30 * math.cos(t * 7 + k))]
+        esquena(p, xx, 1960 - hop_ + 30 * (k % 2), 1.05, t + k * .3, top=tops[k], hair=hairs[k], style=("bun", "short", "long")[k % 3], rim=(255, 110, 90), arms=u if k != 2 else None, lean=4 * math.sin(t * 3.5 + k))
 
 SETS = {"punks": punks, "club_ext": club_ext, "porta": porta, "marato": marato, "pisos": pisos}
 def _ev(v, d, f):

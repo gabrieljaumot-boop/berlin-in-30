@@ -143,6 +143,7 @@ HAIRS = [(66, 44, 44), (128, 78, 46), (228, 174, 88), (44, 40, 54), (200, 98, 52
 TOPS = [(226, 78, 80), (56, 126, 206), (246, 182, 64), (66, 164, 124), (146, 96, 198), (236, 130, 70), (236, 232, 226), (40, 150, 166)]
 STYLES = ["short", "bun", "long", "curly", "cap", "bald", "pony", "beanie"]; CUTS = ["hoodie", "stripes", "jacket", "tee", "shirt", "knit"]
 RIM = [(255, 170, 220)]          # colour of the back light on people
+NOW = {}          # what is being drawn: set (name), kiez (street furniture asked for by the story); cartoon.frame fills it
 SHIFT = [0]          # per-reel offset, so each reel gets its own faces
 def look_of(seed):
     q = int(seed); st = STYLES[q % 8]
