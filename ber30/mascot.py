@@ -33,10 +33,9 @@ WEAR = {
 
 def _arm_points(side, x0, y0, ang, length, w, to=None, hint=None):
     """Elbow, wrist and direction of the paw (radians, y up). side: -1 the arm on the left of the picture, 1 the right one: the forearm always folds the same way,
-    so an arm that swings past the vertical never snaps over. hint: the target before the head moved, it decides on which side the elbow goes (no flicker)."""
+    so an arm that swings past the vertical never snaps over. hint: 1 / -1, the side of the elbow (out and down, never through the chin), decided before anything moves so it can't flicker."""
     if to:
-        tx, ty = to; hx, hy = hint or to; L_ = max(1.0, math.hypot(tx - x0, ty - y0)); sag = max(.16 * length, .5 * math.sqrt(max(0, (1.12 * length) ** 2 - L_ ** 2)))
-        s_ = 1 if -(hy - y0) * side + (hx - x0) * .6 >= 0 else -1          # the elbow goes out and down, never through the chin
+        tx, ty = to; s_ = hint or (1 if -(ty - y0) * side + (tx - x0) * .6 >= 0 else -1); L_ = max(1.0, math.hypot(tx - x0, ty - y0)); sag = max(.16 * length, .5 * math.sqrt(max(0, (1.12 * length) ** 2 - L_ ** 2)))
         x1, y1 = (x0 + tx) / 2 - (ty - y0) / L_ * sag * s_, (y0 + ty) / 2 + (tx - x0) / L_ * sag * s_
         a2 = math.atan2(-(ty - y1), tx - x1); r = w * 1.15 * .4; return (x1, y1), (tx - r * math.cos(a2), ty + r * math.sin(a2)), a2
     el = (ang if side > 0 else 180 - ang) % 360
@@ -375,7 +374,7 @@ def _draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0),
     def trunk(x, y): u = max(0, min(1.35, (foot_y - y) / hp)); return x + kt * hp * (u * u if u < 1 else 2 * u - 1) + sway * math.sin(math.pi * min(1, u)), y
     def head(x, y): return cx + kt * hp + c_ * (x - cx) - s_ * (y - neck_y), neck_y + s_ * (x - cx) + c_ * (y - neck_y)
     def point(to): x, y = cx + to[0] * tw / 100, T + to[1] * th / 100; q = max(0, min(1, (84 - to[1]) / 16)); (ax, ay), (bx, by) = trunk(x, y), head(x, y); return ax + (bx - ax) * q + P, ay + (by - ay) * q + P
-    def pts(side, ang, to): x, y = trunk(cx + side * tw * .35, T + th * .78); return _arm_points(side, x + P, y + P, ang, size * .40, w, point(to) if to else None, (cx + to[0] * tw / 100 + P, T + to[1] * th / 100 + P) if to else None)
+    def pts(side, ang, to): x, y = trunk(cx + side * tw * .35, T + th * .78); return _arm_points(side, x + P, y + P, ang, size * .40, w, point(to) if to else None, (1 if -(to[1] - 78) * side + (to[0] - 35 * side) * .6 >= 0 else -1) if to else None)
     paws = []
     for n_, side in enumerate((-1, 1)):
         q = pts(side, arms[n_], (reach or (0, 0))[n_])

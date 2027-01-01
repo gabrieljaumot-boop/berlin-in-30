@@ -336,6 +336,7 @@ class Mascot:
         own = lambda s_, o: (o or {}).get("emotion") or self.EMO.get((o or s_).get("pose", ""), "normal")
         if th and 0 <= lt - th["at"] < .28: p_ = self.pose(self.starts[k] + th["at"] - .01); before = (*gesture(sc.get("emotion") or own(sc, None), sc, tuple(p_[:2])), (lt - th["at"]) / .28)
         elif k and lt < .28: sp = self.story["scenes"][k - 1]; p_ = self.pose(self.starts[k] - .01); before = (*gesture(own(sp, sp.get("then")) if sp.get("then") else sp.get("emotion") or own(sp, None), sp, tuple(p_[:2])), lt / .28)
+        if k == 1 and before and lt < .28: da, dr = self.COVER_ARMS[self.cover_style(self.story)]; before = ((before[0][0] + da, before[0][1] + dr),) + before[1:]
         # signature sign-off: on the branded ending Panot always winks and salutes (same gesture every reel)
         if k == len(self.starts) - 1 and sc["visual"]["type"] == "cta":
             fa = sc["visual"].get("follow_at", max(1.6, (self.ends[k] - self.starts[k]) - 1.8))
@@ -343,7 +344,8 @@ class Mascot:
         if k == 0:
             da, dr = self.COVER_ARMS[self.cover_style(self.story)]; la += da; ra += dr
         # gestures driven by speech energy
-        g = 26 * m
+        ms = sum(self.mouth(t + d_ * .06) for d_ in range(-3, 4)) / 7          # the limbs follow the phrase, not every syllable
+        g = 26 * ms
         la += g * math.sin(t * 6.3); ra -= g * math.sin(t * 6.3 + 1.3)
         # entrance pop + jumps
         squash = 0.9 * math.exp(-lt * 6) * math.cos(lt * 18) + 0.4 * m * math.sin(t * 9)
@@ -386,7 +388,7 @@ class Mascot:
         sway = 14 * math.sin(t * 0.9)
         wear, hat = self.outfit(sc); wcol, prop = self.outfit_extra(sc)
         # the body is soft: the head follows late, nods on loud syllables, and each mood has its own posture
-        lag = math.sin(t * 1.7 - .9); tilt = -4.5 * lag + 7 * (m - .25) * math.sin(t * 4.1) + 5 * lx + {"think": 9, "aww": 10, "shy": 12, "sad": 8, "smug": -8, "cheeky": 10, "sleepy": 11, "love": 8}.get(emo, po.get("tilt", 0)); lean = 3.2 * math.sin(t * 1.7) + 4 * m * math.sin(t * 5.3) + {"shock": -7, "smug": -5, "sad": 4, "grumpy": 3}.get(emo, po.get("lean", 0))
+        lag = math.sin(t * 1.7 - .9); tilt = -4.5 * lag + 7 * (ms - .25) * math.sin(t * 4.1) + 5 * lx + {"think": 9, "aww": 10, "shy": 12, "sad": 8, "smug": -8, "cheeky": 10, "sleepy": 11, "love": 8}.get(emo, po.get("tilt", 0)); lean = 3.2 * math.sin(t * 1.7) + 4 * ms * math.sin(t * 5.3) + {"shock": -7, "smug": -5, "sad": 4, "grumpy": 3}.get(emo, po.get("lean", 0))
         if emo == "shock" and lt < .5: lean -= 9 * math.sin(math.pi * lt / .5)
         if move == "dance" or emo == "party": tilt += 11 * math.sin(t * 6.5 - .8); lean += 7 * math.sin(t * 6.5)
         tilt += 16 * hop * (1 if cur > prev else -1);
