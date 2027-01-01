@@ -330,5 +330,88 @@ def tuberia(p, lt, dur, v, t, first):
     am = mix((110, 96, 170), (255, 246, 232), day); hp = lt > at; x, y, *_ = P[int(min(90, max(0, u) * 90))]; gz = (clamp((x - 560) / 300, -1, 1), clamp((y - 1250) / 300, -1, .4)) if not hp else (1, .1)
     bear(p, 560, 1440, 236, v.get("cara", ("yay" if v.get("be") else "crying") if hp and lt > at + .25 else ("confused" if go else "thinking")), (100, 60) if hp else (20, 60), gz, TALK[0], 0, v.get("roba", "office"), None, None, t, rot=3 * math.sin(t * 2.2), amb=am, ka=.05 + .15 * (1 - day), rims=[((255, 210, 235), 8, -7, .7)], shade=((60, 40, 90), -8, 6, .25), sh=.5)
     v.get("diu", 1) and hp and bafarada(p, 400, 990, v.get("diu", "WHERE'S\nTHE REST?"), (520, 1150), ease_back(prog(lt, at + .35, .25)), size=54)
-SETS = dict(karaoke=karaoke, tuberia=tuberia, rellotge=rellotge, homes=homes, wannsee=wannsee, kotti=kotti, central=central)
-EVENTS = dict(tuberia=lambda v, d, f: [(v.get('entrada', min(.5, v.get('at', d * .52) * .25)), 'whoosh'), (v.get('at', d * .52), 'pop'), (v.get('at', d * .52) + .05, 'cash')], karaoke=lambda v, d, f: [(v.get('at', d * .45), 'whoosh'), (v.get('at', d * .45) + .5, 'pop')], central=lambda v, d, f: [(v.get('at', d * .55), 'boing')] if v.get('cau', True) else [], rellotge=lambda v, d, f: [(v.get("at", d * .62) + .5, "pop")], homes=lambda v, d, f: [(a, "pop") for a in v.get("ats", [])], wannsee=lambda v, d, f: [(.35, "whoosh"), (.7, "pop"), (v.get("at", d * .5), "whoosh")], kotti=lambda v, d, f: [(v.get("at", d * .5), "whoosh"), (v.get("at", d * .5) + .4, "clack")])
+
+# ------------------------------------------------------------------ 8. the listening station on the Teufelsberg
+def _radom(p, x, y, r, c, half=None, hexa=True):
+    """A white ball of panels; half = "up" | "down" draws only that half."""
+    o = skia.Path().addCircle(x, y, r); cut = skia.Path().addRect(skia.Rect.MakeLTRB(x - 2 * r, y - 2 * r, x + 2 * r, y) if half == "up" else skia.Rect.MakeLTRB(x - 2 * r, y if half else y - 2 * r, x + 2 * r, y + .8 * r)); o = skia.Op(o, cut, skia.PathOp.kIntersect_PathOp); p.path(o, skia.GradientShader.MakeRadial(skia.Point(x - .4 * r, y - .45 * r), r * 1.7, [skia.Color(*map(int, light(c, .5))), skia.Color(*map(int, c)), skia.Color(*map(int, dark(c, .36)))]), INK, 7)
+    with inside(p, o):
+        q = r / 3.3
+        for j in range(-5, 6):
+            for i in range(-5, 6):          # honeycomb, squeezed at the edges so that the ball looks round
+                hx, hy = (i + (j % 2) * .5) * 1.73 * q, j * 1.5 * q; pts = []
+                for k in range(6):
+                    a, b = hx + q * math.cos(math.pi / 6 + k * math.pi / 3), hy + q * math.sin(math.pi / 6 + k * math.pi / 3); d = math.hypot(a, b); g = math.sin(min(1, d / (1.45 * r)) * math.pi / 2) * r / d if d > 1 else 1; pts.append((x + a * g, y + b * g))
+                p.path(poly(pts), None, dark(c, .24), 3)
+def escolta(p, lt, dur, v, t, first):
+    """The old listening station on the Teufelsberg hears everything in Berlin: whispers fly into the big ball, at `at` it opens like an egg and Bärli with headphones shouts the secret. xiu: list of short whispers · secret (bubble, \\n) · nit (default) · cara."""
+    at = v.get("at", dur * .5); day = 1.0 if v.get("dia") else 0.0; sky(p, day); c = mix((150, 142, 196), (232, 228, 218), day); m = lambda q: mix(mix(q, (40, 32, 84), .62), q, day); r_ = R(4); op_ = ease_back(prog(lt, at, .34)); hp = lt > at; X, Y, RR = 610, 930, 176
+    [p.ell((200 + 520 * k + 14 * lt) % 1400 - 160, 560 + 190 * k, 190, 40, WHITE if day else (74, 60, 124), None, a=.5, blur=14) for k in range(3)]; kiez.tv_far(p, 1000, 1480, .62, not day)
+    day or p.glow(X, Y, 420, (190, 150, 255), .35 + .4 * op_)
+    # waves that come in
+    if not hp:
+        for k in range(5): u = (lt * .55 + k / 5) % 1; rr = 640 - 440 * u; p.path(skia.Path().addArc(skia.Rect.MakeLTRB(X - rr, Y - rr, X + rr, Y + rr), 190 if k % 2 else 290, 62), None, (200, 180, 255) if day < .5 else (120, 110, 190), 7, a=.8 * math.sin(math.pi * u))
+    # tower of torn floors
+    p.rr(X - 138, Y + 120, X + 138, 1420, 4, m((96, 92, 104)), INK, 7)
+    for k in range(3):
+        y = Y + 168 + 104 * k; p.rr(X - 132, y + 44, X + 132, y + 104, 0, m((52, 48, 64)), None); [p.rr(X - 120 + 42 * j, y + 44, X - 112 + 42 * j, y + 104, 0, m((120, 116, 126)), None) for j in range(6)]; (k == 1 or day) and [p.ell(X - 90 + 60 * j, y + 74, 13, None, [(255, 214, 120), (140, 230, 200), (255, 150, 180), (255, 214, 120)][j], None, a=.9 - .6 * day) for j in range(4)]
+        e = [(X + 146, y), (X + 146, y + 46)]; n = 9; e += [(X + 146 - 292 * (j + .5) / n, y + (80 if j % 2 else 52) + 12 * r_.random() + 5 * math.sin(t * 3 + j + k) * (j % 2)) for j in range(n)] + [(X - 146, y + 46), (X - 146, y)]; p.path(poly(e), m((236, 232, 222)), INK, 6)          # torn canvas
+    p.rr(X - 160, Y + 138, X + 160, Y + 166, 5, m((170, 166, 170)), INK, 6)
+    # small ball and blue block
+    _radom(p, 270, 1246, 128, c); p.rr(120, 1340, 640, 1500, 4, m((52, 124, 186)), INK, 7); p.rr(112, 1322, 648, 1350, 4, m((190, 186, 180)), INK, 6); q = R(9); [p.path(spline([(150 + 96 * k, 1420), (176 + 96 * k, 1376), (200 + 96 * k, 1424), (222 + 96 * k, 1380)], False), None, m([(250, 110, 120), (250, 210, 90), (120, 220, 160), (240, 240, 250), (250, 150, 210)][k]), 8) for k in range(5)]
+    # big ball: lower shell, Bärli, upper shell
+    am = mix((130, 110, 190), (255, 246, 232), day)
+    if hp:
+        p.ell(X, Y, RR, 34, m((70, 56, 110)), INK, 7); p.c.save(); p.c.clipPath(skia.Path().addRect(skia.Rect.MakeLTRB(0, 0, W, Y + 6)), True)
+        yy = Y + 420 - 318 * op_; bear(p, X, yy, 236, v.get("cara", "mindblown" if lt < at + .55 else "scheming"), (150, 150) if lt < at + .55 else (150, 20), (-.4, .1), TALK[0], 0, v.get("roba", "dj"), None, None, t, rot=4 * math.sin(t * 4), amb=am, ka=.04 + .12 * (1 - day), rims=[((220, 190, 255), 8, -7, .8)], shade=((60, 40, 110), -8, 6, .25), sh=0); p.c.restore()
+    _radom(p, X, Y, RR, c, "down"); hp and p.curve([(X - RR, Y), (X, Y + 36), (X + RR, Y)], None, INK, 7)
+    p.c.save(); hp and p.c.rotate(112 * op_, X + RR, Y); hp or p.c.rotate(1.4 * math.sin(t * 22) * max(0, 1 - (at - lt) / .8), X, Y); _radom(p, X, Y, RR, c, "up"); p.c.restore()
+    # whispers
+    L = v.get("xiu", ["PSST…", "ONLY LOCALS KNOW", "DON'T TELL ANYONE"]); S0 = [(60, 800), (1010, 770), (80, 1060)]
+    for k, tx in enumerate(L[:3]):
+        a = .1 + (at - .9) * k / 3; u = smooth(prog(lt, a + .55, max(.5, at - a - .75))); b = ease_back(prog(lt, a, .25)); z = b * (1 - .9 * u)
+        if b > 0 and u < .98: x0, y0 = S0[k]; x = x0 + (X - x0) * u; y = y0 + (Y - y0) * u - 90 * math.sin(math.pi * u); w = 23 * len(tx) + 60; x = clamp(x, w / 2 * z + 24, W - w / 2 * z - 24); p.c.save(); p.c.translate(x, y); p.c.rotate(5 * math.sin(t * 3 + k)); p.c.scale(z, z); p.rr(-w / 2, -46, w / 2, 46, 40, (250, 244, 255), INK, 6); p.text(0, 0, tx, 48, (80, 60, 130)); p.c.restore()
+    if hp: [p.line([(X + 210 * math.cos(g), Y - 120 + 210 * math.sin(g)), (X + 262 * math.cos(g), Y - 120 + 262 * math.sin(g))], YEL, 9, max(0, 1 - 2 * (lt - at))) for g in (-math.pi * (j + .5) / 9 for j in range(9))]
+    hp and bafarada(p, 226, 880, v.get("secret", "I HEARD\nEVERYTHING!"), (X - 118, Y - 100), ease_back(prog(lt, at + .3, .25)), size=54)
+    # the wood on the hill
+    for j, (y, col) in enumerate(((1470, (150, 150, 80)), (1530, (190, 120, 60)), (1600, (90, 130, 70)), (1690, (150, 130, 70)), (1780, (80, 116, 66)))):
+        q = R(j + 20); K = sorted(((x := -40 + 74 * k + 40 * q.random(), y - 30 * q.random() + 16 * math.sin(k * .7 + j), 46 + 26 * q.random(), mix(col, (110 + 90 * q.random(), 120, 60), .5 * q.random())) for k in range(17)), key=lambda z: z[1]); z0 = m(col); big = skia.Path().addRect(skia.Rect.MakeLTRB(-60, y + 10, 1160, H)); [p.rr(x - 5, y_, x + 5, y_ + 90, 0, m((90, 66, 60)), INK, 3) for x, y_, *_ in K[::3]]
+        for x, y_, rr, c2 in K:
+            sw = 3 * math.sin(t * 1.3 + x); cr = skia.Path(); [cr.addCircle(x + sw + rr * .62 * math.cos(g), y_ + rr * .5 * math.sin(g), rr * .62) for g in (1.047 * i for i in range(6))]; cr = skia.Simplify(cr) or cr; p.path(cr, m(c2), INK, 6)
+            with inside(p, cr): p.ell(x + sw - rr * .4, y_ - rr * .5, rr * .8, rr * .6, m(light(c2, .3)), None, a=.8); p.ell(x + sw + rr * .3, y_ + rr * .9, rr * 1.2, rr * .7, m(dark(c2, .3)), None, a=.8)
+        p.path(big, grad(y, H, m(dark(col, .2)), m(dark(col, .6))), None)
+
+# ------------------------------------------------------------------ 9. the mirror funnel in the Reichstag dome as a fitting room
+def cupula(p, lt, dur, v, t, first):
+    """Inside the glass dome of the Reichstag: the mirror funnel shows Bärli in three versions, each gets a tick or a cross. Good for dress codes, types of people, seasons. opcions = [[outfit, "LABEL", true/false], ...] (3) · ats = seconds of each verdict · cara (Bärli below) · diu (bubble at the end) · nit."""
+    O = v.get("opcions", [["tourist", "TOURIST", False], ["office", "SUIT", False], ["party", "BLACK", True]])[:3]; n = len(O); A = v.get("ats") or [dur * (.26 + .2 * k) for k in range(n)]; day = 0.0 if v.get("nit") else 1.0; m = lambda q: mix(mix(q, (40, 32, 84), .55), q, day); sky(p, day); cx, cy = 540, 1210
+    [p.ell((120 + 430 * k + 12 * lt) % 1400 - 160, 470 + 150 * (k % 3), 190, 44, WHITE if day else (74, 60, 124), None, a=.7, blur=14) for k in range(4)]
+    kiez.tv_far(p, 130, 1180, .5, not day); [p.rr(x, 1180 - h, x + w_, 1190, 0, m(mix((170, 160, 176), (210, 196, 180), R(x).random())), INK, 3) for x, w_, h in ((-20, 80, 70), (200, 70, 56), (276, 90, 92), (760, 70, 64), (836, 110, 88), (950, 60, 54), (1016, 90, 100))]
+    # ribs and rings of the dome (seen from inside)
+    ste = m((104, 110, 126)); ring = lambda y: 40 + 840 * math.sqrt(max(0, 1 - ((1200 - y) / 1330) ** 2))
+    for y in (180, 330, 480, 630, 780, 920, 1050): w_ = ring(y); p.curve([(cx - w_, y + 46), (cx, y - 30), (cx + w_, y + 46)], None, INK, 17); p.curve([(cx - w_, y + 46), (cx, y - 30), (cx + w_, y + 46)], None, ste, 9); p.curve([(cx - w_, y + 64), (cx, y - 12), (cx + w_, y + 64)], None, light(ste, .35), 4, .8)
+    for k in range(-6, 7): P = [(cx + k / 6 * 1.25 * ring(y), y) for y in range(-60, 1261, 60)]; p.path(spline(P, False), None, INK, 22); p.path(spline(P, False), None, ste, 13); p.path(spline([(x - 3, y) for x, y in P], False), None, light(ste, .4), 3, .8)
+    # floor with the ramp rail
+    p.path(spline([(-60, 1260), (200, 1206), (540, 1190), (880, 1206), (1140, 1260), (1140, H + 60), (-60, H + 60)], False), grad(1190, H, m((120, 122, 136)), m((58, 56, 76))), INK, 6); p.curve([(-40, 1150), (540, 1092), (1120, 1150)], None, INK, 13); p.curve([(-40, 1150), (540, 1092), (1120, 1150)], None, m((210, 214, 224)), 7); [p.line([(x, 1146 - 54 * (1 - ((x - 540) / 580) ** 2)), (x, 1252 - 54 * (1 - ((x - 540) / 580) ** 2))], m((170, 176, 190)), 6) for x in range(20, 1080, 104)]
+    q = R(3); [p.ell(x, 1330 + 90 * q.random(), 60, 9, WHITE, None, a=.10, blur=6) for x in range(60, 1080, 130)]
+    # funnel: wide above, waist, flare, round bench
+    prof = lambda y: 232 + 236 * clamp((1110 - y) / 400, 0, 3) ** 1.1 if y < 1110 else 232 + 150 * ((y - 1110) / 170) ** 1.8
+    Y = list(range(706, 1111, 27)) + list(range(1130, 1281, 25)) + [1284]; L_ = [(cx - prof(y), y) for y in Y]; R_ = [(cx + prof(y), y) for y in Y]; F = spline(L_ + R_[::-1], True)
+    p.ell(cx, 1352, 500, 76, (30, 20, 40), None, a=.3, blur=12); p.path(skia.Path().addOval(skia.Rect.MakeLTRB(cx - 470, 1262, cx + 470, 1392)), m((92, 34, 34)), INK, 7); p.path(skia.Path().addOval(skia.Rect.MakeLTRB(cx - 470, 1244, cx + 470, 1366)), m((150, 62, 52)), INK, 7); [p.path(skia.Path().addOval(skia.Rect.MakeLTRB(cx - g, 1244 + (470 - g) * .13, cx + g, 1366 - (470 - g) * .13)), None, m((112, 42, 40)), 4) for g in (430, 388)]
+    p.path(F, m((196, 206, 222)), INK, 8); AT = lambda k: clamp(float(A[k]), 0, 99); cur = max([k for k in range(n) if lt > AT(k) - .5] or [0])
+    with inside(p, F):
+        fx = lambda u, y: cx + u * prof(y)
+        for k in range(n):
+            a, b = -1 + 2 * k / n, -1 + 2 * (k + 1) / n; seen = ease_out(prog(lt, .15 + .16 * k, .3)); ok = bool(O[k][2]); dn = prog(lt, AT(k), .2); cc = mix((206, 216, 232), (150, 232, 176) if ok else (240, 150, 150), .75 * dn); p.path(poly([(fx(a, y), y) for y in Y] + [(fx(b, y), y) for y in Y[::-1]]), grad(700, 1290, m(light(cc, .55)), m(dark(cc, .22))), INK, 6)
+            xm = fx((a + b) / 2, 950); sz = 124 * (1 + .05 * math.sin(t * 3 + k)); p.c.save(); p.c.translate(xm, 1064); p.c.scale(seen, 1.16)
+            seen > .05 and bear(p, 0, 0, sz, ("yay" if ok else "offended") if dn > .5 else ("smug" if k == cur else "normal"), ((150, 150) if ok else (20, 20)) if dn > .5 else (40, 40), (0, .1), 0, 0, O[k][0], None, None, t + k, rot=5 * (a + b) + (6 * math.sin(t * 7) if ok and dn > .5 else 0), amb=mix((120, 110, 180), (236, 242, 255), day), ka=.12, sh=.3); p.c.restore()
+            [p.path(poly([(fx(a + .05 + d, 700), 700), (fx(a + .11 + d, 700), 700), (fx(a + .11 + d, 1290), 1290), (fx(a + .05 + d, 1290), 1290)]), WHITE, None, a=.34) for d in (0, .1)]
+        for y in range(1130, 1290, 44): p.curve([(cx - prof(y), y), (cx, y + 18), (cx + prof(y), y)], None, m((120, 130, 150)), 4, .8)
+    p.curve([(cx - prof(706), 706), (cx, 728), (cx + prof(706), 706)], None, INK, 24); p.curve([(cx - prof(706), 706), (cx, 728), (cx + prof(706), 706)], None, m((226, 232, 242)), 12)
+    for k in range(n):
+        xm = cx + (-1 + (2 * k + 1) / n) * (prof(860) + 10); ok = bool(O[k][2]); dn = ease_back(prog(lt, AT(k), .25)); b_ = ease_back(prog(lt, .3 + .16 * k, .25)); w_ = min(250, 27 * len(O[k][1]) + 46); b_ > 0 and (p.rr(xm - w_ / 2 * b_, 748, xm + w_ / 2 * b_, 812, 14, WHITE, INK, 6), p.text(xm, 780, O[k][1], 46 * b_, INK, max_w=w_ - 24))
+        if dn > 0: X, YY, z = cx + (-1 + (2 * k + 1) / n) * 250, 1092, 50 * dn; p.ell(X, YY, z, None, (40, 170, 90) if ok else (222, 40, 56), INK, 7); (p.line([(X - .5 * z, YY), (X - .12 * z, YY + .4 * z), (X + .52 * z, YY - .38 * z)], WHITE, 13) if ok else [p.line([(X - .4 * z, YY - .4 * z * g), (X + .4 * z, YY + .4 * z * g)], WHITE, 13) for g in (-1, 1)])
+    end = lt > AT(n - 1) + .2; bear(p, 540, 1452, 190, v.get("cara", "starstruck" if end else "confused"), (150, 150) if end else (20, 130), ((-1 + 2 * cur / max(1, n - 1)) * .9, -.9), TALK[0], 0, v.get("roba", "hoodie"), None, None, t, rot=3 * math.sin(t * 3), amb=mix((110, 96, 170), (255, 250, 240), day), ka=.04, rims=[((220, 236, 255), 8, -7, .7)], sh=.5)
+    v.get("diu") and end and bafarada(p, 250, 1240, v["diu"], (460, 1290), ease_back(prog(lt, AT(n - 1) + .4, .25)), size=50)
+SETS = dict(karaoke=karaoke, cupula=cupula, escolta=escolta, tuberia=tuberia, rellotge=rellotge, homes=homes, wannsee=wannsee, kotti=kotti, central=central)
+EVENTS = dict(cupula=lambda v, d, f: [(float(a), 'pop') for a in (v.get('ats') or [d * (.26 + .2 * k) for k in range(3)])], escolta=lambda v, d, f: [(v.get('at', d * .5), 'pop'), (v.get('at', d * .5) + .05, 'whoosh')], tuberia=lambda v, d, f: [(v.get('entrada', min(.5, v.get('at', d * .52) * .25)), 'whoosh'), (v.get('at', d * .52), 'pop'), (v.get('at', d * .52) + .05, 'cash')], karaoke=lambda v, d, f: [(v.get('at', d * .45), 'whoosh'), (v.get('at', d * .45) + .5, 'pop')], central=lambda v, d, f: [(v.get('at', d * .55), 'boing')] if v.get('cau', True) else [], rellotge=lambda v, d, f: [(v.get("at", d * .62) + .5, "pop")], homes=lambda v, d, f: [(a, "pop") for a in v.get("ats", [])], wannsee=lambda v, d, f: [(.35, "whoosh"), (.7, "pop"), (v.get("at", d * .5), "whoosh")], kotti=lambda v, d, f: [(v.get("at", d * .5), "whoosh"), (v.get("at", d * .5) + .4, "clack")])
