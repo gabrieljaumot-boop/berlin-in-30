@@ -23,8 +23,8 @@ def _front(y, c):
     return layer(W, H - y + 60, d)
 def chef(p, x, y, s, t, seed=2, apron=(250, 250, 250), flip=False, star=False, **k):
     """A cook with a tall hat."""
-    kw = dict(arms=(-40, 30), face="smile", cut="jacket", top=apron, style="short", beard=False, legs=False, extra=9); kw.update(k); person(p, x, y, s, seed=seed, t=t, flip=flip, **kw)
-    with p.at(x + 3 * math.sin(t * 1.9 + seed) * s, y - 2.5 * math.sin(t * 2.6 + seed * 1.7) * s, s): h = [(-58, -420), (-34, -446), (0, -436), (36, -448), (60, -420), (46, -390), (-46, -390)]; p.path(spline(h, True), WHITE, (150, 150, 170), 5); p.rr(-52, -396, 52, -352, 6, WHITE, (150, 150, 170), 5); p.star(0, -374, 17, (230, 60, 60)) if star else None
+    kw = dict(arms=(-40, 30), face="smile", cut="jacket", top=apron, style="short", beard=False, legs=False, extra=9, hat="toque"); kw.update(k); person(p, x, y, s, seed=seed, t=t, flip=flip, **kw)
+    return
 def steam(p, x, y, t, n=3, h=150, w=40):
     for k in range(n): z = (t * .45 + k / n) % 1; xx = x + (k - (n - 1) / 2) * w; p.curve([(xx + 12 * math.sin(t * 2 + k), y - h * z), (xx - 14, y - h * z - 34), (xx + 14, y - h * z - 68)], None, WHITE, 11, .7 * math.sin(math.pi * z))
 def olla(p, lt, dur, v, t, first):

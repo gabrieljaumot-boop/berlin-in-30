@@ -158,7 +158,7 @@ def person(p, x, y, s=1.0, seed=0, t=0.0, **k):
     """See _person. Adds the light of the scene (LIGHT) to the whole figure, so nobody looks pasted on the background."""
     lit = k.pop("light", LIGHT[0])
     if not lit: return _person(p, x, y, s, seed, t, **k)
-    amb, key, side, aa, ka = lit; R_ = skia.Rect.MakeLTRB(x - 260 * s, y - 560 * s, x + 260 * s, y + 60 * s); p.c.saveLayer(R_, None); _person(p, x, y, s, seed, t, **k)
+    amb, key, side, aa, ka = lit; R_ = skia.Rect.MakeLTRB(x - 300 * s, y - 640 * s, x + 300 * s, y + 60 * s); p.c.saveLayer(R_, None); _person(p, x, y, s, seed, t, **k)
     def wash(sh, a): q = skia.Paint(BlendMode=skia.BlendMode.kSrcATop); q.setShader(sh); q.setAlphaf(a); p.c.drawRect(R_, q)
     wash(grad(y - 460 * s, y, (*amb, 70), (*amb, 255)), aa); x0, x1 = (x - 110 * s, x + 40 * s) if side < 0 else (x + 110 * s, x - 40 * s); wash(skia.GradientShader.MakeLinear([(x0, y - 420 * s), (x1, y - 240 * s)], [rgba(key, 1), rgba(key, 0)]), ka); p.c.restore()
 LIGHT = [None]          # light of the scene: (ambient colour, key colour, side -1 left / 1 right, ambient strength, key strength); set with `with lighting(...)`
@@ -191,7 +191,11 @@ def raver(seed):
          dict(style="undercut", hair=(110, 230, 130), cut="tank", top=(40, 36, 50), legs_col=(150, 50, 60), shoe="boot", beard=False),
          dict(style="bun", hair=(80, 54, 50), cut="vest", top=(180, 70, 70), legs_col=(44, 42, 60), wide=True, shades=True, beard=True, glasses=False)]
     return dict(P[int(seed) % 12], extra=2 if int(seed) % 4 == 1 else 9)
-def _person(p, x, y, s=1.0, seed=0, t=0.0, walk=0.0, arms=(-60, -60), face="smile", eyes_="open", look=(0, 0), flip=False, sit=False, hold=None, legs=True, talk=0.0, brow=0.0, dance=0.0, **over):
+def _person(p, x, y, s=1.0, seed=0, t=0.0, **k):
+    """Draws the caricatures (caricatura.neighbour, 1 Jan 2027); the signature is the one of _person_old below."""
+    from .caricatura import neighbour
+    neighbour(p, x, y, s, seed, t, shift=SHIFT[0], **k)
+def _person_old(p, x, y, s=1.0, seed=0, t=0.0, walk=0.0, arms=(-60, -60), face="smile", eyes_="open", look=(0, 0), flip=False, sit=False, hold=None, legs=True, talk=0.0, brow=0.0, dance=0.0, **over):
     """A cartoon neighbour. arms: angle of (left, right) arm, -90 = hanging, 0 = straight out, 90 = up. walk: 0..1 stride. hold: function(p, x, y) drawn in the right hand. brow: >0 cross, <0 worried.
     Appearance comes from `seed`; override with skin, hair, top, legs_col, style, beard, glasses, cut (hoodie, stripes, jacket, tee, shirt, knit)."""
     L = dict(look_of(seed + SHIFT[0])); L.update({k: v for k, v in over.items() if v is not None}); sk, hr, tp, cut = L["skin"], L["hair"], L["top"], L["cut"]; lg = L.get("legs_col", L["legs"]); so, to, lo = ol(sk), ol(tp), ol(lg)

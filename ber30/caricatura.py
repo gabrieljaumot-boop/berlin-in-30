@@ -133,9 +133,10 @@ def figure(p, x, y, s=1.0, L=None, pose="stand", view="side", t=0.0, k=0.0, flip
                 elif kind == "hold": piece(p, soft([(-12, -6), (11, -6), (13, 8), (8, 20), (-8, 20), (-13, 8)], 6), c, 3.4); [cap((9, 2 + 6 * z), (-3, 4 + 6 * z), 7) for z in range(3)]
                 else: piece(p, spline([(-11, -7), (11, -7), (14, 8), (10, 24), (0, 28), (-10, 23), (-13, 8)], True), c, 3.4); [p.curve([(-4 + 7 * z, 14), (-4 + 6.5 * z, 24)], None, INK, 2.2, .7) for z in range(2)]; cap((10, -1), (17, 12), 8)
         def arm(k_, holder):
-            S, E, W_ = J["s" + k_], J["e" + k_], J["w" + k_]; b = J["ang" + k_]; f = k_ == "f" and not fr; skn = far(sk) if f else sk; c = far(tp) if f else tp; q = L.get("sleeve", SLEEVE.get(cut, 1)); hx, hy = W_[0] + d2(b, 7)[0], W_[1] + d2(b, 7)[1]; w = fat
+            S, E, W_ = J["s" + k_], J["e" + k_], J["w" + k_]; b = J["ang" + k_]; f = k_ == "f" and not fr; skn = far(sk) if f else sk; c = far(tp) if f else tp; q = L.get("sleeve", SLEEVE.get(cut, 0 if cut in ("mesh", "harness") else 1)); hx, hy = W_[0] + d2(b, 7)[0], W_[1] + d2(b, 7)[1]; w = fat
             if q < 1:
                 piece(p, taper([S, E, W_], (26 * w, 23 * w, 18 * w, 20 * w, 14 * w)), skn, 4, dx=-5, dy=-2); hand(hx, hy, b, skn, k_, g_[0] if k_ == "n" else g_[1])
+                if cut == "mesh": n_ = 7; [p.line([(a[0] + sd * 9, a[1] - 8), (a[0] - sd * 9, a[1] + 8)], tp, 2.6, .9) for z in range(n_) for a in [(E[0] + (S[0] - E[0]) * (1 - z / n_ * 2) if z < n_ / 2 else E[0] + (W_[0] - E[0]) * (z / n_ * 2 - 1), E[1] + (S[1] - E[1]) * (1 - z / n_ * 2) if z < n_ / 2 else E[1] + (W_[1] - E[1]) * (z / n_ * 2 - 1))] for sd in (-1, 1)]
                 if cut not in ("tank", "crop", "dress") and q > 0: g = min(1, q * 1.5); m = (S[0] + (E[0] - S[0]) * g, S[1] + (E[1] - S[1]) * g); piece(p, taper([S, m], (38 * w, 41 * w), end=False), c, 4.2, dx=-6, dy=-3)
                 else: p.c.drawCircle(S[0], S[1], 10 * w, p.paint(skn))
             else:
@@ -154,6 +155,12 @@ def figure(p, x, y, s=1.0, L=None, pose="stand", view="side", t=0.0, k=0.0, flip
             le = P.get("lean", 0); loose = {"hoodie": .7, "knit": .6, "puffer": 1.3, "coat": .8, "jacket": .4, "tee": .35, "shirt": .3, "vest": .5}.get(cut, 0); cr = cut == "crop"; zf = 14 if side else 7 if q_ else 0
             with p.at(0, 0, 1, rot=le):
                 if cut in ("crop", "tank", "dress"): piece(p, profile(6), sk, 4.2, dx=-8, dy=-3)
+                if cut in ("mesh", "harness"):
+                    D = profile(6); piece(p, D, sk, 4.2, dx=-8, dy=-3)
+                    with inside(p, D):
+                        if cut == "mesh": [(p.line([(-120 + 15 * z, -SH), (-20 + 15 * z, 20)], tp, 2.8, .9), p.line([(120 - 15 * z, -SH), (20 - 15 * z, 20)], tp, 2.8, .9)) for z in range(-4, 14)]; back or p.path(spline([(-70, -SH + 24), (zf, -SH + 34), (70, -SH + 24), (70, -SH + 60), (zf, -SH + 66), (-70, -SH + 60)], True), tp, INK, 3.6)
+                        else: q = tp if lum(tp) < 120 else (30, 26, 38); c_ = (zf, -SH + 48); [(p.line([(zf + sd * 44, -SH + 4), c_], q, 12), p.line([(zf + sd * 74, -SH + 72), c_], q, 12)) for sd in (-1, 1)]; p.ell(*c_, 11, None, None, (228, 228, 238), 5.5); p.ell(zf, -14, 3, 4.5, dark(sk, .6), None)
+                    return
                 hem = {"hoodie": 16, "knit": 14, "puffer": 14, "jacket": 20, "vest": 12, "tee": 14, "shirt": 15, "sequin": 8, "coat": 24}.get(cut, 8)
                 if cut in ("crop", "tank", "dress"):
                     B = op(profile(6, .12), (lambda y1: spline([(-90, -SH + 20), (-26, -SH + 24), (zf, -SH + (42 if not back else 26)), (26 + zf, -SH + 24), (90, -SH + 20), (90, y1), (-90, y1)], True))(-34 if cr else 30), "Intersect"); [p.line([(sd * 21 + zf * .6, -SH + 30), (sd * 18 + zf * .6, -SH - 1)], INK, 14) for sd in (-1, 1)]; [p.line([(sd * 21 + zf * .6, -SH + 32), (sd * 18 + zf * .6, -SH + 1)], tp, 7) for sd in (-1, 1)]; piece(p, B, tp, 4, dx=-8, dy=-3)
@@ -194,6 +201,7 @@ def figure(p, x, y, s=1.0, L=None, pose="stand", view="side", t=0.0, k=0.0, flip
                 elif cut in ("knit",): piece(p, soft([(-19, -SH + 6), (-17, -SH - 11), (19, -SH - 11), (21, -SH + 6)], 6), light(tp, .1), 4)
                 elif cut == "shirt" and not back: [piece(p, poly([(zf, -SH + 8), (zf + sd * 9, -SH - 9), (zf + sd * 27, -SH + 2), (zf + sd * 20, -SH + 20)]), light(tp, .22), 3.4, 0) for sd in (-1, 1)]
                 elif cut in ("tee", "sequin"): p.path(spline([(-17 + zf * .4, -SH - 4), (17 + zf * .6, -SH - 4), (zf, -SH + 13)], True), dark(sk, .10), INK, 3.4)
+                if L.get("scarf"): c = L["scarf"]; piece(p, soft([(zf + 4, -SH + 6), (zf + 28, -SH + 2), (zf + 32 + lag, -SH + 66), (zf + 8 + lag, -SH + 70)], 5), dark(c, .1), 4); piece(p, spline([(-30, -SH - 2), (zf, -SH + 8), (34, -SH - 2), (32, -SH + 18), (zf, -SH + 30), (-30, -SH + 18)], True), c, 4)
                 if L.get("bag"): c = L["bag"]; p.line([(-sw_ * .6, -SH + 8), (hw_ * .9, -18)], INK, 12); p.line([(-sw_ * .6, -SH + 8), (hw_ * .9, -18)], c, 6); piece(p, soft([(6, -30), (50, -30), (52, 8), (4, 8)], 9), c, 4)
         def skirt():
             if bt not in ("skirt", "dress") and cut != "dress": return
@@ -208,7 +216,7 @@ def figure(p, x, y, s=1.0, L=None, pose="stand", view="side", t=0.0, k=0.0, flip
         if view != "back" and not (fr and not arms_back): arm("f", hold_f)
         if fr and arms_back: arm("n", hold)
         if back: arm("f", hold_f); arm("n", hold)
-        head(layer_="behind", **HD); hips(); leg("f"); leg("n"); hips(0); skirt() if sit else None
+        head(layer_="behind", **HD); (hips(), leg("f"), leg("n"), hips(0)) if L.get("legs_on", True) else (piece(p, soft([(-hw_ * .98, -6), (hw_ * .98, -6), (hw_ * .9, 74), (-hw_ * .9, 74)], 8), tp if cut in ("coat", "jacket", "dress") else lg, 4.2), hips()); skirt() if sit else None
         nk, hd = J["neck"], J["head"]; f_ = 1.5 if L["build"] == "vee" else 1.25 if L["build"] == "big" else 1; piece(p, taper([(nk[0], nk[1] + 14), (nk[0] * .6 + hd[0] * .4, nk[1] * .6 + hd[1] * .4)], (30 * f_, 27 * f_)), dark(sk, .14), 4, 0); torso(); None if sit else skirt()
         if view in ("q", "side"): head(layer_="front", **HD); arm("n", hold)
         elif view == "front" and not arms_back: arm("f", hold_f); arm("n", hold); head(layer_="front", **HD)
@@ -300,6 +308,7 @@ def head(p, J, L, yaw=0, pitch=0, layer_="front", t=0, face="smile", eyes="open"
         if L["beard"]: zz = .60 * H + py; p.c.save(); p.c.clipPath(F, doAntiAlias=True); p.ell(fx(0, .86) + sg * 2 * A, zz + 1, 25 * (.55 + .45 * cy) * E["width"], 10, dark(sk, .06), None); p.c.restore()
         mouth_(p, L, E, fx(0, .86) , .60 * H + py, cy, sg, A, sk, talk, old, t, hr, vis, H)
         nose_(p, L, nx, ny, sg, A, sk, face)
+        if L.get("glitter"): [p.star(X + sd * (4 + 7 * z), ey + er * 1.5 + 6 * (z % 2), 5.5 + 2 * math.sin(t * 9 + z * 2 + sd), L["glitter"], 4) for X, rx, v, sd in C for z in range(3)]
         if face == "cry": [p.path(spline([(X - 5, ey + 16 + 42 * u), (X, ey + 4 + 42 * u), (X + 5, ey + 16 + 42 * u), (X, ey + 24 + 42 * u)], True), (120, 200, 255), INK, 2.8) for X, rx, v, sd in C for u in [(t * 1.3 + sd * .25) % 1]]
         if L.get("shades") and C:
             [p.path(soft([(X - rx - 7, ey - 13), (X + rx + 7, ey - 13), (X + rx + 3, ey + 13), (X - rx - 3, ey + 13)], 7), (26, 22, 36), INK, 4) for X, rx, v, sd in C]; [p.line([(X - rx * .5, ey - 6), (X + 1, ey - 7)], WHITE, 4, .8) for X, rx, v, sd in C]; p.line([(C[0][0], ey - 9), (C[-1][0], ey - 9)], INK, 6) if len(C) == 2 else None; X, rx = C[0][:2] if sg > 0 else C[-1][:2]; A > .3 and p.line([(X - sg * rx, ey - 8), (fx(-88 * sg), ey - 6)], INK, 6)
@@ -376,5 +385,41 @@ def hats(p, L, tw, H, sy, sk):
     if h == "beanie": piece(p, spline([(-tw - 9, -H * .36), (-tw - 5, -H * .92), (-4, -H - 24), (tw + 5, -H * .92), (tw + 9, -H * .36), (0, -H * .46)], True), c, 4.6, dx=-9, dy=-4); piece(p, soft([(-tw - 12, -H * .58), (tw + 12, -H * .58), (tw + 11, -H * .26), (-tw - 11, -H * .26)], 9), light(c, .14), 4.4); [p.line([(-tw + 2 + 13 * i, -H * .52), (-tw + 2 + 13 * i, -H * .32)], dark(c, .4), 3.2, .7) for i in range(int(2 * tw / 13))]
     if h == "party": piece(p, poly([(-22 + o, -H * .88), (20 + o, -H * .92), (-6 + o, -H - 66)]), c, 4.4); [p.ell(a + o, b, 5, None, YEL, None) for a, b in ((-7, -H - 4), (4, -H - 20), (-7, -H - 36))]; p.star(-6 + o, -H - 68, 14, YEL)
     if h == "cap": piece(p, spline([(-tw - 7, -H * .48), (-tw - 2, -H - 2), (0, -H - 20), (tw + 2, -H - 2), (tw + 7, -H * .48)], True), c, 4.6); piece(p, spline([(-tw * .9 + o * 1.5, -H * .46), (o * 2, -H * .58), (tw * .9 + o * 2.6, -H * .46), (tw * .8 + o * 3, -H * .32), (o * 2.4, -H * .30), (-tw * .8 + o * 1.5, -H * .32)], True), dark(c, .3), 4.2); p.line([(-tw - 3, -H * .56), (tw + 3, -H * .56)], YEL, 6)
+    if h == "toque": piece(p, spline([(-tw * .8 + o, -H * .8), (-tw * 1.1 + o, -H - 30), (-tw * .5 + o, -H - 62), (o, -H - 50), (tw * .5 + o, -H - 62), (tw * 1.1 + o, -H - 30), (tw * .8 + o, -H * .8)], True), (250, 250, 252), 4.6); piece(p, soft([(-tw * .92 + o, -H * .98), (tw * .92 + o, -H * .98), (tw * .96 + o, -H * .60), (-tw * .96 + o, -H * .60)], 6), (250, 250, 252), 4.4)
+    if h == "tophat": piece(p, soft([(-tw * .7 + o, -H * .7), (-tw * .8 + o, -H - 62), (tw * .8 + o, -H - 62), (tw * .7 + o, -H * .7)], 5), c, 4.6); p.line([(-tw * .7 + o, -H * .92), (tw * .7 + o, -H * .92)], (200, 60, 90), 12); piece(p, soft([(-tw - 18 + o, -H * .82), (tw + 18 + o, -H * .82), (tw + 14 + o, -H * .64), (-tw - 14 + o, -H * .64)], 7), c, 4.4)
     if h == "bucket": piece(p, spline([(-tw * .86, -H * .56), (-tw * .72, -H - 12), (tw * .72, -H - 12), (tw * .86, -H * .56)], True), c, 4.6); piece(p, spline([(-tw - 20, -H * .28), (-tw * .8, -H * .66), (tw * .8, -H * .66), (tw + 20, -H * .28), (o, -H * .46)], True), light(c, .15), 4.4)
     if h == "hood": piece(p, op(grow(spline([(-tw - 4, -H * .5), (0, -H - 4), (tw + 4, -H * .5), (tw + 2, H * .8), (-tw - 2, H * .8)], True), 10), skia.Path().addOval(skia.Rect.MakeLTRB(-tw * .9 + o, -H * .72, tw * .9 + o, H * 1.1)), "Difference"), c, 4.4)
+
+# ------------------------------------------------------------------ the old call of toonkit.person, drawn with the new people
+_ST = dict(buns="spacebuns", undercut="topknot", beanie="short", bucket="short", cap="short", leathercap="short", tophat="short")
+def neighbour(p, x, y, s=1.0, seed=0, t=0.0, walk=0.0, arms=(-60, -60), face="smile", eyes_="open", look=(0, 0), flip=False, sit=False, hold=None, legs=True, talk=0.0, brow=0.0, dance=0.0, shift=0, **o):
+    """Signature of toonkit.person: every older set gets the new cast without changing a line in it."""
+    o = {k: v for k, v in o.items() if v is not None}; q = int(seed + shift); L = who(q); st = o.get("style"); ex = o.pop("extra", (q * 7 + 3) % 6); hat = {"bucket": "bucket", "cap": "cap", "leathercap": "cap", "beanie": "beanie", "tophat": "tophat"}.get(st)
+    for a, b in (("skin", "skin"), ("top", "top"), ("legs_col", "legs"), ("glasses", "glasses"), ("shades", "shades"), ("glitter", "glitter"), ("bare", "bare"), ("head", "head"), ("build", "build"), ("hat", "hat"), ("hatc", "hatc"), ("nose", "nose")):
+        if a in o: L[b] = o[a]
+    if hat: L["hat"] = hat; L["hatc"] = o.get("hair", (60, 60, 90)); L["hair"] = (70, 54, 50) if "hair" in o else L["hair"]
+    elif "hair" in o: L["hair"] = o["hair"]
+    if st: L["style"] = _ST.get(st, st)
+    if "beard" in o: L["beard"] = o["beard"]; L["tache"] = False
+    elif st in ("bob", "buns", "long", "pony", "braids"): L["beard"] = L["tache"] = False
+    if L["beard"]: L["lips"] = None
+    c = o.get("cut"); L["cut"] = {"stripes": "tee"}.get(c, c) if c else L["cut"] if L["cut"] != "dress" else "knit"
+    if c == "stripes": L["seed"] = q // 4 * 4 + 2
+    sh = o.get("shoe"); L["boot"] = sh in ("boot", "platform") or (L["boot"] and not sh)
+    if sh: L["shoe"] = {"boot": (42, 38, 52), "platform": (92, 80, 120)}.get(sh, sh) if isinstance(sh, str) else sh
+    L["bottom"] = "wide" if o.get("wide") else "slim" if "legs_col" in o or L["bottom"] in ("skirt", "dress") else L["bottom"]; L["tall"] = 1.0; L["leg"] = .92 + .16 * (L["leg"] - .84) / .34; L["legs_on"] = legs; L["wide"] = 1.0
+    if L["build"] in ("big", "vee") and "build" not in o and (L["fem"] or q % 3): L["build"] = "stocky"
+    if ex == 0: L["bag"] = [(96, 72, 84), (150, 90, 60), (210, 80, 90), (60, 120, 130)][q % 4]
+    elif ex == 1 and L["cut"] != "hoodie": L["scarf"] = [(224, 96, 80), (240, 190, 80), (90, 160, 190), (150, 110, 190)][q % 4]
+    elif ex == 3 and not L.get("hat"): L["phones"] = q % 2 == 0
+    P = dict(POSES("walk", t * 1.35, seed) if walk > .05 else POSES("sit", t, seed) if sit else POSES("stand", t, seed))
+    if dance > .05: D = POSES(["groove", "hipshake", "hands_up", "twirl", "groove"][q % 5], t, 0); P = {k: (P.get(k, 0) + (D.get(k, 0) - P.get(k, 0)) * dance) if not isinstance(D.get(k, 0), tuple) else tuple(a + (b - a) * dance for a, b in zip(P[k], D[k])) for k in set(P) | set(D)}
+    for k, sd, a in (("af", -1, arms[0]), ("an", 1, arms[1])):
+        a = a + 5 * math.sin(t * 3 + seed + sd); z = clamp((a - 25) / 30); up = clamp((a + 20) / 60); u_ = a + 90 - 12 * up - 10 * z; f_ = a + 90 + (28 if a < 20 else 18) * (1 if a > -75 else -.4) + 6 * z; f_ = 168 + (f_ - 168) * .25 if f_ > 168 and a < 80 else f_; P[k] = (sd * u_, sd * f_)
+    if "hands_up" in face: face = "open"
+    F = dict(expr(face)); F["tilt"] += brow * .9; F["brow"] += -3 * max(0, brow) + 3 * max(0, -brow)
+    if face == "flat" and brow < -.5: F["curve"] = -.55
+    if eyes_ == "shock": F = dict(EXPR["shock"] if face in ("o", "open") else dict(F, top=-.05, pup=.6, brow=12))
+    view = "q" if walk > .05 or flip or q % 3 == 1 and not dance else "front"; g = ["open" if a > 25 else "relax" for a in arms]
+    if hold: g[1] = "hold"
+    figure(p, x, y, s, L, P, view, t=t, k=seed * 1.7, flip=flip, face=F, eyes={"shock": "open"}.get(eyes_, eyes_), look=look[0], lookv=look[1], talk=talk, hold=(lambda z, a, b, c: hold(z, a, b)) if hold else None, gest=(g[1], g[0]), yaw=look[0] * 26 + (16 if view == "q" else 0) + 4 * math.sin(t * .8 + seed), pitch=look[1] * .5)
