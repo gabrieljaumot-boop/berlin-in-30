@@ -142,3 +142,5 @@ def straps(p, col, x=22, y=80): [p.line([(sd * (x + 2), 60), (sd * x, y)], INK, 
 def shade(p, d, k=.2, dx=9):
     """Soft shadow on the right and the bottom of a costume shape."""
     with inside(p, d): p.c.save(); p.c.translate(-dx, -4); q = skia.Path(d); q.setFillType(skia.PathFillType.kInverseWinding); p.c.drawPath(q, p.paint((60, 20, 40), k)); p.c.restore()
+
+def ear(p, sd, pts, col, inner, k=.55): d = spline([(sd * x, y) for x, y in pts], True); p.path(d, col, w=1.6); mx, my = sum(q[0] for q in pts) / len(pts) * sd, sum(q[1] for q in pts) / len(pts); p.curve([(mx + (sd * x - mx) * k, my + 2 + (y - my) * k) for x, y in pts], inner, None, close=True)

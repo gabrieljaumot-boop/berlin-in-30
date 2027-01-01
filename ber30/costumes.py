@@ -136,7 +136,8 @@ def _(p, part, C):
     if part == "face": glasses(p, (255, 120, 200), (40, 30, 60), 12, "star", 2.2, .8)
 
 # ================================================================== animals of the city
-def _ear(p, sd, pts, col, inner, k=.55): d = spline([(sd * x, y) for x, y in pts], True); p.path(d, col, w=1.6); mx, my = sum(q[0] for q in pts) / len(pts) * sd, sum(q[1] for q in pts) / len(pts); p.curve([(mx + (sd * x - mx) * k, my + 2 + (y - my) * k) for x, y in pts], inner, None, close=True)
+_ear = ear
+
 @outfit("fox", (232, 120, 44), "foxhood", cuff=(60, 44, 46), glove=(60, 44, 46), tags="city foxes, wildlife, night walks")
 def _(p, part, C):
     if part == "back": tail(p, [(26, 112), (50, 122), (70, 112), (76, 92), (70, 74)], C, lambda u: 5 + 9.5 * math.sin(math.pi * min(1, .1 + .86 * u)) ** .8 * (1 if u < .85 else 1 - .55 * (u - .85) / .15), (WHITE, .74))
