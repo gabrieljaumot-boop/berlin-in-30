@@ -65,8 +65,8 @@ def _photo(path, w, h, focus, box):
 
 SETS = {"club": club}
 def _mods():
-    from . import berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons, maptoons, noutoons, partytoons, storytoons
-    return berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons, maptoons, noutoons, partytoons, storytoons
+    from . import berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons, maptoons, noutoons, partytoons, carestoons, storytoons
+    return berlintoons, kiosktoons, nighttoons, citytoons, foodtoons, ranytoons, demotoons, maptoons, noutoons, partytoons, carestoons, storytoons
 def _load():
     for m in _mods():
         for k, f in m.SETS.items(): SETS.setdefault(k, f)
@@ -106,16 +106,16 @@ def has_bear(sc, lt):
     """Is Bärli an actor inside this drawing right now? Then he isn't pasted on top. Story scene "bear": true / false overrides."""
     v = spec(sc)
     if not v or shows_photo(v, lt): return False
-    return not sc["bear"] if "bear" in sc else v.get("set") in _mods()[-1].SETS and v.get("set") not in ("detalls",)
+    return not sc["bear"] if "bear" in sc else any(v.get("set") in m.SETS for m in _mods()[-2:]) and v.get("set") not in ("detalls",)
 def talk(sc, m):
     if spec(sc): _mods()[-1].TALK[0] = m
 _surf = {}
 # depth per set: wet = the floor mirrors what stands above this y (a = strength), night = coloured lights near the lens, heads = dark crowd in front of the camera
-DEPTH = {"nomina": dict(bokeh=0), "sol": dict(bokeh=0), "perduts": dict(bokeh=0), "cubells": dict(bokeh=0), "diumenge": dict(bokeh=0), "taxi": dict(bokeh=0), "ronyo": dict(bokeh=0), "casting": dict(bokeh=0), "bustia": dict(bokeh=0), "caixa": dict(bokeh=0), "candau": dict(bokeh=0), "sauna": dict(bokeh=0), "davant": dict(night=True, bokeh=0), "vago6": dict(bokeh=0), "spaeti": dict(wet=1440, a=.30, night=True), "doner": dict(bokeh=0), "espiell": dict(bokeh=0), "cartera": dict(bokeh=0), "pfand": dict(bokeh=0), "espera": dict(bokeh=0), "museu": dict(bokeh=0), "detalls": dict(bokeh=0), "altbau": dict(bokeh=0), "llac": dict(bokeh=0), "manillar": dict(bokeh=0), "objectiu": dict(bokeh=0), "esmorzar": dict(bokeh=0), "mans": dict(bokeh=0), "dormir": dict(bokeh=0), "vinil": dict(bokeh=0), "barra": dict(bokeh=0), "panell": dict(bokeh=0), "bol": dict(bokeh=0), "ring": dict(bokeh=0), "mescla": dict(bokeh=0), "mercat": dict(bokeh=0), "marxa": dict(wet=1440, a=.3, night=True), "club_ext": dict(wet=1420, night=True), "porta": dict(wet=1440, night=True), "marato": dict(night=True), "punks": dict(night=True), "sbahn_nit": dict(wet=1440, night=True), "tor": dict(wet=1452, a=.22, night=True),
+DEPTH = {"reaccio": dict(bokeh=0), "conversa": dict(bokeh=0), "tipus": dict(bokeh=0), "desfilada": dict(bokeh=0), "bus100": dict(bokeh=0), "finestres": dict(bokeh=0), "grafit": dict(bokeh=0), "hof": dict(bokeh=0), "spree": dict(bokeh=0), "sofa": dict(bokeh=0), "currywurst": dict(bokeh=0), "nomina": dict(bokeh=0), "sol": dict(bokeh=0), "perduts": dict(bokeh=0), "cubells": dict(bokeh=0), "diumenge": dict(bokeh=0), "taxi": dict(bokeh=0), "ronyo": dict(bokeh=0), "casting": dict(bokeh=0), "bustia": dict(bokeh=0), "caixa": dict(bokeh=0), "candau": dict(bokeh=0), "sauna": dict(bokeh=0), "davant": dict(night=True, bokeh=0), "vago6": dict(bokeh=0), "spaeti": dict(wet=1440, a=.30, night=True), "doner": dict(bokeh=0), "espiell": dict(bokeh=0), "cartera": dict(bokeh=0), "pfand": dict(bokeh=0), "espera": dict(bokeh=0), "museu": dict(bokeh=0), "detalls": dict(bokeh=0), "altbau": dict(bokeh=0), "llac": dict(bokeh=0), "manillar": dict(bokeh=0), "objectiu": dict(bokeh=0), "esmorzar": dict(bokeh=0), "mans": dict(bokeh=0), "dormir": dict(bokeh=0), "vinil": dict(bokeh=0), "barra": dict(bokeh=0), "panell": dict(bokeh=0), "bol": dict(bokeh=0), "ring": dict(bokeh=0), "mescla": dict(bokeh=0), "mercat": dict(bokeh=0), "marxa": dict(wet=1440, a=.3, night=True), "club_ext": dict(wet=1420, night=True), "porta": dict(wet=1440, night=True), "marato": dict(night=True), "punks": dict(night=True), "sbahn_nit": dict(wet=1440, night=True), "tor": dict(wet=1452, a=.22, night=True),
          "alex": dict(wet=1440, night=True), "turo": dict(night=True), "pisos": dict(night=True), "premsa": dict(night=True), "casino": dict(night=True), "roda": dict(night=True), "aeroport": dict(night=True), "patinet": dict(bokeh=0), "dni": dict(bokeh=0), "altar": dict(bokeh=0), "peixera": dict(bokeh=0), "got": dict(night=True), "cabina": dict(bokeh=0), "boira": dict(bokeh=0), "cua": dict(bokeh=0), "lavabo": dict(wet=1452, a=.16, bokeh=0), "guarda": dict(bokeh=0), "matinada": dict(bokeh=0), "piscina": dict(bokeh=0), "calendari": dict(bokeh=0)}
 def frame(v, lt, dur, first=False, t=None):
     """One full-screen frame (PIL RGB). v["shade"] 0..1: darkens the area behind the text."""
-    check(v); toonkit.SHIFT[0] = v.get("_shift", 0)
+    check(v); toonkit.SHIFT[0] = v.get("_shift", 0); toonkit.NOW.update(set=v["set"], seed=v.get("seed"), kiez=v.get("kiez"), t=lt if t is None else t)
     if "s" not in _surf: _surf["s"] = skia.Surface(W, H)
     s = _surf["s"]; c = s.getCanvas(); c.resetMatrix(); c.clear(0xff101020); p = Pen(c); T = lt if t is None else t
     full = v.get("_photo") and v.get("photo_full") and v.get("photo_at", 0) + .16 <= lt < v.get("photo_until", 1e9) - .16      # the photo hides the drawing completely

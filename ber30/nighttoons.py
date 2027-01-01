@@ -4,7 +4,7 @@ import skia
 from .common import W, H, clamp, ease_out, ease_back, prog
 from .toonkit import *
 from .toonparts import *
-from . import decor
+from . import decor, kiez
 from .cartoon import _seed, _cloud, confetti
 
 BOUNCERS = [dict(style="bald", beard=True, hair=(52, 40, 44), skin=(242, 192, 152), cut="jacket", top=(34, 32, 46)), dict(style="bun", beard=False, hair=(40, 34, 46), skin=(156, 104, 72), cut="puffer", top=(46, 42, 60)),
@@ -150,7 +150,7 @@ def _entrada(k):
 def _hall(p, v, c, open_=.55, t=0.0, wall=(58, 50, 84)):
     """Entrance from close by. The place changes with every reel (LLOCS) unless `lloc` names one."""
     k = _lloc(v); name = v.get("name")
-    if k == "mao": p.image(decor.brick_wall(tuple(wall)), 0, 0); p.glow(320, 760, 620, c, .45); p.image(decor.cobbles(0.0), 0, 1236)
+    if k == "mao": p.image(decor.brick_wall(tuple(wall)), 0, 0); p.glow(320, 760, 620, c, .45); p.image(kiez.voravia(0.0), 0, 1236)
     else: p.image(_entrada(k), 0, 0); p.glow(320, 860, 560, MOOD[k][1], .28)
     if k in ("contenidor", "pati"): decor.fairy(p, 560, t, 15, 60); decor.fairy(p, 380, t + 1, 12, 80)
     if k == "soterrani":
@@ -262,7 +262,7 @@ DECO = {"techno": ((52, 40, 96), 2), "disco": ((132, 46, 120), 0), "latin": ((19
 def pisos(p, lt, dur, v, t, first):
     """A building cut open: every floor is a different party. rooms: list of rows, each a list of [kind, label]; kinds: DECO keys; focus: [row, col] lights one room (others dim) from `at`; pop rooms one after another until `until`."""
     R = v["rooms"]; sky(p, 0); moon(p, 940, 250); y0, y1 = v.get("y0", 900), 1440; h = (y1 - y0) / len(R); x0, x1 = 50, 1030; i = 0; tot = sum(len(r) for r in R); un = v.get("until", 1.4); fo = v.get("focus"); beat = abs(math.sin(t * 6.4))
-    p.image(skyline(True), 0, 560); p.image(decor.cobbles(0.0), 0, 1420); p.glow(540, 1470, 620, (255, 190, 120), .4, ry=120); [tree(p, x, 1446, .9, (44, 74, 78)) for x in (-6, 1090)]
+    p.image(skyline(True), 0, 560); p.image(kiez.voravia(0.0), 0, 1420); p.glow(540, 1470, 620, (255, 190, 120), .4, ry=120); [tree(p, x, 1446, .9, (44, 74, 78)) for x in (-6, 1090)]
     p.poly([(x0 - 26, y0 - 6), (x0 + 60, y0 - 74), (x1 - 60, y0 - 74), (x1 + 26, y0 - 6)], (140, 70, 66), ol((140, 70, 66)), 6); p.rr(x0 - 16, y0 - 12, x1 + 16, y1 + 6, 4, (112, 92, 100), INK, 7); [p.rr(x, y0 - 128, x + 44, y0 - 66, 3, (150, 84, 74), INK, 5) for x in (210, 800)]; [p.ell(232 + 590 * q + 26 * z, y0 - 140 - 90 * z, 12 + 22 * z, None, (200, 190, 220), None, a=.35 * (1 - z), blur=7) for q in (0, 1) for z in [(t * .4 + q * .5) % 1]]; decor.fairy(p, y0 - 34, t, 15, 20)
     for j, row in enumerate(R):
         w = (x1 - x0) / len(row)

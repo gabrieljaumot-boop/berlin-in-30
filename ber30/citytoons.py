@@ -160,8 +160,9 @@ def _window(p, x, y, w, h, lt, t, day=0.0, focs=False):
     p.rr(x, y, x + w, y + h, 8, grad(y, y + h, mix((16, 16, 50), (120, 186, 236), day), mix((70, 48, 110), (236, 240, 232), day)), None)
     with inside(p, poly([(x, y), (x + w, y), (x + w, y + h), (x, y + h)])):
         if focs: fireworks_box(p, lt, x, y, w, h)
+        from . import kiez; kiez.vista(p, x, y, x + w, y + h, day)
         if day > 0: sun(p, x + w * .7, y + h * .9 - h * .55 * day, .6, t)
-        if day < .6 and not focs: p.ell(x + w * .7, y + h * .3, 26, None, (255, 244, 206), None)
+        if day < .6 and not focs: p.ell(x + w * .22, y + h * .22, 24, None, (255, 244, 206), None)
     p.rr(x, y, x + w, y + h, 8, None, (240, 232, 220), 16); p.line([(x + w / 2, y), (x + w / 2, y + h)], (240, 232, 220), 11); p.rr(x - 16, y + h, x + w + 16, y + h + 18, 4, (240, 232, 220), INK, 3)
 def fireworks_box(p, lt, x, y, w, h): [firework(p, x + w * (.2 + .3 * k), y + h * (.3 + .18 * (k % 2)), lt, min(w, h) * .3, k, 1.3) for k in range(3)]
 def llit(p, lt, dur, v, t, first):

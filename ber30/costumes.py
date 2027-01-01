@@ -413,7 +413,7 @@ def _(p, part, C):
 @hat("tophatgrey")
 def _(p): p.path(shape(("M", -31, 2), ("L", -35, -46), ("Q", 0, -53, 35, -46), ("L", 31, 2)), grad(-35, 35, (226, 230, 240), (190, 196, 212), (150, 156, 176), x=True)); p.ell(0, -47, 35, 4.6, (236, 240, 248)); p.poly([(-32, -14), (32, -14), (31, 0), (-31, 0)], (255, 190, 200), w=1.2); p.ell(0, 3, 53, 7.6, (200, 206, 220)); flower(p, 23, -8, 4, WHITE, (255, 220, 150), 6, .9)
 
-@outfit("bride", (255, 252, 250), "veil", sleeve=FUR, tags="weddings, Standesamt, bridal shops, love")
+@outfit("bride", (255, 252, 250), "veil", sleeve=FUR, tags="weddings, Standesamt, bridal shops")
 def _(p, part, C):
     if part == "legs": shoes(p, WHITE, (255, 190, 206), "dress")
     if part == "body": p.curve([(-46, 50), (-30, 76), (-12, 70), (0, 77), (12, 70), (30, 76), (46, 50)], FUR, w=1.3); [p.arc(x, y, 3.2, 2.6, 0, 180, (226, 214, 222), 1.1) for y in (84, 91) for x in range(-36, 37, 8)]

@@ -3,7 +3,7 @@ import functools, math
 from .common import W, H, clamp, ease_out, ease_back, prog
 from .toonkit import *
 from .toonparts import *
-from . import decor
+from . import decor, kiez
 
 def placard(c, w=62):
     """Blank cardboard sign on a stick, held in the hand."""
@@ -14,7 +14,7 @@ CARD = [(236, 214, 170), (246, 244, 236), (240, 196, 150), (222, 226, 238)]
 
 def marxa(p, lt, dur, v, t, first):
     """A calm march past old houses at night. mode "marxa": people with blank signs walk by · "relleu": the clock reaches 22:00 at `at`; the first march leaves on the right, the second comes in from the left."""
-    m = v.get("mode", "marxa"); at = v.get("at", 1.4); sky(p, 0); p.image(decor.house_front(0.0), 0, 260); ground(p, 1236)
+    m = v.get("mode", "marxa"); at = v.get("at", 1.4); sky(p, 0); p.image(kiez.facana(0.0, 1), 0, 260); ground(p, 1236)
     for x in (150, 930): p.line([(x, 1250), (x, 830)], (44, 42, 62), 15); decor.lamp(p, x, 830, (255, 196, 110), t)
     def row(xs, y, s, seed, cc=0):
         for k, x in enumerate(xs):

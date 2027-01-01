@@ -196,11 +196,12 @@ def grain(p, x0, y0, x1, y1, c, n=26, seed=0):
     for k in range(n): y = y0 + (y1 - y0) * (k + r.random()) / n; x = x0 + (x1 - x0) * r.random() * .7; L = 120 + 380 * r.random(); p.curve([(x, y), (min(x1, x + L * .5), y + 5 * r.random() - 2), (min(x1, x + L), y + 2)], None, dark(c, .35) if k % 3 else light(c, .25), 2.5 + 1.5 * r.random(), .45)
     for _ in range(3): x, y = x0 + (x1 - x0) * r.random(), y0 + (y1 - y0) * r.random(); p.ell(x, y, 15, 7, None, dark(c, .4), 3, a=.5); p.ell(x, y, 7, 3, dark(c, .45), None, a=.6)
 def frame_pic(p, x, y, w, h, kind=0, wood=(130, 84, 60)):
-    """Framed picture: 0 hills, 1 abstract, 2 portrait of a bear in a ruff, 3 the river."""
+    """Framed picture: 0 the TV tower, 1 abstract, 2 portrait of a bear in a ruff, 3 the river."""
     p.rr(x + 6, y + 9, x + w + 6, y + h + 9, 3, (0, 0, 0), None, a=.35, blur=7); p.rr(x, y, x + w, y + h, 3, wood, INK, 5); p.rr(x + 4, y + 4, x + w - 4, y + 12, 2, light(wood, .35), None, a=.8); a, b, c, d = x + 14, y + 14, x + w - 14, y + h - 14; G = poly([(a, b), (c, b), (c, d), (a, d)])
     p.path(G, (238, 226, 200), None)
     with inside(p, G):
-        if kind == 0: p.rr(a, b, c, d, 0, grad(b, d, (150, 200, 220), (246, 220, 170)), None); [p.path(spline([(a - 20, d + 20), (a + (c - a) * q, b + (d - b) * z), (c + 20, d + 20)], True), k, None) for q, z, k in ((.3, .4, (120, 160, 130)), (.7, .55, (84, 130, 104)))]; p.ell(c - 24, b + 22, 11, None, (255, 214, 110), None)
+        if kind == 0:          # the TV tower behind the roofs, as a naive painting
+            p.rr(a, b, c, d, 0, grad(b, d, (150, 200, 220), (246, 220, 170)), None); m = a + (c - a) * .62; z = (d - b) / 150; p.line([(m, d), (m, b + 10)], (150, 110, 130), 5 * z); p.ell(m, b + (d - b) * .36, 15 * z, None, (226, 110, 90), (150, 70, 80), 3); p.ell(a + 24, b + 22, 11, None, (255, 214, 110), None); [p.poly([(a + (c - a) * q, d), (a + (c - a) * q, d - h * z), (a + (c - a) * (q + .125), d - (h + 20) * z), (a + (c - a) * (q + .25), d - h * z), (a + (c - a) * (q + .25), d)], k, (110, 70, 80), 3) for q, h, k in ((0, 44, (120, 160, 130)), (.25, 34, (230, 150, 110)), (.5, 42, (240, 200, 120)), (.75, 30, (130, 150, 190)))]
         elif kind == 1: [p.ell(a + (c - a) * q, b + (d - b) * z, s, None, k, None, a=.9) for q, z, s, k in ((.35, .4, 26, (230, 90, 80)), (.65, .5, 20, (60, 120, 160)), (.5, .75, 15, (240, 190, 70)))]; p.line([(a, d), (c, b)], INK, 4)
         elif kind == 2: m = (a + c) / 2; p.rr(a, b, c, d, 0, (70, 84, 80), None); p.ell(m, d + 6, 40, 30, (90, 50, 60), INK, 3); [p.ell(m + q * 11, d - 24, 9, 8, WHITE, INK, 2) for q in range(-2, 3)]; [p.ell(m + sd * 19, d - 72, 9, None, (130, 84, 56), INK, 3) for sd in (-1, 1)]; p.ell(m, d - 50, 25, 24, (130, 84, 56), INK, 3); p.ell(m, d - 42, 12, 9, (226, 196, 160), None); [p.ell(m + sd * 9, d - 55, 3, None, INK, None) for sd in (-1, 1)]; p.ell(m, d - 46, 4, 3, INK, None)
         else: p.rr(a, b, c, d, 0, grad(b, d, (244, 196, 150), (90, 130, 170)), None); [p.line([(a, b + (d - b) * (.55 + .12 * k)), (c, b + (d - b) * (.55 + .12 * k))], WHITE, 3, .5) for k in range(4)]; p.rr(a + 10, b + (d - b) * .3, a + 50, b + (d - b) * .52, 0, (120, 70, 80), None)
@@ -212,7 +213,7 @@ def restaurant(kind="warm"):
     def d(p):
         r = R(9); p.rr(0, 0, W, 1400, 0, grad(0, 1200, dark(c, .42), light(c, .16)), None); stains(p, 0, 0, W, 1000, c, 8, 8); [p.ell(W * r.random(), 1000 * r.random(), 3 + 5 * r.random(), None, light(c, .4), None, a=.18) for _ in range(120)]
         p.rr(60, 700, 380, 1060, 6, wd, INK, 7); G = poly([(82, 722), (358, 722), (358, 1040), (82, 1040)]); p.path(G, grad(722, 1040, (28, 26, 66), (120, 76, 110)), None)
-        with inside(p, G): [p.ell(82 + 276 * r.random(), 760 + 280 * r.random(), 10 + 16 * r.random(), None, [(255, 206, 120), (255, 130, 110), (130, 200, 255)][k % 3], None, a=.55, blur=5) for k in range(20)]; p.poly([(90, 1040), (190, 722), (230, 722), (130, 1040)], WHITE, None, a=.12)
+        with inside(p, G): [p.ell(82 + 276 * r.random(), 760 + 280 * r.random(), 10 + 16 * r.random(), None, [(255, 206, 120), (255, 130, 110), (130, 200, 255)][k % 3], None, a=.35, blur=5) for k in range(6)]; __import__('ber30.kiez', fromlist=['x']).vista(p, 82, 722, 358, 1040, 0.0); p.poly([(90, 1040), (190, 722), (230, 722), (130, 1040)], WHITE, None, a=.12)
         [p.line(z, wd, 9) for z in ([(220, 722), (220, 1040)], [(82, 880), (358, 880)])]; p.rr(44, 1056, 396, 1080, 4, light(wd, .2), INK, 5)
         bottles(p, 660, 830, 350, 9, 1); bottles(p, 660, 1000, 350, 8, 4); frame_pic(p, 450, 730, 150, 180, 0); frame_pic(p, 466, 936, 118, 110, 1)
         q = dark(wd, .1); p.rr(0, 1110, W, 1400, 0, grad(1110, 1400, light(q, .08), dark(q, .3)), INK, 5); p.rr(-5, 1096, W + 5, 1120, 3, light(q, .3), INK, 4)

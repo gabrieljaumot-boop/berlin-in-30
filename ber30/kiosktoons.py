@@ -29,9 +29,7 @@ def _viaduct(ni):
         if ni: r = _seed(9); [p.rr(x, y, x + 34, y + 46, 3, (255, 214, 120), None, a=.85) for x, y in ((60, 640), (330, 690), (610, 650), (880, 700), (950, 640))]
         p.rr(-20, 1262, W + 20, 1380, 0, grad(1262, 1380, *(((40, 32, 66), (56, 46, 84)) if ni else ((132, 124, 136), (176, 168, 170)))), None)
         p.rr(-20, 1376, W + 20, H, 0, grad(1376, H, *(((66, 58, 92), (30, 24, 50)) if ni else ((168, 162, 164), (108, 102, 114)))), None); p.rr(-20, 1376, W + 20, 1396, 0, light(S, .45), ol(S), 4)
-        r = _seed(3)
-        for j in range(8):
-            for i in range(-1, 12): x, y = i * 104 + (j % 2) * 52, 1412 + j * 64; c = mix((62, 54, 88), (44, 36, 68), r.random()) if ni else mix((152, 146, 150), (128, 122, 132), r.random()); p.rr(x, y, x + 98, y + 57, 12, c, dark(c, .3), 3)
+        from . import kiez; p.image(kiez.voravia(0.0 if ni else 1.0), 0, 1376)
         o = ol(S); lo = light(S, .28)
         # dark underside, lattice girder, big riveted arches
         p.rr(-20, 930, W + 20, 1080, 0, grad(930, 1080, dark(S, .6), dark(S, .2)), None, a=.55)
