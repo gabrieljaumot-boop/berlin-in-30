@@ -7,7 +7,7 @@ from .toonkit import *
 from .toonkit import WHITE, YEL, INK, dark, light, mix, ol, poly, soft, spline, inside, layer, grad
 from .toonparts import sky, tree, board, tv_tower
 from .caricatura import figure, cast, piece, bones, head
-from . import kiez, barris
+from . import kiez, barris, decor
 from .storytoons import _k, _bump, smooth, bear, fig, lit, beam, TALK
 R = random.Random
 DAY = dict(amb=(255, 236, 214), ka=.05); NIT = dict(amb=(96, 80, 150), ka=.30)
@@ -617,3 +617,47 @@ def confetti_(p, u):
         a, sp = r.uniform(-2.7, -.45), r.uniform(700, 1700); x, y = 540 + sp * math.cos(a) * u, 900 + sp * math.sin(a) * u + 1300 * u * u; q = math.cos(u * 14 + k); p.poly([(x - 13, y - 9 * q), (x + 13, y - 5 * q), (x + 13, y + 9 * q), (x - 13, y + 5 * q)], CC[k % 5], None)
 SETS.update(entrades=entrades)
 EVENTS.update(entrades=lambda v, d, f: [(v.get("at", d * .62), "cash" if v.get("be", True) and not v.get("senyal") else "thud")])
+
+# ------------------------------------------------------------------ airing the flat
+def finestra(p, lt, dur, v, t, first):
+    """Winter in an Altbau flat: behind a tilted window the heating money flies out, at `at` Bärli throws both wings wide open (Stoßlüften): storm, snow, the flatmate freezes and the clock counts the minutes. abans: sign on the tilted window ("TILTED ALL DAY") · ara: sign after ("5 MIN, WIDE OPEN") · min: minutes on the clock (5) · diu: what the flatmate shouts · qui · dia 0..1."""
+    from .toonparts import coin
+    from .storytoons import snow, breath
+    at = v.get("at", dur * .48); day = float(v.get("dia", 1)); u = ease_back(prog(lt, at, .28)); op_ = lt >= at; g = lt - at; q0 = DAY if day > .5 else NIT; wl = mix((84, 80, 130), (214, 190, 150), day); p.image(decor.room_wall(tuple(int(c) for c in wl), round(day, 1), 90), 0, 0)
+    X0, X1, Y0, Y1 = 250, 830, 700, 1190; FR = (246, 240, 226); sky(p, day) if False else None
+    p.rr(X0, Y0, X1, Y1, 0, grad(Y0, Y1, mix((30, 26, 70), (150, 190, 220), day), mix((90, 66, 120), (226, 232, 236), day)), None); kiez.vista(p, X0, Y0, X1, Y1, day)
+    with inside(p, skia.Path().addRect(skia.Rect.MakeLTRB(X0, Y0, X1, Y1))): snow(p, t, 90, 4, 60, .95, 1300)
+    p.rr(X0 - 34, Y0 - 120, X1 + 34, Y0 - 8, 6, light(FR, .2), INK, 7); p.rr(X0 - 50, Y0 - 140, X1 + 50, Y0 - 112, 6, FR, INK, 7); p.rr(X0 - 20, Y0 - 8, X1 + 20, Y1 + 12, 4, None, INK, 44); p.rr(X0 - 20, Y0 - 8, X1 + 20, Y1 + 12, 4, None, FR, 30); p.rr(X0 - 64, Y1 + 22, X1 + 64, Y1 + 54, 5, light(FR, .3), INK, 7)
+    def leaf(x, sd, w, skew, tilt):          # one wing: hinge at x, w wide (seen), skew = it comes towards us, tilt = it leans into the room at the top
+        a, b = x, x + sd * w; P = [(a - sd * tilt * .2, Y0 - tilt), (b - sd * tilt * .0, Y0 - tilt - skew), (b, Y1 + skew), (a, Y1)]; d = poly(P); p.path(d, mix((120, 130, 190), (214, 236, 246), day), None, a=.34); L = lambda m, n: (P[0][0] + (P[1][0] - P[0][0]) * m + 0, P[0][1] + (P[1][1] - P[0][1]) * m + ((P[3][1] + (P[2][1] - P[3][1]) * m) - (P[0][1] + (P[1][1] - P[0][1]) * m)) * n)
+        for c, z in ((INK, 40), (FR, 27)): p.path(d, None, c, z); p.line([L(0, .3), L(1, .3)], c, z * .72)
+        p.ell(*L(.93, .62), 10, 21, (214, 170, 70), INK, 5); p.line([L(.2, .9), L(.5, .4)], WHITE, 9, .35)
+    if not op_:
+        ti = 46 + 3 * math.sin(t * 2); leaf(X0, 1, 290, 0, 0); leaf(X1, -1, 290, 0, ti)
+        for k in range(9):          # the money slips out through the gap at the top
+            z = (t * .55 + k / 9) % 1; x = 690 + 60 * math.sin(k * 2.4) * (1 - z) + 40 * z; y = 1230 - 560 * z; coin(p, x + 16 * math.sin(t * 3 + k), y, 30 * (1 - .35 * z), sq=max(.25, abs(math.cos(t * 4 + k))))
+    else:
+        w = 290 - 190 * u; leaf(X0, -1, w * .9 + 40, 50 * u, 0); leaf(X1, 1, w * .9 + 40, 50 * u, 0); r = R(5); blow = math.exp(-.5 * max(0, g - .2))
+        for k in range(16): y = r.uniform(760, 1400); z = (g * (1.1 + r.random()) + r.random()) % 1; x = 540 + (620 * z) * (1 if k % 2 else -1); p.curve([(x - 90, y), (x - 30, y - 16), (x + 30, y + 8), (x + 90, y - 6)], None, WHITE, 7, .55 * blow * (1 - z))
+        snow(p, t, 60, 9, 220, .9 * blow)
+    for sd, x in ((-1, X0 - 60), (1, X1 + 60)):          # curtains
+        b = (110 + 40 * math.sin(t * 7)) * u * math.exp(-.25 * max(0, g)) if op_ else 5 * math.sin(t * 2); c = (226, 110, 84); p.path(spline([(x - sd * 20, 560), (x + sd * 96, 560), (x + sd * 100 + sd * b * .4, 900), (x + sd * 90 + sd * b, 1232), (x - sd * 6 + sd * b * .9, 1236), (x - sd * 24 + sd * b * .3, 900)], True), c, INK, 7); [p.curve([(x + sd * (8 + 28 * k), 580), (x + sd * (8 + 28 * k) + sd * b * .35, 900), (x + sd * (8 + 26 * k) + sd * b * .9, 1216)], None, dark(c, .28), 5, .7) for k in range(3)]
+    p.line([(120, 560), (960, 560)], INK, 19); p.line([(120, 560), (960, 560)], (200, 156, 84), 10); [p.ell(x, 560, 17, None, (200, 156, 84), INK, 6) for x in (116, 964)]
+    hot = 0 if op_ else .5 + .5 * math.sin(t * 5)
+    for k in range(9): x = 318 + 50 * k; p.rr(x, 1262, x + 42, 1424, 17, grad(1262, 1424, mix(FR, (255, 150, 110), .5 * hot), dark(FR, .12)), INK, 6)
+    p.ell(790, 1290, 23, None, WHITE, INK, 6); p.text(790, 1291, "0" if op_ else "5", 32, (226, 60, 60)); p.glow(540, 1330, 320, (255, 150, 90), .4 * hot)
+    for nm, k in ((v.get("qui", "wg"), 0),):
+        K = cast(nm); s = 1.32 * min(1, 400 / alt(K)); sk = 5 * math.sin(t * 52) if op_ else 0; fig(p, 884 + sk, 1560, s, K, dict(lean=4, head=-4 if op_ else 6, an=(40, 118), af=(44, 112), ln=(3, 0), lf=(-4, 0)), "q", t, q0["amb"], q0["ka"], [((210, 236, 255) if op_ else (255, 200, 150), 8, 0, .8)], ((60, 50, 130), -9, 6, .24), flip=True, face="scream" if op_ and g < 1.2 else ("flat" if not op_ else "sad"), talk=.6 if op_ and g < 1.2 else 0, yaw=20)
+        bl = (96, 142, 150); sway = 5 * math.sin(t * 2); p.path(spline([(800 + sk, 1186), (884 + sk, 1152), (968 + sk, 1186), (1000 + sk, 1340), (990 + sk + sway, 1470), (886 + sk, 1492), (778 + sk + sway, 1470), (770 + sk, 1340)], True), bl, INK, 7); [p.line([(790 + sk + 4 * z, 1216 + 56 * z), (984 + sk, 1216 + 56 * z)], light(bl, .35), 9, .8) for z in range(5)]; [p.line([(820 + sk + 44 * z, 1190), (816 + sk + 46 * z, 1476)], dark(bl, .25), 6, .6) for z in range(4)]
+        op_ and breath(p, 800, 1080, t, 0, 1.3, -1)
+    bear(p, 236, 1570, 330, ("smug" if g > .7 else "yay") if op_ else "cold", ((214, -34) if g < .9 else (150, 30)) if op_ else (30, 30), (.6, -.2), TALK[0], 0, v.get("roba", "wintercoat"), None, None, t, amb=q0["amb"], ka=q0["ka"], rims=[((225, 240, 255) if op_ else (255, 200, 150), 8, 0, .8)], shade=((60, 50, 130), -9, 6, .24), sq=.10 * _bump(lt, at - .1, .3), air=op_)
+    tx = v.get("ara", "5 MIN, WIDE OPEN") if op_ else v.get("abans", "TILTED ALL DAY"); e = ease_back(prog(lt, at + .25 if op_ else .15, .22))
+    if tx and e > 0:
+        with p.at(540, 812, e, rot=-4): w = min(560, 34 * len(tx) + 60); p.rr(-w / 2 + 6, -46, w / 2 + 6, 60, 14, (20, 14, 40), None, a=.35, blur=6); p.rr(-w / 2, -54, w / 2, 50, 14, (52, 176, 104) if op_ else (226, 52, 64), WHITE, 8); p.text(0, -1, tx, 66, WHITE, max_w=w - 40)
+    if op_:          # kitchen clock that runs through the minutes
+        z = ease_back(prog(lt, at + .45, .22)); m = v.get("min", 5) * clamp((g - .6) / max(.3, dur - at - 1.0))
+        if z > 0:
+            with p.at(540, 1010, z): p.ell(0, 0, 92, None, WHITE, INK, 9); p.c.drawPath(poly([(0, 0)] + [(76 * math.sin(a * .1), -76 * math.cos(a * .1)) for a in range(int(m / 60 * 62.8) + 1)] + [(76 * math.sin(m / 60 * math.tau), -76 * math.cos(m / 60 * math.tau))]), p.paint((110, 210, 150), 1)) if m > .2 else None; [p.line([(74 * math.sin(k * math.tau / 12), -74 * math.cos(k * math.tau / 12)), (84 * math.sin(k * math.tau / 12), -84 * math.cos(k * math.tau / 12))], INK, 5) for k in range(12)]; a = m / 60 * math.tau; p.line([(0, 0), (64 * math.sin(a), -64 * math.cos(a))], (226, 52, 64), 9); p.ell(0, 0, 11, None, INK, None)
+        if v.get("diu", "IT'S SNOWING!") and g > .5: bafarada(p, 800, 905, v.get("diu", "IT'S SNOWING!"), (850, 1000), ease_back(prog(g, .5, .2)), size=50)
+SETS.update(finestra=finestra)
+EVENTS.update(finestra=lambda v, d, f: [(v.get("at", d * .48), "whoosh"), (v.get("at", d * .48) + .1, "thud")])
