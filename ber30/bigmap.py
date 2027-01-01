@@ -423,9 +423,17 @@ def _plan(key, dur, first):
     start = city if fr == "city" else None
     if isinstance(fr, dict) or (isinstance(fr, str) and fr not in ("city", "near", "none")): start = (*locate(fr if isinstance(fr, dict) else {"place": fr}), z)
     if fr == "near": start = (stops[0][0], stops[0][1], stops[0][2] * 0.80)
+    if v.get("from_cam"): start = tuple(v["from_cam"])                 # one-shot reels: go on from where the last scene's camera stopped
     if start is None: start = stops[0]
     keys = []; t = 0.0 if first else 0.15                              # camera keys: (t0, t1, from, to)
-    if view == "tour" and n > 1:
+    if v.get("shots"):                                                 # free camera: [{"at": 0, "secs": 2, "fit": [places] | "place": .., "width": m}]
+        prev = start; at = [0.6 + .5 * i for i in range(n)]
+        for q in v["shots"]:
+            if q.get("fit"): w = [locate(x if isinstance(x, dict) else {"place": x}) for x in q["fit"]]; to = _fit(w, [q.get("head", 60)] * len(w), [q.get("foot", 60)] * len(w), hi=1.4)
+            else: to = (*locate(q), 1000.0 / q["width"])
+            keys.append((q.get("at", 0.0), q.get("at", 0.0) + max(.01, q.get("secs", 2.0)), prev, to)); prev = to
+        if first and not v.get("from_cam") and keys[0][0] <= 0 and "from" not in v: keys[0] = (*keys[0][:2], keys[0][3], keys[0][3])
+    elif view == "tour" and n > 1:
         slot = (dur - t) / n; fly = v.get("fly", min(1.7, slot * 0.6))
         go = [p.get("go", t + i * slot) for i, p in enumerate(pins)]     # pin "go": second its flight starts (to land on the spoken name)
         for i, s in enumerate(stops): keys.append((go[i], go[i] + fly, start if i == 0 else stops[i - 1], s))
@@ -589,6 +597,7 @@ def frame(v, lt, dur, first=False, dim=0.0):
         g = 0.22; im = cv2.addWeighted(im, 1 - g, np.full_like(im, 255 if th == "day" else 20), g, 0); d = data(); t0 = v.get("lines_at", 0.0 if first else 0.3)
         for i, o, r in pl["lines"]:
             col = tuple(int(x) for x in d["metro_col"][i]); r = _dense(r, 80); L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(r, axis=0).T))]); f = 1.0 if first else _smooth(prog(lt, t0, min(2.4, dur * 0.55)))
+            if v.get("drawn") or o.get("drawn"): f = 1.0
             if f <= 0.001: continue
             q = c.xy(*_part(r, L, L[-1] * f).T); wd = max(11, min(26, 40 * s)); _poly(im, [q], WHITE, wd + 8); _poly(im, [q], col, wd)
             ix = np.where(d["station_line"] == i)[0]; shut = [norm(x) for x in (o.get("closed") or [])]
@@ -597,6 +606,8 @@ def frame(v, lt, dur, first=False, dim=0.0):
                 if L[np.argmin(np.hypot(*(r - p).T))] > L[-1] * f: continue
                 x, y = c.xy(*p); R_ = wd * 0.62; bad = norm(str(d["station_names"][j])) in shut; pt = (int(x * 16), int(y * 16)); cv2.circle(im, pt, int((R_ + (7 if bad else 0)) * 16), WHITE, -1, cv2.LINE_AA, 4); cv2.circle(im, pt, int((R_ + (7 if bad else 0)) * 16), RED if bad else NAVY, 5 if bad else 3, cv2.LINE_AA, 4)
                 if bad: k = R_ * .6; [cv2.line(im, (int((x - k) * 16), int((y - e * k) * 16)), (int((x + k) * 16), int((y + e * k) * 16)), RED, 5, cv2.LINE_AA, 4) for e in (1, -1)]
+        for cu in v.get("cuts") or []: _cut_on(im, pl, c, lt, cu)
+    for a in v.get("rails") or []: _rail_on(im, c, lt, a)
     _ripples(im, pl, c, lt, _k0(v, len(pl["pins"])))
     # landmarks: big stickers over the city, true size in the street
     if v.get("landmarks", True):
@@ -614,6 +625,40 @@ def frame(v, lt, dur, first=False, dim=0.0):
     if pl["paths"]: _paths_on(im, pl, c, lt)
     im = _sky(im, T, s, dim)
     _pins(im, pl, c, lt, first); return Image.fromarray(im)
+
+def line_part(name, a, b):
+    """The stretch of a metro / S-Bahn line between two places (plane points, a -> b)."""
+    d = data(); i = [str(q) for q in d["metro_names"]].index(name); r = _dense(d["metro"].rings(i)[0], 60); j, k = (int(np.argmin(np.hypot(*(r - np.array(locate(x if isinstance(x, dict) else {"place": x}))).T))) for x in (a, b))
+    return r[j:k + 1] if j <= k else r[k:j + 1][::-1]
+
+@functools.lru_cache(32)
+def smooth_way(key):
+    """A soft curve through places (regional railway and other ways that are not in the map data)."""
+    P = np.array([locate(x if isinstance(x, dict) else {"place": x}) for x in json.loads(key)], float); P = np.concatenate([[2 * P[0] - P[1]], P, [2 * P[-1] - P[-2]]]); out = []
+    for a, b, c_, d_ in zip(P, P[1:], P[2:], P[3:]):
+        t = np.linspace(0, 1, 24, endpoint=False)[:, None]; out.append(.5 * (2 * b + (c_ - a) * t + (2 * a - 5 * b + 4 * c_ - d_) * t ** 2 + (3 * b - a - 3 * c_ + d_) * t ** 3))
+    return np.concatenate(out + [P[-2:-1]])
+
+def way(o): return smooth_way(json.dumps(o["via"])) if o.get("via") else line_part(o["line"], o["from"], o["to"])
+
+def _cut_on(im, pl, c, lt, cu):
+    """A closed stretch: the line goes grey and a red dashed band runs along it."""
+    f = 1.0 if cu.get("at", 0) <= -1 else _smooth(prog(lt, cu.get("at", 0), cu.get("secs", 1.0)))
+    if f <= .01: return
+    r = way(cu); L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(r, axis=0).T))]); p = np.stack(c.xy(*_dense(_part(r, L, L[-1] * f), 20).T), 1); wd = max(13, min(28, 44 * c.s))
+    _poly(im, [p.T], WHITE, wd + 12); _poly(im, [p.T], (70, 74, 92), wd); l = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))]); g = wd * 2.3; k = np.arange(0, l[-1], g)
+    for a in k:
+        q = np.array([[np.interp(a + e, l, p[:, j]) for j in (0, 1)] for e in np.linspace(0, g * .42, 4) if a + e <= l[-1]])
+        if len(q) > 1: cv2.polylines(im, [np.round(q * 16).astype(np.int32)], False, (255, 70, 58), max(1, int(wd * .62)), cv2.LINE_AA, 4)
+
+def _rail_on(im, c, lt, a):
+    f = 1.0 if a.get("at", 0) <= -1 else _smooth(prog(lt, a.get("at", 0), a.get("secs", 1.6)))
+    if f <= .01: return
+    r = way(a); L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(r, axis=0).T))]); p = np.stack(c.xy(*_dense(_part(r, L, L[-1] * f), 20).T), 1); wd = a.get("px", 18)
+    _poly(im, [p.T], WHITE, wd + 12); _poly(im, [p.T], colour(a.get("color")), wd)
+    for x in a.get("stops") or []:
+        u = np.array(locate(x if isinstance(x, dict) else {"place": x})); j = int(np.argmin(np.hypot(*(r - u).T)))
+        if L[j] <= L[-1] * f + 1: x_, y_ = c.xy(*r[j]); pt = (int(x_ * 16), int(y_ * 16)); cv2.circle(im, pt, int(wd * .95 * 16), WHITE, -1, cv2.LINE_AA, 4); cv2.circle(im, pt, int(wd * .95 * 16), NAVY, 4, cv2.LINE_AA, 4)
 
 def _k0(v, n): return v.get("pin_size", 0.7 if v.get("route") else 0.92 if n <= 2 else 0.8 if n <= 4 else 0.68)
 

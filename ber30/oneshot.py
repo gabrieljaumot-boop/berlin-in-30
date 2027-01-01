@@ -1,0 +1,159 @@
+"""One-shot reels (1 Jan 2027): the whole reel is ONE camera move over the Berlin map. Nothing cuts: the camera flies on from where the last scene stopped,
+real photos open out of their place on the map and close again, and one object (a train with Bärli at the wheel) lives through the whole story.
+story: "one_shot": true. Every scene: visual {"type": "citymap" (scene 1 too), "shots": [...], "lines", "cuts", "rails", "pins", ...} (bigmap.py) plus, all optional:
+  "trains":  [{"kind": "sbahn|ubahn|regio|bus", "line"/"via"/"from"/"to" (a way), "at": s, "secs": s, "bear": true, "stop": .8 (stops there, shaking), "text": "S1"}]
+  "windows": [{"use": "photo" | "photo_b" | "video", "place": where it opens, "at": s, "until": s}]
+  "title":   {"lines": ["NO TRAINS", "FOR 2 WEEKS"], "hot": 1, "at": 0, "until": s}
+  "count":   story-level {"label": "WAYS AROUND", "total": 3, "from": scene}; scene "tick": [n, s] fills circle n at second s
+  "pill":    {"text": "FOLLOW @BERLININ30", "at": s}
+Any time may be "@word" or "@word+0.3": the moment the voice says it (word as in "show")."""
+import functools, json, math, re
+import cv2, numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+from .common import *
+from . import bigmap, brand
+from .mascot import draw_bear
+NIGHT = (22, 26, 52)
+
+def _times(o, words, dur):
+    if isinstance(o, dict): return {k: _times(x, words, dur) for k, x in o.items()}
+    if isinstance(o, list): return [_times(x, words, dur) for x in o]
+    m = re.fullmatch(r"@([^+\-]+)([+-][\d.]+)?", o) if isinstance(o, str) and o.startswith("@") else None
+    if not m: return o
+    k, off = m.group(1).lower(), float(m.group(2) or 0)
+    if k == "end": return dur + off
+    for t, w in words:
+        if re.sub(r"[^\wäöüß]", "", w.lower()).startswith(re.sub(r"[^\wäöüß]", "", k)): return max(0.0, round(t + off, 3))
+    raise ValueError(f"one_shot: the voice never says '{k}' here: {' '.join(w for _, w in words)}")
+
+def prepare(r):
+    """Resolve "@word" times and chain the cameras: each scene starts where the one before ended."""
+    sc = r.story["scenes"]; cam = None
+    for k, s in enumerate(sc):
+        dur = r.ends[k] - r.starts[k]; ws = [(w[0] - r.starts[k], w[2]) for ch in r.chunks for w in ch if r.starts[k] - .01 <= w[0] < r.ends[k]]
+        for f in ("visual", "trains", "windows", "title", "tick", "pill"):
+            if s.get(f) is not None: s[f] = _times(s[f], ws, dur)
+        v = s["visual"]; v.setdefault("landmarks", True)
+        if cam and "from" not in v: v["from_cam"] = cam
+        c = bigmap.camera(bigmap.plan(v, dur, k == 0), dur); cam = [round(float(x), 4) for x in (c.u, c.v, c.s)]
+        s["_card"] = False; s["_fullbg"] = False
+    r.bg.dims.update({k: .10 for k in range(len(sc))})
+
+# ------------------------------------------------------------------ vehicles, seen from the front (so that driving up or down the map looks right)
+CARS = {"sbahn": ((236, 190, 92), (188, 32, 40)), "ubahn": ((250, 196, 24), (250, 196, 24)), "regio": ((214, 32, 38), (214, 32, 38)), "bus": ((250, 196, 24), (250, 196, 24))}
+WIN = (38, 46, 202, 142)                                             # windscreen of the 240 x 250 px cab
+@functools.lru_cache(None)
+def cab(kind, label, k=3):
+    top, low = CARS[kind]; im = Image.new("RGBA", (240 * k, 262 * k), (0, 0, 0, 0)); d = ImageDraw.Draw(im); R = lambda b, r, **q: d.rounded_rectangle([x * k for x in b], r * k, **q)
+    d.ellipse([x * k for x in (16, 222, 224, 260)], fill=(8, 10, 26, 120)); im = im.filter(ImageFilter.GaussianBlur(5 * k)); d = ImageDraw.Draw(im)
+    R((14, 6, 226, 240), 42, fill=WHITE + (255,)); R((21, 13, 219, 233), 36, fill=top + (255,))
+    if low != top: d.rectangle([x * k for x in (21, 152, 219, 200)], fill=low + (255,)); R((21, 170, 219, 233), 30, fill=low + (255,))
+    R((21, 198, 219, 233), 26, fill=(44, 46, 58, 255)); d.rectangle([x * k for x in (21, 198, 219, 212)], fill=(44, 46, 58, 255))
+    if kind == "regio": d.rectangle([x * k for x in (21, 176, 219, 186)], fill=WHITE + (255,))
+    R((32, 40, 208, 148), 24, fill=(24, 28, 44, 255)); hole = Image.new("L", im.size, 0); ImageDraw.Draw(hole).rounded_rectangle([x * k for x in WIN], 18 * k, fill=255)
+    for x in (34, 168): R((x, 158, x + 38, 174), 8, fill=(255, 250, 214, 255), outline=NAVY + (255,), width=2 * k)
+    R((70, 17, 170, 39), 7, fill=(16, 18, 26, 255))
+    if label: t = text_layer(label, font(MONT, 20 * k, "Black"), (255, 190, 70)); im.alpha_composite(t, (120 * k - t.width // 2, 28 * k - t.height // 2))
+    if kind in ("sbahn", "regio"):
+        c = (20, 130, 70) if kind == "sbahn" else None
+        if c: d.ellipse([x * k for x in (104, 156, 136, 188)], fill=c + (255,), outline=WHITE + (255,), width=2 * k); t = text_layer("S", font(MONT, 24 * k, "Black"), WHITE); im.alpha_composite(t, (120 * k - t.width // 2, 172 * k - t.height // 2))
+        else: R((98, 156, 142, 186), 5, fill=WHITE + (255,), outline=(214, 32, 38, 255), width=3 * k); t = text_layer("DB", font(MONT, 20 * k, "Black"), (214, 32, 38)); im.alpha_composite(t, (120 * k - t.width // 2, 171 * k - t.height // 2))
+    if kind == "ubahn": t = text_layer("U", font(MONT, 30 * k, "Black"), (24, 60, 150)); im.alpha_composite(t, (120 * k - t.width // 2, 175 * k - t.height // 2))
+    al = np.asarray(im).copy(); h = np.asarray(hole)[..., None] / 255.0; glass = np.array([0, 0, 0, 0]); al = (al * (1 - h) + glass * h).astype(np.uint8)
+    q = Image.fromarray(al); g = ImageDraw.Draw(q); g.line([x * k for x in (62, 128, 96, 60)], fill=(255, 255, 255, 70), width=7 * k); return q.resize((480, 524), Image.LANCZOS)
+
+@functools.lru_cache(None)
+def _inside(): return Image.new("RGBA", (WIN[2] - WIN[0] + 8, WIN[3] - WIN[1] + 8), (150, 206, 232, 255))
+
+def car(kind, label, bear=None, size=1.0):
+    """The cab as an RGBA image, 480 x 524. bear: draw_bear arguments, or None for an empty cab."""
+    o = Image.new("RGBA", (480, 524), (0, 0, 0, 0)); o.paste(_inside().resize((_inside().width * 2, _inside().height * 2)), (WIN[0] * 2 - 8, WIN[1] * 2 - 8))
+    if bear:
+        b = draw_bear(300, **bear); w, h = (WIN[2] - WIN[0]) * 2, (WIN[3] - WIN[1]) * 2; b = b.resize((int(b.width * 1.0), int(b.height * 1.0)), Image.LANCZOS)
+        x = (b.width - w) // 2; o.paste(b.crop((x, 14, x + w, 14 + h)), (WIN[0] * 2, WIN[1] * 2), b.crop((x, 14, x + w, 14 + h)))
+    o.alpha_composite(cab(kind, label)); return o
+
+def _way(tr):
+    r = bigmap.way(tr); L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(r, axis=0).T))]); return r, L
+def trains(rd, img, sc, k, lt, t):
+    dur = rd.ends[k] - rd.starts[k]; c = bigmap.camera(bigmap.plan(sc["visual"], dur, k == 0), lt)
+    for tr in sc.get("trains") or []:
+        a, n = tr.get("at", 0.0), max(.05, tr.get("secs", 2.0))
+        if lt < a and not tr.get("wait"): continue
+        r, L = _way(tr); q0, q1 = tr.get("f0", 0.0), tr.get("stop", 1.0); f = q0 + (q1 - q0) * (bigmap._smooth(prog(lt, a, n)) if not tr.get("linear") else clamp((lt - a) / n)); l = L[-1] * f
+        u, v = (float(np.interp(l, L, r[:, j])) for j in (0, 1)); x, y = (float(z) for z in c.xy(u, v)); hit = lt - a - n * .86
+        rot = 2.2 * math.sin(t * 7); sz = tr.get("size", 200) / 240
+        if tr.get("crash") and hit > 0: y += tr.get("dy", 1) * 20 * math.exp(-hit * 5) * math.sin(hit * 30); rot = 9 * math.exp(-hit * 3.5) * math.sin(hit * 26)
+        b = None
+        if tr.get("bear"):
+            e = tr.get("emotion", "happy"); e = tr.get("then", "shock") if tr.get("crash") and hit > 0 else e; m = rd.mascot.mouth(t); eyes = e if e not in ("worried", "think") else "normal"
+            b = dict(mouth=m, blink=rd.mascot.blink(t) if eyes == "normal" else 0, arms=(200, -20), look=(0, .2), brows=1.0 if e == "shock" else -.6 if e == "worried" else 0, smile=-1 if e in ("worried", "sad") else .7, eyes=eyes, sweat=1.0 if e == "worried" else 0.0, t=t)
+        pop = ease_back(prog(lt, a, .3)) if tr.get("pop") else 1.0; im = car(tr.get("kind", "sbahn"), tr.get("text", ""), b); paste(img, im, x + tr.get("dx", 0), y - 40 * sz, scale=sz / 2 * pop, rot=rot)
+
+# ------------------------------------------------------------------ photos that open out of the map
+def window(rd, img, sc, k, lt):
+    """Returns the credit of the open photo, if any."""
+    dur = rd.ends[k] - rd.starts[k]; cr = None; c = None
+    for w in sc.get("windows") or []:
+        a, b = w.get("at", 0.0), w.get("until", dur + 9); f = bigmap._smooth(prog(lt, a, .5)) * (1 - bigmap._smooth(prog(lt, b, .45)))
+        if f <= .004: continue
+        use = w.get("use", "photo"); key = ("win", k, use)
+        if key not in rd.bg.cache:
+            from .render import Backgrounds, VideoClip
+            if use == "video": rd.bg.cache[key] = VideoClip(sc["video_path"], W, H, sc.get("video_start", 0.0), sc.get("video_speed", 1.0), w.get("focus", .5))
+            else: rd.bg.cache[key] = brand.grade_img(Image.open(sc[use + "_path"]).convert("RGB"), .6)
+        src = rd.bg.cache[key]; u = clamp((lt - a) / max(.1, min(b, dur) - a))
+        if use == "video": im = Image.fromarray(brand.grade(src.frame(lt - a).astype(np.float32)).astype(np.uint8))
+        else:
+            z = max(W / src.width, H / src.height) * (1.04 + .05 * u); cw, ch = W / z, H / z; x0 = (src.width - cw) * w.get("focus", .5) + (u - .5) * w.get("pan", 60); x0 = min(max(0, x0), src.width - cw); y0 = (src.height - ch) * .5
+            im = src.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+        yy = np.linspace(0, 1, H)[:, None, None]; d = .30 * np.clip((.24 - yy) / .24, 0, 1) + .42 * np.clip((yy - .62) / .38, 0, 1); im = Image.fromarray((np.asarray(im) * (1 - d) + np.array(NAVY) * d).astype(np.uint8))
+        c = c or bigmap.camera(bigmap.plan(sc["visual"], dur, k == 0), lt); x, y = (float(q) for q in c.xy(*bigmap.locate(w if "lat" in w else {"place": w["place"]})))
+        X0, Y0, X1, Y1 = x * (1 - f) - 14 * f, y * (1 - f) - 14 * f, x * (1 - f) + (W + 14) * f, y * (1 - f) + (H + 14) * f; ww, hh = int(X1 - X0), int(Y1 - Y0)
+        if ww < 6 or hh < 6: continue
+        rad = int(60 * (1 - f) + 14); m = Image.new("L", (ww, hh), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, ww - 1, hh - 1), min(rad, ww // 2), fill=255)
+        ImageDraw.Draw(img).rounded_rectangle((X0 - 10, Y0 - 10, X1 + 10, Y1 + 10), rad + 10, fill=WHITE + (255,)); img.paste(im.resize((ww, hh), Image.BILINEAR), (int(X0), int(Y0)), m)
+        if f > .5: cr = ("Video: " + sc["vcredit"]) if use == "video" and sc.get("vcredit") else "Photo: " + (sc.get("credit_b") if use == "photo_b" else sc.get("credit") or "")
+        sc["_open"] = f
+    return cr
+
+# ------------------------------------------------------------------ the few words on screen
+def title(img, sc, lt, first):
+    q = sc.get("title")
+    if not q: return
+    a = q.get("at", 0.0); f = 1.0 if first and a <= 0 else ease_back(prog(lt, a, .32)); f *= 1 - prog(lt, q.get("until", 99), .25)
+    if f <= .01: return
+    y = q.get("y", 470)
+    for j, l in enumerate(q["lines"]):
+        hot = j == q.get("hot", -1); fo = fit_font(l, ANTON, q.get("size", 190), 940); text(img, l, fo, W / 2, y + text_layer(l, fo, WHITE).height / 2, YEL if hot else WHITE, scale=f, stroke=10, stroke_fill=NAVY); y += text_layer(l, fo, WHITE).height + 34
+
+def counter(rd, img, k, lt, t):
+    q = rd.story.get("count")
+    if not q or k < q.get("from", 1) or k > q.get("to", 99): return
+    done = 0
+    for j, s in enumerate(rd.story["scenes"][:k + 1]):
+        if s.get("tick") and (j < k or lt >= s["tick"][1]): done = s["tick"][0]; last = t - rd.starts[j] - s["tick"][1]
+    a = ease_back(prog(t - rd.starts[q.get("from", 1)], q.get("at", 0.1), .35)) * (1 - (prog(lt, rd.ends[k] - rd.starts[k] - .3, .3) if k == q.get("to", 99) else 0)); n = q["total"]; tl = text_layer(q["label"], font(MONT, 40, "Black"), WHITE); w = tl.width + 78 * n + 84
+    lay = Image.new("RGBA", (w, 104), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); d.rounded_rectangle((0, 0, w - 1, 103), 52, fill=NIGHT + (235,), outline=WHITE + (255,), width=5); lay.alpha_composite(tl, (40, 52 - tl.height // 2)); x = 40 + tl.width + 60
+    for j in range(n):
+        on = j < done; r = 30 * (1 + .45 * math.exp(-last * 6) if on and j == done - 1 else 1); r = min(r, 44); d.ellipse((x - r, 52 - r, x + r, 52 + r), fill=(GREEN if on else (60, 66, 104)) + (255,))
+        g = text_layer(str(j + 1), font(ANTON, 40), NAVY if on else (170, 176, 210)); lay.alpha_composite(g, (int(x - g.width / 2), int(52 - g.height / 2))); x += 78
+    if a > .01: paste(img, lay, W / 2, 400, scale=a)
+
+def small_credit(img, s):
+    a, _, l = s.partition(" · "); f = fit_font(s, MONT, 24, 620, "SemiBold", 17); text(img, s, f, W - 60 - text_layer(s, f, WHITE).width / 2, 285, (230, 236, 246), stroke=2, stroke_fill=NAVY)
+
+def frame(rd, t, i):
+    from .render import draw_caption
+    k, sc = i, rd.story["scenes"][i]; lt = t - rd.starts[k]; dur = rd.ends[k] - rd.starts[k]; sc["_open"] = 0.0
+    img = bigmap.frame(sc["visual"], lt, dur, k == 0).convert("RGBA"); trains(rd, img, sc, k, lt, t); cr = window(rd, img, sc, k, lt)
+    if cr and " · " in cr: a, _, l = cr.partition(" · "); cr = re.split(r" from |\(|,| at ", a)[0].strip()[:36] + " · " + l
+    small_credit(img, cr or bigmap.CREDIT)
+    if k > 0 or t > 2.5: img.alpha_composite(brand.logo(56), (60, 258))
+    title(img, sc, lt, k == 0); counter(rd, img, k, lt, t)
+    if sc.get("bear", False): rd.mascot.draw(img, t)
+    p = sc.get("pill")
+    if p and lt >= p["at"]:
+        tl = text_layer(p["text"], font(MONT, 40, "Black"), NAVY); lay = Image.new("RGBA", (tl.width + 76, 92), (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle((0, 0, tl.width + 75, 91), 46, fill=YEL + (255,), outline=WHITE + (255,), width=5); lay.alpha_composite(tl, (38, 46 - tl.height // 2)); paste(img, lay, W / 2, 1365, scale=ease_back(prog(lt, p["at"], .35)))
+    if not getattr(rd, "_still", False): draw_caption(img, rd.chunks, t)
+    return img.convert("RGB")

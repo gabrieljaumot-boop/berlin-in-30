@@ -452,6 +452,7 @@ class Renderer:
         for k_, sc_ in enumerate(story["scenes"]):   # big map scenes: the map is the picture
             if not map_spec(sc_): continue
             sc_["_card"] = False; self.floor_scenes.discard(k_); sc_["_fullbg"] = k_ > 0 and sc_["visual"]["type"] != "citymap"
+        if story.get("one_shot"): from . import oneshot; oneshot.prepare(self)
         bigmap.warm([(map_spec(sc_), self.ends[k_] - self.starts[k_] - map_t0(sc_), k_ == 0 and not map_t0(sc_)) for k_, sc_ in enumerate(story["scenes"]) if map_spec(sc_)])
         for k_, sc_ in enumerate(story["scenes"]):   # photo B (Dec 2026 v7): a second still at a word boundary near the middle of the scene
             d_ = self.ends[k_] - self.starts[k_]; sc_.pop("_alt", None)
@@ -537,6 +538,7 @@ class Renderer:
         return im
     def _frame(self, t, i=None):
         if i is None: i = max(k for k, s in enumerate(self.starts) if s <= t)
+        if self.story.get("one_shot"): from . import oneshot; return oneshot.frame(self, t, i)
         s, e = self.starts[i], self.ends[i]; lt = t - s
         cartoon.talk(self.story["scenes"][i], self.mascot.mouth(t))      # Bärli inside a drawing speaks with the voice too
         bgi = self.bg.at(i, lt, e - s)

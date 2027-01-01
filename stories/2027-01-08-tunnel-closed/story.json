@@ -1,0 +1,650 @@
+{
+ "one_shot": true,
+ "loop": true,
+ "tts": "barli",
+ "slug": "tunnel-closed",
+ "topic": "news",
+ "seed": 812,
+ "german": [
+  "S-Bahn",
+  "Yorckstraße",
+  "Gesundbrunnen",
+  "Friedrichstraße",
+  "Südkreuz",
+  "Potsdamer Platz",
+  "Hauptbahnhof",
+  "Nordbahnhof"
+ ],
+ "count": {
+  "label": "WAYS AROUND",
+  "total": 3,
+  "from": 3,
+  "to": 6
+ },
+ "scenes": [
+  {
+   "say": "Berlin's S-Bahn tunnel is closing. Two weeks, no trains.",
+   "show": "Berlin's S-Bahn tunnel is closing. Two weeks, no trains.",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "lines": [
+     {
+      "name": "S1"
+     },
+     {
+      "name": "S2"
+     }
+    ],
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": -1,
+      "secs": 0.1,
+      "lat": 52.5452,
+      "lon": 13.3884,
+      "width": 1900
+     },
+     {
+      "at": 1.3,
+      "secs": 3.0,
+      "place": "Oranienburger Straße",
+      "width": 3600
+     }
+    ],
+    "cuts": [
+     {
+      "line": "S1",
+      "from": "Yorckstraße",
+      "to": "Gesundbrunnen",
+      "at": -1,
+      "secs": 1.0
+     }
+    ]
+   },
+   "title": {
+    "lines": [
+     "NO TRAINS",
+     "FOR 2 WEEKS"
+    ],
+    "hot": 1,
+    "at": 0,
+    "until": "@end"
+   },
+   "trains": [
+    {
+     "kind": "sbahn",
+     "text": "S1",
+     "line": "S1",
+     "from": "Wollankstraße",
+     "to": "Gesundbrunnen",
+     "at": -1.6,
+     "secs": 2.3,
+     "stop": 1,
+     "bear": true,
+     "crash": true,
+     "then": "shock",
+     "size": 330,
+     "dy": -1
+    }
+   ]
+  },
+  {
+   "say": "From Monday, January eleventh: no S1, S2, S25 or S26 between Yorckstraße and Gesundbrunnen.",
+   "show": "From Monday, 11 January: no S1, S2, S25 or S26 between Yorckstraße and Gesundbrunnen.",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "lines": [
+     {
+      "name": "S1"
+     },
+     {
+      "name": "S2"
+     }
+    ],
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 2.6,
+      "fit": [
+       "Yorckstraße",
+       "Gesundbrunnen"
+      ],
+      "head": 190,
+      "foot": 130
+     }
+    ],
+    "cuts": [
+     {
+      "line": "S1",
+      "from": "Yorckstraße",
+      "to": "Gesundbrunnen",
+      "at": -1,
+      "secs": 1.0
+     }
+    ],
+    "pins": [
+     {
+      "place": "Yorckstraße",
+      "label": "Yorckstraße",
+      "color": "navy",
+      "at": "@Yorckstraße",
+      "label_at": [
+       0,
+       70
+      ]
+     },
+     {
+      "place": "Gesundbrunnen",
+      "label": "Gesundbrunnen",
+      "color": "navy",
+      "at": "@Gesundbrunnen"
+     }
+    ]
+   },
+   "photo": "File:Berlin S-Bahn Bhf Nordbahnhof (S01 0633).jpg",
+   "windows": [
+    {
+     "use": "photo",
+     "place": "Nordbahnhof",
+     "at": 0.15,
+     "until": 2.3,
+     "focus": 0.25
+    }
+   ]
+  },
+  {
+   "say": "There's a replacement bus. You, and everyone else.",
+   "show": "There's a replacement bus. You, and everyone else.",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "lines": [
+     {
+      "name": "S1"
+     },
+     {
+      "name": "S2"
+     }
+    ],
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 2.2,
+      "place": "Friedrichstraße",
+      "width": 1500
+     }
+    ],
+    "cuts": [
+     {
+      "line": "S1",
+      "from": "Yorckstraße",
+      "to": "Gesundbrunnen",
+      "at": -1,
+      "secs": 1.0
+     }
+    ]
+   },
+   "photo": "File:BVG Bus 300.jpg",
+   "windows": [
+    {
+     "use": "photo",
+     "place": "Friedrichstraße",
+     "at": 0.2,
+     "until": "@You-0.2",
+     "focus": 0.42
+    }
+   ],
+   "trains": [
+    {
+     "kind": "bus",
+     "text": "S1B",
+     "via": [
+      "Friedrichstraße",
+      {
+       "lat": 52.5265,
+       "lon": 13.3872
+      },
+      "Naturkundemuseum"
+     ],
+     "at": "@You-0.4",
+     "secs": 2.6,
+     "bear": true,
+     "emotion": "worried",
+     "size": 240,
+     "stop": 0.78
+    },
+    {
+     "kind": "bus",
+     "text": "S1B",
+     "via": [
+      "Friedrichstraße",
+      {
+       "lat": 52.5265,
+       "lon": 13.3872
+      },
+      "Naturkundemuseum"
+     ],
+     "at": "@You-0.2",
+     "secs": 2.9,
+     "size": 240,
+     "stop": 0.38
+    },
+    {
+     "kind": "bus",
+     "text": "S1B",
+     "via": [
+      "Friedrichstraße",
+      {
+       "lat": 52.5265,
+       "lon": 13.3872
+      },
+      "Naturkundemuseum"
+     ],
+     "at": "@You+0.1",
+     "secs": 2.4,
+     "size": 240,
+     "stop": 0.02
+    }
+   ]
+  },
+  {
+   "say": "But there are three ways around. One: the U8, Gesundbrunnen to Alex.",
+   "show": "But there are 3 ways around. 1: the U8, Gesundbrunnen to Alex.",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "lines": [
+     {
+      "name": "S1"
+     },
+     {
+      "name": "S2"
+     }
+    ],
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 1.8,
+      "fit": [
+       "Gesundbrunnen",
+       "Alexanderplatz"
+      ],
+      "head": 170,
+      "foot": 90
+     }
+    ],
+    "cuts": [
+     {
+      "line": "S1",
+      "from": "Yorckstraße",
+      "to": "Gesundbrunnen",
+      "at": -1,
+      "secs": 1.0
+     }
+    ],
+    "rails": [
+     {
+      "line": "U8",
+      "from": "Gesundbrunnen",
+      "to": "Alexanderplatz",
+      "color": "blue",
+      "at": "@U8-0.2",
+      "secs": 1.6
+     }
+    ]
+   },
+   "photo": "File:Bahnsteig U-Bahn-Klosterstraße Berlin 3.jpg",
+   "tick": [
+    1,
+    "@U8"
+   ],
+   "trains": [
+    {
+     "kind": "ubahn",
+     "text": "U8",
+     "line": "U8",
+     "from": "Gesundbrunnen",
+     "to": "Alexanderplatz",
+     "at": "@U8",
+     "secs": 2.6,
+     "bear": true,
+     "pop": true,
+     "size": 270
+    }
+   ]
+  },
+  {
+   "say": "Two: the U6, straight through Friedrichstraße.",
+   "show": "2: the U6, straight through Friedrichstraße.",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "lines": [
+     {
+      "name": "S1"
+     },
+     {
+      "name": "S2"
+     }
+    ],
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 1.7,
+      "fit": [
+       "Wedding",
+       "Mehringdamm"
+      ],
+      "head": 170,
+      "foot": 90
+     }
+    ],
+    "cuts": [
+     {
+      "line": "S1",
+      "from": "Yorckstraße",
+      "to": "Gesundbrunnen",
+      "at": -1,
+      "secs": 1.0
+     }
+    ],
+    "rails": [
+     {
+      "line": "U8",
+      "from": "Gesundbrunnen",
+      "to": "Alexanderplatz",
+      "color": "blue",
+      "at": -1
+     },
+     {
+      "line": "U6",
+      "from": "Mehringdamm",
+      "to": "Wedding",
+      "color": "purple",
+      "at": "@U6-0.3",
+      "secs": 1.5
+     }
+    ]
+   },
+   "photo": "File:2019-08-07 Train on platform at U-Bahnhof Frankfurter Tor, Berlin.jpg",
+   "tick": [
+    2,
+    "@U6"
+   ],
+   "trains": [
+    {
+     "kind": "ubahn",
+     "text": "U6",
+     "line": "U6",
+     "from": "Mehringdamm",
+     "to": "Wedding",
+     "at": "@U6",
+     "secs": 2.8,
+     "bear": true,
+     "pop": true,
+     "size": 270
+    }
+   ]
+  },
+  {
+   "say": "And the one people forget: the red regional trains. Südkreuz, Potsdamer Platz, Hauptbahnhof.",
+   "show": "And the one people forget: the red regional trains. Südkreuz, Potsdamer Platz, Hauptbahnhof.",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "lines": [
+     {
+      "name": "S1"
+     },
+     {
+      "name": "S2"
+     }
+    ],
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 2.0,
+      "fit": [
+       "Südkreuz",
+       "Hauptbahnhof"
+      ],
+      "head": 190,
+      "foot": 100
+     }
+    ],
+    "cuts": [
+     {
+      "line": "S1",
+      "from": "Yorckstraße",
+      "to": "Gesundbrunnen",
+      "at": -1,
+      "secs": 1.0
+     }
+    ],
+    "rails": [
+     {
+      "line": "U8",
+      "from": "Gesundbrunnen",
+      "to": "Alexanderplatz",
+      "color": "blue",
+      "at": -1
+     },
+     {
+      "line": "U6",
+      "from": "Mehringdamm",
+      "to": "Wedding",
+      "color": "purple",
+      "at": -1
+     },
+     {
+      "via": [
+       "Südkreuz",
+       {
+        "lat": 52.4905,
+        "lon": 13.3735
+       },
+       "Potsdamer Platz",
+       {
+        "lat": 52.5175,
+        "lon": 13.37
+       },
+       "Hauptbahnhof"
+      ],
+      "color": "red",
+      "stops": [
+       "Südkreuz",
+       "Potsdamer Platz",
+       "Hauptbahnhof"
+      ],
+      "at": "@Südkreuz-0.6",
+      "secs": 3.0
+     }
+    ]
+   },
+   "video": "File:Berlin Gesundbrunnen station lub 2026-02-07 night.webm",
+   "photo": "File:112 189 Berlin Hbf(8040037251).jpg",
+   "windows": [
+    {
+     "use": "video",
+     "place": "Südkreuz",
+     "at": "@people",
+     "until": "@Südkreuz-0.5",
+     "focus": 0.4
+    }
+   ],
+   "tick": [
+    3,
+    "@red"
+   ],
+   "trains": [
+    {
+     "via": [
+      "Südkreuz",
+      {
+       "lat": 52.4905,
+       "lon": 13.3735
+      },
+      "Potsdamer Platz",
+      {
+       "lat": 52.5175,
+       "lon": 13.37
+      },
+      "Hauptbahnhof"
+     ],
+     "color": "red",
+     "stops": [
+      "Südkreuz",
+      "Potsdamer Platz",
+      "Hauptbahnhof"
+     ],
+     "kind": "regio",
+     "text": "RE",
+     "at": "@Südkreuz-0.2",
+     "secs": 3.2,
+     "bear": true,
+     "emotion": "cool",
+     "pop": true,
+     "size": 270
+    }
+   ]
+  },
+  {
+   "say": "Your normal ticket works, and it is two stops.",
+   "show": "Your normal ticket works, and it's 2 stops.",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "lines": [
+     {
+      "name": "S1"
+     },
+     {
+      "name": "S2"
+     }
+    ],
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 2.5,
+      "place": "Potsdamer Platz",
+      "width": 1500
+     }
+    ],
+    "cuts": [
+     {
+      "line": "S1",
+      "from": "Yorckstraße",
+      "to": "Gesundbrunnen",
+      "at": -1,
+      "secs": 1.0
+     }
+    ],
+    "rails": [
+     {
+      "via": [
+       "Südkreuz",
+       {
+        "lat": 52.4905,
+        "lon": 13.3735
+       },
+       "Potsdamer Platz",
+       {
+        "lat": 52.5175,
+        "lon": 13.37
+       },
+       "Hauptbahnhof"
+      ],
+      "color": "red",
+      "stops": [
+       "Südkreuz",
+       "Potsdamer Platz",
+       "Hauptbahnhof"
+      ],
+      "at": -1
+     }
+    ]
+   },
+   "photo": "File:RE1 am Hauptbahnhof Berlin.jpg",
+   "windows": [
+    {
+     "use": "photo",
+     "place": "Hauptbahnhof",
+     "at": 0.3,
+     "until": "@and",
+     "focus": 0.55
+    }
+   ]
+  },
+  {
+   "say": "It's over on January twenty-fifth. And if someone's still waiting at Nordbahnhof, tell them:",
+   "show": "It's over on 25 January. And if someone's still waiting at Nordbahnhof, tell them:",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "lines": [
+     {
+      "name": "S1"
+     },
+     {
+      "name": "S2"
+     }
+    ],
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 3.6,
+      "lat": 52.5452,
+      "lon": 13.3884,
+      "width": 1900
+     }
+    ],
+    "cuts": [
+     {
+      "line": "S1",
+      "from": "Yorckstraße",
+      "to": "Gesundbrunnen",
+      "at": -1,
+      "secs": 1.0
+     }
+    ],
+    "pins": [
+     {
+      "place": "Nordbahnhof",
+      "label": "Still waiting",
+      "color": "red",
+      "at": "@waiting"
+     }
+    ]
+   },
+   "pill": {
+    "text": "FOLLOW  @BERLININ30",
+    "at": "@waiting"
+   }
+  }
+ ],
+ "caption": {
+  "text": "Berlin S-Bahn tunnel closed: 11 to 25 January 2027 🚇🚧\n\n❌ No S1, S2, S25 or S26 between Yorckstraße and Gesundbrunnen",
+  "hashtags": [
+   "berlin",
+   "sbahnberlin",
+   "berlintips"
+  ]
+ }
+}
