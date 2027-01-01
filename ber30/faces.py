@@ -286,6 +286,7 @@ def effects(p, emo, lt, t, side=1):
         x, rot = x * side, rot * side
         with p.at(x, y, pop, rot): p.text(0, 0, s, size, col, out=(13, 18, 34), ow=size * .26, a=al); p.text(0, 0, s, size, col, a=al)
     loop = lambda k, n, sp=.8: (t * sp + k / n) % 1
+    if emo in MORE.AIR: MORE.AIR[emo](dict(p=p, lt=lt, t=t, a=a, pop=pop, word=word, spark=spark, puff=puff, heart=heart, loop=loop)); return
     if emo == "proud": [spark(x, y, (4.5 + 2.5 * math.sin(t * 5 + k)) * a) for k, (x, y) in enumerate(((-56, 4), (57, -6), (50, 20)))]
     elif emo == "kiss": [heart(24 + 34 * u + 4 * math.sin(6 * u), 42 - 55 * u, (3 + 5 * u) * a, (236, 60, 100), min(1, 2.5 * (1 - u))) for u in (loop(0, 2, .7), loop(1, 2, .7))]
     elif emo == "scheming": word(56, -8, "HEH", 15, (190, 120, 255), 10 + 3 * math.sin(t * 9))
@@ -349,3 +350,5 @@ def effects(p, emo, lt, t, side=1):
 def draw_effects(img, emo, x, y, lt, t, size, side=None):
     """For render.py: x, y = top centre of his head on the PIL frame."""
     side = side or (-1 if x > 760 and img.width == 1080 else 1); oy = y + .143 * size; return over(img, x, oy, size, size, lambda p: effects(p, emo, lt, t, side), (x - 1.05 * size, oy - .75 * size, x + 1.05 * size, oy + 1.0 * size))
+
+from . import faces_more as MORE          # 26 more, registered in FACES, POSTURE, MEANS and BLINKS
