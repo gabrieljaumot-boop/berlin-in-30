@@ -6,7 +6,8 @@ from .common import W, H, clamp, ease_out, ease_back, prog
 from .toonkit import *
 from .toonkit import WHITE, YEL, INK, dark, light, mix, ol, poly, soft, spline, inside, layer, grad
 from .toonparts import sky, tree, board
-from .caricatura import cast, piece, head
+from .caricatura import cast, piece, head, op
+from .llum import beam, smoke
 from . import kiez
 from .storytoons import _bump, smooth, bear, fig, TALK
 from .carestoons import alt, coses, bafarada, DAY, NIT
@@ -212,5 +213,66 @@ def tambor(p, lt, dur, v, t, first):
         u = prog(lt, at, .5); e = ease_back(u); yy = 1330
         with p.at(540, yy, .4 + .6 * e, rot=-7 + 200 * (1 - u)): piece(p, poly([(-250, -130), (-90, -120), (40, -134), (250, -122), (244, 130), (80, 118), (-60, 132), (-246, 122)]), (250, 246, 230), 8); p.text(0, -56, v.get("cau", "MIETVERTRAG"), 84, INK, max_w=440); [p.line([(-200, 6 + 30 * j), (200 - 70 * (j == 3), 4 + 30 * j + 6 * math.sin(j))], (120, 130, 170), 7, .55) for j in range(4)]; p.path(spline([(60, 60), (150, 30), (214, 70), (170, 112), (70, 106)], True), (90, 150, 210), None, a=.45)
         v.get("diu") and bafarada(p, 540, 800, v["diu"], (560, 950), ease_back(prog(lt, at + .5, .25)), size=90)
-SETS = dict(trabi=trabi, portes=portes, viaducte=viaducte, feld=feld, tambor=tambor)
-EVENTS = dict(feld=lambda v, d, f: [(v.get('at', d * .55), 'whoosh'), (v.get('at', d * .55) + .4, 'pop')], tambor=lambda v, d, f: [(v.get('at', d * .55), 'whoosh'), (v.get('at', d * .55) + .35, 'thud')], trabi=lambda v, d, f: [] if v.get("at", 1) is None else [(v.get("at", d * .62), "boing"), (v.get("at", d * .62) + .2, "pop")], portes=lambda v, d, f: [(max(.1, v.get("at", d * .55) - 1.0), "ding"), (v.get("at", d * .55), "thud"), (v.get("surt", v.get("at", d * .55) + .8), "whoosh")], viaducte=lambda v, d, f: [(v.get("at", d * .36), "whoosh"), (v.get("at", d * .36) + .05, "thud"), (v.get("at", d * .36) + v.get("dura", 1.5) + .1, "pop")])
+# ------------------------------------------------------------------ 6. the club under the S-Bahn arch
+BRK = (150, 74, 66)
+def _arc(a, n=28, x0=96, x1=984, sp=930, h=250):
+    """Points of the segmental arch, a px outside its edge, from left to right."""
+    return [(540 - ((x1 - x0) / 2 + a) * math.cos(math.pi * k / n), sp - (h + a) * math.sin(math.pi * k / n)) for k in range(n + 1)]
+@functools.lru_cache(2)
+def _bogen(num):
+    """Front of a brick railway arch (photos of arches 343 and 482): concrete deck with railing, ring of bricks, stone plate with the number, drain pipes. W x 1440, the opening is transparent."""
+    def d(p):
+        hole = poly([(96, 1420)] + _arc(0) + [(984, 1420)]); wall = op(skia.Path().addRect(skia.Rect.MakeLTRB(-10, 392, W + 10, 1420)), hole, "Difference"); r = R(8)
+        with inside(p, wall):
+            p.rr(-10, 380, W + 10, 1430, 0, dark(BRK, .5), None)
+            for j in range(38):
+                for i in range(-1, 15):
+                    x, y = i * 78 + (j % 2) * 39, 394 + j * 28; q = mix(dark(BRK, .32), light(BRK, .14), r.random()); p.rr(x + 1.5, y + 2, x + 76, y + 26, 3, q, None); p.line([(x + 5, y + 5), (x + 72, y + 5)], light(q, .25), 2, .5)
+            for a in range(26): x, y = W * r.random(), 400 + 1000 * r.random(); p.ell(x, y, 60 * r.random() + 20, 90 * r.random() + 30, (30, 16, 30), None, a=.16, blur=16)
+            p.rr(-10, 392, W + 10, 470, 0, grad(392, 470, (20, 10, 30, 190), (20, 10, 30, 0)), None)
+        A, B = _arc(4, 54), _arc(70, 54)
+        for k in range(54): q = mix(dark(BRK, .18), light(BRK, .22), r.random()); p.poly([A[k], B[k], B[k + 1], A[k + 1]], q, dark(BRK, .6), 2.5)
+        p.curve(_arc(74), None, INK, 6); p.curve(_arc(0), None, INK, 9); p.line([(96, 930), (96, 1420)], INK, 9); p.line([(984, 930), (984, 1420)], INK, 9)
+        for x in (26, 1054):
+            p.line([(x, 400), (x, 1400)], INK, 34); p.line([(x, 400), (x, 1400)], (112, 124, 128), 23); p.line([(x - 6, 400), (x - 6, 1400)], (170, 182, 184), 5, .7); [p.rr(x - 24, y, x + 24, y + 18, 3, (90, 100, 106), INK, 4) for y in (560, 860, 1160)]
+        p.rr(480, 612, 600, 676, 5, (206, 200, 186), INK, 6); p.text(540, 645, num, 50, INK, max_w=96)
+        p.rr(-20, 330, W + 20, 398, 0, grad(330, 398, (170, 164, 166), (104, 98, 112)), INK, 7); p.line([(-20, 346), (W + 20, 346)], (214, 208, 206), 5, .7)
+        [p.ell(30 + 1020 * r.random(), 362 + 30 * r.random(), 20, 14, (60, 54, 70), None, a=.3, blur=5) for _ in range(18)]
+    return layer(W, 1440, d)
+def club(p, lt, dur, v, t, first):
+    """A club in a brick S-Bahn arch: DJ and our neighbours dance inside; at `at` the S-Bahn thunders over the roof, dust falls, everybody jumps and thinks it was the drop. diu: what the DJ shouts as it has passed (None = nothing) · name: neon on the back wall · num: number of the arch (made up) · qui: who dances (5) · tren=False = no train · cara: Bärli's face after it."""
+    from .berlintoons import sbahn_side
+    at, Lg = v.get("at", dur * .45), v.get("dura", 1.1); tren = v.get("tren", True); tr = tren and at < lt < at + Lg; post = tren and lt >= at + Lg; beat = abs(math.sin(t * 6.6)); C = [(255, 60, 120), (255, 150, 50), (200, 70, 255)]; c0 = C[int(t * 2.1) % 3]
+    sky(p, 0); quake = (5 * math.sin(lt * 71), 9 * math.sin(lt * 57)) if tr else (0, 0); p.c.save(); p.c.translate(*quake)
+    if at - .25 < lt < at + Lg + .4 and tren:
+        im = sbahn_side(3); k = .76; u = (lt - at + .25) / (Lg + .65); x = -im.width() * k + (im.width() * k + W + 60) * u; p.c.save(); p.c.translate(x, 336 - im.height() * k + 4); p.c.scale(k, k); p.image(im); p.c.restore()
+        r = R(int(lt * 24)); [p.star(W * r.random(), 326, 14 + 16 * r.random(), (200, 240, 255)) for _ in range(3)]
+    # inside
+    hole = poly([(96, 1420)] + _arc(0) + [(984, 1420)]); hop = 64 * math.sin(math.pi * clamp((lt - at - .08) / .5)) if tr else 0
+    with inside(p, hole):
+        p.rr(90, 660, 990, 1430, 0, grad(660, 1420, (58, 20, 52), (110, 30, 66)), None)
+        for k in range(6, 0, -1):          # the vault runs away from us
+            a = -34 * k; q = mix((120, 52, 60), (40, 12, 40), k / 7); p.curve(_arc(a), None, q, 15); p.curve(_arc(a - 9), None, light(q, .25), 4, .6); [p.line([(540 + sd * (444 + a), 930), (540 + sd * (444 + a), 1250)], q, 15) for sd in (-1, 1)]
+        p.glow(540, 1000, 420, c0, .35 + .3 * beat)
+        for k in range(5): beam(p, 220 + 160 * k, 760, 90 + 44 * math.sin(t * (1.1 + .2 * k) + k * 1.7), 760, 5, 60, C[k % 3], .5)
+        if v.get("name"): p.glow(540, 850, 220, c0, .5); p.text(540, 850, v["name"], 74, WHITE, out=c0, ow=10, max_w=440)
+        p.poly([(300, 1220), (780, 1220), (1010, 1430), (70, 1430)], (70, 26, 56), None); r = R(4); [p.ell(140 + 800 * r.random(), 1250 + 170 * r.random(), 46, 7, c0, None, a=.18) for _ in range(16)]
+        am = dict(amb=(120, 40, 96), ka=.26, rims=[(c0, 8, -8, .85)], shade=((40, 10, 60), -9, 8, .34))
+        K = cast("dj"); fig(p, 540, 1290 - 8 * beat - hop * .5, 250 / alt(K) * 1.35, K, "drum" if not (tr or post) else "hands_up", "front", t, am["amb"], am["ka"], am["rims"], am["shade"], face="smile" if not tr else "shock")
+        for sd in (-1, 1):
+            x = 540 + sd * 268; [(p.rr(x - 62, y, x + 62, y + 128, 8, (44, 34, 56), INK, 6), p.ell(x, y + 64, 42 + 6 * beat, None, (26, 20, 36), (96, 84, 116), 6), p.ell(x, y + 64, 15, None, (96, 84, 116), None)) for y in (994, 1126)]
+        p.rr(390, 1130, 690, 1254, 8, (52, 38, 62), INK, 7); [p.rr(410 + 54 * k, 1146, 456 + 54 * k, 1238, 4, mix((40, 30, 52), C[(k + int(t * 6)) % 3], .7), None) for k in range(5)]; [p.ell(x, 1124, 52, 12, (30, 24, 40), INK, 5) for x in (452, 628)]
+        smoke(p, (90, 960, 990, 1420), c0, .34, t)
+        for k, (n, x, y, s) in enumerate(zip(v.get("qui", ["punk", "kurier", "oma", "gruender", "gaertnerin"]), (190, 890, 318, 770, 905), (1392, 1380, 1450, 1456, 1480), (.86, .84, .98, .98, 1.04))):
+            K = cast(n); ps = ["groove", "hipshake", "fork", "hands_up", "twirl"][k]; fig(p, x, y - hop * (1 + .25 * (k % 3)), s * min(1, 400 / alt(K)), K, "jump" if tr else ("hands_up" if post else ps), ["q", "q", "side", "q", "side"][k], t, am["amb"], am["ka"], am["rims"], am["shade"], flip=k in (1, 3, 4), face="shock" if tr else ("laugh" if post else "grin"), eyes="open", k=k * 1.3)
+        if tr or (post and lt < at + Lg + .7):          # dust and crumbs from the vault
+            for k in range(46): r = R(k); a = (lt - at - .5 * r.random()) * 1.1; a > 0 and p.ell(130 + 820 * r.random(), 700 + 760 * a * a + 80 * a, 3 + 6 * r.random(), None, (214, 180, 160), None, a=clamp(1.1 - a))
+    p.image(_bogen(str(v.get("num", "30"))), 0, 0)
+    [p.line([(54 * k, 330), (54 * k, 262)], (40, 36, 58), 5) for k in range(21)]; p.line([(-20, 264), (W + 20, 264)], (40, 36, 58), 8); p.line([(-20, 298), (W + 20, 298)], (40, 36, 58), 4)
+    p.c.restore(); p.image(kiez.voravia(0.0), 0, 1420); p.glow(540, 1470, 560, c0, .34 + .2 * beat, ry=90); kiez.THINGS["bici"](p, 120, 1490, .95, t)
+    bear(p, 560, 1540 - hop * .8, 262, "cool" if lt < at or not tren else ("shock" if tr else v.get("cara", "party")), (200, -20) if not tr else (215, -35), (0, -.5) if tr else (0, 0), TALK[0], 0, v.get("roba", "party"), None, None, t, amb=(130, 60, 110), ka=.2, rims=[(c0, 7, -8, .7)], shade=((50, 20, 70), -8, 8, .25))
+    if tr: p.text(540 + 7 * math.sin(lt * 60), 800, v.get("soroll", "RRRUMMS"), 150, WHITE, out=(226, 44, 64), ow=16, max_w=760)
+    elif post and v.get("diu", "BEST DROP EVER!"): bafarada(p, 540, 770, v.get("diu", "BEST DROP EVER!"), (540, 900), ease_back(prog(lt, at + Lg, .25)), size=74)
+
+SETS = dict(club=club, trabi=trabi, portes=portes, viaducte=viaducte, feld=feld, tambor=tambor)
+EVENTS = dict(club=lambda v, d, f: [(v.get('at', d * .45), 'whoosh'), (v.get('at', d * .45) + .1, 'thud'), (v.get('at', d * .45) + v.get('dura', 1.1), 'pop')] if v.get('tren', True) else [], feld=lambda v, d, f: [(v.get('at', d * .55), 'whoosh'), (v.get('at', d * .55) + .4, 'pop')], tambor=lambda v, d, f: [(v.get('at', d * .55), 'whoosh'), (v.get('at', d * .55) + .35, 'thud')], trabi=lambda v, d, f: [] if v.get("at", 1) is None else [(v.get("at", d * .62), "boing"), (v.get("at", d * .62) + .2, "pop")], portes=lambda v, d, f: [(max(.1, v.get("at", d * .55) - 1.0), "ding"), (v.get("at", d * .55), "thud"), (v.get("surt", v.get("at", d * .55) + .8), "whoosh")], viaducte=lambda v, d, f: [(v.get("at", d * .36), "whoosh"), (v.get("at", d * .36) + .05, "thud"), (v.get("at", d * .36) + v.get("dura", 1.5) + .1, "pop")])

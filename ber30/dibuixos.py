@@ -40,7 +40,7 @@ B = {  # set: (what it explains, words that call it)
  "feld": ("freedom on the old runway", "tempelhof field park runway free outside spring"), "llac": ("winter swim", "lake swim cold ice water degrees"), "sol": ("the sun comes out for a moment", "sun grey winter weather light hours"), "sauna": ("sauna and snow", "sauna spa heat naked"), "rellotge": ("waiting for a late friend, world clock", "late meet time clock hours snow alexanderplatz new year"), "spree": ("boat against rubber ring", "boat spree tour river"), "mercat": ("flea market price falls", "flea market sunday haggle second hand"), "museu": ("museum turns free", "museum free ticket gallery art"), "spaeti": ("the Späti at night", "späti beer night shop open drink"), "currywurst": ("sausage stand", "currywurst sausage snack imbiss"), "doner": ("döner price", "döner kebab price"), "tambor": ("something important in the washing machine", "forgot lost washing laundry contract"), "grafit": ("the message sprayed on a wall", "graffiti wall message free entry street art"),
 }
 B = {k: x for k, x in B.items() if x}
-GENERIC = ("club", "boles", "calendari", "piscina", "sabates", "mobil", "got", "olla", "taverna", "peixera", "plom", "marato", "compartir", "roda")
+GENERIC = ("boles", "calendari", "piscina", "sabates", "mobil", "got", "olla", "taverna", "peixera", "plom", "marato", "compartir", "roda")
 STOP = set("the a an and or of to in on at is are it its you your for with no not be by this that from as berlin what".split())
 def words(s): return {re.sub(r"(ies|es|s)$", "", w) for w in re.findall(r"[a-zäöüß0-9€]+", s.lower())} - STOP
 def suggest(text, n=5):
