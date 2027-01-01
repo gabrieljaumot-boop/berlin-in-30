@@ -125,7 +125,7 @@ def forest(rd, img, k, lt):
     tags = []                                                         # keep the neighbourhood names readable
     for a in bigmap.plan(sc["visual"], rd.ends[k] - rd.starts[k], k == 0)["areas"]:
         if a.get("label") and a.get("_f", 0) > .05 and a.get("_s"):
-            r = np.concatenate(a["_s"]); h = r[:, 1].max() - r[:, 1].min(); tags.append(((r[:, 0].min() + r[:, 0].max()) / 2, r[:, 1].max() + 20 if h < 420 else (r[:, 1].min() + r[:, 1].max()) / 2, 14 * len(a["label"]) + 50))
+            r = np.concatenate(a["_s"]); h = r[:, 1].max() - r[:, 1].min(); ox, oy = a.get("offset", (0, 0)); tags.append(((r[:, 0].min() + r[:, 0].max()) / 2 + ox, oy + r[:, 1].max() + 20 if h < 420 else oy + (r[:, 1].min() + r[:, 1].max()) / 2, 14 * len(a["label"]) + 50))
     for n in q["areas"]:
         for i, (u, v) in enumerate(_spots(n, q.get("each", 7))):
             f = clamp((t - gone.get(n, 1e9) - .09 * i) / .4); x, y = (float(z) for z in c.xy(u, v))
