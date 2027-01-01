@@ -37,7 +37,7 @@ def trabi(p, lt, dur, v, t, first):
         for sd in (-1, 1):
             x = 540 + sd * (120 + 860 * q)
             if -240 < x < W + 240: (tree(p, x, y, s * 1.0, **({} if day else {})) if k % 2 == 0 else kiez.fanal(p, x, y, s * .8, t, not day, -sd))
-    jx, jy = (3 * math.sin(t * 31), 5 * abs(math.sin(t * 15))) if go else (14 * math.exp(-5 * dead) * math.sin(dead * 60), 0); s = .95 + .17 * smooth(clamp(d_ / (at or dur))); x, y = 540 + 26 * math.sin(d_ * 1.1) + jx, 1596 - jy; am = DAY if day else NIT
+    jx, jy = (3 * math.sin(t * 31), 5 * abs(math.sin(t * 15))) if go else (14 * math.exp(-5 * dead) * math.sin(dead * 60), 0); s = .95 + .17 * smooth(clamp(d_ / (at or dur))); x, y = 540 + 26 * math.sin(d_ * 1.1) + jx, 1500 - jy; am = DAY if day else NIT
     p.ell(x, y + 4, 400 * s, 26, (16, 10, 40), None, a=.4, blur=8)
     GL = grad(-560, -360, (196, 224, 236) if day else (70, 84, 130), (120, 156, 184) if day else (36, 40, 84))
     with p.at(x, y, s, rot=1.2 * math.sin(t * 13) * go):
@@ -50,7 +50,7 @@ def trabi(p, lt, dur, v, t, first):
         piece(p, soft([(-250, -372), (-196, -584), (196, -584), (250, -372)], 40), light(c, .1), 8); p.path(soft([(-216, -378), (-172, -556), (172, -556), (216, -378)], 30), GL, INK, 6)
         with inside(p, soft([(-216, -378), (-172, -556), (172, -556), (216, -378)], 30)):
             fb = ["laugh", "open", "smile"] if go else ["shock", "scream", "o"]; [cap(p, a, -470 + 5 * math.sin(t * 14 + i), .74, N[1 + i], t + i, fb[1 + i], yaw=14 * math.sin(t + i) - 8 * (1 if i else -1), talk=.5 + .5 * math.sin(t * 11 + i) if go and i == 0 else 0) for i, a in ((0, -42), (1, 52)) if len(N) > 1 + i]
-            cap(p, -116, -432 + 6 * math.sin(t * 15 + 1), 1.02, N[0], t, fb[0], yaw=12); bear(p, 122, -258 + 4 * math.sin(t * 15), 250, v.get("cara", "star") if go else "shock", (206, -26), (-.2, .1), TALK[0], 0, v.get("roba", "tracksuit"), None, None, t, **am, sh=0)
+            cap(p, -116, -432 + 6 * math.sin(t * 15 + 1), 1.02, N[0], t, fb[0], yaw=12); bear(p, 122, -258 + 4 * math.sin(t * 15), 250, v.get("cara", "star") if go else "shock", (250, -70), (-.2, .1), TALK[0], 0, v.get("roba", "tracksuit"), None, None, t, **am, sh=0)
             p.ell(118, -366, 62, 54, None, (34, 30, 46), 11); p.poly([(-170, -600), (-110, -600), (-190, -360), (-250, -360)], WHITE, None, a=.18)
         p.line([(-120, -374), (-20, -420)], INK, 6); p.line([(40, -374), (140, -420)], INK, 6); [piece(p, soft([(sd * 236, -420), (sd * 296, -424), (sd * 296, -372), (sd * 242, -370)], 10), (50, 48, 62), 5) for sd in (-1, 1)]
         [p.rr(sd * 232 - 46, -80, sd * 232 + 46, 0, 18, (32, 30, 40), INK, 6) for sd in (-1, 1)]
@@ -64,7 +64,7 @@ def trabi(p, lt, dur, v, t, first):
     if go: [p.ell(x + sd * (330 + 110 * u), y - 10 - 90 * u, 20 + 50 * u, None, (206, 206, 218), None, a=.5 * (1 - u), blur=5) for k in range(5) for sd in (-1, 1) for u in [((t * 1.1 + k / 5) % 1)]]
     else:
         for k in range(9): u = (dead * .7 + k / 9) % 1; on = clamp(dead * 3); p.ell(x + 190 * math.sin(k * 2.4) * (.3 + u), y - 340 * s - 520 * u, (40 + 110 * u), None, (232, 232, 240), None, a=.62 * (1 - u) * on, blur=8)
-        e = ease_back(prog(lt, at + .15, .3)); e > 0 and board(p, 540, 812, v.get("diu", "PANNE!"), 1.75, YEL, INK, e, -5, w=230)
+        e = ease_back(prog(lt, at + .15, .3)); e > 0 and board(p, 540, 770, v.get("diu", "PANNE!"), 1.75, YEL, INK, e, -5, w=230)
 
 # ------------------------------------------------------------------ 2. Zurückbleiben, bitte
 def portes(p, lt, dur, v, t, first):
@@ -72,6 +72,7 @@ def portes(p, lt, dur, v, t, first):
     at = v.get("at", dur * .55); surt = v.get("surt", at + .8); ok = v.get("dins", False); N = v.get("qui", ["boss", "raver", "oma", "hipster", "tourist", "spaeti"]); tl = prog(lt, at - .22, .26); sh = ease_out(tl); mv = 0 if lt < surt else 560 * (lt - surt) ** 2; shk = 7 * math.exp(-8 * max(0, lt - at)) * math.sin(lt * 90) * (lt > at); Y0, Y1 = 640, 1400
     tile = mix((96, 150, 160), (200, 214, 206), .5); p.rr(0, 0, W, H, 0, (54, 52, 66), None); p.rr(0, 300, W, 620, 0, grad(300, 620, (66, 62, 80), (90, 84, 100)), None)
     for k in range(5): x = 120 + 230 * k; p.rr(x - 84, 340, x + 84, 362, 4, (255, 250, 226), INK, 5); p.glow(x, 352, 150, (255, 246, 214), .5)
+    p.rr(0, 384, W, 620, 0, (70, 128, 132), None); [p.rr(54 * i + (27 if j % 2 else 0) - 27, 384 + 34 * j, 54 * i + (27 if j % 2 else 0) + 24, 415 + 34 * j, 3, light((70, 128, 132), .04 + .16 * R(i * 9 + j).random()), None) for i in range(21) for j in range(6)]; p.rr(0, 378, W, 620, 0, grad(378, 620, (20, 20, 40, 90), (20, 20, 40, 10)), None)
     p.c.save(); p.c.translate(-mv + shk, 2 * math.sin(t * 17)); D0, D1 = 236, 844; mid = 540
     p.rr(-900, Y0 - 90, 3600, Y1 + 46, 0, grad(Y0 - 90, Y1, (255, 206, 58), (236, 170, 24)), INK, 9); p.rr(-900, Y0 - 90, 3600, Y0 - 52, 0, (206, 150, 24), INK, 5); p.rr(-900, Y1 + 46, 3600, Y1 + 130, 0, (34, 32, 42), None)
     for wx in (-560, 960, 1420, 1880, 2340): p.rr(wx, Y0 + 30, wx + 380, Y0 + 330, 34, (40, 40, 54), INK, 8); p.rr(wx + 14, Y0 + 44, wx + 366, Y0 + 316, 26, grad(Y0, Y0 + 320, (250, 236, 190), (214, 190, 140)), None); [cap(p, wx + 100 + 180 * q, Y0 + 236, 1.05, N[(q + int(wx / 400)) % len(N)], t + q + wx, "flat", yaw=20 - 40 * q) for q in range(2)]; p.poly([(wx + 60, Y0 + 44), (wx + 130, Y0 + 44), (wx + 60, Y0 + 316), (wx - 0, Y0 + 316)], WHITE, None, a=.16)
@@ -95,11 +96,11 @@ def portes(p, lt, dur, v, t, first):
     p.rr(0, 1500, W, H, 0, grad(1500, H, (150, 142, 140), (98, 92, 102)), None); p.rr(0, 1494, W, 1530, 0, (214, 208, 196), INK, 6); [p.rr(90 * q - 30, 1502, 90 * q + 14, 1524, 0, WHITE, None) for q in range(13)]; p.rr(0, 1620, W, 1680, 0, (196, 190, 184), None); [p.line([(24 * q, 1620), (24 * q - 10, 1680)], (150, 144, 146), 4) for q in range(48)]
     if mv > 30: [p.line([(R(k + int(t * 15)).random() * W, 700 + 46 * k), (R(k + int(t * 15)).random() * W + 260, 700 + 46 * k)], WHITE, 5, .25) for k in range(14)]
     if not ok:
-        run = ease_out(prog(lt, .05, max(.3, at - .25))); hit = _bump(lt, at, .4); x = -260 + 800 * run; by = 1716 - 46 * abs(math.sin(lt * 11)) * (run < .98); q = dict(amb=(255, 236, 204), ka=.07); mood = "star" if lt < at - .05 else "shock" if lt < at + .7 else v.get("cara", "grumpy")
-        bear(p, x, by + 8 * hit, 470, mood, (150 + 20 * math.sin(lt * 20), -40) if lt < at else ((198, -18) if lt < at + .7 else (212, -32)), (.2 if lt < at else 0, -.2), TALK[0], 0, v.get("roba", "hoodie"), None, v.get("prop", "coffee"), t, sq=.9 * hit, rot=9 * (1 - run), **q, rims=[((255, 250, 224), 0, -10, .8)], shade=((40, 20, 60), 0, 12, .3))
-        if at <= lt < at + .8: u = (lt - at) / .8; [p.line([(x + 250 * math.cos(a) * (.8 + u), 1400 + 250 * math.sin(a) * (.8 + u)), (x + 330 * math.cos(a) * (.8 + u), 1400 + 330 * math.sin(a) * (.8 + u))], YEL, 12, 1 - u) for a in [math.pi + k * math.pi / 7 for k in range(8)]]
+        run = ease_out(prog(lt, .05, max(.3, at - .25))); hit = _bump(lt, at, .4); x = -260 + 610 * run; by = 1716 - 46 * abs(math.sin(lt * 11)) * (run < .98); q = dict(amb=(255, 236, 204), ka=.07); mood = "star" if lt < at - .05 else "shock" if lt < at + .7 else v.get("cara", "grumpy")
+        bear(p, x, by + 8 * hit, 400, mood, (150 + 20 * math.sin(lt * 20), -40) if lt < at else ((198, -18) if lt < at + .7 else (212, -32)), (.2 if lt < at else 0, -.2), TALK[0], 0, v.get("roba", "hoodie"), None, v.get("prop", "coffee"), t, sq=.9 * hit, rot=9 * (1 - run), **q, rims=[((255, 250, 224), 0, -10, .8)], shade=((40, 20, 60), 0, 12, .3))
+        if at <= lt < at + .8: u = (lt - at) / .8; [p.line([(x + 250 * math.cos(a) * (.8 + u), 1440 + 250 * math.sin(a) * (.8 + u)), (x + 330 * math.cos(a) * (.8 + u), 1440 + 330 * math.sin(a) * (.8 + u))], YEL, 12, 1 - u) for a in [math.pi + k * math.pi / 7 for k in range(8)]]
     d = v.get("diu", "ZURÜCKBLEIBEN,\nBITTE!")
-    if d: e = ease_back(prog(lt, v.get("veu", max(.1, at - 1.0)), .3)); ex = 0 if lt < surt + .5 else 1; L = d.split("\n"); ("rot" in v) or (e > 0 and not ex and bafarada(p, 540, 760, d, (870, 560), e, WHITE, size=92))
+    if d: e = ease_back(prog(lt, v.get("veu", max(.1, at - 1.0)), .3)); ex = lt > at + .3; L = d.split("\n"); e > 0 and not ex and bafarada(p, 540, 760, d, (870, 560), e, WHITE, size=92)
     if v.get("despres") and lt > surt + .45: e = ease_back(prog(lt, surt + .5, .3)); board(p, 540, 900, v["despres"], 1.9, (34, 32, 42), (255, 190, 60), e, 0, w=250)
 
 # ------------------------------------------------------------------ 3. under the viaduct
@@ -135,7 +136,7 @@ def viaducte(p, lt, dur, v, t, first):
     post = lt >= at + L_; bear(p, 270, 1456, 390, "think" if lt < at else ("dizzy" if tr else v.get("cara", "shock")), (150, 30) if tr else ((214, -30) if not post else (196, -16)), (.7, -.1), TALK[0] if post else 0, 0, v.get("roba", "hoodie"), None, None, t, amb=am["amb"], ka=am["ka"], rims=am["rims"], shade=am["shade"]); p.c.restore()
     if lt < at: bafarada(p, 660, 740, v.get("linia", "THE RENT IS…"), (760, 960), ease_back(prog(lt, .1, .25)), size=84)
     elif tr:
-        with p.at(540 + r.random() * 16, 700 + r.random() * 16, ease_back(prog(lt, at, .18)), rot=-5 + 3 * math.sin(lt * 50)):
+        with p.at(540 + r.random() * 16, 800 + r.random() * 16, ease_back(prog(lt, at, .18)), rot=-5 + 3 * math.sin(lt * 50)):
             pts = [((430 if k % 2 else 540) * math.cos(a), (130 if k % 2 else 196) * math.sin(a)) for k, a in ((k, k * math.tau / 28) for k in range(28))]; p.poly([(a + 8, b + 12) for a, b in pts], (20, 10, 40), None, a=.3); p.poly(pts, YEL, INK, 9); p.text(0, 6, v.get("soroll", "RATTA-TATTA-TATTA"), 118, (226, 44, 64), max_w=760)
     else:
         w_ = v.get("paraula"); w_ and bafarada(p, 720, 620, w_, (790, 960), ease_back(prog(lt, at + L_, .25)), size=92); rs = v.get("resp", "WIE BITTE?"); rs and bafarada(p, 330, 800 if w_ else 720, rs, (290, 1010), ease_back(prog(lt, at + L_ + (.5 if w_ else .1), .25)), (255, 236, 170), size=88)
@@ -144,5 +145,72 @@ def kiez_row(p, day, sd):
     p.c.save(); p.c.translate(0, 1262); f = kiez.facana(day, 2 if sd > 0 else 4); m = skia.Matrix(); k = .62; w, h = f.width() * k, f.height() * k
     src = [skia.Point(0, 0), skia.Point(f.width(), 0), skia.Point(f.width(), f.height()), skia.Point(0, f.height())]; dst = [skia.Point(-120, -560), skia.Point(330, -1120), skia.Point(330, 30), skia.Point(-120, -120)] if sd > 0 else [skia.Point(-330, -1120), skia.Point(120, -560), skia.Point(120, -120), skia.Point(-330, 30)]
     m.setPolyToPoly(src, dst); p.c.concat(m); p.c.drawImage(f, 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)); p.c.restore()
-SETS = dict(trabi=trabi, portes=portes, viaducte=viaducte)
-EVENTS = dict(trabi=lambda v, d, f: [] if v.get("at", 1) is None else [(v.get("at", d * .62), "boing"), (v.get("at", d * .62) + .2, "pop")], portes=lambda v, d, f: [(max(.1, v.get("at", d * .55) - 1.0), "ding"), (v.get("at", d * .55), "thud"), (v.get("surt", v.get("at", d * .55) + .8), "whoosh")], viaducte=lambda v, d, f: [(v.get("at", d * .36), "whoosh"), (v.get("at", d * .36) + .05, "thud"), (v.get("at", d * .36) + v.get("dura", 1.5) + .1, "pop")])
+# ------------------------------------------------------------------ 4. Tempelhofer Feld
+def _terminal(p, y, day):
+    """The long curved airport building on the horizon, with its radar tower."""
+    c = mix((70, 62, 100), (170, 168, 176), day); p.path(spline([(-20, y), (-20, y - 46), (300, y - 58), (700, y - 58), (1100, y - 44), (1100, y)], True), c, INK, 4); p.rr(360, y - 92, 640, y - 54, 2, light(c, .12), INK, 4); p.rr(430, y - 110, 560, y - 90, 2, c, INK, 4); [p.rr(20 + 48 * k, y - 38, 52 + 48 * k, y - 12, 1, mix((255, 214, 130), (84, 100, 126), day), None, a=.9) for k in range(22)]; [p.rr(376 + 30 * k, y - 84, 392 + 30 * k, y - 66, 1, mix((255, 214, 130), (84, 100, 126), day), None) for k in range(9)]
+    p.line([(170, y - 56), (170, y - 150)], INK, 9); p.line([(196, y - 56), (196, y - 150)], INK, 9); [p.line([(170, y - 70 - 26 * q), (196, y - 92 - 26 * q)], INK, 4) for q in range(3)]; p.ell(183, y - 168, 24, None, light(c, .4), INK, 5)
+def _estel(p, x, y, s, c, t, rot=0):
+    with p.at(x, y, s, rot=rot + 8 * math.sin(t * 2.3 + x)):
+        for k in range(1, 7): a, b = 14 * math.sin(t * 5 - k * .9) * k * .4, 74 + 26 * k; p.poly([(a - 12, b - 7), (a + 12, b + 7), (a + 12, b - 7), (a - 12, b + 7)], [(250, 210, 80), (240, 90, 110), (100, 190, 220)][k % 3], INK, 2.6)
+        piece(p, poly([(0, -84), (56, -12), (0, 78), (-56, -12)]), c, 5); p.poly([(0, -84), (56, -12), (0, -12)], light(c, .35), None); p.line([(0, -84), (0, 78)], INK, 4); p.line([(-56, -12), (56, -12)], INK, 4); p.ell(-18, -24, 7, None, INK, None); p.ell(18, -24, 7, None, INK, None); p.curve([(-16, 8), (0, 20), (16, 8)], None, INK, 5)
+def feld(p, lt, dur, v, t, first):
+    """The old runway of Tempelhofer Feld: skaters, bikes and kites, Bärli rolls towards us on skates with a kite; at `at` a gust takes off with him and the sign says `diu`. diu (default "€0") · sota: small line under it · nit=sunset."""
+    at = v.get("at", dur * .55); day = 1.0; hz = 930; up = max(0, lt - at); tot = smooth(clamp(up / .9)); P = lambda u, q: (540 + (u) * q, hz + (H + 60 - hz) * q)
+    p.rr(0, 0, W, H, 0, grad(0, hz, (255, 150, 120) if v.get("nit") else (96, 178, 238), (255, 226, 170) if v.get("nit") else (232, 242, 236)), None); [p.ell((140 + 430 * k + (14 + 6 * k) * lt + a) % 1500 - 200, 300 + 150 * ((k * 2) % 3) + b, r_, None, WHITE, None, a=.9) for k in range(4) for a, b, r_ in ((0, 0, 44), (56, -18, 58), (118, 4, 40))]
+    kiez.tv_far(p, 905, hz, .42, False); p.line([(0, hz - 8), (W, hz - 8)], (120, 150, 110), 18); _terminal(p, hz, day)
+    p.rr(0, hz, W, H, 0, grad(hz, H, (176, 190, 104), (112, 150, 66)), None); r = R(4)
+    for k in range(230): q = r.random() ** 2; x, y = W * r.random(), hz + 8 + (H - hz) * q; sw = math.sin(t * 2.6 + x * .01) * (4 + 16 * q) * (1 + up * .6); h_ = 10 + 50 * q; p.line([(x, y), (x + sw, y - h_)], [(214, 200, 120), (140, 170, 80), (226, 214, 150)][k % 3], 2 + 4 * q)
+    p.poly([(508, hz), (576, hz), (1290, H), (-250, H)], grad(hz, H, (160, 154, 158), (112, 108, 118)), INK, 5); d_ = lt * .8
+    for k in range(9): u = ((k + d_) % 9) / 9; q = u ** 2.3; y = hz + (H - hz) * q; w_, h_ = 2 + 40 * q, 6 + 130 * q; p.poly([(540 - w_, y), (540 + w_, y), (540 + w_ * 1.12, y + h_), (540 - w_ * 1.12, y + h_)], (244, 242, 236), None, a=.95)
+    for sd in (-1, 1): p.line([(540 + sd * 24, hz), (540 + sd * 560, H)], (236, 200, 90), 7)
+    am = (255, 240, 214); ri = [((255, 250, 226), 9, -8, .8)]; sd_ = ((70, 50, 110), -9, 6, .25)
+    for k, (x, y, s, c) in enumerate(((150, 560, .9, (240, 90, 120)), (930, 470, .7, (120, 90, 200)), (700, 720, .5, (250, 150, 60)))): gx = x + 30 * math.sin(t * .7 + k); p.curve([(gx, y), ((gx + 300 + 240 * k) / 2 + 40, y + 260), (300 + 240 * k, hz + 60)], None, (70, 60, 90), 2.6); _estel(p, gx, y, s, c, t + k, -20 + 20 * k)
+    for n, x0, vx, y, s, f in (("hipster", -60, 130, 1060, .36, False), ("student", 1120, -110, 1110, .44, True), ("oma", 1180, -60, 1210, .58, True)): x = x0 + vx * lt; K = cast(n); g = math.sin(t * 5 + x0); fig(p, x, y, s, K, dict(lean=12, head=-6, an=(40 * g, 50 * g + 20), af=(-40 * g, 10 - 50 * g), ln=(24 * g + 8, -14), lf=(-24 * g - 8, -40)), "side", t, am, .05, ri, sd_, flip=f, face="open"); [p.ell(x + q * s, y - 2, 8 * s, None, (230, 70, 90), INK, 2) for q in (-34, -12, 12, 34)]
+    # Bärli
+    z = ease_out(prog(lt, 0, at)); bx = 540 + 70 * math.sin(lt * 3.1) * (1 - tot) + 30 * math.sin(t * 2) * tot; by = 1150 + 350 * z - 330 * tot - 24 * math.sin(t * 3) * tot; sz = 170 + 230 * z - 40 * tot; kx, ky = min(bx + 300, 940), by - sz * 1.15 - 130 - 90 * tot
+    p.ell(bx, 1150 + 352 * z, sz * (.42 - .2 * tot), 16, (30, 20, 50), None, a=.4 - .2 * tot, blur=8); hx, hy = bx + .50 * sz, by - sz * .86; p.curve([(hx, hy), ((hx + kx) / 2 + 30, (hy + ky) / 2 + 30), (kx, ky)], None, WHITE, 5)
+    _estel(p, kx, ky, 1.35, (236, 60, 90), t, 24)
+    if up > 0: [p.curve([(W * ((R(k).random() + up * .9) % 1.2) - 120, 760 + 90 * k), (W * ((R(k).random() + up * .9) % 1.2) + 60, 740 + 90 * k), (W * ((R(k).random() + up * .9) % 1.2) + 190, 770 + 90 * k)], None, WHITE, 7, .55) for k in range(8)]
+    bear(p, bx, by, sz, "star" if lt < at else ("shock" if up < .7 else v.get("cara", "party")), (205 if lt < at else 150, 42), (.1, -.4), TALK[0], 0, v.get("roba", "tracksuit"), None, None, t, rot=8 * math.sin(lt * 3.1 + 1.2) * (1 - tot) + 13 * math.sin(t * 2.4) * tot, amb=am, ka=.04, rims=ri, shade=sd_, sh=0)
+    for q in (-.27, .22): g = by + 3; [p.ell(bx + (q + w_) * sz, g + 8, .045 * sz, None, (250, 200, 80), INK, 4) for w_ in (-.07, .07)]
+    d = v.get("diu", "€0")
+    if d and lt > at + .3:
+        e = ease_back(prog(lt, at + .35, .3)); x, y = 236, 1180
+        with p.at(x, y + 190, e, rot=-3): p.rr(-14, -60, 14, 160, 3, (150, 110, 80), INK, 6); p.rr(-186, -260, 186, -50, 16, (24, 86, 160), INK, 9); p.rr(-172, -246, 172, -64, 10, None, WHITE, 5); p.text(0, -168 if v.get("sota", "LANDING FEE") else -152, d, 130, WHITE, max_w=320); v.get("sota", "LANDING FEE") and p.text(0, -88, v.get("sota", "LANDING FEE"), 40, YEL, max_w=320)
+
+# ------------------------------------------------------------------ 5. inside the washing machine
+def tambor(p, lt, dur, v, t, first):
+    """From inside the drum of a laundrette machine: clothes tumble round the picture, Bärli presses his nose on the glass, the cast waits behind him and the Spätkauf shines across the street; at `at` something falls out of a pocket. preu: on the tag (checked!) · cau: word on the thing that falls (default "MIETVERTRAG", the rental contract) · diu."""
+    at = v.get("at", dur * .55); a0 = lt * (150 if lt < at else 40); cx, cy, RR = 540, 1080, 372
+    p.rr(0, 0, W, H, 0, grad(0, H, (126, 134, 152), (78, 84, 108)), None)
+    p.c.save(); p.c.translate(cx, cy); p.c.rotate(a0 % 360)
+    for j, rr_ in enumerate((470, 560, 660, 770, 890, 1010)): [p.ell(rr_ * math.cos(a), rr_ * math.sin(a), 13 + 2.4 * j, None, (44, 48, 70), (160, 168, 186), 4) for a in [math.tau * (i + .5 * (j % 2)) / (22 + 5 * j) for i in range(22 + 5 * j)]]
+    for k in range(3): a = k * 120; p.c.save(); p.c.rotate(a); p.path(spline([(430, -56), (700, -84), (1200, -100), (1200, 100), (700, 84), (430, 56)], True), (176, 184, 200), INK, 8); p.line([(470, -14), (1180, -20)], WHITE, 10, .5); p.c.restore()
+    p.c.restore()
+    # the porthole: laundrette, street behind
+    G = poly([(cx + RR * math.cos(k * math.tau / 60), cy + RR * math.sin(k * math.tau / 60)) for k in range(60)])
+    with inside(p, G):
+        p.rr(0, 600, W, 1500, 0, grad(700, 1460, (250, 236, 200), (226, 196, 160)), None); p.rr(236, 790, 844, 1180, 4, (26, 26, 66), INK, 8); kiez.vista(p, 244, 798, 836, 1172, 0.0); p.rr(560, 830, 836, 1172, 2, (70, 60, 100), INK, 5); p.rr(572, 842, 826, 912, 4, (40, 200, 130), INK, 4); p.text(700, 880, "SPÄTI", 62, WHITE); p.rr(590, 930, 810, 1172, 2, (255, 226, 150), INK, 4); p.glow(700, 1000, 220, (255, 220, 140), .6); [p.line([(x, 798), (x, 1172)], INK, 7) for x in (540,)]
+        for k in range(5): x = 190 + 175 * k; p.rr(x - 78, 1196, x + 78, 1400, 10, (236, 240, 246), INK, 6); p.ell(x, 1306, 52, None, (80, 110, 150), INK, 7)
+        for i, (n, x, s, y) in enumerate((("punk", 640, .8, 1010), ("oma", 800, .95, 1080))): K = cast(n); fig(p, x, y + alt(K, s), s, K, "phone" if i == 0 else dict(lean=2 * math.sin(t), head=4 * math.sin(t * 1.3), an=(20, 120), af=(-10, -20), ln=(4, 0), lf=(-4, 0)), "q", t + i, (255, 236, 206), .06, [((255, 250, 226), 7, -7, .7)], flip=i == 1, face="bored" if lt < at else "laugh")
+        sq = .5 + .5 * math.sin(t * 1.1); bear(p, 430, 1496, 480, ("think" if lt < at else v.get("cara", "shock")), (150, 30), (.5 * math.sin(a0 * .0174 * 1), .5 * math.cos(a0 * .0174)) if lt < at else (0, .5), TALK[0], 0, v.get("roba", "pyjamas"), None, None, t, amb=(255, 236, 206), ka=.05, rims=[((255, 250, 226), 9, -9, .7)], shade=((60, 40, 90), -8, 8, .25), sh=0); p.ell(540, 1210 - 60, 62, 30, WHITE, None, a=.16 + .1 * sq, blur=10)
+        [p.ell(300 + 480 * R(k).random(), 800 + 620 * ((R(k + 9).random() - lt * .05) % 1), 9 + 16 * R(k + 4).random(), None, None, WHITE, 3.4, a=.6) for k in range(16)]; p.poly([(330, 700), (470, 700), (250, 1460), (110, 1460)], WHITE, None, a=.16)
+    p.ell(cx, cy, RR + 20, None, None, (52, 56, 78), 46); p.ell(cx, cy, RR + 44, None, None, INK, 8); p.ell(cx, cy, RR - 4, None, None, INK, 7); p.ell(cx, cy, RR + 22, None, None, (150, 158, 180), 8)
+    # clothes round the edge
+    def roba(k, x, y, rot, s):
+        c = [(236, 70, 100), (70, 150, 200), (250, 196, 70), (120, 90, 190), (80, 170, 120), (40, 38, 54), (240, 240, 244)][k % 7]
+        with p.at(x, y, s, rot=rot):
+            if k % 4 == 0: piece(p, soft([(-60, -70), (-120, -40), (-96, 6), (-64, -10), (-62, 86), (62, 86), (64, -10), (96, 6), (120, -40), (60, -70), (26, -52), (-26, -52)], 10), c, 7); p.text(0, 20, ["TECHNO", "BERLIN"][k // 4 % 2], 40, WHITE)
+            elif k % 4 == 1: [piece(p, spline([(q - 22, -80), (q + 22, -80), (q + 20, 10), (q + 62, 44), (q + 48, 74), (q - 14, 58), (q - 24, 10)], True), (244, 244, 248), 6) for q in (-34, 34)]; [p.line([(q - 21, -60 + 12 * j), (q + 21, -60 + 12 * j)], [(240, 90, 110), (70, 150, 200)][j % 2], 6) for q in (-34, 34) for j in range(2)]
+            elif k % 4 == 2: piece(p, soft([(-64, -90), (64, -90), (78, 96), (16, 96), (0, -20), (-16, 96), (-78, 96)], 8), (52, 50, 70), 7); p.line([(-60, -66), (60, -66)], (150, 150, 170), 5)
+            else: piece(p, soft([(-82, -46), (82, -46), (66, 20), (20, 52), (-20, 52), (-66, 20)], 12), c, 7); [p.ell(-44 + 30 * j, -14 + 10 * (j % 2), 7, None, WHITE, None) for j in range(4)]
+    for k in range(9): a = math.radians(a0 * .9 + 40 * k); wob = 22 * math.sin(t * 3 + k); roba(k, cx + (560 + wob) * math.cos(a), cy + (590 + wob) * math.sin(a), a0 * 1.3 + 70 * k, 1.6)
+    for k in range(26): a = math.radians(a0 * .7 + k * 53); q = 430 + 330 * R(k).random(); p.ell(cx + q * math.cos(a), cy + q * math.sin(a) * 1.15, 12 + 30 * R(k + 3).random(), None, WHITE, (170, 200, 226), 3.4, a=.75)
+    if v.get("preu"): board(p, 540, 772, v["preu"], 1.5, WHITE, INK, ease_back(prog(lt, .2, .3)), -4, w=130)
+    if lt > at and v.get("cau", "MIETVERTRAG"):
+        u = prog(lt, at, .5); e = ease_back(u); yy = 1330
+        with p.at(540, yy, .4 + .6 * e, rot=-7 + 200 * (1 - u)): piece(p, poly([(-250, -130), (-90, -120), (40, -134), (250, -122), (244, 130), (80, 118), (-60, 132), (-246, 122)]), (250, 246, 230), 8); p.text(0, -56, v.get("cau", "MIETVERTRAG"), 84, INK, max_w=440); [p.line([(-200, 6 + 30 * j), (200 - 70 * (j == 3), 4 + 30 * j + 6 * math.sin(j))], (120, 130, 170), 7, .55) for j in range(4)]; p.path(spline([(60, 60), (150, 30), (214, 70), (170, 112), (70, 106)], True), (90, 150, 210), None, a=.45)
+        v.get("diu") and bafarada(p, 540, 800, v["diu"], (560, 950), ease_back(prog(lt, at + .5, .25)), size=90)
+SETS = dict(trabi=trabi, portes=portes, viaducte=viaducte, feld=feld, tambor=tambor)
+EVENTS = dict(feld=lambda v, d, f: [(v.get('at', d * .55), 'whoosh'), (v.get('at', d * .55) + .4, 'pop')], tambor=lambda v, d, f: [(v.get('at', d * .55), 'whoosh'), (v.get('at', d * .55) + .35, 'thud')], trabi=lambda v, d, f: [] if v.get("at", 1) is None else [(v.get("at", d * .62), "boing"), (v.get("at", d * .62) + .2, "pop")], portes=lambda v, d, f: [(max(.1, v.get("at", d * .55) - 1.0), "ding"), (v.get("at", d * .55), "thud"), (v.get("surt", v.get("at", d * .55) + .8), "whoosh")], viaducte=lambda v, d, f: [(v.get("at", d * .36), "whoosh"), (v.get("at", d * .36) + .05, "thud"), (v.get("at", d * .36) + v.get("dura", 1.5) + .1, "pop")])
