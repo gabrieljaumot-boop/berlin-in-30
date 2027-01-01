@@ -14,6 +14,7 @@ TRAPS = [
      "Park Sanssouci entry fee: a 3-year pilot was proposed (annual pass €20), not confirmed when checked 20 Dec 2026: verify before saying the park is free or paid", "2026-12-20"),
     (r"berghain.{0,40}door only|door only.{0,40}berghain", "Berghain 'door only' is not verified (resale tickets exist): don't claim it", "2026-12-19"),
     (r"single ticket (now )?(costs more|goes up|rises|gets (more )?expensive)", "VBB 2027: the AB single ticket stays €4.00; the 4-trip ticket (€13.20), monthly AB (€84.30) and Deutschlandticket (€66.80) go up", "2026-12-20"),
+    (r"ber runway|book.{0,20}security slot|security.{0,20}(slot|booking)", "BER Runway (free booked security slot) ended 26 May 2026 (checked 1 Jan 2027)", "2027-01-01"),
     (r"kulturpass", "KulturPass (EUR100 for 18-year-olds) was being wound down in 2025 (access only until 30 Nov per reports): check it exists before mentioning it", "2026-12-21"),
     (r"classic ?card", "ClassicCard (checked 21 Dec 2026, komische-oper-berlin.de): under 30, EUR28/year, advance EUR18 opera/ballet, EUR16 concerts; "
      "last minute (from 2 h before) EUR13 / EUR11; 11 Berlin houses incl. Staatsoper. Fine to use, re-check prices", "2026-12-21"),

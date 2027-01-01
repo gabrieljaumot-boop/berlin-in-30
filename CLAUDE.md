@@ -53,6 +53,18 @@ Sister project of BCN in 30 (same engine, same rules; only the city, mascot and 
    (lights second chance: 180 views, 39% hold).
 10. **Every week**: `python -m ber30.insights rows.json` on fresh Metricool data, then update this list.
 
+## Brainstorm of 1 Jan 2027 (97 reels, 10-31 Dec; proposal, waiting for Gabriel's OK and a 2-week test)
+- **HOW first**: reels that explain how to do something (get in, get home, which ticket, what time) passed 2,000 reach 12 of 21 times; one-party portraits 1 of 18, food 3 of 16,
+  culture 0 of 8. Turn a portrait into a HOW ("this party lasts 33 hours" -> "how to get in after 4 am"). `ideas --kind how|portrait|food|price|culture|list` scores it.
+- Openings with "This Berlin..." 2 of 18 vs 15 of 78: avoid (`ideas` warns). Reach goes with average watch (r .76) and shares (.64), not with length.
+- Voice, title and captions said the same words three times: one text on screen. Something that advances all reel long (clock, delay, price, "3 ways"). A twist in scene 3-4. Last line leads back to the first.
+- **`"one_shot": true`** (`ber30/oneshot.py`, options in its docstring; example `stories/2027-01-08-tunnel-closed`): the reel is ONE flight over the 3D map. Every scene is a `citymap` with `shots`, `lines`,
+  `cuts`, `rails`; `trains` (sbahn, ubahn, regio, bus, walk) have Bärli at the wheel, `windows` open photos / video out of their place, story `count` + scene `tick` fill "WAYS AROUND 1 2 3". For transport, routes, areas.
+- **`"board": true`** (example `stories/2027-01-09-bvg-taxi`): a stop's LED display is the only headline; scene `"board": [{"at": "@word", "rows": [["NIGHT BUS", "+14 min"]]}]` changes on the spoken word. Real photos or
+  drawn sets fill the screen below. For rules, prices, times, deadlines. Every number on it is a fact: check it.
+- Both: no hook / cta template needed, times are `"@word±s"`, sounds only for things that move (doors, rail, brake, relay). Keep the title until after the vehicle has passed it.
+- Plan, January topics and sources: the doc "Berlin in 30: pla per millorar els reels".
+
 ## Daily routine (scheduled run)
 1. **Setup**: `bash setup.sh` (Python deps, Kokoro voice model, ffmpeg). ~2 min.
 2. **Avoid repeats**: list `stories/` and read the last ~10 `story.json`. Never repeat a story or angle from the last 14 days.
