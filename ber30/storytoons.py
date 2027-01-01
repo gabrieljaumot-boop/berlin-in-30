@@ -1913,7 +1913,7 @@ def aula(p, lt, dur, v, t, first):
         z = (t * .32 + k_ / 9) % 1; x, y = 1180 * ((k_ * 73 % 97) / 97) + 90 * math.sin(t * 2 + k_), 1560 - 820 * z; p.c.save(); p.c.translate(x, y); p.c.rotate(200 * z + 50 * k_); p.c.scale(1, .45 + .5 * abs(math.sin(t * 2.4 + k_))); p.rr(-32, -42, 32, 42, 3, (250, 248, 238), (120, 110, 130), 3, a=.92); [p.line([(-20, -24 + 14 * j), (20, -24 + 14 * j)], (140, 160, 200), 3) for j in range(4)]; p.c.restore()
     # Bärli comes up behind the desk
     k = ease_back(clamp((lt - at) / .4)); am, rm = (96, 84, 140), [((255, 170, 130), 0, -9, .9)]
-    if k > 0: p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(-90, 0, W + 90, 1500)); bear(p, 540, 2060 - 430 * k, 350, "shock" if lt < at + 1.3 else "worried", (215, -35), (.5 * math.sin(t * 1.8), -.3), .2, .4, "detective", None, None, t, amb=am, ka=.14, rims=rm, shade=((20, 10, 50), 0, 10, .35), sh=0); p.c.restore()
+    if k > 0: p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(-90, 0, W + 90, 1500)); bear(p, 540, 2060 - 430 * k, 350, "shock", (215, -35), (.5 * math.sin(t * 1.8), -.3), .2, .4, "detective", None, None, t, amb=am, ka=.14, rims=rm, shade=((20, 10, 50), 0, 10, .35), sh=0); p.c.restore()
     def desk(x, y, s, rot):
         with p.at(x, y, s, rot=rot): [p.limb([(e * 150, 20), (e * 176, 260)], (120, 130, 150), 16, INK, 5) for e in (-1, 1)]; p.rr(-210, -26, 210, 26, 10, grad(-26, 26, (240, 190, 120), (190, 130, 84)), INK, 7); p.rr(-180, 26, 180, 66, 6, (120, 84, 70), INK, 5)
     desk(560, 1500, 1.35, 0); desk(120, 1660, 1.1, -24)
