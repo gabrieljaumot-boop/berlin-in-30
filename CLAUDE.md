@@ -255,6 +255,7 @@ Line names (U7, S41) are read "U seven", "S forty-one" automatically. English ha
     They move by themselves (tears, steam, blinking) and bring their own gesture (finger on the lips, paws on the head); scene `"gesture": false` keeps the old arms.
   - Glasses of an outfit (diva, disco, startup, cyclist...) hide the eyes: no `crying` / `starstruck` / `broke` with them.
   - In drawn sets: toon `"roba": "punk"` in the sets that have it; in code `bear(p, x, y, size, "shush", wear="ninja")` (arms and hat come by themselves, `hat="none"` = bare).
+  - **Arms must never look odd (Gabriel, 1 Jan 2027: "els braços fan formes rares.. aixo no hauria de ser aixi")**: Bärli is a puppet of layers in `mascot.draw_bear(..., hat=, tilt=, lean=, sway=)`. Never bend or warp the finished picture, and pass the hat there too.
   - New outfit: a function with `@outfit(...)` in `ber30/wardrobe.py` / `costumes.py`, cloth from `ber30/tailor.py`. No red hat + white pompom, no green with red, no blue with yellow, no sacred or traditional dress as a joke.
   Old `"outfit": "beanie"/"summer"/"santa"` still work (read as hats). NO blue + yellow together (Gabriel: reads as the Ukrainian flag).
   Change outfit/prop per scene when the topic changes inside the reel. New pieces: `mascot.WEAR` / `mascot._prop` / `fx.outfit`.

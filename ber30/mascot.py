@@ -1,4 +1,4 @@
-import math
+import functools, math
 import cv2
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -31,17 +31,26 @@ WEAR = {
     "lake":     dict(body=WHITE, long=0.55, cuff=None, scarf=False),                 # striped summer shirt (lakes)
 }
 
-def _arm(d, x0, y0, ang, length, w, sc, sleeve=None, long=1, cuff=None, to=None, glove=None, rings=None):
-    """Tapered two-segment arm with a cartoon paw. sleeve: clothes colour on the upper (and lower if long) segment.
-    to: (x, y) the paw has to touch (px), the elbow finds its own way · glove: colour of the paw · rings: colour of stripes on the sleeve."""
-    a1 = math.radians(ang); el = ang if ang < 90 else 180 - ang; a2 = math.radians(ang + (40 - 24 * max(0, min(1, (el - 10) / 40))) * (1 if ang < 90 else -1))
-    x1, y1 = x0 + length * 0.55 * math.cos(a1), y0 - length * 0.55 * math.sin(a1)
-    x2, y2 = x1 + length * 0.5 * math.cos(a2), y1 - length * 0.5 * math.sin(a2)
+def _arm_points(side, x0, y0, ang, length, w, to=None, hint=None):
+    """Elbow, wrist and direction of the paw (radians, y up). side: -1 the arm on the left of the picture, 1 the right one: the forearm always folds the same way,
+    so an arm that swings past the vertical never snaps over. hint: 1 / -1, the side of the elbow (out and down, never through the chin), decided before anything moves so it can't flicker."""
     if to:
-        sd = 1 if ang < 90 else -1; tx, ty = to; mx, my = (x0 + tx) / 2, (y0 + ty) / 2; L_ = max(1.0, math.hypot(tx - x0, ty - y0)); sag = max(.16 * length, .5 * math.sqrt(max(0, (1.12 * length) ** 2 - L_ ** 2)))
-        nx, ny = -(ty - y0) / L_, (tx - x0) / L_
-        if nx * sd + ny * .6 < 0: nx, ny = -nx, -ny          # the elbow goes out and down, never through the chin
-        x1, y1 = mx + nx * sag, my + ny * sag; a2 = math.atan2(-(ty - y1), tx - x1); r = w * 1.15 * .4; x2, y2 = tx - r * math.cos(a2), ty + r * math.sin(a2)
+        tx, ty = to; s_ = hint or (1 if -(ty - y0) * side + (tx - x0) * .6 >= 0 else -1); L_ = max(1.0, math.hypot(tx - x0, ty - y0)); sag = max(.16 * length, .5 * math.sqrt(max(0, (1.12 * length) ** 2 - L_ ** 2)))
+        x1, y1 = (x0 + tx) / 2 - (ty - y0) / L_ * sag * s_, (y0 + ty) / 2 + (tx - x0) / L_ * sag * s_
+        a2 = math.atan2(-(ty - y1), tx - x1); r = w * 1.15 * .4; return (x1, y1), (tx - r * math.cos(a2), ty + r * math.sin(a2)), a2
+    el = (ang if side > 0 else 180 - ang) % 360
+    if el > 200: el -= 360                                        # height of the arm: 0 = level, 90 = straight up, on both sides
+    if el > 48: el = 48 + 16 * math.tanh((el - 48) / 16)          # a raised paw stays beside the head, never over the eyes
+    ang = el if side > 0 else 180 - el
+    a1 = math.radians(ang); a2 = math.radians(ang + side * (40 - 24 * max(0, min(1, (el - 10) / 40))))
+    x1, y1 = x0 + length * .55 * math.cos(a1), y0 - length * .55 * math.sin(a1)
+    return (x1, y1), (x1 + length * .5 * math.cos(a2), y1 - length * .5 * math.sin(a2)), a2
+def _mix_arm(a, b, u):
+    """From one arm position to another, u 0-1."""
+    (e0, w0, r0), (e1, w1, r1) = a, b; l = lambda p, q: (p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u); d = (r1 - r0 + math.pi) % (2 * math.pi) - math.pi; return l(e0, e1), l(w0, w1), r0 + d * u
+def _arm(d, x0, y0, pts, w, sc, sleeve=None, long=1, cuff=None, glove=None, rings=None):
+    """Tapered arm with a cartoon paw through the points of _arm_points. sleeve: clothes colour on the upper (and lower if long) segment · glove: colour of the paw · rings: colour of stripes on the sleeve."""
+    (x1, y1), (x2, y2), a2 = pts
     c1 = sleeve or FUR; c2 = sleeve if (sleeve and long >= 1) else FUR
     N = 26; cv = [((1 - u) ** 2 * x0 + 2 * u * (1 - u) * (2 * x1 - (x0 + x2) / 2) + u * u * x2, (1 - u) ** 2 * y0 + 2 * u * (1 - u) * (2 * y1 - (y0 + y2) / 2) + u * u * y2) for u in [z / N for z in range(N + 1)]]
     for col, extra in ((INK, 4.5 * sc), (None, 0)):          # one soft curve through the elbow
@@ -95,22 +104,43 @@ def _blush(im, cx, ey, er, tw, sc, strength, col=(240, 110, 120)):
     im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(3 * sc)))
 
 SS = 2          # drawn twice as big and shrunk: no jagged edges
-def draw_bear(size=320, *a, **k):
-    """Bärli, the Berlin bear, as an RGBA image (see _draw_bear for the options). bend=(tilt, lean): degrees the head and the trunk bend, like a soft toy."""
-    b = k.pop("bend", None); hi = _draw_bear(size * SS, *a, **k); im = hi.resize((hi.width // SS, hi.height // SS), Image.LANCZOS if SS > 2 else Image.BOX)
-    return bend(im, size, *b) if b else im
-def bend(im, size, tilt=0.0, lean=0.0, sway=0.0):
-    """Bends the finished sprite (clothes, hat and all): lean = the trunk curves from the feet, tilt = the head turns on the neck, sway = px the hips slide. Feet stay put."""
-    if abs(tilt) + abs(lean) + abs(sway) < .15: return im
-    if im.height < 1.95 * size: P = int(.3 * size); big = Image.new("RGBA", (im.width + 2 * P, im.height + 2 * P), (0, 0, 0, 0)); big.paste(im, (P, P)); im = big
-    a = np.asarray(im.convert("RGBa")); h, w = a.shape[:2]; cx = w / 2; pad = (h - 1.85 * size) / 2; top = pad + 1.85 * size * .08; foot, neck = top + 1.37 * size, top + .70 * size
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); X, Y = xx - cx, yy
-    u = np.clip((foot - Y) / (foot - neck), 0, 1.0); k = np.radians(lean); above = np.clip(neck - Y, 0, None)          # inverse map, good for small angles
-    dx = np.tan(k) * ((foot - neck) * u * u * .8 + above * 1.1) + sway * np.sin(np.pi * np.clip(u, 0, 1))
-    v = np.clip((neck + .10 * size - Y) / (.20 * size), 0, 1); v = v * v * (3 - 2 * v) * np.clip((.75 * size - np.abs(X - dx)) / (.2 * size), 0, 1); q = np.radians(tilt); ox, oy = X - dx, Y - neck
-    sx = ox + (ox * np.cos(-q) - oy * np.sin(-q) - ox) * v; sy = oy + (ox * np.sin(-q) + oy * np.cos(-q) - oy) * v
-    out = cv2.remap(a, (sx + cx).astype(np.float32), (sy + neck).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
-    return Image.frombytes("RGBa", (w, h), out.tobytes()).convert("RGBA")
+def draw_bear(size=320, *a, hat=None, tilt=0.0, lean=0.0, sway=0.0, outline=True, **k):
+    """Bärli, the Berlin bear, as an RGBA image (see _draw_bear for the options); the picture's centre is always the same point of him.
+    hat: fx / wardrobe hat · tilt: degrees the head turns on the neck · lean: the trunk curves from the feet · sway: px the hips slide. Feet stay put.
+    He is a puppet of layers (trunk, head + hat, scarf, arms): every part moves as a whole and the arms are drawn last, from the shoulder to where the paw really is.
+    Never bend the finished picture: that smeared sleeves and squashed paws (Gabriel, 1 Jan 2027: "els braços fan formes rares")."""
+    soft = lambda v, m: m * math.tanh(v / m)
+    tilt, lean = soft(tilt, 30.0), soft(lean, 16.0); z = size * SS; L = _draw_bear(z, *a, tilt=tilt, lean=lean, sway=sway * SS, **k)
+    P = int(size); W_, H_ = L["body"].width // SS + 2 * P, L["body"].height // SS + 2 * P; cx, neck = W_ / 2, P + L["neck_y"] / SS; foot = P + L["foot_y"] / SS
+    out = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); ktan = math.tan(math.radians(lean)) * .8; hp = foot - neck
+    def small(im): q = (im.width // SS, im.height // SS); return im.resize(q, Image.BOX)
+    def warp(im, rot=None):
+        """Trunk: every row slides sideways. Head (rot, degrees): turns as one solid piece on the neck."""
+        im = small(im); arr = np.asarray(im.convert("RGBa")); ox, oy = (W_ - im.width) / 2, (H_ - im.height) / 2
+        if rot is None:
+            Y = np.arange(H_, dtype=np.float32); u = np.clip((foot - Y) / hp, 0, 1.35); dx = ktan * hp * np.where(u < 1, u * u, 2 * u - 1) + sway * np.sin(np.pi * np.clip(u, 0, 1))
+            mx = np.arange(W_, dtype=np.float32)[None, :] - dx[:, None].astype(np.float32) - ox; my = np.repeat((Y - oy)[:, None], W_, 1); r = cv2.remap(arr, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        else:
+            c_, s_ = math.cos(math.radians(rot)), math.sin(math.radians(rot)); dx = ktan * hp; X0, Y0 = cx - ox, neck - oy
+            r = cv2.warpAffine(arr, np.float32([[c_, -s_, cx + dx - c_ * X0 + s_ * Y0], [s_, c_, neck - s_ * X0 - c_ * Y0]]), (W_, H_), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        return Image.frombytes("RGBa", (W_, H_), r.tobytes()).convert("RGBA")
+    still = abs(tilt) + abs(lean) + abs(sway) < .15; turn = L["turn"]
+    def put(im, rot=None):
+        if still: q = small(im); out.alpha_composite(q, ((W_ - q.width) // 2, (H_ - q.height) // 2))
+        else: out.alpha_composite(warp(im, rot))
+    put(L["body"]); put(L["head"], turn); put(L["neck"], turn * .3)
+    if hat and hat != "none": put(_hat(hat, z, L["body"].size), turn)
+    q = small(L["arms"]); out.alpha_composite(q, ((W_ - q.width) // 2, (H_ - q.height) // 2))
+    if L["finger"]: put(L["finger"], turn)
+    if outline:   # white sticker outline round the whole figure
+        al = out.getchannel("A").point(lambda v: 255 if v > 140 else 0); al = al.filter(ImageFilter.MaxFilter(int(9 * size / 320) | 1)).filter(ImageFilter.GaussianBlur(.7))
+        st = Image.new("RGBA", out.size, (255, 255, 255, 0)); st.putalpha(al); st.alpha_composite(out); out = st
+    bb = out.getbbox() or (0, 0, W_, H_); mx, my = max(0, min(bb[0], W_ - bb[2])), max(0, min(bb[1], H_ - bb[3]))          # trim, but keep the centre
+    return out.crop((mx, my, W_ - mx, H_ - my))
+@functools.lru_cache(24)
+def _hat(kind, size, wh):
+    from . import fx
+    return fx.outfit(Image.new("RGBA", wh, (0, 0, 0, 0)), kind, size)
 def _shade(im, box, dx, dy, a=46, col=(40, 14, 34), hi=34):
     """Hard cartoon shade on the far side of a round shape and a thin light edge on the near one."""
     m = Image.new("L", im.size, 0); ImageDraw.Draw(m).ellipse(box, fill=255)
@@ -262,12 +292,13 @@ def _old_face(im, cx, T, tw, th, sc, fdx, fdy, eyes, smile, mouth, blink, look, 
         d.arc((cf - mw2 * 2, m0 - mw2 * 0.8, cf, m0 + mw2 * 0.8), 0, 180, fill=INK, width=int(5 * sc))
         d.arc((cf, m0 - mw2 * 0.8, cf + mw2 * 2, m0 + mw2 * 0.8), 0, 180, fill=INK, width=int(5 * sc))
     T = T0
-def _draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), brows=0.0, squash=0.0, smile=0.6, eyes="normal", sweat=0.0, outline=True, t=0.0, wear=None, wear_col=None, prop=None, reach=None, ears=True):
-    """Return an RGBA image of Bärli, the Berlin bear. Same API as the old Panot so every pose/emotion/move works.
+def _draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), brows=0.0, squash=0.0, smile=0.6, eyes="normal", sweat=0.0, t=0.0, wear=None, wear_col=None, prop=None, reach=None, ears=True, tilt=0.0, lean=0.0, sway=0.0, before=None):
+    """The layers of Bärli for draw_bear: body, head, neck, arms (already where the bent body and the turned head put them).
     size = body width in px. arms: angles in degrees (0 = right, 90 = up). mouth 0..1; blink 0..1; look -1..1; brows -1..1.
     wear: clothes from WEAR; wear_col: (r, g, b) recolours them for one reel; prop: thing held in the right paw (PROPS).
     reach: ((x, y) or None, (x, y) or None): what the left and the right paw touch, in hundredths of his width from the middle of the hairline (faces.POSTURE); wins over arms.
-    ears=False: they are inside a hood or a helmet (wardrobe.ears(hat)). Hats are drawn by fx.outfit."""
+    before: (arms, reach, u) the gesture he comes from and how far he is (0-1), so the arms travel instead of jumping.
+    ears=False: they are inside a hood or a helmet (wardrobe.ears(hat))."""
     sc = size / 320
     from . import wardrobe as WD
     new = WD.has(wear); W = dict(WD.OUT[wear]) if new else dict(WEAR[wear]) if wear in WEAR else None
@@ -309,6 +340,7 @@ def _draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0),
         _clothes(d, wear, cx, T, B, tw, th, sc, W)
     _shade(im, body, 26 * sc, 12 * sc); d = ImageDraw.Draw(im)
     if new: part("over"); d = ImageDraw.Draw(im)
+    bodyL = im; new_layer = lambda: Image.new("RGBA", (Wd, Hd), (0, 0, 0, 0)); neckL = new_layer(); im = headL = new_layer(); d = ImageDraw.Draw(im)
     lk0, lk1 = max(-1, min(1, look[0])), max(-1, min(1, look[1])); fdx, fdy = tw * .045 * lk0, th * .028 * lk1          # the face turns to where he looks
     # ears (round, pink inside)
     for side in (-1, 1) if ears else ():
@@ -321,6 +353,7 @@ def _draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0),
     # little hair curl on top
     if ears: d.arc((cx - tw * 0.045, T - th * 0.15, cx + tw * 0.035, T - th * 0.07), 150, 440, fill=INK, width=int(5 * sc))
     if ears: d.line((cx - tw * 0.005, T - th * 0.07, cx + tw * 0.01, T - th * 0.045), fill=INK, width=int(5 * sc))
+    im = neckL; d = ImageDraw.Draw(im)
     # neck piece: Berlin scarf, marigold garland, bow tie...
     if not W or W["scarf"]:
         d.rounded_rectangle((cx - tw * 0.34, T + th * 0.63, cx + tw * 0.34, T + th * 0.74), radius=int(16 * sc), fill=SCARF, outline=INK, width=ow)
@@ -330,35 +363,32 @@ def _draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0),
     elif new: part("neck")
     else:
         _neck(d, wear, cx, T, tw, th, sc)
+    im = headL; d = ImageDraw.Draw(im)
     if eyes in faces.FACES: faces.paint(im, eyes, cx, T, tw, th, look=(lk0, lk1), mouth=mouth, blink=blink, t=t)
     else: _old_face(im, cx, T, tw, th, sc, fdx, fdy, eyes, smile, mouth, blink, look, brows, sweat, t, wear)
     if new: part("face", dx=4.5 * lk0, dy=2.8 * lk1)
     d = ImageDraw.Draw(im)
-    # arms on top
-    w = 32 * sc
+    # arms on top: the shoulders follow the trunk, a paw that touches the head follows the head
+    w = 32 * sc; P = int(size * .5) if prop else 0; im = Image.new("RGBA", (Wd + 2 * P, Hd + 2 * P), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    neck_y, foot_y = top + .70 * size, top + 1.37 * size; hp = foot_y - neck_y; kt = math.tan(math.radians(lean)) * .8; turn = tilt + .45 * lean; c_, s_ = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    def trunk(x, y): u = max(0, min(1.35, (foot_y - y) / hp)); return x + kt * hp * (u * u if u < 1 else 2 * u - 1) + sway * math.sin(math.pi * min(1, u)), y
+    def head(x, y): return cx + kt * hp + c_ * (x - cx) - s_ * (y - neck_y), neck_y + s_ * (x - cx) + c_ * (y - neck_y)
+    def point(to): x, y = cx + to[0] * tw / 100, T + to[1] * th / 100; q = max(0, min(1, (84 - to[1]) / 16)); (ax, ay), (bx, by) = trunk(x, y), head(x, y); return ax + (bx - ax) * q + P, ay + (by - ay) * q + P
+    def pts(side, ang, to): x, y = trunk(cx + side * tw * .35, T + th * .78); return _arm_points(side, x + P, y + P, ang, size * .40, w, point(to) if to else None, (1 if -(to[1] - 78) * side + (to[0] - 35 * side) * .6 >= 0 else -1) if to else None)
     paws = []
-    for side, ang, to in ((-1, arms[0], (reach or (0, 0))[0]), (1, arms[1], (reach or (0, 0))[1])):
-        x0 = cx + side * tw * 0.35
-        paws.append(_arm(d, x0, T + th * 0.78, ang, size * 0.40, w, sc,
-                         sleeve=W["sleeve"] if W else None, long=W["long"] if W else 1, cuff=W["cuff"] if W else None,
-                         to=(cx + to[0] * tw / 100, T + to[1] * th / 100) if to else None, glove=(W or {}).get("glove"), rings=(W or {}).get("rings")))
-    if eyes == "shush" and reach: faces.finger(im, cx, T, tw, th); d = ImageDraw.Draw(im)
+    for n_, side in enumerate((-1, 1)):
+        q = pts(side, arms[n_], (reach or (0, 0))[n_])
+        if before and before[2] < 1: u_ = max(0, before[2]); q = _mix_arm(pts(side, before[0][n_], (before[1] or (0, 0))[n_]), q, u_ * u_ * (3 - 2 * u_))
+        x, y = trunk(cx + side * tw * .35, T + th * .78)
+        paws.append(_arm(d, x + P, y + P, q, w, sc, sleeve=W["sleeve"] if W else None, long=W["long"] if W else 1, cuff=W["cuff"] if W else None, glove=(W or {}).get("glove"), rings=(W or {}).get("rings")))
+    fingerL = None
+    if eyes == "shush" and reach and reach[1] and not (before and before[2] < 1): fingerL = new_layer(); faces.finger(fingerL, cx, T, tw, th)
     if wear == "party":       # neon glow-stick bracelets
         for (px_, py_), (wx, wy), col in zip([p[0] for p in paws], [p[1] for p in paws], (NEON, PINK)):
             r = w * 0.62
             d.ellipse((wx - r, wy - r, wx + r, wy + r), outline=col, width=int(8 * sc))
-    if prop:      # pad the layer evenly (keeps Bärli centred) so tall props (umbrella, balloon) are not cut off
-        P = int(size * 0.5)
-        big = Image.new("RGBA", (im.width + 2 * P, im.height + 2 * P), (0, 0, 0, 0)); big.alpha_composite(im, (P, P)); im = big
-        d = ImageDraw.Draw(im)
-        (hx, hy), _ = paws[1]
-        _prop(d, prop, hx + P, hy + P, sc * (1.3 if prop in ("umbrella", "balloon") else 1.75), t)
-    if outline:   # white sticker outline
-        a = im.getchannel("A").point(lambda v: 255 if v > 140 else 0)
-        big = a.filter(ImageFilter.MaxFilter(int(9 * sc) | 1)).filter(ImageFilter.GaussianBlur(1))
-        st = Image.new("RGBA", im.size, (255, 255, 255, 0)); st.putalpha(big)
-        st.alpha_composite(im); im = st
-    return im
+    if prop: (hx, hy), _ = paws[1]; _prop(d, prop, hx, hy, sc * (1.3 if prop in ("umbrella", "balloon") else 1.75), t)          # the layer has room around it for tall props
+    return dict(body=bodyL, head=headL, neck=neckL, arms=im, finger=fingerL, turn=turn, neck_y=neck_y, foot_y=foot_y)
 
 def _ell_x(cx, cy, a, b, y):
     """half-width of an ellipse (centre cx, cy, radii a, b) at height y"""
