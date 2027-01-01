@@ -184,11 +184,11 @@ def board(rd, img, k, lt, t):
     n = None
     if cur.get("count"): a, b_, s_ = cur["count"]; n = int(round(a + (b_ - a) * clamp(since / s_)))
     for j, r in enumerate(rows):
-        on = 1.0 if k == 0 and t < .5 else clamp((since - .05 * j) / .12); col = (120, 255, 140) if cur.get("hot") == j else AMBER; y = 62 + rh * j; L = [_led(str(x).replace("{n}", str(n)), rh - 8, col) for x in r]
+        col = (120, 255, 140) if cur.get("hot") == j else AMBER; y = 62 + rh * j; L = [_led(str(x).replace("{n}", str(n)), rh - 8, col) for x in r]
         tot = sum(l.width for l in L); k_ = min(1, (w - 110 - 30 * (len(L) - 1)) / tot)
         for i, l in enumerate(L):
             l = l.resize((int(l.width * k_), int(l.height * k_)), Image.LANCZOS) if k_ < 1 else l; x = 58 if i == 0 and len(L) > 1 else (w + 20 - 38 - l.width if len(L) > 1 else (w + 40 - l.width) // 2)
-            if on > .5 or (since * 30) % 2 < 1: lay.alpha_composite(l, (int(x), int(y + (rh - 26 - l.height) / 2)))
+            if t < .5 or not .05 < since - .05 * j < .1: lay.alpha_composite(l, (int(x), int(y + (rh - 26 - l.height) / 2)))
     sway = .35 * math.sin(t * 1.3); paste(img, lay, W / 2, 330 + lay.height / 2, rot=sway)
 
 def board_frame(rd, t, i):
