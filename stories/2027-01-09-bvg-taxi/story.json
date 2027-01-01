@@ -1,0 +1,346 @@
+{
+ "board": true,
+ "loop": true,
+ "tts": "barli",
+ "slug": "bvg-taxi",
+ "topic": "money",
+ "seed": 913,
+ "outfit": "puffer",
+ "hat": "beanie",
+ "german": [
+  "BVG",
+  "S-Bahn"
+ ],
+ "scenes": [
+  {
+   "say": "Your night bus is late. At minute twenty-one, BVG owes you a taxi.",
+   "show": "Your night bus is late. At minute 21, BVG owes you a taxi.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "NIGHT BUS",
+       "+{n} min"
+      ],
+      [
+       "PAID TAXI",
+       "at +21"
+      ]
+     ],
+     "count": [
+      14,
+      20,
+      2.6
+     ]
+    },
+    {
+     "at": "@21",
+     "rows": [
+      [
+       "NIGHT BUS",
+       "+21 min"
+      ],
+      [
+       "PAID TAXI",
+       "NOW"
+      ]
+     ],
+     "hot": 1
+    }
+   ],
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "emotion": "cold",
+   "outfit": "puffer",
+   "photo": "File:Alexanderplatz Berlin at night 2024-01-21 03.jpg"
+  },
+  {
+   "say": "It's official. From eleven pm to five am, if BVG makes you more than twenty minutes late, they pay your taxi back.",
+   "show": "It's official. From 11 pm to 5 am, if BVG makes you more than 20 minutes late, they pay your taxi back.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "board": [
+    {
+     "at": "@From",
+     "rows": [
+      [
+       "23:00",
+       "– 05:00"
+      ]
+     ]
+    },
+    {
+     "at": "@more",
+     "rows": [
+      [
+       "LATE",
+       ">20 min"
+      ]
+     ]
+    },
+    {
+     "at": "@they",
+     "rows": [
+      [
+       "TAXI",
+       "PAID"
+      ]
+     ],
+     "hot": 0
+    }
+   ],
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "emotion": "star",
+   "photo": "File:Alexanderplatz at night with blurred moving tram.jpg"
+  },
+  {
+   "say": "Up to twenty-five euros.",
+   "show": "Up to €25.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "UP TO",
+       "€25"
+      ]
+     ],
+     "hot": 0
+    }
+   ],
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "toon": {
+    "set": "taxi",
+    "puja": [
+     6,
+     25
+    ],
+    "at": "@€25",
+    "bus": "SORRY",
+    "diu": "21 min late"
+   }
+  },
+  {
+   "say": "But it must be their fault, so a traffic jam doesn't count. And the whole trip must be BVG.",
+   "show": "But it must be their fault, so a traffic jam doesn't count. And the whole trip must be BVG.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "BUT...",
+       ""
+      ]
+     ]
+    },
+    {
+     "at": "@jam-0.3",
+     "rows": [
+      [
+       "TRAFFIC JAM",
+       "NO"
+      ]
+     ]
+    },
+    {
+     "at": "@whole",
+     "rows": [
+      [
+       "ONLY S-BAHN",
+       "NO"
+      ],
+      [
+       "ONLY BVG",
+       "YES"
+      ]
+     ],
+     "hot": 1
+    }
+   ],
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "emotion": "think",
+   "photo": "File:BVG Bus 300.jpg"
+  },
+  {
+   "say": "Now the part people forget. Before you get out, ask the driver for a full receipt.",
+   "show": "Now the part people forget. Before you get out, ask the driver for a full receipt.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "DON'T FORGET",
+       ""
+      ]
+     ]
+    },
+    {
+     "at": "@receipt-0.3",
+     "rows": [
+      [
+       "RECEIPT",
+       "!"
+      ]
+     ],
+     "hot": 0
+    }
+   ],
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "emotion": "shock",
+   "photo": "File:Receipt from the store (PNG).jpg"
+  },
+  {
+   "say": "Send it in with the BVG form, within fourteen days.",
+   "show": "Send it in with the BVG form, within 14 days.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "BVG FORM",
+       "+ RECEIPT"
+      ]
+     ]
+    },
+    {
+     "at": "@within",
+     "rows": [
+      [
+       "DEADLINE",
+       "{n} days"
+      ]
+     ],
+     "count": [
+      1,
+      14,
+      0.8
+     ]
+    }
+   ],
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "emotion": "happy",
+   "photo": "File:Receipt from the store (PNG).jpg"
+  },
+  {
+   "say": "Late during the day? No taxi, but you can get a free ticket.",
+   "show": "Late during the day? No taxi, but you can get a free ticket.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "DAYTIME",
+       ""
+      ]
+     ]
+    },
+    {
+     "at": "@free",
+     "rows": [
+      [
+       "1 TICKET",
+       "€0"
+      ]
+     ],
+     "hot": 0
+    }
+   ],
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "emotion": "cool",
+   "photo": "File:BVG 100 bus second deck 1.JPG"
+  },
+  {
+   "say": "So at minute nineteen, don't get angry. Just keep watching the board.",
+   "show": "So at minute 19, don't get angry. Just keep watching the board.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "NIGHT BUS",
+       "+{n} min"
+      ],
+      [
+       "PAID TAXI",
+       "at +21"
+      ]
+     ],
+     "count": [
+      10,
+      14,
+      3
+     ]
+    }
+   ],
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "emotion": "smug",
+   "pill": {
+    "text": "FOLLOW  @BERLININ30",
+    "at": "@keep"
+   },
+   "photo": "File:Alexanderplatz Berlin at night 2024-01-21 03.jpg"
+  }
+ ],
+ "caption": {
+  "text": "Berlin night bus late? BVG can pay your taxi 🚕🌙\n",
+  "hashtags": [
+   "berlin",
+   "bvg",
+   "berlintips"
+  ]
+ }
+}

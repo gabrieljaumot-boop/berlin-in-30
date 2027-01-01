@@ -157,3 +157,56 @@ def frame(rd, t, i):
         tl = text_layer(p["text"], font(MONT, 40, "Black"), NAVY); lay = Image.new("RGBA", (tl.width + 76, 92), (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle((0, 0, tl.width + 75, 91), 46, fill=YEL + (255,), outline=WHITE + (255,), width=5); lay.alpha_composite(tl, (38, 46 - tl.height // 2)); paste(img, lay, W / 2, 1365, scale=ease_back(prog(lt, p["at"], .35)))
     if not getattr(rd, "_still", False): draw_caption(img, rd.chunks, t)
     return img.convert("RGB")
+
+# ------------------------------------------------------------------ the stop's LED board as the reel's only headline ("board": true)
+@functools.lru_cache(64)
+def _led(s, h, col):
+    """Text as amber dots, like the displays at Berlin's stops."""
+    f = font(MONT, 30, "Black"); l = text_layer(s, f, WHITE).getchannel("A"); k = 20 / 30; q = np.asarray(l.resize((max(1, int(l.width * k)), 22), Image.LANCZOS)) > 105; d = max(3, h // 22); m = np.zeros((q.shape[0] * d, q.shape[1] * d), np.uint8)
+    for y, x in zip(*np.where(q)): cv2.circle(m, (int((x + .5) * d * 8), int((y + .5) * d * 8)), int(d * .47 * 8), 255, -1, cv2.LINE_AA, 3)
+    a = np.zeros((*m.shape, 4), np.uint8); a[..., :3] = col; a[..., 3] = m; im = Image.fromarray(a); g = im.filter(ImageFilter.GaussianBlur(7)); g.alpha_composite(im); return g
+
+AMBER = (255, 178, 40)
+def board(rd, img, k, lt, t):
+    """One display for the whole reel; its rows change on spoken words. scene "board": [{"at": s, "rows": [[left, right], ...], "count": [from, to, secs], "hot": row}]. "{n}" in a row = the running number."""
+    cur = None; since = 0
+    for j, s in enumerate(rd.story["scenes"][:k + 1]):
+        for b in s.get("board") or []:
+            if j < k or lt >= b.get("at", 0): cur = b; since = t - rd.starts[j] - b.get("at", 0)
+    if not cur: return
+    rows = cur["rows"]; rh = 150 if len(rows) == 1 else 124; w, h = 960, rh * len(rows) + 50; lay = Image.new("RGBA", (w + 40, h + 70), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle((20, 42, w + 20, h + 62), 26, fill=(0, 0, 0, 130)); lay = lay.filter(ImageFilter.GaussianBlur(9)); d = ImageDraw.Draw(lay)
+    for x in (180, w - 140): d.rectangle((x, 0, x + 26, 40), fill=(60, 66, 92))
+    d.rounded_rectangle((20, 30, w + 20, h + 50), 26, fill=(34, 40, 62), outline=WHITE + (255,), width=5); d.rounded_rectangle((40, 50, w, h + 30), 12, fill=(12, 10, 12))
+    n = None
+    if cur.get("count"): a, b_, s_ = cur["count"]; n = int(round(a + (b_ - a) * clamp(since / s_)))
+    for j, r in enumerate(rows):
+        on = 1.0 if k == 0 and t < .5 else clamp((since - .05 * j) / .12); col = (120, 255, 140) if cur.get("hot") == j else AMBER; y = 62 + rh * j; L = [_led(str(x).replace("{n}", str(n)), rh - 8, col) for x in r]
+        tot = sum(l.width for l in L); k_ = min(1, (w - 110 - 30 * (len(L) - 1)) / tot)
+        for i, l in enumerate(L):
+            l = l.resize((int(l.width * k_), int(l.height * k_)), Image.LANCZOS) if k_ < 1 else l; x = 58 if i == 0 and len(L) > 1 else (w + 20 - 38 - l.width if len(L) > 1 else (w + 40 - l.width) // 2)
+            if on > .5 or (since * 30) % 2 < 1: lay.alpha_composite(l, (int(x), int(y + (rh - 26 - l.height) / 2)))
+    sway = .35 * math.sin(t * 1.3); paste(img, lay, W / 2, 330 + lay.height / 2, rot=sway)
+
+def board_frame(rd, t, i):
+    from .render import draw_caption
+    from . import cartoon
+    k, sc = i, rd.story["scenes"][i]; lt = t - rd.starts[k]; dur = rd.ends[k] - rd.starts[k]; cartoon.talk(sc, rd.mascot.mouth(t)); img = rd.bg.at(k, lt, dur).convert("RGBA")
+    cr = None if cartoon.spec(sc) and not cartoon.shows_photo(cartoon.spec(sc), lt) else sc.get("vcredit") if sc.get("video_path") else sc.get("credit")
+    if sc.get("_alt") is not None and sc.get("credit_b") and lt >= sc["_alt"]: cr = sc["credit_b"]
+    if cr: a, _, l = cr.partition(" · "); small_credit(img, ("Video: " if sc.get("video_path") else "Photo: ") + re.split(r" from |\(|,| at ", a)[0].strip()[:30] + " · " + l)
+    if k > 0 or t > 2.5: img.alpha_composite(brand.logo(56), (60, 258))
+    board(rd, img, k, lt, t)
+    if sc.get("bear", True): rd.mascot.draw(img, t)
+    p = sc.get("pill")
+    if p and lt >= p["at"]:
+        tl = text_layer(p["text"], font(MONT, 40, "Black"), NAVY); lay = Image.new("RGBA", (tl.width + 76, 92), (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle((0, 0, tl.width + 75, 91), 46, fill=YEL + (255,), outline=WHITE + (255,), width=5); lay.alpha_composite(tl, (38, 46 - tl.height // 2)); paste(img, lay, 400, 1365, scale=ease_back(prog(lt, p["at"], .35)))
+    if not getattr(rd, "_still", False): draw_caption(img, rd.chunks, t)
+    return img.convert("RGB")
+
+def prepare_board(r):
+    for k, s in enumerate(r.story["scenes"]):
+        dur = r.ends[k] - r.starts[k]; ws = [(w[0] - r.starts[k], w[2]) for ch in r.chunks for w in ch if r.starts[k] - .01 <= w[0] < r.ends[k]]
+        for f in ("board", "pill"):
+            if s.get(f) is not None: s[f] = _times(s[f], ws, dur)
+        s["_card"] = False; s["_fullbg"] = True; r.floor_scenes.discard(k)

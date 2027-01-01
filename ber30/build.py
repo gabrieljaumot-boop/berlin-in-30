@@ -137,7 +137,7 @@ def apply_defaults(story, base):
 def main(path, preview_only=False):
     t0 = time.time(); base = os.path.dirname(os.path.abspath(path)); work = os.path.join(base, "work"); os.makedirs(work, exist_ok=True)
     story = json.load(open(path))
-    if story["scenes"][0]["visual"]["type"] != "hook" and not story.get("one_shot"):
+    if story["scenes"][0]["visual"]["type"] != "hook" and not story.get("one_shot") and not story.get("board"):
         sys.exit("ERROR: scene 1 must use the 'hook' template (frame 0 = the hook). Fix story.json and rebuild.")
     lint(story)
     apply_defaults(story, base)
