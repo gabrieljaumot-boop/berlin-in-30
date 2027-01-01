@@ -27,7 +27,10 @@ def firework(p, x, y, lt, r=190, seed=0, period=1.5):
 def fireworks(p, lt, n=4, y0=180, y1=520, r=190):
     s = _seed(77); [firework(p, 120 + 840 * ((k * .618) % 1), y0 + (y1 - y0) * s.random(), lt, r * (.7 + .5 * s.random()), k) for k in range(n)]
 def ground(p, y=1236, day=0.0, warm=False):
-    p.image(decor.cobbles(0.0), 0, y); (p.image(decor.cobbles(1.0), 0, y, a=day) if day > 0 else None)
+    from . import kiez
+    from .toonkit import NOW
+    p.image(kiez.voravia(0.0), 0, y); (p.image(kiez.voravia(1.0), 0, y, a=day) if day > 0 else None)
+    if NOW.get("set"): kiez.furnish(p, NOW.get("t") or 0.0, NOW["set"], int(NOW.get("seed") or len(NOW["set"])), y + 30, NOW.get("kiez"))
 def clock(p, x, y, r, hours, digital=False):
     with p.at(x, y, r / 100):
         p.ell(0, 0, 100, None, (250, 248, 240), INK, 12); [p.line([(76 * math.sin(k * math.pi / 6), -76 * math.cos(k * math.pi / 6)), (87 * math.sin(k * math.pi / 6), -87 * math.cos(k * math.pi / 6))], INK, 8 if k % 3 == 0 else 4) for k in range(12)]

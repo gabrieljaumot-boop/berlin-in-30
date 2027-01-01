@@ -64,16 +64,8 @@ def scooter(p, x, y, s, t, c=(70, 200, 150), blink=0.0, roll=1.0):
 @functools.lru_cache(2)
 def _street():
     """Old Berlin fronts by day, 1080 x 1240."""
-    def d(p):
-        p.rr(0, 0, W, 1240, 0, grad(0, 1240, (120, 186, 232), (244, 232, 214)), None)
-        for x0, w, c, top in ((-20, 330, (232, 186, 128), 470), (310, 380, (186, 208, 196), 400), (690, 410, (228, 160, 148), 500)):
-            o = ol(c); p.rr(x0, top, x0 + w, 1240, 0, grad(top, 1240, light(c, .12), dark(c, .12)), o, 6); p.rr(x0 - 8, top - 26, x0 + w + 8, top, 4, light(c, .35), o, 5); p.poly([(x0, top - 26), (x0 + 36, top - 118), (x0 + w - 36, top - 118), (x0 + w, top - 26)], (166, 84, 74), o, 6)
-            n = 3; g = w / n
-            for j in range(3):
-                for i in range(n):
-                    X, Y = x0 + g * i + g / 2, top + 44 + 178 * j; p.path(soft([(X - 36, Y), (X + 36, Y), (X + 36, Y + 116), (X - 36, Y + 116)], 6), light(c, .5), o, 5); p.rr(X - 26, Y + 10, X + 26, Y + 106, 3, grad(Y, Y + 106, (120, 160, 200), (196, 220, 236)), o, 4); p.line([(X, Y + 10), (X, Y + 106)], WHITE, 5); p.line([(X - 26, Y + 44), (X + 26, Y + 44)], WHITE, 5); p.rr(X - 46, Y - 16, X + 46, Y - 2, 3, light(c, .4), o, 4)
-                    if (i + j) % 3 == 0: p.rr(X - 40, Y + 104, X + 40, Y + 124, 4, (150, 92, 66), o, 4); [p.ell(X - 30 + 15 * q, Y + 100, 11, None, ((236, 84, 110), (250, 200, 80), (120, 180, 90))[(q + i) % 3], None) for q in range(5)]
-            p.rr(x0 + 30, 1056, x0 + w - 30, 1240, 6, (84, 98, 122), o, 6); [p.rr(x0 + 30 + (w - 60) / 6 * k, 1024, x0 + 30 + (w - 60) / 6 * (k + 1), 1074, 0, WHITE if k % 2 else (212, 80, 76), o, 4) for k in range(6)]; p.rr(x0 + 48, 1092, x0 + w - 130, 1212, 4, (255, 226, 160), o, 4); p.rr(x0 + w - 110, 1092, x0 + w - 48, 1240, 4, (110, 72, 62), o, 5)
+    from . import kiez
+    def d(p): p.rr(0, 0, W, 1240, 0, grad(0, 1240, (120, 186, 232), (244, 232, 214)), None); kiez.carrer(p, 1.0, 1240, .60, 0)
     return layer(W, 1240, d)
 
 def patinet(p, lt, dur, v, t, first):
