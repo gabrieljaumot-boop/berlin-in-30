@@ -80,8 +80,8 @@
    }
   },
   {
-   "say": "That night, police detained people four hundred nine times. And opened two hundred ninety-four investigations.",
-   "show": "That night, police detained people 409 times. And opened 294 investigations.",
+   "say": "Police detained people four hundred nine times that night.",
+   "show": "Police detained people 409 times that night.",
    "visual": {
     "type": "versus",
     "kicker": "ALL OF BERLIN",
@@ -101,8 +101,8 @@
    "photo": "File:Polizei Berlin 01.jpg"
   },
   {
-   "say": "At Mehringplatz, a café was smashed. In Neukölln, three motorbikes burned. At Frankfurter Tor, e-scooters went into a fire.",
-   "show": "At Mehringplatz, a café was smashed. In Neukölln, 3 motorbikes burned. At Frankfurter Tor, e-scooters went into a fire.",
+   "say": "A café smashed at Mehringplatz. Three motorbikes burned in Neukölln. E-scooters on fire at Frankfurter Tor.",
+   "show": "A café smashed at Mehringplatz. 3 motorbikes burned in Neukölln. E-scooters on fire at Frankfurter Tor.",
    "visual": {
     "type": "citymap",
     "theme": "night",
@@ -142,8 +142,8 @@
    "bear_x": 900
   },
   {
-   "say": "Twenty-eight officers were hurt on New Year's duty. One was hit in the head by a rocket.",
-   "show": "28 officers were hurt on New Year's duty. One was hit in the head by a rocket.",
+   "say": "Twenty-eight officers on New Year's duty were hurt. A rocket hit one in the head.",
+   "show": "28 officers on New Year's duty were hurt. A rocket hit one in the head.",
    "visual": {
     "type": "number",
     "value": "28",
@@ -156,8 +156,8 @@
    "photo": "File:Polizei Berlin 02.jpg"
   },
   {
-   "say": "The fire brigade: more than six hundred fires in just two hours.",
-   "show": "The fire brigade: more than 600 fires in just 2 hours.",
+   "say": "And more than six hundred fires in just two hours.",
+   "show": "And more than 600 fires in just 2 hours.",
    "visual": {
     "type": "number",
     "value": "600+",
@@ -170,8 +170,8 @@
    "photo": "File:Berlin - Frankfurter Tor.jpg"
   },
   {
-   "say": "But at Brandenburg Gate, up to twenty-two thousand people partied. Without any trouble.",
-   "show": "But at Brandenburg Gate, up to 22,000 people partied. Without any trouble.",
+   "say": "But at Brandenburg Gate? Up to twenty-two thousand people, and no trouble.",
+   "show": "But at Brandenburg Gate? Up to 22,000 people, and no trouble.",
    "visual": {
     "type": "headline",
     "kicker": "BRANDENBURG GATE",
@@ -185,8 +185,8 @@
    "photo_b": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg"
   },
   {
-   "say": "How was the night on your street? Follow for Berlin news!",
-   "show": "How was the night on your street? Follow for Berlin news!",
+   "say": "How was it on your street? Follow for Berlin news!",
+   "show": "How was it on your street? Follow for Berlin news!",
    "visual": {
     "type": "cta",
     "line1": "HOW WAS IT",
