@@ -1,0 +1,322 @@
+{
+ "board": true,
+ "dim": 0.14,
+ "scene_dim": 0.1,
+ "loop": true,
+ "tts": "barli",
+ "slug": "lost-jacket",
+ "topic": "rules",
+ "seed": 611,
+ "hat": "none",
+ "german": [
+  "U-Bahn",
+  "S-Bahn",
+  "BVG",
+  "Rudolfstraße",
+  "Warschauer Straße"
+ ],
+ "scenes": [
+  {
+   "say": "You left your jacket on the U-Bahn. BVG keeps it for six weeks, max.",
+   "show": "You left your jacket on the U-Bahn. BVG keeps it for 6 weeks, max.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "photo": "File:Bahnsteig Klosterstraße U-Bahn-Berlin 1.jpg",
+   "emotion": "cold",
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "YOUR JACKET",
+       "GONE"
+      ]
+     ]
+    },
+    {
+     "at": "@keeps-0.1",
+     "rows": [
+      [
+       "YOUR JACKET",
+       "{n} weeks"
+      ]
+     ],
+     "count": [
+      0,
+      6,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "say": "After that, it's auctioned. Or destroyed.",
+   "show": "After that, it's auctioned. Or destroyed.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "toon": {
+    "set": "perduts",
+    "coses": [
+     "sabata",
+     "bola"
+    ],
+    "at": "@destroyed",
+    "diu": "DEINS?"
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "WEEKS LEFT",
+       "{n}"
+      ]
+     ],
+     "count": [
+      6,
+      0,
+      2.4
+     ]
+    }
+   ]
+  },
+  {
+   "say": "So report it online first. If there's a match, they email you.",
+   "show": "So report it online first. If there's a match, they email you.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "photo": "File:U-Bahnhof Berlin Friedrichstraße vom südlichen Zwischengeschoss.jpg",
+   "focus": 0.35,
+   "emotion": "determined",
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "1. REPORT IT",
+       "ONLINE"
+      ]
+     ]
+    },
+    {
+     "at": "@match",
+     "rows": [
+      [
+       "MATCH?",
+       "EMAIL"
+      ]
+     ],
+     "hot": 0
+    }
+   ]
+  },
+  {
+   "say": "Then pick it up on Rudolfstraße, by Warschauer Straße. Not on a Wednesday. They're closed.",
+   "show": "Then pick it up on Rudolfstraße, by Warschauer Straße. Not on a Wednesday. They're closed.",
+   "visual": {
+    "type": "citymap",
+    "title": "",
+    "pins": [
+     {
+      "lat": 52.504,
+      "lon": 13.4545,
+      "label": "Rudolfstr. 1-8",
+      "sub": "Fundbüro",
+      "color": "yellow",
+      "icon": "house"
+     }
+    ],
+    "shots": [
+     {
+      "at": -1,
+      "secs": 0.1,
+      "lat": 52.512,
+      "lon": 13.445,
+      "width": 4200
+     },
+     {
+      "at": 0.1,
+      "secs": 2.4,
+      "lat": 52.5062,
+      "lon": 13.4535,
+      "width": 1500
+     }
+    ],
+    "landmarks": true,
+    "drawn": true,
+    "theme": "day"
+   },
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "photo": "File:Berliner S-Bahn S3 480 Berlin Warschauer Straße 11 25.jpg",
+   "emotion": "happy",
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "2. PICK IT UP",
+       ""
+      ]
+     ]
+    },
+    {
+     "at": "@Not-0.1",
+     "rows": [
+      [
+       "MO TU TH FR",
+       "9-17"
+      ],
+      [
+       "WEDNESDAY",
+       "CLOSED"
+      ]
+     ],
+     "hot": 0
+    }
+   ]
+  },
+  {
+   "say": "And the fee? Zero.",
+   "show": "And the fee? Zero.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "photo": "File:U-Bahnhof Kurfürstendamm Berlin (Fahrschein-Entwerter).jpg",
+   "emotion": "star",
+   "outfit": "puffer",
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "FEE",
+       "..."
+      ]
+     ]
+    },
+    {
+     "at": "@Zero-0.1",
+     "rows": [
+      [
+       "FEE",
+       "€0"
+      ]
+     ],
+     "hot": 0
+    }
+   ]
+  },
+  {
+   "say": "Lost it on the S-Bahn? Same address.",
+   "show": "Lost it on the S-Bahn? Same address.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "photo": "File:Berliner S-Bahn S3 480 Berlin Warschauer Straße 11 25.jpg",
+   "focus": 0.75,
+   "emotion": "wink",
+   "outfit": "puffer",
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "S-BAHN",
+       "SAME PLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "So go and get it. Because somebody is already counting the weeks.",
+   "show": "So go and get it. Because somebody is already counting the weeks.",
+   "visual": {
+    "type": "headline",
+    "title": ""
+   },
+   "bear_x": 900,
+   "bear_size": 230,
+   "bear_dy": -110,
+   "move": "bounce",
+   "photo": "File:Bahnsteig Klosterstraße U-Bahn-Berlin 1.jpg",
+   "emotion": "worried",
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "YOUR JACKET",
+       "{n} weeks"
+      ]
+     ],
+     "count": [
+      6,
+      2,
+      2.6
+     ]
+    }
+   ],
+   "pill": {
+    "text": "FOLLOW  @BERLININ30",
+    "at": "@somebody"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "name": "BVG – Lost and Found",
+   "url": "https://www.bvg.de/en/service-and-support/lost-and-found"
+  },
+  {
+   "name": "S-Bahn Berlin – Lost & Found",
+   "url": "https://sbahn.berlin/en/plan-a-journey/practical-help-on-the-way/lost-found-service"
+  }
+ ],
+ "story_poll": {
+  "q": "Ever lost something on the U-Bahn?",
+  "a": "Yes...",
+  "b": "Never"
+ },
+ "pinned_comment": "What's the worst thing you've ever left on the U-Bahn?",
+ "caption": {
+  "text": "Lost something on the U-Bahn in Berlin? You have 6 weeks 🧥⏳\nHow to get it back from the BVG lost and found 👇\n\n1️⃣ 💻 Report it online (BVG Fundbüro)\n2️⃣ 📧 If there's a match, they email you\n3️⃣ 📍 Pick it up: Rudolfstr. 1-8, near Warschauer Straße\n🕘 Mon, Tue, Thu, Fri: 9 am to 5 pm\n🚫 Closed on Wednesdays and weekends\n💶 Fee: zero\n🔨 After up to 6 weeks: auctioned or destroyed\n🚆 Lost it on the S-Bahn? Same address, their own online search\n\n👯 For the friend who loses everything 🙈\n\n🐻 Follow @berlinin30 for Berlin tips.\n📍 @bvg_weilwirdichlieben",
+  "alt_text": "Animated Berlin bear on a U-Bahn platform under a display that counts the six weeks BVG keeps lost property, then shows where to pick it up.",
+  "hashtags": [
+   "berlin",
+   "bvg",
+   "berlintips"
+  ]
+ }
+}

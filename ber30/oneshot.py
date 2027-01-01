@@ -255,7 +255,8 @@ def board_frame(rd, t, i):
     k, sc = i, rd.story["scenes"][i]; lt = t - rd.starts[k]; dur = rd.ends[k] - rd.starts[k]; cartoon.talk(sc, rd.mascot.mouth(t)); img = rd.bg.at(k, lt, dur).convert("RGBA")
     cr = None if cartoon.spec(sc) and not cartoon.shows_photo(cartoon.spec(sc), lt) else sc.get("vcredit") if sc.get("video_path") else sc.get("credit")
     if sc.get("_alt") is not None and sc.get("credit_b") and lt >= sc["_alt"]: cr = sc["credit_b"]
-    if cr: a, _, l = cr.partition(" · "); small_credit(img, ("Video: " if sc.get("video_path") else "Photo: ") + re.split(r" from |\(|,| at ", a)[0].strip()[:30] + " · " + l)
+    if sc["visual"]["type"] == "citymap": small_credit(img, bigmap.CREDIT)
+    elif cr: a, _, l = cr.partition(" · "); small_credit(img, ("Video: " if sc.get("video_path") else "Photo: ") + re.split(r" from |\(|,| at ", a)[0].strip()[:30] + " · " + l)
     if k > 0 or t > 2.5: img.alpha_composite(brand.logo(56), (60, 258))
     board(rd, img, k, lt, t)
     if sc.get("bear", True): rd.mascot.draw(img, t)

@@ -139,13 +139,21 @@
       "name": "Kreuzberg",
       "label": "Kreuzberg",
       "at": "@Kreuzberg",
-      "color": "orange"
+      "color": "orange",
+      "offset": [
+       -70,
+       0
+      ]
      },
      {
       "name": "Friedrichshain",
       "label": "Friedrichshain",
       "at": "@Friedrichshain",
-      "color": "orange"
+      "color": "orange",
+      "offset": [
+       20,
+       60
+      ]
      },
      {
       "name": "Wedding",
