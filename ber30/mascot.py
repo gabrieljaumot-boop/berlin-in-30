@@ -3,6 +3,8 @@ import cv2
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
+from . import faces
+
 INK = (28, 30, 40); RED = (230, 52, 45); WHITE = (255, 255, 255)
 FUR = (150, 98, 58); FUR_D = (104, 64, 36); FUR_L = (222, 182, 136); PAD = (92, 56, 34); SCARF = (220, 38, 44)
 EYE = (34, 24, 30); EAR_IN = (236, 168, 150)
@@ -29,17 +31,26 @@ WEAR = {
     "lake":     dict(body=WHITE, long=0.55, cuff=None, scarf=False),                 # striped summer shirt (lakes)
 }
 
-def _arm(d, x0, y0, ang, length, w, sc, sleeve=None, long=1, cuff=None):
-    """Tapered two-segment arm with a cartoon paw. sleeve: clothes colour on the upper (and lower if long) segment."""
+def _arm(d, x0, y0, ang, length, w, sc, sleeve=None, long=1, cuff=None, to=None, glove=None, rings=None):
+    """Tapered two-segment arm with a cartoon paw. sleeve: clothes colour on the upper (and lower if long) segment.
+    to: (x, y) the paw has to touch (px), the elbow finds its own way · glove: colour of the paw · rings: colour of stripes on the sleeve."""
     a1 = math.radians(ang); el = ang if ang < 90 else 180 - ang; a2 = math.radians(ang + (40 - 24 * max(0, min(1, (el - 10) / 40))) * (1 if ang < 90 else -1))
     x1, y1 = x0 + length * 0.55 * math.cos(a1), y0 - length * 0.55 * math.sin(a1)
     x2, y2 = x1 + length * 0.5 * math.cos(a2), y1 - length * 0.5 * math.sin(a2)
+    if to:
+        sd = 1 if ang < 90 else -1; tx, ty = to; mx, my = (x0 + tx) / 2, (y0 + ty) / 2; L_ = max(1.0, math.hypot(tx - x0, ty - y0)); sag = max(.16 * length, .5 * math.sqrt(max(0, (1.12 * length) ** 2 - L_ ** 2)))
+        nx, ny = -(ty - y0) / L_, (tx - x0) / L_
+        if nx * sd + ny * .6 < 0: nx, ny = -nx, -ny          # the elbow goes out and down, never through the chin
+        x1, y1 = mx + nx * sag, my + ny * sag; a2 = math.atan2(-(ty - y1), tx - x1); r = w * 1.15 * .4; x2, y2 = tx - r * math.cos(a2), ty + r * math.sin(a2)
     c1 = sleeve or FUR; c2 = sleeve if (sleeve and long >= 1) else FUR
     N = 26; cv = [((1 - u) ** 2 * x0 + 2 * u * (1 - u) * (2 * x1 - (x0 + x2) / 2) + u * u * x2, (1 - u) ** 2 * y0 + 2 * u * (1 - u) * (2 * y1 - (y0 + y2) / 2) + u * u * y2) for u in [z / N for z in range(N + 1)]]
     for col, extra in ((INK, 4.5 * sc), (None, 0)):          # one soft curve through the elbow
         for z, (ax, ay) in enumerate(cv): u = z / N; r = w * (.60 - .20 * u) + extra; d.ellipse((ax - r, ay - r, ax + r, ay + r), fill=col or (c1 if u < .55 else c2))
         if col is None:
             for z, (ax, ay) in enumerate(cv[3:-2]): u = (z + 3) / N; c = c1 if u < .55 else c2; r = w * .15; q = w * (.60 - .20 * u) * .52; d.ellipse((ax - r, ay + q - r, ax + r, ay + q + r), fill=tuple(int(v * .84) for v in c))
+    if rings and sleeve:          # striped sleeves
+        for z in range(2, N - 2 if long >= 1 else N // 2, 5):
+            (ax, ay), (bx, by) = cv[z], cv[z + 1]; g = math.hypot(bx - ax, by - ay) or 1; q = w * (.60 - .20 * z / N) * .98; d.line((ax - (by - ay) / g * q, ay + (bx - ax) / g * q, ax + (by - ay) / g * q, ay - (bx - ax) / g * q), fill=rings, width=int(6.5 * sc))
     if sleeve and cuff:     # cuff band where the sleeve ends
         ex, ey = (x2, y2) if long >= 1 else (x1, y1)
         r = w * (0.5 if long >= 1 else 0.62)
@@ -48,7 +59,8 @@ def _arm(d, x0, y0, ang, length, w, sc, sleeve=None, long=1, cuff=None):
     ux, uy = math.cos(a2), -math.sin(a2)
     px, py = -uy, ux
     cx_, cy_ = x2 + ux * r * 0.4, y2 + uy * r * 0.4
-    d.ellipse((cx_ - r, cy_ - r, cx_ + r, cy_ + r), fill=FUR, outline=INK, width=int(4 * sc))     # paw
+    d.ellipse((cx_ - r, cy_ - r, cx_ + r, cy_ + r), fill=glove or FUR, outline=INK, width=int(4 * sc))     # paw
+    if glove: d.ellipse((cx_ - r * .5, cy_ - r * .62, cx_ + r * .05, cy_ - r * .2), fill=tuple(int(v + (255 - v) * .45) for v in glove)); return (cx_, cy_), (x2, y2)
     d.ellipse((cx_ - r * 0.45, cy_ - r * 0.35, cx_ + r * 0.45, cy_ + r * 0.45), fill=PAD)
     for k in (-1, 0, 1):
         tx, ty = cx_ + ux * r * 0.55 + px * r * 0.45 * k, cy_ + uy * r * 0.55 + py * r * 0.45 * k
@@ -105,63 +117,9 @@ def _shade(im, box, dx, dy, a=46, col=(40, 14, 34), hi=34):
     def rim(ox, oy, c, al): o = Image.new("L", im.size, 0); ImageDraw.Draw(o).ellipse((box[0] + ox, box[1] + oy, box[2] + ox, box[3] + oy), fill=255); z = ImageChops.subtract(m, o).point(lambda v: v * al // 255); im.paste(Image.new("RGBA", im.size, c + (255,)), (0, 0), z)
     bw = 3 * im.width // 400; box = (box[0] + bw, box[1] + bw, box[2] - bw, box[3] - bw); ImageDraw.Draw(m).rectangle((0, 0) + im.size, fill=0); ImageDraw.Draw(m).ellipse(box, fill=255)
     rim(-dx, -dy, col, a); rim(dx * .45, dy * .5, (255, 236, 200), hi)
-def _draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), brows=0.0, squash=0.0, smile=0.6, eyes="normal", sweat=0.0, outline=True, t=0.0, wear=None, wear_col=None, prop=None):
-    """Return an RGBA image of Bärli, the Berlin bear. Same API as the old Panot so every pose/emotion/move works.
-    size = body width in px. arms: angles in degrees (0 = right, 90 = up). mouth 0..1; blink 0..1; look -1..1; brows -1..1.
-    wear: clothes from WEAR; wear_col: (r, g, b) recolours them for one reel; prop: thing held in the right paw (PROPS).
-    Hats are drawn by fx.outfit."""
-    sc = size / 320
-    W = dict(WEAR[wear]) if wear in WEAR else None
-    if W:
-        W.setdefault("sleeve", W["body"])
-        if wear_col: W["body"] = W["sleeve"] = tuple(wear_col)
-    Wd, Hd = int(size * 2.1), int(size * 1.85)
-    im = Image.new("RGBA", (Wd, Hd), (0, 0, 0, 0))
+def _old_face(im, cx, T, tw, th, sc, fdx, fdy, eyes, smile, mouth, blink, look, brows, sweat, t, wear):
+    """The first 20 or so expressions (the newer ones are in faces.py)."""
     d = ImageDraw.Draw(im)
-    tw = size * (1 + 0.06 * squash); th = size * (1 - 0.06 * squash)
-    cx = Wd / 2; top = Hd * 0.08 + (size - th)
-    L, R, T, B = cx - tw / 2, cx + tw / 2, top, top + th
-    ow = int(5 * sc)
-    # shadow on floor
-    sh = Image.new("RGBA", (Wd, Hd), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).ellipse((cx - tw * 0.55, B + size * 0.36, cx + tw * 0.55, B + size * 0.48), fill=(0, 0, 0, 90))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10 * sc)))
-    # legs + red sneakers (short, chubby legs)
-    for lx in (cx - tw * 0.19, cx + tw * 0.19):
-        d.line((lx, B - 5, lx, B + size * 0.3), fill=INK, width=int(64 * sc))
-        d.line((lx, B - 5, lx, B + size * 0.3), fill=FUR_D, width=int(56 * sc))
-        sx = lx + (10 if lx > cx else -10) * sc
-        d.rounded_rectangle((sx - 36 * sc, B + size * 0.26, sx + 36 * sc, B + size * 0.38), radius=int(18 * sc), fill=RED, outline=INK, width=int(4 * sc))
-        d.rounded_rectangle((sx - 38 * sc, B + size * 0.355, sx + 38 * sc, B + size * 0.39), radius=int(8 * sc), fill=WHITE, outline=INK, width=int(3 * sc))
-        d.ellipse((sx - 22 * sc, B + size * 0.278, sx - 7 * sc, B + size * 0.305), fill=(255, 160, 150))
-    # body + belly (or clothes)
-    body = (cx - tw * 0.43, T + th * 0.50, cx + tw * 0.43, B + th * 0.10)
-    d.ellipse(body, fill=W["body"] if W else FUR, outline=INK, width=ow)
-    if not W:
-        d.ellipse((cx - tw * 0.26, T + th * 0.68, cx + tw * 0.26, B + th * 0.05), fill=FUR_L)
-    else:
-        _clothes(d, wear, cx, T, B, tw, th, sc, W)
-    _shade(im, body, 26 * sc, 12 * sc); d = ImageDraw.Draw(im)
-    lk0, lk1 = max(-1, min(1, look[0])), max(-1, min(1, look[1])); fdx, fdy = tw * .045 * lk0, th * .028 * lk1          # the face turns to where he looks
-    # ears (round, pink inside)
-    for side in (-1, 1):
-        ex_, ey_, r = cx + side * tw * 0.33 - fdx * .55, T + th * 0.02 - fdy * .5, tw * 0.14
-        d.ellipse((ex_ - r, ey_ - r, ex_ + r, ey_ + r), fill=FUR, outline=INK, width=ow)
-        r2 = r * 0.56; d.ellipse((ex_ - r2, ey_ - r2 + 3 * sc, ex_ + r2, ey_ + r2 + 3 * sc), fill=EAR_IN)
-    # head (bigger = cuter)
-    d.ellipse((cx - tw * 0.47, T - th * 0.07, cx + tw * 0.47, T + th * 0.68), fill=FUR, outline=INK, width=ow)
-    _shade(im, (cx - tw * 0.47, T - th * 0.07, cx + tw * 0.47, T + th * 0.68), 24 * sc, 16 * sc); d = ImageDraw.Draw(im)
-    # little hair curl on top
-    d.arc((cx - tw * 0.045, T - th * 0.15, cx + tw * 0.035, T - th * 0.07), 150, 440, fill=INK, width=int(5 * sc))
-    d.line((cx - tw * 0.005, T - th * 0.07, cx + tw * 0.01, T - th * 0.045), fill=INK, width=int(5 * sc))
-    # neck piece: Berlin scarf, marigold garland, bow tie...
-    if not W or W["scarf"]:
-        d.rounded_rectangle((cx - tw * 0.34, T + th * 0.63, cx + tw * 0.34, T + th * 0.74), radius=int(16 * sc), fill=SCARF, outline=INK, width=ow)
-        d.line((cx - tw * 0.31, T + th * 0.685, cx + tw * 0.31, T + th * 0.685), fill=WHITE, width=int(7 * sc))
-        d.polygon([(cx + tw * 0.13, T + th * 0.70), (cx + tw * 0.25, T + th * 0.70), (cx + tw * 0.29, T + th * 0.92), (cx + tw * 0.16, T + th * 0.90)], fill=SCARF, outline=INK)
-        d.line((cx + tw * 0.20, T + th * 0.77, cx + tw * 0.23, T + th * 0.85), fill=WHITE, width=int(6 * sc))
-    else:
-        _neck(d, wear, cx, T, tw, th, sc)
     # muzzle + nose
     cf = cx + fdx * 1.5; T0 = T; T = T + fdy * 1.35
     d.ellipse((cf - tw * 0.15, T + th * 0.39, cf + tw * 0.15, T + th * 0.60), fill=FUR_L, outline=INK, width=int(3 * sc))
@@ -304,13 +262,87 @@ def _draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0),
         d.arc((cf - mw2 * 2, m0 - mw2 * 0.8, cf, m0 + mw2 * 0.8), 0, 180, fill=INK, width=int(5 * sc))
         d.arc((cf, m0 - mw2 * 0.8, cf + mw2 * 2, m0 + mw2 * 0.8), 0, 180, fill=INK, width=int(5 * sc))
     T = T0
+def _draw_bear(size=320, mouth=0.0, blink=0.0, arms=(215, -35), look=(0.0, 0.0), brows=0.0, squash=0.0, smile=0.6, eyes="normal", sweat=0.0, outline=True, t=0.0, wear=None, wear_col=None, prop=None, reach=None, ears=True):
+    """Return an RGBA image of Bärli, the Berlin bear. Same API as the old Panot so every pose/emotion/move works.
+    size = body width in px. arms: angles in degrees (0 = right, 90 = up). mouth 0..1; blink 0..1; look -1..1; brows -1..1.
+    wear: clothes from WEAR; wear_col: (r, g, b) recolours them for one reel; prop: thing held in the right paw (PROPS).
+    reach: ((x, y) or None, (x, y) or None): what the left and the right paw touch, in hundredths of his width from the middle of the hairline (faces.POSTURE); wins over arms.
+    ears=False: they are inside a hood or a helmet (wardrobe.ears(hat)). Hats are drawn by fx.outfit."""
+    sc = size / 320
+    from . import wardrobe as WD
+    new = WD.has(wear); W = dict(WD.OUT[wear]) if new else dict(WEAR[wear]) if wear in WEAR else None
+    if W:
+        W.setdefault("sleeve", W["body"])
+        if wear_col:
+            if W["sleeve"] == W["body"]: W["sleeve"] = tuple(wear_col)
+            W["body"] = tuple(wear_col)
+    Wd, Hd = int(size * 2.1), int(size * 1.85)
+    im = Image.new("RGBA", (Wd, Hd), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    tw = size * (1 + 0.06 * squash); th = size * (1 - 0.06 * squash)
+    cx = Wd / 2; top = Hd * 0.08 + (size - th)
+    L, R, T, B = cx - tw / 2, cx + tw / 2, top, top + th
+    ow = int(5 * sc)
+    # shadow on floor
+    sh = Image.new("RGBA", (Wd, Hd), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((cx - tw * 0.55, B + size * 0.36, cx + tw * 0.55, B + size * 0.48), fill=(0, 0, 0, 90))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10 * sc)))
+    part = lambda z, **k: WD.layer(im, wear, z, cx, T, tw, th, tuple(wear_col) if wear_col else None, **k)
+    if new: part("back"); d = ImageDraw.Draw(im)
+    # legs + red sneakers (short, chubby legs)
+    for lx in (cx - tw * 0.19, cx + tw * 0.19):
+        d.line((lx, B - 5, lx, B + size * 0.3), fill=INK, width=int(64 * sc))
+        d.line((lx, B - 5, lx, B + size * 0.3), fill=FUR_D, width=int(56 * sc))
+        if new: continue          # the new outfits bring their own shoes
+        sx = lx + (10 if lx > cx else -10) * sc
+        d.rounded_rectangle((sx - 36 * sc, B + size * 0.26, sx + 36 * sc, B + size * 0.38), radius=int(18 * sc), fill=RED, outline=INK, width=int(4 * sc))
+        d.rounded_rectangle((sx - 38 * sc, B + size * 0.355, sx + 38 * sc, B + size * 0.39), radius=int(8 * sc), fill=WHITE, outline=INK, width=int(3 * sc))
+        d.ellipse((sx - 22 * sc, B + size * 0.278, sx - 7 * sc, B + size * 0.305), fill=(255, 160, 150))
+    if new: part("legs"); d = ImageDraw.Draw(im)
+    # body + belly (or clothes)
+    body = (cx - tw * 0.43, T + th * 0.50, cx + tw * 0.43, B + th * 0.10)
+    d.ellipse(body, fill=W["body"] if W else FUR, outline=INK, width=ow)
+    if not W:
+        d.ellipse((cx - tw * 0.26, T + th * 0.68, cx + tw * 0.26, B + th * 0.05), fill=FUR_L)
+    elif new: part("body")
+    else:
+        _clothes(d, wear, cx, T, B, tw, th, sc, W)
+    _shade(im, body, 26 * sc, 12 * sc); d = ImageDraw.Draw(im)
+    if new: part("over"); d = ImageDraw.Draw(im)
+    lk0, lk1 = max(-1, min(1, look[0])), max(-1, min(1, look[1])); fdx, fdy = tw * .045 * lk0, th * .028 * lk1          # the face turns to where he looks
+    # ears (round, pink inside)
+    for side in (-1, 1) if ears else ():
+        ex_, ey_, r = cx + side * tw * 0.33 - fdx * .55, T + th * 0.02 - fdy * .5, tw * 0.14
+        d.ellipse((ex_ - r, ey_ - r, ex_ + r, ey_ + r), fill=FUR, outline=INK, width=ow)
+        r2 = r * 0.56; d.ellipse((ex_ - r2, ey_ - r2 + 3 * sc, ex_ + r2, ey_ + r2 + 3 * sc), fill=EAR_IN)
+    # head (bigger = cuter)
+    d.ellipse((cx - tw * 0.47, T - th * 0.07, cx + tw * 0.47, T + th * 0.68), fill=FUR, outline=INK, width=ow)
+    _shade(im, (cx - tw * 0.47, T - th * 0.07, cx + tw * 0.47, T + th * 0.68), 24 * sc, 16 * sc); d = ImageDraw.Draw(im)
+    # little hair curl on top
+    if ears: d.arc((cx - tw * 0.045, T - th * 0.15, cx + tw * 0.035, T - th * 0.07), 150, 440, fill=INK, width=int(5 * sc))
+    if ears: d.line((cx - tw * 0.005, T - th * 0.07, cx + tw * 0.01, T - th * 0.045), fill=INK, width=int(5 * sc))
+    # neck piece: Berlin scarf, marigold garland, bow tie...
+    if not W or W["scarf"]:
+        d.rounded_rectangle((cx - tw * 0.34, T + th * 0.63, cx + tw * 0.34, T + th * 0.74), radius=int(16 * sc), fill=SCARF, outline=INK, width=ow)
+        d.line((cx - tw * 0.31, T + th * 0.685, cx + tw * 0.31, T + th * 0.685), fill=WHITE, width=int(7 * sc))
+        d.polygon([(cx + tw * 0.13, T + th * 0.70), (cx + tw * 0.25, T + th * 0.70), (cx + tw * 0.29, T + th * 0.92), (cx + tw * 0.16, T + th * 0.90)], fill=SCARF, outline=INK)
+        d.line((cx + tw * 0.20, T + th * 0.77, cx + tw * 0.23, T + th * 0.85), fill=WHITE, width=int(6 * sc))
+    elif new: part("neck")
+    else:
+        _neck(d, wear, cx, T, tw, th, sc)
+    if eyes in faces.FACES: faces.paint(im, eyes, cx, T, tw, th, look=(lk0, lk1), mouth=mouth, blink=blink, t=t)
+    else: _old_face(im, cx, T, tw, th, sc, fdx, fdy, eyes, smile, mouth, blink, look, brows, sweat, t, wear)
+    if new: part("face", dx=4.5 * lk0, dy=2.8 * lk1)
+    d = ImageDraw.Draw(im)
     # arms on top
     w = 32 * sc
     paws = []
-    for side, ang in ((-1, arms[0]), (1, arms[1])):
+    for side, ang, to in ((-1, arms[0], (reach or (0, 0))[0]), (1, arms[1], (reach or (0, 0))[1])):
         x0 = cx + side * tw * 0.35
         paws.append(_arm(d, x0, T + th * 0.78, ang, size * 0.40, w, sc,
-                         sleeve=W["sleeve"] if W else None, long=W["long"] if W else 1, cuff=W["cuff"] if W else None))
+                         sleeve=W["sleeve"] if W else None, long=W["long"] if W else 1, cuff=W["cuff"] if W else None,
+                         to=(cx + to[0] * tw / 100, T + to[1] * th / 100) if to else None, glove=(W or {}).get("glove"), rings=(W or {}).get("rings")))
+    if eyes == "shush" and reach: faces.finger(im, cx, T, tw, th); d = ImageDraw.Draw(im)
     if wear == "party":       # neon glow-stick bracelets
         for (px_, py_), (wx, wy), col in zip([p[0] for p in paws], [p[1] for p in paws], (NEON, PINK)):
             r = w * 0.62
