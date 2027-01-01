@@ -216,7 +216,7 @@ def figure(p, x, y, s=1.0, L=None, pose="stand", view="side", t=0.0, k=0.0, flip
         if view != "back" and not (fr and not arms_back): arm("f", hold_f)
         if fr and arms_back: arm("n", hold)
         if back: arm("f", hold_f); arm("n", hold)
-        head(layer_="behind", **HD); (hips(), leg("f"), leg("n"), hips(0)) if L.get("legs_on", True) else (piece(p, soft([(-hw_ * .98, -6), (hw_ * .98, -6), (hw_ * .92, 146), (-hw_ * .92, 146)], 8), tp if cut in ("coat", "jacket", "dress") else lg, 4.2), hips()); skirt() if sit else None
+        head(layer_="behind", **HD); (hips(), leg("f"), leg("n"), hips(0)) if L.get("legs_on", True) else _half(p, max(hw_, wa_ * .96), tp if cut in ("coat", "dress") or bt in ("skirt", "dress") else lg, cut in ("coat", "dress") or bt in ("skirt", "dress")); skirt() if sit else None
         nk, hd = J["neck"], J["head"]; f_ = 1.5 if L["build"] == "vee" else 1.25 if L["build"] == "big" else 1; piece(p, taper([(nk[0], nk[1] + 14), (nk[0] * .6 + hd[0] * .4, nk[1] * .6 + hd[1] * .4)], (30 * f_, 27 * f_)), dark(sk, .14), 4, 0); torso(); None if sit else skirt()
         if view in ("q", "side"): head(layer_="front", **HD); arm("n", hold)
         elif view == "front" and not arms_back: arm("f", hold_f); arm("n", hold); head(layer_="front", **HD)
@@ -225,6 +225,11 @@ def figure(p, x, y, s=1.0, L=None, pose="stand", view="side", t=0.0, k=0.0, flip
     m = -1 if flip else 1; return {a: (x + m * v[0] * K, y + (v[1] - low) * K) for a, v in J.items() if isinstance(v, tuple)}
 
 # ------------------------------------------------------------------ the head
+def _half(p, w, c, skirt_=False):
+    """What shows of somebody who stands behind a table: hips and the top of two thighs (or a skirt), wide enough to carry the jacket."""
+    if skirt_: piece(p, soft([(-w * 1.06, -14), (w * 1.06, -14), (w * 1.5, 146), (-w * 1.5, 146)], 10), c, 4.2); return
+    for sd in (-1, 1): piece(p, soft([(sd * 2, 6), (sd * w * 1.10, -4), (sd * w * 1.34, 146), (sd * w * .26, 146)], 9), c, 4.2)
+    piece(p, spline([(-w * 1.06, -16), (w * 1.06, -16), (w * 1.13, 16), (w * .5, 40), (0, 44), (-w * .5, 40), (-w * 1.13, 16)], True), c, 0, .2, dx=-8, dy=-2, hi=.16); p.curve([(-w * 1.1, -12), (-w * 1.14, 18)], None, INK, 4.2); p.curve([(w * 1.1, -12), (w * 1.14, 18)], None, INK, 4.2); p.line([(0, 8), (0, 46)], INK, 3, .7)
 def head(p, J, L, yaw=0, pitch=0, layer_="front", t=0, face="smile", eyes="open", look=0, lookv=0, talk=0, k=0, lag=0):
     """A head that turns. Centre (0, 0), chin at +H. Features sit on a round face at their own angle, so yaw moves them like a real head does."""
     back = abs(yaw) > 110; a_ = math.radians(0 if back else yaw); sy, cy = math.sin(a_), math.cos(a_); tw, cw, jw, dw, H = HEADS[L["head"]]; sk, hr, st = L["skin"], L["hair"], L["style"]; E = dict(expr(face)); R = cw * .96; py = pitch * 10; seed = L["seed"]; old = L.get("wrinkles")

@@ -36,7 +36,7 @@ def olla(p, lt, dur, v, t, first):
         p.ell(300, 1010, 66, 30, WHITE, None, a=.28 + .1 * math.sin(t * 3), blur=10); [p.poly([(120 + 210 * k, 1112), (240 + 210 * k, 728), (280 + 210 * k, 728), (160 + 210 * k, 1112)], WHITE, None, a=.12) for k in range(2)]
     p.line([(295, 728), (295, 1112)], (90, 56, 46), 9); _counter(p, 1290, (96, 100, 116)); o = ol(STEEL); x, y = 640, 1262; [p.poly([(x - 120 + 48 * k, y + 4), (x - 104 + 48 * k, y - 26 - 10 * math.sin(t * 16 + k)), (x - 88 + 48 * k, y + 4)], (90, 150, 255), None) for k in range(6)]
     p.rr(x - 170, y - 250, x + 170, y - 14, 16, skia.GradientShader.MakeLinear([(x - 170, 0), (x + 170, 0)], [rgba(dark(STEEL, .3)), rgba(light(STEEL, .6)), rgba(STEEL), rgba(dark(STEEL, .35))]), o, 7); p.ell(x, y - 250, 170, 30, (120, 70, 44), o, 7); [p.ell(x + 110 * math.sin(k * 2.1), y - 252 + 12 * math.cos(k * 3), 12 + 7 * math.sin(t * 6 + k), 6, (216, 150, 90), None) for k in range(6)]; [p.limb([(x + sd * 170, y - 180), (x + sd * 208, y - 160), (x + sd * 170, y - 130)], STEEL, 13, o, 4) for sd in (-1, 1)]
-    sp = 40 * math.sin(t * 2.6); p.line([(x + sp, y - 260), (x + 60 + sp * 1.6, y - 400)], (150, 100, 66), 15); steam(p, x, y - 290, t, 4, 230, 66); chef(p, 900, 1420, 1.0, t, seed=6, flip=True, arms=(-50, 16), apron=(60, 60, 78))
+    sp = 40 * math.sin(t * 2.6); p.line([(x + sp, y - 260), (x + 60 + sp * 1.6, y - 400)], (150, 100, 66), 15); steam(p, x, y - 290, t, 4, 230, 66); chef(p, 900, 1440, 1.0, t, seed=6, flip=True, legs=True, arms=(-50, 16), apron=(60, 60, 78))
     [p.star(560 + 60 * k, 1276, 13, (180, 110, 60), 6) for k in (4,)]
 def tancat(p, lt, dur, v, t, first):
     """A restaurant door. mode "pausa": the CLOSED sign with the hours drops in front of a hungry guest (at; a = text) · "obre": the door opens and the first in line get the table (at)."""
@@ -148,7 +148,7 @@ def plom(p, lt, dur, v, t, first):
     for j in range(5): z = (t * .4 + j / 5) % 1; p.ell(x + 60 * math.sin(j * 2 + t), 1060 - 200 * z, 34 + 44 * z, None, G, None, a=.5 * (1 - z), blur=12)
     if tx:
         with p.at(x, y + 60 + 8 * math.sin(t * 3), k * .9): p.glow(0, 0, 330, G, .6); p.path(spline([(-110, -10), (-90, -110), (0, -150), (90, -110), (110, -10), (62, 40), (58, 90), (-58, 90), (-62, 40)], True), light(G, .5), ol(G), 8); [p.ell(sd * 44, -26, 32, 36, (30, 60, 40), None) for sd in (-1, 1)]; p.poly([(-12, 34), (0, 10), (12, 34)], (30, 60, 40), None); [p.line([(q * 24, 60), (q * 24, 90)], (30, 60, 40), 6) for q in (-1, 0, 1)]
-    person(p, 860, 1480, 1.14, seed=9, t=t, flip=True, legs=False, arms=(70, 74) if tx else (-50, -6), face="o" if tx else "smile", eyes_="shock" if tx else "open"); person(p, 210, 1480, 1.14, seed=3, t=t + 1, legs=False, arms=(70, 74) if tx else (-60, -50), face="o" if tx else "open", eyes_="shock" if tx else "happy", look=(.7, 0))
+    person(p, 860, 1480, 1.14, seed=9, t=t, flip=True, arms=(70, 74) if tx else (-50, -6), face="o" if tx else "smile", eyes_="shock" if tx else "open"); person(p, 210, 1480, 1.14, seed=3, t=t + 1, arms=(70, 74) if tx else (-60, -50), face="o" if tx else "open", eyes_="shock" if tx else "happy", look=(.7, 0))
 def casino(p, lt, dur, v, t, first):
     """The 1920s ball: phones stay in a cage (at), play money rains (pluja). mode "roulette": wheel and chips on the table."""
     m = v.get("mode", "gabia"); a = v.get("at", .8); B = abs(math.sin(t * 6)); p.image(decor.velvet(), 0, 0); g = (232, 190, 96); decor.chandelier(p, 540, 640, t)

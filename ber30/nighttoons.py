@@ -295,7 +295,11 @@ def punks(p, lt, dur, v, t, first):
     for k, x in enumerate((310, 540, 770)): punk(p, x, 1420, 1.2 if k == 1 else 1.06, k, t * 1.25)
     x, y = 540, 1420 - 14 * abs(math.sin(t * 7.5 + 1)); c = (240, 196, 60)
     with p.at(x + 6, y - 190, 1.2, rot=-24 + 5 * math.sin(t * 8)): p.rr(20, -9, 170, 9, 3, (120, 76, 54), INK, 4); p.rr(166, -18, 204, 18, 5, (40, 36, 46), INK, 4); p.path(soft([(-80, -56), (34, -18), (34, 18), (-80, 56), (-46, 0)], 10), c, ol(c), 5); [p.line([(-50, q), (170, q)], WHITE, 1.6, .8) for q in (-4, 0, 4)]
-    for k, xx in enumerate((60, 230, 400, 690, 860, 1020)): j = 30 * abs(math.sin(t * 8 + k)); p.limb([(xx, 1660), (xx - 6, 1560 - j), (xx + 4, 1500 - j)], (30, 24, 40), 44, None); [p.limb([(xx + 4 + q, 1500 - j), (xx + 4 + q * 1.3, 1452 - j)], (30, 24, 40), 14, None) for q in (-16, 18)]
+    from .partytoons import esquena
+    tops = ((64, 34, 44), (38, 40, 54), (74, 40, 30), (40, 34, 58), (54, 30, 40)); hairs = ((232, 74, 140), (36, 30, 38), (96, 210, 120), (70, 46, 40), (70, 150, 232))
+    for k, xx in enumerate((60, 300, 540, 790, 1020)):
+        hop_ = 30 * abs(math.sin(t * 7 + k * .9)); u = [(-150, -470 - 30 * math.sin(t * 7 + k)), (150, -430 - 30 * math.cos(t * 7 + k))]
+        esquena(p, xx, 1960 - hop_ + 30 * (k % 2), 1.05, t + k * .3, top=tops[k], hair=hairs[k], style=("bun", "short", "long")[k % 3], rim=(255, 110, 90), arms=u if k != 2 else None, lean=4 * math.sin(t * 3.5 + k))
 
 SETS = {"punks": punks, "club_ext": club_ext, "porta": porta, "marato": marato, "pisos": pisos}
 def _ev(v, d, f):
