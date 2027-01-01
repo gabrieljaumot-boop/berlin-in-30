@@ -210,3 +210,22 @@ def prepare_board(r):
         for f in ("board", "pill"):
             if s.get(f) is not None: s[f] = _times(s[f], ws, dur)
         s["_card"] = False; s["_fullbg"] = True; r.floor_scenes.discard(k)
+
+def events(story, starts, ends):
+    """Sounds: everything that moves makes its own noise, nothing else does (no pop on every scene)."""
+    ev = [(0.0, "doors")]
+    for k, sc in enumerate(story["scenes"]):
+        s, dur = starts[k], ends[k] - starts[k]
+        for tr in sc.get("trains") or []:
+            a = max(0, tr.get("at", 0)); ev.append((s + a, "rail"))
+            if tr.get("crash"): ev.append((s + max(0, tr.get("at", 0) + tr.get("secs", 2) * .86 - .42), "brake"))
+        for w in sc.get("windows") or []: ev.append((s + w.get("at", 0), "whoosh")); ("until" in w and w["until"] < dur) and ev.append((s + w["until"], "whoosh"))
+        if sc.get("tick"): ev += [(s + sc["tick"][1], "pop"), (s + sc["tick"][1] + .05, "cash")] if sc["tick"][0] == (story.get("count") or {}).get("total") else [(s + sc["tick"][1], "pop")]
+        for p in sc["visual"].get("pins") or []: ev.append((s + (p.get("at") if isinstance(p.get("at"), (int, float)) else .6) + .3, "pop"))
+        for b in sc.get("board") or []:
+            a = b.get("at", 0); ev.append((s + a, "relay"))
+            if b.get("hot") is not None: ev.append((s + a + .04, "cash"))
+            if b.get("count"): n = abs(b["count"][1] - b["count"][0]); ev += [(s + a + b["count"][2] * j / n, "tick") for j in range(1, int(n) + 1)]
+        if sc.get("pill"): ev.append((s + sc["pill"]["at"], "jingle"))
+        if sc.get("toon"): from . import cartoon; ev += [(s + max(0, q), n) for q, n in cartoon.events(sc["toon"], dur, k == 0)]
+    return sorted((t, n) for t, n in ev if t < ends[-1])

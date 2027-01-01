@@ -61,11 +61,38 @@ def jingle():
     i = int(0.46 * SR); out[i:i + len(knock)] += 0.6 * knock
     return out
 
-SOUNDS = {"jingle": jingle, "clack": clack, "pop": pop, "tick": tick, "thud": thud, "cash": cash, "boing": boing, "riser": riser, "whoosh": whoosh}
+# ---- the city's own sounds (1 Jan 2027): one-shot and board reels
+def doors():
+    """Train doors about to close: three falling notes, a bit of platform echo."""
+    out = np.zeros(int(1.1 * SR))
+    for k, f in enumerate((880.0, 698.5, 587.3)):
+        t = _t(0.34); n = (np.sin(2 * np.pi * f * t) + .28 * np.sin(4 * np.pi * f * t) + .1 * np.sin(6 * np.pi * f * t)) * np.minimum(1, t * 90) * np.exp(-t * 5)
+        for d, a in ((0, .34), (.09, .1), (.17, .05)): i = int((k * .2 + d) * SR); out[i:i + len(n)] += a * n
+    return out
+
+def rail(d=1.9):
+    """A train running through: low rumble and the double knock of the rail joints."""
+    t = _t(d); r = np.random.default_rng(11).normal(0, 1, len(t)); out = .5 * _lp(r, 190) * np.sin(np.pi * np.clip(t / d, 0, 1)) ** .7
+    for b in np.arange(.12, d - .3, .46):
+        for q in (0, .11): i = int((b + q) * SR); k = _t(.07); out[i:i + len(k)] += .30 * np.sin(2 * np.pi * 150 * k) * np.exp(-k * 60) * np.sin(np.pi * b / d)
+    return out
+
+def brake():
+    """Short squeal and a bump."""
+    t = _t(.55); f = 2300 - 500 * t / .55; q = .07 * np.sin(2 * np.pi * np.cumsum(f) / SR + 2 * np.sin(2 * np.pi * 31 * t)) * np.sin(np.pi * t / .55); b = .6 * thud(); i = int(.42 * SR); out = np.zeros(i + len(b)); out[:len(q)] += q; out[i:] += b; return out
+
+def relay():
+    """The display at the stop changes its text: a few dry clicks."""
+    out = np.zeros(int(.16 * SR))
+    for k, a in ((0, .3), (.03, .2), (.055, .26), (.1, .14)): t = _t(.02); n = _hp(np.random.default_rng(int(k * 999)).normal(0, 1, len(t)), 2000) * np.exp(-t * 260); i = int(k * SR); out[i:i + len(n)] += a * n
+    return out
+
+SOUNDS = {"doors": doors, "rail": rail, "brake": brake, "relay": relay, "jingle": jingle, "clack": clack, "pop": pop, "tick": tick, "thud": thud, "cash": cash, "boing": boing, "riser": riser, "whoosh": whoosh}
 
 def events_for(story, starts, ends):
     """Derive sound events from the story's scenes and templates."""
     ev = []
+    if story.get("one_shot") or story.get("board"): from . import oneshot; return oneshot.events(story, starts, ends)
     if story.get("teaser"): ev.append((starts[story["teaser"].get("from", 1)], "boing"))
     for k, sc in enumerate(story["scenes"]):
         s, e = starts[k], ends[k]; dur = e - s; v = sc["visual"]; typ = v["type"]

@@ -611,7 +611,9 @@ def frame(v, lt, dur, first=False, dim=0.0):
             for j in ix:
                 p = d["station"][j]
                 if L[np.argmin(np.hypot(*(r - p).T))] > L[-1] * f: continue
-                x, y = c.xy(*p); R_ = wd * 0.62; bad = norm(str(d["station_names"][j])) in shut; pt = (int(x * 16), int(y * 16)); cv2.circle(im, pt, int((R_ + (7 if bad else 0)) * 16), WHITE, -1, cv2.LINE_AA, 4); cv2.circle(im, pt, int((R_ + (7 if bad else 0)) * 16), RED if bad else NAVY, 5 if bad else 3, cv2.LINE_AA, 4)
+                x, y = (float(z) for z in c.xy(*p))
+                if not (-300 < x < W + 300 and -300 < y < H + 300): continue
+                R_ = wd * 0.62; bad = norm(str(d["station_names"][j])) in shut; pt = (int(x * 16), int(y * 16)); cv2.circle(im, pt, int((R_ + (7 if bad else 0)) * 16), WHITE, -1, cv2.LINE_AA, 4); cv2.circle(im, pt, int((R_ + (7 if bad else 0)) * 16), RED if bad else NAVY, 5 if bad else 3, cv2.LINE_AA, 4)
                 if bad: k = R_ * .6; [cv2.line(im, (int((x - k) * 16), int((y - e * k) * 16)), (int((x + k) * 16), int((y + e * k) * 16)), RED, 5, cv2.LINE_AA, 4) for e in (1, -1)]
         for cu in v.get("cuts") or []: _cut_on(im, pl, c, lt, cu)
     for a in v.get("rails") or []: _rail_on(im, c, lt, a)
@@ -665,7 +667,8 @@ def _rail_on(im, c, lt, a):
     _poly(im, [p.T], WHITE, wd + 12); _poly(im, [p.T], colour(a.get("color")), wd)
     for x in a.get("stops") or []:
         u = np.array(locate(x if isinstance(x, dict) else {"place": x})); j = int(np.argmin(np.hypot(*(r - u).T)))
-        if L[j] <= L[-1] * f + 1: x_, y_ = c.xy(*r[j]); pt = (int(x_ * 16), int(y_ * 16)); cv2.circle(im, pt, int(wd * .95 * 16), WHITE, -1, cv2.LINE_AA, 4); cv2.circle(im, pt, int(wd * .95 * 16), NAVY, 4, cv2.LINE_AA, 4)
+        x_, y_ = (float(z) for z in c.xy(*r[j]))
+        if L[j] <= L[-1] * f + 1 and -300 < x_ < W + 300 and -300 < y_ < H + 300: pt = (int(x_ * 16), int(y_ * 16)); cv2.circle(im, pt, int(wd * .95 * 16), WHITE, -1, cv2.LINE_AA, 4); cv2.circle(im, pt, int(wd * .95 * 16), NAVY, 4, cv2.LINE_AA, 4)
 
 def _k0(v, n): return v.get("pin_size", 0.7 if v.get("route") else 0.92 if n <= 2 else 0.8 if n <= 4 else 0.68)
 
