@@ -347,3 +347,36 @@ SETS.update(finestres=finestres, grafit=grafit, currywurst=currywurst, hof=hof)
 EVENTS.update(hof=lambda v, d, f: [(v.get("at", d * .45) + .05 * k, "pop") for k in range(0, 8, 2)] + [(v.get("at", d * .45) + .28, "thud")], finestres=lambda v, d, f: [(v.get("obre", d * .16), "whoosh")] + [(a, "pop") for a in (v.get("ats") or [d * .34 + d * .5 * k / max(1, sum(1 for q in v.get("preus", [1, 1, 1]) if q)) for k in range(sum(1 for q in v.get("preus", [1, 1, 1]) if q))])], grafit=lambda v, d, f: [(v.get("at", d * .68) + .25, "thud")] if v.get("pilla", True) else [], currywurst=lambda v, d, f: [(v.get("at", d * .62) - .15, "whoosh"), (v.get("at", d * .62) + .05, "pop")])
 SETS.update(spree=spree, sofa=sofa)
 EVENTS.update(spree=lambda v, d, f: [(v.get("at", d * .58), "pop")], sofa=lambda v, d, f: [(v.get("at", d * .72) + .05, "thud")])
+
+# ------------------------------------------------------------------ the counter, seen from the clerk's side
+def finestreta(p, lt, dur, v, t, first):
+    """Bürgeramt from behind the counter: the newcomer pushes papers through the slot, the clerk ticks or rejects each, then the rubber stamp falls. papers: up to 3 [["PASSPORT", true], ...] · ats: when each is judged · at: stamp · segell: text ("ANGEMELDET", "FEHLT!") · be: green stamp · num on the display · diu: what the clerk says. Check the list of papers at service.berlin.de."""
+    D = v.get("papers", [["PASSPORT", True], ["FORM", True], ["LANDLORD'S\nPAPER", False]])[:3]; n = len(D); A = [float(a) for a in (v.get("ats") or [dur * (.2 + .17 * k) for k in range(n)])]; at = v.get("at", min(dur - .8, A[-1] + .7)); ok = v.get("be", all(x[1] for x in D)); gone = lt - at; DY = 1150
+    wall = (206, 214, 196); p.rr(0, 0, W, H, 0, grad(0, DY, dark(wall, .12), wall), None); p.rr(0, 560, W, 590, 0, (120, 150, 130), None, a=.8)
+    # the hall behind the glass
+    p.rr(60, 640, 1020, DY, 0, grad(640, DY, (226, 226, 206), (196, 196, 180)), None); kiez.vista(p, 96, 760, 330, 990, 1.0); p.rr(88, 752, 338, 998, 4, None, (240, 240, 236), 14); p.line([(213, 756), (213, 994)], (240, 240, 236), 10); p.ell(800, 800, 46, None, WHITE, INK, 6); [p.line([(800, 800), (800 + r_ * math.sin(a), 800 - r_ * math.cos(a))], INK, 6) for r_, a in ((32, t * 1.9), (20, t * .3 + 2))]
+    for k, nm in enumerate(("opa", "student", "kurier", "gaertnerin")): fig(p, 150 + 240 * k, 1330, .92, cast(nm), dict(lean=4, head=6 + 6 * math.sin(t + k), an=(4, 30), af=(-4, 20), ln=(3, 0), lf=(-4, -3)), "q" if k % 2 else "front", t + k, (206, 210, 214), .2, (), None, face=("snore", "bored", "tired", "flat")[k], blur=2.2)
+    # the newcomer
+    bad = [k for k in range(n) if lt > A[k] and not D[k][1]]; push = max([_k(lt, a - .62, .2) * (1 - _k(lt, a - .3, .2)) for a in A] + [0]); nf = ("love" if ok else "cry") if gone > .1 else ("worried" if bad else "open" if push > .3 else "smile"); ri = [((255, 250, 226), 8, -7, .8)]; sd = ((70, 60, 100), -9, 6, .26)
+    up = gone > .1 and ok; fig(p, 430, 1500 - 20 * push - 26 * abs(math.sin(t * 9)) * up, 1.62, cast("neu"), "hands_up" if up else dict(lean=3, head=4 * math.sin(t * 2), an=(20 + 30 * push, 70 + 20 * push), af=(14 + 30 * push, 64 + 20 * push), ln=(3, 0), lf=(-4, 0)), "front", t, (255, 250, 240), .04, ri, sd, face=nf, look=.7)
+    [p.path(poly([(x, 640), (x + 70, 640), (x - 110, DY), (x - 180, DY)]), WHITE, None, a=.16) for x in (420, 540, 980)]
+    for x0, x1 in ((40, 74), (1006, 1040)): p.rr(x0, 620, x1, DY, 4, (150, 160, 158), INK, 6)
+    p.rr(40, 612, 1040, 650, 5, (150, 160, 158), INK, 6); p.rr(390, 704, 690, 772, 8, (36, 34, 44), INK, 6); p.text(540, 738, v.get("num", "B 734"), 54, (255, 92, 70)); p.glow(540, 738, 150, (255, 80, 60), .22)
+    # desk
+    p.rr(-10, DY, W + 10, H, 0, grad(DY, H, (206, 158, 110), (120, 84, 64)), INK, 8); p.rr(-10, DY - 4, W + 10, DY + 20, 0, (232, 190, 140), INK, 6); p.rr(300, DY - 30, 620, DY + 8, 8, (30, 28, 38), INK, 6); r = random.Random(5); [p.curve([(W * r.random() - 100, y), (W * r.random(), y + 9), (W * r.random() + 200, y - 3)], None, (150, 108, 76), 4, .5) for y in range(DY + 50, H, 52)]
+    X = [150, 400, 650] if n == 3 else [230, 530] if n == 2 else [400]
+    for k in range(n):
+        a = A[k] - .55; u = ease_out(prog(lt, a, .34))
+        if lt < a: continue
+        x, y, s = 460 + (X[k] - 460) * u, DY + 160 * u, .25 + .75 * u; rot = (k - 1) * 4 - 14 * (1 - u); jd = ease_back(prog(lt, A[k], .2)); ok_ = D[k][1]; shk = 9 * math.sin(60 * (lt - A[k])) * math.exp(-9 * (lt - A[k])) if lt > A[k] and not ok_ else 0
+        with p.at(x + shk, y, s, rot=rot):
+            p.rr(-112, -124, 122, 138, 4, (40, 20, 30), None, a=.25, blur=7); p.rr(-116, -132, 116, 130, 4, (252, 250, 240), INK, 6); ln = str(D[k][0]).split("\n"); [p.text(0, -92 + 40 * j, q, 40, INK, max_w=206) for j, q in enumerate(ln)]; y0 = -58 + 40 * (len(ln) - 1); [p.line([(-90, yy), (90 - 40 * (j % 2), yy)], (170, 176, 196), 6) for j, yy in enumerate(range(y0, 110, 24))]
+            if jd > 0: p.ell(66, 82, 44 * jd, None, (44, 170, 92) if ok_ else (222, 40, 56), INK, 6); p.line([(44, 82), (60, 100), (90, 62)], WHITE, 12) if ok_ else [p.line([(48, 82 - 18 * g), (84, 82 + 18 * g)], WHITE, 12) for g in (-1, 1)]
+    # the clerk, close to us, and the stamp
+    lift = _k(lt, at - .5, .3) * (1 - prog(lt, at - .09, .09)); cf = ("grin" if ok else "smug") if gone > .1 else ("disgust" if bad and lt < A[bad[-1]] + .6 else "bored"); fig(p, 960, 1950, 2.4, cast("amt"), dict(lean=8, head=6 * math.sin(t * 1.3) - 8 * lift, an=(30 + 70 * lift, 70 + 70 * lift), af=(20, 60), ln=(3, 0), lf=(-4, 0)), "q", t, (250, 238, 220), .05, [((255, 250, 226), -8, -7, .8)], sd, flip=True, face=cf, hold=coses("amt") if gone < 0 else None, talk=.6 if v.get("diu") and gone > .4 else 0)
+    if gone > 0:
+        z = 1 + 1.6 * math.exp(-16 * gone); col = (30, 150, 84) if ok else (214, 32, 50); tx = v.get("segell", "ANGEMELDET" if ok else "FEHLT!"); w = min(640, 46 * len(tx) + 110)
+        with p.at(400, 1296, z, rot=-9 + 3 * math.exp(-8 * gone) * math.sin(50 * gone)): p.rr(-w / 2, -82, w / 2, 82, 16, (255, 252, 244), col, 15, a=.95); p.rr(-w / 2 + 20, -62, w / 2 - 20, 62, 8, None, col, 5); p.text(0, 2, tx, 104, col, max_w=w - 70)
+    v.get("diu") and gone > .35 and bafarada(p, 700, 790, v["diu"], (900, 1090), ease_back(prog(lt, at + .35, .25)), size=52)
+SETS.update(finestreta=finestreta)
+EVENTS.update(finestreta=lambda v, d, f: [(float(a), "pop") for a in (v.get("ats") or [d * (.2 + .17 * k) for k in range(3)])] + [(v.get("at", d * .72), "thud")])
