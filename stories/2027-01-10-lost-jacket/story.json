@@ -26,7 +26,7 @@
    "bear_x": 900,
    "bear_size": 230,
    "bear_dy": -110,
-   "move": "bounce",
+   "move": "shake",
    "photo": "File:Bahnsteig Klosterstraße U-Bahn-Berlin 1.jpg",
    "emotion": "cold",
    "board": [
@@ -103,8 +103,9 @@
    "bear_size": 230,
    "bear_dy": -110,
    "move": "bounce",
-   "photo": "File:U-Bahnhof Berlin Friedrichstraße vom südlichen Zwischengeschoss.jpg",
-   "focus": 0.35,
+   "photo": "File:Berlin - U-Bahnhof Gesundbrunnen - Linie U8 (6522019387).jpg",
+   "focus": 0.5,
+   "photo_b": "File:Berlin - U-Bahnhof Gesundbrunnen - Linie U8 (6522042989).jpg",
    "emotion": "determined",
    "board": [
     {
@@ -207,7 +208,8 @@
    "bear_size": 230,
    "bear_dy": -110,
    "move": "bounce",
-   "photo": "File:U-Bahnhof Kurfürstendamm Berlin (Fahrschein-Entwerter).jpg",
+   "photo": "File:U-Bahnhof Unter den Linden Ticketmaschine.jpg",
+   "focus": 0.48,
    "emotion": "star",
    "outfit": "puffer",
    "board": [
@@ -270,7 +272,8 @@
    "bear_size": 230,
    "bear_dy": -110,
    "move": "bounce",
-   "photo": "File:Bahnsteig Klosterstraße U-Bahn-Berlin 1.jpg",
+   "photo": "File:Bahnsteig U-Bahn-Klosterstraße Berlin 3.jpg",
+   "photo_b": "File:Bahnsteig Klosterstraße U-Bahn-Berlin 1.jpg",
    "emotion": "worried",
    "board": [
     {
