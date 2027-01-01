@@ -31,7 +31,7 @@ def prepare(r):
     sc = r.story["scenes"]; cam = None
     for k, s in enumerate(sc):
         dur = r.ends[k] - r.starts[k]; ws = [(w[0] - r.starts[k], w[2]) for ch in r.chunks for w in ch if r.starts[k] - .01 <= w[0] < r.ends[k]]
-        for f in ("visual", "trains", "windows", "title", "tick", "pill"):
+        for f in ("visual", "trains", "windows", "title", "tick", "pill", "tree"):
             if s.get(f) is not None: s[f] = _times(s[f], ws, dur)
         v = s["visual"]; v.setdefault("landmarks", True)
         if cam and "from" not in v: v["from_cam"] = cam
@@ -40,7 +40,7 @@ def prepare(r):
     r.bg.dims.update({k: .10 for k in range(len(sc))})
 
 # ------------------------------------------------------------------ vehicles, seen from the front (so that driving up or down the map looks right)
-CARS = {"sbahn": ((236, 190, 92), (188, 32, 40)), "ubahn": ((250, 196, 24), (250, 196, 24)), "regio": ((214, 32, 38), (214, 32, 38)), "bus": ((250, 196, 24), (250, 196, 24))}
+CARS = {"sbahn": ((236, 190, 92), (188, 32, 40)), "ubahn": ((250, 196, 24), (250, 196, 24)), "regio": ((214, 32, 38), (214, 32, 38)), "bus": ((250, 196, 24), (250, 196, 24)), "lorry": ((240, 120, 20), (240, 120, 20))}
 WIN = (38, 46, 202, 142)                                             # windscreen of the 240 x 250 px cab
 @functools.lru_cache(None)
 def cab(kind, label, k=3):
@@ -93,6 +93,64 @@ def trains(rd, img, sc, k, lt, t):
             im = draw_bear(300, **dict(b or {}, wear=rd.mascot.outfit(sc)[0])); paste(img, im, x + tr.get("dx", 0), y - 180 * sz * pop, scale=sz * pop, rot=rot); continue
         im = car(tr.get("kind", "sbahn"), tr.get("text", ""), b); paste(img, im, x + tr.get("dx", 0), y - 40 * sz, scale=sz / 2 * pop, rot=rot)
 
+# ------------------------------------------------------------------ Christmas trees waiting on the pavement ("forest": {"areas": [names], "each": 7})
+@functools.lru_cache(None)
+def _fir(k=4):
+    im = Image.new("RGBA", (120 * k, 150 * k), (0, 0, 0, 0)); d = ImageDraw.Draw(im); P = lambda q, **o: d.polygon([(x * k, y * k) for x, y in q], **o)
+    d.ellipse([x * k for x in (18, 126, 102, 146)], fill=(8, 10, 26, 60)); d.rectangle([x * k for x in (52, 112, 68, 136)], fill=(122, 78, 44, 255))
+    T = [(60, 6, 27, 48), (60, 32, 38, 82), (60, 60, 49, 118)]
+    for x, y, w, b in T: P([(x, y - 5), (x - w - 7, b + 5), (x + w + 7, b + 5)], fill=WHITE + (255,))
+    d.rectangle([x * k for x in (47, 118, 73, 124)], fill=WHITE + (255,))
+    for j, (x, y, w, b) in reversed(list(enumerate(T))):
+        P([(x, y + 2), (x - w, b), (x + w, b)], fill=(30, 122 - 12 * j, 74 - 6 * j, 255)); P([(x, y + 2), (x + w * .15, b), (x + w, b)], fill=(18, 92 - 10 * j, 58 - 5 * j, 255))
+    return im.resize((240, 300), Image.LANCZOS)
+
+@functools.lru_cache(64)
+def _spots(name, n):
+    """n places well inside a neighbourhood, always the same ones."""
+    from shapely.geometry import Point, Polygon
+    g = max((Polygon(r) for r in bigmap.area(name)), key=lambda q: q.area); g = g.buffer(-.1 * math.sqrt(g.area)); x0, y0, x1, y1 = g.bounds; rng = np.random.default_rng(sum(map(ord, name))); best = []
+    for _ in range(4000):
+        q = (float(rng.uniform(x0, x1)), float(rng.uniform(y0, y1)))
+        if g.contains(Point(q)) and all(math.hypot(q[0] - a[0], q[1] - a[1]) > .62 * math.sqrt(g.area / n) for a in best): best.append(q)
+        if len(best) == n: break
+    return tuple(best)
+
+def forest(rd, img, k, lt):
+    q = rd.story.get("forest")
+    if not q: return
+    sc = rd.story["scenes"][k]; c = bigmap.camera(bigmap.plan(sc["visual"], rd.ends[k] - rd.starts[k], k == 0), lt); t = rd.starts[k] + lt; gone = {}; todo = []; a0, a1 = (c.xy(*bigmap.locate({"lat": 52.5, "lon": q_}))[0] for q_ in (13.40, 13.41)); z = clamp((float(a1 - a0) / 100) ** .8, .5, 1.0)   # smaller from high up
+    for j, s in enumerate(rd.story["scenes"][:k + 1]):
+        for a in s["visual"].get("areas") or []: gone.setdefault(a["name"], rd.starts[j] + a.get("at", 0) + .15)
+    tags = []                                                         # keep the neighbourhood names readable
+    for a in bigmap.plan(sc["visual"], rd.ends[k] - rd.starts[k], k == 0)["areas"]:
+        if a.get("label") and a.get("_f", 0) > .05 and a.get("_s"):
+            r = np.concatenate(a["_s"]); h = r[:, 1].max() - r[:, 1].min(); tags.append(((r[:, 0].min() + r[:, 0].max()) / 2, r[:, 1].max() + 20 if h < 420 else (r[:, 1].min() + r[:, 1].max()) / 2, 14 * len(a["label"]) + 50))
+    for n in q["areas"]:
+        for i, (u, v) in enumerate(_spots(n, q.get("each", 7))):
+            f = clamp((t - gone.get(n, 1e9) - .09 * i) / .4); x, y = (float(z) for z in c.xy(u, v))
+            if f < 1 and -80 < x < W + 80 and 0 < y < H + 150 and not any(abs(x - X) < w_ and -45 < y - Y < 95 for X, Y, w_ in tags): todo.append((y, x, f, i))
+    for y, x, f, i in sorted(todo): paste(img, _fir(), x, y - 42 - 190 * f ** 1.5, scale=q.get("size", .36) * z * (1 + .25 * math.sin(math.pi * f)) * (1 - f ** 3), rot=2.5 * math.sin(t * 2 + i) + 200 * f * f)
+
+def bigtree(rd, img, sc, k, lt):
+    """Scene "tree": {"lat", "lon", "size", "at", "balls": s they fall off, "bag": s a plastic bag drops over it, "off": s it is torn off again, "taken": s it flies away}."""
+    q = sc.get("tree")
+    if not q: return
+    dur = rd.ends[k] - rd.starts[k]; c = bigmap.camera(bigmap.plan(sc["visual"], dur, k == 0), lt); x, y = (float(z) for z in c.xy(*bigmap.locate(q))); f = ease_back(prog(lt, q.get("at", 0), .35)) if q.get("at", 0) > 0 else 1.0; go = clamp((lt - q.get("taken", 99)) / .6); z = q.get("size", 480) / 300 * f * (1 - go ** 3)
+    if z < .02: return
+    bag, off = q.get("bag", 99), q.get("off", 99); b = ease_out(prog(lt, bag, .28)); o = prog(lt, off, .45); sh = 7 * math.sin(lt * 34) * (b if lt < off else 0) * .6
+    lay = Image.new("RGBA", (560, 640), (0, 0, 0, 0)); lay.alpha_composite(_fir().resize((480, 600), Image.LANCZOS), (40, 30)); d = ImageDraw.Draw(lay)
+    if "balls" in q:
+        for i, (bx, by, col) in enumerate(((.42, .36, RED), (.60, .44, YEL), (.34, .60, (70, 150, 240)), (.57, .66, RED), (.44, .78, YEL), (.70, .76, (236, 72, 153)))):
+            u = max(0, lt - q["balls"] - .07 * i); px, py = 40 + 480 * bx + (bx - .5) * 500 * u, 30 + 600 * by + 1500 * u * u - 200 * u
+            if py < 640: d.ellipse((px - 20, py - 20, px + 20, py + 20), fill=col + (255,), outline=WHITE + (255,), width=5)
+    paste(img, lay, x, y - 290 * z * 300 / 480 - 300 * go, scale=z * .62, rot=sh + 1.5 * math.sin(lt * 2) + 120 * go * go)
+    if lt >= bag and o < 1:
+        g = Image.new("RGBA", (620, 760), (0, 0, 0, 0)); e = ImageDraw.Draw(g); P = [(70, 130), (200, 70), (310, 92), (420, 70), (550, 130), (590, 400), (565, 720), (310, 745), (55, 720), (30, 400)]
+        e.polygon(P, fill=(70, 130, 235, 150)); e.line(P + P[:1], fill=WHITE + (255,), width=12, joint="curve")
+        for x0, y0, x1, y1 in ((150, 190, 120, 610), (250, 140, 262, 420), (430, 180, 470, 640), (360, 500, 340, 700)): e.line((x0, y0, x1, y1), fill=(235, 244, 255, 150), width=14)
+        paste(img, g, x + 900 * o * o, y - 300 * z * .62 - 700 * (1 - b) - 420 * o, scale=z * .62, rot=sh - 70 * o, alpha=1 - o ** 4)
+
 # ------------------------------------------------------------------ photos that open out of the map
 def window(rd, img, sc, k, lt):
     """Returns the credit of the open photo, if any."""
@@ -140,7 +198,7 @@ def counter(rd, img, k, lt, t):
     lay = Image.new("RGBA", (w, 104), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); d.rounded_rectangle((0, 0, w - 1, 103), 52, fill=NIGHT + (235,), outline=WHITE + (255,), width=5); lay.alpha_composite(tl, (40, 52 - tl.height // 2)); x = 40 + tl.width + 60
     for j in range(n):
         on = j < done; r = 30 * (1 + .45 * math.exp(-last * 6) if on and j == done - 1 else 1); r = min(r, 44); d.ellipse((x - r, 52 - r, x + r, 52 + r), fill=(GREEN if on else (60, 66, 104)) + (255,))
-        g = text_layer(str(j + 1), font(ANTON, 40), NAVY if on else (170, 176, 210)); lay.alpha_composite(g, (int(x - g.width / 2), int(52 - g.height / 2))); x += 78
+        g = text_layer(str((q.get("marks") or range(1, n + 1))[j]), font(ANTON, 40), NAVY if on else (170, 176, 210)); lay.alpha_composite(g, (int(x - g.width / 2), int(52 - g.height / 2))); x += 78
     if a > .01: paste(img, lay, W / 2, 400, scale=a)
 
 def small_credit(img, s):
@@ -149,7 +207,7 @@ def small_credit(img, s):
 def frame(rd, t, i):
     from .render import draw_caption
     k, sc = i, rd.story["scenes"][i]; lt = t - rd.starts[k]; dur = rd.ends[k] - rd.starts[k]; sc["_open"] = 0.0
-    img = bigmap.frame(sc["visual"], lt, dur, k == 0).convert("RGBA"); trains(rd, img, sc, k, lt, t); cr = window(rd, img, sc, k, lt)
+    img = bigmap.frame(sc["visual"], lt, dur, k == 0).convert("RGBA"); forest(rd, img, k, lt); bigtree(rd, img, sc, k, lt); trains(rd, img, sc, k, lt, t); cr = window(rd, img, sc, k, lt)
     if cr and " · " in cr: a, _, l = cr.partition(" · "); cr = re.split(r" from |\(|,| at ", a)[0].strip()[:36] + " · " + l
     small_credit(img, cr or bigmap.CREDIT)
     if k > 0 or t > 2.5: img.alpha_composite(brand.logo(56), (60, 258))

@@ -1,0 +1,490 @@
+{
+ "one_shot": true,
+ "loop": true,
+ "tts": "barli",
+ "slug": "tree-pickup",
+ "topic": "rules",
+ "seed": 707,
+ "german": [
+  "Kreuzberg",
+  "Friedrichshain",
+  "Wedding",
+  "Mitte",
+  "Gesundbrunnen",
+  "Schöneberg",
+  "Moabit",
+  "Pankow",
+  "Wilmersdorf",
+  "Prenzlauer Berg",
+  "Neukölln"
+ ],
+ "forest": {
+  "areas": [
+   "Kreuzberg",
+   "Friedrichshain",
+   "Wedding",
+   "Mitte",
+   "Gesundbrunnen",
+   "Schöneberg",
+   "Moabit",
+   "Pankow",
+   "Wilmersdorf",
+   "Prenzlauer Berg",
+   "Neukölln"
+  ],
+  "each": 7
+ },
+ "count": {
+  "label": "TREE DAY",
+  "total": 5,
+  "marks": [
+   "M",
+   "T",
+   "W",
+   "T",
+   "F"
+  ],
+  "from": 1,
+  "to": 3
+ },
+ "scenes": [
+  {
+   "say": "Berlin takes your Christmas tree for free. Miss six am, and you wait a week.",
+   "show": "Berlin takes your Christmas tree for free. Miss 6 am, and you wait a week.",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "fade": 0.06,
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": -1,
+      "secs": 0.1,
+      "lat": 52.507,
+      "lon": 13.418,
+      "width": 4300
+     },
+     {
+      "at": 1.5,
+      "secs": 3.2,
+      "lat": 52.512,
+      "lon": 13.405,
+      "width": 9500
+     }
+    ]
+   },
+   "title": {
+    "lines": [
+     "YOUR TREE",
+     "BEFORE 6 AM"
+    ],
+    "hot": 1,
+    "at": 0,
+    "until": "@wait+0.3",
+    "y": 330
+   },
+   "trains": [
+    {
+     "kind": "lorry",
+     "text": "FREE",
+     "via": [
+      {
+       "lat": 52.4985,
+       "lon": 13.405
+      },
+      {
+       "lat": 52.5035,
+       "lon": 13.42
+      },
+      {
+       "lat": 52.506,
+       "lon": 13.433
+      },
+      {
+       "lat": 52.514,
+       "lon": 13.444
+      }
+     ],
+     "at": -1.2,
+     "secs": 6.0,
+     "bear": true,
+     "size": 250,
+     "emotion": "happy",
+     "linear": true
+    }
+   ]
+  },
+  {
+   "say": "Monday the eleventh: Kreuzberg, Friedrichshain and Wedding.",
+   "show": "Monday, 11 January: Kreuzberg, Friedrichshain and Wedding.",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "fade": 0.06,
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 1.6,
+      "lat": 52.53,
+      "lon": 13.405,
+      "width": 11500
+     }
+    ],
+    "areas_at": 0,
+    "areas": [
+     {
+      "name": "Kreuzberg",
+      "label": "Kreuzberg",
+      "at": "@Kreuzberg",
+      "color": "orange"
+     },
+     {
+      "name": "Friedrichshain",
+      "label": "Friedrichshain",
+      "at": "@Friedrichshain",
+      "color": "orange"
+     },
+     {
+      "name": "Wedding",
+      "label": "Wedding",
+      "at": "@Wedding",
+      "color": "orange"
+     }
+    ]
+   },
+   "tick": [
+    1,
+    "@Monday"
+   ]
+  },
+  {
+   "say": "Tuesday: Mitte and Gesundbrunnen. Wednesday: Schöneberg and Moabit.",
+   "show": "Tuesday: Mitte and Gesundbrunnen. Wednesday: Schöneberg and Moabit.",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "fade": 0.06,
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 1.6,
+      "lat": 52.527,
+      "lon": 13.385,
+      "width": 11500
+     }
+    ],
+    "areas_at": -9,
+    "areas": [
+     {
+      "name": "Kreuzberg",
+      "at": -9,
+      "color": "orange",
+      "tint": 0.26
+     },
+     {
+      "name": "Friedrichshain",
+      "at": -9,
+      "color": "orange",
+      "tint": 0.26
+     },
+     {
+      "name": "Wedding",
+      "at": -9,
+      "color": "orange",
+      "tint": 0.26
+     },
+     {
+      "name": "Mitte",
+      "label": "Mitte",
+      "at": "@Mitte",
+      "color": "blue"
+     },
+     {
+      "name": "Gesundbrunnen",
+      "label": "Gesundbrunnen",
+      "at": "@Gesundbrunnen",
+      "color": "blue"
+     },
+     {
+      "name": "Schöneberg",
+      "label": "Schöneberg",
+      "at": "@Schöneberg",
+      "color": "green"
+     },
+     {
+      "name": "Moabit",
+      "label": "Moabit",
+      "at": "@Moabit",
+      "color": "green"
+     }
+    ]
+   },
+   "tick": [
+    3,
+    "@Wednesday"
+   ]
+  },
+  {
+   "say": "Thursday: Pankow and Wilmersdorf. Friday: Prenzlauer Berg and Neukölln.",
+   "show": "Thursday: Pankow and Wilmersdorf. Friday: Prenzlauer Berg and Neukölln.",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "fade": 0.06,
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 1.6,
+      "lat": 52.536,
+      "lon": 13.385,
+      "width": 13500
+     }
+    ],
+    "areas_at": -9,
+    "areas": [
+     {
+      "name": "Kreuzberg",
+      "at": -9,
+      "color": "orange",
+      "tint": 0.26
+     },
+     {
+      "name": "Friedrichshain",
+      "at": -9,
+      "color": "orange",
+      "tint": 0.26
+     },
+     {
+      "name": "Wedding",
+      "at": -9,
+      "color": "orange",
+      "tint": 0.26
+     },
+     {
+      "name": "Mitte",
+      "at": -9,
+      "color": "blue",
+      "tint": 0.26
+     },
+     {
+      "name": "Gesundbrunnen",
+      "at": -9,
+      "color": "blue",
+      "tint": 0.26
+     },
+     {
+      "name": "Schöneberg",
+      "at": -9,
+      "color": "green",
+      "tint": 0.26
+     },
+     {
+      "name": "Moabit",
+      "at": -9,
+      "color": "green",
+      "tint": 0.26
+     },
+     {
+      "name": "Pankow",
+      "label": "Pankow",
+      "at": "@Pankow",
+      "color": "purple"
+     },
+     {
+      "name": "Wilmersdorf",
+      "label": "Wilmersdorf",
+      "at": "@Wilmersdorf",
+      "color": "purple"
+     },
+     {
+      "name": "Prenzlauer Berg",
+      "label": "Prenzlauer Berg",
+      "at": "@Prenzlauer",
+      "color": "red"
+     },
+     {
+      "name": "Neukölln",
+      "label": "Neukölln",
+      "at": "@Neukölln",
+      "color": "red"
+     }
+    ]
+   },
+   "tick": [
+    5,
+    "@Friday"
+   ]
+  },
+  {
+   "say": "One thing ruins it: a plastic bag. So no bag, and no decorations.",
+   "show": "One thing ruins it: a plastic bag. So no bag, and no decorations.",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "fade": 0.06,
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 1.5,
+      "lat": 52.4985,
+      "lon": 13.4185,
+      "width": 1500
+     }
+    ]
+   },
+   "tree": {
+    "lat": 52.4972,
+    "lon": 13.4185,
+    "size": 620,
+    "at": 0.5,
+    "bag": "@plastic",
+    "off": "@no-0.1",
+    "balls": "@decorations"
+   }
+  },
+  {
+   "say": "Put it on the street the evening before, and sleep in.",
+   "show": "Put it on the street the evening before, and sleep in.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "fade": 0.06,
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 3,
+      "lat": 52.4985,
+      "lon": 13.4185,
+      "width": 1150
+     }
+    ]
+   },
+   "tree": {
+    "lat": 52.4972,
+    "lon": 13.416,
+    "size": 560
+   },
+   "trains": [
+    {
+     "kind": "walk",
+     "via": [
+      {
+       "lat": 52.497,
+       "lon": 13.4212
+      },
+      {
+       "lat": 52.497,
+       "lon": 13.42
+      }
+     ],
+     "at": "@evening",
+     "secs": 1.6,
+     "bear": true,
+     "size": 250,
+     "emotion": "sleepy",
+     "pop": true
+    }
+   ],
+   "outfit": "pyjamas",
+   "photo": "File:Wiesbadener Straße Berlin-Wilmersdorf with snow at night 2025-01-05 02.jpg",
+   "windows": [
+    {
+     "use": "photo",
+     "lat": 52.4972,
+     "lon": 13.416,
+     "at": 0.05,
+     "until": "@evening-0.2",
+     "focus": 0.5
+    }
+   ]
+  },
+  {
+   "say": "Overslept? Same day, one week later. But before six.",
+   "show": "Overslept? Same day, 1 week later. But before 6.",
+   "visual": {
+    "type": "citymap",
+    "theme": "day",
+    "fade": 0.06,
+    "drawn": true,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": "@week",
+      "secs": 2.0,
+      "lat": 52.507,
+      "lon": 13.418,
+      "width": 4300
+     }
+    ]
+   },
+   "tree": {
+    "lat": 52.4972,
+    "lon": 13.416,
+    "size": 560,
+    "taken": "@before"
+   },
+   "trains": [
+    {
+     "kind": "lorry",
+     "text": "FREE",
+     "via": [
+      {
+       "lat": 52.495,
+       "lon": 13.404
+      },
+      {
+       "lat": 52.4972,
+       "lon": 13.416
+      },
+      {
+       "lat": 52.4985,
+       "lon": 13.42
+      }
+     ],
+     "at": "@Same-0.2",
+     "secs": 2.2,
+     "bear": true,
+     "size": 250,
+     "emotion": "cool",
+     "pop": true
+    }
+   ],
+   "pill": {
+    "text": "FOLLOW  @BERLININ30",
+    "at": "@later"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "name": "berlin.de – BSR collection dates 2027",
+   "url": "https://www.berlin.de/en/1590109-2765673-christmas-trees-bsr-collection-dates-in-.en.html"
+  }
+ ],
+ "story_poll": {
+  "q": "Is your tree still up?",
+  "a": "Of course",
+  "b": "Already out"
+ },
+ "pinned_comment": "Spandau, Reinickendorf and Marzahn-Hellersdorf: Saturday 9 and 23 January. When is your tree going out?",
+ "caption": {
+  "text": "Christmas tree pickup in Berlin: free, 9 to 23 January 2027 🎄🚛\nWhen does BSR collect Christmas trees in Berlin? Your day 👇\n\n🟠 Mon 11 + 18: Kreuzberg, Friedrichshain, Wedding\n🔵 Tue 12 + 19: Mitte, Gesundbrunnen\n🟢 Wed 13 + 20: Schöneberg, Moabit\n🟣 Thu 14 + 21: Pankow, Wilmersdorf\n🔴 Fri 15 + 22: Prenzlauer Berg, Neukölln\n🗓️ Sat 9 + 23: Spandau, Reinickendorf, Marzahn-Hellersdorf and some edges of other districts\n\n⏰ Out by 6 am, or the evening before\n🚫 No plastic bag, not even if you cut the tree up\n✨ Take off all decorations\n🔎 Other areas: check your street at bsr.de\n\n👯 For the flatmate who promised to take it out 😴\n\n🐻 Follow @berlinin30 for Berlin tips.",
+  "alt_text": "Animated Berlin bear drives an orange lorry over a map of Berlin full of Christmas trees. Each neighbourhood lights up on its pickup day, 11 to 15 January 2027.",
+  "hashtags": [
+   "berlin",
+   "weihnachtsbaum",
+   "berlintips"
+  ]
+ }
+}

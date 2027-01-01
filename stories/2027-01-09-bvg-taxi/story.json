@@ -104,7 +104,10 @@
    "bear_size": 230,
    "bear_dy": -110,
    "move": "bounce",
-   "photo_b": "File:Alexanderplatz Berlin at night 2024-01-21 03.jpg",
+   "photo_b": "File:Taxi! (300821923).jpg",
+   "b_at": 4.9,
+   "focus_b": 0.12,
+   "lift": 0.42,
    "emotion": "star",
    "photo": "File:Alexanderplatz Berlin at night 2024-01-21 04.jpg"
   },
@@ -172,22 +175,24 @@
      "at": "@whole",
      "rows": [
       [
-       "ONLY S-BAHN",
-       "NO"
+       "BVG ONLY",
+       "YES"
       ],
       [
-       "ONLY BVG",
-       "YES"
+       "+ S-BAHN",
+       "NO"
       ]
      ],
-     "hot": 1
+     "hot": 0
     }
    ],
    "bear_x": 900,
    "bear_size": 230,
    "bear_dy": -110,
    "move": "bounce",
-   "photo_b": "File:Berlin S-Bahn Bhf Nordbahnhof (S01 0633).jpg",
+   "photo_b": "File:S-Bahn Berlin - Berlin Hbf (3968786526).jpg",
+   "focus_b": 0.3,
+   "b_at": 3.5,
    "emotion": "think",
    "photo": "File:BVG Bus 300.jpg"
   },
@@ -352,10 +357,25 @@
    "photo": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 05.jpg"
   }
  ],
+ "sources": [
+  {
+   "name": "BVG – Kundengarantie",
+   "url": "https://www.bvg.de/de/service-und-kontakt/kundengarantie"
+  },
+  {
+   "name": "BVG – Customer guarantee",
+   "url": "https://www.bvg.de/en/service-and-support/customer-guarantee"
+  }
+ ],
+ "story_poll": {
+  "q": "Night bus 21 minutes late. You...",
+  "a": "Take a taxi",
+  "b": "Keep waiting"
+ },
  "pinned_comment": "Form and rules: search 'BVG Kundengarantie'. What's the longest you've waited for a night bus?",
  "caption": {
-  "text": "Night bus late in Berlin? BVG can pay your taxi 🚕🌙\nIt's called the Kundengarantie, and it's official 📄\n\n🕚 Between 23:00 and 5:00\n⏱️ You arrive more than 20 minutes late, and it's BVG's fault\n💶 Taxi paid back up to €25\n🧾 Ask the driver for a full receipt\n📬 Send the form + receipt within 14 days\n☀️ In the daytime: a free ticket instead 🎟️\n\n⚠️ Only trips made entirely with BVG (not the S-Bahn). Traffic jams don't count. BVG checks every claim 🔎\n\n👯 For the friend who always waits for the N5 🥶\n\n🐻 Follow @berlinin30 for Berlin tips.\n📍 @bvg_weilwirdichlieben",
-  "alt_text": "Animated Berlin bear explains: Night bus late in Berlin? BVG can pay your taxi 🚕🌙",
+  "text": "Night bus late in Berlin? BVG can pay your taxi 🚕🌙\nWhat to do when your night bus is late in Berlin: use the BVG Kundengarantie 📄\n\n🕚 Between 23:00 and 5:00\n⏱️ You arrive more than 20 minutes late, and it's BVG's fault\n💶 Taxi paid back up to €25\n🧾 Ask the driver for a full receipt\n📬 Send the form + receipt within 14 days\n☀️ In the daytime: a free ticket instead 🎟️\n\n⚠️ Only trips made entirely with BVG (not the S-Bahn). Traffic jams don't count. BVG checks every claim 🔎\n\n👯 For the friend who always waits for the N5 🥶\n\n🐻 Follow @berlinin30 for Berlin tips.\n📍 @bvg_weilwirdichlieben",
+  "alt_text": "Animated Berlin bear waits under a bus stop display at night. If BVG makes you more than 20 minutes late between 23:00 and 5:00, it refunds a taxi up to 25 euros.",
   "hashtags": [
    "berlin",
    "bvg",

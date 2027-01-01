@@ -155,16 +155,17 @@
      }
     ]
    },
-   "photo": "File:Berlin S-Bahn Bhf Nordbahnhof (S01 0633).jpg",
+   "photo": "File:Berlin Gesundbrunnen station lub 2026-02-07 img18 station building.jpg",
    "windows": [
     {
      "use": "photo",
      "place": "Nordbahnhof",
      "at": 0.15,
      "until": 2.3,
-     "focus": 0.25
+     "focus": 0.78
     }
-   ]
+   ],
+   "focus": 0.62
   },
   {
    "say": "There's a replacement bus. You, and everyone else.",
