@@ -572,6 +572,8 @@ def taules(p, lt, dur, v, t, first):
         x1, y1 = X[-1] - 10, 1236
         if lt < at: w_ = smooth(prog(lt, at - .7, .45)); _pardal(p, -90 + (x1 + 30) * w_, 820 + (y1 - 820) * w_ ** 2, 1.25, t, 1 - .7 * w_)
         else: w_ = prog(lt, at + .08, 1.1); _pardal(p, x1 - 60 + 200 * w_ ** 2, y1 - 560 * w_, 1.25 + .3 * w_, t, 1, bb); u < .3 and p.star(x1, y1 - 40, 90 * (1 - u / .3), WHITE)
+        for j, (bx_, d_) in enumerate(((430, .85), (700, 1.1))):          # second beat: its friends heard about it
+            w_ = smooth(prog(u, d_, .4)); w_ > 0 and _pardal(p, -90 + (bx_ + 90) * w_, 760 + (1222 - 760) * w_ ** 2 - 14 * abs(math.sin(t * 8 + j)) * (w_ >= 1), 1.05, t + j, 1 - w_)
         if u > .25 and v.get("diu", "MY DUMPLING!"): bafarada(p, 330, 770, v.get("diu", "MY DUMPLING!"), (226, 890), ease_back(prog(u, .25, .2)), size=58)
 SETS.update(taules=taules)
 EVENTS.update(taules=lambda v, d, f: [(float(a) + .18, "thud") for a in (v.get("ats") or [.3 + d * .5 * k / max(1, len(v.get("plats", [1] * 3)[:3])) for k in range(len(v.get("plats", [1] * 3)[:3]))])] + ([(v.get("at", d * .7) - .6, "whoosh"), (v.get("at", d * .7), "pop")] if v.get("at", 1) is not None else []))
