@@ -7,7 +7,7 @@ from .toonkit import *
 from .toonkit import WHITE, YEL, INK, dark, light, mix, ol, poly, soft, spline, inside, layer, grad
 from .toonparts import sky, tree, board, tv_tower
 from .caricatura import figure, cast, piece, bones, head
-from . import kiez
+from . import kiez, barris
 from .storytoons import _k, _bump, smooth, bear, fig, lit, beam, TALK
 R = random.Random
 DAY = dict(amb=(255, 236, 214), ka=.05); NIT = dict(amb=(96, 80, 150), ka=.30)
@@ -41,7 +41,7 @@ def _fons(p, day, y=1236, things=(), t=0, k=0, blur=0):
     if blur: p.c.save(); p.c.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.Blur(blur, blur)))
     if day > .5: p.rr(0, 0, W, H, 0, grad(0, 1240, (126, 190, 232), (250, 232, 206)), None)
     else: sky(p, 0)
-    tv_tower(p, 838, y - 300, .98, day < .5); kiez.carrer(p, day, y, .50, k); p.image(kiez.voravia(0.0), 0, y); day > 0 and p.image(kiez.voravia(1.0), 0, y, a=day)
+    n_ = barris.tria(); n_ in ('altbau', 'hochbahn', 'platte') and tv_tower(p, 838, y - 300, .98, day < .5); barris.lloc(p, n_, day, y, t, k); p.image(kiez.voravia(0.0), 0, y); day > 0 and p.image(kiez.voravia(1.0), 0, y, a=day)
     for n, x, s in things: p.ell(x, y + 34, 84 * s, 11, (10, 6, 24), None, a=.35, blur=7); kiez.THINGS[n](p, x, y + 34, s, t)
     if blur: p.c.restore(); p.c.restore()
 

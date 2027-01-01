@@ -61,16 +61,20 @@ def scooter(p, x, y, s, t, c=(70, 200, 150), blink=0.0, roll=1.0):
         p.ell(-138, -62, 8, None, (255, 60, 60), INK, 3)
         if blink: f = math.sin(t * 13) > 0; p.ell(122, -300, 13, None, (255, 170, 30) if f else (130, 86, 40), INK, 4); p.glow(122, -300, 130, (255, 170, 40), .95) if f else None
 
-@functools.lru_cache(2)
-def _street():
+def _tria():
+    from . import barris
+    return barris.tria(1)
+@functools.lru_cache(8)
+def _street(nom=None):
     """Old Berlin fronts by day, 1080 x 1240."""
-    from . import kiez
-    def d(p): p.rr(0, 0, W, 1240, 0, grad(0, 1240, (120, 186, 232), (244, 232, 214)), None); kiez.carrer(p, 1.0, 1240, .60, 0)
+    from . import kiez, barris
+    nom = nom or "altbau"
+    def d(p): p.rr(0, 0, W, 1240, 0, grad(0, 1240, (120, 186, 232), (244, 232, 214)), None); kiez.carrer(p, 1.0, 1240, .60, 0) if nom == "altbau" else barris.lloc(p, nom, 1.0, 1240, -1.25)
     return layer(W, 1240, d)
 
 def patinet(p, lt, dur, v, t, first):
     """E-scooters. mode "dos": two people on one scooter, a police hand and the fine tag land at `at` (txt) · "vorera": riding on the pavement between pedestrians, tag at `at` · "fletxa": red light with the green arrow sign: the scooter stops, then turns right at `at` · "blinker": indicators flash from `at`."""
-    m = v.get("mode", "dos"); at = v.get("at", 1.6); go = m in ("dos", "vorera"); p.image(_street()); 
+    m = v.get("mode", "dos"); at = v.get("at", 1.6); go = m in ("dos", "vorera"); p.image(_street(_tria())); 
     p.rr(-20, 1226, W + 20, 1396, 0, grad(1226, 1396, (196, 190, 196), (170, 160, 172)), INK, 6); [p.line([(x + 40, 1230), (x - 20, 1394)], (140, 130, 146), 4, .8) for x in range(-40, 1200, 120)]; p.line([(0, 1308), (W, 1308)], (140, 130, 146), 4, .8)
     p.rr(-20, 1396, W + 20, H, 0, grad(1396, H, (92, 92, 112), (44, 42, 62)), INK, 7); off = (t * 420) % 260 if go and lt < at else 0
     for k in range(-1, 6): p.poly([(k * 260 - off, 1640), (k * 260 + 130 - off, 1640), (k * 260 + 110 - off, 1664), (k * 260 - 24 - off, 1664)], (240, 238, 230), None, a=.85)
@@ -183,7 +187,7 @@ def dni(p, lt, dur, v, t, first):
     """Your ID card moves into the phone. mode "" (default): the card flies in at `at`, tick · "policia": the officer wants to see the plastic card: phone crossed out (no), card shown (ok) · "pin": the six stars of the PIN pop up, starting at `at`."""
     m = v.get("mode", ""); at = v.get("at", 1.5); p.image(decor.room_wall((92, 104, 190), .9, 4)) if m == "x" else None
     if m == "policia":
-        no, ok = v.get("no", 1.2), v.get("ok", 2.4); p.image(_street()); p.rr(-20, 1226, W + 20, H, 0, grad(1226, H, (190, 184, 194), (92, 84, 112)), INK, 6); [p.line([(540 + k * 110, 1230), (540 + k * 250, H)], (140, 130, 146), 4, .8) for k in range(-7, 8)]
+        no, ok = v.get("no", 1.2), v.get("ok", 2.4); p.image(_street(_tria())); p.rr(-20, 1226, W + 20, H, 0, grad(1226, H, (190, 184, 194), (92, 84, 112)), INK, 6); [p.line([(540 + k * 110, 1230), (540 + k * 250, H)], (140, 130, 146), 4, .8) for k in range(-7, 8)]
         a, b = lt >= no, lt >= ok; shadow(p, 290, 1520, 90); shadow(p, 800, 1520, 90)
         person(p, 800, 1520, 1.34, seed=8, t=t, flip=True, arms=(-60, 30 if b else 60), face="smile" if b else "flat", brow=0 if b else .7, cut="jacket", top=(44, 74, 140), style="cap", hair=(30, 34, 60), beard=False, glasses=False, extra=9)
         person(p, 290, 1520, 1.34, seed=13, t=t, arms=(-50, 40), face="open" if b else ("o" if a else "smile"), eyes_="happy" if b else ("shock" if a else "open"), glasses=False, hold=None if b else phone)

@@ -1351,7 +1351,7 @@ def candau(p, lt, dur, v, t, first):
     if day < .5: r = R(9); [p.ell(r.random() * W, r.random() * 800, 2.4, None, WHITE, None, a=(1 - 2 * day) * r.random()) for _ in range(60)]
     arc = (ph + .5) % 1; x, y = -100 + 1280 * arc, 900 - 420 * math.sin(math.pi * arc); s_ = u < 1 and day > .5 or u >= 1; x, y = (840, 560) if u >= 1 else (x, y); p.glow(x, y, 300, (255, 226, 140) if s_ else (190, 200, 255), .8); p.ell(x, y, 66, None, (255, 240, 180) if s_ else (236, 238, 255), None)
     # houses across the street, windows light up at night
-    kiez.carrer(p, day, 1306, .56, 1); p.image(kiez.voravia(0.0), 0, 1300); day > .01 and p.image(kiez.voravia(1.0), 0, 1300, a=day)
+    from . import barris; n_ = barris.tria(2); kiez.carrer(p, day, 1306, .56, 1) if n_ == 'altbau' else barris.lloc(p, n_, day, 1306, t); p.image(kiez.voravia(0.0), 0, 1300); day > .01 and p.image(kiez.voravia(1.0), 0, 1300, a=day)
     if u < 1:          # people as blurred streaks: time is racing
         for q in range(5): w_ = (t * (2.2 + .3 * q) + q * .37) % 1.3 - .15; xx = W * (w_ if q % 2 else 1 - w_); [p.limb([(xx - 26 * i * (1 if q % 2 else -1), 1010), (xx - 26 * i * (1 if q % 2 else -1), 1300)], NEON[q % 5], 60, None, 0, a=.16) if False else p.ell(xx - 30 * i * (1 if q % 2 else -1), 1170, 34, 130, mix(NEON[q % 5], (40, 30, 80), .5 * (1 - day)), None, a=.20 - .03 * i, blur=9) for i in range(5)]
     am = mix((70, 60, 150), (255, 230, 200), day); ky = [(mix((150, 160, 255), (255, 244, 200), day), -6, -7, .9)]

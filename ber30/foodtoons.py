@@ -3,6 +3,7 @@ import functools, math
 import skia
 from .common import W, H, clamp, ease_out, ease_back, prog
 from .toonkit import *
+from .toonkit import NOW
 from .toonparts import *
 from . import decor, kiez
 from .cartoon import _seed, _cloud, confetti
@@ -40,7 +41,7 @@ def olla(p, lt, dur, v, t, first):
     [p.star(560 + 60 * k, 1276, 13, (180, 110, 60), 6) for k in (4,)]
 def tancat(p, lt, dur, v, t, first):
     """A restaurant door. mode "pausa": the CLOSED sign with the hours drops in front of a hungry guest (at; a = text) · "obre": the door opens and the first in line get the table (at)."""
-    m = v.get("mode", "pausa"); at = v.get("at", 1.2); C = tuple(v.get("col", (180, 60, 60))); day = float(v.get("day", 1)); op = ease_out(prog(lt, at, .4)) if m == "obre" else 0; c = mix((80, 66, 100), (232, 212, 176), day); p.image(kiez.facana(round(day, 1)), 0, 0); ground(p, 1236, day)
+    m = v.get("mode", "pausa"); at = v.get("at", 1.2); C = tuple(v.get("col", (180, 60, 60))); day = float(v.get("day", 1)); op = ease_out(prog(lt, at, .4)) if m == "obre" else 0; c = mix((80, 66, 100), (232, 212, 176), day); p.image(kiez.facana(round(day, 1), int(NOW.get('seed') or 0) % 5), 0, 0); ground(p, 1236, day)
     p.rr(60, 860, 1020, 1240, 6, C, ol(C), 8); p.poly([(30, 860), (1050, 860), (1010, 760), (70, 760)], light(C, .15), ol(C), 7); [p.poly([(30 + 146 * k, 860), (103 + 146 * k, 860), (112 + 134 * k, 760), (70 + 134 * k + 0, 760)], WHITE, None, a=.85) for k in range(7)]
     lit = (255, 220, 140) if m == "obre" and lt > at else mix((50, 40, 70), (110, 130, 146), day); [p.rr(a, 910, b, 1160, 6, lit, ol(C), 8) for a, b in ((100, 380), (700, 980))]; [p.rr(a + 20, 1100, a + 250, 1116, 3, (150, 100, 70), None) for a in (110, 710)]; _dr(p, 540, 1240, op, t)
     for a, b in ((106, 374), (706, 974)): [(p.line([(x, 912), (x, 950)], INK, 4), p.poly([(x - 22, 972), (x + 22, 972), (x + 12, 948), (x - 12, 948)], (250, 214, 130), INK, 3), p.glow(x, 976, 90, (255, 220, 130), .5)) for x in (a + 60, b - 60)]; p.rr(a + 60, 1076, a + 200, 1090, 3, (150, 100, 70), INK, 4); [p.rr(x, 1090, x + 10, 1156, 0, (150, 100, 70), INK, 3) for x in (a + 76, a + 176)]; p.ell(a + 130, 1070, 26, 7, WHITE, INK, 3); p.poly([(a + 10, 1158), (a + 110, 912), (a + 150, 912), (a + 50, 1158)], WHITE, None, a=.2)

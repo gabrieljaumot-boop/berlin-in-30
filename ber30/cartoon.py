@@ -116,7 +116,7 @@ DEPTH = {"torre": dict(bokeh=0), "barres": dict(bokeh=0), "linia": dict(bokeh=0)
 CLOSER = dict(amt=1.2, punks=1.2, turo=1.22, pont=1.2, alex=1.18, tren_vell=1.18, jutge=1.2, biblio=1.14, sabates=1.18, khinkali=1.1, olla=1.14, forn=1.14, biang=1.16, compartir=1.1, plom=1.16, casino=1.16, coets=1.18, roda=1.1, peixera=1.12, got=1.18, altar=1.16, llit=1.18, club=1.12, taverna=1.1, sbahn_nit=1.08, lavabo=1.08)          # older sets whose people stood small at the bottom: the camera steps nearer (feet stay at y 1440). Toon "closer": 1 = as before
 def frame(v, lt, dur, first=False, t=None):
     """One full-screen frame (PIL RGB). v["shade"] 0..1: darkens the area behind the text."""
-    check(v); toonkit.SHIFT[0] = v.get("_shift", 0); toonkit.NOW.update(set=v["set"], seed=v.get("seed"), kiez=v.get("kiez"), t=lt if t is None else t)
+    check(v); toonkit.SHIFT[0] = v.get("_shift", 0); toonkit.NOW.update(set=v["set"], seed=v["seed"] if v.get("seed") is not None else v.get("_shift"), kiez=v.get("kiez"), lloc=v.get("lloc"), t=lt if t is None else t)
     if "s" not in _surf: _surf["s"] = skia.Surface(W, H)
     s = _surf["s"]; c = s.getCanvas(); c.resetMatrix(); c.clear(0xff101020); p = Pen(c); T = lt if t is None else t
     full = v.get("_photo") and v.get("photo_full") and v.get("photo_at", 0) + .16 <= lt < v.get("photo_until", 1e9) - .16      # the photo hides the drawing completely

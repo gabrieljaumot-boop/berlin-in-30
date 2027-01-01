@@ -170,9 +170,9 @@ def wannsee(p, lt, dur, v, t, first):
     if lt > at + .6 and v.get("diu", "NEXT, PLEASE!"): bafarada(p, 200, 700, v.get("diu", "NEXT, PLEASE!"), (478, 1160), ease_back(prog(lt, at + .7, .25)), size=56)
 
 # ------------------------------------------------------------------ 4. above Kottbusser Tor
-def _cases(p, day, t):
+def _cases(p, day, t, cel=True):
     L = lambda k, c: (255, 212, 128) if day < .5 and (k * 7) % 3 else c; m = lambda c: mix(mix(c, (40, 34, 84), .68), c, day)
-    p.rr(-20, 0, 1100, 1100, 0, grad(600, 1000, mix((26, 22, 66), (176, 200, 220), day), mix((110, 70, 120), (240, 236, 228), day)), None); kiez.tv_far(p, 400, 840, .5, day < .5)
+    if cel: p.rr(-20, 0, 1100, 1100, 0, grad(600, 1000, mix((26, 22, 66), (176, 200, 220), day), mix((110, 70, 120), (240, 236, 228), day)), None); kiez.tv_far(p, 400, 840, .5, day < .5)
     for X, n, y0, k0 in ((-40, 4, 700, 0), (860, 3, 640, 40)):          # the curved white block
         for j in range(8):
             for i in range(n): x, y = X + 92 * i, y0 + 56 * j + 9 * i * (1 if X < 0 else -1); p.rr(x, y, x + 92, y + 56, 0, m((232, 228, 216)), INK, 3); p.rr(x + 10, y + 6, x + 82, y + 30, 1, L(i + 4 * j + k0, m((104, 124, 140))), INK, 2.6); p.rr(x + 4, y + 31, x + 88, y + 53, 2, m([(226, 190, 90), (210, 206, 196), (200, 110, 80)][(i * 2 + j) % 3 if (i + j) % 2 else 1]), INK, 3); (i * 3 + j) % 4 == 0 and p.ell(x + 74, y + 30, 10, None, WHITE, INK, 2.6)
