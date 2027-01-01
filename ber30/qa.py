@@ -152,6 +152,9 @@ def check(story_path):
 
     # ---- images (Gabriel's rule + freshness + sharpness)
     used = recent_photos(story_path); seen = set()
+    from . import dibuixos          # 1 Jan 2027 (Gabriel: every drawing must say "this is Berlin" at a glance)
+    for k, s_ in enumerate(sc):
+        if (s_.get("toon") or {}).get("set") in dibuixos.GENERIC: z = [q[0] for q in dibuixos.suggest(s_.get("say", "") + " " + s_.get("show", ""), 3)]; Wn.append(f"scene {k + 1}: the drawing '{s_['toon']['set']}' could be any city. " + (f"Try {', '.join(z)}" if z else "Use one that shows Berlin (python -m ber30.dibuixos)"))
     if any(s.get("toon") for s in sc) and not any(s.get("photo") for s in sc): B.append("illustrated reel without any real photo (Gabriel: about 20% real pictures)")
     for k, s in enumerate(sc):
         ph = s.get("photo")
