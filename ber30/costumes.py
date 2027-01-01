@@ -3,18 +3,6 @@ Berlin things are drawn from photos in assets/photos: the TV tower's steel ball 
 from .tailor import *
 from .wardrobe import outfit, hat
 
-def paws(p): [p.rr(22 * sd - 11.5, 127, 22 * sd + 11.5, 138.8, 5.8, FUR_D) or [p.ell(22 * sd + q, 135, 1.9, 2.1, (70, 42, 26), None) for q in (-5.2, 0, 5.2)] for sd in (-1, 1)]
-def suitlegs(p, col, toe=None): trousers(p, col); shoes(p, col, toe, "paw")
-def tail(p, pts, col, rad, tip=None, n=46):
-    """A fluffy tail: rad(u) = half its width at u (0 root, 1 tip), tip = (colour, from u)."""
-    m = skia.PathMeasure(spline(pts), False); L = m.getLength(); q = [m.getPosTan(L * k / n)[0] for k in range(n + 1)]
-    for o in (1, 0):
-        for k, z in enumerate(q): u = k / n; p.ell(z.x(), z.y(), rad(u) + 1.5 * o, None, INK if o else (tip[0] if tip and u >= tip[1] else col), None)
-def straps(p, col, x=22, y=80): [p.line([(sd * (x + 2), 60), (sd * x, y)], INK, 6.6) or p.line([(sd * (x + 2), 60), (sd * x, y)], col, 4.4) for sd in (-1, 1)]
-def shade(p, d, k=.2, dx=9):
-    """Soft shadow on the right and the bottom of a costume shape."""
-    with inside(p, d): p.c.save(); p.c.translate(-dx, -4); q = skia.Path(d); q.setFillType(skia.PathFillType.kInverseWinding); p.c.drawPath(q, p.paint((60, 20, 40), k)); p.c.restore()
-
 # ================================================================== food
 @outfit("doenersuit", (226, 178, 112), "lettuce", sleeve=FUR, tags="döner, food reels, street food")
 def _(p, part, C):

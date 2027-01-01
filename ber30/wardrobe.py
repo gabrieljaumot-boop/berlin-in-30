@@ -461,6 +461,7 @@ def _(p): p.path(shape(("M", -34, 2), ("C", -38, -20, -18, -27, 0, -27), ("C", 1
 
 # ------------------------------------------------------------------ plumbing
 from . import costumes as _costumes  # noqa: E402  (adds the food, animal, city and story costumes to OUT and HATS)
+from . import closet as _closet  # noqa: E402  (32 more sets of clothes)
 
 def layer(im, name, part, cx, T, tw, th, col=None, dx=0.0, dy=0.0):
     """Draws one part of an outfit on the sprite."""
