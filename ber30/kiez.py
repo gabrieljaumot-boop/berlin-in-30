@@ -103,13 +103,22 @@ def bici(p, x, y, s=1.0, t=0.0, c=(70, 120, 200)):
         F = [[(-92, -62), (-36, -140), (-8, -62), (-92, -62)], [(-36, -140), (56, -146), (-8, -62)], [(92, -62), (52, -172)]]; [p.line(q, INK, 15) for q in F]; [p.line(q, c, 8) for q in F]; p.line([(-36, -140), (-42, -168)], INK, 9); piece(p, spline([(-72, -172), (-40, -182), (-16, -172), (-40, -164)], True), (40, 36, 46), 3.4); p.curve([(52, -172), (46, -190), (20, -190)], None, INK, 10); p.ell(-8, -62, 14, None, (190, 192, 200), INK, 4)
         piece(p, soft([(44, -190), (104, -190), (96, -148), (50, -148)], 5), (176, 126, 80), 3.8); [p.line([(54 + 12 * i, -186), (56 + 11 * i, -152)], (110, 74, 50), 3) for i in range(4)]; p.curve([(-20, -100), (-38, -70), (-20, -48), (0, -70)], None, INK, 11); p.curve([(-20, -100), (-38, -70), (-20, -48), (0, -70)], None, (250, 90, 60), 5)
 def achteck(p, x, y, s=1.0, t=0.0):
-    """Green cast-iron public toilet with eight sides and a little lantern roof, "Café Achteck"."""
-    c = (40, 104, 74)
+    """Café Achteck, the green eight-sided iron toilet (photos: Alt-Tegel, Chamissoplatz, Unionstraße): plain panels with a small medallion, a band of cast-iron lattice you can see through, flat roof, little lantern on top, a screen before the door."""
+    G = (52, 158, 88); D = dark(G, .28); L_ = light(G, .16)
     with p.at(x, y, s):
-        for a, b, z in ((-190, -96, .18), (-96, 96, 0), (96, 190, .26)):
-            D = poly([(a, 0 if z == 0 else -14 if a < 0 else 0), (b, 0), (b, -330), (a, -330)]); piece(p, D, dark(c, z), 4.6, 0, hi=0); w = b - a; p.rr(a + w * .1, -120, b - w * .1, -16, 3, dark(c, z + .14), INK, 3.4); p.rr(a + w * .1, -300, b - w * .1, -136, 3, dark(c, z + .06), INK, 3.4); m = (a + b) / 2; [p.ell(m, -218, r * w / 190, r * 1.1, None, light(c, .35 - z), 4) for r in (62, 42, 20)]; [p.line([(m, -218), (m + 62 * w / 190 * math.cos(q * .785), -218 + 68 * math.sin(q * .785))], light(c, .35 - z), 3.4) for q in range(8)]
-            [p.ell(a + w * (i + .5) / 6, -322, w / 15, 6, (30, 40, 44), None) for i in range(6)]
-        piece(p, poly([(-206, -330), (206, -330), (196, -356), (-196, -356)]), light(c, .1), 4.6); piece(p, poly([(-186, -356), (186, -356), (70, -414), (-70, -414)]), dark(c, .08), 4.6); [p.line([(a, -356), (a * .38, -414)], INK, 3.6) for a in (-96, 96)]; piece(p, soft([(-62, -414), (62, -414), (56, -446), (-56, -446)], 3), (200, 214, 200), 4, 0); [p.line([(a, -414), (a * .9, -446)], INK, 3.4) for a in (-30, 0, 30)]; piece(p, poly([(-74, -446), (74, -446), (0, -482)]), c, 4.6); p.ell(0, -490, 8, None, c, INK, 4)
+        p.ell(20, 2, 250, 14, (16, 12, 40), None, a=.3); piece(p, soft([(176, -6), (252, -6), (252, -292), (176, -292)], 4), D, 5); [p.line([(214, -286), (214, -12)], dark(G, .45), 3)]; [p.path(spline([(x_ - 9, -292), (x_, -312), (x_ + 9, -292)], False), D, INK, 3) for x_ in (186, 204, 222, 240)]
+        for x0, x1, c in ((-196, -92, D), (-92, 92, G), (92, 196, dark(G, .14))):
+            k = (x1 - x0); p.poly([(x0, -4 if x0 > -190 else -14), (x1, -4 if x1 < 190 else -14), (x1, -412), (x0, -412)], c, INK, 5); n = 2 if k > 120 else 1
+            for q in range(n):
+                a, b = x0 + 12 + q * k / n * .98, x0 + (q + 1) * k / n - 8; p.rr(a, -286, b, -26, 3, light(c, .07), INK, 3.2); p.rr(a + 9, -276, b - 9, -36, 2, None, dark(c, .25), 3); m = (a + b) / 2; p.ell(m, -160, 11, 24, light(c, .22), dark(c, .35), 3); p.ell(m, -160, 4, 11, dark(c, .2), None)
+            p.rr(x0 + 4, -400, x1 - 4, -304, 0, (44, 58, 62), None)          # the lattice
+            w_ = k / (3 if k > 120 else 2)
+            for q in range(3 if k > 120 else 2): a, m, b = x0 + q * w_ + 3, x0 + (q + .5) * w_, x0 + (q + 1) * w_ - 3; [p.line(z, L_, 6) for z in ([(a, -400), (b, -304)], [(a, -304), (b, -400)])]; p.ell(m, -352, w_ * .24, 20, None, L_, 5); p.ell(m, -352, 6, None, L_, None)
+            p.rr(x0, -308, x1, -292, 2, L_, INK, 3.4); p.rr(x0, -412, x1, -396, 2, L_, INK, 3.4)
+        [p.path(spline([(q - 15, -412), (q, -386), (q + 15, -412)], False), D, INK, 3) for q in range(-180, 190, 30)]
+        piece(p, poly([(-226, -412), (226, -412), (150, -470), (-150, -470)]), (126, 142, 138), 5); [p.line([(a, -412), (b, -470)], INK, 3, .6) for a, b in ((-96, -64), (96, 64))]; [p.ell(q, -420, 7, None, G, INK, 2.6) for q in range(-210, 220, 42)]
+        piece(p, poly([(-62, -470), (62, -470), (54, -516), (-54, -516)]), G, 4.6); [p.rr(q - 9, -510, q + 9, -476, 7, (44, 58, 62), INK, 2.6) for q in (-32, 0, 32)]; piece(p, spline([(-84, -514), (-40, -538), (0, -562), (40, -538), (84, -514), (0, -508)], True), (126, 142, 138), 4.6, 0); p.ell(0, -566, 9, 13, G, INK, 3.4)
+
 def trabi(p, x, y, s=1.0, t=0.0, c=(150, 206, 214), exp=None):
     """Trabant 601 from the side, nose to the right (photo): thin pillars, pale roof, round lamp in a fat wing, little tail fins."""
     wob = 2.2 * math.sin(t * 26)

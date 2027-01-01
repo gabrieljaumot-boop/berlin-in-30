@@ -868,11 +868,19 @@ def _peix(p, x, y, s, c, t, dirx=1, gorra=False):
     with p.at(x, y, s, rot=3 * math.sin(t * 3 + x), sx=dirx * s, sy=s):
         w_ = 14 * math.sin(t * 8 + x); p.path(spline([(-84, 0), (-140, -40 + w_), (-126, 0), (-140, 40 + w_)], True), dark(c, .15), INK, 5); p.path(spline([(20, -42), (-10, -84), (-50, -36)], True), dark(c, .1), INK, 5); p.path(spline([(104, 4), (40, -48), (-50, -34), (-96, 0), (-50, 34), (40, 46)], True), grad(-50, 50, dark(c, .1), light(c, .35)), INK, 6); [p.curve([(-50 + 26 * k, -14), (-40 + 26 * k, 0), (-50 + 26 * k, 14)], None, dark(c, .3), 4, .7) for k in range(3)]; p.ell(62, -12, 15, None, WHITE, INK, 4); p.ell(66, -12, 7, None, INK, None); p.curve([(96, 12), (84, 18), (74, 14)], None, INK, 4); p.path(spline([(10, 10), (-24, 34), (-6, 6)], True), dark(c, .2), INK, 4)
         if gorra: p.path(spline([(26, -40), (34, -84), (70, -86), (92, -36), (60, -30)], True), (150, 100, 240), INK, 5); p.ell(48, -92, 12, None, (190, 240, 90), INK, 4); p.path(spline([(20, 40), (34, 50), (14, 104 + w_), (-6, 98 + w_)], True), (240, 120, 50), INK, 4)
+def _radom(p, x, y, s=1.0):
+    """Teufelsberg on the horizon: the white domes of the old listening station (photo: NSA-Station Teufelsberg)."""
+    c = (236, 238, 244); d = (150, 156, 176)
+    with p.at(x, y, s):
+        p.path(spline([(-330, 60), (-160, -6), (60, -24), (250, 10), (380, 60)], False), (120, 136, 160), d, 4); p.rr(-112, -60, 70, 0, 2, (96, 140, 176), INK, 4)
+        p.rr(20, -230, 96, -6, 3, c, INK, 4); [p.rr(22, -214 + 42 * k, 94, -196 + 42 * k, 0, (92, 98, 118), None) for k in range(5)]
+        for a, b, r_ in ((58, -270, 56), (-62, -102, 54)):
+            p.ell(a, b, r_, None, c, INK, 4.6); q = [(a + r_ * .5 * math.cos(k * math.pi / 3), b + r_ * .5 * math.sin(k * math.pi / 3)) for k in range(6)]; p.poly(q, None, d, 2.6); [p.line([q[k], (a + r_ * .94 * math.cos(k * math.pi / 3), b + r_ * .94 * math.sin(k * math.pi / 3))], d, 2.6) for k in range(6)]
 @functools.lru_cache(1)
 def _llac():
     """A Berlin lake in January: pines with snow, mist, a jetty; the camera is half under water, so the lower half is green and deep."""
     def d(p):
-        r = R(9); p.rr(0, 0, W, 1180, 0, grad(0, 1180, (120, 158, 208), (214, 214, 236), (255, 226, 214)), None); p.glow(780, 900, 520, (255, 226, 180), .8); p.ell(780, 890, 46, None, (255, 246, 214), None)
+        r = R(9); p.rr(0, 0, W, 1180, 0, grad(0, 1180, (120, 158, 208), (214, 214, 236), (255, 226, 214)), None); p.glow(780, 900, 520, (255, 226, 180), .8); p.ell(780, 890, 46, None, (255, 246, 214), None); _radom(p, 610, 900, .62)
         for z, c in ((0, (170, 180, 208)), (1, (112, 132, 164)), (2, (62, 88, 112))):
             for i in range(26 - 4 * z):
                 x = -30 + (46 + 8 * z) * i + 20 * r.random(); h = 120 + 70 * z + 90 * r.random(); y = 1090 + 14 * z
@@ -1655,7 +1663,7 @@ def _cosa(p, k, s=1.0):
 @functools.lru_cache(1)
 def _hof():
     def d(p):          # a Berlin back yard seen from the ground
-        r = R(9); p.rr(0, 0, W, H, 0, grad(0, 900, (120, 190, 236), (214, 236, 246)), None); vx, vy = 540, 420
+        r = R(9); p.rr(0, 0, W, H, 0, grad(0, 900, (120, 190, 236), (214, 236, 246)), None); vx, vy = 540, 420; kiez.tv_far(p, 420, 860, 1.15, False)
         for sd in (-1, 1):
             X = lambda u: 540 + sd * (190 + 470 * u); Y = lambda u, h: 640 - 40 * u - h * (500 + 900 * u); c = (226, 186, 140) if sd < 0 else (206, 160, 132)
             p.poly([(X(0), Y(0, 0) + 200), (X(1), 1200), (X(1), -900), (X(0), Y(0, 1))], grad(0, W, light(c, .15), dark(c, .1), x=True) if sd < 0 else grad(0, W, dark(c, .3), dark(c, .05), x=True), INK, 6)
@@ -1803,6 +1811,7 @@ def nomina(p, lt, dur, v, t, first):
     T = v.get("trossos", [["INCOME TAX", .11], ["PENSION", .09], ["HEALTH", .09], ["UNEMPLOYMENT", .04]]); at = v.get("at", dur * .72); n = len(T); a0 = v.get("des", dur * .2); st = (at - .1 - a0) / n; done = lt >= at; cx, cy, rx, ry, hh = 540, 1160, 372, 196, 120; r = R(6)
     p.rr(0, 0, W, H, 0, grad(0, 900, (250, 214, 160), (246, 184, 150)), None)          # an office kitchen in the afternoon
     [p.poly([(x, 0), (x + 200, 0), (x - 260, 900), (x - 460, 900)], (255, 240, 200), None, a=.4) for x in (300, 700, 1200)]
+    p.rr(372, 400, 712, 800, 8, WHITE, INK, 8); p.rr(388, 416, 696, 784, 0, grad(416, 640, (140, 200, 236), (232, 240, 236)), None); kiez.vista(p, 388, 360, 696, 624, 1.0); p.line([(542, 404), (542, 796)], WHITE, 12)
     for x0, c in ((70, (90, 150, 170)), (770, (206, 110, 110))):          # folders on a shelf
         p.rr(x0 - 30, 660, x0 + 270, 682, 4, (150, 100, 74), INK, 6); [p.rr(x0 + 48 * q, 500 + 16 * (q % 2), x0 + 44 + 48 * q, 660, 5, mix(c, WHITE, .12 * q), INK, 5) or p.rr(x0 + 10 + 48 * q, 540, x0 + 34 + 48 * q, 584, 3, WHITE, None) for q in range(5)]
     p.rr(0, 930, W, H, 0, grad(930, H, (214, 236, 232), (120, 160, 170)), INK, 8); [p.poly([(x, 934), (x + 60, 934), (x * 1.5 - 210, H), (x * 1.5 - 300, H)], WHITE, None, a=.35) for x in range(-60, 1200, 170)]
@@ -1852,8 +1861,8 @@ def sol(p, lt, dur, v, t, first):
     p.rr(0, 0, W, H, 0, grad(0, hy, M((92, 98, 116), (60, 150, 226)), M((156, 160, 172), (250, 224, 170))), None)
     sx, sy = 560, 790; g > .02 and [p.glow(sx, sy, 1000, (255, 226, 130), .8 * g), [p.poly([(sx, sy), (sx + 1500 * math.cos(q * .3927 + t * .12), sy + 1500 * math.sin(q * .3927 + t * .12)), (sx + 1500 * math.cos(q * .3927 + .16 + t * .12), sy + 1500 * math.sin(q * .3927 + .16 + t * .12))], (255, 244, 190), None, a=.26 * g) for q in range(16)], p.ell(sx, sy, 150 * (1 + .04 * math.sin(t * 5)), None, (255, 222, 90), (240, 160, 50), 8), [p.ell(sx + q * 48, sy - 14, 14, 20, (120, 70, 30), None) for q in (-1, 1)], p.curve([(sx - 50, sy + 32), (sx, sy + 66), (sx + 50, sy + 32)], None, (120, 70, 30), 10), [p.ell(sx + q * 88, sy + 26, 20, 13, (255, 150, 110), None, a=.8) for q in (-1, 1)]]
     r = R(8); c0 = M((112, 116, 134), (150, 150, 190))
-    for i in range(18): x = i * 66 - 20; h = 30 + 70 * r.random(); p.rr(x, hy - h, x + 62, hy + 10, 0, c0, None)
-    p.rr(232, hy - 330, 242, hy, 3, c0, None); p.ell(237, hy - 232, 26, None, light(c0, .1), None); p.line([(237, hy - 400), (237, hy - 320)], c0, 5)
+    from .viatoons import _terminal
+    kiez.tv_far(p, 900, hy, .62, False); _terminal(p, hy, .45 + .55 * g); p.rr(0, 0, W, hy, 0, (120, 126, 146), None, a=.30 * (1 - g))          # the old airport of Tempelhof on the horizon
     p.rr(0, hy, W, H, 0, grad(hy, H, M((120, 128, 118), (150, 196, 96)), M((74, 82, 84), (70, 140, 84))), None); p.poly([(500, hy), (600, hy), (1240, H), (-60, H)], grad(hy, H, M((140, 142, 150), (226, 212, 186)), M((98, 100, 114), (170, 156, 150))), None); [p.poly([(547 - 1.6 * q, hy + q * q * 9), (553 + 1.6 * q, hy + q * q * 9), (556 + 2 * q, hy + q * q * 9 + 20 + 9 * q), (544 - 2 * q, hy + q * q * 9 + 20 + 9 * q)], WHITE, None, a=.7) for q in range(1, 9)]
     # the cloud, a heavy animal that sits on the sun
     lift = g; X, Y = 560 + 120 * lift + 8 * math.sin(t * 1.2), 800 - 585 * lift + 6 * math.sin(t * 1.7); pk = .06 * math.sin(t * 1.7); col = M((186, 190, 204), (250, 250, 255)); p.c.save(); p.c.translate(X, Y); p.c.scale(1.12 + pk * .4 + .10 * _bump(lt, at + (tc or 99) + .25, .3), 1 - pk * .5 - .14 * _bump(lt, at - .18, .3)); p.c.rotate(-7 * lift)
