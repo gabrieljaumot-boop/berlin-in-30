@@ -6,7 +6,7 @@ from .toonkit import *
 from .toonkit import WHITE, YEL, INK, dark, light, mix, ol, poly, soft, spline, inside, layer, grad
 from .toonparts import sky, board
 from .caricatura import cast, piece, op
-from . import kiez
+from . import kiez, barris
 from .storytoons import _bump, smooth, bear, fig, snow, breath, TALK
 from .carestoons import coses, bafarada, alt
 from .viatoons import cap
@@ -301,5 +301,34 @@ def karaoke(p, lt, dur, v, t, first):
         v.get("lletra", "99 LUFT…") and bafarada(p, 250, 1010, v.get("lletra", "ICH BIN EIN\nBÄRLINER!"), (372, 1150), ease_back(prog(lt, .25, .25)), size=54)
     else:
         for k in range(26): q = R(k); u = (lt - at) * (.5 + .5 * q.random()); x = W * q.random(); y = 620 + 700 * u * .8 + 60 * math.sin(t * 2 + k); p.rr(x - 8, y - 8, x + 8, y + 8, 2, U[k % 6], None, a=max(0, 1 - u * .5))
-SETS = dict(karaoke=karaoke, rellotge=rellotge, homes=homes, wannsee=wannsee, kotti=kotti, central=central)
-EVENTS = dict(karaoke=lambda v, d, f: [(v.get('at', d * .45), 'whoosh'), (v.get('at', d * .45) + .5, 'pop')], central=lambda v, d, f: [(v.get('at', d * .55), 'boing')] if v.get('cau', True) else [], rellotge=lambda v, d, f: [(v.get("at", d * .62) + .5, "pop")], homes=lambda v, d, f: [(a, "pop") for a in v.get("ats", [])], wannsee=lambda v, d, f: [(.35, "whoosh"), (.7, "pop"), (v.get("at", d * .5), "whoosh")], kotti=lambda v, d, f: [(v.get("at", d * .5), "whoosh"), (v.get("at", d * .5) + .4, "clack")])
+
+# ------------------------------------------------------------------ 7. something travels through the pink pipes
+def _trac(Q, n=26, r=70):
+    """Points every few px along a polyline with round corners."""
+    d = skia.Path(); d.moveTo(*Q[0]); [d.lineTo(*q) for q in Q[1:]]; o = skia.Path(); skia.Paint(PathEffect=skia.CornerPathEffect.Make(r), Style=skia.Paint.kStroke_Style, StrokeWidth=0).getFillPath(d, o); m = skia.PathMeasure(o, False); L = m.getLength(); return o, [(*map(float, (lambda q: (q[0].x(), q[0].y(), q[1].x(), q[1].y()))(m.getPosTan(L * i / n))),) for i in range(n + 1)], L
+def tuberia(p, lt, dur, v, t, first):
+    """The pink pipes of Berlin swallow something at one end and spit something else out at the other, in front of an old street: entra and surt = [line1, line2] on the two tags (["€3,000", "GROSS"] and ["€2,000", "NET"], checked numbers only) · diu (Bärli at the end) · qui · at (when it pops out) · color of the last tag (bad red, good green: `be`) · lloc."""
+    at = v.get("at", dur * .52); a0 = v.get("entrada", min(.5, at * .25)); day = 0.0 if v.get("nit") else 1.0; c = mix((120, 50, 130), (238, 92, 160), .35 + .65 * day); sky(p, day); [day and p.ell((140 + 460 * k + 12 * lt) % 1300 - 110, 420 + 80 * k, 120, 28, WHITE, None, a=.6, blur=10) for k in range(3)]; barris.lloc(p, barris.tria(3), day, 1240, t, 2); p.image(kiez.voravia(day), 0, 1240)
+    Q = [(170, 800), (170, 1120), (420, 1120), (420, 700), (700, 700), (700, 890), (930, 890), (930, 1090)]; path, P, L = _trac(Q, 90, 84); u = prog(lt, a0 + .25, at - a0 - .25); go = a0 + .25 < lt < at; out = ease_back(prog(lt, at, .3)); sq = math.exp(-5 * (lt - at)) if lt > at else 0
+    for x, y0 in ((420, 1120), (700, 890)): [p.rr(x - 46 + 74 * k, y0 + 24, x - 30 + 74 * k, 1300, 3, (150, 150, 160), INK, 5) for k in (0, 1)]; p.rr(x - 60, y0 + 20, x + 64, y0 + 44, 4, (176, 176, 186), INK, 5)          # supports
+    for w_, col in ((70, INK), (56, c)): p.path(path, None, col, w_)
+    if go:            # the lump that travels inside
+        k = u * 90
+        for w_, col in ((9, INK), (0, c)):
+            for i, (x, y, tx, ty) in enumerate(P): z = 46 * math.exp(-((i - k) / 4.2) ** 2); z > 1.5 and p.ell(x, y, 28 + z + w_ * .75, None, col, None)
+    for (o, col, w_) in (((-10, -12), light(c, .62), 9), ((12, 14), dark(c, .3), 9)): q = skia.Path(path); q.offset(*o); p.path(q, None, col, w_, a=.7)
+    if go:
+        x, y, tx, ty = P[int(min(90, k))]; p.ell(x - 18, y - 24, 24, 13, WHITE, None, a=.75); [p.line([(x + 92 * math.cos(g), y + 92 * math.sin(g)), (x + 118 * math.cos(g), y + 118 * math.sin(g))], WHITE, 6, .8) for g in (t * 3 + 1.05 * j for j in range(6))]
+    for i, vert in ((8, 1), (26, 0), (40, 1), (54, 0), (64, 1), (74, 0)): x, y, tx, ty = P[i]; vert = abs(ty) > abs(tx); p.c.save(); p.c.translate(x, y); p.c.scale(1.5, 1.5); kiez.brida(p, 0, 0, vert, c); p.c.restore()
+    boc = lambda x, y, up, s_: (p.path(skia.Path().addPoly([skia.Point(x - 30, y), skia.Point(x - 62 * s_, y + up * 64), skia.Point(x + 62 * s_, y + up * 64), skia.Point(x + 30, y)], True), c, INK, 7), p.ell(x, y + up * 64, 62 * s_, 15, dark(c, .55), INK, 7))
+    boc(170, 806, -1, 1 + .25 * math.exp(-8 * abs(lt - a0 - .2))); boc(930, 1084, 1, 1 + .5 * sq)
+    def eti(x, y, tx, s_, col, rot=0):
+        if s_ > .03: p.c.save(); p.c.translate(x, y); p.c.rotate(rot); p.c.scale(s_, s_); p.rr(-130, -64, 130, 84, 18, INK, None, a=.3); p.rr(-130, -74, 130, 74, 18, WHITE, INK, 7); p.text(0, -20, tx[0], 86, col, max_w=232); p.text(0, 46, tx[1], 38, INK, max_w=226); p.c.restore()
+    en, su = v.get("entra", ["€3,000", "GROSS"]), v.get("surt", ["€2,000", "NET"]); g = smooth(prog(lt, a0, .3)); eti(170, 610 - 8 * math.sin(t * 3) * (1 - g) + 150 * g, en, 1 - .97 * g, INK, 4 * math.sin(t * 2.4) * (1 - g))
+    col = (28, 140, 80) if v.get("be") else (214, 38, 58); eti(800, 1330 + 10 * sq * math.sin(40 * (lt - at)), su, 1.12 * out, col, -5)
+    if lt > at: [p.ell(930 + 150 * (lt - at) * math.cos(g_) * 1.7, 1170 + 130 * (lt - at) * math.sin(g_), 17 * max(0, 1 - 1.5 * (lt - at)), None, WHITE, INK, 3, a=max(0, 1 - 1.5 * (lt - at))) for g_ in (j * .7 for j in range(9))]
+    am = mix((110, 96, 170), (255, 246, 232), day); hp = lt > at; x, y, *_ = P[int(min(90, max(0, u) * 90))]; gz = (clamp((x - 560) / 300, -1, 1), clamp((y - 1250) / 300, -1, .4)) if not hp else (1, .1)
+    bear(p, 560, 1440, 236, v.get("cara", ("yay" if v.get("be") else "crying") if hp and lt > at + .25 else ("confused" if go else "thinking")), (100, 60) if hp else (20, 60), gz, TALK[0], 0, v.get("roba", "office"), None, None, t, rot=3 * math.sin(t * 2.2), amb=am, ka=.05 + .15 * (1 - day), rims=[((255, 210, 235), 8, -7, .7)], shade=((60, 40, 90), -8, 6, .25), sh=.5)
+    v.get("diu", 1) and hp and bafarada(p, 400, 990, v.get("diu", "WHERE'S\nTHE REST?"), (520, 1150), ease_back(prog(lt, at + .35, .25)), size=54)
+SETS = dict(karaoke=karaoke, tuberia=tuberia, rellotge=rellotge, homes=homes, wannsee=wannsee, kotti=kotti, central=central)
+EVENTS = dict(tuberia=lambda v, d, f: [(v.get('entrada', min(.5, v.get('at', d * .52) * .25)), 'whoosh'), (v.get('at', d * .52), 'pop'), (v.get('at', d * .52) + .05, 'cash')], karaoke=lambda v, d, f: [(v.get('at', d * .45), 'whoosh'), (v.get('at', d * .45) + .5, 'pop')], central=lambda v, d, f: [(v.get('at', d * .55), 'boing')] if v.get('cau', True) else [], rellotge=lambda v, d, f: [(v.get("at", d * .62) + .5, "pop")], homes=lambda v, d, f: [(a, "pop") for a in v.get("ats", [])], wannsee=lambda v, d, f: [(.35, "whoosh"), (.7, "pop"), (v.get("at", d * .5), "whoosh")], kotti=lambda v, d, f: [(v.get("at", d * .5), "whoosh"), (v.get("at", d * .5) + .4, "clack")])
