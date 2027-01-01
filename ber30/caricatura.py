@@ -326,7 +326,7 @@ def head(p, J, L, yaw=0, pitch=0, layer_="front", t=0, face="smile", eyes="open"
             th = (6.2 if st != "bald" else 6.6) * L["brow"]; up = E["brow"] + (E["asym"] * 9 if sd == (1 if seed % 2 else -1) else 0) + (5 if wd else 0); by = ey - er * 1.42 - up * (.9 + .2 * L["eye"]) - (4 if L["glasses"] else 0); ti = E["tilt"] * 8 * sd; hb = dark(hr, .12) if 70 < lum(hr) < 205 and hr not in WILD else (70, 50, 54) if lum(hr) >= 205 or hr in WILD else hr; x0, x1 = X - rx * 1.12, X + rx * 1.12; d = taper([(x0, by - ti), (X, by - 5 - 2 * abs(E["tilt"]) * 0), (x1, by + ti)][::1 if sd > 0 else -1], (th * 1.25, th * 1.15, th * .55)); p.path(d, hb, INK, 2.6)
         if old: [p.curve([(fx(-18), -.62 * H + 8 * z), (fx(0), -.66 * H + 8 * z), (fx(18), -.62 * H + 8 * z)], None, dark(sk, .35), 2.6, .7) for z in range(2)]
         if L["beard"]: zz = .60 * H + py; p.c.save(); p.c.clipPath(F, doAntiAlias=True); p.ell(fx(0, .86) + sg * 2 * A, zz + 1, 25 * (.55 + .45 * cy) * E["width"], 10, dark(sk, .06), None); p.c.restore()
-        mouth_(p, L, E, fx(0, .86) , .60 * H + py, cy, sg, A, sk, talk, old, t, hr, vis, H)
+        E["F"] = F; mouth_(p, L, E, fx(0, .86) , .60 * H + py, cy, sg, A, sk, talk, old, t, hr, vis, H)
         nose_(p, L, nx, ny, sg, A, sk, face)
         if L.get("glitter"): [p.star(X + sd * (4 + 7 * z), ey + er * 1.5 + 6 * (z % 2), 5.5 + 2 * math.sin(t * 9 + z * 2 + sd), L["glitter"], 4) for X, rx, v, sd in C for z in range(3)]
         if face == "cry": [p.path(spline([(X - 5, ey + 16 + 42 * u), (X, ey + 4 + 42 * u), (X + 5, ey + 16 + 42 * u), (X, ey + 24 + 42 * u)], True), (120, 200, 255), INK, 2.8) for X, rx, v, sd in C for u in [(t * 1.3 + sd * .25) % 1]]
@@ -368,7 +368,7 @@ def mouth_(p, L, E, x, y, cy, sg, A, sk, talk, old, t, hr, vis, H):
         p.path(d, None, INK, 4.6)
     if E["tongue"] == 2: d = spline([(x1 - w * .9, y + 6), (x1 - w * .2, y + 2), (x1 - w * .1, y + 20), (x1 - w * .5, y + 26), (x1 - w * .88, y + 19)], True); p.path(d, (240, 110, 126), INK, 3.6)
     if L["tache"]: c = L["hair"]; yy = y - 11 - cu * 1; p.path(spline([(xm, yy - 8), (x1 - 2, yy - 2), (x1 + 11, yy + 6 - cu * 4), (x1 + 2, yy + 8), (xm, yy + 3), (x0 - 2, yy + 8), (x0 - 11, yy + 6 - cu * 4), (x0 + 2, yy - 2)], True), c, INK, 3.6); [p.curve([(xm + z * 8, yy - 3), (xm + z * 13, yy + 4)], None, light(c, .35), 2.8) for z in (-1, 1)]
-    if (E["cheek"] > .5 or old) and abs(cu) > .2: [p.curve([(a + o * 7, b - 15), (a + o * 12, b - 5), (a + o * 9, b + 6)], None, dark(sk, .45), 3.2, .8) for a, b, o in ((x0, cL, -1), (x1, cR, 1)) if vis(o * 30) > .25]
+    with inside(p, E["F"]): (E["cheek"] > .5 or old) and abs(cu) > .2 and [p.curve([(a + o * 7, b - 15), (a + o * 12, b - 5), (a + o * 9, b + 6)], None, dark(sk, .45), 3.2, .8) for a, b, o in ((x0, cL, -1), (x1, cR, 1)) if vis(o * 30) > .25]
 def scribble(p, d, hr, seed, H):
     r = random.Random(seed)
     with inside(p, d): [p.curve([(a - 8, b + 3), (a - 2, b - 7), (a + 7, b - 2), (a + 3, b + 6)], None, light(hr, .32) if z % 3 == 0 else dark(hr, .5), 3.2, .8) for z, (a, b) in enumerate((90 * (2 * r.random() - 1), -H * 1.6 + H * 2.4 * r.random()) for _ in range(58))]
@@ -392,6 +392,12 @@ def hair_front(p, L, F, hair, locks, fx, vis, A, sg, bx, tw, cw, H, R, hr, st, s
         return
     if st == "mohawk": p.path(cap, mix(sk, (70, 60, 80), .25), None, a=.8); x = sy * -6; d = spline([(x - 20, -.50 * H), (x - 26, -H * .9), (x - 34 + lag, -H - 30), (x - 12, -H - 18), (x - 8 + lag, -H - 54), (x + 6, -H - 24), (x + 18 + lag, -H - 50), (x + 16, -H - 16), (x + 36 + lag, -H - 22), (x + 24, -H * .84), (x + 18, -.50 * H)], True) if A < .5 else spline([(wx + sg * 4, -.60 * H)] + [(wx + sg * (10 - 26 * i) + (sg * -8 if i % 2 else 0) + lag, -H * .78 - (46 if i % 2 else 14) + 7 * max(0, i - 3) ** 1.5) for i in range(7)] + [(bx * (tw + 4), .1 * H), (bx * tw * .8, -.3 * H), (0, -.80 * H)], True); hair(d); return
     if st == "perm": n = 9; hair(rounded(cap)); [hair(spline([(a + 15 * math.cos(q * 1.047), b + 14 * math.sin(q * 1.047)) for q in range(6)], True), 3.8) for a, b in [((cw + 4) * math.cos(math.radians(188 + 164 * i / n)) + bx * 6, -H * .18 + (H * .86) * math.sin(math.radians(188 + 164 * i / n))) for i in range(n + 1)] + [(wx - 24, -H * .74), (wx, -H * .78), (wx + 24, -H * .74)]]; return
+    if st in ("short", "quiff", "long", "wavy", "pony", "bun", "topknot", "mullet", "curtains", "braids"):          # loose strands break the edge of the fringe, a few stick out at the crown
+        q = random.Random(seed * 3 + 1); pm = skia.PathMeasure(z, False); n_ = pm.getLength()
+        for u in (.20 + .06 * q.random(), .42 + .08 * q.random(), .70 + .08 * q.random()):
+            a, b = pm.getPosTan(n_ * u)[0]; le = (11 + 8 * q.random()) * (.35 if HT else 1); o = (1 if u < .5 else -1) * (4 + 6 * q.random()); cap = op(cap, op(taper([(a - o, b - 12), (a - o * .2, b + 1), (a + o + lag * .2, b + le)], (11, 8, 1.2)), F, "Intersect"), "Union")
+        if not HT and st not in ("bun", "topknot"):
+            for o in (-1, 1)[:1 + seed % 2]: x = wx * .3 + bx * 16; cap = op(cap, taper([(x, -H + 4), (x + o * 7, -H - 9), (x + o * 20 + lag * .5, -H - 15 - 5 * q.random())], (10, 7, 1.2)), "Union")
     cap = rounded(cap); hair(cap)
     if st in ("afro", "curly"):
         scribble(p, cap, hr, seed, H)
