@@ -20,14 +20,14 @@
   "Frankfurter Tor",
   "Lichterfelde"
  ],
- "pinned_comment": "Source: Berlin police, 1 January 2027 (preliminary numbers). 409 counts arrests and other times police held people. 28 officers were hurt on New Year's duty, 11 more on regular duty. The no-fireworks zones at Alexanderplatz, Sonnenallee and Märkisches Viertel: no special incidents, say the police. The photos are from earlier years. Saw something? Police tips: any station, or 110 in an emergency. How was it on your street?",
+ "pinned_comment": "Source: Berlin police, 1 January 2027 (preliminary numbers). 409 counts arrests and other times police held people. 28 officers were hurt on New Year's duty, 11 more on regular duty. The no-fireworks zones at Alexanderplatz, Sonnenallee and Märkisches Viertel: no special incidents, say the police. The photos and the fire video are from earlier years, the school scene is a drawing. Saw something? Police tips: any station, or 110 in an emergency. How was it on your street?",
  "story_poll": {
   "q": "New Year's Eve on your street:",
   "a": "Calm",
   "b": "Chaos"
  },
  "caption": {
-  "text": "Fireworks blew out a school's windows in Berlin on New Year's Eve 🏫💥\nNew Year's Eve 2026/27 in Berlin: what really happened, in police numbers 🔎\n\n🏫 00:10, Mercatorweg, Lichterfelde: pyrotechnics went off inside a primary school\n👮 409 arrests and other police holds, 294 investigations\n☕ 23:30, Mehringplatz: café windows smashed, a bench burned\n🏍️ Neukölln, Kiehlufer: a bin and 3 motorbikes set on fire\n🛴 Frankfurter Tor: about 20 people threw e-scooters into a fire\n🚑 28 officers hurt on New Year's duty (+ 11 on regular duty)\n🔥 Fire brigade: more than 600 fires in the first 2 hours of 2027\n🎆 Brandenburg Gate: up to 22,000 people, no disruption\n\n⚠️ Preliminary numbers, 1 January 2027\n📷 Photos are from earlier years, drawings show the story\n\n👯 Who slept through all of it?\n\n🐻 Follow @berlinin30 for Berlin news, every day.",
+  "text": "Fireworks blew out a school's windows in Berlin on New Year's Eve 🏫💥\nNew Year's Eve 2026/27 in Berlin: what really happened, in police numbers 🔎\n\n🏫 00:10, Mercatorweg, Lichterfelde: pyrotechnics went off inside a primary school\n👮 409 arrests and other police holds, 294 investigations\n☕ 23:30, Mehringplatz: café windows smashed, a bench burned\n🏍️ Neukölln, Kiehlufer: a bin and 3 motorbikes set on fire\n🛴 Frankfurter Tor: about 20 people threw e-scooters into a fire\n🚑 28 officers hurt on New Year's duty (+ 11 on regular duty)\n🔥 Fire brigade: more than 600 fires in the first 2 hours of 2027\n🎆 Brandenburg Gate: up to 22,000 people, no disruption\n\n⚠️ Preliminary numbers, 1 January 2027\n📸 Speed camera blown up at Mehringdamm, too\n📷 Photos and the fire video are from earlier years, the school scene is drawn\n\n👯 Who slept through all of it?\n\n🐻 Follow @berlinin30 for Berlin news, every day.",
   "hashtags": [
    "Berlin",
    "BerlinNews",
@@ -71,12 +71,10 @@
    "emotion": "shock",
    "move": "shake",
    "jump": true,
-   "photo": "File:Berlin-Mitte from Drachenberg during new year celebration 2023 28.jpg",
    "toon": {
     "set": "aula",
-    "photo_full": true,
-    "photo_at": -1,
-    "photo_until": "@beat"
+    "des": -0.5,
+    "at": 0.3
    }
   },
   {
@@ -111,16 +109,16 @@
     "from": "near",
     "pins": [
      {
-      "lat": 52.4982,
-      "lon": 13.3915,
+      "lat": 52.499,
+      "lon": 13.3917,
       "label": "Mehringplatz",
       "sub": "Café smashed",
       "icon": "alert",
       "color": "red"
      },
      {
-      "lat": 52.4797,
-      "lon": 13.449,
+      "lat": 52.4796,
+      "lon": 13.4555,
       "label": "Kiehlufer",
       "sub": "3 motorbikes",
       "icon": "alert",
@@ -167,7 +165,8 @@
    "pose": "point_up",
    "emotion": "shock",
    "move": "bounce",
-   "photo": "File:Berlin - Frankfurter Tor.jpg"
+   "photo": "File:LHF 20-12 im Einsatz 20140926 5.jpg",
+   "video": "File:Live Feuerwehr Berlin.webm"
   },
   {
    "say": "But at Brandenburg Gate? Up to twenty-two thousand people, and no trouble.",
