@@ -171,7 +171,7 @@ def versus(img, lt, dur, v, t, inst):
     if v.get("change"):
         p = ease_back(prog(lt, v.get("change_at", min(2.2, dur * 0.55)), 0.35))
         pill(img, v["change"], W / 2, 960, _col(v, "change_color", "red"), WHITE, size=70, scale=p)
-    text(img, "→", font(MONT, 70, "Black"), W / 2, 765, WHITE, alpha=ease_out(prog(lt, 0.8, 0.3)))
+    if v.get("arrow", True): text(img, "→", font(MONT, 70, "Black"), W / 2, 765, WHITE, alpha=ease_out(prog(lt, 0.8, 0.3)))
 
 def cta(img, lt, dur, v, t, inst):
     """v: line1, line2, bubble, follow_at (seconds; default dur-1.8)"""
