@@ -1,0 +1,203 @@
+{
+ "tts": "barli",
+ "dim": 0.34,
+ "zoom": 0.16,
+ "slug": "what-happened",
+ "topic": "news",
+ "seed": 5303,
+ "outfit": "detective",
+ "hook_lift": 0.2,
+ "archive": true,
+ "teaser": {
+  "text": "WHERE WAS IT CALM?",
+  "from": 1,
+  "to": 4
+ },
+ "send_to": "the friend who slept through New Year's Eve in Berlin",
+ "german": [
+  "Mehringplatz",
+  "Neukölln",
+  "Frankfurter Tor",
+  "Lichterfelde"
+ ],
+ "pinned_comment": "Source: Berlin police, 1 January 2027 (preliminary numbers). 409 counts arrests and other times police held people. 28 officers were hurt on New Year's duty, 11 more on regular duty. The no-fireworks zones at Alexanderplatz, Sonnenallee and Märkisches Viertel: no special incidents, say the police. The photos are from earlier years. Saw something? Police tips: any station, or 110 in an emergency. How was it on your street?",
+ "story_poll": {
+  "q": "New Year's Eve on your street:",
+  "a": "Calm",
+  "b": "Chaos"
+ },
+ "caption": {
+  "text": "Fireworks blew out a school's windows in Berlin on New Year's Eve 🏫💥\nNew Year's Eve 2026/27 in Berlin: what really happened, in police numbers 🔎\n\n🏫 00:10, Mercatorweg, Lichterfelde: pyrotechnics went off inside a primary school\n👮 409 arrests and other police holds, 294 investigations\n☕ 23:30, Mehringplatz: café windows smashed, a bench burned\n🏍️ Neukölln, Kiehlufer: a bin and 3 motorbikes set on fire\n🛴 Frankfurter Tor: about 20 people threw e-scooters into a fire\n🚑 28 officers hurt on New Year's duty (+ 11 on regular duty)\n🔥 Fire brigade: more than 600 fires in the first 2 hours of 2027\n🎆 Brandenburg Gate: up to 22,000 people, no disruption\n\n⚠️ Preliminary numbers, 1 January 2027\n📷 Photos are from earlier years, drawings show the story\n\n👯 Who slept through all of it?\n\n🐻 Follow @berlinin30 for Berlin news, every day.",
+  "hashtags": [
+   "Berlin",
+   "BerlinNews",
+   "Silvester",
+   "Neukölln",
+   "Friedrichshain"
+  ],
+  "alt_text": "Animated Berlin bear sums up New Year's Eve 2026/27 in Berlin with police numbers: 409 detentions, 294 investigations, 28 officers hurt, a school damaged in Lichterfelde, and a calm party at the Brandenburg Gate."
+ },
+ "sources": [
+  {
+   "name": "Berlin police, 1 January 2027",
+   "url": "https://www.berlin.de/polizei/polizeimeldungen/2027/pressemitteilung.1757361.php"
+  },
+  {
+   "name": "Tagesspiegel/dpa: fire brigade",
+   "url": "https://www.tagesspiegel.de/berlin/dpa-berliner-feuerwehr-ruckt-an-silvester-zu-mehr-als-tausend-einsatzen-aus-16472379.html"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Fireworks blew the windows out of a Berlin school. Ten minutes into the new year.",
+   "show": "Fireworks blew the windows out of a Berlin school. 10 minutes into the new year.",
+   "visual": {
+    "type": "hook",
+    "sticker": "BERLIN NEWS",
+    "lines": [
+     "SCHOOL",
+     "WINDOWS GONE"
+    ],
+    "lines2": [
+     "10 MINUTES",
+     "INTO 2027"
+    ],
+    "hot": [
+     "WINDOWS GONE",
+     "INTO 2027"
+    ]
+   },
+   "pose": "surprised",
+   "emotion": "shock",
+   "move": "shake",
+   "jump": true,
+   "photo": "File:Berlin-Mitte from Drachenberg during new year celebration 2023 28.jpg",
+   "toon": {
+    "set": "aula",
+    "photo_full": true,
+    "photo_at": -1,
+    "photo_until": "@beat"
+   }
+  },
+  {
+   "say": "That night, police detained people four hundred nine times. And opened two hundred ninety-four investigations.",
+   "show": "That night, police detained people 409 times. And opened 294 investigations.",
+   "visual": {
+    "type": "versus",
+    "kicker": "ALL OF BERLIN",
+    "left": {
+     "label": "Detentions",
+     "value": "409"
+    },
+    "right": {
+     "label": "Investigations",
+     "value": "294"
+    },
+    "arrow": false
+   },
+   "pose": "explain",
+   "emotion": "dizzy",
+   "move": "slide",
+   "photo": "File:Polizei Berlin 01.jpg"
+  },
+  {
+   "say": "At Mehringplatz, a café was smashed. In Neukölln, three motorbikes burned. At Frankfurter Tor, e-scooters went into a fire.",
+   "show": "At Mehringplatz, a café was smashed. In Neukölln, 3 motorbikes burned. At Frankfurter Tor, e-scooters went into a fire.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "kicker": "WHERE?",
+    "view": "tour",
+    "from": "near",
+    "pins": [
+     {
+      "lat": 52.4982,
+      "lon": 13.3915,
+      "label": "Mehringplatz",
+      "sub": "Café smashed",
+      "icon": "alert",
+      "color": "red"
+     },
+     {
+      "lat": 52.4797,
+      "lon": 13.449,
+      "label": "Kiehlufer",
+      "sub": "3 motorbikes",
+      "icon": "alert",
+      "color": "orange"
+     },
+     {
+      "lat": 52.5158,
+      "lon": 13.454,
+      "label": "Frankfurter Tor",
+      "sub": "E-scooters",
+      "icon": "alert",
+      "color": "purple"
+     }
+    ]
+   },
+   "pose": "explain",
+   "emotion": "worried",
+   "move": "bounce",
+   "bear_x": 900
+  },
+  {
+   "say": "Twenty-eight officers were hurt on New Year's duty. One was hit in the head by a rocket.",
+   "show": "28 officers were hurt on New Year's duty. One was hit in the head by a rocket.",
+   "visual": {
+    "type": "number",
+    "value": "28",
+    "label": "OFFICERS HURT",
+    "sub": "New Year's operation, police figures"
+   },
+   "pose": "explain",
+   "emotion": "sad",
+   "move": "slide",
+   "photo": "File:Polizei Berlin 02.jpg"
+  },
+  {
+   "say": "The fire brigade: more than six hundred fires in just two hours.",
+   "show": "The fire brigade: more than 600 fires in just 2 hours.",
+   "visual": {
+    "type": "number",
+    "value": "600+",
+    "label": "FIRES",
+    "sub": "Midnight to 2 am"
+   },
+   "pose": "point_up",
+   "emotion": "shock",
+   "move": "bounce",
+   "photo": "File:Berlin - Frankfurter Tor.jpg"
+  },
+  {
+   "say": "But at Brandenburg Gate, up to twenty-two thousand people partied. Without any trouble.",
+   "show": "But at Brandenburg Gate, up to 22,000 people partied. Without any trouble.",
+   "visual": {
+    "type": "headline",
+    "kicker": "BRANDENBURG GATE",
+    "title": "22,000 PEOPLE, CALM",
+    "sub": "Police: no disruption"
+   },
+   "pose": "celebrate",
+   "emotion": "party",
+   "move": "hop",
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 27.jpg",
+   "photo_b": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg"
+  },
+  {
+   "say": "How was the night on your street? Follow for Berlin news!",
+   "show": "How was the night on your street? Follow for Berlin news!",
+   "visual": {
+    "type": "cta",
+    "line1": "HOW WAS IT",
+    "line2": "ON YOUR STREET?",
+    "verdict": "GLAD IT'S OVER",
+    "follow_reason": "BERLIN NEWS"
+   },
+   "pose": "point_down",
+   "emotion": "wink",
+   "move": "hop",
+   "photo": "File:Berlin-Mitte from Drachenberg during new year celebration 2023 28.jpg"
+  }
+ ]
+}
