@@ -3,6 +3,9 @@ real photos open out of their place on the map and close again, and one object (
 story: "one_shot": true. Every scene: visual {"type": "citymap" (scene 1 too), "shots": [...], "lines", "cuts", "rails", "pins", ...} (bigmap.py) plus, all optional:
   "trains":  [{"kind": "sbahn|ubahn|regio|bus", "line"/"via"/"from"/"to" (a way), "at": s, "secs": s, "bear": true, "stop": .8 (stops there, shaking), "text": "S1"}]
   "windows": [{"use": "photo" | "photo_b" | "video", "place": where it opens, "at": s, "until": s}]
+             "use": "toon" opens the scene's drawing ("toon": {...}, cartoon.py) instead of a photo
+  "fires":   [{"place" / "lat", "lon", "at": s, "kind": "fire" | "hit" | "ok"}]  a flame (burst, green tick) that stays burning on the map until the reel ends
+  "board":   the LED display of "board" reels, as the running clock of the story
   "title":   {"lines": ["NO TRAINS", "FOR 2 WEEKS"], "hot": 1, "at": 0, "until": s}
   "count":   story-level {"label": "WAYS AROUND", "total": 3, "from": scene}; scene "tick": [n, s] fills circle n at second s
   "pill":    {"text": "FOLLOW @BERLININ30", "at": s}
@@ -31,7 +34,7 @@ def prepare(r):
     sc = r.story["scenes"]; cam = None
     for k, s in enumerate(sc):
         dur = r.ends[k] - r.starts[k]; ws = [(w[0] - r.starts[k], w[2]) for ch in r.chunks for w in ch if r.starts[k] - .01 <= w[0] < r.ends[k]]
-        for f in ("visual", "trains", "windows", "title", "tick", "pill", "tree"):
+        for f in ("visual", "trains", "windows", "title", "tick", "pill", "tree", "board", "fires"):
             if s.get(f) is not None: s[f] = _times(s[f], ws, dur)
         v = s["visual"]; v.setdefault("landmarks", True)
         if cam and "from" not in v: v["from_cam"] = cam
@@ -151,6 +154,30 @@ def bigtree(rd, img, sc, k, lt):
         for x0, y0, x1, y1 in ((150, 190, 120, 610), (250, 140, 262, 420), (430, 180, 470, 640), (360, 500, 340, 700)): e.line((x0, y0, x1, y1), fill=(235, 244, 255, 150), width=14)
         paste(img, g, x + 900 * o * o, y - 300 * z * .62 - 700 * (1 - b) - 420 * o, scale=z * .62, rot=sh - 70 * o, alpha=1 - o ** 4)
 
+# ------------------------------------------------------------------ what happened where: marks that stay on the map
+@functools.lru_cache(40)
+def _mark(kind, n):
+    import skia
+    from . import storytoons as st, toonkit as tk
+    sf = skia.Surface(360, 420); c = sf.getCanvas(); c.clear(0); p = tk.Pen(c); t = n / 12
+    if kind == "fire": st._foc(p, 180, 350, .44, t)
+    else:
+        col, k = ((255, 206, 60), 1) if kind == "hit" else ((70, 214, 130), 0); p.glow(180, 250, 170, col, .6); a = .1 * math.sin(t * math.tau)
+        if k: p.poly([(180 + r * math.cos(q * math.pi / 9 + a), 250 + r * math.sin(q * math.pi / 9 + a)) for q in range(18) for r in [(104, 64)[q % 2]]], col, WHITE, 9); p.line([(180, 205), (180, 260)], (30, 26, 60), 20); p.ell(180, 290, 12, None, (30, 26, 60), None)
+        else: p.ell(180, 250, 82, None, col, WHITE, 10); p.line([(142, 252), (170, 282), (222, 220)], WHITE, 20)
+    return Image.fromarray(sf.toarray(colorType=skia.kRGBA_8888_ColorType), "RGBA")
+
+def fires(rd, img, k, lt, t):
+    sc = rd.story["scenes"][k]; c = None
+    for j, s in enumerate(rd.story["scenes"][:k + 1]):
+        for i, q in enumerate(s.get("fires") or []):
+            u = t - rd.starts[j] - q.get("at", 0)
+            if u < 0 and not (j == 0 and q.get("at", 0) <= 0): continue
+            c = c or bigmap.camera(bigmap.plan(sc["visual"], rd.ends[k] - rd.starts[k], k == 0), lt); x, y = (float(z) for z in c.xy(*bigmap.locate(q))); f = ease_back(prog(u, 0, .4)) if u < .4 else 1.0
+            if not (-200 < x < W + 200 and -100 < y < H + 300): continue
+            z = q.get("size", 1.0) * (1.0 if k == j else .62); z = z if k == j else q.get("size", 1.0) * (1 - .38 * ease_out(prog(lt, 0, .8))) if k == j + 1 else z
+            paste(img, _mark(q.get("kind", "fire"), int(t * 12 + 5 * i + 3 * j) % 12 if q.get("kind", "fire") != "fire" else int(t * 12 + 5 * i) % 24), x, y - (140 if q.get("kind", "fire") == "fire" else 40) * z, scale=f * z)
+
 # ------------------------------------------------------------------ photos that open out of the map
 def window(rd, img, sc, k, lt):
     """Returns the credit of the open photo, if any."""
@@ -161,10 +188,14 @@ def window(rd, img, sc, k, lt):
         use = w.get("use", "photo"); key = ("win", k, use)
         if key not in rd.bg.cache:
             from .render import Backgrounds, VideoClip
-            if use == "video": rd.bg.cache[key] = VideoClip(sc["video_path"], W, H, sc.get("video_start", 0.0), sc.get("video_speed", 1.0), w.get("focus", .5))
+            if use == "toon": rd.bg.cache[key] = True
+            elif use == "video": rd.bg.cache[key] = VideoClip(sc["video_path"], W, H, sc.get("video_start", 0.0), sc.get("video_speed", 1.0), w.get("focus", .5))
             else: rd.bg.cache[key] = brand.grade_img(Image.open(sc[use + "_path"]).convert("RGB"), .6)
         src = rd.bg.cache[key]; u = clamp((lt - a) / max(.1, min(b, dur) - a))
-        if use == "video": im = Image.fromarray(brand.grade(src.frame(lt - a).astype(np.float32)).astype(np.uint8))
+        if use == "toon":
+            from . import cartoon
+            im = cartoon.frame(sc["toon"], lt, dur, k == 0)
+        elif use == "video": im = Image.fromarray(brand.grade(src.frame(lt - a).astype(np.float32)).astype(np.uint8))
         else:
             z = max(W / src.width, H / src.height) * (1.04 + .05 * u); cw, ch = W / z, H / z; x0 = (src.width - cw) * w.get("focus", .5) + (u - .5) * w.get("pan", 60); x0 = min(max(0, x0), src.width - cw); y0 = (src.height - ch) * .5
             im = src.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
@@ -174,7 +205,8 @@ def window(rd, img, sc, k, lt):
         if ww < 6 or hh < 6: continue
         rad = int(60 * (1 - f) + 14); m = Image.new("L", (ww, hh), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, ww - 1, hh - 1), min(rad, ww // 2), fill=255)
         ImageDraw.Draw(img).rounded_rectangle((X0 - 10, Y0 - 10, X1 + 10, Y1 + 10), rad + 10, fill=WHITE + (255,)); img.paste(im.resize((ww, hh), Image.BILINEAR), (int(X0), int(Y0)), m)
-        if f > .5: cr = ("Video: " + sc["vcredit"]) if use == "video" and sc.get("vcredit") else "Photo: " + (sc.get("credit_b") if use == "photo_b" else sc.get("credit") or "")
+        if f > .5 and use == "toon": cr = " "
+        elif f > .5: cr = ("Video: " + sc["vcredit"]) if use == "video" and sc.get("vcredit") else "Photo: " + (sc.get("credit_b") if use == "photo_b" else sc.get("credit") or "")
         sc["_open"] = f
     return cr
 
@@ -207,11 +239,12 @@ def small_credit(img, s):
 def frame(rd, t, i):
     from .render import draw_caption
     k, sc = i, rd.story["scenes"][i]; lt = t - rd.starts[k]; dur = rd.ends[k] - rd.starts[k]; sc["_open"] = 0.0
-    img = bigmap.frame(sc["visual"], lt, dur, k == 0).convert("RGBA"); forest(rd, img, k, lt); bigtree(rd, img, sc, k, lt); trains(rd, img, sc, k, lt, t); cr = window(rd, img, sc, k, lt)
+    img = bigmap.frame(sc["visual"], lt, dur, k == 0).convert("RGBA"); forest(rd, img, k, lt); bigtree(rd, img, sc, k, lt); fires(rd, img, k, lt, t); trains(rd, img, sc, k, lt, t); cr = window(rd, img, sc, k, lt)
     if cr and " · " in cr: a, _, l = cr.partition(" · "); cr = re.split(r" from |\(|,| at ", a)[0].strip()[:36] + " · " + l
-    small_credit(img, cr or bigmap.CREDIT)
+    if cr and rd.story.get("archive"): cr = cr.replace("Photo:", "Archive photo:").replace("Video:", "Archive video:")
+    (cr or "x").strip() and small_credit(img, cr or bigmap.CREDIT)
     if k > 0 or t > 2.5: img.alpha_composite(brand.logo(56), (60, 258))
-    title(img, sc, lt, k == 0); counter(rd, img, k, lt, t)
+    board(rd, img, k, lt, t); title(img, sc, lt, k == 0); counter(rd, img, k, lt, t)
     if sc.get("bear", False): rd.mascot.draw(img, t)
     p = sc.get("pill")
     if p and lt >= p["at"]:

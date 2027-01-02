@@ -379,7 +379,7 @@ class Mascot:
         for j, sj in enumerate(self.story["scenes"]):          # photo-card scenes: Bärli steps to the side so the card + its label stay clear
             if j > 0 and (sj.get("_card") or sj.get("_fullbg") or sj["visual"]["type"] == "split"): spots[j % len(spots)] = 905 if j % 2 == 0 else 175
         for j, sj in enumerate(self.story["scenes"]):          # "bear_x" on any illustrated scene: keep him off the joke
-            if j > 0 and (cartoon.spec(sj) or map_spec(sj)) and sj.get("bear_x") is not None: spots[j % len(spots)] = sj["bear_x"]
+            if j > 0 and (cartoon.spec(sj) or map_spec(sj) or sj.get("video_path")) and sj.get("bear_x") is not None: spots[j % len(spots)] = sj["bear_x"]
         mg = int(.97 * size); spots = [max(mg, min(1080 - mg, v)) for v in spots]          # both paws stay on the screen
         cur = spots[k % len(spots)]; prev = spots[(k - 1) % len(spots)] if k > 0 else cur
         u = ease_out(prog(lt, 0.0, 0.55)); hop = math.sin(math.pi * clamp(lt / 0.55)) if prev != cur else 0
@@ -550,7 +550,7 @@ class Renderer:
             import re as _re
             a, _, l = cr.partition(" · "); a = _re.split(r" from |\(|,| at | \d{1,2}:\d\d", a)[0].strip()[:28]
             if not _re.search(r"[A-Za-zÀ-ÿ]{2}", a): a = "Wikimedia Commons user"
-            s = ("Video: " if (cr is sc_.get("vcredit") or (cu and cr is cu.get("vcredit"))) else "Photo: ") + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 480, "SemiBold", 18)
+            s = (("Archive video: " if self.story.get("archive") else "Video: ") if (cr is sc_.get("vcredit") or (cu and cr is cu.get("vcredit"))) else "Archive photo: " if self.story.get("archive") else "Photo: ") + a + (" · " + l if l else ""); f = fit_font(s, MONT, 26, 480, "SemiBold", 18)
             text(img, s, f, W - 150 - text_layer(s, f, WHITE).width / 2, 290, (220, 225, 235))
         d = ImageDraw.Draw(img)
         if not getattr(self, "_still", False) and not clean:     # story-style segmented progress: one segment per scene

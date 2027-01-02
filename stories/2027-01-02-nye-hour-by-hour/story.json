@@ -1,0 +1,641 @@
+{
+ "one_shot": true,
+ "archive": true,
+ "loop": true,
+ "tts": "barli",
+ "slug": "nye-hour-by-hour",
+ "topic": "news",
+ "seed": 417,
+ "outfit": "reporter",
+ "german": [
+  "Friedrichshain",
+  "Mehringplatz",
+  "Neukölln",
+  "Frankfurter Tor",
+  "Lichterfelde"
+ ],
+ "scenes": [
+  {
+   "say": "Someone set off fireworks inside a Berlin primary school. The blast blew the windows out.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "fade": 0.06,
+    "landmarks": true,
+    "shots": [
+     {
+      "lat": 52.4124,
+      "lon": 13.3183,
+      "width": 2600,
+      "at": -1,
+      "secs": 0.1
+     },
+     {
+      "lat": 52.4124,
+      "lon": 13.3183,
+      "width": 5200,
+      "at": 0.5,
+      "secs": 3.5
+     }
+    ]
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "00:10",
+       "SCHOOL"
+      ]
+     ]
+    }
+   ],
+   "toon": {
+    "set": "aula",
+    "des": -0.5,
+    "at": 0.3
+   },
+   "windows": [
+    {
+     "lat": 52.4124,
+     "lon": 13.3183,
+     "use": "toon",
+     "at": -1,
+     "until": "@end-1.0"
+    }
+   ],
+   "fires": [
+    {
+     "lat": 52.4124,
+     "lon": 13.3183,
+     "at": -1
+    }
+   ],
+   "emotion": "shock",
+   "show": "Someone set off fireworks inside a Berlin primary school. The blast blew the windows out."
+  },
+  {
+   "say": "Rewind. Friedrichshain, two marches: one is stopped after fireworks keep hitting police.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "fade": 0.06,
+    "landmarks": true,
+    "shots": [
+     {
+      "lat": 52.5155,
+      "lon": 13.464,
+      "width": 2600,
+      "at": 0,
+      "secs": 2.0
+     }
+    ]
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "<<",
+       "<<"
+      ]
+     ]
+    },
+    {
+     "at": "@Friedrichshain",
+     "rows": [
+      [
+       "EVENING",
+       "2 MARCHES"
+      ]
+     ]
+    }
+   ],
+   "photo": "File:Polizei Berlin 01.jpg",
+   "windows": [
+    {
+     "lat": 52.5155,
+     "lon": 13.464,
+     "use": "photo",
+     "at": "@two",
+     "until": "@keep",
+     "focus": 0.72
+    }
+   ],
+   "fires": [
+    {
+     "lat": 52.5155,
+     "lon": 13.464,
+     "at": "@keep",
+     "kind": "hit"
+    }
+   ],
+   "emotion": "worried",
+   "bear_x": 900,
+   "bear_size": 215,
+   "bear_dy": -110,
+   "move": "bounce",
+   "bear": true,
+   "show": "Rewind. Friedrichshain, two marches: one is stopped after fireworks keep hitting police."
+  },
+  {
+   "say": "Half past eleven: fireworks thrown into a café on Mehringplatz. In Neukölln, three motorbikes burn.",
+   "show": "Half past eleven: fireworks thrown into a café on Mehringplatz. In Neukölln, 3 motorbikes burn.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "fade": 0.06,
+    "landmarks": true,
+    "shots": [
+     {
+      "lat": 52.499,
+      "lon": 13.3917,
+      "width": 1500,
+      "at": 0,
+      "secs": 1.7
+     },
+     {
+      "lat": 52.4796,
+      "lon": 13.4555,
+      "width": 1900,
+      "at": "@Neukölln-0.5",
+      "secs": 1.3
+     }
+    ]
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "23:30",
+       "MEHRINGPLATZ"
+      ]
+     ]
+    },
+    {
+     "at": "@Neukölln-0.2",
+     "rows": [
+      [
+       "23:30",
+       "NEUKÖLLN"
+      ]
+     ]
+    }
+   ],
+   "toon": {
+    "set": "foguera",
+    "mode": "motos",
+    "at": "@burn+0.1"
+   },
+   "windows": [
+    {
+     "lat": 52.4796,
+     "lon": 13.4555,
+     "use": "toon",
+     "at": "@Neukölln+0.5"
+    }
+   ],
+   "fires": [
+    {
+     "lat": 52.499,
+     "lon": 13.3917,
+     "at": "@fireworks"
+    },
+    {
+     "lat": 52.4796,
+     "lon": 13.4555,
+     "at": "@Neukölln"
+    }
+   ],
+   "emotion": "gasp",
+   "bear_x": 900,
+   "bear_size": 215,
+   "bear_dy": -110,
+   "move": "bounce",
+   "bear": true
+  },
+  {
+   "say": "Ten past midnight: the school. Ten minutes later, a rocket hits an officer in the head.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "fade": 0.06,
+    "landmarks": true,
+    "shots": [
+     {
+      "lat": 52.4124,
+      "lon": 13.3183,
+      "width": 3600,
+      "at": 0,
+      "secs": 1.6
+     },
+     {
+      "lat": 52.517,
+      "lon": 13.388,
+      "width": 1700,
+      "at": "@minutes-0.4",
+      "secs": 1.5
+     }
+    ]
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "00:10",
+       "LICHTERFELDE"
+      ]
+     ]
+    },
+    {
+     "at": "@later-0.5",
+     "rows": [
+      [
+       "00:20",
+       "UNTER DEN LINDEN"
+      ]
+     ]
+    }
+   ],
+   "photo": "File:ZDF new year TV show Brandenburg gate for 2021 firework from Unter den Linden 31.jpg",
+   "windows": [
+    {
+     "lat": 52.517,
+     "lon": 13.388,
+     "use": "photo",
+     "at": "@rocket-0.15",
+     "until": "@end-0.5",
+     "focus": 0.62
+    }
+   ],
+   "fires": [
+    {
+     "lat": 52.517,
+     "lon": 13.388,
+     "at": "@rocket-0.3",
+     "kind": "hit"
+    }
+   ],
+   "emotion": "ouch",
+   "bear_x": 900,
+   "bear_size": 215,
+   "bear_dy": -110,
+   "move": "bounce",
+   "bear": true,
+   "show": "Ten past midnight: the school. Ten minutes later, a rocket hits an officer in the head."
+  },
+  {
+   "say": "After half past three, Frankfurter Tor: twenty people throw e-scooters into a fire.",
+   "show": "After half past three, Frankfurter Tor: 20 people throw e-scooters into a fire.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "fade": 0.06,
+    "landmarks": true,
+    "shots": [
+     {
+      "place": "Frankfurter Tor",
+      "width": 1500,
+      "at": 0,
+      "secs": 1.6
+     }
+    ]
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "03:30+",
+       "FRANKFURTER TOR"
+      ]
+     ]
+    }
+   ],
+   "toon": {
+    "set": "foguera",
+    "mode": "patinets",
+    "des": "@throw",
+    "at": "@fire+0.1",
+    "n": 4
+   },
+   "windows": [
+    {
+     "place": "Frankfurter Tor",
+     "use": "toon",
+     "at": "@Frankfurter+0.5"
+    }
+   ],
+   "fires": [
+    {
+     "place": "Frankfurter Tor",
+     "at": 0.5
+    }
+   ],
+   "emotion": "facepalm",
+   "bear_x": 900,
+   "bear_size": 215,
+   "bear_dy": -110,
+   "move": "bounce",
+   "bear": true
+  },
+  {
+   "say": "By morning: four hundred and nine arrests, twenty-eight officers hurt, over six hundred fires.",
+   "show": "By morning: 409 arrests, 28 officers hurt, over 600 fires.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "fade": 0.06,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 2.6,
+      "fit": [
+       {
+        "lat": 52.5155,
+        "lon": 13.464
+       },
+       {
+        "lat": 52.4796,
+        "lon": 13.4555
+       },
+       {
+        "lat": 52.4124,
+        "lon": 13.3183
+       },
+       {
+        "lat": 52.517,
+        "lon": 13.388
+       }
+      ],
+      "head": 190,
+      "foot": 130
+     }
+    ]
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "06:00",
+       "THE BALANCE"
+      ]
+     ]
+    },
+    {
+     "at": "@409",
+     "rows": [
+      [
+       "ARRESTS",
+       "409"
+      ]
+     ]
+    },
+    {
+     "at": "@28",
+     "rows": [
+      [
+       "ARRESTS",
+       "409"
+      ],
+      [
+       "POLICE HURT",
+       "28"
+      ]
+     ]
+    },
+    {
+     "at": "@over",
+     "rows": [
+      [
+       "ARRESTS",
+       "409"
+      ],
+      [
+       "POLICE HURT",
+       "28"
+      ],
+      [
+       "FIRES",
+       "600+"
+      ]
+     ]
+    }
+   ],
+   "emotion": "sad",
+   "bear_x": 900,
+   "bear_size": 215,
+   "bear_dy": -110,
+   "move": "bounce",
+   "bear": true
+  },
+  {
+   "say": "A record? No. Last year had more arrests, and two hundred more fire brigade calls.",
+   "show": "A record? No. Last year had more arrests, and 200 more fire brigade calls.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "fade": 0.06,
+    "landmarks": true,
+    "shots": [
+     {
+      "at": 0,
+      "secs": 3.0,
+      "fit": [
+       {
+        "lat": 52.5155,
+        "lon": 13.464
+       },
+       {
+        "lat": 52.4796,
+        "lon": 13.4555
+       },
+       {
+        "lat": 52.499,
+        "lon": 13.3917
+       },
+       {
+        "lat": 52.517,
+        "lon": 13.388
+       }
+      ],
+      "head": 190,
+      "foot": 130
+     }
+    ]
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "RECORD?",
+       ""
+      ]
+     ]
+    },
+    {
+     "at": "@No",
+     "rows": [
+      [
+       "RECORD?",
+       "NO"
+      ]
+     ],
+     "hot": 0
+    },
+    {
+     "at": "@Last",
+     "rows": [
+      [
+       "LAST YEAR",
+       "420+ ARRESTS"
+      ],
+      [
+       "THIS YEAR",
+       "409"
+      ]
+     ]
+    },
+    {
+     "at": "@200",
+     "rows": [
+      [
+       "LAST YEAR",
+       "1,830 CALLS"
+      ],
+      [
+       "THIS YEAR",
+       "1,611"
+      ]
+     ]
+    }
+   ],
+   "photo": "File:LHF 20-12 im Einsatz 20140926 5.jpg",
+   "windows": [
+    {
+     "lat": 52.499,
+     "lon": 13.3917,
+     "use": "photo",
+     "at": "@200-0.2",
+     "focus": 0.55
+    }
+   ],
+   "emotion": "relieved",
+   "bear_x": 900,
+   "bear_size": 215,
+   "bear_dy": -110,
+   "move": "bounce",
+   "bear": true
+  },
+  {
+   "say": "And at Brandenburg Gate, twenty thousand people partied without trouble. Same city, same night.",
+   "show": "And at Brandenburg Gate, 20,000 people partied without trouble. Same city, same night.",
+   "visual": {
+    "type": "citymap",
+    "theme": "night",
+    "fade": 0.06,
+    "landmarks": true,
+    "shots": [
+     {
+      "place": "brandenburger tor",
+      "width": 1100,
+      "at": 0,
+      "secs": 1.8
+     },
+     {
+      "lat": 52.4124,
+      "lon": 13.3183,
+      "width": 2600,
+      "at": "@same-0.1",
+      "secs": 1.5
+     }
+    ]
+   },
+   "board": [
+    {
+     "at": 0,
+     "rows": [
+      [
+       "00:00",
+       "BRANDENBURG GATE"
+      ]
+     ]
+    },
+    {
+     "at": "@same",
+     "rows": [
+      [
+       "SAME CITY",
+       ""
+      ]
+     ]
+    },
+    {
+     "at": "@same+1.0",
+     "rows": [
+      [
+       "SAME NIGHT",
+       ""
+      ]
+     ]
+    }
+   ],
+   "fires": [
+    {
+     "place": "brandenburger tor",
+     "at": "@20,000",
+     "kind": "ok"
+    }
+   ],
+   "emotion": "party",
+   "pill": {
+    "text": "FOLLOW  @BERLININ30",
+    "at": "@same"
+   },
+   "bear_x": 900,
+   "bear_size": 215,
+   "bear_dy": -110,
+   "move": "bounce",
+   "bear": true
+  }
+ ],
+ "send_to": "Someone who heard the sirens and wants to know what happened",
+ "pinned_comment": "Numbers are preliminary (Berlin police, interior ministry and fire brigade, 1 January). What did you hear or see in your street?",
+ "story_poll": {
+  "q": "New Year's Eve in your street?",
+  "a": "Chaos",
+  "b": "Quiet"
+ },
+ "caption": {
+  "text": "Berlin New Year's Eve 2026/27: what happened, hour by hour 🎆🚨\nWhat happened in Berlin on New Year's Eve? The night in times and numbers 🕙\n\n🪧 Evening: two marches in Friedrichshain, up to 350 people each. One was limited to a rally after repeated pyrotechnics\n☕ 23:30 Mehringplatz: café windows broken, fireworks thrown inside. Nobody hurt\n🏍️ 23:30 Neukölln: a bin and three motorbikes set on fire\n🏫 00:10 Lichterfelde: fireworks set off in a primary school, a classroom window front blown out\n🎇 00:20 Unter den Linden: a rocket hit an officer in the back of the head. He had burns and stayed on duty\n🛴 After 03:30 Frankfurter Tor: about 20 people threw e-scooters into a fire\n\n🔢 409 arrests and detentions (last year: more than 420)\n👮 28 police officers hurt in the operation, 11 more on regular duty\n🚒 647 fires, 1,611 fire brigade calls (last year: 1,830)\n🏥 One hospital alone treated more than 30 people for firework injuries, some only 12 years old\n🎉 Around 20,000 people celebrated at Brandenburg Gate\n\n📝 Figures are preliminary (1 January). Drawings are illustrations, photos are from the archive 📷\n\n👯 Who in your group slept through all of it? 😴\n\n🐻 Follow @berlinin30 for Berlin, explained.",
+  "alt_text": "Animated Berlin bear as a reporter over a night map of Berlin. An LED clock goes through New Year's Eve: 23:30 Mehringplatz and Neukölln, 00:10 a primary school in Lichterfelde, 00:20 Unter den Linden, after 03:30 Frankfurter Tor. 409 arrests, 28 officers hurt.",
+  "hashtags": [
+   "berlin",
+   "silvester",
+   "berlinnews"
+  ]
+ },
+ "sources": [
+  {
+   "name": "Polizei Berlin, press release 0009, 1 Jan 2027",
+   "url": "https://www.berlin.de/polizei/polizeimeldungen/2027/pressemitteilung.1757361.php"
+  },
+  {
+   "name": "Senatsverwaltung für Inneres und Sport, 1 Jan 2027",
+   "url": "https://www.berlin.de/sen/inneres/presse/pressemitteilungen/2027/pressemitteilung.1757355.php"
+  },
+  {
+   "name": "Tagesspiegel / dpa, 1 Jan 2027",
+   "url": "https://www.tagesspiegel.de/berlin/dpa-jahreswechsel-silvester-bilanz-400-festnahmen-rund-30-boller-verletzte-16473517.html"
+  },
+  {
+   "name": "Berlin Echo, fire brigade numbers compared",
+   "url": "https://berlinecho.de/silvester-bilanz-berlin/"
+  }
+ ]
+}
