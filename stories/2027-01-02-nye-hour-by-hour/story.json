@@ -186,7 +186,7 @@
    "toon": {
     "set": "foguera",
     "mode": "motos",
-    "at": "@burn+0.1"
+    "at": "@3+0.35"
    },
    "windows": [
     {
@@ -318,7 +318,7 @@
     "set": "foguera",
     "mode": "patinets",
     "des": "@throw",
-    "at": "@fire+0.1",
+    "at": "@throw+1.0",
     "n": 4
    },
    "windows": [
@@ -371,7 +371,7 @@
         "lon": 13.388
        }
       ],
-      "head": 560,
+      "head": 700,
       "foot": 130
      }
     ]
@@ -382,7 +382,7 @@
      "rows": [
       [
        "06:00",
-       "THE BALANCE"
+       "THE NUMBERS"
       ]
      ]
     },
@@ -443,28 +443,11 @@
     "landmarks": true,
     "shots": [
      {
+      "lat": 52.499,
+      "lon": 13.3917,
+      "width": 7000,
       "at": 0,
-      "secs": 3.0,
-      "fit": [
-       {
-        "lat": 52.5155,
-        "lon": 13.464
-       },
-       {
-        "lat": 52.4796,
-        "lon": 13.4555
-       },
-       {
-        "lat": 52.499,
-        "lon": 13.3917
-       },
-       {
-        "lat": 52.517,
-        "lon": 13.388
-       }
-      ],
-      "head": 420,
-      "foot": 130
+      "secs": 4.6
      }
     ]
    },
@@ -602,7 +585,7 @@
      "kind": "ok"
     }
    ],
-   "emotion": "party",
+   "emotion": "think",
    "pill": {
     "text": "FOLLOW  @BERLININ30",
     "at": "@same"
