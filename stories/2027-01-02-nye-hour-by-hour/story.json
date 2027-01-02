@@ -371,7 +371,7 @@
         "lon": 13.388
        }
       ],
-      "head": 190,
+      "head": 560,
       "foot": 130
      }
     ]
@@ -463,7 +463,7 @@
         "lon": 13.388
        }
       ],
-      "head": 190,
+      "head": 420,
       "foot": 130
      }
     ]
@@ -585,10 +585,20 @@
      ]
     }
    ],
+   "photo": "File:Brandenburger Tor from Pariser Platz at night 2023-02-25 02.jpg",
+   "windows": [
+    {
+     "place": "brandenburger tor",
+     "use": "photo",
+     "at": "@partied-0.3",
+     "until": "@same-0.3",
+     "focus": 0.5
+    }
+   ],
    "fires": [
     {
      "place": "brandenburger tor",
-     "at": "@20,000",
+     "at": "@20,000-0.2",
      "kind": "ok"
     }
    ],

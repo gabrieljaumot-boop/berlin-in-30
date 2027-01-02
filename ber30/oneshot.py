@@ -165,7 +165,8 @@ def _mark(kind, n):
         col, k = ((255, 206, 60), 1) if kind == "hit" else ((70, 214, 130), 0); p.glow(180, 250, 170, col, .6); a = .1 * math.sin(t * math.tau)
         if k: p.poly([(180 + r * math.cos(q * math.pi / 9 + a), 250 + r * math.sin(q * math.pi / 9 + a)) for q in range(18) for r in [(104, 64)[q % 2]]], col, WHITE, 9); p.line([(180, 205), (180, 260)], (30, 26, 60), 20); p.ell(180, 290, 12, None, (30, 26, 60), None)
         else: p.ell(180, 250, 82, None, col, WHITE, 10); p.line([(142, 252), (170, 282), (222, 220)], WHITE, 20)
-    return Image.fromarray(sf.toarray(colorType=skia.kRGBA_8888_ColorType), "RGBA")
+    a = sf.toarray(colorType=skia.kRGBA_8888_ColorType).copy(); yy, xx = np.mgrid[0:420, 0:360].astype(np.float32); e = np.clip((1 - np.hypot((xx - 180) / 180, (yy - 235) / 185)) / .22, 0, 1)
+    a[..., 3] = (a[..., 3] * e).astype(np.uint8); return Image.fromarray(a, "RGBA")
 
 def fires(rd, img, k, lt, t):
     sc = rd.story["scenes"][k]; c = None
@@ -245,7 +246,7 @@ def frame(rd, t, i):
     (cr or "x").strip() and small_credit(img, cr or bigmap.CREDIT)
     if k > 0 or t > 2.5: img.alpha_composite(brand.logo(56), (60, 258))
     board(rd, img, k, lt, t); title(img, sc, lt, k == 0); counter(rd, img, k, lt, t)
-    if sc.get("bear", False): rd.mascot.draw(img, t)
+    if sc.get("bear", False) and not (sc["_open"] > .12 and sc.get("toon")): rd.mascot.draw(img, t)
     p = sc.get("pill")
     if p and lt >= p["at"]:
         tl = text_layer(p["text"], font(MONT, 40, "Black"), NAVY); lay = Image.new("RGBA", (tl.width + 76, 92), (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle((0, 0, tl.width + 75, 91), 46, fill=YEL + (255,), outline=WHITE + (255,), width=5); lay.alpha_composite(tl, (38, 46 - tl.height // 2)); paste(img, lay, W / 2, 1365, scale=ease_back(prog(lt, p["at"], .35)))
